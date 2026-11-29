@@ -1913,6 +1913,23 @@
 .page-hero__title span { color: #F4B400; }
 .page-hero__sub { font-size:18px; color:rgba(255,255,255,0.65); max-width:520px; line-height:1.7; }
 
+/* Page hero with a real photo instead of the flat watermark background.
+   Pass the image via inline style="background-image:url(...)"; the overlay
+   gradient (same recipe as the homepage hero) keeps title/sub legible. */
+.page-hero__photo-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+}
+.page-hero__photo-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(11,31,58,0.8) 0%, rgba(11,31,58,0.55) 45%, rgba(11,31,58,0.92) 100%);
+}
+
 /* CTA Banner */
 .cta-banner { padding: 80px 0; }
 .cta-banner__inner { display:flex; align-items:center; justify-content:space-between; gap:48px; flex-wrap:wrap; }
