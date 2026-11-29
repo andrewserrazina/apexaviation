@@ -62,6 +62,27 @@ test('the guided scenario shows what its text claims (simulated with the lab phy
   assert.ok(x.indicated.asi_kt < x.actual.kcas - 10, 'static, climbing: ASI reads low');
 });
 
+test('physics-based quiz answers agree with the lab simulator', () => {
+  const q = Object.fromEntries(lesson.quiz.questions.map(x => [x.id, x]));
+  const ans = (id) => q[id].choices.find(c => c.id === q[id].answer).text;
+  const drain = new LiveFlight({ altitudeFt: 3000, kcas: 95 }); drain.setMode('pitot_blocked_drain_open');
+  assert.ok(drain.advance(20).indicated.asi_kt < 1); assert.match(ans('q2'), /zero/i);
+  const climb = new LiveFlight({ altitudeFt: 3000, kcas: 95 }); climb.setMode('pitot_and_drain_blocked');
+  climb.target = { altitudeFt: 3700, kcas: 95, rateFpm: 700 };
+  const c = climb.advance(60); assert.ok(c.indicated.asi_kt > c.actual.kcas); assert.match(ans('q3'), /^Higher/);
+  const st = new LiveFlight({ altitudeFt: 3000, kcas: 95 }); st.setMode('static_blocked');
+  st.target = { altitudeFt: 2500, kcas: 95, rateFpm: 700 };
+  const d = st.advance(60);
+  assert.ok(Math.abs(d.indicated.altimeter_ft - 3000) < 0.5 && Math.abs(d.indicated.vsi_fpm) < 1); assert.match(ans('q4'), /frozen, VSI reads zero/);
+  assert.ok(d.indicated.asi_kt > d.actual.kcas); assert.match(ans('q5'), /^Higher/);
+});
+
+test('terminology: no "true airspeed" or "real airspeed" claims, and no propeller-airflow placement claim', () => {
+  const text = JSON.stringify(lesson);
+  assert.doesNotMatch(text, /true airspeed|real airspeed|propeller/i);
+  assert.match(lesson.states.normal.explain, /VSI normally lags/);
+});
+
 test('quiz answers exist, ids are unique, and scoring works', () => {
   const ids = new Set();
   for (const q of lesson.quiz.questions) {

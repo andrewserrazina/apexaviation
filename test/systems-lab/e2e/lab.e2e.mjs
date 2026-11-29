@@ -100,7 +100,11 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   const mode = (m) => page.click(`input[name="mode"][value="${m}"] + span`);
   await page.click('#btn-reset');
   await page.click('[data-alt="500"]');
-  await page.evaluate(() => APEX_LAB.advance(60));
+  await page.evaluate(() => APEX_LAB.advance(3));          // climb just started: the VSI is still catching up
+  const lag = await S();
+  check(dev, 'normal VSI lag is not flagged as a failure', Math.abs(lag.indicated.vsi_fpm - lag.actual.vs_fpm) > 100
+    && !(await page.$eval('#r-ind-vs', e => e.classList.contains('readout--off'))), { vsi: lag.indicated.vsi_fpm, actual: lag.actual.vs_fpm });
+  await page.evaluate(() => APEX_LAB.advance(57));
   let s = await S();
   check(dev, 'normal climb: instruments agree with the aircraft', Math.abs(s.indicated.altimeter_ft - s.actual.altitude_ft) < 1
     && Math.abs(s.indicated.asi_kt - s.actual.kcas) < 0.5 && s.actual.altitude_ft > 3490, s.indicated);

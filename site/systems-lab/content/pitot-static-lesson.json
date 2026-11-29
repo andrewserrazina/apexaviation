@@ -12,7 +12,8 @@
     "normal": {
       "title": "Normal",
       "short": "Pitot and static pressure both reach the instruments.",
-      "explain": "The airspeed indicator compares pitot (ram) pressure with static pressure. The altimeter and VSI use static pressure only. All three agree with what the airplane is really doing.",
+      "explain": "The airspeed indicator compares pitot (ram) pressure with static pressure. The altimeter and VSI use static pressure only. In this model the ASI has no instrument or position error, so indicated airspeed equals calibrated airspeed. The VSI normally lags: when a climb or descent starts or stops, it takes several seconds to settle on the new rate. That lag is not a failure.",
+      "source": "PHAK p. 8-8; Piper SM 753-586 para 10-33 (VSI lag)",
       "watch": ["asi", "altimeter", "vsi"]
     },
     "pitot_blocked_drain_open": {
@@ -25,7 +26,7 @@
     "pitot_and_drain_blocked": {
       "title": "Pitot inlet and drain blocked",
       "short": "The pressure in the pitot line is trapped.",
-      "explain": "The airspeed indicator now compares a fixed, trapped pitot pressure with a changing static pressure, so it behaves like an altimeter. It reads higher as you climb and lower as you descend, and it no longer responds to real airspeed changes.",
+      "explain": "The airspeed indicator now compares a fixed, trapped pitot pressure with a changing static pressure, so it behaves like an altimeter. It reads higher as you climb and lower as you descend, and it no longer responds to changes in calibrated airspeed.",
       "source": "FAA-H-8083-25C (PHAK) p. 8-10",
       "watch": ["asi"]
     },
@@ -39,7 +40,7 @@
   },
   "components": {
     "PITOT_MAST_L": "Pitot mast under the left wing. The forward-facing tube senses ram (pitot) pressure. On the PA-28-140 the static port is on this mast too (Piper SM 753-586 para 10-23).",
-    "WING_L": "Left wing. The pitot mast hangs below it, away from the propeller's airflow."
+    "WING_L": "Left wing. The pitot mast is mounted underneath it."
   },
   "guided": {
     "id": "ice-in-the-pitot-tube",
@@ -49,10 +50,10 @@
       {
         "id": "cruise",
         "title": "1. Normal cruise",
-        "body": "Everything is working. Note the airspeed, altitude and vertical speed. The 'Actual' and 'Indicated' columns agree.",
+        "body": "Everything is working. Note the airspeed, altitude and vertical speed. The 'Actual' column (calibrated airspeed) and the 'Indicated' column agree.",
         "actions": [{ "type": "reset", "altitudeFt": 3000, "kcas": 95 }],
         "watch": ["asi", "altimeter", "vsi"],
-        "explain": "The ASI shows the difference between pitot and static pressure. At 95 kt that difference is about 1,500 Pa, roughly 1.5% of the air pressure around you."
+        "explain": "The ASI shows the difference between pitot and static pressure. At 95 kt calibrated airspeed that difference is about 14.7 hPa (1,470 Pa), less than 2% of the air pressure around you."
       },
       {
         "id": "ice-blocks",
@@ -65,15 +66,15 @@
       {
         "id": "climb",
         "title": "3. Climb at a constant 95 kt",
-        "body": "Climb to 3,700 ft at 700 fpm. The real airspeed stays at 95 kt. Watch the ASI.",
+        "body": "Climb to 3,700 ft at 700 fpm. Your calibrated airspeed stays at 95 kt. Watch the ASI.",
         "actions": [{ "type": "target", "altitudeFt": 3700, "rateFpm": 700, "kcas": 95 }],
         "watch": ["asi"],
-        "explain": "Static pressure falls as you climb, but the trapped pitot pressure doesn't. The difference grows, so the ASI reads higher and higher. A pilot who believes it might pitch up to 'slow down', even though the real airspeed hasn't changed."
+        "explain": "Static pressure falls as you climb, but the trapped pitot pressure doesn't. The difference grows, so the ASI reads higher and higher. A pilot who believes it might pitch up to 'slow down', even though the calibrated airspeed hasn't changed."
       },
       {
         "id": "slow",
         "title": "4. Slow to 75 kt",
-        "body": "Reduce the real airspeed to 75 kt and hold altitude. What does the ASI do?",
+        "body": "Reduce the calibrated airspeed to 75 kt and hold altitude. What does the ASI do?",
         "actions": [{ "type": "target", "kcas": 75 }],
         "watch": ["asi"],
         "explain": "Nothing. Without ram air the ASI can't sense airspeed changes. It only responds to altitude now, like an altimeter."
@@ -145,7 +146,7 @@
       },
       {
         "id": "q3",
-        "prompt": "The pitot inlet and drain are both blocked. You climb at a constant true airspeed. The airspeed indicator reads…",
+        "prompt": "The pitot inlet and drain are both blocked. You climb at a constant calibrated airspeed. The airspeed indicator reads…",
         "choices": [
           { "id": "a", "text": "Higher than the actual airspeed" },
           { "id": "b", "text": "Lower than the actual airspeed" },

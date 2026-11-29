@@ -83,10 +83,12 @@ function render(s) {
   $('r-ind-alt').textContent = `${fmt(s.indicated.altimeter_ft)} ft`;
   $('r-act-vs').textContent = vs(s.actual.vs_fpm);
   $('r-ind-vs').textContent = vs(s.indicated.vsi_fpm);
+  // Flag only discrepancies a blockage causes. Normal VSI lag (calibrated leak) is not a failure and is not flagged.
   const off = (a, b, tol) => Math.abs(a - b) > tol;
-  $('r-ind-kt').classList.toggle('readout--off', off(s.indicated.asi_kt, s.actual.kcas, 3));
-  $('r-ind-alt').classList.toggle('readout--off', off(s.indicated.altimeter_ft, s.actual.altitude_ft, 30));
-  $('r-ind-vs').classList.toggle('readout--off', off(s.indicated.vsi_fpm, s.actual.vs_fpm, 200));
+  const pitotBad = s.lines.pitot_line !== 'live', staticBad = s.lines.static_line === 'trapped';
+  $('r-ind-kt').classList.toggle('readout--off', (pitotBad || staticBad) && off(s.indicated.asi_kt, s.actual.kcas, 3));
+  $('r-ind-alt').classList.toggle('readout--off', staticBad && off(s.indicated.altimeter_ft, s.actual.altitude_ft, 30));
+  $('r-ind-vs').classList.toggle('readout--off', staticBad && off(s.indicated.vsi_fpm, s.actual.vs_fpm, 200));
   const st = lesson.states[s.mode];
   $('state-pill').textContent = st.title;
   $('state-pill').dataset.mode = s.mode;

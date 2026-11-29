@@ -78,6 +78,7 @@ input[type="range"]:focus-visible { outline: 3px solid var(--gold-light); outlin
 .readout th, .readout td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--border); }
 .readout th[scope="row"] { text-align: left; color: var(--gray); font-weight: 600; }
 .readout thead th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray); }
+.readout__sub { font-weight: 500; font-size: 11px; }
 .readout td { font-variant-numeric: tabular-nums; color: #fff; font-weight: 700; }
 .readout--off { color: #ff9b7a !important; }
 .readout--off::after { content: " ⚠"; }
