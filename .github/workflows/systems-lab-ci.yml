@@ -1,0 +1,20 @@
+name: Systems Lab CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
+  pull_request:
+    branches: [main]
+    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
+
+jobs:
+  physics-parity-and-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Browser physics vs the APOS reference fixtures, lesson content, portal wiring. No dependencies to install.
+      - run: node --test "test/systems-lab/*.test.mjs"

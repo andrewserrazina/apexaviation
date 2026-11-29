@@ -595,6 +595,12 @@
       // before ever using it to look up a category.
       var topic = params.get('topic') || '';
       if (topic && topic.length <= 60 && /^[A-Za-z0-9 &-]+$/.test(topic)) utmPairs.push('topic=' + encodeURIComponent(topic));
+      // dest=systems-lab-pitot-static: the Systems Lab is also a
+      // standalone page (systems-lab/pitot-static.html), same reasoning as
+      // email-preferences below.
+      if (safeDest === 'systems-lab-pitot-static') {
+        return 'systems-lab/pitot-static' + (utmPairs.length ? '?' + utmPairs.join('&') : '');
+      }
       // dest=email-preferences is the one destination that isn't a
       // portal.html#section -- email-preferences.html is its own
       // standalone page (see that file's own auth check), not part of

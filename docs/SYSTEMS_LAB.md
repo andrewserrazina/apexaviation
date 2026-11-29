@@ -1,0 +1,80 @@
+# Systems Lab (v0.1): Pitot-Static
+
+An interactive PA-28-140 pitot-static lab for Apex Advantage members. The page is
+`site/systems-lab/pitot-static.html`, served at `/systems-lab/pitot-static`. It is linked from the
+**Learn** section of `site/portal.html`.
+
+## Where it lives, and why
+
+Apex Advantage students use the vanilla-JS student portal (`site/portal.html` on apexaviationtx.com).
+The React app in `portal/` is the staff/CRM portal, and it redirects Advantage students away
+(`PortalSelector.jsx`). The lab therefore lives in `site/`, on the same origin as the student portal:
+- the existing Supabase session works without a second login;
+- there is no build step: static ES modules, with Three.js r170 vendored;
+- every module except `viewer3d.js` and `app.js` is framework-free, so the React portal can import
+  the physics, instruments and lesson logic later.
+
+**Access:** any signed-in member (owner decision for v0.1). The check is client-side, like
+`email-preferences.html`: signed-out visitors go to `portal-login.html?dest=systems-lab-pitot-static`,
+and login returns them to the lab. No database tables are added and no progress is saved.
+
+## Source of truth: APOS
+
+APOS (`andrewserrazina/APOS`) stays the authority for the physics and the aircraft:
+- `modules/systems/pitot_static/physics.py` and `controller.py` define the behaviour.
+- `modules/systems/pitot_static/web_export.py` writes a versioned web package. It contains:
+  - `manifest.json`: the APOS commit, file SHA-256s, model constants, and sourced facts vs
+    educational simplifications;
+  - `scenarios.json`;
+  - `reference-fixtures.json`;
+  - the AIR-001 GLB.
+- The package is copied to `site/systems-lab/packages/pitot-static/<version>/`. Versions are
+  immutable and are cached for a year (`site/_headers`).
+- The reference fixtures go to `test/systems-lab/fixtures/` only; they are never deployed.
+
+No Blender or Python runs in the browser or on a server.
+
+| File | Role |
+|---|---|
+| `site/systems-lab/lib/pitot-static-sim.js` | Line-for-line port of the APOS physics and `simulate()`, plus `LiveFlight` for interactive flying |
+| `site/systems-lab/lib/instruments.js` | SVG ASI, altimeter and VSI (same dial maps as APOS) |
+| `site/systems-lab/lib/diagram.js` | System schematic and pressure-difference bars |
+| `site/systems-lab/lib/viewer3d.js` | AIR-001 GLB viewer with part selection (lazy-loaded) |
+| `site/systems-lab/lib/lesson.js` | Guided scenario and knowledge check, rendered from JSON |
+| `site/systems-lab/content/pitot-static-lesson.json` | All lesson text: operating states, guided scenario, quiz. **Draft: instructor review required before the live release** |
+| `site/systems-lab/app.js` | Page wiring, sign-in check, simulation loop |
+
+## Updating the physics or the aircraft
+
+1. Change APOS, then export a **new** version:
+   `python -I -B modules/systems/pitot_static/web_export.py --out <dir> --glb <AIR-001 .glb> --version 0.2.0`
+2. Copy `manifest.json`, `scenarios.json` and `model/` to `site/systems-lab/packages/pitot-static/0.2.0/`.
+   Copy `reference-fixtures.json` to `test/systems-lab/fixtures/`.
+3. Point `app.js`, the lesson's `package` field and the tests at the new version. Port any physics
+   change.
+4. Run `node --test "test/systems-lab/*.test.mjs"`. Any browser-vs-APOS difference above the
+   thresholds fails the build (CI: `.github/workflows/systems-lab-ci.yml`).
+
+## Tests
+
+- `node --test "test/systems-lab/*.test.mjs"` checks:
+  - physics parity against every APOS fixture case;
+  - `LiveFlight` against a scripted climb;
+  - dial maps;
+  - lesson content, including that the guided scenario shows what its text claims;
+  - portal wiring.
+- `node test/systems-lab/e2e/lab.e2e.mjs <outDir> <playwright-core dir> <chrome.exe>` runs real
+  Chrome on desktop, iPhone-size and small-Android viewports. It covers 3-D selection (touch tap),
+  keyboard tabs, every operating state through the UI, the guided scenario, the quiz, layout
+  overflow, tap-target size, accessible names, console errors and the sign-in redirect.
+
+## Known limitations (v0.1)
+
+- AIR-001 is the **unpromoted v008 candidate**. It is the only build with the pitot mast; the mast's
+  size and position are educational.
+- The GLB is 1.5 MB uncompressed. On a throttled phone connection the lab is usable in about 1.3 s,
+  and the 3-D model arrives in about 7 s. Meshopt/Draco compression belongs in the APOS export.
+- Only the four APOS operating states are offered. Openings cannot be toggled individually, because
+  other combinations are not in the reference fixtures.
+- Progress is not saved, and quiz results are not recorded.
+- The sign-in check is client-side. The files are static and public, as with the rest of `site/`.

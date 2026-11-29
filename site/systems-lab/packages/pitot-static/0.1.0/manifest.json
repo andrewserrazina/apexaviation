@@ -1,0 +1,82 @@
+{
+ "package": "apex.systems.pitot-static",
+ "version": "0.1.0",
+ "schema": "apex.web-package/1",
+ "source": {
+  "repo": "andrewserrazina/APOS",
+  "commit": "c9d46318615b0aeb7262621193a822d6fa666b96",
+  "physics_sha256": "3f883b89ad2e4a89feeb8822fc8f85b89cac6efafedb8a251374e4b58c3b38c4",
+  "controller_sha256": "06714adbb25d7760c976e0c2673b8b684c7e104cf577145806649f18fc4170c0"
+ },
+ "aircraft": {
+  "id": "AIR-001",
+  "type": "PA-28-140",
+  "glb_source": "C:\\Apex\\assets\\aircraft\\pa28-140\\v008\\pa28-140_m1_6_exterior.glb",
+  "glb_sha256": "cb90fc032cf59fd3c0f4b1624e343869b854a6ec74d2497ec9f08ee25ec3912f",
+  "status": "candidate v008 (M1.6); not the promoted baseline (v005 has no pitot mast)"
+ },
+ "model": {
+  "vsi_tau_s": 6.0,
+  "drain_tau_s": 2.0,
+  "isa_k_per_m": 2.25577e-05,
+  "isa_n": 5.25588,
+  "p0_pa": 101325.0,
+  "a0_ms": 340.294
+ },
+ "facts": {
+  "sourced": [
+   {
+    "claim": "The airspeed indicator is a differential gauge: pitot (impact) pressure minus static pressure.",
+    "source": "FAA-H-8083-25C (PHAK) p. 8-8"
+   },
+   {
+    "claim": "The altimeter responds to static pressure only.",
+    "source": "FAA-H-8083-25C (PHAK) pp. 8-3 to 8-5"
+   },
+   {
+    "claim": "The VSI measures the rate of change of static pressure through a calibrated leak and lags the aircraft.",
+    "source": "Piper SM 753-586 para 10-33; PHAK p. 8-8"
+   },
+   {
+    "claim": "Pitot inlet blocked with the drain hole open: indicated airspeed drops to zero.",
+    "source": "FAA-H-8083-15B (IFH) p. 5-3"
+   },
+   {
+    "claim": "Pitot inlet and drain blocked: the ASI acts like an altimeter, reading higher in a climb and lower in a descent.",
+    "source": "PHAK p. 8-10; IFH p. 5-3"
+   },
+   {
+    "claim": "Static port blocked: the altimeter freezes, the VSI reads zero, and the ASI reads low in a climb and high in a descent.",
+    "source": "PHAK pp. 8-10 to 8-11"
+   },
+   {
+    "claim": "PA-28-140: the pitot mast is under the left wing, and the static port is on the mast.",
+    "source": "Piper SM 753-586 para 10-23 (held third-party copy; source checked, not verified)"
+   }
+  ],
+  "educational_simplifications": [
+   "Instrument, position and installation errors are zero: indicated airspeed equals calibrated airspeed.",
+   "VSI lag time constant 6 s is a typical educational value, not a measured PA-28 figure.",
+   "Pitot-line venting through the drain uses an educational time constant of 2 s.",
+   "A drain hole is shown as a generic pitot-tube feature; it is not documented in SM 753-586.",
+   "Outside pressure follows the International Standard Atmosphere (troposphere); no weather, no temperature.",
+   "AIR-001 model dimensions are educational and unverified; the pitot mast size and position are educational.",
+   "Trapped pressure stays exactly constant (no leaks)."
+  ],
+  "not_for": "Educational model only. Not certified, not a flight simulator, and not for flight planning or operational use."
+ },
+ "files": {
+  "model/pa28-140.glb": {
+   "sha256": "cb90fc032cf59fd3c0f4b1624e343869b854a6ec74d2497ec9f08ee25ec3912f",
+   "bytes": 1490844
+  },
+  "reference-fixtures.json": {
+   "sha256": "69655e01470eb37cd0ac331f969bc610d198f63f4a1754605c11d25c37f4247f",
+   "bytes": 1435979
+  },
+  "scenarios.json": {
+   "sha256": "d88238e3a5dbe8ae853afd22eb281140addb648cc7e5c376c2209b03e738cc01",
+   "bytes": 2623
+  }
+ }
+}
