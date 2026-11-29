@@ -1,7 +1,11 @@
 // Systems Lab end-to-end check in real Chrome (desktop + phone emulation). Not part of `node --test`: it needs
 // playwright-core and a Chrome binary, which this repo does not install.
 //
-//   node test/systems-lab/e2e/lab.e2e.mjs <outDir> <playwright-core dir> <chrome.exe>
+//   node test/systems-lab/e2e/lab.e2e.mjs <outDir> <playwright-core dir> <chrome.exe> [--base <preview URL>]
+//
+// --base runs against a deployed preview (e.g. a Cloudflare Pages branch URL). The test browser then answers
+// /portal-supabase.js with a stub that reports a signed-in session (no credentials needed); every lab file comes
+// from the deployment. The real gate is still checked separately, without the stub.
 //
 // Serves site/ itself on 127.0.0.1 (pretty URLs like Cloudflare Pages). The page skips the sign-in gate only on
 // localhost/127.0.0.1; the gate itself is checked by loading the page under another hostname (Chrome host rules).
@@ -10,7 +14,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const [outDir, pwDir, chromeExe] = process.argv.slice(2);
+const [outDir, pwDir, chromeExe, flag, remoteBase] = process.argv.slice(2);
+const REMOTE = flag === '--base' ? remoteBase.replace(/\/$/, '') : null;
+const SESSION_STUB = 'window.apexSupabase = { auth: { getSession: async () => ({ data: { session: { user: { id: "e2e" } } }, error: null }) } };';
 const SITE = fileURLToPath(new URL('../../../site/', import.meta.url));
 const { chromium } = await import(pathToFileURL(path.join(pwDir, 'index.mjs')).href);
 fs.mkdirSync(outDir, { recursive: true });
@@ -26,11 +32,12 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
 });
+const results = { devices: {}, checks: [] };
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
-const BASE = `http://127.0.0.1:${port}`;
+const BASE = REMOTE || `http://127.0.0.1:${port}`;
+results.base = BASE;
 
-const results = { devices: {}, checks: [] };
 const check = (device, name, ok, detail) => results.checks.push({ device, name, pass: !!ok, detail });
 
 const DEVICES = {
@@ -43,6 +50,7 @@ const DEVICES = {
 const browser = await chromium.launch({ executablePath: chromeExe });
 for (const [dev, opts] of Object.entries(DEVICES)) {
   const ctx = await browser.newContext(opts);
+  if (REMOTE) await ctx.route('**/portal-supabase.js*', r => r.fulfill({ contentType: 'text/javascript', body: SESSION_STUB }));
   const page = await ctx.newPage();
   const errs = [];
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -170,9 +178,9 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
 {
   const b2 = await chromium.launch({ executablePath: chromeExe, args: [`--host-resolver-rules=MAP lab.apex.test 127.0.0.1`] });
   const page = await (await b2.newContext()).newPage();
-  await page.goto(`http://lab.apex.test:${port}/systems-lab/pitot-static`);
+  await page.goto(REMOTE ? `${REMOTE}/systems-lab/pitot-static` : `http://lab.apex.test:${port}/systems-lab/pitot-static`);
   await page.waitForURL(/portal-login/, { timeout: 15000 }).catch(() => {});
-  check('gate', 'signed-out visitor is sent to login with dest=systems-lab-pitot-static', /portal-login\.html\?dest=systems-lab-pitot-static/.test(page.url()), { url: page.url() });
+  check('gate', 'signed-out visitor is sent to login with dest=systems-lab-pitot-static', /portal-login(\.html)?\?dest=systems-lab-pitot-static/.test(page.url()), { url: page.url() });
   await b2.close();
 }
 
