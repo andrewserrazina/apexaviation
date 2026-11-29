@@ -2,7 +2,11 @@
   "schema": "apex.systems-lab-lesson/1",
   "id": "pitot-static",
   "version": "0.1.0",
-  "status": "draft: instructor review required before the live portal release",
+  "status": "instructor-reviewed",
+  "review": {
+    "date": "2026-11-29",
+    "basis": "Instructor launch brief 'Apex Systems Lab v0.1 - Final Launch Preparation': calibrated-airspeed terminology, normal VSI lag, propwash claim removed; 4 states, 8 guided steps and 6 quiz answers verified against the APOS-parity simulator; real-account acceptance test on the Cloudflare preview passed"
+  },
   "package": "pitot-static/0.1.0",
   "aircraft": "PA-28-140 (AIR-001 educational model)",
   "title": "Pitot-Static System",

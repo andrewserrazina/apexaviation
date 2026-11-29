@@ -14,9 +14,14 @@ The React app in `portal/` is the staff/CRM portal, and it redirects Advantage s
 - every module except `viewer3d.js` and `app.js` is framework-free, so the React portal can import
   the physics, instruments and lesson logic later.
 
-**Access:** any signed-in member (owner decision for v0.1). The check is client-side, like
-`email-preferences.html`: signed-out visitors go to `portal-login.html?dest=systems-lab-pitot-static`,
-and login returns them to the lab. No database tables are added and no progress is saved.
+**Access (v0.1 owner decision):** the lab is offered to every signed-in Apex Advantage member.
+The sign-in check runs in the browser, like `email-preferences.html`: signed-out visitors go to
+`portal-login.html?dest=systems-lab-pitot-static`, and login returns them to the lab.
+
+**This is not secure or paid-member-only access.** Every file under `site/` is static and publicly
+fetchable, signed in or not; this includes the page, the lesson JSON, the physics and the GLB. The
+check only routes members through login. Paid gating would need server-side delivery, for example
+Supabase storage with RLS or an edge function. No database tables are added and no progress is saved.
 
 ## Source of truth: APOS
 
@@ -41,7 +46,7 @@ No Blender or Python runs in the browser or on a server.
 | `site/systems-lab/lib/diagram.js` | System schematic and pressure-difference bars |
 | `site/systems-lab/lib/viewer3d.js` | AIR-001 GLB viewer with part selection (lazy-loaded) |
 | `site/systems-lab/lib/lesson.js` | Guided scenario and knowledge check, rendered from JSON |
-| `site/systems-lab/content/pitot-static-lesson.json` | All lesson text: operating states, guided scenario, quiz. **Draft: instructor review required before the live release** |
+| `site/systems-lab/content/pitot-static-lesson.json` | All lesson text: operating states, guided scenario, quiz. Instructor-reviewed 2026-11-29 (see its `review` field) |
 | `site/systems-lab/app.js` | Page wiring, sign-in check, simulation loop |
 
 ## Updating the physics or the aircraft
@@ -77,4 +82,34 @@ No Blender or Python runs in the browser or on a server.
 - Only the four APOS operating states are offered. Openings cannot be toggled individually, because
   other combinations are not in the reference fixtures.
 - Progress is not saved, and quiz results are not recorded.
-- The sign-in check is client-side. The files are static and public, as with the rest of `site/`.
+- The sign-in check is client-side and is not access control: the files are static and public, as with the rest of `site/`.
+
+## v0.1 launch checklist
+
+Before merging:
+- [x] Lesson content instructor-reviewed (2026-11-29; `review` field in the lesson JSON).
+- [x] APOS package `pitot-static/0.1.0` verified:
+  - manifest source = APOS `326f253`;
+  - `physics.py` and `controller.py` hashes match that commit;
+  - the deployed GLB and scenarios match the manifest SHA-256s;
+  - the GLB matches the AIR-001 v008 build.
+- [x] Browser physics parity against the APOS fixtures (`node --test "test/systems-lab/*.test.mjs"`, 27/27).
+- [x] e2e on the Cloudflare preview (desktop, iPhone and Android viewports, sign-in gate).
+- [x] Real-account acceptance on the preview: login return, aircraft and pitot mast, four states,
+      guided lesson, quiz, portal nav link, sign-out then redirect.
+- [ ] One check on a real phone with a real account. The mobile layouts were verified by emulation
+      only.
+
+Merge order:
+1. APOS #7 (`systems/pitot-static-v1`: pitot-static v1 + v1.1 visuals) into `main`.
+2. APOS #8 (web exporter; based on #7) into `main`.
+3. apexaviation #349 into `main`. Cloudflare Pages then deploys `site/` to production.
+
+After deploying:
+- [ ] `https://apexaviationtx.com/systems-lab/pitot-static` signed out: redirects to `/portal-login?dest=systems-lab-pitot-static`.
+- [ ] Signed in: the lab loads, the 3-D aircraft appears, and "Find the pitot mast" works.
+- [ ] `portal.html`: the Learn section shows **Systems Lab NEW**.
+- [ ] `/systems-lab/packages/pitot-static/0.1.0/manifest.json` returns `cache-control: ... immutable`.
+- [ ] `/systems-lab/tests/...` returns 404 (the tests live outside `site/`).
+
+Rollback: revert the #349 merge commit. Nothing else depends on the lab, and there are no database changes.
