@@ -4,14 +4,14 @@
  "schema": "apex.web-package/1",
  "source": {
   "repo": "andrewserrazina/APOS",
-  "commit": "c9d46318615b0aeb7262621193a822d6fa666b96",
+  "commit": "1ba3081ec068bbbe0327d463b9feabf0f7606494",
   "physics_sha256": "3f883b89ad2e4a89feeb8822fc8f85b89cac6efafedb8a251374e4b58c3b38c4",
   "controller_sha256": "06714adbb25d7760c976e0c2673b8b684c7e104cf577145806649f18fc4170c0"
  },
  "aircraft": {
   "id": "AIR-001",
   "type": "PA-28-140",
-  "glb_source": "C:\\Apex\\assets\\aircraft\\pa28-140\\v008\\pa28-140_m1_6_exterior.glb",
+  "glb_source": "v008/pa28-140_m1_6_exterior.glb",
   "glb_sha256": "cb90fc032cf59fd3c0f4b1624e343869b854a6ec74d2497ec9f08ee25ec3912f",
   "status": "candidate v008 (M1.6); not the promoted baseline (v005 has no pitot mast)"
  },
