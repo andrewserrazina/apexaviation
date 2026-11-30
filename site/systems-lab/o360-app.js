@@ -155,7 +155,8 @@ function onSelect(part) {
   const text = lesson.components[part.kind];
   if (!text) return;
   $('part-title').textContent = part.cylinder ? `${text.split(':')[0]} (cylinder ${part.cylinder})` : text.split(':')[0];
-  $('part-desc').textContent = text.split(':').slice(1).join(':').trim();
+  const desc = text.split(':').slice(1).join(':').trim();
+  $('part-desc').textContent = desc.charAt(0).toUpperCase() + desc.slice(1);
   if (part.cylinder) { view.setFocus(part.cylinder); $('focus').value = String(part.cylinder); sim.lastPhase = null; render(); }
 }
 

@@ -184,7 +184,9 @@ export function createEngineView(canvas, { manifest, cycle, onSelect, reducedMot
     const views = {
       three_quarter: [6.2, 3.4, 6.0], rear: [-8.5, 1.8, 0.01], top: [0.01, 9, 0.6], right: [0.6, 1.2, 8.5],
     };
-    const p = views[name] || views.three_quarter;
+    // Pull in closer on landscape canvases; portrait (phones) needs the distance for the narrower horizontal FOV.
+    const k = camera.aspect >= 1 ? 0.7 : 0.85;
+    const p = (views[name] || views.three_quarter).map((v) => v * k);
     camera.position.set(...p); controls.target.set(0, 0, 0); controls.update();
   }
 
@@ -211,7 +213,7 @@ export function createEngineView(canvas, { manifest, cycle, onSelect, reducedMot
   let running = true;
   renderer.setAnimationLoop(() => { if (!running) return; controls.update(); renderer.render(scene, camera); });
 
-  frame('three_quarter'); applyView(); resize();
+  resize(); frame('three_quarter'); applyView();
   return { update, setView, setFocus, setTiming, frame, get view() { return view; }, get focus() { return focus; },
     get timing() { return timing; }, get state() { return lastState; }, stop() { running = false; renderer.setAnimationLoop(null); } };
 }
