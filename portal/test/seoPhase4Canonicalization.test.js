@@ -32,7 +32,12 @@ const NOINDEX_FILES = new Set([
 ])
 
 const allHtmlFiles = readdirSync(SITE_DIR).filter((f) => f.endsWith('.html'))
-const publicFiles = allHtmlFiles.filter((f) => !NOINDEX_FILES.has(f)).sort()
+// PR #351: city pages noindexed temporarily pending a unique-content rewrite.
+// Kept separate from NOINDEX_FILES because, unlike those utility pages, they
+// keep their own self-referencing canonical so lifting noindex is a one-line
+// change (docs/CITY_PAGES_CONTENT_FOLLOWUP.md).
+const TEMPORARILY_NOINDEXED_CITY_FILES = new Set(['flight-training-elgin.html'])
+const publicFiles = allHtmlFiles.filter((f) => !NOINDEX_FILES.has(f) && !TEMPORARILY_NOINDEXED_CITY_FILES.has(f)).sort()
 const publicSlugs = new Set(publicFiles.map((f) => f.replace(/\.html$/, '')))
 
 function slugOf(file) {
@@ -241,6 +246,6 @@ describe('Phase 4: no regression to analytics, lead capture, or noindex directiv
     const actual = allHtmlFiles
       .filter((f) => /name="robots"\s+content="noindex/.test(read(f)))
       .sort()
-    expect(actual).toEqual([...NOINDEX_FILES].sort())
+    expect(actual).toEqual([...NOINDEX_FILES, ...TEMPORARILY_NOINDEXED_CITY_FILES].sort())
   })
 })
