@@ -67,7 +67,7 @@ async function submitToFormspree(form, successEl, onSuccess) {
       if (typeof onSuccess === 'function') onSuccess();
       apexTrackLead(form.id || 'form');
       // Track successful submissions, never just clicks or invalid forms.
-      if ((form.id === 'waitlistForm' || form.id === 'taylorForm') && typeof window.gtag === 'function') {
+      if ((form.id === 'waitlistForm' || form.id === 'taylorForm' || form.id === 'austinForm') && typeof window.gtag === 'function') {
         window.gtag('event', 'flight_training_interest_submitted', {
           form_id: form.id,
           page_path: window.location.pathname
