@@ -90,10 +90,10 @@ a { text-decoration: none; color: inherit; }
 }
 .btn--primary {
   background: var(--blue);
-  color: var(--white);
+  color: var(--navy);
   border-color: var(--blue);
 }
-.btn--primary:hover { background: var(--blue-2); border-color: var(--blue-2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(244,180,0,.4); }
+.btn--primary:hover { background: var(--blue-2); border-color: var(--blue-2); color: var(--navy); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(244,180,0,.4); }
 .btn--ghost {
   background: transparent;
   color: var(--white);
@@ -105,10 +105,10 @@ a { text-decoration: none; color: inherit; }
   color: var(--blue);
   border-color: var(--blue);
 }
-.btn--outline:hover { background: var(--blue); color: var(--white); transform: translateY(-1px); }
+.btn--outline:hover { background: var(--blue); color: var(--navy); transform: translateY(-1px); }
 .btn--nav {
   background: var(--blue);
-  color: var(--white);
+  color: var(--navy);
   padding: 10px 20px;
   font-size: 14px;
   border-radius: 6px;
@@ -121,7 +121,7 @@ a { text-decoration: none; color: inherit; }
   font-size: 14px;
   border-radius: 6px;
 }
-.btn--nav-outline:hover { background: var(--blue); color: var(--white); }
+.btn--nav-outline:hover { background: var(--blue); color: var(--navy); }
 .btn--nav-ghost {
   background: transparent;
   color: var(--white);
@@ -135,8 +135,22 @@ a { text-decoration: none; color: inherit; }
 /* The text-link .active style (gold text + underline, pages.css) must not
    apply to nav buttons: on the gold .btn--nav it made the label invisible. */
 .nav__links a.btn.active { border-bottom-width: 2px; padding-bottom: 10px; }
-.nav__links a.btn--nav.active { color: var(--white); border-bottom-color: var(--blue); }
+.nav__links a.btn--nav.active { color: var(--navy); border-bottom-color: var(--blue); }
 .btn--full { width: 100%; }
+
+/* Gold buttons carry navy text in every state: white on gold was ~1.9:1
+   (fails WCAG AA); navy is ~9.6:1 on #F4B400 and ~6.5:1 on #D4920A.
+   .nav__links a sets a translucent white link color with higher
+   specificity, so the gold nav button needs its own override. */
+.nav__links a.btn--nav,
+.nav__links a.btn--nav:hover { color: var(--navy); }
+.btn--primary:active,
+.btn--nav:active { background: var(--blue-2); border-color: var(--blue-2); color: var(--navy); transform: translateY(0); box-shadow: none; }
+.btn:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; box-shadow: 0 0 0 6px var(--navy); }
+.btn:disabled,
+.btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn--primary:disabled,
+.btn--primary[aria-disabled="true"] { color: var(--navy); }
 
 /* ─── Section Shared ────────────────────────────────────────────── */
 .section { padding: 96px 0; }
@@ -565,7 +579,7 @@ a { text-decoration: none; color: inherit; }
   left: 50%;
   transform: translateX(-50%);
   background: var(--blue);
-  color: var(--white);
+  color: var(--navy);
   font-size: 12px;
   font-weight: 700;
   padding: 4px 14px;
@@ -775,7 +789,7 @@ a { text-decoration: none; color: inherit; }
 .pricing-card--featured ul li { color: var(--gray); border-bottom-color: var(--border); }
 .pricing-card ul li::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
 .pricing-card .btn { margin: 0 28px 28px; width: calc(100% - 56px); }
-.pricing-card--featured .btn--primary { background: var(--blue); color: var(--white); }
+.pricing-card--featured .btn--primary { background: var(--blue); color: var(--navy); }
 .pricing__note { font-size: 13px; color: var(--gray-2); text-align: center; }
 
 /* ─── CONTACT ───────────────────────────────────────────────────── */
