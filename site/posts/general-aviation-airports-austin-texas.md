@@ -91,7 +91,7 @@ Pay attention to Hill Country weather if you're going northwest of Austin, espec
 
 ## Taylor Regional Airport (2TE8)
 
-**Location:** Taylor, 35 miles northeast of Austin  
+**Location:** Taylor, about 28 miles northeast of downtown Austin in a straight line (roughly 35 miles by road)  
 **Tower:** No  
 **ILS/RNAV:** RNAV approach  
 **Elevation:** 561 ft MSL  
