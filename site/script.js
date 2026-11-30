@@ -33,6 +33,23 @@ if (trainingDropdown) {
   });
 }
 
+// Standard lead signal for ad platforms. The custom funnel events below
+// (contact_form_submitted, landing_page_lead_submitted, ...) stay as they
+// are for reporting continuity; this adds the names Google Ads/GA4
+// (generate_lead) and Meta Ads Manager (Lead) can optimize toward.
+// Fire only after a successful submit, never on click.
+function apexTrackLead(formId) {
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', { form_id: formId, page_path: window.location.pathname });
+    }
+    if (window.apexTrackStandard) window.apexTrackStandard('Lead', { content_name: formId });
+    else if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: formId });
+  } catch (e) {
+    console.error('apexTrackLead failed, continuing anyway', e);
+  }
+}
+
 async function submitToFormspree(form, successEl, onSuccess) {
   const btn = form.querySelector('[type="submit"]');
   const originalText = btn.textContent;
@@ -48,6 +65,7 @@ async function submitToFormspree(form, successEl, onSuccess) {
       form.style.display = 'none';
       successEl.classList.add('visible');
       if (typeof onSuccess === 'function') onSuccess();
+      apexTrackLead(form.id || 'form');
       // Track successful submissions, never just clicks or invalid forms.
       if ((form.id === 'waitlistForm' || form.id === 'taylorForm') && typeof window.gtag === 'function') {
         window.gtag('event', 'flight_training_interest_submitted', {
@@ -133,7 +151,10 @@ const waitlistSuccessMsg = document.getElementById('waitlistSuccessMsg');
 if (waitlistForm) {
   waitlistForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const checkedServices = [...waitlistForm.querySelectorAll('[name="services"]:checked')];
+    // Checkbox inputs (Taylor page) or a single <select name="services">
+    // (homepage); a selected <option> carries the same data-segment.
+    const checkedServices = [...waitlistForm.querySelectorAll('input[name="services"]:checked, select[name="services"] option:checked')]
+      .filter((el) => el.value);
     if (!checkedServices.length) {
       if (waitlistServiceError) waitlistServiceError.hidden = false;
       return;
@@ -222,13 +243,28 @@ document.querySelectorAll('.faq-item__question').forEach(btn => {
 // Exit-intent popup
 (function() {
   const STORAGE_KEY = 'apex_exit_popup_dismissed';
+  // Purchase pages (Private Instruction, Mock Oral, Checkride Prep) set
+  // window.APEX_EXIT_POPUP = false: a visitor scrolling back up to the
+  // booking button is not leaving, and a 2027 waitlist pitch there pulls
+  // buyers away from something they can book today.
+  if (window.APEX_EXIT_POPUP === false) return;
   if (sessionStorage.getItem(STORAGE_KEY)) return;
 
   // Pages can override the popup with window.APEX_EXIT_POPUP before script.js loads,
   // e.g. { mode: 'cta', eyebrow, heading, body, ctaText, ctaHref } to point the
-  // exit save at whatever that page is actually selling (live portal, free guide, etc.)
-  // instead of the default Austin-facility waitlist pitch.
-  const cfg = Object.assign({ mode: 'form' }, window.APEX_EXIT_POPUP || {});
+  // exit save at whatever that page is actually selling, or { mode: 'form' }
+  // for the Austin waitlist form. The default is the free DPE guide: it's
+  // available today and captures the email through the free account.
+  const pageCfg = window.APEX_EXIT_POPUP || {};
+  const mode = pageCfg.mode || 'cta';
+  const guideDefaults = mode === 'cta' ? {
+    eyebrow: 'Free — No Credit Card',
+    heading: 'Before you go — grab the free DPE guide.',
+    body: 'Get “10 Questions DPEs Love to Ask” plus your own training dashboard. Free forever.',
+    ctaText: 'Get the Free Guide',
+    ctaHref: 'portal-login.html?view=signup&dest=dpe-questions',
+  } : {};
+  const cfg = Object.assign({ mode }, guideDefaults, pageCfg);
 
   // Inject popup HTML
   const overlay = document.createElement('div');
@@ -238,6 +274,7 @@ document.querySelectorAll('.faq-item__question').forEach(btn => {
   const formModeHtml = `
       <form class="contact__form" id="exitPopupForm">
         <input type="hidden" name="_source" value="exit-intent-popup" />
+        <input type="hidden" name="sourceLabel" value="Website Waitlist (exit popup)" />
         <div class="form-row">
           <div class="form-group">
             <label for="epEmail">Email</label>
@@ -320,6 +357,9 @@ document.querySelectorAll('.faq-item__question').forEach(btn => {
         if (res.ok) {
           epForm.style.display = 'none';
           epSuccess.style.display = 'block';
+          // Previously Formspree-only: popup leads never reached the CRM.
+          captureWaitlistLead(epForm);
+          apexTrackLead('exitPopupForm');
           setTimeout(dismiss, 2800);
         } else {
           btn.disabled = false;
