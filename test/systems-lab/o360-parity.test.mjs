@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { createCycle } from '../../site/systems-lab/lib/o360-cycle.js';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
-const fx = JSON.parse(readFileSync(path('./fixtures/o360-engine-0.1.0.reference.json'), 'utf8'));
-const manifest = JSON.parse(readFileSync(path('../../site/systems-lab/packages/o360-engine/0.1.0/manifest.json'), 'utf8'));
+const fx = JSON.parse(readFileSync(path('./fixtures/o360-engine-0.1.1.reference.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(path('../../site/systems-lab/packages/o360-engine/0.1.1/manifest.json'), 'utf8'));
 const cycle = createCycle(manifest.model);
 const TOL = 1e-6;
 
 test('fixtures are the exact file the shipped manifest was built with', () => {
-  const sha = createHash('sha256').update(readFileSync(path('./fixtures/o360-engine-0.1.0.reference.json'))).digest('hex');
+  const sha = createHash('sha256').update(readFileSync(path('./fixtures/o360-engine-0.1.1.reference.json'))).digest('hex');
   assert.equal(sha, manifest.files['reference-fixtures.json'].sha256);
   assert.deepEqual(fx.constants, manifest.model);
 });
@@ -42,7 +42,10 @@ test(`every reference state matches APOS within ${TOL}`, () => {
 
 test('manifest carries the candidate label, pending items and approximations', () => {
   assert.equal(manifest.review.asset_label, 'CANDIDATE: not instructor-approved');
-  assert.deepEqual([...manifest.review.pending_verification].sort(), ['cylinder_numbering', 'firing_order', 'rotation']);
+  // Operator's-manual facts verified 2026-11-30; the lab stays CANDIDATE while any release gate is open.
+  assert.deepEqual(manifest.review.pending_verification, []);
+  assert.ok(manifest.review.open_gates.length > 0, 'a release-ready manifest needs a deliberate status change');
+  assert.ok(manifest.review.open_gates.includes('instructor_technical_review'));
   assert.ok(manifest.approximations.length >= 5);
   assert.match(manifest.engine.installed_in, /not assumed/);
 });

@@ -5,9 +5,9 @@
   "status": "candidate",
   "review": {
     "date": null,
-    "basis": "Draft for instructor technical review. Not approved. Page references in FAA handbooks to be confirmed; firing order, cylinder numbering and rotation viewpoint pending Lycoming Operator's Manual 60297-12."
+    "basis": "Draft for instructor technical review. Not approved. Page references in FAA handbooks to be confirmed. Firing order, cylinder numbering and rotation verified against Lycoming Operator's Manual 60297-12 (2026-11-30); TCDS E-286 Rev 21 comparison and instructor review outstanding."
   },
-  "package": "o360-engine/0.1.0",
+  "package": "o360-engine/0.1.1",
   "engine": "Lycoming O-360-A4M (educational model)",
   "title": "Inside the Engine: Lycoming O-360-A4M",
   "subtitle": "Watch one crankshaft turn twice while each cylinder draws in, squeezes, burns and pushes out its charge.",
@@ -92,7 +92,7 @@
         "actions": [{ "focus": 1 }, { "timing": "valves" }, { "crank": 712 }] },
       { "id": "g8", "title": "Four cylinders, one crankshaft",
         "body": "Play the whole engine slowly. Each cylinder is always in a different stroke, so a power stroke starts every half turn.",
-        "explain": "With firing order 1-3-2-4 (to be confirmed against the Lycoming operator's manual), power strokes are spaced 180 degrees apart.",
+        "explain": "With the O-360's firing order of 1-3-2-4, power strokes are spaced 180 degrees apart (Lycoming Operator's Manual 60297-12, Section 2).",
         "actions": [{ "view": "cutaway" }, { "focus": "all" }, { "timing": "simplified" }, { "speed": 0.25 }, { "pause": false }] }
     ]
   },

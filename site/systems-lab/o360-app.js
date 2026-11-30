@@ -3,7 +3,7 @@ import { createCycle, norm720 } from './lib/o360-cycle.js';
 import { createEngineView } from './lib/engine3d.js';
 import { createQuiz } from './lib/lesson.js';
 
-const PKG = '/systems-lab/packages/o360-engine/0.1.0';
+const PKG = '/systems-lab/packages/o360-engine/0.1.1';
 const LESSON_URL = '/systems-lab/content/o360-four-stroke-lesson.json';
 const LOGIN_URL = '/portal-login.html?dest=systems-lab-o360-engine';
 const BASE_DEG_PER_S = 90;                 // 1x = one 720-degree cycle in 8 s (deliberately slow, not engine rpm)
@@ -186,11 +186,19 @@ function fillText() {
   $('approx-list').replaceChildren(...manifest.approximations.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
   const conf = Object.entries(manifest.spec).filter(([, v]) => v.status === 'confirmed');
   const pend = Object.entries(manifest.spec).filter(([, v]) => v.status === 'pending');
+  const SPEC_LABELS = { type: 'Type', bore_in: 'Bore (in)', stroke_in: 'Stroke (in)', displacement_cuin: 'Displacement (cu in)',
+    compression_ratio: 'Compression ratio (:1)', rated_power: 'Rated power', spark_timing_btc_deg: 'Spark timing (degrees before top centre)',
+    ignition: 'Ignition', carburetor: 'Carburetor', dry_weight_lb: 'Dry weight (lb)', a4m_variant: 'The -A4M variant',
+    rotation: 'Crankshaft rotation', firing_order: 'Firing order', cylinder_numbering: 'Cylinder numbering' };
   const row = ([k, v]) => { const li = document.createElement('li'); li.innerHTML = `<strong></strong> <span></span> <em></em>`;
-    li.querySelector('strong').textContent = k.replaceAll('_', ' ') + ':'; li.querySelector('span').textContent = Array.isArray(v.value) ? v.value.join('-') : String(v.value);
+    li.querySelector('strong').textContent = (SPEC_LABELS[k] || k.replaceAll('_', ' ')) + ':'; li.querySelector('span').textContent = Array.isArray(v.value) ? v.value.join('-') : String(v.value);
     li.querySelector('em').textContent = `(${v.source})`; return li; };
   $('spec-confirmed').replaceChildren(...conf.map(row));
-  $('spec-pending').replaceChildren(...pend.map(row));
+  // When every engine fact is verified, show the release steps still open instead of an empty list.
+  const GATE_TEXT = { tcds_latest_compared: 'Comparison with the latest FAA type certificate data sheet (E-286 Revision 21).',
+    instructor_technical_review: 'Instructor technical review of the whole lab.' };
+  const gates = (manifest.review.open_gates || []).map((g) => { const li = document.createElement('li'); li.textContent = GATE_TEXT[g] || g; return li; });
+  $('spec-pending').replaceChildren(...(pend.length ? pend.map(row) : gates));
   $('guided-heading').textContent = lesson.guided.title;
   $('quiz-heading').textContent = lesson.quiz.title;
 }

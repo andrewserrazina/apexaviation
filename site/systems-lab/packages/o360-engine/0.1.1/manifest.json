@@ -1,16 +1,21 @@
 {
  "package": "apex.systems.o360-engine",
- "version": "0.1.0",
+ "version": "0.1.1",
  "schema": "apex.web-package/1",
  "title": "Inside the Engine: Lycoming O-360-A4M",
  "release": "prototype: four-stroke cycle only (no carburetor, no ignition system animation)",
  "review": {
   "status": "instructor technical review pending",
   "asset_label": "CANDIDATE: not instructor-approved",
-  "pending_verification": [
-   "rotation",
-   "firing_order",
-   "cylinder_numbering"
+  "pending_verification": [],
+  "release_gates": {
+   "operators_manual_verified": true,
+   "tcds_latest_compared": false,
+   "instructor_technical_review": false
+  },
+  "open_gates": [
+   "tcds_latest_compared",
+   "instructor_technical_review"
   ]
  },
  "engine": {
@@ -19,18 +24,18 @@
  },
  "source": {
   "repo": "andrewserrazina/APOS",
-  "commit": "2bfbb41771c3d676bd5dd25f7cc8ef8e494ec042",
+  "commit": "00b7d698c7284d43ac253a31b8d829a6a22bc246",
   "cycle_sha256": "a0d34015587b3808cf312e2c8c00bc15480b82acfe13aced573b56fa1c88765c",
-  "system_toml_sha256": "7ef6961e57f1ebe390dc6cf76a94d0ba6675df7be7e9d27b859e4a0d24cde52b"
+  "system_toml_sha256": "afa77240f2dc98f9b7fffbd45c9d51a9a7f86d8010fc2e995a3e32e27bc06c5f"
  },
  "sources": {
   "tcds": {
    "id": "FAA Type Certificate Data Sheet E-286, Revision 20 (August 10, 2009), Lycoming O-360 series",
-   "note": "Read from a copy attached to an NTSB docket. Revision 21 exists on the FAA DRS and should be compared before release."
+   "note": "Read from a copy attached to an NTSB docket (dated August 10, 2009). Revision 21 is the current FAA revision; it could not be retrieved automatically (FAA DRS API refuses non-browser clients) and MUST be compared with Rev 20 before release (release gate tcds_latest_compared)."
   },
   "operators_manual": {
    "id": "Lycoming Operator's Manual 60297-12, O-360/HO-360/IO-360/AIO-360/HIO-360/TIO-360 Series",
-   "note": "NOT yet read (download exceeds tool limits). Every 'pending' item below cites it."
+   "note": "Read 2026-11-30: 8th Edition, revised June 2007 (Section 1 and 2 pages revised March 2009), official lycoming.com copy. Used for validation only, not redistributed. Table 1 lists -A4M twice (Slick 4371/4370 and Slick 4051/4050); the TCDS (4051; 4050 or 4051) governs and magneto part numbers are not shown to students."
   }
  },
  "spec": {
@@ -91,8 +96,8 @@
   },
   "rotation": {
    "value": "clockwise, viewed from the rear (accessory end)",
-   "status": "pending",
-   "source": "Implied by TCDS Note 5 (LO-360 = counter-clockwise 'reverse' rotation); viewpoint to confirm in Operator's Manual 60297-12"
+   "status": "confirmed",
+   "source": "Operator's Manual 60297-12, Section 1 Description p.1-1 ('The direction of rotation of the crankshaft, viewed from the rear, is clockwise') and Section 2 O-360-A, -C, -F Series specifications ('Propeller driven rotation (viewed from rear): Clockwise')"
   },
   "firing_order": {
    "value": [
@@ -101,13 +106,13 @@
     2,
     4
    ],
-   "status": "pending",
-   "source": "Operator's Manual 60297-12 specifications table (search excerpt only; table not yet read)"
+   "status": "confirmed",
+   "source": "Operator's Manual 60297-12, Section 2 Specifications, O-360-A, -C, -F Series (FAA TC 286; covers -A4M), p.2-1: 'Firing order 1-3-2-4'"
   },
   "cylinder_numbering": {
    "value": "1 to 4 from front to rear; odd cylinders on the right, even on the left, viewed from the rear",
-   "status": "pending",
-   "source": "Operator's Manual 60297-12 (search excerpt only; not yet read)"
+   "status": "confirmed",
+   "source": "Operator's Manual 60297-12, Section 1 Description p.1-1: front = propeller end; left/right with the observer facing the rear of the engine (i.e. as installed); 'cylinders are numbered from front to rear, odd numbers on the right'"
   }
  },
  "model": {
@@ -161,7 +166,7 @@
     "rank": 1
    }
   },
-  "layout_status": "pending"
+  "layout_status": "confirmed"
  },
  "approximations": [
   "Stroke boundaries at exactly 0, 180, 360 and 540 degrees are a teaching simplification. Real valve events lead and lag the dead centres, shown separately as 'actual-style' valve timing.",

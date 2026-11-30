@@ -8,7 +8,7 @@ deployed, not in the portal menu. Builds on the unmerged Systems Lab v0.1 (PR #3
 ```
 APOS (authority)                                  apexaviation site/ (student experience)
 modules/systems/o360_engine/                      site/systems-lab/
-  system.toml   spec + sources + status   ──┐       packages/o360-engine/0.1.0/manifest.json  (copied, hashed)
+  system.toml   spec + sources + status   ──┐       packages/o360-engine/0.1.1/manifest.json  (copied, hashed)
   cycle.py      crank-angle → per-cylinder   │       lib/o360-cycle.js   browser port of cycle.py
                 stroke, valve lift, piston   │       lib/engine3d.js     three.js scene, procedural geometry
   web_export.py manifest + reference ────────┘       o360-app.js         transport, timeline, lesson, quiz
@@ -33,8 +33,8 @@ tests/test_o360_engine.py (17)                    test/systems-lab/o360-parity.t
 | FAA-H-8083-25C (PHAK) ch. 7 | lesson phase sources | Used |
 | FAA-H-8083-32B (AMT Powerplant) ch. 1 | valve timing explanation | Used |
 | Engine model + spec | APOS `systems/o360-four-stroke` @ `2bfbb41` | Committed, not pushed |
-| Web package 0.1.0 | `site/systems-lab/packages/o360-engine/0.1.0/` | Manifest only (geometry is procedural) |
-| Reference fixtures | `test/systems-lab/fixtures/o360-engine-0.1.0.reference.json` | Test-only, not shipped |
+| Web package 0.1.0 | `site/systems-lab/packages/o360-engine/0.1.1/` | Manifest only (geometry is procedural) |
+| Reference fixtures | `test/systems-lab/fixtures/o360-engine-0.1.1.reference.json` | Test-only, not shipped |
 
 Spec status (from the manifest): **confirmed** — type 4HO-A, bore 5.125 in, stroke 4.375 in, 361 cu in, 8.5:1,
 180 hp at 2,700 rpm, spark 25° BTC, Slick 4051/4050 magnetos, MA-4-5 carburetor, 261 lb dry, A4M = A4A except
