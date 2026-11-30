@@ -13,7 +13,9 @@ const cycle = createCycle(manifest.model);
 const TOL = 1e-6;
 
 test('fixtures are the exact file the shipped manifest was built with', () => {
-  const sha = createHash('sha256').update(readFileSync(path('./fixtures/o360-engine-0.1.1.reference.json'))).digest('hex');
+  // APOS writes LF; a Windows checkout (core.autocrlf) may hold CRLF. Hash the LF form so the check is checkout-independent.
+  const lf = readFileSync(path('./fixtures/o360-engine-0.1.1.reference.json'), 'utf8').replace(/\r\n/g, '\n');
+  const sha = createHash('sha256').update(lf, 'utf8').digest('hex');
   assert.equal(sha, manifest.files['reference-fixtures.json'].sha256);
   assert.deepEqual(fx.constants, manifest.model);
 });
