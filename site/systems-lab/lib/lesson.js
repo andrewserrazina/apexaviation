@@ -68,7 +68,7 @@ export function scoreQuiz(quiz, answers) {
   return { score, total: quiz.questions.length, passed: score >= quiz.pass_score, results };
 }
 
-export function createQuiz(root, quiz) {
+export function createQuiz(root, quiz, { onResult } = {}) {
   const answers = {};
   const form = h('form', { class: 'quiz', novalidate: true });
   quiz.questions.forEach((q, qi) => {
@@ -99,7 +99,10 @@ export function createQuiz(root, quiz) {
       fb.textContent = `${ok ? 'Correct.' : `Not quite. The answer is "${right}".`} ${q.feedback} (${q.source})`;
       form.querySelectorAll(`input[name="${q.id}"]`).forEach(i => { i.disabled = true; });
     }
-    result.textContent = `You scored ${r.score} of ${r.total}. ${r.passed ? 'Nice work. You can read a pitot-static failure from the instruments.' : 'Review the guided scenario and try again.'}`;
+    const passMsg = quiz.pass_message || 'Nice work. You can read a pitot-static failure from the instruments.';
+    const retryMsg = quiz.retry_message || 'Review the guided scenario and try again.';
+    result.textContent = `You scored ${r.score} of ${r.total}. ${r.passed ? passMsg : retryMsg}`;
+    if (typeof onResult === 'function') onResult(r);
     result.className = `quiz__result ${r.passed ? 'quiz__result--pass' : 'quiz__result--retry'}`;
     submit.hidden = true;
     retry.hidden = false;

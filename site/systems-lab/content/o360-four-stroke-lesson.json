@@ -1,0 +1,128 @@
+{
+  "schema": "apex.systems-lab-lesson/1",
+  "id": "o360-four-stroke",
+  "version": "0.1.0",
+  "status": "candidate",
+  "review": {
+    "date": null,
+    "basis": "Draft for instructor technical review. Not approved. Page references in FAA handbooks to be confirmed. Firing order, cylinder numbering and rotation verified against Lycoming Operator's Manual 60297-12 (2026-11-30); TCDS E-286 Rev 21 comparison and instructor review outstanding."
+  },
+  "package": "o360-engine/0.1.1",
+  "engine": "Lycoming O-360-A4M (educational model)",
+  "title": "Inside the Engine: Lycoming O-360-A4M",
+  "subtitle": "Watch one crankshaft turn twice while each cylinder draws in, squeezes, burns and pushes out its charge.",
+  "disclaimer": "Educational model only. Not a maintenance, overhaul or operating reference, and not a statement about any particular aircraft. Always use the current Lycoming publications and the aircraft's approved documents.",
+  "phases": {
+    "intake": {
+      "title": "Intake",
+      "short": "Piston moves away from the cylinder head. Fresh fuel-air mixture is drawn in.",
+      "explain": "The piston moves from top dead centre toward bottom dead centre. The intake valve is open, so the falling pressure in the cylinder draws in fuel-air mixture from the induction system.",
+      "source": "FAA-H-8083-25C (PHAK) ch. 7, Reciprocating Engines"
+    },
+    "compression": {
+      "title": "Compression",
+      "short": "Both valves are closed. The piston squeezes the mixture toward the head.",
+      "explain": "With the intake valve now closed, the piston moves back toward the head and compresses the mixture. On the O-360-A4M the compression ratio is 8.5:1: the cylinder volume with the piston at the bottom is 8.5 times the volume left when it is at the top. Near the end of this stroke, before top dead centre, the spark plugs fire.",
+      "source": "FAA-H-8083-25C (PHAK) ch. 7; FAA TCDS E-286 Rev 20 Note 9 (8.5:1)"
+    },
+    "power": {
+      "title": "Power",
+      "short": "The burning mixture expands and drives the piston toward the crankshaft.",
+      "explain": "The mixture was ignited just before top dead centre (25 degrees before top centre is the O-360-A4M ignition timing in the TCDS), so pressure builds as the piston passes the top. The expanding gas pushes the piston down and turns the crankshaft. This is the only stroke that produces power.",
+      "source": "FAA-H-8083-25C (PHAK) ch. 7; FAA TCDS E-286 Rev 20 p. 2 (timing 25 deg BTC)"
+    },
+    "exhaust": {
+      "title": "Exhaust",
+      "short": "The exhaust valve is open. The piston pushes the burned gas out.",
+      "explain": "The exhaust valve opens and the piston moves back toward the head, pushing the burned gas out through the exhaust port. Then the cycle starts again with intake.",
+      "source": "FAA-H-8083-25C (PHAK) ch. 7, Reciprocating Engines"
+    }
+  },
+  "timing_modes": {
+    "simplified": {
+      "title": "Simplified strokes",
+      "explain": "Each stroke is drawn as exactly half a revolution (180 degrees), beginning and ending at top or bottom dead centre. This is how the cycle is usually taught."
+    },
+    "valves": {
+      "title": "Valve events",
+      "explain": "Real valves open early (lead) and close late (lag) to use the momentum of the moving gas, so near the top of the exhaust stroke both valves are briefly open (overlap). The values here are representative teaching figures, not Lycoming O-360 camshaft data.",
+      "source": "FAA-H-8083-32B (AMT Powerplant Handbook) ch. 1, valve timing"
+    }
+  },
+  "components": {
+    "piston": "Piston: moves in and out of the cylinder. Gas pressure on its crown is what turns the crankshaft.",
+    "rod": "Connecting rod: links the piston to the crankshaft, turning in-and-out motion into rotation. (Rod length in this model is an educational proportion.)",
+    "crank": "Crankshaft: one shaft for all four cylinders. Each cylinder needs two full turns (720 degrees) for one complete cycle.",
+    "barrel": "Cylinder barrel: the bore the piston moves in. O-360: 5.125 in bore, 4.375 in stroke (FAA TCDS E-286).",
+    "head": "Cylinder head: holds the valves and two spark plugs. Valve positions in this model are schematic.",
+    "intake_valve": "Intake valve: lets fuel-air mixture in. Opens for the intake stroke.",
+    "exhaust_valve": "Exhaust valve: lets burned gas out. Opens for the exhaust stroke.",
+    "crankcase": "Crankcase: houses the crankshaft. In this layout the cylinders are horizontally opposed, two on each side."
+  },
+  "guided": {
+    "title": "Guided lesson: one cylinder, two revolutions",
+    "steps": [
+      { "id": "g1", "title": "Meet the engine",
+        "body": "Four cylinders, horizontally opposed, two on each side of one crankshaft. Drag to look around.",
+        "explain": "The O-360 is a 4HO engine: four cylinders, horizontally opposed, air cooled, direct drive (FAA TCDS E-286).",
+        "actions": [{ "view": "exterior" }, { "focus": "all" }, { "crank": 0 }, { "pause": true }] },
+      { "id": "g2", "title": "Look inside cylinder 1",
+        "body": "The cutaway makes the cylinder see-through. The piston is at top dead centre, ready to start intake.",
+        "explain": "Top dead centre (TDC) is the piston's position closest to the cylinder head.",
+        "actions": [{ "view": "cutaway" }, { "focus": 1 }, { "crank": 0 }, { "timing": "simplified" }] },
+      { "id": "g3", "title": "Intake",
+        "body": "Half a turn later the piston is near the bottom. The intake valve is open and the cylinder has filled.",
+        "explain": "Intake: 0 to 180 degrees of this cylinder's cycle in the simplified view.",
+        "actions": [{ "focus": 1 }, { "crank": 120 }] },
+      { "id": "g4", "title": "Compression and the spark",
+        "body": "Both valves are shut and the piston squeezes the mixture. Just before the top, the spark plugs fire.",
+        "explain": "Ignition happens 25 degrees before top centre on the O-360-A4M (FAA TCDS E-286), so the pressure peak arrives just after the top.",
+        "actions": [{ "focus": 1 }, { "crank": 335 }] },
+      { "id": "g5", "title": "Power",
+        "body": "The burning gas drives the piston back toward the crankshaft. This is the only stroke that does work on the crankshaft.",
+        "explain": "Power: 360 to 540 degrees. Notice that one cylinder needs two full turns of the crankshaft to make one power stroke.",
+        "actions": [{ "focus": 1 }, { "crank": 430 }] },
+      { "id": "g6", "title": "Exhaust",
+        "body": "The exhaust valve is open and the piston pushes the burned gas out. Then the cycle repeats.",
+        "explain": "Exhaust: 540 to 720 degrees, ending back at top dead centre.",
+        "actions": [{ "focus": 1 }, { "crank": 630 }] },
+      { "id": "g7", "title": "Real valve timing",
+        "body": "Switch to valve events. At the end of exhaust both valves are open at once: that is valve overlap.",
+        "explain": "Valves open early and close late to use the momentum of the gas. These angles are representative teaching values, not O-360 cam data.",
+        "actions": [{ "focus": 1 }, { "timing": "valves" }, { "crank": 712 }] },
+      { "id": "g8", "title": "Four cylinders, one crankshaft",
+        "body": "Play the whole engine slowly. Each cylinder is always in a different stroke, so a power stroke starts every half turn.",
+        "explain": "With the O-360's firing order of 1-3-2-4, power strokes are spaced 180 degrees apart (Lycoming Operator's Manual 60297-12, Section 2).",
+        "actions": [{ "view": "cutaway" }, { "focus": "all" }, { "timing": "simplified" }, { "speed": 0.25 }, { "pause": false }] }
+    ]
+  },
+  "quiz": {
+    "title": "Knowledge check",
+    "pass_score": 5,
+    "pass_message": "Nice work. You can walk through the four-stroke cycle.",
+    "retry_message": "Run the guided lesson again and watch one cylinder through two full turns.",
+    "questions": [
+      { "id": "q1", "prompt": "How much crankshaft rotation does one cylinder need to complete all four strokes?",
+        "choices": [{ "id": "a", "text": "One revolution (360 degrees)" }, { "id": "b", "text": "Two revolutions (720 degrees)" }, { "id": "c", "text": "Four revolutions" }],
+        "answer": "b", "feedback": "Each stroke is half a turn, and there are four of them.", "source": "PHAK ch. 7" },
+      { "id": "q2", "prompt": "In which stroke are both valves closed while the piston moves toward the cylinder head?",
+        "choices": [{ "id": "a", "text": "Intake" }, { "id": "b", "text": "Compression" }, { "id": "c", "text": "Exhaust" }],
+        "answer": "b", "feedback": "In exhaust the piston also moves toward the head, but the exhaust valve is open.", "source": "PHAK ch. 7" },
+      { "id": "q3", "prompt": "Which stroke does work on the crankshaft?",
+        "choices": [{ "id": "a", "text": "Intake" }, { "id": "b", "text": "Compression" }, { "id": "c", "text": "Power" }, { "id": "d", "text": "All four equally" }],
+        "answer": "c", "feedback": "The other three strokes are driven by the crankshaft's momentum and the other cylinders.", "source": "PHAK ch. 7" },
+      { "id": "q4", "prompt": "When does ignition occur on the O-360-A4M, according to its type certificate data sheet?",
+        "choices": [{ "id": "a", "text": "Exactly at top dead centre" }, { "id": "b", "text": "25 degrees before top centre" }, { "id": "c", "text": "25 degrees after top centre" }],
+        "answer": "b", "feedback": "Firing early gives the burning mixture time to build pressure as the piston passes the top.", "source": "FAA TCDS E-286 Rev 20, p. 2" },
+      { "id": "q5", "prompt": "With four cylinders firing evenly, how often does a power stroke begin?",
+        "choices": [{ "id": "a", "text": "Every 90 degrees" }, { "id": "b", "text": "Every 180 degrees" }, { "id": "c", "text": "Every 360 degrees" }],
+        "answer": "b", "feedback": "Four power strokes share 720 degrees: one every 180 degrees.", "source": "Derived from the four-stroke cycle (PHAK ch. 7)" },
+      { "id": "q6", "prompt": "Why are both valves briefly open near the top of the exhaust stroke?",
+        "choices": [{ "id": "a", "text": "It is a fault: a valve is sticking" }, { "id": "b", "text": "Valve overlap: early opening and late closing use the gas's momentum" }, { "id": "c", "text": "To let the spark plugs cool" }],
+        "answer": "b", "feedback": "Lead, lag and overlap are normal valve timing. The lab's exact angles are representative, not O-360 data.", "source": "FAA-H-8083-32B ch. 1" },
+      { "id": "q7", "prompt": "An 8.5:1 compression ratio means...",
+        "choices": [{ "id": "a", "text": "The cylinder volume at bottom dead centre is 8.5 times the volume at top dead centre" }, { "id": "b", "text": "The engine burns 8.5 parts air to 1 part fuel" }, { "id": "c", "text": "Cylinder pressure is 8.5 psi" }],
+        "answer": "a", "feedback": "Compression ratio is a volume ratio, not a mixture ratio or a pressure.", "source": "PHAK ch. 7; TCDS E-286 Note 9" }
+    ]
+  }
+}

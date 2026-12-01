@@ -1,0 +1,86 @@
+/* Systems Lab 002: Inside the Engine (O-360-A4M). Builds on systems-lab.css; brand navy/gold only. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.o360-candidate { margin: 10px 0 0; font-size: 13px; color: var(--gray); }
+.o360-chip { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 100px; margin-right: 6px; }
+
+.o360-stage { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 16px 0; }
+.o360-viewer { position: relative; background: #0b1627; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.o360-canvas { display: block; width: 100%; height: 58vh; min-height: 320px; max-height: 620px; touch-action: none; }
+.o360-viewer__tools { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.o360-viewer__tools .lab-btn { padding: 8px 12px; font-size: 13px; min-height: 40px; background: rgba(11, 31, 58, .82); }
+.o360-viewer__tools .lab-btn[aria-pressed="true"], .o360-timing .lab-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold-light); }
+
+.o360-side { min-width: 0; }
+.o360-transport { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 12px; }
+.o360-transport #btn-play { min-width: 96px; }
+.o360-speed { display: flex; flex-direction: column; font-size: 12px; font-weight: 600; color: #fff; gap: 4px; margin-left: auto; }
+.o360-hint { font-size: 12.5px; color: var(--gray); line-height: 1.5; margin: 6px 0 0; }
+
+.o360-phase { background: #0e1d33; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 14px 16px; margin: 4px 0 12px; }
+.o360-phase__who { margin: 0; font-size: 12px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.o360-phase__title { margin: 4px 0; font-size: 22px; color: #fff; }
+.o360-phase__title[data-phase="intake"] { color: #93c5fd; }
+.o360-phase__title[data-phase="compression"] { color: #a5b4fc; }
+.o360-phase__title[data-phase="power"] { color: #fdba74; }
+.o360-phase__title[data-phase="exhaust"] { color: #d1d5db; }
+.o360-phase__short { margin: 0 0 8px; color: #fff; font-size: 14px; line-height: 1.5; }
+.o360-phase__explain { margin: 8px 0 4px; color: var(--gray); font-size: 13.5px; line-height: 1.6; }
+.o360-source { margin: 0; font-size: 11.5px; color: var(--gray); font-style: italic; }
+.o360-facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 13px; color: var(--gray); }
+.o360-valve[data-open="true"] { color: #fff; }
+.o360-valve--in[data-open="true"]::before, .o360-valve--ex[data-open="true"]::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.o360-valve--in[data-open="true"]::before { background: #3b82f6; }
+.o360-valve--ex[data-open="true"]::before { background: #ef4444; }
+.o360-flag { margin: 8px 0 0; display: inline-block; font-size: 12px; font-weight: 700; color: var(--navy); background: #cbd5e1; padding: 3px 8px; border-radius: 6px; }
+.o360-flag--spark { background: #fdba74; }
+
+.o360-timing { display: flex; gap: 8px; margin: 4px 0 8px; flex-wrap: wrap; }
+.o360-timing .lab-btn { flex: 1; min-height: 44px; }
+.o360-timeline { width: 100%; height: 92px; display: block; background: #0b1627; border: 1px solid var(--border); border-radius: 8px; }
+.tl-phase { stroke: #0b1627; stroke-width: .3; }
+.tl-phase--intake { fill: #1d4ed8; } .tl-phase--compression { fill: #3730a3; } .tl-phase--power { fill: #c2410c; } .tl-phase--exhaust { fill: #4b5563; }
+.tl-label { fill: #fff; font-size: 3.4px; font-weight: 700; font-family: Montserrat, sans-serif; }
+.tl-valve--in { fill: #3b82f6; } .tl-valve--ex { fill: #ef4444; }
+.o360-timeline[data-timing="simplified"] .tl-valve { opacity: .35; }
+.o360-timeline[data-timing="valves"] .tl-phase { opacity: .45; }
+.tl-spark { stroke: #fdba74; stroke-width: .6; stroke-dasharray: 1 .6; }
+.tl-dc { stroke: rgba(255, 255, 255, .35); stroke-width: .25; }
+.tl-now { stroke: var(--gold); stroke-width: .9; }
+.o360-legend { font-size: 12px; color: var(--gray); margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.o360-key { display: inline-block; width: 14px; height: 6px; border-radius: 2px; margin-right: 4px; }
+.o360-key--in { background: #3b82f6; } .o360-key--ex { background: #ef4444; } .o360-key--spark { background: #fdba74; }
+
+.o360-all { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12.5px; }
+.o360-all th { color: var(--gray); font-weight: 600; text-align: left; padding: 4px 6px; }
+.o360-all td { color: #fff; padding: 6px; border-top: 1px solid var(--border); }
+.o360-all td[data-phase="power"] { color: #fdba74; font-weight: 700; }
+
+.o360-g-title { color: #fff; font-size: 18px; margin: 6px 0; }
+.o360-g-explain { color: var(--gray); font-size: 13.5px; line-height: 1.6; border-left: 3px solid var(--gold); padding-left: 10px; }
+.o360-g-nav { display: flex; gap: 10px; margin-top: 12px; }
+.o360-spec { color: var(--gray); font-size: 13.5px; line-height: 1.6; padding-left: 18px; }
+.o360-spec strong { color: #fff; text-transform: capitalize; }
+.o360-spec em { font-size: 12px; }
+.o360-spec--pending strong { color: #fdba74; }
+
+@media (min-width: 980px) {
+  .o360-stage { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); align-items: start; }
+  .o360-canvas { height: 640px; max-height: none; }
+  .o360-side { max-height: 640px; overflow-y: auto; padding-right: 4px; }
+}
+@media (max-width: 599px) {
+  /* Wide engine, narrow screen: a 4:3 canvas removes the empty band above and below it. */
+  .o360-canvas { height: auto; aspect-ratio: 4 / 3; min-height: 240px; }
+  /* View buttons above the canvas, not over it (they wrap to two rows here). */
+  .o360-viewer { display: flex; flex-direction: column; }
+  .o360-viewer__tools { position: static; order: -1; padding: 8px 8px 0; }
+  .o360-speed { margin-left: 0; width: 100%; }
+}
+@media (max-width: 979px) {
+  /* One column: show only what the selected tab uses. Engine tab: everything. Guided lesson: the engine
+     and the lesson. Knowledge check / Sources: the panel only. */
+  .lab-main[data-tab="t-guided"] .o360-side,
+  .lab-main[data-tab="t-check"] .o360-stage,
+  .lab-main[data-tab="t-about"] .o360-stage { display: none; }
+  .lab-main[data-tab="t-guided"] .o360-stage { margin-bottom: 8px; }
+}

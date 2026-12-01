@@ -1,0 +1,6676 @@
+{
+ "schema": "apex.o360-cycle-fixtures/1",
+ "generator": "modules/systems/o360_engine/web_export.py",
+ "constants": {
+  "bore_in": 5.125,
+  "stroke_in": 4.375,
+  "crank_radius_in": 2.1875,
+  "rod_length_in": 7.875,
+  "compression_ratio": 8.5,
+  "spark_btc_deg": 25.0,
+  "firing_order": [
+   1,
+   3,
+   2,
+   4
+  ],
+  "cycle_offsets": {
+   "1": 0,
+   "3": 180,
+   "2": 360,
+   "4": 540
+  },
+  "educational": {
+   "rod_to_crank_ratio": 3.6,
+   "intake_opens_btdc": 20,
+   "intake_closes_abdc": 50,
+   "exhaust_opens_bbdc": 50,
+   "exhaust_closes_atdc": 20
+  }
+ },
+ "valve_events": {
+  "intake": [
+   700.0,
+   230
+  ],
+  "exhaust": [
+   490,
+   20.0
+  ]
+ },
+ "firing_sequence": [
+  [
+   360.0,
+   1
+  ],
+  [
+   540.0,
+   3
+  ],
+  [
+   720.0,
+   2
+  ],
+  [
+   900.0,
+   4
+  ]
+ ],
+ "states": [
+  {
+   "crank_deg": 0.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 0.0,
+     "phase": "intake",
+     "piston_travel_in": 0.0,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.24869,
+     "exhaust_lift": 0.24869,
+     "overlap": true
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 360.0,
+     "phase": "power",
+     "piston_travel_in": 0.0,
+     "rod_angle_deg": -0.0,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 540.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.375,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.587785,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 180.0,
+     "phase": "compression",
+     "piston_travel_in": 4.375,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.587785,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 5.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 5.0,
+     "phase": "intake",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.309017,
+     "exhaust_lift": 0.187381,
+     "overlap": true
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 365.0,
+     "phase": "power",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 545.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.637424,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 185.0,
+     "phase": "compression",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.535827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 10.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 10.0,
+     "phase": "intake",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.368125,
+     "exhaust_lift": 0.125333,
+     "overlap": true
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 370.0,
+     "phase": "power",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 550.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.684547,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 190.0,
+     "phase": "compression",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.481754,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 15.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 15.0,
+     "phase": "intake",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.425779,
+     "exhaust_lift": 0.062791,
+     "overlap": true
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 375.0,
+     "phase": "power",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 555.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.728969,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 195.0,
+     "phase": "compression",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.425779,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 20.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 20.0,
+     "phase": "intake",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.481754,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 380.0,
+     "phase": "power",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 560.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.770513,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 200.0,
+     "phase": "compression",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.368125,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 25.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 25.0,
+     "phase": "intake",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.535827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 385.0,
+     "phase": "power",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 565.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.809017,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 205.0,
+     "phase": "compression",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.309017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 30.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 30.0,
+     "phase": "intake",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.587785,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 390.0,
+     "phase": "power",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 570.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.844328,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 210.0,
+     "phase": "compression",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.24869,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 35.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 35.0,
+     "phase": "intake",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.637424,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 395.0,
+     "phase": "power",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 575.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.876307,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 215.0,
+     "phase": "compression",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.187381,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 40.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 40.0,
+     "phase": "intake",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.684547,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 400.0,
+     "phase": "power",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 580.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.904827,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 220.0,
+     "phase": "compression",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.125333,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 45.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 45.0,
+     "phase": "intake",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.728969,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 405.0,
+     "phase": "power",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 585.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.929776,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 225.0,
+     "phase": "compression",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.062791,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 50.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 50.0,
+     "phase": "intake",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.770513,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 410.0,
+     "phase": "power",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 590.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.951057,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 230.0,
+     "phase": "compression",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 55.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 55.0,
+     "phase": "intake",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 415.0,
+     "phase": "power",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 595.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.968583,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 235.0,
+     "phase": "compression",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 60.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 60.0,
+     "phase": "intake",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.844328,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 420.0,
+     "phase": "power",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 600.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.982287,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 240.0,
+     "phase": "compression",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 65.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 65.0,
+     "phase": "intake",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.876307,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 425.0,
+     "phase": "power",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 605.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.992115,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 245.0,
+     "phase": "compression",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 70.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 70.0,
+     "phase": "intake",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.904827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 430.0,
+     "phase": "power",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 610.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.998027,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 250.0,
+     "phase": "compression",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 75.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 75.0,
+     "phase": "intake",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.929776,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 435.0,
+     "phase": "power",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 615.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 1.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 255.0,
+     "phase": "compression",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 80.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 80.0,
+     "phase": "intake",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.951057,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 440.0,
+     "phase": "power",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 620.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.998027,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 260.0,
+     "phase": "compression",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 85.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 85.0,
+     "phase": "intake",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.968583,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 445.0,
+     "phase": "power",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 625.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.992115,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 265.0,
+     "phase": "compression",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 90.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 90.0,
+     "phase": "intake",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": 16.12762,
+     "intake_lift": 0.982287,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 450.0,
+     "phase": "power",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": 16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 630.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": -16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.982287,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 270.0,
+     "phase": "compression",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": -16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 95.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 95.0,
+     "phase": "intake",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.992115,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 455.0,
+     "phase": "power",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 635.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.968583,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 275.0,
+     "phase": "compression",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 100.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 100.0,
+     "phase": "intake",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.998027,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 460.0,
+     "phase": "power",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 640.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.951057,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 280.0,
+     "phase": "compression",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 105.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 105.0,
+     "phase": "intake",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 1.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 465.0,
+     "phase": "power",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 645.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.929776,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 285.0,
+     "phase": "compression",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 110.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 110.0,
+     "phase": "intake",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.998027,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 470.0,
+     "phase": "power",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 650.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.904827,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 290.0,
+     "phase": "compression",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 115.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 115.0,
+     "phase": "intake",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.992115,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 475.0,
+     "phase": "power",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 655.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.876307,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 295.0,
+     "phase": "compression",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 120.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 120.0,
+     "phase": "intake",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.982287,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 480.0,
+     "phase": "power",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 660.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.844328,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 300.0,
+     "phase": "compression",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 125.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 125.0,
+     "phase": "intake",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.968583,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 485.0,
+     "phase": "power",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 665.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.809017,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 305.0,
+     "phase": "compression",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 130.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 130.0,
+     "phase": "intake",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.951057,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 490.0,
+     "phase": "power",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 670.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.770513,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 310.0,
+     "phase": "compression",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 135.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 135.0,
+     "phase": "intake",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.929776,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 495.0,
+     "phase": "power",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.062791,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 675.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.728969,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 315.0,
+     "phase": "compression",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 140.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 140.0,
+     "phase": "intake",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.904827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 500.0,
+     "phase": "power",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.125333,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 680.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.684547,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 320.0,
+     "phase": "compression",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 145.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 145.0,
+     "phase": "intake",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.876307,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 505.0,
+     "phase": "power",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.187381,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 685.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.637424,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 325.0,
+     "phase": "compression",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 150.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 150.0,
+     "phase": "intake",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.844328,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 510.0,
+     "phase": "power",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.24869,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 690.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.587785,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 330.0,
+     "phase": "compression",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 155.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 155.0,
+     "phase": "intake",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 515.0,
+     "phase": "power",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.309017,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 695.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 335.0,
+     "phase": "compression",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 160.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 160.0,
+     "phase": "intake",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.770513,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 520.0,
+     "phase": "power",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.368125,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 700.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.481754,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 340.0,
+     "phase": "compression",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 165.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 165.0,
+     "phase": "intake",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.728969,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 525.0,
+     "phase": "power",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.425779,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 705.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.062791,
+     "exhaust_lift": 0.425779,
+     "overlap": true
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 345.0,
+     "phase": "compression",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 170.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 170.0,
+     "phase": "intake",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.684547,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 530.0,
+     "phase": "power",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.481754,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 710.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.125333,
+     "exhaust_lift": 0.368125,
+     "overlap": true
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 350.0,
+     "phase": "compression",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 175.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 175.0,
+     "phase": "intake",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.637424,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 535.0,
+     "phase": "power",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 715.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.187381,
+     "exhaust_lift": 0.309017,
+     "overlap": true
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 355.0,
+     "phase": "compression",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 180.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 180.0,
+     "phase": "compression",
+     "piston_travel_in": 4.375,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.587785,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 540.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.375,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.587785,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 0.0,
+     "phase": "intake",
+     "piston_travel_in": 0.0,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.24869,
+     "exhaust_lift": 0.24869,
+     "overlap": true
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 360.0,
+     "phase": "power",
+     "piston_travel_in": 0.0,
+     "rod_angle_deg": -0.0,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 185.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 185.0,
+     "phase": "compression",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.535827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 545.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.637424,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 5.0,
+     "phase": "intake",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.309017,
+     "exhaust_lift": 0.187381,
+     "overlap": true
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 365.0,
+     "phase": "power",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 190.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 190.0,
+     "phase": "compression",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.481754,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 550.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.684547,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 10.0,
+     "phase": "intake",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.368125,
+     "exhaust_lift": 0.125333,
+     "overlap": true
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 370.0,
+     "phase": "power",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 195.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 195.0,
+     "phase": "compression",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.425779,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 555.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.728969,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 15.0,
+     "phase": "intake",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.425779,
+     "exhaust_lift": 0.062791,
+     "overlap": true
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 375.0,
+     "phase": "power",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 200.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 200.0,
+     "phase": "compression",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.368125,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 560.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.770513,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 20.0,
+     "phase": "intake",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.481754,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 380.0,
+     "phase": "power",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 205.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 205.0,
+     "phase": "compression",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.309017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 565.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.809017,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 25.0,
+     "phase": "intake",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.535827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 385.0,
+     "phase": "power",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 210.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 210.0,
+     "phase": "compression",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.24869,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 570.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.844328,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 30.0,
+     "phase": "intake",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.587785,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 390.0,
+     "phase": "power",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 215.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 215.0,
+     "phase": "compression",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.187381,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 575.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.876307,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 35.0,
+     "phase": "intake",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.637424,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 395.0,
+     "phase": "power",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 220.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 220.0,
+     "phase": "compression",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.125333,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 580.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.904827,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 40.0,
+     "phase": "intake",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.684547,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 400.0,
+     "phase": "power",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 225.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 225.0,
+     "phase": "compression",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.062791,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 585.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.929776,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 45.0,
+     "phase": "intake",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.728969,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 405.0,
+     "phase": "power",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 230.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 230.0,
+     "phase": "compression",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 590.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.951057,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 50.0,
+     "phase": "intake",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.770513,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 410.0,
+     "phase": "power",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 235.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 235.0,
+     "phase": "compression",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 595.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.968583,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 55.0,
+     "phase": "intake",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 415.0,
+     "phase": "power",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 240.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 240.0,
+     "phase": "compression",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 600.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.982287,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 60.0,
+     "phase": "intake",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.844328,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 420.0,
+     "phase": "power",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 245.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 245.0,
+     "phase": "compression",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 605.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.992115,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 65.0,
+     "phase": "intake",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.876307,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 425.0,
+     "phase": "power",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 250.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 250.0,
+     "phase": "compression",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 610.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.998027,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 70.0,
+     "phase": "intake",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.904827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 430.0,
+     "phase": "power",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 255.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 255.0,
+     "phase": "compression",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 615.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 1.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 75.0,
+     "phase": "intake",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.929776,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 435.0,
+     "phase": "power",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 260.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 260.0,
+     "phase": "compression",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 620.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.998027,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 80.0,
+     "phase": "intake",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.951057,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 440.0,
+     "phase": "power",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 265.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 265.0,
+     "phase": "compression",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 625.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.992115,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 85.0,
+     "phase": "intake",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.968583,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 445.0,
+     "phase": "power",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 270.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 270.0,
+     "phase": "compression",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": -16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 630.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": -16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.982287,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 90.0,
+     "phase": "intake",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": 16.12762,
+     "intake_lift": 0.982287,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 450.0,
+     "phase": "power",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": 16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 275.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 275.0,
+     "phase": "compression",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 635.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.968583,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 95.0,
+     "phase": "intake",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.992115,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 455.0,
+     "phase": "power",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 280.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 280.0,
+     "phase": "compression",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 640.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.951057,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 100.0,
+     "phase": "intake",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.998027,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 460.0,
+     "phase": "power",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 285.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 285.0,
+     "phase": "compression",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 645.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.929776,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 105.0,
+     "phase": "intake",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 1.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 465.0,
+     "phase": "power",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 290.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 290.0,
+     "phase": "compression",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 650.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.904827,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 110.0,
+     "phase": "intake",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.998027,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 470.0,
+     "phase": "power",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 295.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 295.0,
+     "phase": "compression",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 655.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.876307,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 115.0,
+     "phase": "intake",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.992115,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 475.0,
+     "phase": "power",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 300.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 300.0,
+     "phase": "compression",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 660.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.844328,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 120.0,
+     "phase": "intake",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.982287,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 480.0,
+     "phase": "power",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 305.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 305.0,
+     "phase": "compression",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 665.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.809017,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 125.0,
+     "phase": "intake",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.968583,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 485.0,
+     "phase": "power",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 310.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 310.0,
+     "phase": "compression",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 670.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.770513,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 130.0,
+     "phase": "intake",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.951057,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 490.0,
+     "phase": "power",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 315.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 315.0,
+     "phase": "compression",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 675.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.728969,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 135.0,
+     "phase": "intake",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.929776,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 495.0,
+     "phase": "power",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.062791,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 320.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 320.0,
+     "phase": "compression",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 680.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.684547,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 140.0,
+     "phase": "intake",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.904827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 500.0,
+     "phase": "power",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.125333,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 325.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 325.0,
+     "phase": "compression",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 685.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.637424,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 145.0,
+     "phase": "intake",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.876307,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 505.0,
+     "phase": "power",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.187381,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 330.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 330.0,
+     "phase": "compression",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 690.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.587785,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 150.0,
+     "phase": "intake",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.844328,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 510.0,
+     "phase": "power",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.24869,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 335.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 335.0,
+     "phase": "compression",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 695.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 155.0,
+     "phase": "intake",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 515.0,
+     "phase": "power",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.309017,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 340.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 340.0,
+     "phase": "compression",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 700.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.481754,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 160.0,
+     "phase": "intake",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.770513,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 520.0,
+     "phase": "power",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.368125,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 345.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 345.0,
+     "phase": "compression",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 705.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.062791,
+     "exhaust_lift": 0.425779,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 165.0,
+     "phase": "intake",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.728969,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 525.0,
+     "phase": "power",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.425779,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 350.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 350.0,
+     "phase": "compression",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 710.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.125333,
+     "exhaust_lift": 0.368125,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 170.0,
+     "phase": "intake",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.684547,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 530.0,
+     "phase": "power",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.481754,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 355.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 355.0,
+     "phase": "compression",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 715.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.187381,
+     "exhaust_lift": 0.309017,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 175.0,
+     "phase": "intake",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.637424,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 535.0,
+     "phase": "power",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 360.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 360.0,
+     "phase": "power",
+     "piston_travel_in": 0.0,
+     "rod_angle_deg": -0.0,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 0.0,
+     "phase": "intake",
+     "piston_travel_in": 0.0,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.24869,
+     "exhaust_lift": 0.24869,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 180.0,
+     "phase": "compression",
+     "piston_travel_in": 4.375,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.587785,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 540.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.375,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.587785,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 365.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 365.0,
+     "phase": "power",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 5.0,
+     "phase": "intake",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.309017,
+     "exhaust_lift": 0.187381,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 185.0,
+     "phase": "compression",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.535827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 545.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.637424,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 370.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 370.0,
+     "phase": "power",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 10.0,
+     "phase": "intake",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.368125,
+     "exhaust_lift": 0.125333,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 190.0,
+     "phase": "compression",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.481754,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 550.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.684547,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 375.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 375.0,
+     "phase": "power",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 15.0,
+     "phase": "intake",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.425779,
+     "exhaust_lift": 0.062791,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 195.0,
+     "phase": "compression",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.425779,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 555.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.728969,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 380.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 380.0,
+     "phase": "power",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 20.0,
+     "phase": "intake",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.481754,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 200.0,
+     "phase": "compression",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.368125,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 560.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.770513,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 385.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 385.0,
+     "phase": "power",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 25.0,
+     "phase": "intake",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.535827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 205.0,
+     "phase": "compression",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.309017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 565.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.809017,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 390.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 390.0,
+     "phase": "power",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 30.0,
+     "phase": "intake",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.587785,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 210.0,
+     "phase": "compression",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.24869,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 570.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.844328,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 395.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 395.0,
+     "phase": "power",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 35.0,
+     "phase": "intake",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.637424,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 215.0,
+     "phase": "compression",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.187381,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 575.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.876307,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 400.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 400.0,
+     "phase": "power",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 40.0,
+     "phase": "intake",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.684547,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 220.0,
+     "phase": "compression",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.125333,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 580.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.904827,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 405.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 405.0,
+     "phase": "power",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 45.0,
+     "phase": "intake",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.728969,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 225.0,
+     "phase": "compression",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.062791,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 585.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.929776,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 410.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 410.0,
+     "phase": "power",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 50.0,
+     "phase": "intake",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.770513,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 230.0,
+     "phase": "compression",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 590.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.951057,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 415.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 415.0,
+     "phase": "power",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 55.0,
+     "phase": "intake",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 235.0,
+     "phase": "compression",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 595.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.968583,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 420.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 420.0,
+     "phase": "power",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 60.0,
+     "phase": "intake",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.844328,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 240.0,
+     "phase": "compression",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 600.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.982287,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 425.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 425.0,
+     "phase": "power",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 65.0,
+     "phase": "intake",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.876307,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 245.0,
+     "phase": "compression",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 605.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.992115,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 430.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 430.0,
+     "phase": "power",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 70.0,
+     "phase": "intake",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.904827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 250.0,
+     "phase": "compression",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 610.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.998027,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 435.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 435.0,
+     "phase": "power",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 75.0,
+     "phase": "intake",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.929776,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 255.0,
+     "phase": "compression",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 615.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 1.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 440.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 440.0,
+     "phase": "power",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 80.0,
+     "phase": "intake",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.951057,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 260.0,
+     "phase": "compression",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 620.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.998027,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 445.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 445.0,
+     "phase": "power",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 85.0,
+     "phase": "intake",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.968583,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 265.0,
+     "phase": "compression",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 625.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.992115,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 450.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 450.0,
+     "phase": "power",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": 16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 90.0,
+     "phase": "intake",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": 16.12762,
+     "intake_lift": 0.982287,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 270.0,
+     "phase": "compression",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": -16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 630.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": -16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.982287,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 455.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 455.0,
+     "phase": "power",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 95.0,
+     "phase": "intake",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.992115,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 275.0,
+     "phase": "compression",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 635.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.968583,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 460.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 460.0,
+     "phase": "power",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 100.0,
+     "phase": "intake",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.998027,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 280.0,
+     "phase": "compression",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 640.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.951057,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 465.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 465.0,
+     "phase": "power",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 105.0,
+     "phase": "intake",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 1.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 285.0,
+     "phase": "compression",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 645.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.929776,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 470.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 470.0,
+     "phase": "power",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 110.0,
+     "phase": "intake",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.998027,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 290.0,
+     "phase": "compression",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 650.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.904827,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 475.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 475.0,
+     "phase": "power",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 115.0,
+     "phase": "intake",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.992115,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 295.0,
+     "phase": "compression",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 655.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.876307,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 480.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 480.0,
+     "phase": "power",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 120.0,
+     "phase": "intake",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.982287,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 300.0,
+     "phase": "compression",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 660.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.844328,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 485.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 485.0,
+     "phase": "power",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 125.0,
+     "phase": "intake",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.968583,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 305.0,
+     "phase": "compression",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 665.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.809017,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 490.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 490.0,
+     "phase": "power",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 130.0,
+     "phase": "intake",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.951057,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 310.0,
+     "phase": "compression",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 670.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.770513,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 495.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 495.0,
+     "phase": "power",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.062791,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 135.0,
+     "phase": "intake",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.929776,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 315.0,
+     "phase": "compression",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 675.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.728969,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 500.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 500.0,
+     "phase": "power",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.125333,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 140.0,
+     "phase": "intake",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.904827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 320.0,
+     "phase": "compression",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 680.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.684547,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 505.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 505.0,
+     "phase": "power",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.187381,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 145.0,
+     "phase": "intake",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.876307,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 325.0,
+     "phase": "compression",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 685.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.637424,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 510.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 510.0,
+     "phase": "power",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.24869,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 150.0,
+     "phase": "intake",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.844328,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 330.0,
+     "phase": "compression",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 690.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.587785,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 515.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 515.0,
+     "phase": "power",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.309017,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 155.0,
+     "phase": "intake",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 335.0,
+     "phase": "compression",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 695.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 520.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 520.0,
+     "phase": "power",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.368125,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 160.0,
+     "phase": "intake",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.770513,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 340.0,
+     "phase": "compression",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 700.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.481754,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 525.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 525.0,
+     "phase": "power",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.425779,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 165.0,
+     "phase": "intake",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.728969,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 345.0,
+     "phase": "compression",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 705.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.062791,
+     "exhaust_lift": 0.425779,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "crank_deg": 530.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 530.0,
+     "phase": "power",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.481754,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 170.0,
+     "phase": "intake",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.684547,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 350.0,
+     "phase": "compression",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 710.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.125333,
+     "exhaust_lift": 0.368125,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "crank_deg": 535.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 535.0,
+     "phase": "power",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 175.0,
+     "phase": "intake",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.637424,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 355.0,
+     "phase": "compression",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 715.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.187381,
+     "exhaust_lift": 0.309017,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "crank_deg": 540.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 540.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.375,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.587785,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 180.0,
+     "phase": "compression",
+     "piston_travel_in": 4.375,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.587785,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 360.0,
+     "phase": "power",
+     "piston_travel_in": 0.0,
+     "rod_angle_deg": -0.0,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 0.0,
+     "phase": "intake",
+     "piston_travel_in": 0.0,
+     "rod_angle_deg": 0.0,
+     "intake_lift": 0.24869,
+     "exhaust_lift": 0.24869,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "crank_deg": 545.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 545.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.637424,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 185.0,
+     "phase": "compression",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.535827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 365.0,
+     "phase": "power",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 5.0,
+     "phase": "intake",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.309017,
+     "exhaust_lift": 0.187381,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "crank_deg": 550.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 550.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.684547,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 190.0,
+     "phase": "compression",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.481754,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 370.0,
+     "phase": "power",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 10.0,
+     "phase": "intake",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.368125,
+     "exhaust_lift": 0.125333,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "crank_deg": 555.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 555.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.728969,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 195.0,
+     "phase": "compression",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.425779,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 375.0,
+     "phase": "power",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 15.0,
+     "phase": "intake",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.425779,
+     "exhaust_lift": 0.062791,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "crank_deg": 560.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 560.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.770513,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 200.0,
+     "phase": "compression",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.368125,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 380.0,
+     "phase": "power",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 20.0,
+     "phase": "intake",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.481754,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 565.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 565.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.809017,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 205.0,
+     "phase": "compression",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.309017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 385.0,
+     "phase": "power",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 25.0,
+     "phase": "intake",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.535827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 570.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 570.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.844328,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 210.0,
+     "phase": "compression",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.24869,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 390.0,
+     "phase": "power",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 30.0,
+     "phase": "intake",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.587785,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 575.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 575.0,
+     "phase": "exhaust",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.876307,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 215.0,
+     "phase": "compression",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.187381,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 395.0,
+     "phase": "power",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 35.0,
+     "phase": "intake",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.637424,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 580.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 580.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.904827,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 220.0,
+     "phase": "compression",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.125333,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 400.0,
+     "phase": "power",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 40.0,
+     "phase": "intake",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.684547,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 585.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 585.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.929776,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 225.0,
+     "phase": "compression",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.062791,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 405.0,
+     "phase": "power",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 45.0,
+     "phase": "intake",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.728969,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 590.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 590.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.951057,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 230.0,
+     "phase": "compression",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 410.0,
+     "phase": "power",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 50.0,
+     "phase": "intake",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.770513,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 595.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 595.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.968583,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 235.0,
+     "phase": "compression",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 415.0,
+     "phase": "power",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 55.0,
+     "phase": "intake",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 600.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 600.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.982287,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 240.0,
+     "phase": "compression",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 420.0,
+     "phase": "power",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 60.0,
+     "phase": "intake",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.844328,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 605.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 605.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.992115,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 245.0,
+     "phase": "compression",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 425.0,
+     "phase": "power",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 65.0,
+     "phase": "intake",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.876307,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 610.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 610.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.998027,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 250.0,
+     "phase": "compression",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 430.0,
+     "phase": "power",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 70.0,
+     "phase": "intake",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.904827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 615.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 615.0,
+     "phase": "exhaust",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 1.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 255.0,
+     "phase": "compression",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 435.0,
+     "phase": "power",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 75.0,
+     "phase": "intake",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.929776,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 620.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 620.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.998027,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 260.0,
+     "phase": "compression",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 440.0,
+     "phase": "power",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 80.0,
+     "phase": "intake",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.951057,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 625.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 625.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.992115,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 265.0,
+     "phase": "compression",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 445.0,
+     "phase": "power",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 85.0,
+     "phase": "intake",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.968583,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 630.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 630.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": -16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.982287,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 270.0,
+     "phase": "compression",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": -16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 450.0,
+     "phase": "power",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": 16.12762,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 90.0,
+     "phase": "intake",
+     "piston_travel_in": 2.497418,
+     "rod_angle_deg": 16.12762,
+     "intake_lift": 0.982287,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 635.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 635.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.968583,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 275.0,
+     "phase": "compression",
+     "piston_travel_in": 2.304363,
+     "rod_angle_deg": -16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 455.0,
+     "phase": "power",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 95.0,
+     "phase": "intake",
+     "piston_travel_in": 2.685669,
+     "rod_angle_deg": 16.064586,
+     "intake_lift": 0.992115,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 640.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 640.0,
+     "phase": "exhaust",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.951057,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 280.0,
+     "phase": "compression",
+     "piston_travel_in": 2.108032,
+     "rod_angle_deg": -15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 460.0,
+     "phase": "power",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 100.0,
+     "phase": "intake",
+     "piston_travel_in": 2.867743,
+     "rod_angle_deg": 15.876081,
+     "intake_lift": 0.998027,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 645.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 645.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.929776,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 285.0,
+     "phase": "compression",
+     "piston_travel_in": 1.910095,
+     "rod_angle_deg": -15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 465.0,
+     "phase": "power",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 105.0,
+     "phase": "intake",
+     "piston_travel_in": 3.042428,
+     "rod_angle_deg": 15.563889,
+     "intake_lift": 1.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 650.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 650.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.904827,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 290.0,
+     "phase": "compression",
+     "piston_travel_in": 1.712343,
+     "rod_angle_deg": -15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 470.0,
+     "phase": "power",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 110.0,
+     "phase": "intake",
+     "piston_travel_in": 3.208681,
+     "rod_angle_deg": 15.130934,
+     "intake_lift": 0.998027,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 655.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 655.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.876307,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 295.0,
+     "phase": "compression",
+     "piston_travel_in": 1.516663,
+     "rod_angle_deg": -14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 475.0,
+     "phase": "power",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 115.0,
+     "phase": "intake",
+     "piston_travel_in": 3.365618,
+     "rod_angle_deg": 14.58122,
+     "intake_lift": 0.992115,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 660.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 660.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.844328,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 300.0,
+     "phase": "compression",
+     "piston_travel_in": 1.32501,
+     "rod_angle_deg": -13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 480.0,
+     "phase": "power",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 120.0,
+     "phase": "intake",
+     "piston_travel_in": 3.51251,
+     "rod_angle_deg": 13.919749,
+     "intake_lift": 0.982287,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 665.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 665.0,
+     "phase": "exhaust",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.809017,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 305.0,
+     "phase": "compression",
+     "piston_travel_in": 1.139377,
+     "rod_angle_deg": -13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 485.0,
+     "phase": "power",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 125.0,
+     "phase": "intake",
+     "piston_travel_in": 3.648774,
+     "rod_angle_deg": 13.152416,
+     "intake_lift": 0.968583,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 670.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 670.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.770513,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 310.0,
+     "phase": "compression",
+     "piston_travel_in": 0.961756,
+     "rod_angle_deg": -12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 490.0,
+     "phase": "power",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 130.0,
+     "phase": "intake",
+     "piston_travel_in": 3.773952,
+     "rod_angle_deg": 12.285911,
+     "intake_lift": 0.951057,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 675.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 675.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.728969,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 315.0,
+     "phase": "compression",
+     "piston_travel_in": 0.794108,
+     "rod_angle_deg": -11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 495.0,
+     "phase": "power",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.062791,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 135.0,
+     "phase": "intake",
+     "piston_travel_in": 3.8877,
+     "rod_angle_deg": 11.327603,
+     "intake_lift": 0.929776,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 680.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 680.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.684547,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 320.0,
+     "phase": "compression",
+     "piston_travel_in": 0.638325,
+     "rod_angle_deg": -10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 500.0,
+     "phase": "power",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.125333,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 140.0,
+     "phase": "intake",
+     "piston_travel_in": 3.98977,
+     "rod_angle_deg": 10.285436,
+     "intake_lift": 0.904827,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 685.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 685.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.637424,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 325.0,
+     "phase": "compression",
+     "piston_travel_in": 0.496201,
+     "rod_angle_deg": -9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 505.0,
+     "phase": "power",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.187381,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 145.0,
+     "phase": "intake",
+     "piston_travel_in": 4.079991,
+     "rod_angle_deg": 9.167823,
+     "intake_lift": 0.876307,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 690.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 690.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.587785,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 330.0,
+     "phase": "compression",
+     "piston_travel_in": 0.369394,
+     "rod_angle_deg": -7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 510.0,
+     "phase": "power",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.24869,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 150.0,
+     "phase": "intake",
+     "piston_travel_in": 4.158255,
+     "rod_angle_deg": 7.983556,
+     "intake_lift": 0.844328,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 695.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 695.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 335.0,
+     "phase": "compression",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 515.0,
+     "phase": "power",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.309017,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 155.0,
+     "phase": "intake",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 700.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 700.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.481754,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 340.0,
+     "phase": "compression",
+     "piston_travel_in": 0.167543,
+     "rod_angle_deg": -5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 520.0,
+     "phase": "power",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.368125,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 160.0,
+     "phase": "intake",
+     "piston_travel_in": 4.278698,
+     "rod_angle_deg": 5.451642,
+     "intake_lift": 0.770513,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 705.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 705.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.062791,
+     "exhaust_lift": 0.425779,
+     "overlap": true
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 345.0,
+     "phase": "compression",
+     "piston_travel_in": 0.094916,
+     "rod_angle_deg": -4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 525.0,
+     "phase": "power",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.425779,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 165.0,
+     "phase": "intake",
+     "piston_travel_in": 4.320841,
+     "rod_angle_deg": 4.12279,
+     "intake_lift": 0.728969,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 710.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 710.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.125333,
+     "exhaust_lift": 0.368125,
+     "overlap": true
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 350.0,
+     "phase": "compression",
+     "piston_travel_in": 0.0424,
+     "rod_angle_deg": -2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 530.0,
+     "phase": "power",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.481754,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 170.0,
+     "phase": "intake",
+     "piston_travel_in": 4.350934,
+     "rod_angle_deg": 2.764769,
+     "intake_lift": 0.684547,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 715.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 715.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.187381,
+     "exhaust_lift": 0.309017,
+     "overlap": true
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 355.0,
+     "phase": "compression",
+     "piston_travel_in": 0.010632,
+     "rod_angle_deg": -1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 535.0,
+     "phase": "power",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 175.0,
+     "phase": "intake",
+     "piston_travel_in": 4.368984,
+     "rod_angle_deg": 1.387262,
+     "intake_lift": 0.637424,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 335.0,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 335.0,
+     "phase": "compression",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 695.0,
+     "phase": "exhaust",
+     "piston_travel_in": 0.259404,
+     "rod_angle_deg": -6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.535827,
+     "overlap": false
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 155.0,
+     "phase": "intake",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.809017,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 515.0,
+     "phase": "power",
+     "piston_travel_in": 4.224501,
+     "rod_angle_deg": 6.741724,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.309017,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 359.5,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 359.5,
+     "phase": "compression",
+     "piston_travel_in": 0.000106,
+     "rod_angle_deg": -0.138887,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 719.5,
+     "phase": "exhaust",
+     "piston_travel_in": 0.000106,
+     "rod_angle_deg": -0.138887,
+     "intake_lift": 0.242599,
+     "exhaust_lift": 0.254771,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 179.5,
+     "phase": "intake",
+     "piston_travel_in": 4.37494,
+     "rod_angle_deg": 0.138887,
+     "intake_lift": 0.592857,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 539.5,
+     "phase": "power",
+     "piston_travel_in": 4.37494,
+     "rod_angle_deg": 0.138887,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.58269,
+     "overlap": false
+    }
+   ]
+  },
+  {
+   "crank_deg": 360.5,
+   "cylinders": [
+    {
+     "cylinder": 1,
+     "local_deg": 360.5,
+     "phase": "power",
+     "piston_travel_in": 0.000106,
+     "rod_angle_deg": 0.138887,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 2,
+     "local_deg": 0.5,
+     "phase": "intake",
+     "piston_travel_in": 0.000106,
+     "rod_angle_deg": 0.138887,
+     "intake_lift": 0.254771,
+     "exhaust_lift": 0.242599,
+     "overlap": true
+    },
+    {
+     "cylinder": 3,
+     "local_deg": 180.5,
+     "phase": "compression",
+     "piston_travel_in": 4.37494,
+     "rod_angle_deg": -0.138887,
+     "intake_lift": 0.58269,
+     "exhaust_lift": 0.0,
+     "overlap": false
+    },
+    {
+     "cylinder": 4,
+     "local_deg": 540.5,
+     "phase": "exhaust",
+     "piston_travel_in": 4.37494,
+     "rod_angle_deg": -0.138887,
+     "intake_lift": 0.0,
+     "exhaust_lift": 0.592857,
+     "overlap": false
+    }
+   ]
+  }
+ ]
+}

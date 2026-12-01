@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Inside the Engine: O-360-A4M · Systems Lab | Apex Advantage</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Interactive Lycoming O-360-A4M four-stroke cycle lab for Apex Advantage members (prototype)." />
+  <link rel="icon" type="image/png" href="/apexfacivon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/portal.css?v=restore-8eca623" />
+  <link rel="stylesheet" href="/systems-lab/systems-lab.css?v=0.1.0" />
+  <link rel="stylesheet" href="/systems-lab/o360.css?v=0.1.1" />
+  <script type="importmap">
+    { "imports": { "three": "/systems-lab/vendor/three/three.module.min.js", "three/addons/": "/systems-lab/vendor/three/addons/" } }
+  </script>
+</head>
+<body class="lab-body">
+  <a class="lab-skip" href="#main">Skip to the lab</a>
+  <header class="portal-topbar">
+    <div class="portal-topbar__left">
+      <a href="/portal.html" class="portal-topbar__logo"><img src="/apex-logo-nav.png" alt="Apex Advantage portal" width="45" height="30" /></a>
+      <div class="portal-topbar__divider"></div>
+      <span class="portal-topbar__badge">Systems Lab</span>
+    </div>
+    <div class="portal-topbar__right">
+      <a href="/portal.html" class="portal-topbar__exit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to portal
+      </a>
+    </div>
+  </header>
+
+  <div id="lab-gate" class="lab-gate" role="status">Checking your sign-in…</div>
+
+  <main id="main" class="lab-main" hidden>
+    <section class="lab-hero">
+      <p class="lab-eyebrow">Systems Lab 002 · Lycoming O-360-A4M</p>
+      <h1 id="lab-title" class="lab-title">Inside the Engine</h1>
+      <p id="lab-subtitle" class="lab-subtitle"></p>
+      <p class="o360-candidate"><span class="o360-chip">Prototype</span> <span id="candidate"></span></p>
+      <p class="lab-disclaimer" id="lab-disclaimer"></p>
+    </section>
+
+    <div class="lab-tabs" role="tablist" aria-label="Systems Lab sections">
+      <button class="lab-tab" role="tab" id="t-engine" aria-controls="p-engine" aria-selected="true">Engine</button>
+      <button class="lab-tab" role="tab" id="t-guided" aria-controls="p-guided" aria-selected="false" tabindex="-1">Guided lesson</button>
+      <button class="lab-tab" role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">Knowledge check</button>
+      <button class="lab-tab" role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1">Sources &amp; limits</button>
+    </div>
+
+    <div class="o360-stage">
+      <div class="o360-viewer">
+        <canvas id="engine-canvas" class="o360-canvas" aria-label="3-D cutaway of a four-cylinder horizontally opposed engine. Drag to orbit, pinch or scroll to zoom, tap a part to select it."></canvas>
+        <div id="viewer-status" class="viewer__status" role="status">Building the engine…</div>
+        <div class="o360-viewer__tools" role="group" aria-label="View">
+          <button type="button" class="lab-btn lab-btn--ghost" data-view-mode="exterior" aria-pressed="false">Exterior</button>
+          <button type="button" class="lab-btn lab-btn--ghost" data-view-mode="cutaway" aria-pressed="true">Cutaway</button>
+          <button type="button" class="lab-btn lab-btn--ghost" data-camera="three_quarter">3/4</button>
+          <button type="button" class="lab-btn lab-btn--ghost" data-camera="rear">From rear</button>
+          <button type="button" class="lab-btn lab-btn--ghost" data-camera="top">Top</button>
+        </div>
+      </div>
+
+      <div class="o360-side">
+        <div class="o360-transport" role="group" aria-label="Crankshaft">
+          <button type="button" class="lab-btn lab-btn--ghost" id="btn-back" aria-label="Back 5 degrees">−5°</button>
+          <button type="button" class="lab-btn lab-btn--primary" id="btn-play" aria-pressed="false">Play</button>
+          <button type="button" class="lab-btn lab-btn--ghost" id="btn-fwd" aria-label="Forward 5 degrees">+5°</button>
+          <label class="o360-speed">Speed
+            <select id="speed" class="lab-select">
+              <option value="0.1">Very slow</option><option value="0.25" selected>Slow</option><option value="0.5">Medium</option><option value="1">Fast</option>
+            </select>
+          </label>
+        </div>
+        <div class="ctl">
+          <label for="crank">Crankshaft angle <output id="crank-out" for="crank">0°</output></label>
+          <input type="range" id="crank" min="0" max="719" step="1" value="0" />
+          <p class="o360-hint">One full cycle is two turns of the crankshaft (720°). The speed is slowed down for teaching; it is not engine rpm.</p>
+        </div>
+        <div class="ctl">
+          <label for="focus">Follow</label>
+          <select id="focus" class="lab-select">
+            <option value="1">Cylinder 1</option><option value="2">Cylinder 2</option><option value="3">Cylinder 3</option><option value="4">Cylinder 4</option><option value="all">All cylinders</option>
+          </select>
+        </div>
+
+        <section class="o360-phase" aria-labelledby="phase-title">
+          <p class="o360-phase__who"><span id="focus-name">Cylinder 1</span> · <span id="local-out"></span></p>
+          <h2 id="phase-title" class="o360-phase__title">Intake</h2>
+          <p id="phase-short" class="o360-phase__short"></p>
+          <ul class="o360-facts">
+            <li>Intake valve: <strong id="valve-in" class="o360-valve o360-valve--in"></strong></li>
+            <li>Exhaust valve: <strong id="valve-ex" class="o360-valve o360-valve--ex"></strong></li>
+            <li>Piston moving <strong id="piston-dir"></strong></li>
+          </ul>
+          <p id="overlap" class="o360-flag" hidden>Valve overlap: both valves open</p>
+          <p id="sparked" class="o360-flag o360-flag--spark" hidden>Spark fired 25° before top centre</p>
+          <p id="phase-explain" class="o360-phase__explain"></p>
+          <p id="phase-source" class="o360-source"></p>
+          <p id="phase-live" class="sr-only" aria-live="polite"></p>
+        </section>
+
+        <div class="o360-timing" role="group" aria-label="Timing view">
+          <button type="button" class="lab-btn lab-btn--ghost" data-timing="simplified" aria-pressed="true">Simplified strokes</button>
+          <button type="button" class="lab-btn lab-btn--ghost" data-timing="valves" aria-pressed="false">Valve events</button>
+        </div>
+        <svg id="timeline" class="o360-timeline" viewBox="0 -1 100 23" preserveAspectRatio="none" role="img" aria-label="One 720-degree cycle of the followed cylinder: four simplified strokes, representative valve-open windows, the spark at 25 degrees before top centre, and the current position."></svg>
+        <p class="o360-legend"><span class="o360-key o360-key--in"></span> intake valve open <span class="o360-key o360-key--ex"></span> exhaust valve open <span class="o360-key o360-key--spark"></span> spark</p>
+        <p id="timing-explain" class="o360-hint"></p>
+
+        <table class="o360-all" aria-label="Simplified stroke of each cylinder right now">
+          <thead><tr><th scope="col">Cyl 1</th><th scope="col">Cyl 2</th><th scope="col">Cyl 3</th><th scope="col">Cyl 4</th></tr></thead>
+          <tbody><tr><td id="all-1"></td><td id="all-2"></td><td id="all-3"></td><td id="all-4"></td></tr></tbody>
+        </table>
+
+        <div class="viewer__info" aria-live="polite">
+          <h2 id="part-title" class="viewer__info-title">Tap a part</h2>
+          <p id="part-desc" class="viewer__info-desc">Tap a piston, rod, valve or cylinder to learn what it does.</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="p-engine" class="lab-panel" role="tabpanel" aria-labelledby="t-engine" tabindex="0">
+      <p class="o360-hint">Use the controls beside the engine, or open the guided lesson.</p>
+      <button type="button" class="lab-btn lab-btn--primary" data-goto="t-guided">Start the guided lesson →</button>
+    </section>
+
+    <section id="p-guided" class="lab-panel" role="tabpanel" aria-labelledby="t-guided" tabindex="0" hidden>
+      <h2 id="guided-heading" class="lab-h2"></h2>
+      <p id="g-count" class="o360-hint"></p>
+      <h3 id="g-title" class="o360-g-title"></h3>
+      <p id="g-body"></p>
+      <p id="g-explain" class="o360-g-explain"></p>
+      <div class="o360-g-nav">
+        <button type="button" class="lab-btn lab-btn--ghost" id="g-prev">← Back</button>
+        <button type="button" class="lab-btn lab-btn--primary" id="g-next">Next step →</button>
+      </div>
+    </section>
+
+    <section id="p-check" class="lab-panel" role="tabpanel" aria-labelledby="t-check" tabindex="0" hidden>
+      <h2 id="quiz-heading" class="lab-h2"></h2>
+      <div id="quiz"></div>
+    </section>
+
+    <section id="p-about" class="lab-panel" role="tabpanel" aria-labelledby="t-about" tabindex="0" hidden>
+      <h2 class="lab-h2">Confirmed from FAA and Lycoming documents</h2>
+      <ul id="spec-confirmed" class="o360-spec"></ul>
+      <h2 class="lab-h2">Still to be verified</h2>
+      <ul id="spec-pending" class="o360-spec o360-spec--pending"></ul>
+      <h2 class="lab-h2">Educational approximations</h2>
+      <ul id="approx-list" class="o360-spec"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/portal-supabase.js?v=restore-8eca623"></script>
+  <script type="module" src="/systems-lab/o360-app.js?v=0.1.0"></script>
+</body>
+</html>
