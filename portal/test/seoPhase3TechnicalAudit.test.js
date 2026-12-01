@@ -101,6 +101,9 @@ describe('Phase 3: noindex is applied only to the known, legitimate set of pages
     'free-checkride-guide.html', 'landing.html', 'mobile-auth-redirect.html',
     'portal-login.html', 'portal-reset-password.html', 'portal-signup-success.html',
     'portal.html',
+    // PR #351 (owner-approved 2026-11-30): temporarily noindexed until its
+    // unique-content rewrite -- see docs/CITY_PAGES_CONTENT_FOLLOWUP.md.
+    'flight-training-elgin.html',
   ].sort()
 
   it('exactly this set of files carries a noindex directive', () => {
@@ -110,10 +113,10 @@ describe('Phase 3: noindex is applied only to the known, legitimate set of pages
     expect(actual).toEqual(expectedNoindexFiles)
   })
 
-  it('no flight-training-*.html city page is noindexed', () => {
+  it('no flight-training-*.html city page is noindexed except the deliberately, temporarily noindexed Elgin page', () => {
     const cityPages = allHtmlFiles.filter((f) => /^flight-training-.*\.html$/.test(f))
     const noindexed = cityPages.filter((f) => /name="robots"\s+content="noindex/.test(read(f)))
-    expect(noindexed).toEqual([])
+    expect(noindexed).toEqual(['flight-training-elgin.html'])
   })
 
   it('the nationwide consolidation page is not noindexed', () => {

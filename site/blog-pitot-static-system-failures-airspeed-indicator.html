@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When Your Airspeed Indicator Lies: Pitot-Static Failures | Apex Aviation</title>
+  <meta name="description" content="Why a blocked pitot tube can make airspeed fall to zero -- or rise during a climb -- and how student pilots can recognize pitot-static instrument failures." />
+  <meta property="og:title" content="When Your Airspeed Indicator Lies: Pitot-Static Failures | Apex Aviation" />
+  <meta property="og:description" content="Why a blocked pitot tube can make airspeed fall to zero -- or rise during a climb -- and how student pilots can recognize pitot-static instrument failures." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://apexaviationtx.com/blog-pitot-static-system-failures-airspeed-indicator" />
+  <meta property="og:site_name" content="Apex Aviation" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://apexaviationtx.com/blog-pitot-static-system-failures-airspeed-indicator" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "When Your Airspeed Indicator Lies: Understanding Pitot-Static Failures",
+    "datePublished": "2026-11-29",
+    "author": {
+      "@type": "Organization",
+      "name": "Apex Aviation"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Apex Aviation",
+      "url": "https://apexaviationtx.com"
+    },
+    "url": "https://apexaviationtx.com/blog-pitot-static-system-failures-airspeed-indicator",
+    "description": "Why a blocked pitot tube can make airspeed fall to zero -- or rise during a climb -- and how student pilots can recognize pitot-static instrument failures."
+  }
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFPBCF2GXE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JFPBCF2GXE');
+  </script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1049117198055794');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1049117198055794&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- Microsoft Clarity — replace x95g0qe0g6 with your Clarity Project ID -->
+  <script>
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window,document,'clarity','script','x95g0qe0g6');
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo">
+        <img src="apex-logo-nav.png" alt="Apex Aviation" width="60" height="40" style="display:block;width:auto" />
+    </a>
+    <nav class="nav__links">
+      <a href="programs">Services</a>
+        <div class="nav__dropdown" id="trainingDropdown">
+          <button class="nav__dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+            Training
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav__dropdown-menu">
+            <a href="private-pilot-training">Private Pilot</a>
+            <a href="instrument-rating-training">Instrument Rating</a>
+            <a href="commercial-pilot-training">Commercial Pilot</a>
+            <a href="apex-advantage">Apex Advantage</a>
+            <a href="apex-advantage-private-instruction">Private Instruction</a>
+          </div>
+        </div>
+      <a href="fleet">Our Aircraft</a>
+      <a href="about">About</a>
+      <a href="instructors">Team</a>
+      <a href="pricing">Pricing</a>
+      <a href="blog">Resources</a>
+      <a href="apex-advantage" class="btn btn--nav-outline">Apex Advantage</a>
+        <a href="portal-login.html" class="btn btn--nav-ghost">Login</a>
+        <a href="apex-advantage-private-instruction#book" class="btn btn--nav">Book a Session</a>
+    </nav>
+    <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="mobileMenu">
+    <a href="programs">Services</a>
+    <a href="private-pilot-training">Private Pilot Training</a>
+    <a href="instrument-rating-training">Instrument Rating</a>
+    <a href="commercial-pilot-training">Commercial Pilot</a>
+    <a href="fleet">Our Aircraft</a>
+    <a href="about">About</a>
+    <a href="instructors">Team</a>
+    <a href="pricing">Pricing</a>
+    <a href="blog">Resources</a>
+    <a href="portal-login.html">Login</a>
+      <a href="apex-advantage-private-instruction#book">Book a Session</a>
+  </div>
+</header>
+
+  <main id="main-content">
+
+<section class="page-hero page-hero--article">
+  <div class="container page-hero__content">
+    <p class="eyebrow">Flight Instruments &middot; 6 min read</p>
+    <h1>When Your Airspeed Indicator<br/><span>Lies.</span></h1>
+    <p class="page-hero__subhead">Understanding pitot-static failures turns a confusing instrument indication into something you can reason through — not memorize for a checkride.</p>
+  </div>
+</section>
+
+<article class="article-body">
+  <div class="article-container">
+
+    <p>Imagine you're climbing out after takeoff. The airplane feels normal, the engine sounds normal, and the nose is where you expect it to be. But your airspeed indicator tells a different story: the needle keeps climbing even though you haven't accelerated.</p>
+    <p>It's an unsettling sight, especially if you've been taught to use airspeed as one of your primary references during a climb. Yet it is entirely possible for an airspeed indicator to show an increasing speed while the airplane maintains the same actual airspeed.</p>
+    <p>The explanation is in the <strong>pitot-static system</strong>. Understanding that system turns a confusing instrument indication into something you can reason through rather than memorize for a checkride.</p>
+
+    <figure class="article-figure">
+      <img class="article-img" src="images/pitot-tube-cessna-172.jpg" alt="Pitot tube mounted beneath the wing of a Cessna 172 training airplane" loading="lazy" width="1800" height="1350" />
+      <figcaption>Photo: Cjp24, <a href="https://commons.wikimedia.org/wiki/File:Cessna_172_Skyhawk_II_-_Pitot_tube.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, unmodified. This Cessna 172 photograph illustrates a pitot tube; installations vary by aircraft.</figcaption>
+    </figure>
+
+    <h2>Three instruments, two pressure sources</h2>
+    <p>The pitot-static system supplies pressure information to three familiar instruments:</p>
+    <ul>
+      <li>The <strong>airspeed indicator (ASI)</strong> compares pitot (total) pressure with static pressure.</li>
+      <li>The <strong>altimeter</strong> uses static pressure to indicate pressure altitude relative to its selected barometric setting.</li>
+      <li>The <strong>vertical speed indicator (VSI)</strong> detects the rate of change of static pressure, with some inherent response lag.</li>
+    </ul>
+    <p>The key is understanding what each pressure source represents. The pitot opening faces the oncoming airflow and senses <em>total pressure</em>. The static source senses the surrounding atmospheric pressure. Their difference is related to dynamic pressure, which is how the airspeed indicator estimates speed through the air.</p>
+
+    <figure class="article-figure">
+      <img class="article-img article-img--diagram" src="images/faa-pitot-static-system-diagram.jpg" alt="FAA pitot-static system diagram showing pressure connections to the flight instruments" loading="lazy" width="438" height="281" />
+      <figcaption>Diagram: Federal Aviation Administration, <a href="https://commons.wikimedia.org/wiki/File:Faa_pitot_static_system.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>, U.S. public domain. Generic training illustration; always consult the specific aircraft's POH/AFM for its installation.</figcaption>
+    </figure>
+
+    <p>This gives you a useful diagnostic framework: <strong>a pitot-side problem primarily affects airspeed; a static-side problem can affect all three instruments.</strong> The exact behavior depends on which openings are blocked and which remain open.</p>
+
+    <h2>Failure 1: The pitot inlet is blocked, but the drain stays open</h2>
+    <p>Suppose the forward-facing pitot inlet is obstructed by an insect, dirt, or ice, but the system's drain opening remains clear. Air can no longer enter through the pitot inlet, and pressure in the pitot line can escape through the drain.</p>
+    <p>With the pitot-line pressure eventually approaching ambient static pressure, the ASI sees little or no difference between the two sources. <strong>The indicated airspeed drops toward zero</strong>, even though the airplane is still flying.</p>
+    <p>An important distinction: this behavior assumes a pitot system equipped with the relevant drain arrangement. Do not assume every aircraft uses identical hardware.</p>
+
+    <h2>Failure 2: Both the pitot inlet and drain are blocked</h2>
+    <p>Now consider a different failure. The pitot inlet <em>and</em> its drain become blocked, trapping pressure in the pitot line, while the static source remains unobstructed.</p>
+    <p>If the airplane stays at the same altitude, changes in actual airspeed may no longer be reflected normally on the ASI. But if the airplane climbs, something strange happens:</p>
+    <ol>
+      <li>The trapped pitot pressure stays approximately constant.</li>
+      <li>The surrounding static pressure decreases with altitude.</li>
+      <li>The difference between trapped pitot pressure and current static pressure increases.</li>
+      <li><strong>The airspeed indicator reads progressively higher, even if actual airspeed remains constant.</strong></li>
+    </ol>
+    <p>During a descent, the reverse occurs: outside static pressure increases, so the indication tends to fall.</p>
+    <p>That's why instructors sometimes say that a fully blocked pitot line can make the airspeed indicator behave <em>like an altimeter</em>. It isn't measuring altitude; its pressure difference is changing because altitude is changing.</p>
+
+    <h2>Failure 3: The static source becomes blocked</h2>
+    <p>A static blockage is more consequential because the altimeter, VSI and airspeed indicator all depend on static pressure.</p>
+    <p>In the simplified case of a completely blocked static source with an otherwise functional pitot line:</p>
+    <ul>
+      <li><strong>Altimeter:</strong> freezes near the altitude at which the blockage occurred.</li>
+      <li><strong>VSI:</strong> eventually settles toward zero, even if the airplane climbs or descends.</li>
+      <li><strong>Airspeed indicator:</strong> tends to read lower than it should above the blockage altitude and higher than it should below it, assuming the same actual airspeed.</li>
+    </ul>
+    <p>The VSI's word <em>eventually</em> matters. Even in normal flight, a conventional VSI does not respond instantaneously. A brief delay is not, by itself, evidence of a failed system.</p>
+    <p>Some aircraft provide an alternate static source, but the indications after selecting it may have errors because cabin pressure can differ from outside pressure. Follow the specific aircraft's POH/AFM procedure and limitations rather than relying on a generic rule.</p>
+
+    <h2>A checkride-style scenario</h2>
+    <div class="article-callout">
+      <p><strong>You're climbing at a constant calibrated airspeed. The altimeter and VSI indicate a climb, but the airspeed indicator steadily increases. What failure is consistent with those indications?</strong></p>
+      <p>A likely explanation is a blocked pitot inlet <em>and</em> blocked drain with the static system still working. The pitot pressure is trapped while static pressure falls as you climb, causing an apparent increase in indicated airspeed.</p>
+    </div>
+    <p>This is a <strong>diagnostic illustration, not proof of a particular failure in a real airplane</strong>. An actual abnormal indication requires cross-checking other available references and applying the aircraft's approved procedures.</p>
+    <p>The most useful oral-exam habit is to explain the pressure path, not just recite the answer.</p>
+
+    <h2>What should you do if the indications don't make sense?</h2>
+    <p>First, <strong>fly the airplane</strong>. Maintain control with the reliable attitude, power, configuration, and other available references appropriate to your aircraft and flight conditions. Recognize the disagreement, cross-check your instruments, and use the applicable POH/AFM abnormal or emergency checklist. If you cannot confidently maintain safe flight, seek ATC assistance and declare an emergency when appropriate.</p>
+    <p>Avoid chasing a suspect ASI needle with abrupt pitch or power changes. A failed indication does not necessarily mean the aircraft itself has changed speed, and an incorrect response can create a real flight-path problem.</p>
+    <p>Preflight matters, too. Verify that the pitot cover has been removed and inspect the relevant pressure openings for obstruction according to the aircraft checklist. Pitot heat, where installed, is another aircraft-specific system with procedures and limitations to understand before flight.</p>
+
+    <h2>Learn the system, not the answer key</h2>
+    <p>The pitot-static system is a great example of why memorization alone is a weak foundation for flying. Three instruments, two pressure sources, and a few possible blockages can produce very different indications.</p>
+    <p>Once you know which instrument uses which pressure source, the patterns become logical:</p>
+
+    <div class="article-table-wrap">
+      <table class="article-table">
+        <thead>
+          <tr><th>Condition</th><th>ASI</th><th>Altimeter</th><th>VSI</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pitot inlet blocked, drain open</td><td>Falls toward zero</td><td>Normal</td><td>Normal</td></tr>
+          <tr><td>Pitot inlet and drain blocked, static clear</td><td>Falsely rises in climb; falls in descent</td><td>Normal</td><td>Normal</td></tr>
+          <tr><td>Static source blocked, pitot clear</td><td>Low in climb; high in descent</td><td>Frozen</td><td>Settles toward zero</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="article-table-note"><em>These are idealized single-failure cases. Actual aircraft configurations and combined failures can behave differently.</em></p>
+
+    <p>Whether you're studying for the Private Pilot checkride or trying to become a more capable pilot, the goal is the same: <strong>understand what the instruments know, what they don't know, and why they might disagree.</strong></p>
+
+    <nav class="article-related" aria-label="Related pilot resources">
+      <h2>Continue learning</h2>
+      <ul>
+        <li><a href="blog-ipc-what-to-expect">What to Expect From an IPC in Austin</a></li>
+        <li><a href="blog-instrument-currency-vs-instrument-proficiency">Instrument Currency vs. Proficiency</a></li>
+        <li><a href="blog-private-pilot-checkride-readiness">7 Signs You're Ready for Your Private Pilot Checkride</a></li>
+      </ul>
+    </nav>
+
+    <p class="article-cta">Need help with a difficult systems topic or an upcoming checkride? Explore <a href="apex-advantage">Apex Aviation</a> for ground instruction and checkride preparation resources.</p>
+
+    <h2 class="article-references-heading">FAA references and further reading</h2>
+    <ul class="article-references">
+      <li><a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/phak/10_phak_ch8.pdf" target="_blank" rel="noopener">FAA Pilot's Handbook of Aeronautical Knowledge, Chapter 8: Flight Instruments</a>, especially <em>Pitot-Static Flight Instruments</em> and <em>Blockage of the Pitot-Static System</em>.</li>
+      <li><a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf" target="_blank" rel="noopener">FAA Instrument Flying Handbook (FAA-H-8083-15B)</a>, flight instrument system guidance.</li>
+    </ul>
+
+    <h2 class="article-references-heading">Image credits and licensing</h2>
+    <ol class="article-references">
+      <li><strong>Cessna 172 Skyhawk II &ndash; Pitot tube</strong> &mdash; Cjp24, <a href="https://commons.wikimedia.org/wiki/File:Cessna_172_Skyhawk_II_-_Pitot_tube.jpg" target="_blank" rel="noopener">Wikimedia Commons source</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a>. Original, unmodified image. Credit and license link must remain with the photo. If modified, indicate modifications; share-alike obligations apply to adaptations of the image.</li>
+      <li><strong>FAA pitot-static system diagram</strong> &mdash; Federal Aviation Administration, <a href="https://commons.wikimedia.org/wiki/File:Faa_pitot_static_system.JPG" target="_blank" rel="noopener">Wikimedia Commons source</a>, public domain in the United States as a U.S. federal government work. This diagram is a generic training illustration, not a type-specific schematic.</li>
+    </ol>
+
+    <p class="article-disclaimer"><em>Educational article only. Not a substitute for aircraft-specific POH/AFM guidance, approved checklists, or instruction from a qualified flight instructor.</em></p>
+
+  </div>
+</article>
+
+<div class="article-back">
+  <div class="container">
+    <a href="blog" class="article-back__link">← Back to all articles</a>
+  </div>
+</div>
+
+</main>
+
+  <footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="nav__logo">
+        <img src="apex-logo-nav.png" alt="Apex Aviation" width="60" height="40" style="display:block;width:auto" />
+      </a>
+      <p>Train Beyond the Checkride. Real aircraft training planned for the Austin area — targeting March 2027, subject to approvals.</p>
+      <div class="footer__social">
+        <a href="https://www.facebook.com/profile.php?id=61590455400224" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="https://www.instagram.com/apexaviationtx" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+        <a href="https://www.youtube.com/@apexaviationtx" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58a2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+        <a href="https://www.tiktok.com/@apexaviationtx" target="_blank" rel="noopener" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg></a>
+        <a href="https://www.linkedin.com/company/apex-aviation-tx" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__links">
+      <div>
+        <h4>Training</h4>
+        <a href="apex-advantage-private-instruction">Private Instruction</a>
+        <a href="programs#learning">Checkride Prep</a>
+        <a href="apex-advantage-private-instruction">Private Instruction Near You</a>
+          <a href="programs#recurrent">IPC &amp; Instrument</a>
+        <a href="programs#recurrent">Flight Reviews</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about">About Apex</a>
+          <a href="instructors">Our Instructors</a>
+        <a href="fleet">Our Aircraft</a>
+        <a href="service-areas">Service Areas</a>
+        <a href="flight-training-austin">Austin Flight Training</a>
+        <a href="about#founder">Andrew Serrazina</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@apexaviationtx.com">info@apexaviationtx.com</a>
+        <a href="apex-advantage-private-instruction#book">Book a Session</a>
+        <span style="color:var(--gray-2);font-size:14px">Austin, Texas</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <p>&copy; 2026 Apex Aviation Training Group LLC. All rights reserved. · <a href="privacy" style="color:var(--gray-2)">Privacy Policy</a></p>
+      <p>Train Beyond the Checkride. · Austin, Texas</p>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+
+<style>
+.page-hero--article {
+  padding: 100px 0 72px;
+  min-height: auto;
+}
+.page-hero--article .page-hero__subhead {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(255,255,255,0.75);
+  max-width: 600px;
+  margin: 20px 0 0;
+  line-height: 1.6;
+}
+.article-body {
+  padding: 72px 0;
+  background: #fff;
+}
+.article-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #2d3748;
+  font-family: 'Montserrat', sans-serif;
+}
+.article-container h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0B1F3A;
+  margin: 48px 0 16px;
+  letter-spacing: -0.01em;
+}
+.article-container h2:first-child {
+  margin-top: 0;
+}
+.article-container p {
+  margin: 0 0 22px;
+}
+.article-container ul,
+.article-container ol {
+  margin: 0 0 22px;
+  padding-left: 24px;
+}
+.article-container li {
+  margin-bottom: 8px;
+}
+.article-figure {
+  margin: 8px 0 32px;
+}
+.article-img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.article-img--diagram {
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
+  background: #f7f8fa;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.article-figure figcaption {
+  font-size: 13px;
+  color: #718096;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.article-figure figcaption a {
+  color: #718096;
+  text-decoration: underline;
+}
+.article-callout {
+  background: #f7f8fa;
+  border-left: 4px solid #0B1F3A;
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.article-callout p {
+  margin: 0 0 12px;
+}
+.article-callout p:last-child {
+  margin-bottom: 0;
+}
+.article-table-wrap {
+  overflow-x: auto;
+  margin: 8px 0 12px;
+}
+.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 480px;
+}
+.article-table th,
+.article-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e8ecf0;
+}
+.article-table th {
+  background: #0B1F3A;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.article-table tbody tr:nth-child(odd) {
+  background: #f7f8fa;
+}
+.article-table-note {
+  font-size: 14px;
+  color: #718096;
+  margin: 0 0 22px;
+}
+.article-references-heading {
+  font-size: 18px !important;
+}
+.article-references {
+  font-size: 15px;
+  color: #4a5568;
+}
+.article-references a {
+  color: #0B1F3A;
+  font-weight: 600;
+}
+.article-disclaimer {
+  font-size: 14px;
+  color: #718096;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e8ecf0;
+}
+.article-cta {
+  margin-top: 48px;
+  padding: 28px 32px;
+  background: #f7f8fa;
+  border-left: 4px solid #F4B400;
+  border-radius: 0 8px 8px 0;
+  font-size: 16px;
+  color: #0B1F3A;
+  font-weight: 600;
+}
+.article-cta a {
+  color: #0B1F3A; text-decoration: underline; text-decoration-color: #F4B400; text-decoration-thickness: 2px; text-underline-offset: 3px;
+  font-weight: 700;
+}
+.article-cta a:hover { text-decoration: underline; }
+.article-back {
+  padding: 24px 0 40px;
+  background: #fff;
+  border-top: 1px solid #e8ecf0;
+}
+.article-back__link {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0B1F3A;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.article-back__link:hover { color: #F4B400; }
+</style>
+
+</body>
+</html>

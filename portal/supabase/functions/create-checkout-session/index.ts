@@ -43,13 +43,15 @@
 //     session created in the brief window before this closed, up to
 //     Stripe's ~24h session expiry.
 //
-//   purpose: 'book-mock-oral'
-//     An already-signed-in member booking a $99 60-minute Mock Oral.
-//     Requires the caller's Supabase access token, same as
-//     unlock-checkride-prep -- a mock oral is a 1:1 session against an
-//     instructor's calendar, not a fixed class slot, so payment just
-//     creates a request row (handled in stripe-webhook) for admin to
-//     actually schedule a time with the student.
+//   purpose: 'book-mock-oral'  (RETIRED -- returns 410)
+//     The original $99 60-minute Mock Oral request queue. No site or app
+//     code calls it, and production has no checkout_session_attempts or
+//     mock_oral_requests rows for it (checked 2026-11-30), so it is closed
+//     here instead of left able to sell an unlisted $99 product.
+//     stripe-webhook's 'book-mock-oral' handler stays, matching how the
+//     retired ground-school purposes were closed. The current products
+//     are 'book-mock-oral-v2' / 'signup-and-book-mock-oral-v2', priced
+//     from mock_oral_products ($129 standard, $179 with recheck).
 //
 //   purpose: 'book-mock-oral-v2'
 //     Apex Advantage Mock Orals (the $129/2-hour ACS-based product,
@@ -199,7 +201,6 @@ const stripe = new Stripe(STRIPE_SECRET_KEY, {
   httpClient: Stripe.createFetchHttpClient(),
 })
 
-const MOCK_ORAL_PRICE_CENTS = 9900 // $99 per 60-minute mock oral
 const PRIVATE_INSTRUCTION_RATE_CENTS = 5500 // $55 per 1-hour Private Instruction slot (flat rate, all certificate levels)
 
 // Apex Advantage Membership pricing -- $19/mo or $190/yr (roughly two
@@ -685,54 +686,7 @@ serve(async (req) => {
     }
 
     if (purpose === 'book-mock-oral') {
-      const authHeader = req.headers.get('Authorization') || ''
-      const token = authHeader.replace('Bearer ', '').trim()
-      if (!token) return jsonError('Missing Authorization header', 401)
-
-      const { data: userData, error: userErr } = await supabase.auth.getUser(token)
-      if (userErr || !userData?.user) return jsonError('Invalid or expired session', 401)
-
-      const profileId = userData.user.id
-      const email = userData.user.email
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('full_name')
-        .eq('id', profileId)
-        .maybeSingle()
-
-      const session = await stripe.checkout.sessions.create({
-        mode: 'payment',
-        customer_email: email,
-        line_items: [{
-          price_data: {
-            currency: 'usd',
-            product_data: {
-              name: '60-Minute Mock Oral',
-              description: 'A live 1:1 mock oral exam session with an Apex Advantage instructor.',
-            },
-            unit_amount: MOCK_ORAL_PRICE_CENTS,
-          },
-          quantity: 1,
-        }],
-        metadata: {
-          purpose: 'book-mock-oral',
-          profile_id: profileId,
-          full_name: profile?.full_name || '',
-          email: email || '',
-        },
-        // session_id was missing here entirely until now -- with no
-        // Stripe session id on the success URL, the client had no way to
-        // dedupe this purchase's tracking on a refresh/bfcache restore,
-        // and no id to attach to the internal purchase_completed event
-        // for the marketing dashboard's revenue-by-product breakdown.
-        success_url: `${siteOrigin}/portal.html?mockoral=1&session_id={CHECKOUT_SESSION_ID}#mock-oral`,
-        cancel_url: `${siteOrigin}/portal.html#mock-oral`,
-      })
-      await logCheckoutAttempt(supabase, { stripeSessionId: session.id, purpose: 'book-mock-oral', email, profileId, amountCents: MOCK_ORAL_PRICE_CENTS, utm: body.utm, referrer: body.referrer, clickIds: body.click_ids })
-
-      return new Response(JSON.stringify({ url: session.url, amount: MOCK_ORAL_PRICE_CENTS }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
+      return jsonError('This Mock Oral option has been retired. Book a current Mock Oral at /apex-advantage-mock-oral.', 410)
     }
 
     if (purpose === 'ground-school-registration') {

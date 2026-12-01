@@ -130,7 +130,7 @@
     // are kept as-is for historical data continuity, not repurposed.
     'private_instruction_page_viewed', 'private_instruction_availability_viewed',
     'private_instruction_slot_selected', 'private_instruction_booking_started',
-    'private_instruction_booking_purchased', 'private_instruction_cta_click',
+    'private_instruction_booking_purchased', 'private_instruction_cta_click', 'private_instruction_time_requested', 'home_cta_click', 'austin_cta_click',
     // Checkride Binder Builder landing page (site/apex-advantage-
     // checkride-binder.html) -- a feature spotlight for the digital
     // binder bundled into Checkride Prep, not a separate product. Its
