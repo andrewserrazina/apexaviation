@@ -38,7 +38,8 @@ One vocabulary, used in code, analytics and UI copy:
 | **Demonstrated** | Server-scored answers recorded as `task_evidence` | Server functions only | **Yes — the only state that does** |
 
 UI rules: never call a Viewed/Reviewed/Self-check item "mastered" or "demonstrated"; readiness copy keeps saying
-it is based on answers. Scenarios: "Reviewed" becomes available only after "Reveal model answer" (see P2).
+it is based on answers. Scenarios: "Reviewed" becomes available only after "Reveal model answer" (P2). For
+scenarios, `portal_scenario_progress.viewed_count` is the reveal count: nothing else may increment it.
 
 ## 3. Persistent lab results (priority 6)
 
@@ -80,8 +81,8 @@ comment on table public.systems_lab_attempts is
 | Step | Scope | Depends on | Size |
 |---|---|---|---|
 | **P0** ✅ (this PR) | One evidence-based weak-area ranking for Weak Areas, Suggested strip, Your Week and Training Plan; links to lesson / scenarios / questions | — | done |
-| **P1** | States vocabulary in UI copy (Viewed / Reviewed / Self-check passed / Demonstrated); progress tracks label "reviewed" honestly | P0 | S |
-| **P2** | Scenarios: record reveal (`last_revealed_at`, additive column); "Mark as reviewed" enabled after reveal | P1 | S–M (migration) |
+| **P1** ✅ (draft PR, stacked on P0) | States vocabulary in UI copy; Progress page "How progress is counted" with demonstrated-task count; tracks say "marked" | P0 | done |
+| **P2** ✅ (same PR) | "Mark as reviewed" enabled only after the model answer is revealed. **No migration:** fixing a bug (scenario writes sent a non-existent `first_viewed_at` column and were rejected) makes `viewed_count > 0` a reliable "revealed" signal, since only the reveal toggle writes it | P1 | done |
 | **P3** | `systems_lab_attempts` migration + RLS; pitot and engine labs write attempts and the lab "viewed" marker | #349 merged; owner approval of the migration | M |
 | **P4** | **Guard tests** (land with P3): (a) the set of `record_task_evidence*` callers and `source_type` values is an allowlist with no lab entries; (b) `compute_readiness_snapshot()` never references `systems_lab_attempts`; (c) client `computeReadiness()` ignores `lab-*` ids | P3 | S |
 | **P5** | Portal: "Systems Labs" card showing last self-check per lab; "Systems Lab" link on the `aircraft-systems` weak-area row | P3, #354 merged | S–M |

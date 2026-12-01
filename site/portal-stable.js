@@ -2613,7 +2613,10 @@
     if (conf.table !== 'portal_lesson_progress') {
       viewCounts[id] = (viewCounts[id] || 0) + 1;
       patch.viewed_count = viewCounts[id];
-      if (!firstViewed[id]) { firstViewed[id] = now; patch.first_viewed_at = new Date(now).toISOString(); }
+      // Only portal_question_progress has first_viewed_at. portal_scenario_progress does not (checked
+      // against the production schema 2026-12-01); sending it made PostgREST reject the whole write, so
+      // scenario reveals were not being saved.
+      if (conf.table === 'portal_question_progress' && !firstViewed[id]) { firstViewed[id] = now; patch.first_viewed_at = new Date(now).toISOString(); }
     }
     upsertRow(conf.table, conf.idField, id, patch);
     bumpStudyDay(0);
@@ -3332,11 +3335,21 @@
     return Math.max(2, Math.round(words / 200));
   }
 
+  // A scenario's model answer has been revealed at least once. For scenarios, viewed_count is written
+  // ONLY by the "Reveal model answer" toggle (touchLastViewed(s.id) in renderScenarios() below; no other
+  // web, mobile or server code writes portal_scenario_progress.viewed_count), so viewed_count > 0 means
+  // "revealed". Keep it that way: anything else that wants to count scenario views needs its own column.
+  function scenarioRevealed(id) {
+    return (viewCounts[id] || 0) > 0;
+  }
+
   function renderScenarios() {
     scenarioGrid.innerHTML = '';
     SCENARIOS.forEach(function (s) {
       var isFav = !!favorites[s.id];
       var isStudied = !!studied[s.id];
+      var revealed = scenarioRevealed(s.id);
+      var canMark = isStudied || revealed;
       var mins = estimatedReviewMinutes(s);
       var lessonId = 'lesson-' + s.category;
       var lessonLabel = CATEGORY_META[s.category] ? CATEGORY_META[s.category].label : s.tag;
@@ -3369,12 +3382,19 @@
             '<h4>ACS Connection</h4><p>' + s.acs + '</p>' +
             '<div class="portal-scenario-detail__related" data-related-lesson>Review the related lesson: ' + lessonLabel + ' →</div>' +
           '</div>' +
-          '<label class="portal-studied-label"><input type="checkbox" data-studied="' + s.id + '" ' + (isStudied ? 'checked' : '') + ' /> Mark as reviewed</label>' +
+          '<label class="portal-studied-label' + (canMark ? '' : ' portal-studied-label--locked') + '"><input type="checkbox" data-studied="' + s.id + '" ' + (isStudied ? 'checked' : '') + (canMark ? '' : ' disabled') + ' /> Mark as reviewed</label>' +
+          '<p class="portal-scenario-card__reveal-hint" data-reveal-hint' + (canMark ? ' hidden' : '') + '>Reveal and compare with the model answer first.</p>' +
         '</div>';
       card.querySelector('.portal-scenario-card__toggle').addEventListener('click', function (e) {
         var expanded = card.classList.toggle('expanded');
         e.currentTarget.firstChild.textContent = expanded ? 'Hide model answer ' : 'Reveal model answer ';
-        if (expanded) touchLastViewed(s.id);
+        if (expanded) {
+          touchLastViewed(s.id);
+          var box = card.querySelector('[data-studied]');
+          box.disabled = false;
+          box.parentNode.classList.remove('portal-studied-label--locked');
+          card.querySelector('[data-reveal-hint]').hidden = true;
+        }
       });
       card.querySelector('[data-star]').addEventListener('click', function () {
         toggleFavorite(s.id);
@@ -3402,8 +3422,30 @@
 
   var progressTracksEl = document.getElementById('progressTracks');
 
+  // Learning states (docs/PROGRESS_INTEGRATION_PLAN.md section 2). Studied / Reviewed / Complete are
+  // self-marked; only answers recorded as task_evidence are "demonstrated" and feed readiness.
+  var LEARNING_STATE_COPY = {
+    marked: 'Marked by you: Studied, Reviewed and Complete show what you have checked off.',
+    demonstrated: 'Shown by your answers: practice answers are the evidence behind your readiness score.'
+  };
+
+  function demonstratedLine() {
+    var s = latestReadinessSnapshot;
+    if (!s || s.strong_task_count == null || !s.assessable_task_count) return '';
+    return 'Demonstrated so far: strong evidence on ' + s.strong_task_count + ' of ' + s.assessable_task_count + ' ACS tasks.';
+  }
+
   function renderProgress() {
     progressTracksEl.innerHTML = '';
+    var legend = document.createElement('div');
+    legend.className = 'portal-card portal-progress-legend';
+    var demo = demonstratedLine();
+    legend.innerHTML =
+      '<h3>How progress is counted</h3>' +
+      '<p>' + LEARNING_STATE_COPY.marked + '</p>' +
+      '<p>' + LEARNING_STATE_COPY.demonstrated + '</p>' +
+      (demo ? '<p class="portal-progress-legend__demo">' + demo + '</p>' : '');
+    progressTracksEl.appendChild(legend);
 
     var lessonsDone = LESSON_LIST.filter(function (id) { return lessonComplete[id]; }).length;
     var lessonPct = Math.round((lessonsDone / LESSON_LIST.length) * 100);
@@ -3415,7 +3457,7 @@
     var lessonCard = document.createElement('div');
     lessonCard.className = 'portal-card portal-track';
     lessonCard.innerHTML =
-      '<div class="portal-track__head"><h3>Private Pilot Checkride Prep — Lessons</h3><span class="portal-track__pct">' + lessonPct + '% complete</span></div>' +
+      '<div class="portal-track__head"><h3>Private Pilot Checkride Prep — Lessons</h3><span class="portal-track__pct">' + lessonPct + '% marked complete</span></div>' +
       '<div class="portal-progress-bar"><div class="portal-progress-bar__fill" style="width:' + lessonPct + '%"></div></div>' +
       '<div class="portal-checklist">' + LESSON_LIST.map(function (id) {
         var checked = !!lessonComplete[id];
@@ -3440,7 +3482,7 @@
     var qCard = document.createElement('div');
     qCard.className = 'portal-card portal-track';
     qCard.innerHTML =
-      '<div class="portal-track__head"><h3>DPE Question Bank</h3><span class="portal-track__pct">' + qStudied + ' / ' + DPE_DATA.length + ' studied</span></div>' +
+      '<div class="portal-track__head"><h3>DPE Question Bank</h3><span class="portal-track__pct">' + qStudied + ' / ' + DPE_DATA.length + ' marked studied</span></div>' +
       '<div class="portal-progress-bar"><div class="portal-progress-bar__fill" style="width:' + qPct + '%"></div></div>';
     progressTracksEl.appendChild(qCard);
 
@@ -3449,7 +3491,7 @@
     var sCard = document.createElement('div');
     sCard.className = 'portal-card portal-track';
     sCard.innerHTML =
-      '<div class="portal-track__head"><h3>Scenario Training Center</h3><span class="portal-track__pct">' + sReviewed + ' / ' + SCENARIOS.length + ' reviewed</span></div>' +
+      '<div class="portal-track__head"><h3>Scenario Training Center</h3><span class="portal-track__pct">' + sReviewed + ' / ' + SCENARIOS.length + ' marked reviewed</span></div>' +
       '<div class="portal-progress-bar"><div class="portal-progress-bar__fill" style="width:' + sPct + '%"></div></div>';
     progressTracksEl.appendChild(sCard);
 
@@ -3716,6 +3758,7 @@
     renderWeakAreas();
     renderDpeSuggestedStrip();
     renderWeeklyProgress();
+    if (progressTracksEl) renderProgress();
   }
 
   // Called once per dashboard load (initPortalData()) for unlocked

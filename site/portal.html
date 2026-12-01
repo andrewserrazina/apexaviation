@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="portal.css?v=20261130-weakareas" />
+  <link rel="stylesheet" href="portal.css?v=20261201-states" />
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFPBCF2GXE"></script>
   <script>
@@ -573,7 +573,7 @@
               <div>
                 <div class="portal-header__eyebrow" style="margin-bottom:6px">Apex Checkride Readiness</div>
                 <div id="readinessLabel" style="color:#fff;font-size:15px;font-weight:700;margin-bottom:6px">Just getting started</div>
-                <p id="readinessCaption" style="color:rgba(255,255,255,0.5);font-size:13px;line-height:1.6">Based on questions studied, scenarios reviewed, ACS coverage, streak consistency, and study time.</p>
+                <p id="readinessCaption" style="color:rgba(255,255,255,0.5);font-size:13px;line-height:1.6">An estimate from what you have marked studied and reviewed, your streak and study time, not from your answers.</p>
                 <span id="readinessEvidenceBadge" hidden style="display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(244,180,0,0.12);border:1px solid rgba(244,180,0,0.3);color:#F4B400;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em"></span>
                 <div><button type="button" class="btn btn--ghost" id="readinessDetailBtn" style="margin-top:10px;padding:7px 14px;font-size:12.5px">View Details</button></div>
               </div>
@@ -696,7 +696,7 @@
         <div class="portal-card portal-locked-widget" data-locked-widget data-widget="acs-coverage" style="margin-bottom:24px">
           <div class="portal-locked-widget__content">
             <div class="portal-header__eyebrow" style="margin-bottom:4px">ACS Coverage Map</div>
-            <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:16px">Areas of Operation and Tasks this question bank covers, mapped to the current FAA Private Pilot ACS (FAA-S-ACS-6C). Flight-maneuver areas are demonstrated with your instructor, not tested here.</p>
+            <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:16px">Areas of Operation and Tasks this question bank covers, mapped to the current FAA Private Pilot ACS (FAA-S-ACS-6C). Flight-maneuver areas are demonstrated with your instructor, not tested here. Percentages show questions you have marked studied, not knowledge demonstrated in your answers.</p>
             <div id="acsCoverageList"></div>
           </div>
           <div class="portal-locked-widget__overlay" data-unlock-trigger style="display:none">
@@ -2127,6 +2127,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="portal-supabase.js?v=restore-8eca623"></script>
   <script src="analytics-events.js"></script>
-  <script src="portal-stable.js?v=20261130-weakareas"></script>
+  <script src="portal-stable.js?v=20261201-states"></script>
 </body>
 </html>
