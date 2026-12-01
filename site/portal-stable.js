@@ -3178,11 +3178,15 @@
   function renderDpeSuggestedStrip() {
     var el = document.getElementById('dpeSuggestedStrip');
     if (!el) return;
-    var weakest = weakestCategory();
+    var evidenceWeakest = snapshotWeakestCategory();
+    var weakest = evidenceWeakest || weakestCategory();
     if (!weakest) { el.hidden = true; return; }
     el.hidden = false;
+    var why = evidenceWeakest
+      ? ' has the least evidence of readiness so far — practicing it moves your readiness score most.'
+      : ' is ' + Math.round(weakest.pct * 100) + '% complete — the fastest way to move your readiness score.';
     el.innerHTML =
-      '<span class="portal-suggested-strip__text">Suggested for you: <strong>' + weakest.label + '</strong> is ' + Math.round(weakest.pct * 100) + '% complete — the fastest way to move your readiness score.</span>' +
+      '<span class="portal-suggested-strip__text">Suggested for you: <strong>' + weakest.label + '</strong>' + why + '</span>' +
       '<span class="portal-suggested-strip__cta">Jump In →</span>';
     el.onclick = function () { goToCategory(weakest.cat); };
   }
@@ -3338,6 +3342,7 @@
       var lessonLabel = CATEGORY_META[s.category] ? CATEGORY_META[s.category].label : s.tag;
       var card = document.createElement('div');
       card.className = 'portal-card portal-scenario-card';
+      card.dataset.scenarioCat = s.category;
       card.innerHTML =
         '<div class="portal-scenario-card__header">' +
           '<div class="portal-scenario-card__header-left">' +
@@ -3706,6 +3711,11 @@
       evidenceEl.hidden = false;
       evidenceEl.textContent = GAUGE_EVIDENCE_LABELS[snapshot.evidence_level] || '';
     }
+    // Weak-area surfaces switch from the coverage fallback to evidence as
+    // soon as the authoritative snapshot is known.
+    renderWeakAreas();
+    renderDpeSuggestedStrip();
+    renderWeeklyProgress();
   }
 
   // Called once per dashboard load (initPortalData()) for unlocked
@@ -3987,21 +3997,55 @@
     setDpeCategory(cat);
   }
 
+  function goToScenarios(cat) {
+    showSection('scenarios');
+    setTimeout(function () {
+      var card = document.querySelector('.portal-scenario-card[data-scenario-cat="' + cat + '"]');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
   function renderWeakAreas() {
     var el = document.getElementById('weakAreasList');
-    var cats = Object.keys(CATEGORY_META).map(function (cat) {
-      return { cat: cat, label: CATEGORY_META[cat].label, pct: Math.round(categoryPct(cat) * 100) };
-    }).filter(function (c) { return c.pct < 100; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, 3);
+    if (!el) return;
+    var ranking = rankWeakAreas(latestReadinessSnapshot, coverageWeakAreaRows(), 3);
+    var byEvidence = ranking.basis === 'evidence';
 
-    if (!cats.length) {
-      el.innerHTML = '<p style="color:rgba(255,255,255,0.5);font-size:13px">All ACS areas complete. Outstanding work.</p>';
+    if (!ranking.areas.length) {
+      el.innerHTML = '<p style="color:rgba(255,255,255,0.5);font-size:13px">' +
+        (byEvidence ? 'Strong evidence in every assessed ACS area. Keep it fresh with review.' : 'All ACS areas complete. Outstanding work.') + '</p>';
       return;
     }
-    el.innerHTML = cats.map(function (c) {
-      return '<div class="portal-weakarea-item" data-cat="' + c.cat + '"><span class="name">' + c.label + '</span><span class="pct">' + c.pct + '%</span></div>';
-    }).join('');
+    var muted = 'color:rgba(255,255,255,0.45);font-size:11px';
+    el.innerHTML =
+      '<p style="' + muted + ';margin:0 0 8px">' + (byEvidence
+        ? 'Ranked by your answers — the same evidence as your readiness score.'
+        : 'Ranked by questions marked studied. Answer practice questions to rank by evidence.') + '</p>' +
+      ranking.areas.map(function (c) {
+        var value = byEvidence
+          ? (c.pct === null ? 'No evidence yet' : Math.round(c.pct * 100) + '%')
+          : Math.round(c.pct * 100) + '% studied';
+        var detail = byEvidence ? [c.pct === null ? '' : (EVIDENCE_SUFFICIENCY_LABELS[c.evidence] || ''), c.aiFlagged ? 'flagged in your last AI DPE session' : ''].filter(Boolean).join(' · ') : '';
+        var scenarioCount = SCENARIOS.filter(function (s) { return s.category === c.cat; }).length;
+        var links = [];
+        if (LESSON_LIST.indexOf('lesson-' + c.cat) !== -1) links.push('<button type="button" class="portal-weakarea-link" data-weak-lesson="' + c.cat + '">Lesson</button>');
+        if (scenarioCount) links.push('<button type="button" class="portal-weakarea-link" data-weak-scenarios="' + c.cat + '">Scenarios (' + scenarioCount + ')</button>');
+        links.push('<button type="button" class="portal-weakarea-link" data-weak-questions="' + c.cat + '">Questions</button>');
+        return '<div class="portal-weakarea-item portal-weakarea-item--linked" data-cat="' + c.cat + '"><span class="name">' + c.label + '</span><span class="pct">' + value + '</span>' +
+          (detail ? '<span class="portal-weakarea-detail">' + detail + '</span>' : '') +
+          '<span class="portal-weakarea-links">' + links.join('') + '</span></div>';
+      }).join('');
     el.querySelectorAll('[data-cat]').forEach(function (row) {
       row.addEventListener('click', function () { goToCategory(row.dataset.cat); });
+    });
+    el.querySelectorAll('[data-weak-lesson]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); goToLesson('lesson-' + b.dataset.weakLesson); });
+    });
+    el.querySelectorAll('[data-weak-scenarios]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); goToScenarios(b.dataset.weakScenarios); });
+    });
+    el.querySelectorAll('[data-weak-questions]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); goToCategory(b.dataset.weakQuestions); });
     });
 
     // Supplementary, not blended: the ACS categories above are 100%
@@ -8965,15 +9009,46 @@
   // is already "strong" (nothing evidence-based left to flag).
   var READINESS_SUFFICIENCY_RANK = { none: 0, limited: 1, developing: 2, strong: 3 };
   function snapshotWeakestCategory() {
-    if (!latestReadinessSnapshot) return null;
-    var cats = latestReadinessSnapshot.category_breakdown || [];
-    if (!cats.length) return null;
-    var weakest = cats.slice().sort(function (a, b) {
-      var rankDiff = (READINESS_SUFFICIENCY_RANK[a.evidence_level] || 0) - (READINESS_SUFFICIENCY_RANK[b.evidence_level] || 0);
-      return rankDiff !== 0 ? rankDiff : (a.score === null ? 0 : a.score) - (b.score === null ? 0 : b.score);
-    })[0];
-    if (weakest.evidence_level === 'strong') return null;
-    return { cat: weakest.category, label: weakest.label, pct: weakest.score === null ? 0 : weakest.score / 100 };
+    var ranking = rankWeakAreas(latestReadinessSnapshot, [], 1);
+    if (ranking.basis !== 'evidence' || !ranking.areas.length) return null;
+    var weakest = ranking.areas[0];
+    return { cat: weakest.cat, label: weakest.label, pct: weakest.pct === null ? 0 : weakest.pct };
+  }
+
+  // The ONE weak-area ranking every surface uses (dashboard Weak Areas,
+  // question bank "Suggested for you", Your Week, Training Plan via
+  // snapshotWeakestCategory()). Pure: no DOM, no globals except the
+  // READINESS_SUFFICIENCY_RANK constant. When the authoritative readiness
+  // snapshot has a category breakdown, areas are ranked by evidence
+  // (least-evidenced first, score as same-tier tiebreak -- the Sprint 3
+  // Part F rule) and "strong" categories are never called weak. Otherwise
+  // it falls back to coverage rows ({cat, label, pct} with pct = share
+  // marked studied), flagged as basis 'coverage' so the UI can say which
+  // signal it is showing.
+  function rankWeakAreas(snapshot, coverageRows, limit) {
+    var breakdown = snapshot && snapshot.category_breakdown;
+    if (breakdown && breakdown.length) {
+      var areas = breakdown.filter(function (c) { return c.evidence_level !== 'strong'; }).sort(function (a, b) {
+        var rankDiff = (READINESS_SUFFICIENCY_RANK[a.evidence_level] || 0) - (READINESS_SUFFICIENCY_RANK[b.evidence_level] || 0);
+        return rankDiff !== 0 ? rankDiff : (a.score == null ? 0 : a.score) - (b.score == null ? 0 : b.score);
+      }).slice(0, limit).map(function (c) {
+        return {
+          cat: c.category, label: c.label,
+          pct: c.score == null ? null : c.score / 100,
+          evidence: c.evidence_level || 'none',
+          aiFlagged: c.ai_dpe_reason_code === 'recent_ai_dpe_weak'
+        };
+      });
+      return { basis: 'evidence', areas: areas };
+    }
+    var rows = (coverageRows || []).filter(function (c) { return c.pct < 1; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, limit);
+    return { basis: 'coverage', areas: rows.map(function (c) { return { cat: c.cat, label: c.label, pct: c.pct, evidence: null, aiFlagged: false }; }) };
+  }
+
+  function coverageWeakAreaRows() {
+    return Object.keys(CATEGORY_META).map(function (cat) {
+      return { cat: cat, label: CATEGORY_META[cat].label, pct: categoryPct(cat) };
+    });
   }
 
   function truncate(text, max) {
@@ -9913,7 +9988,11 @@
     } else {
       var strongest = cats.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
       var weakest = cats.slice().sort(function (a, b) { return a.pct - b.pct; })[0];
-      topicLine.textContent = 'Strongest: ' + strongest.label + (weakest.pct < 1 ? ' · Focus next: ' + weakest.label : '');
+      // "Focus next" follows the same evidence ranking as Weak Areas when a
+      // readiness snapshot exists, so the two never name different areas.
+      var evidenceWeakest = snapshotWeakestCategory();
+      var focus = evidenceWeakest ? evidenceWeakest.label : (weakest.pct < 1 ? weakest.label : null);
+      topicLine.textContent = 'Most studied: ' + strongest.label + (focus ? ' · Focus next: ' + focus : '');
     }
   }
   var weeklyProgressStartBtn = document.getElementById('weeklyProgressStartBtn');
