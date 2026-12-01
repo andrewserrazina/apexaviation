@@ -1,0 +1,141 @@
+{
+ "schema": "apex.pitot-static-scenarios/1",
+ "titles": {
+  "normal": "NORMAL OPERATION",
+  "pitot_blocked_drain_open": "PITOT INLET BLOCKED, DRAIN OPEN",
+  "pitot_and_drain_blocked": "PITOT INLET AND DRAIN BLOCKED",
+  "static_blocked": "STATIC PORT BLOCKED"
+ },
+ "modes": {
+  "normal": {
+   "pitot_inlet": true,
+   "drain": true,
+   "static_port": true
+  },
+  "pitot_blocked_drain_open": {
+   "pitot_inlet": false,
+   "drain": true,
+   "static_port": true
+  },
+  "pitot_and_drain_blocked": {
+   "pitot_inlet": false,
+   "drain": false,
+   "static_port": true
+  },
+  "static_blocked": {
+   "pitot_inlet": true,
+   "drain": true,
+   "static_port": false
+  }
+ },
+ "scenarios": [
+  {
+   "id": "normal_climb",
+   "title": "NORMAL OPERATION",
+   "mode": "normal",
+   "failure_at": null,
+   "duration_s": 15.0,
+   "fps": 30,
+   "setting": 29.92,
+   "time_scale": 6.0,
+   "conditions": [
+    {
+     "t": 0.0,
+     "altitude_ft": 3000.0,
+     "kcas": 95.0,
+     "ease": "smooth"
+    },
+    {
+     "t": 3.0,
+     "altitude_ft": 3000.0,
+     "kcas": 95.0,
+     "ease": "smooth"
+    },
+    {
+     "t": 12.0,
+     "altitude_ft": 3630.0,
+     "kcas": 95.0,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "pitot_blocked_drain_open_level",
+   "title": "PITOT INLET BLOCKED, DRAIN OPEN",
+   "mode": "pitot_blocked_drain_open",
+   "failure_at": 3.0,
+   "duration_s": 15.0,
+   "fps": 30,
+   "setting": 29.92,
+   "time_scale": 2.0,
+   "conditions": [
+    {
+     "t": 0.0,
+     "altitude_ft": 3000.0,
+     "kcas": 95.0,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "pitot_and_drain_blocked_climb",
+   "title": "PITOT INLET AND DRAIN BLOCKED",
+   "mode": "pitot_and_drain_blocked",
+   "failure_at": 3.0,
+   "duration_s": 15.0,
+   "fps": 30,
+   "setting": 29.92,
+   "time_scale": 6.0,
+   "conditions": [
+    {
+     "t": 0.0,
+     "altitude_ft": 3000.0,
+     "kcas": 95.0,
+     "ease": "smooth"
+    },
+    {
+     "t": 4.0,
+     "altitude_ft": 3000.0,
+     "kcas": 95.0,
+     "ease": "smooth"
+    },
+    {
+     "t": 13.0,
+     "altitude_ft": 3630.0,
+     "kcas": 95.0,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "static_blocked_descent",
+   "title": "STATIC PORT BLOCKED",
+   "mode": "static_blocked",
+   "failure_at": 3.0,
+   "duration_s": 15.0,
+   "fps": 30,
+   "setting": 29.92,
+   "time_scale": 6.0,
+   "conditions": [
+    {
+     "t": 0.0,
+     "altitude_ft": 3000.0,
+     "kcas": 95.0,
+     "ease": "smooth"
+    },
+    {
+     "t": 4.0,
+     "altitude_ft": 3000.0,
+     "kcas": 95.0,
+     "ease": "smooth"
+    },
+    {
+     "t": 13.0,
+     "altitude_ft": 2370.0,
+     "kcas": 95.0,
+     "ease": "linear"
+    }
+   ]
+  }
+ ]
+}

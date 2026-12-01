@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pitot-Static System · Systems Lab | Apex Advantage</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Interactive PA-28-140 pitot-static systems lab for Apex Advantage members." />
+  <link rel="icon" type="image/png" href="/apexfacivon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/portal.css?v=restore-8eca623" />
+  <link rel="stylesheet" href="/systems-lab/systems-lab.css?v=0.1.0" />
+  <script type="importmap">
+    { "imports": { "three": "/systems-lab/vendor/three/three.module.min.js", "three/addons/": "/systems-lab/vendor/three/addons/" } }
+  </script>
+</head>
+<body class="lab-body">
+  <a class="lab-skip" href="#main">Skip to the lab</a>
+  <header class="portal-topbar">
+    <div class="portal-topbar__left">
+      <a href="/portal.html" class="portal-topbar__logo"><img src="/apex-logo-nav.png" alt="Apex Advantage portal" width="45" height="30" /></a>
+      <div class="portal-topbar__divider"></div>
+      <span class="portal-topbar__badge">Systems Lab</span>
+    </div>
+    <div class="portal-topbar__right">
+      <a href="/portal.html" class="portal-topbar__exit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to portal
+      </a>
+    </div>
+  </header>
+
+  <div id="lab-gate" class="lab-gate" role="status">Checking your sign-in…</div>
+
+  <main id="main" class="lab-main" hidden>
+    <section class="lab-hero">
+      <p class="lab-eyebrow">Systems Lab · PA-28-140</p>
+      <h1 id="lab-title" class="lab-title">Pitot-Static System</h1>
+      <p id="lab-subtitle" class="lab-subtitle"></p>
+      <p class="lab-disclaimer" id="lab-disclaimer"></p>
+    </section>
+
+    <div class="lab-tabs" role="tablist" aria-label="Systems Lab sections">
+      <button class="lab-tab" role="tab" id="t-aircraft" aria-controls="p-aircraft" aria-selected="true">Aircraft</button>
+      <button class="lab-tab" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1">Lab</button>
+      <button class="lab-tab" role="tab" id="t-guided" aria-controls="p-guided" aria-selected="false" tabindex="-1">Guided failure</button>
+      <button class="lab-tab" role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">Knowledge check</button>
+    </div>
+
+    <!-- Aircraft -->
+    <section id="p-aircraft" class="lab-panel" role="tabpanel" aria-labelledby="t-aircraft" tabindex="0">
+      <div class="viewer">
+        <div class="viewer__stage">
+          <canvas id="viewer-canvas" class="viewer__canvas" aria-label="3-D PA-28-140. Drag to orbit, pinch or scroll to zoom, tap a part to select it."></canvas>
+          <div id="viewer-status" class="viewer__status" role="status">Loading the aircraft…</div>
+        </div>
+        <div class="viewer__side">
+          <div class="viewer__tools" role="group" aria-label="Camera">
+            <button type="button" class="lab-btn lab-btn--primary" id="btn-find-pitot">Find the pitot mast</button>
+            <button type="button" class="lab-btn lab-btn--ghost" data-view="three_quarter">3/4 view</button>
+            <button type="button" class="lab-btn lab-btn--ghost" data-view="left">Left side</button>
+            <button type="button" class="lab-btn lab-btn--ghost" data-view="below_left">From below</button>
+          </div>
+          <div class="viewer__info" aria-live="polite">
+            <h2 id="info-title" class="viewer__info-title">Tap a part</h2>
+            <p id="info-desc" class="viewer__info-desc">Drag to orbit and pinch to zoom. Start with <strong>Find the pitot mast</strong>.</p>
+            <p id="info-note" class="viewer__info-note" hidden></p>
+          </div>
+          <label class="viewer__list-label" for="part-select">Or choose a part</label>
+          <select id="part-select" class="lab-select"><option value="">—</option></select>
+          <button type="button" class="lab-btn lab-btn--primary viewer__go" data-goto="t-lab">Open the system lab →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lab and Guided share the instrument stage -->
+    <div id="workspace" class="workspace" hidden>
+      <section class="stage-inst" aria-label="Instruments">
+        <div class="inst-row">
+          <figure class="inst"><div id="g-asi" class="inst__dial"></div><figcaption>Airspeed</figcaption></figure>
+          <figure class="inst"><div id="g-alt" class="inst__dial"></div><figcaption>Altimeter</figcaption></figure>
+          <figure class="inst"><div id="g-vsi" class="inst__dial"></div><figcaption>Vertical speed</figcaption></figure>
+        </div>
+        <table class="readout" aria-label="Actual flight condition compared with instrument indications">
+          <thead><tr><th scope="col"></th><th scope="col">Actual</th><th scope="col">Indicated</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Airspeed <span class="readout__sub">(calibrated)</span></th><td id="r-act-kt"></td><td id="r-ind-kt"></td></tr>
+            <tr><th scope="row">Altitude</th><td id="r-act-alt"></td><td id="r-ind-alt"></td></tr>
+            <tr><th scope="row">Vertical speed</th><td id="r-act-vs"></td><td id="r-ind-vs"></td></tr>
+          </tbody>
+        </table>
+        <p class="stage-state"><span id="state-pill" class="state-pill">Normal</span> <span id="state-short"></span> <span id="time-badge" class="time-badge"></span></p>
+      </section>
+
+      <section class="stage-diagram" aria-label="System diagram and pressures">
+        <div id="diagram"></div>
+        <div id="pbars" class="pbars"></div>
+        <p id="state-explain" class="stage-explain"></p>
+      </section>
+
+      <section id="p-lab" class="lab-panel panel-side" role="tabpanel" aria-labelledby="t-lab" tabindex="0" hidden>
+        <fieldset class="ctl-group">
+          <legend>System state</legend>
+          <div id="mode-options" class="mode-options"></div>
+        </fieldset>
+        <fieldset class="ctl-group">
+          <legend>Fly the airplane</legend>
+          <div class="ctl">
+            <label for="in-alt">Target altitude <output id="out-alt" for="in-alt"></output></label>
+            <input type="range" id="in-alt" min="1000" max="9000" step="100" value="3000" />
+            <div class="ctl__quick"><button type="button" class="lab-btn lab-btn--ghost" data-alt="-500">−500 ft</button><button type="button" class="lab-btn lab-btn--ghost" data-alt="500">+500 ft</button></div>
+          </div>
+          <div class="ctl">
+            <label for="in-rate">Climb / descent rate</label>
+            <select id="in-rate" class="lab-select">
+              <option value="300">300 fpm</option><option value="500">500 fpm</option><option value="700" selected>700 fpm</option><option value="1000">1,000 fpm</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label for="in-kt">Target airspeed <output id="out-kt" for="in-kt"></output></label>
+            <input type="range" id="in-kt" min="60" max="140" step="5" value="95" />
+          </div>
+          <div class="ctl">
+            <span class="ctl__label" id="speed-label">Time</span>
+            <div class="seg" role="radiogroup" aria-labelledby="speed-label">
+              <label><input type="radio" name="tscale" value="1" /> <span>Real time</span></label>
+              <label><input type="radio" name="tscale" value="4" checked /> <span>4× faster</span></label>
+            </div>
+          </div>
+          <button type="button" id="btn-reset" class="lab-btn lab-btn--ghost">Reset to 3,000 ft · 95 kt · normal</button>
+        </fieldset>
+      </section>
+
+      <section id="p-guided" class="lab-panel panel-side" role="tabpanel" aria-labelledby="t-guided" tabindex="0" hidden>
+        <h2 id="guide-heading" class="panel-h"></h2>
+        <div id="guide"></div>
+      </section>
+    </div>
+
+    <section id="p-check" class="lab-panel" role="tabpanel" aria-labelledby="t-check" tabindex="0" hidden>
+      <h2 id="quiz-heading" class="panel-h"></h2>
+      <div id="quiz"></div>
+    </section>
+
+    <footer class="lab-foot">
+      <details>
+        <summary>What's sourced and what's simplified</summary>
+        <div class="facts">
+          <div><h3>Sourced</h3><ul id="facts-sourced"></ul></div>
+          <div><h3>Educational simplifications</h3><ul id="facts-simplified"></ul></div>
+        </div>
+      </details>
+      <p id="lab-version" class="lab-version"></p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/portal-supabase.js?v=restore-8eca623"></script>
+  <script type="module" src="/systems-lab/app.js?v=0.1.0"></script>
+</body>
+</html>
