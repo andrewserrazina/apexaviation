@@ -2,6 +2,7 @@
 import { createCycle, norm720 } from './lib/o360-cycle.js';
 import { createEngineView } from './lib/engine3d.js';
 import { createQuiz } from './lib/lesson.js';
+import { recordLabAttempt, recordLabView } from './lib/progress.js';
 
 const PKG = '/systems-lab/packages/o360-engine/0.1.1';
 const LESSON_URL = '/systems-lab/content/o360-four-stroke-lesson.json';
@@ -214,13 +215,17 @@ async function boot() {
   fillText();
   view = createEngineView($('engine-canvas'), { manifest, cycle, onSelect, reducedMotion });
   buildTimeline(); wire(); buildGuide();
-  createQuiz($('quiz'), lesson.quiz, { onResult: (r) => window.apexTrack?.('systems_lab_quiz_completed', { lab: 'o360-four-stroke', score: r.score, total: r.total, passed: r.passed }) });
+  createQuiz($('quiz'), lesson.quiz, { onResult: (r) => {
+    window.apexTrack?.('systems_lab_quiz_completed', { lab: 'o360-four-stroke', lab_version: manifest.version, score: r.score, total: r.total, passed: r.passed });
+    recordLabAttempt('o360-four-stroke', manifest.version, r);   // self-check only, never ACS evidence
+  } });
   setTiming('simplified');
   runActions([{ view: 'cutaway' }, { focus: 1 }, { crank: 0 }]);
   $('viewer-status').hidden = true;
   setPlaying(!reducedMotion);
   requestAnimationFrame(loop);
   window.apexTrack?.('systems_lab_opened', { lab: 'o360-four-stroke', version: manifest.version });
+  recordLabView('o360-four-stroke');
 }
 
 boot().catch((e) => { console.error(e); $('lab-gate').textContent = 'The lab could not load. Please refresh, or return to the portal.'; });

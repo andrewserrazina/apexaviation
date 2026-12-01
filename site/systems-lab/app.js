@@ -5,6 +5,7 @@ import { LiveFlight, MODES } from './lib/pitot-static-sim.js';
 import { createAsi, createAltimeter, createVsi } from './lib/instruments.js';
 import { createDiagram, createPressureBars } from './lib/diagram.js';
 import { createGuide, createQuiz } from './lib/lesson.js';
+import { recordLabAttempt, recordLabView } from './lib/progress.js';
 
 const PKG = '/systems-lab/packages/pitot-static/0.1.0';
 const LESSON_URL = '/systems-lab/content/pitot-static-lesson.json';
@@ -207,7 +208,11 @@ async function boot() {
 
   ui.guide = createGuide($('guide'), lesson.guided, { runActions, setFocus: (keys) => { focus = keys; } });
   $('guide').addEventListener('guide-done', () => selectTab('t-check', { focusTab: true }));
-  createQuiz($('quiz'), lesson.quiz);
+  createQuiz($('quiz'), lesson.quiz, { onResult: (r) => {
+    window.apexTrack?.('systems_lab_quiz_completed', { lab: 'pitot-static', lab_version: manifest.version, score: r.score, total: r.total, passed: r.passed });
+    recordLabAttempt('pitot-static', manifest.version, r);   // self-check only, never ACS evidence
+  } });
+  recordLabView('pitot-static');
 
   $('btn-find-pitot').addEventListener('click', () => { startViewer(); ui.viewer?.ready && ui.viewer.focusComponent('PITOT_MAST_L'); });
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => ui.viewer?.setView(b.dataset.view)));
