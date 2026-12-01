@@ -69,6 +69,18 @@
   .o360-side { max-height: 640px; overflow-y: auto; padding-right: 4px; }
 }
 @media (max-width: 599px) {
-  .o360-canvas { height: 46vh; min-height: 280px; }
+  /* Wide engine, narrow screen: a 4:3 canvas removes the empty band above and below it. */
+  .o360-canvas { height: auto; aspect-ratio: 4 / 3; min-height: 240px; }
+  /* View buttons above the canvas, not over it (they wrap to two rows here). */
+  .o360-viewer { display: flex; flex-direction: column; }
+  .o360-viewer__tools { position: static; order: -1; padding: 8px 8px 0; }
   .o360-speed { margin-left: 0; width: 100%; }
+}
+@media (max-width: 979px) {
+  /* One column: show only what the selected tab uses. Engine tab: everything. Guided lesson: the engine
+     and the lesson. Knowledge check / Sources: the panel only. */
+  .lab-main[data-tab="t-guided"] .o360-side,
+  .lab-main[data-tab="t-check"] .o360-stage,
+  .lab-main[data-tab="t-about"] .o360-stage { display: none; }
+  .lab-main[data-tab="t-guided"] .o360-stage { margin-bottom: 8px; }
 }

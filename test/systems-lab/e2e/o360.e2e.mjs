@@ -113,6 +113,14 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
 
   // guided lesson
   await page.click('#t-guided');
+  if (opts.isMobile) {
+    // One column: the lesson text must start right under the engine, not below the whole control column.
+    const gap = await page.evaluate(() => document.getElementById('g-title').getBoundingClientRect().top - document.getElementById('engine-canvas').getBoundingClientRect().bottom);
+    check(dev, 'guided lesson starts right under the engine on phones', gap >= 0 && gap < 220, { gap });
+    check(dev, 'control column hidden on the guided tab (phones)', await page.$eval('.o360-side', (e) => getComputedStyle(e).display === 'none'));
+    const canvas = await page.locator('#engine-canvas').boundingBox();
+    check(dev, 'phone canvas is 4:3, not a tall empty band', Math.abs(canvas.width / canvas.height - 4 / 3) < 0.05, canvas);
+  }
   const g0 = await page.textContent('#g-count');
   await page.click('#g-next');
   const g1 = await page.textContent('#g-count');
@@ -121,6 +129,7 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
 
   // knowledge check: answer the first option everywhere, submit, expect a scored result
   await page.click('#t-check');
+  if (opts.isMobile) check(dev, 'engine hidden on the knowledge check (phones)', await page.$eval('.o360-stage', (e) => getComputedStyle(e).display === 'none'));
   await page.$$eval('#quiz fieldset', fs => fs.forEach(f => f.querySelector('input[type=radio]')?.click()));
   await page.click('#quiz button[type=submit]');
   const res = await page.textContent('#quiz .quiz__result');

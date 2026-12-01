@@ -129,6 +129,9 @@ function selectTab(id) {
     t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
     $(t.getAttribute('aria-controls')).hidden = !on;
   });
+  // Narrow screens use this to drop whatever the selected tab does not need (o360.css), so the guided
+  // lesson sits right under the engine instead of below the whole control column.
+  $('main').dataset.tab = id;
 }
 
 function wire() {
