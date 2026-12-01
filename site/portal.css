@@ -574,6 +574,19 @@
 .portal-studied-label--locked input { cursor: not-allowed; }
 .portal-scenario-card__reveal-hint { color: rgba(255,255,255,0.45); font-size: 12px; margin: 4px 0 0; }
 
+/* ─── Systems Labs card (Progress page) ─────────────────────────────── */
+.portal-labs__note { color: rgba(255,255,255,0.5); font-size: 12.5px; line-height: 1.5; margin: 4px 0 10px; }
+.portal-labs__row {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center;
+  padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: none; min-height: 44px;
+}
+.portal-labs__title { color: #fff; font-weight: 600; font-size: 14px; }
+.portal-labs__status { grid-column: 1; color: rgba(255,255,255,0.55); font-size: 12.5px; }
+.portal-labs__status--passed { color: var(--gold); }
+.portal-labs__go { grid-column: 2; grid-row: 1 / span 2; color: var(--gold); font-size: 12.5px; font-weight: 700; }
+.portal-labs__row:hover .portal-labs__title, .portal-labs__row:focus-visible .portal-labs__title { color: var(--gold); }
+a.portal-weakarea-link { text-decoration: none; display: inline-flex; align-items: center; }
+
 /* ─── Question of the Day ───────────────────────────────────────────*/
 .portal-qotd__head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .portal-qotd__cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.06); padding: 4px 11px; border-radius: 100px; }

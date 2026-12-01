@@ -3416,6 +3416,44 @@
   /* ══════════════════════════════════════════════════════════════
      PROGRESS TRACKING
      ══════════════════════════════════════════════════════════════ */
+  // Systems Labs (docs/SYSTEMS_LAB.md). Free for every signed-in member. `listed` labs always appear on
+  // the Progress page; an unlisted (candidate) lab appears only once the member has used it. Results are
+  // browser-scored SELF-CHECKS (systems_lab_attempts, v168): shown here, never fed to readiness.
+  var SYSTEMS_LABS = [
+    { id: 'pitot-static', title: 'Pitot-Static System', href: '/systems-lab/pitot-static', category: 'aircraft-systems', listed: true },
+    { id: 'o360-four-stroke', title: 'Inside the Engine (prototype)', href: '/systems-lab/o360-engine', category: 'aircraft-systems', listed: false }
+  ];
+  var labAttempts = [];   // rows from systems_lab_attempts, newest first
+
+  // Pure: one display row per lab from the registry, attempts (newest first) and last-viewed times.
+  function summarizeSystemsLabs(labs, attempts, viewedAt) {
+    return labs.map(function (lab) {
+      var mine = attempts.filter(function (a) { return a.lab_id === lab.id; });
+      var latest = mine[0] || null;
+      return {
+        id: lab.id, title: lab.title, href: lab.href, listed: lab.listed,
+        viewedAt: viewedAt['lab-' + lab.id] || null,
+        attempts: mine.length,
+        everPassed: mine.some(function (a) { return a.passed; }),
+        latest: latest ? { score: latest.score, total: latest.total, passed: latest.passed, at: new Date(latest.completed_at).getTime() } : null
+      };
+    }).filter(function (row) { return row.listed || row.viewedAt || row.attempts; });
+  }
+
+  // Separate from loadProgress() on purpose: a missing table or failed read only hides lab results.
+  function loadSystemsLabAttempts() {
+    if (!member) return Promise.resolve();
+    return apexSupabase.from('systems_lab_attempts')
+      .select('lab_id, lab_version, score, total, passed, completed_at')
+      .eq('profile_id', member.id)
+      .order('completed_at', { ascending: false })
+      .limit(100)
+      .then(function (res) {
+        if (res.error) { console.warn('Systems Lab results not loaded', res.error.message); return; }
+        labAttempts = res.data || [];
+      }, function () { /* offline: keep whatever we had */ });
+  }
+
   var LESSON_LIST = [FRAMEWORK_LESSON.id]
     .concat(['eligibility', 'airworthiness', 'privileges', 'airspace', 'weather', 'performance', 'aeromedical', 'crosscountry', 'emergency'].map(function (c) { return 'lesson-' + c; }))
     .concat([CHECKRIDE_DAY_LESSON.id]);
@@ -3494,6 +3532,25 @@
       '<div class="portal-track__head"><h3>Scenario Training Center</h3><span class="portal-track__pct">' + sReviewed + ' / ' + SCENARIOS.length + ' marked reviewed</span></div>' +
       '<div class="portal-progress-bar"><div class="portal-progress-bar__fill" style="width:' + sPct + '%"></div></div>';
     progressTracksEl.appendChild(sCard);
+
+    var labRows = summarizeSystemsLabs(SYSTEMS_LABS, labAttempts, lastViewed);
+    if (labRows.length) {
+      var labCard = document.createElement('div');
+      labCard.className = 'portal-card portal-track portal-labs';
+      labCard.innerHTML =
+        '<div class="portal-track__head"><h3>Systems Labs</h3><span class="portal-track__pct">Self-checks</span></div>' +
+        '<p class="portal-labs__note">Lab knowledge checks are self-checks for your own review. They are not counted toward your readiness score.</p>' +
+        labRows.map(function (row) {
+          var status = row.latest
+            ? 'Last self-check: ' + row.latest.score + ' / ' + row.latest.total + (row.latest.passed ? ' (passed)' : '') + ' · ' + timeAgo(row.latest.at) +
+              (row.attempts > 1 ? ' · ' + row.attempts + ' attempts' : '') + (!row.latest.passed && row.everPassed ? ' · passed before' : '')
+            : (row.viewedAt ? 'Opened ' + timeAgo(row.viewedAt) + ' · no self-check yet' : 'Not opened yet');
+          return '<a class="portal-labs__row" href="' + row.href + '"><span class="portal-labs__title">' + row.title + '</span>' +
+            '<span class="portal-labs__status' + (row.latest && row.latest.passed ? ' portal-labs__status--passed' : '') + '">' + status + '</span>' +
+            '<span class="portal-labs__go" aria-hidden="true">Open →</span></a>';
+        }).join('');
+      progressTracksEl.appendChild(labCard);
+    }
 
     var futureCard = document.createElement('div');
     futureCard.className = 'portal-card';
@@ -4073,6 +4130,9 @@
         var links = [];
         if (LESSON_LIST.indexOf('lesson-' + c.cat) !== -1) links.push('<button type="button" class="portal-weakarea-link" data-weak-lesson="' + c.cat + '">Lesson</button>');
         if (scenarioCount) links.push('<button type="button" class="portal-weakarea-link" data-weak-scenarios="' + c.cat + '">Scenarios (' + scenarioCount + ')</button>');
+        SYSTEMS_LABS.filter(function (lab) { return lab.listed && lab.category === c.cat; }).forEach(function (lab) {
+          links.push('<a class="portal-weakarea-link" href="' + lab.href + '">Systems Lab</a>');
+        });
         links.push('<button type="button" class="portal-weakarea-link" data-weak-questions="' + c.cat + '">Questions</button>');
         return '<div class="portal-weakarea-item portal-weakarea-item--linked" data-cat="' + c.cat + '"><span class="name">' + c.label + '</span><span class="pct">' + value + '</span>' +
           (detail ? '<span class="portal-weakarea-detail">' + detail + '</span>' : '') +
@@ -4086,6 +4146,9 @@
     });
     el.querySelectorAll('[data-weak-scenarios]').forEach(function (b) {
       b.addEventListener('click', function (e) { e.stopPropagation(); goToScenarios(b.dataset.weakScenarios); });
+    });
+    el.querySelectorAll('a.portal-weakarea-link').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.stopPropagation(); });
     });
     el.querySelectorAll('[data-weak-questions]').forEach(function (b) {
       b.addEventListener('click', function (e) { e.stopPropagation(); goToCategory(b.dataset.weakQuestions); });
@@ -10071,6 +10134,7 @@
       // itself renders from rather than a second parallel fetch.
       loadGroundSchool().then(renderMyTraining);
       loadReviewQueue().then(function () { renderMyTraining(); renderReviewQueueWidget(); });
+      loadSystemsLabAttempts().then(function () { if (labAttempts.length) renderProgress(); });
       renderWeeklyProgress();
       renderChallenge();
       renderAiDpeHistory();
