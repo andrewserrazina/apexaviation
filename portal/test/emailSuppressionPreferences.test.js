@@ -49,7 +49,15 @@ describe('site/email-preferences.html exists and actually persists a change', ()
 
 describe('portal-login.html redirects back to the preferences page after sign-in', () => {
   it('special-cases dest=email-preferences instead of treating it as a portal.html#section', () => {
-    const fnSource = portalLoginSource.slice(portalLoginSource.indexOf('function portalDestUrl'), portalLoginSource.indexOf('function portalDestUrl') + 2000)
+    // The whole function (brace-matched), not a fixed-length slice: a fixed slice broke as soon as other
+    // destinations (e.g. the Systems Labs) were added above this one.
+    const start = portalLoginSource.indexOf('function portalDestUrl')
+    let depth = 0, end = -1
+    for (let i = portalLoginSource.indexOf('{', start); i < portalLoginSource.length; i++) {
+      if (portalLoginSource[i] === '{') depth++
+      else if (portalLoginSource[i] === '}' && --depth === 0) { end = i + 1; break }
+    }
+    const fnSource = portalLoginSource.slice(start, end)
     expect(fnSource).toContain("safeDest === 'email-preferences'")
     expect(fnSource).toContain("'email-preferences.html'")
   })
