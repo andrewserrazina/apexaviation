@@ -128,6 +128,20 @@ Legend — Status: `verified` (existing functionality satisfies the requirement,
 - **Known limitations (not addressed this pass, judged genuinely out of scope):** "Start timeframe" (the waitlist form's `targetStartMonth` field) is captured only as free text inside the `notes` blob (`buildNotes()` in `capture-waitlist-lead/index.ts`), not a structured, filterable column — filtering on it would require a schema change beyond this pass's scope. "Consultation status" has no backing feature yet (depends on SCHED-01 landing first).
 - **Status:** `fixed` — committed `9cf7eef` on `claude/project-takeoff`.
 
+### GEO-02 — Historical reconciliation update against the geographic policy (B4.3)
+- **Priority:** P2
+- **Description:** `CRM_RECONCILIATION_REPORT.md` (Phase A) needed updating against B4.1's new `geographic_qualification` field and policy.
+- **Correction:** Added an update section to that report clarifying that no retroactive auto-classification is possible (the migration's `default 'unclassified'` applies to every existing row identically to new ones; the classifier only runs at submission time, keyed off a page-source value that's never persisted as its own column), and recommending a one-time manual staff review of existing leads' `notes` text once the migration is approved — the same staff-judgment standard the policy already requires for live submissions, not a new inference. Confirmed this doesn't change or resolve the report's existing external-source blockers (ManyChat, email inbox, contact-form tracing), which are unrelated to geographic qualification.
+- **Files affected:** `docs/project-takeoff/CRM_RECONCILIATION_REPORT.md`.
+- **Status:** `fixed` — documentation only, no code/schema change.
+
+### WS5-01 — External marketing dependencies documentation (Workstream 5)
+- **Priority:** P2
+- **Description:** Directive clarifies RA01/RT01 do not need to exist in this repository, Windsor/GSC access is the business owner's responsibility, and FT01/FT02 conventions should be prepared while FT03 is deferred — resolving `CAMPAIGN_ATTRIBUTION_SPEC.md`'s Phase A open question about RA01/RT01.
+- **Correction:** Added a "Workstream 5" section to `CAMPAIGN_ATTRIBUTION_SPEC.md` documenting all four points, plus noted that B1.2/B1.3's work this pass already closed that doc's previously-flagged conversion-event integrity gap — `flight_training_lead_created` (fires only on confirmed CRM write, not Formspree) is the event any future FT01/FT02 campaign reporting should be built on, and it already flows into `get_flight_training_funnel_stats()` with no further plumbing needed.
+- **Files affected:** `docs/project-takeoff/CAMPAIGN_ATTRIBUTION_SPEC.md`.
+- **Status:** `fixed` — documentation only, no code/schema change, no external account access performed or assumed.
+
 ---
 
 ### SCHED-01 — Free consultation booking (B3.4)

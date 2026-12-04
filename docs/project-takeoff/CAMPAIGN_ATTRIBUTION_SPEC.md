@@ -34,6 +34,17 @@ Proposed landing-page routing: reuse the existing per-page `landing_page` slugs 
 
 Per directive instruction, a "conversion" must reflect confirmed backend success, not a frontend click. Today's closest analog, `landing_page_lead_submitted`, fires on **Formspree success**, not on confirmed `leads` row creation (see `CONVERSION_TRACKING_SPEC.md`'s "Flight training lead successfully created" row — currently missing). **Any campaign attribution built on `landing_page_lead_submitted` today would be measuring Formspree submissions, not confirmed CRM leads** — this gap must close before FT01-03 campaign reporting can be trusted. This is the same LEADS-02 silent-failure gap documented in `EXECUTION_BACKLOG.md`.
 
+**Update (Phase B, B1.2/B1.3): this gap is now closed.** `site/script.js`'s `submitWaitlistForm()` fires `landing_page_lead_submitted` immediately on click (an engagement signal, same as before), but the new `flight_training_lead_created` event fires **only after `capture-waitlist-lead` confirms the CRM write succeeded** — Formspree's own parallel, non-gating submission plays no part in whether this event fires. Any future FT01-03 campaign reporting should be built on `flight_training_lead_created`, not `landing_page_lead_submitted`, to measure confirmed leads rather than frontend clicks. This event is already in `site/analytics-events.js`'s `EVENT_ALLOWLIST` and already flows into `get_flight_training_funnel_stats()` (`MarketingFunnel.jsx`, B2.2) as the "Lead Confirmed Created" funnel step — no further plumbing is needed before FT01-03 can report against it once those campaigns actually run.
+
+## Workstream 5 — external marketing dependencies (Phase B)
+
+Per the Phase B directive, the following are confirmed to be **business-side-only** and are documented here, not built or assumed in this repository:
+
+- **RA01 / RT01:** the directive confirms these do not need to exist in the repository, and this pass does not modify, recreate, or assume their current configuration. The precondition section above is resolved by this statement — no further codebase investigation is needed; if/when these campaigns route traffic to Apex's pages, they do so the same way any other campaign does, via UTM parameters on existing URLs, already fully supported by the mechanism described above.
+- **Windsor / Google Search Console (GSC) access:** subscription, billing, and account access for these tools is the business owner's responsibility, not an engineering task. Nothing in this repository depends on either being connected.
+- **FT01 / FT02:** conventions are prepared above (campaign naming, UTM values, landing-page routing, and the now-closed conversion-event integrity requirement) so that whenever these campaigns are created externally, they can route traffic to the existing pages and report against `flight_training_lead_created` with no additional engineering work.
+- **FT03 (local retargeting):** explicitly deferred per the directive until sufficient local audience volume exists to retarget against. No action taken or proposed this pass.
+
 ## What this spec explicitly does not authorize
 
 - No paid advertising spend, budget change, or campaign activation.
