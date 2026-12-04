@@ -34,44 +34,72 @@ Legend — Status: `verified` (existing functionality satisfies the requirement,
 - **Status:** `backlog`.
 - **Proposed correction:** A lightweight static-HTML check (grep-based or Playwright) per page; low cost, not launch-blocking.
 
+### ANALYTICS-04 — Local flight-training event taxonomy (B2.1)
+- **Priority:** P0
+- **Description:** Directive required: landing page viewed, CTA clicked, waitlist started/submitted, lead created, consultation requested/booked/completed, enrollment commitment/completed.
+- **Existing implementation discovered:** `landing_page_viewed` and `landing_page_lead_submitted` already existed and are reused as-is (not duplicated). `austin_cta_click` on `flight-training-austin.html` already covers "CTA clicked" for that page.
+- **Correction:** Added `waitlist_form_started` (fires once per form on first field interaction, via new `wireWaitlistFormStarted()`) and `flight_training_lead_created` (the backend-confirmed counterpart to `landing_page_lead_submitted`, only fires when the CRM write actually succeeds) to `EVENT_ALLOWLIST`.
+- **Deliberately not built:** Consultation requested/booked/completed and enrollment commitment/completed event names were **not added** — no premature stub events for features that don't exist yet (consultation booking is Release B's SCHED-01, still backlog; enrollment has no flow at all). Adding dead event names now would violate "do not create duplicate analytics systems or redundant events."
+- **Files affected:** `site/analytics-events.js`, `site/script.js`.
+- **Status:** `fixed` — committed `b8dabe1`.
+
+### ANALYTICS-05 — Funnel reporting (B2.2)
+- **Priority:** P1
+- **Description:** Need visibility into flight-training page traffic, waitlist submissions, confirmed leads, consultations, enrollments, source/campaign attribution.
+- **Existing implementation discovered:** `portal/src/pages/MarketingFunnel.jsx` already exists as the purpose-built, RPC-per-section funnel reporting page (Executive/Readiness/Checkride Prep/Ground School/UTM/Channel/Activation/Revenue/Data Quality sections), with a proven date-range-picker + `FunnelRows` + security-definer-RPC architecture. An ad-hoc first attempt was mistakenly added to `Analytics.jsx` (a different, DPE/retention-focused reporting page) before this was found — **reverted** in favor of the correct home.
+- **Correction:** Added a new "Flight Training Lead Funnel" section (section 9) to `MarketingFunnel.jsx`, backed by a new `get_flight_training_funnel_stats()` RPC modeled directly on `get_readiness_funnel_stats()`'s pattern (same `is_admin()` gate, same `resolve_analytics_identity()`-deduped cohort). Reports landing-page views, waitlist started/submitted, leads created (from `analytics_events`, filtered to rows carrying a `landing_page` property so Apex Advantage's differently-shaped use of the same event name can't inflate it), plus total-leads/pipeline-stage/location-segment breakdowns (from `leads`, all-time, not range-filtered).
+- **Files affected:** `portal/src/pages/MarketingFunnel.jsx`.
+- **Database changes:** New function `get_flight_training_funnel_stats()` (migration v170) — **NOT applied to production**, needs-approval.
+- **Known limitation:** Consultation/enrollment metrics and cost-per-lead are explicitly shown as "N/A — not yet tracked," never 0, per the directive's explicit instruction. The new RPC's SQL has **not been executed against a live database** in this pass (applying it requires the migration to be approved first) — it is modeled closely on an already-proven sibling function, but this is an unverified-by-execution gap, not a tested one.
+- **Status:** `fixed` (frontend + SQL written) / `needs-approval` (migration not applied, so the section currently reads an RPC that doesn't exist yet in production — it will error gracefully into the page's existing `error` state until the migration lands).
+- **Approval required:** Apply migration v170 before this section can show real data.
+
 ---
 
 ### LEADS-01 — Homepage waitlist form missing name fields
 - **Priority:** P0
-- **Description:** Homepage form (`site/index.html:598-625`) has only email + service-select; no first/last name.
-- **Existing implementation discovered:** Other landing pages (Taylor, Austin) may already have name fields feeding the same shared `captureWaitlistLead()` — **not yet confirmed field-by-field**, only the shared JS path was traced.
-- **Defect:** Every homepage-sourced lead gets `full_name = email` in `leads` (`capture-waitlist-lead/index.ts:134`).
-- **Proposed correction:** Add first/last name fields to the homepage form, matching whatever field names the shared capture function already expects; verify against Formspree's configured field mapping before shipping (Formspree may need a corresponding dashboard field add).
-- **Files affected (estimated):** `site/index.html`, possibly `site/script.js`.
+- **Description:** Homepage form (`site/index.html:598-625`) had only email + service-select; no first/last name.
+- **Existing implementation discovered:** Taylor's form already had `firstName`/`lastName`/`zip` fields feeding the same shared `captureWaitlistLead()`, posting to the same Formspree form ID — confirmed field-by-field in Phase B, not just the shared JS path.
+- **Defect:** Every homepage-sourced lead got `full_name = email` in `leads` (`capture-waitlist-lead/index.ts`).
+- **Correction:** Added `wlFirstName`/`wlLastName` fields to the homepage form matching Taylor's exact field names (`firstName`/`lastName`), so Formspree needs zero dashboard reconfiguration — proven by precedent, not guessed. Also added `shouldUpgradeName()` server-side: a duplicate-by-email resubmission now upgrades a placeholder name (one that fell back to the email) to a real one if it arrives later, never downgrading an existing real name.
+- **Files affected:** `site/index.html`, `portal/supabase/functions/capture-waitlist-lead/index.ts`.
 - **Database changes:** None.
-- **Status:** `backlog`, not started this pass — deferred in favor of ANALYTICS-01 as this round's one isolated correction (see CURRENT_STATE_AUDIT.md §2).
-- **Approval required:** None technically, but verify Formspree field mapping before shipping to avoid silently breaking the primary (Formspree) submission path.
+- **Test coverage:** 4 new tests for `shouldUpgradeName()` in `captureWaitlistLead.test.js`; Playwright screenshot verification desktop+mobile.
+- **Status:** `fixed` — committed `b8dabe1` on `claude/project-takeoff`. Not merged, not deployed.
+- **Approval required:** None — Formspree needs no dashboard change (confirmed by precedent).
 
 ### LEADS-02 — Silent failure when the Formspree→CRM secondary call fails
 - **Priority:** P0
-- **Description:** `script.js:138-144` only `console.warn`s on failure; no admin ever sees it; Formspree record exists with no CRM counterpart.
-- **Proposed correction:** At minimum, surface failures somewhere staff will see them (admin notification — see LEADS-03 — or a simple failed-capture log table staff can review).
-- **Status:** `backlog`.
-- **Approval required:** None technically; implementation choice (retry queue vs. simple failure log) should be reviewed before building.
+- **Description:** `script.js` only `console.warn`ed on failure; no admin ever saw it; Formspree record existed with no CRM counterpart.
+- **Correction:** Flipped the authority model entirely — `capture-waitlist-lead`'s CRM write is now the single authoritative persistence path (script.js's new `submitWaitlistForm()`), with 3-attempt client-side retry/backoff. Formspree still runs in parallel as an independent backup destination but no longer gates the UI success state or any conversion event. A genuine failure after retries shows an honest message to the customer (not a false success) and is logged server-side to the new `waitlist_submission_failures` table (migration v169) for manual admin recovery — nothing is silently lost.
+- **Files affected:** `site/script.js`, `portal/supabase/functions/capture-waitlist-lead/index.ts`, `site/flight-training-taylor.html`, `site/flight-training-austin.html`, `site/apex-advantage-private-instruction.html`.
+- **Database changes:** New table `waitlist_submission_failures` (migration v169) — **NOT applied to production**, needs-approval per authorization boundary.
+- **Test coverage:** New `submitWaitlistForm.test.js` (10 tests: retry count, success/failure gating, Formspree-independence, button re-enable). Updated 2 pre-existing tests whose assertions were tied to the old implementation pattern by name.
+- **Status:** `fixed` — committed `b8dabe1`. Migration not applied.
+- **Known limitation:** No unique constraint on `leads.email` — a true race (two near-simultaneous submissions of the same email within milliseconds) could theoretically still create two rows. Pre-existing condition, not worsened by this change; not addressed here since adding a unique constraint has broader blast radius on existing data and was judged out of scope for this pass.
+- **Approval required:** Apply migration v169 to production before this failure-logging path can actually write anywhere live.
 
 ### LEADS-03 — No admin notification on new lead creation
 - **Priority:** P0
-- **Description:** No notify/email/Slack call exists anywhere in the capture path; staff discover leads only by opening the CRM.
-- **Status:** `backlog`.
-- **Proposed correction:** Reuse the existing lifecycle-email Edge Function's send infrastructure (already has Resend/SMTP wiring per `RETENTION_SYSTEM.md`) for a simple "new lead" admin alert, rather than building a new email-sending path.
-- **Approval required:** Confirm recipient address(es) before implementation.
+- **Description:** No notify/email/Slack call existed anywhere in the capture path; staff discovered leads only by opening the CRM.
+- **Correction:** `capture-waitlist-lead` now sends an admin notification via the existing `send-email` Edge Function + the `ADMIN_NOTIFICATION_EMAIL` env var convention already established in `stripe-webhook/index.ts` (defaults to `info@apexaviationtx.com`, same as that function) — no new email-sending infrastructure built. Fires only on confirmed new-lead creation (after the insert succeeds), never for a duplicate resubmission, and is wrapped so a notification failure can never invalidate or appear to undo the already-saved lead.
+- **Files affected:** `portal/supabase/functions/capture-waitlist-lead/index.ts`.
+- **Status:** `fixed` — committed `b8dabe1`. Not yet sent in production (function not deployed).
+- **Known limitation:** The notification's "View in CRM" link points to the general `https://apexaviationtx.com/portal.html` entry point, not a per-lead deep link — no such route exists in the CRM today (only a flat `/crm` list), and inventing one was judged out of scope here.
+- **Approval required:** None beyond the standard deploy gate — recipient already defaults to the same address other admin alerts in this codebase use.
 
 ### LEADS-04 — No anti-spam/rate-limiting on `capture-waitlist-lead`
 - **Priority:** P1
-- **Status:** `backlog`.
+- **Status:** `backlog`, not addressed this pass.
 - **Proposed correction:** Edge Function-level rate limit by IP/email, same pattern as `mock_oral_giveaway_rate_limits` if applicable.
 
 ### LEADS-05 — `leads` table lacks UTM/click-id/referrer columns
 - **Priority:** P0
 - **Description:** `checkout_session_attempts` has `utm_source/medium/campaign/content/term`, `click_ids` jsonb, `referrer`; `leads` only has `source_campaign`/`source_content`.
+- **Status:** `backlog`, not addressed this pass — B2.1/B2.2 (event taxonomy + funnel reporting) were prioritized within Release A instead, since they didn't require a schema change the user hasn't yet approved.
 - **Proposed correction:** Additive migration mirroring `checkout_session_attempts`'s attribution columns onto `leads`; wire `capture-waitlist-lead` to populate them from the same `utmProps()`/`getUtm()` client payload already sent elsewhere.
-- **Database changes:** New migration, additive only, no backfill of historical rows (4 existing leads would simply have nulls, consistent with "no destructive changes to historical records").
-- **Status:** `backlog`, `needs-approval` for the migration itself per directive's authorization boundary (no production migrations without explicit approval).
+- **Database changes:** New migration, additive only, no backfill of historical rows.
+- **Approval required:** Migration approval per authorization boundary.
 
 ### CRM-01 — Pipeline stage enum can't represent the flight-school lifecycle
 - **Priority:** P0
