@@ -1378,7 +1378,7 @@
                 <tr><td>Altimeter Setting (in Hg)</td><td><input type="number" step="0.01" class="wb-input" id="wb-altimeter" value="29.85" /></td></tr>
                 <tr><td>Field Elevation (ft)</td><td><input type="number" step="1" class="wb-input" id="wb-field-elev" value="17" /></td></tr>
                 <tr class="wb-subtotal"><td>Pressure Altitude (ft)</td><td class="wb-computed" id="wb-pa">—</td></tr>
-                <tr><td>ISA Standard Temp at Sea Level (°C)</td><td class="wb-computed">15.0</td></tr>
+                <tr><td>ISA Standard Temp at Pressure Altitude (°C)</td><td class="wb-computed" id="wb-isa-temp">—</td></tr>
                 <tr><td>Outside Air Temperature (°C)</td><td><input type="number" step="0.1" class="wb-input" id="wb-oat" value="24" /></td></tr>
                 <tr class="wb-subtotal"><td>Density Altitude (ft)</td><td class="wb-computed" id="wb-da">—</td></tr>
               </tbody>
@@ -2136,6 +2136,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="portal-supabase.js?v=restore-8eca623"></script>
   <script src="analytics-events.js"></script>
-  <script src="portal-stable.js?v=20261201-labs"></script>
+  <script src="portal-stable.js?v=20261204-wb-fix"></script>
 </body>
 </html>

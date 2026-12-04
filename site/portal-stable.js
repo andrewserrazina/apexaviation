@@ -3072,8 +3072,15 @@
 
       var altimeter = num('wb-altimeter'), fieldElev = num('wb-field-elev'), oat = num('wb-oat');
       var pa = 1000 * (29.92 - altimeter) + fieldElev;
-      var da = 120 * (oat - 15) + pa;
+      // ISA standard temperature drops ~2 C per 1,000 ft of pressure
+      // altitude (not a flat 15 C everywhere -- that's only the ISA value
+      // AT sea level). Using a flat 15 C regardless of field elevation
+      // understates density altitude at higher elevations; this mirrors
+      // the corrected formula in the downloadable xlsx worksheet.
+      var isaTemp = 15 - 2 * (pa / 1000);
+      var da = pa + 120 * (oat - isaTemp);
       setText('wb-pa', fmt0(pa));
+      setText('wb-isa-temp', fmt1(isaTemp));
       setText('wb-da', fmt0(da));
 
       var vaMax = num('wb-va-max');
