@@ -153,15 +153,28 @@ Legend — Status: `verified` (existing functionality satisfies the requirement,
 
 ---
 
-### COPY-01 — `pricing.html` vs. landing-page rate inconsistency
+### COPY-01 — `pricing.html` vs. landing-page rate inconsistency (B3.3)
 - **Priority:** P1
-- **Description:** `flight-training-austin.html`, `flight-training-hutto.html`, `flight-training-taylor.html` publish $185/hr aircraft + $75/hr instructor (hedged); `pricing.html` says rates "will be announced."
-- **Status:** `needs-approval` — business decision on which is correct, not a code question.
+- **Description:** `flight-training-austin.html`, `flight-training-hutto.html`, `flight-training-taylor.html` publish $185/hr aircraft + $75/hr instructor (hedged); `pricing.html` said rates "will be announced."
+- **Correction:** `pricing.html`'s "Aircraft rates announced before we open" section was rewritten to "Proposed aircraft rates, pending final confirmation," and its stat card now shows the same hedged $185/hr + $75/hr figures as the landing pages, with matching hedge language. IPC/Flight Review cards and the pre-existing Founding Member rate-lock commitment box were left untouched.
+- **Files affected:** `site/pricing.html`.
+- **Status:** `fixed` — committed `960ca54` on `claude/project-takeoff`.
 
-### COPY-02 — Homepage conversion hierarchy buries the local in-person offer
+### COPY-02 — Homepage conversion hierarchy buries the local in-person offer (B3.1)
 - **Priority:** P1
-- **Description:** Entire hero is Apex-Advantage-only; the in-person flight-school mention is one small italic text line, no CTA button, below the fold of visual attention.
-- **Status:** `needs-approval` — design/copy direction should be reviewed before implementation (this is P1-B3's core ask).
+- **Description:** Entire hero was Apex-Advantage-only; the in-person flight-school mention was one small italic text line, no CTA button, below the fold of visual attention.
+- **Correction:** Added a bordered, visually distinct banner section directly below the hero (before "Apex Advantage Live"), giving the in-person flight-training offer its own headline, supporting copy, and two CTA buttons ("Explore Flight Training" → `flight-training-taylor.html`, "Join the Founding Waitlist" → `#waitlist`). The hero itself, its national-audience CTAs, and the Apex Advantage funnel immediately after are unchanged — this is an additional section, not a redesign.
+- **Files affected:** `site/index.html`.
+- **Test coverage:** Playwright screenshot verification desktop (1440px) + mobile (390px), console-error check (none).
+- **Status:** `fixed` — committed `b618c0a` on `claude/project-takeoff`.
+
+### COPY-03 — Founding-student offer not reflected in waitlist copy (B3.2)
+- **Priority:** P1
+- **Description:** The homepage's existing "Founding Member Waitlist" perk list (`Priority scheduling for all programs`, `Founding Member pricing (locked in at launch rates)`, `Direct access to Andrew during inaugural year`, `A real say in how the schedule gets built`) didn't state the directive's approved founding-student offer.
+- **Correction:** Rewrote the same `<ul class="waitlist__perks">` bullets to state the approved offer plainly: complimentary 20-minute consultation, personalized training roadmap, early access before public enrollment, priority scheduling (subject to availability), no flying experience or payment required to join. No new signup flow — same form, same section.
+- **Files affected:** `site/index.html`.
+- **Known limitation:** Only the homepage's waitlist section was updated. `flight-training-taylor.html`/`flight-training-austin.html` have their own waitlist forms but no equivalent perks bullet list to update — judged out of scope rather than inventing a new list there.
+- **Status:** `fixed` — committed `b618c0a` on `claude/project-takeoff`.
 
 ---
 
