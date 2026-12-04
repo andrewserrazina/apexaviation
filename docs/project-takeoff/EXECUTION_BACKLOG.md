@@ -119,6 +119,15 @@ Legend — Status: `verified` (existing functionality satisfies the requirement,
 - **Proposed correction:** Extend the enum additively (new allowed values, no renames/removals of existing ones), update the CRM UI's stage dropdown and `Broadcast.jsx`'s filterable fields (already wired to read whatever's in `leads` via `admin_distinct_attribution_values` — no new UI plumbing needed there).
 - **Status:** `backlog`, `needs-approval` for the migration.
 
+### CRM-02 — Lead qualification/follow-up UI review (B4.2)
+- **Priority:** P1
+- **Description:** Directive asks admins to be able to identify new inquiries, leads awaiting contact, leads with no follow-up date, overdue follow-ups, local training interest, program interest, start timeframe, consultation status, and enrollment readiness — reusing existing CRM functionality, adding only genuinely missing capability.
+- **Existing implementation discovered (fresh pass against current `CRM.jsx`):** Already covers all but two of the above with no code changes needed — pipeline-stage filter (`new`/`contacted` = inquiries awaiting contact), a dedicated Follow-Ups board (overdue/today/upcoming columns, `groupFollowUps()`), a `followUp` filter including `none` (no date set), a training-interest filter, and enrollment readiness via the existing `qualified`/`offer_sent`/`won` pipeline stages.
+- **Correction:** The one filterable gap was the new `geographic_qualification` field (B4.1, this field didn't exist before this pass) — added a list-level filter (mirroring the existing `location_segment` filter's exact local-filter pattern) and an at-a-glance badge on pipeline-board cards, so "local training interest" is now answerable without opening every lead's detail drawer.
+- **Files affected:** `portal/src/pages/CRM.jsx`.
+- **Known limitations (not addressed this pass, judged genuinely out of scope):** "Start timeframe" (the waitlist form's `targetStartMonth` field) is captured only as free text inside the `notes` blob (`buildNotes()` in `capture-waitlist-lead/index.ts`), not a structured, filterable column — filtering on it would require a schema change beyond this pass's scope. "Consultation status" has no backing feature yet (depends on SCHED-01 landing first).
+- **Status:** `fixed` — committed `9cf7eef` on `claude/project-takeoff`.
+
 ---
 
 ### SCHED-01 — Free consultation booking (B3.4)
