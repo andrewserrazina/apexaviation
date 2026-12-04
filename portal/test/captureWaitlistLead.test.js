@@ -58,6 +58,11 @@ const shouldUpgradeNameSrc = extractBlock(source, 'function shouldUpgradeName(',
     "function shouldUpgradeName(existingFullName: string | null, candidateFullName: string): boolean {",
     'function shouldUpgradeName(existingFullName, candidateFullName) {'
   )
+const classifyGeoSrc = extractBlock(source, 'function classifyGeographicQualification(', 'classifyGeographicQualification')
+  .replace(
+    "function classifyGeographicQualification(pageSource: string): 'local_training_interest' | 'unclassified' {",
+    'function classifyGeographicQualification(pageSource) {'
+  )
 
 // eslint-disable-next-line no-new-func
 const classifyLocationSegment = new Function(`
@@ -78,6 +83,12 @@ const shouldUpgradeName = new Function(`
   ${emailShapeSrc}
   ${shouldUpgradeNameSrc}
   return shouldUpgradeName
+`)()
+
+// eslint-disable-next-line no-new-func
+const classifyGeographicQualification = new Function(`
+  ${classifyGeoSrc}
+  return classifyGeographicQualification
 `)()
 
 describe('classifyLocationSegment() (real shipped source, executed)', () => {
@@ -179,5 +190,22 @@ describe('shouldUpgradeName() (real shipped source, executed)', () => {
     expect(shouldUpgradeName('andrew@email.com', 'andrew@email.com')).toBe(false)
     expect(shouldUpgradeName('andrew@email.com', '')).toBe(false)
     expect(shouldUpgradeName('andrew@email.com', '   ')).toBe(false)
+  })
+})
+
+// Project Takeoff Phase B, B4.1: the only geographic_qualification value
+// this function is allowed to auto-set -- see supabase-portal-schema-
+// v171's header comment for why every other category requires staff
+// judgment instead.
+describe('classifyGeographicQualification() (real shipped source, executed)', () => {
+  it('classifies the Taylor landing page source as local_training_interest', () => {
+    expect(classifyGeographicQualification('Taylor Flight Training Page (flight-training-taylor.html)')).toBe('local_training_interest')
+  })
+
+  it('leaves every other page source unclassified', () => {
+    expect(classifyGeographicQualification('Website waitlist form')).toBe('unclassified')
+    expect(classifyGeographicQualification('Austin Flight Training Page (flight-training-austin.html)')).toBe('unclassified')
+    expect(classifyGeographicQualification('Private Instruction time request')).toBe('unclassified')
+    expect(classifyGeographicQualification('')).toBe('unclassified')
   })
 })

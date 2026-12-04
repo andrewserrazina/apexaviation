@@ -83,6 +83,19 @@ function classifyLocationSegment(services: string[]): 'austin_in_person' | 'virt
   return null
 }
 
+// Project Takeoff Phase B, B4.1: geographic qualification policy (see
+// supabase-portal-schema-v171's header comment for the full policy and
+// why this is the ONE value this function auto-sets, with every other
+// category left for staff to set in the CRM after an actual
+// conversation). A submission whose page source is the Taylor-specific
+// landing page is the literal, directly-stated "explicit interest in
+// training at Taylor" signal the policy names -- not an inference from
+// browsing behavior, so safe to automate; everything else requires
+// human judgment this function cannot responsibly guess at.
+function classifyGeographicQualification(pageSource: string): 'local_training_interest' | 'unclassified' {
+  return pageSource.includes('Taylor') ? 'local_training_interest' : 'unclassified'
+}
+
 // Extracted into its own function (rather than left inline in serve())
 // so it's independently testable -- see captureWaitlistLead.test.js.
 // Every field past pageSource is optional, appended only when present,
@@ -185,13 +198,23 @@ serve(async (req) => {
     // a second admin notification for an already-known lead.
     const { data: existing } = await supabase
       .from('leads')
-      .select('id, full_name')
+      .select('id, full_name, geographic_qualification')
       .ilike('email', escapeIlike(email))
       .maybeSingle()
 
+    const geoQualification = classifyGeographicQualification(pageSource)
+
     if (existing) {
-      if (shouldUpgradeName(existing.full_name, fullName)) {
-        await supabase.from('leads').update({ full_name: fullName }).eq('id', existing.id)
+      const updates: Record<string, string> = {}
+      if (shouldUpgradeName(existing.full_name, fullName)) updates.full_name = fullName
+      // Only upgrade FROM 'unclassified' -- never overwrite a staff-set
+      // local/future_local/nonlocal classification with this weaker,
+      // auto-derived signal. See supabase-portal-schema-v171.
+      if (geoQualification !== 'unclassified' && (existing.geographic_qualification ?? 'unclassified') === 'unclassified') {
+        updates.geographic_qualification = geoQualification
+      }
+      if (Object.keys(updates).length > 0) {
+        await supabase.from('leads').update(updates).eq('id', existing.id)
       }
       return new Response(JSON.stringify({ ok: true, duplicate: true }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -208,6 +231,7 @@ serve(async (req) => {
         email,
         stage: 'inquiry',
         referral_source: 'Website',
+        geographic_qualification: geoQualification,
         notes,
         location_segment: locationSegment,
       })

@@ -5,6 +5,7 @@ import Layout from '../components/Layout'
 import Modal from '../components/Modal'
 import {
   PIPELINE_STAGE_OPTIONS, PIPELINE_STAGE_LABELS, ORIGIN_PLATFORM_OPTIONS, ORIGIN_PLATFORM_LABELS,
+  GEOGRAPHIC_QUALIFICATION_OPTIONS,
   CAPTURE_METHOD_OPTIONS, CAPTURE_METHOD_LABELS, TRAINING_INTEREST_OPTIONS,
   CONTACT_METHOD_OPTIONS, OUTCOME_OPTIONS, LEGACY_STAGE_LABELS,
   hasNameOrHandle, buildLeadInsertPayload, buildNoteInsertPayload,
@@ -528,6 +529,13 @@ export default function CRM() {
               {activeLead.stage && (
                 <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6 }}>Legacy status: {LEGACY_STAGE_LABELS[activeLead.stage] ?? activeLead.stage}</p>
               )}
+
+              <div className="form-group" style={{ marginTop: 12 }}>
+                <label style={{ fontSize: 11, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: 1 }}>Geographic Qualification</label>
+                <select value={activeLead.geographic_qualification ?? 'unclassified'} onChange={e => handleUpdateField(activeLead.id, { geographic_qualification: e.target.value })} style={{ marginTop: 6 }}>
+                  {GEOGRAPHIC_QUALIFICATION_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+                </select>
+              </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>
                 {activeLead.email && <div className="crm-detail-row"><span>✉</span><span>{activeLead.email}</span></div>}
