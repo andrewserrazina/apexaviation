@@ -52,6 +52,12 @@ const buildNotesSrc = extractBlock(source, 'function buildNotes(', 'buildNotes')
     /function buildNotes\(\s*pageSource: string,\s*zip: string,\s*services: string\[\],\s*trainingGoal: string,\s*targetStartMonth: string,\s*ratesWork: string,\s*lessonWindow1: string,\s*lessonWindow2: string,\s*\): string \{/,
     'function buildNotes(pageSource, zip, services, trainingGoal, targetStartMonth, ratesWork, lessonWindow1, lessonWindow2) {'
   )
+const emailShapeSrc = extractLine(source, 'const EMAIL_SHAPE', 'EMAIL_SHAPE')
+const shouldUpgradeNameSrc = extractBlock(source, 'function shouldUpgradeName(', 'shouldUpgradeName')
+  .replace(
+    "function shouldUpgradeName(existingFullName: string | null, candidateFullName: string): boolean {",
+    'function shouldUpgradeName(existingFullName, candidateFullName) {'
+  )
 
 // eslint-disable-next-line no-new-func
 const classifyLocationSegment = new Function(`
@@ -65,6 +71,13 @@ const classifyLocationSegment = new Function(`
 const buildNotes = new Function(`
   ${buildNotesSrc}
   return buildNotes
+`)()
+
+// eslint-disable-next-line no-new-func
+const shouldUpgradeName = new Function(`
+  ${emailShapeSrc}
+  ${shouldUpgradeNameSrc}
+  return shouldUpgradeName
 `)()
 
 describe('classifyLocationSegment() (real shipped source, executed)', () => {
@@ -138,5 +151,33 @@ describe('buildNotes() (real shipped source, executed)', () => {
       .toBe('src. Preferred lesson windows: Tuesday mornings')
     expect(buildNotes('src', '', [], '', '', '', '', 'Saturday afternoons'))
       .toBe('src. Preferred lesson windows: Saturday afternoons')
+  })
+})
+
+// Project Takeoff Phase B, B1.2/B1.3: a duplicate-by-email resubmission
+// should upgrade a low-quality placeholder name (one that fell back to
+// the lead's own email, e.g. from before this release's homepage name
+// fields existed) to a real one, but must never downgrade an existing
+// real name to a blank or email-shaped value.
+describe('shouldUpgradeName() (real shipped source, executed)', () => {
+  it('upgrades when the existing name is email-shaped and the candidate is real', () => {
+    expect(shouldUpgradeName('andrew@email.com', 'Andrew Smith')).toBe(true)
+  })
+
+  it('upgrades when there is no existing name at all', () => {
+    expect(shouldUpgradeName(null, 'Andrew Smith')).toBe(true)
+    expect(shouldUpgradeName('', 'Andrew Smith')).toBe(true)
+    expect(shouldUpgradeName('   ', 'Andrew Smith')).toBe(true)
+  })
+
+  it('never upgrades when the existing name already looks like a real name', () => {
+    expect(shouldUpgradeName('Andrew Smith', 'Someone Else')).toBe(false)
+    expect(shouldUpgradeName('Andrew Smith', 'andrew@email.com')).toBe(false)
+  })
+
+  it('never upgrades TO an email-shaped or blank candidate', () => {
+    expect(shouldUpgradeName('andrew@email.com', 'andrew@email.com')).toBe(false)
+    expect(shouldUpgradeName('andrew@email.com', '')).toBe(false)
+    expect(shouldUpgradeName('andrew@email.com', '   ')).toBe(false)
   })
 })

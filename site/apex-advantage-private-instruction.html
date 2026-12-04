@@ -630,8 +630,13 @@
         e.preventDefault();
         if (!form.reportValidity()) return;
         submitToFormspree(form, document.getElementById('piRequestSuccess'), function () {
-          captureWaitlistLead(form);
-          if (window.apexTrack) apexTrack('private_instruction_time_requested', { source_context: 'guest_booking' });
+          // Project Takeoff Phase B, B1.3: wait for the CRM write (now
+          // retried internally by captureWaitlistLead) before firing the
+          // tracking event, so it reflects a confirmed backend outcome
+          // rather than just this Formspree callback running.
+          captureWaitlistLead(form).then(function (crmOk) {
+            if (crmOk && window.apexTrack) apexTrack('private_instruction_time_requested', { source_context: 'guest_booking' });
+          });
         });
       });
     }

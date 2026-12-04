@@ -73,6 +73,14 @@
     // Taylor flight-training landing page (flight-training-taylor.html) --
     // fired once per successful interest-list-form submission on that page.
     'landing_page_lead_submitted',
+    // Project Takeoff Phase B, B2.1 local flight-training funnel taxonomy.
+    // waitlist_form_started fires once per form on first field interaction
+    // (script.js's wireWaitlistFormStarted()). flight_training_lead_created
+    // is the backend-confirmed counterpart to landing_page_lead_submitted
+    // above -- it only fires once capture-waitlist-lead's CRM write (the
+    // authoritative persistence path, see that function's own header
+    // comment) actually succeeds, not merely once the form was submitted.
+    'waitlist_form_started', 'flight_training_lead_created',
     // Abandoned Checkout Recovery Repair (v152) -- the _clicked half of the
     // checkout_recovery_N_sent/_clicked/checkout_recovered funnel (see the
     // header comment above for the full event list and which half of each

@@ -460,17 +460,11 @@
 
     var taylorForm = document.getElementById('taylorForm');
     var taylorSuccess = document.getElementById('taylorSuccess');
-    var taylorSubmitTracked = false;
     if (taylorForm) {
+      wireWaitlistFormStarted(taylorForm, 'taylor');
       taylorForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        submitToFormspree(taylorForm, taylorSuccess, function () {
-          if (taylorSubmitTracked) return;
-          taylorSubmitTracked = true;
-          if (window.apexTrack) apexTrack('landing_page_lead_submitted', { landing_page: 'taylor' });
-          else if (window.gtag) gtag('event', 'landing_page_lead_submitted', { landing_page: 'taylor' });
-          captureWaitlistLead(taylorForm);
-        });
+        submitWaitlistForm(taylorForm, taylorSuccess, 'taylor');
       });
     }
   </script>

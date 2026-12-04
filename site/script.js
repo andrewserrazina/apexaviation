@@ -100,10 +100,16 @@ if (form) {
   });
 }
 
-// Waitlist form -- also lands the lead in the CRM (leads table), in
-// parallel with the Formspree submission above. Fire-and-forget: if
-// this fails, the visitor still sees the normal Formspree success
-// state, since Formspree remains the primary, user-visible path.
+// Lands the lead in the CRM (leads table). Project Takeoff Phase B,
+// B1.3: this is the AUTHORITATIVE persistence path for every
+// waitlist-style form on the site -- submitWaitlistForm() below only
+// shows the customer-facing success state and fires the
+// flight_training_lead_created conversion event once THIS resolves ok,
+// not based on Formspree. Retries a bounded number of times with
+// backoff before giving up, since a retried request for the same email
+// is naturally idempotent server-side (capture-waitlist-lead's own
+// dedup-by-email check finds the already-inserted row rather than
+// creating a duplicate or re-sending the admin notification).
 //
 // Shared by every waitlist-style form on the site, not just the
 // homepage's -- a form identifies itself via an optional hidden
@@ -113,7 +119,8 @@ if (form) {
 // fields (added for the Hutto/Taylor landing page's more detailed
 // waitlist ask); capture-waitlist-lead appends whichever of those are
 // present to the lead's notes, same pattern as zip/services already did.
-function captureWaitlistLead(form) {
+function captureWaitlistLead(form, attempt = 1) {
+  const MAX_ATTEMPTS = 3;
   const data = new FormData(form);
   return fetch('https://wqzfhcjsfzwrimvsudxy.supabase.co/functions/v1/capture-waitlist-lead', {
     method: 'POST',
@@ -136,11 +143,67 @@ function captureWaitlistLead(form) {
       lessonWindow2: data.get('lessonWindow2') || '',
     }),
   }).then(response => {
-    if (!response.ok) console.warn('CRM lead capture returned an error; primary Formspree record was preserved.');
-    return response.ok;
-  }).catch(() => {
-    console.warn('CRM lead capture failed; primary Formspree record was preserved.');
+    if (response.ok) return true;
+    throw new Error('capture-waitlist-lead returned ' + response.status);
+  }).catch((err) => {
+    if (attempt < MAX_ATTEMPTS) {
+      const delayMs = attempt * 600;
+      return new Promise((resolve) => setTimeout(resolve, delayMs)).then(() => captureWaitlistLead(form, attempt + 1));
+    }
+    console.error('CRM lead capture failed after ' + MAX_ATTEMPTS + ' attempts; Formspree record (if any) was still submitted independently.', err);
     return false;
+  });
+}
+
+// Fires once per form, on the visitor's first interaction with any of
+// its fields -- "waitlist form started" (Project Takeoff Phase B,
+// B2.1), distinct from "submitted" below.
+function wireWaitlistFormStarted(form, landingPage) {
+  if (!form) return;
+  form.addEventListener('focusin', () => {
+    if (window.apexTrack) window.apexTrack('waitlist_form_started', { landing_page: landingPage });
+  }, { once: true });
+}
+
+// Shared orchestrator for every waitlist-style form. Formspree still
+// receives the same submission, in parallel, as an independent backup
+// destination (its autoresponder/inbox record retains its own value),
+// but its outcome no longer gates the UI or any conversion event --
+// only captureWaitlistLead's (the CRM write) does, per B1.3. If the
+// CRM write fails even after its own internal retries, the customer is
+// told honestly rather than shown a false success state; their
+// submission is not lost regardless (Formspree likely still has it,
+// and capture-waitlist-lead's own best-effort failure log preserves it
+// server-side either way -- see supabase-portal-schema-v169).
+function submitWaitlistForm(form, successEl, landingPage) {
+  const btn = form.querySelector('[type="submit"]');
+  const originalText = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+  if (window.apexTrack) window.apexTrack('landing_page_lead_submitted', { landing_page: landingPage });
+  else if (window.gtag) window.gtag('event', 'landing_page_lead_submitted', { landing_page: landingPage });
+
+  fetch('https://formspree.io/f/xzdqylpz', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: new FormData(form),
+  }).catch(() => { /* independent backup channel -- its own failure doesn't affect the CRM path below */ });
+
+  return captureWaitlistLead(form).then((crmOk) => {
+    if (btn) { btn.disabled = false; btn.textContent = originalText; }
+
+    if (crmOk) {
+      form.style.display = 'none';
+      successEl.classList.add('visible');
+      apexTrackLead(form.id || 'form');
+      if (window.apexTrack) window.apexTrack('flight_training_lead_created', { landing_page: landingPage });
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'flight_training_interest_submitted', { form_id: form.id, page_path: window.location.pathname });
+      }
+    } else {
+      alert("We couldn't save your information just now. Please try again in a moment, or email info@apexaviationtx.com directly so we don't lose your spot.");
+    }
+    return crmOk;
   });
 }
 
@@ -149,6 +212,7 @@ const waitlistSuccess = document.getElementById('waitlistSuccess');
 const waitlistServiceError = document.getElementById('waitlistServiceError');
 const waitlistSuccessMsg = document.getElementById('waitlistSuccessMsg');
 if (waitlistForm) {
+  wireWaitlistFormStarted(waitlistForm, 'home');
   waitlistForm.addEventListener('submit', (e) => {
     e.preventDefault();
     // Checkbox inputs (Taylor page) or a single <select name="services">
@@ -179,11 +243,7 @@ if (waitlistForm) {
       }
     }
 
-    submitToFormspree(waitlistForm, waitlistSuccess, () => {
-      if (window.apexTrack) window.apexTrack('landing_page_lead_submitted', { landing_page: 'home' });
-      else if (window.gtag) window.gtag('event', 'landing_page_lead_submitted', { landing_page: 'home' });
-      captureWaitlistLead(waitlistForm);
-    });
+    submitWaitlistForm(waitlistForm, waitlistSuccess, 'home');
   });
 }
 

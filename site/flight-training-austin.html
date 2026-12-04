@@ -622,8 +622,8 @@
 
     var austinForm = document.getElementById('austinForm');
     var austinSuccess = document.getElementById('austinSuccess');
-    var austinSubmitTracked = false;
     if (austinForm) {
+      wireWaitlistFormStarted(austinForm, 'austin');
       austinForm.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!austinForm.reportValidity()) return;
@@ -632,13 +632,7 @@
         var goal = document.getElementById('aGoal').value;
         document.getElementById('aServicesHidden').value =
           goal === 'Certificated, want a flight review or IPC' ? 'IPC / BFR / Currency' : 'Private Pilot Training';
-        submitToFormspree(austinForm, austinSuccess, function () {
-          if (austinSubmitTracked) return;
-          austinSubmitTracked = true;
-          if (window.apexTrack) apexTrack('landing_page_lead_submitted', { landing_page: 'austin' });
-          else if (window.gtag) gtag('event', 'landing_page_lead_submitted', { landing_page: 'austin' });
-          captureWaitlistLead(austinForm);
-        });
+        submitWaitlistForm(austinForm, austinSuccess, 'austin');
       });
     }
   </script>
