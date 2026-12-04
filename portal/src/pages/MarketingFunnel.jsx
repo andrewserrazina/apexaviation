@@ -142,6 +142,7 @@ export default function MarketingFunnel() {
   const [channelRows, setChannelRows] = useState([])
   const [activation, setActivation] = useState(null)
   const [revenue, setRevenue] = useState(null)
+  const [ftFunnel, setFtFunnel] = useState(null)
   const [dataQuality, setDataQuality] = useState(null)
   const [utmSort, setUtmSort] = useState('revenue')
 
@@ -157,7 +158,7 @@ export default function MarketingFunnel() {
       const p_start = start ? start.toISOString() : null
       const p_end = end ? end.toISOString() : null
 
-      const [execRes, readyRes, cpRes, gsRes, utmRes, chanRes, actRes, revRes, dqRes] = await Promise.all([
+      const [execRes, readyRes, cpRes, gsRes, utmRes, chanRes, actRes, revRes, dqRes, ftRes] = await Promise.all([
         supabase.rpc('get_marketing_executive_funnel', { p_start, p_end }),
         supabase.rpc('get_readiness_funnel_stats', { p_start, p_end }),
         supabase.rpc('get_checkride_prep_funnel_stats', { p_start, p_end }),
@@ -167,10 +168,14 @@ export default function MarketingFunnel() {
         supabase.rpc('get_portal_activation_funnel', { p_start, p_end }),
         supabase.rpc('get_marketing_revenue_summary', { p_start, p_end }),
         supabase.rpc('get_analytics_data_quality', { p_documented_event_count: DOCUMENTED_EVENT_COUNT }),
+        // Project Takeoff Phase B, B2.2 -- local flight-training
+        // acquisition funnel, independent of the Apex Advantage sections
+        // above. supabase-portal-schema-v170.sql.
+        supabase.rpc('get_flight_training_funnel_stats', { p_start, p_end }),
       ])
       if (cancelled) return
 
-      const firstError = [execRes, readyRes, cpRes, gsRes, utmRes, chanRes, actRes, revRes, dqRes].find(r => r.error)
+      const firstError = [execRes, readyRes, cpRes, gsRes, utmRes, chanRes, actRes, revRes, dqRes, ftRes].find(r => r.error)
       if (firstError) setError(firstError.error.message)
 
       setExecutive(execRes.data || null)
@@ -182,6 +187,7 @@ export default function MarketingFunnel() {
       setActivation(actRes.data || null)
       setRevenue(revRes.data || null)
       setDataQuality(dqRes.data || null)
+      setFtFunnel(ftRes.data || null)
       setLoading(false)
     }
     load()
@@ -228,6 +234,13 @@ export default function MarketingFunnel() {
     { label: 'Account Created', users: readiness.account_created },
     { label: 'Checkride Prep Clicked', users: readiness.checkride_prep_clicked },
     { label: 'Checkride Prep Purchased', users: readiness.checkride_prep_purchased },
+  ] : []
+
+  const ftFunnelSteps = ftFunnel ? [
+    { label: 'Landing Page Views', users: ftFunnel.landing_page_views },
+    { label: 'Waitlist Started', users: ftFunnel.waitlist_started },
+    { label: 'Waitlist Submitted', users: ftFunnel.waitlist_submitted },
+    { label: 'Lead Confirmed Created', users: ftFunnel.leads_created },
   ] : []
 
   const checkrideSteps = checkridePrep ? [
@@ -542,6 +555,56 @@ export default function MarketingFunnel() {
                 Revenue is based on verified Apex purchase records (purchase_completed's own price field, sourced the same way the post-checkout success screens are), not raw GA4 purchase-event totals — historical GA4 revenue may be inflated by the duplicate-tracking bug fixed alongside this dashboard and should not be treated as authoritative.
               </p>
             </>
+          )}
+
+          {/* ── 9. Flight Training Lead Funnel ── */}
+          <SectionHeader title="Flight Training Lead Funnel" sub="Local Central Texas in-person acquisition, independent of the Apex Advantage sections above (Project Takeoff). Cohort = visitors who viewed a flight-training-relevant landing page in this range. 'Lead Confirmed Created' is the backend-confirmed CRM write, not just a form submission — see capture-waitlist-lead's own authoritative-persistence-path comment." />
+          {ftFunnel && <FunnelRows steps={ftFunnelSteps} />}
+          <div className="stat-grid" style={{ marginTop: 12 }}>
+            <div className="stat-card">
+              <p className="stat-card__label">Total Leads (All Time)</p>
+              <p className="stat-card__value">{ftFunnel?.total_leads_all_time ?? 0}</p>
+              <p className="stat-card__sub">current CRM state, not range-filtered</p>
+            </div>
+            <div className="stat-card">
+              <p className="stat-card__label">Consultations Requested / Booked / Completed</p>
+              <p className="stat-card__value">N/A</p>
+              <p className="stat-card__sub">not yet tracked — consultation booking isn't built yet (Release B)</p>
+            </div>
+            <div className="stat-card">
+              <p className="stat-card__label">Enrollment Commitments / Enrollments</p>
+              <p className="stat-card__value">N/A</p>
+              <p className="stat-card__sub">not yet tracked — no enrollment flow exists yet</p>
+            </div>
+            <div className="stat-card">
+              <p className="stat-card__label">Cost Per Lead / Ad Spend</p>
+              <p className="stat-card__value">N/A</p>
+              <p className="stat-card__sub">no advertising spend data connected — never shown as $0</p>
+            </div>
+          </div>
+          {ftFunnel?.pipeline_breakdown && Object.keys(ftFunnel.pipeline_breakdown).length > 0 && (
+            <div className="table-wrap" style={{ marginTop: 16 }}>
+              <table className="data-table">
+                <thead><tr><th>Pipeline Stage</th><th>Leads</th></tr></thead>
+                <tbody>
+                  {Object.entries(ftFunnel.pipeline_breakdown).sort((a, b) => b[1] - a[1]).map(([stage, count]) => (
+                    <tr key={stage}><td>{stage}</td><td>{count}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {ftFunnel?.segment_breakdown && Object.keys(ftFunnel.segment_breakdown).length > 0 && (
+            <div className="table-wrap" style={{ marginTop: 16 }}>
+              <table className="data-table">
+                <thead><tr><th>Location Segment</th><th>Leads</th></tr></thead>
+                <tbody>
+                  {Object.entries(ftFunnel.segment_breakdown).sort((a, b) => b[1] - a[1]).map(([segment, count]) => (
+                    <tr key={segment}><td>{segment}</td><td>{count}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
 
           {/* ── 10. Data Quality (collapsed by default) ── */}
