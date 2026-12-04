@@ -101,6 +101,17 @@ Legend — Status: `verified` (existing functionality satisfies the requirement,
 - **Database changes:** New migration, additive only, no backfill of historical rows.
 - **Approval required:** Migration approval per authorization boundary.
 
+### GEO-01 — Geographic qualification tracking (B4.1)
+- **Priority:** P1
+- **Description:** No way to distinguish a genuinely local (Central Texas) flight-training prospect from a nonlocal one, or to record relocation plans — needed so staff can prioritize follow-up toward people who can actually train at Taylor.
+- **Existing implementation discovered:** `location_segment` (`austin_in_person` | `virtual` | `both`) already exists on `leads`, but tracks a *different* thing — which service type the visitor selected on the waitlist form, not whether they're actually local. Overloading it with a second meaning would silently break `CRM.jsx`'s segment filter and `Broadcast.jsx`'s attribution filters, both already reading it as a service-type field. `PIPELINE_STAGE_OPTIONS`/`PIPELINE_STAGE_LABELS` (`lib/leads.js`) provided the established array-of-`{value,label}` + editable-`<select>` pattern to mirror for a new enum field.
+- **Correction:** Added a new `geographic_qualification` column (migration v171) with the directive's exact five-value policy (`local`, `local_training_interest`, `future_local`, `nonlocal`, `unclassified`, default `unclassified`). `capture-waitlist-lead` auto-sets only `local_training_interest`, and only when the submission's page source is the Taylor landing page specifically — the one signal in the policy that's explicit rather than inferred. Every other value (`local`, `future_local`, `nonlocal`) is staff-set in the CRM after an actual conversation, per the directive's explicit prohibition on inferring residency from zip codes, social engagement, email domains, or landing-page visits alone. The auto-set path is upgrade-only on duplicate resubmission — it never overwrites a value staff already set.
+- **Files affected:** `portal/supabase/functions/capture-waitlist-lead/index.ts`, `portal/src/lib/leads.js` (new `GEOGRAPHIC_QUALIFICATION_OPTIONS`/`GEOGRAPHIC_QUALIFICATION_LABELS`), `portal/src/pages/CRM.jsx` (new editable select in the lead detail drawer, next to the existing read-only `location_segment` row).
+- **Database changes:** New column + index on `leads` (migration v171) — **NOT applied to production**, needs-approval.
+- **Test coverage:** 2 new tests for `classifyGeographicQualification()` in `captureWaitlistLead.test.js` (Taylor source → `local_training_interest`; every other source, including empty, → `unclassified`). Full suite re-run green (50 files / 1511 tests) and production build verified after the `lib/leads.js`/`CRM.jsx` changes.
+- **Status:** `fixed` — committed `e80872a` on `claude/project-takeoff`. Migration not applied, not deployed, not merged.
+- **Approval required:** Apply migration v171 before the new column/UI reflects real data (the CRM dropdown will otherwise read/write a column that doesn't exist yet in production).
+
 ### CRM-01 — Pipeline stage enum can't represent the flight-school lifecycle
 - **Priority:** P0
 - **Description:** Current `pipeline_stage` values (`new, contacted, qualified, offer_sent, won, lost, nurture`) have no Consultation-scheduled/completed, Discovery-flight-pending/completed, or Enrollment-pending-vs-Enrolled distinction.
