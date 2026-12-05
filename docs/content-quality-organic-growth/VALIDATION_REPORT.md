@@ -1,7 +1,7 @@
 # Validation Report
 
 Branch: `claude/content-quality-organic-growth`
-Covers: Release A (Technical Integrity) and Release B (Educational Value & Conversion)
+Covers: Release A (Technical Integrity), Release B (Educational Value & Conversion), and Release C/D (Educational Authority Expansion & Final Integration) — see §8 for the Release C/D addendum
 Validated: 2026-12-05
 
 ---
@@ -124,7 +124,54 @@ authorization:
 
 No write operations were performed against production at any point in this session.
 
-## 7. Overall verdict
+## 7. Release C/D addendum — expanded validation
+
+Everything in §1–7 above was re-run (not just re-stated) after Release C and D's work, plus several
+checks §1–7 didn't originally cover:
+
+**Test suite**: still 52 files / 1,538 tests passing — Release C/D added documentation and content
+only, no new application code, so the count is unchanged from the Release B figure.
+
+**Production build**: `npm run build` (Vite) completes cleanly in ~1.3s, no errors or warnings.
+
+**Lint**: `npm run lint` (oxlint) reports only pre-existing warnings (unused variables/parameters in
+`supabase/functions/*`, `portal/test/*`, and a few `.jsx` files) — confirmed via `git diff
+--name-only` that zero `.ts`/`.jsx` files outside `site/` or `portal/test/` were touched by this
+branch at all, so none of these warnings are attributable to Release A–D's work.
+
+**Lead capture / attribution / checkout / auth regression** (Release D §6's explicit ask, "in an
+isolated environment"): ran the 8 existing test files that specifically cover this surface
+(`captureWaitlistLead`, `submitWaitlistForm`, `acquisitionAttributionRepair`,
+`attributionPersistence`, `abandonedCheckoutRecovery`, `checkoutObservability`,
+`staticPortalAuth`, `stripeWebhookRetry`) — 122/122 passing. These tests run against mocked/stubbed
+Supabase clients (the existing isolated-environment convention for this codebase), not live
+production — no real customer records, payments, or production database writes were made or
+needed.
+
+**Internal link validation**: extracted every internal `href` from all 19 content pages plus
+`fleet.html` (57 unique paths) and confirmed each resolves to a real file on disk, accounting for
+this site's extensionless-URL convention. Zero broken links.
+
+**Full accessibility re-sweep**: ran a fresh desktop+mobile Playwright pass (40 page loads total: 20
+pages × 2 viewports) across every materially-revised page, with a fresh `axe-core` scan on each
+desktop load. Result: zero console/page errors anywhere. The scan caught **two new** color-contrast
+violations this session's own Release C content introduced — a diagram caption and a new dated
+disclaimer, both reusing an existing low-contrast convention without checking it — fixed
+immediately (see `CORRECTION_REGISTER.md`, A11Y-03). A further three instances of that same
+convention were confirmed pre-existing (via diff) on other articles and deliberately left alone as
+a separate, out-of-scope finding (A11Y-04), consistent with this report's existing disposition on
+A11Y-02.
+
+**SEO/structured-data**: see `SEO_STRUCTURED_DATA_AUDIT.md` for the full pass — sitemap `lastmod`
+staleness and 13 over-length meta descriptions were found and fixed; canonical URLs, JSON-LD
+validity, indexability, and robots.txt were all verified already correct.
+
+**Branch integration**: see `PROJECT_TAKEOFF_INTEGRATION.md` — confirmed via `git merge-base` that
+this branch is a strict linear superset of both `main` and `claude/project-takeoff`, so there is no
+merge conflict to reconcile. Pricing consistency ($185/$75/$260) re-verified directly across all
+five files that state it.
+
+## 8. Overall verdict
 
 No regressions found. All 1,538 automated tests pass. No new console/runtime errors on any
 changed page. No new broken internal links. The one new accessibility finding is a consistent
