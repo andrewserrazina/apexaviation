@@ -37,7 +37,7 @@ Every authoritative source cited by a finding in `CORRECTION_REGISTER.md`, conso
 | Airplane Flying Handbook, FAA-H-8083-3C, Ch. 18 | MOQ-11 ("positive airplane control has priority over all other considerations") | Direct fetch | 2026-12-04 |
 | AC 61-98E (Currency Requirements and Guidance for the Flight Review and IPC), dated 10/30/2024 | IPC article general corroboration | FAA documentLibrary index (confirmed current, no later edition found) | 2026-12-04 |
 | AC 61-136B (FAA Approval of ATDs), dated 9/12/2018 | SIM-05 (device Letter of Authorization) | FAA documentLibrary index (confirmed current, no later edition found) | 2026-12-04 |
-| AC 00-63B (Use of Cockpit Displays of Digital Weather and Aeronautical Information) | WX-04 (datalink weather latency, not yet added to article) | WebSearch-indexed FAA documentLibrary page | 2026-12-04 |
+| AC 00-63B (Use of Cockpit Displays of Digital Weather and Aeronautical Information) | WX-04 (datalink weather latency — added to the article via the NTSB SA-017 citation below) | WebSearch-indexed FAA documentLibrary page | 2026-12-04 |
 | NTSB Safety Alert SA-017 | WX-04 (datalink weather can be 15-20 min older than displayed age) | data.ntsb.gov/advocacy/safety-alerts/Documents/SA-017.pdf | 2026-12-04 |
 
 ## Aeronautical Information Manual (AIM)
