@@ -96,6 +96,9 @@ function h(tag, attrs = {}, ...children) {
   return e;
 }
 
+// replaceChildren() turns null into the text "null": always drop empty slots first.
+const fill = (el, ...kids) => el.replaceChildren(...kids.flat().filter((k) => k != null && k !== false));
+
 const VERDICT_TEXT = { best: 'Best answer.', plausible: 'Reasonable, but not the best answer from this evidence.', incorrect: 'Not supported by the evidence.' };
 
 /**
@@ -148,7 +151,7 @@ export function createDiagnose(root, file, { setup, onStart, onComplete, status 
     const retry = h('button', { type: 'button', class: 'lab-btn lab-btn--ghost', hidden: true }, 'Try again');
     form.append(h('div', { class: 'quiz__actions' }, submit, retry), result);
 
-    runner.replaceChildren(
+    fill(runner, 
       h('div', { class: 'dx-head' }, back),
       title,
       h('p', { class: 'dx-objective' }, h('strong', {}, 'Objective: '), s.objective),
@@ -170,13 +173,13 @@ export function createDiagnose(root, file, { setup, onStart, onComplete, status 
         const fb = form.querySelector(`#${CSS.escape(`${s.id}-${st.id}-fb`)}`);
         fb.hidden = false;
         fb.className = `dx-feedback dx-feedback--${c.verdict}`;
-        fb.replaceChildren(
+        fill(fb, 
           h('p', {}, h('strong', {}, VERDICT_TEXT[c.verdict]), ' ', c.feedback),
           c.verdict === 'best' ? null : h('p', {}, h('strong', {}, 'Best answer: '), `${best.text}. ${best.feedback}`));
         form.querySelectorAll(`input[name="${s.id}-${st.id}"]`).forEach((i) => { i.disabled = true; });
       }
       result.className = `dx-result ${r.passed ? 'dx-result--pass' : 'dx-result--retry'}`;
-      result.replaceChildren(
+      fill(result, 
         h('p', {}, h('strong', {}, `${r.score} of ${r.total} best answers. `), r.passed ? 'You interpreted the evidence well.' : 'Read the feedback, then try again.'),
         h('h4', { class: 'dx-h4' }, 'Debrief'),
         h('p', {}, h('strong', {}, 'Telling the possibilities apart: '), s.debrief.distinguish),

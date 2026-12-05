@@ -57,3 +57,18 @@ export function animationLoop(frame) {
 }
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Keeps the selected tab visible in a horizontally scrolling tab bar (phones), without moving the page. */
+export function revealTab(tab) {
+  const bar = tab?.parentElement;
+  if (!bar) return;
+  const adjust = () => {
+    if (bar.scrollWidth <= bar.clientWidth || tab.getAttribute('aria-selected') !== 'true') return;
+    const t = tab.getBoundingClientRect(), b = bar.getBoundingClientRect();
+    if (t.left < b.left) bar.scrollLeft -= b.left - t.left + 8;
+    else if (t.right > b.right) bar.scrollLeft += t.right - b.right + 8;
+  };
+  adjust();
+  // Web fonts can swap in after the first layout and widen the tabs: adjust again once they are ready.
+  document.fonts?.ready.then(adjust);
+}

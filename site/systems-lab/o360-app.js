@@ -6,7 +6,7 @@ import { createGuide, createQuiz } from './lib/lesson.js';
 import { createDiagnose } from './lib/diagnose.js';
 import { recordLabAttempt, recordLabView, recordScenarioAttempt, loadLesson, saveLesson, nextLessonState, resumePoint,
   loadAllProgress, learningLevels } from './lib/progress.js';
-import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, webglAvailable, prefersReducedMotion } from './lib/shell.js';
+import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, webglAvailable, prefersReducedMotion, revealTab } from './lib/shell.js';
 import { labTracker } from './lib/track.js';
 
 const PKG = '/systems-lab/packages/o360-engine/0.1.1';
@@ -126,6 +126,7 @@ function selectTab(id) {
   // Narrow screens use this to drop whatever the selected tab does not need (o360.css), so lesson text sits
   // right under the (sticky) engine instead of below the whole control column.
   $('main').dataset.tab = id;
+  revealTab($(id));
   if (id === 't-guided' && !ui.guideStarted) { ui.guideStarted = true; startGuide(); }
   if (TAB_MODE[id] !== 'sources') labTracker.once('systems_lab_mode_entered', { lab: LAB_ID, mode: TAB_MODE[id] });
 }

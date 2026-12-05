@@ -153,6 +153,8 @@ for (const dev of ['desktop', 'iphone_15', 'android_small']) {
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 20000 });
   await page.waitForSelector('.dx-open');
   check(dev, 'pitot #diagnose opens the Diagnose tab', (await page.getAttribute('#t-diagnose', 'aria-selected')) === 'true');
+  const tabBox = await page.evaluate(() => { const t = document.getElementById('t-diagnose').getBoundingClientRect(), b = document.querySelector('.lab-tabs').getBoundingClientRect(); return { tl: t.left, tr: t.right, bl: b.left, br: b.right }; });
+  check(dev, 'selected tab is scrolled fully into view in the tab bar', tabBox.tl >= tabBox.bl - 1 && tabBox.tr <= tabBox.br + 1, tabBox);
   await page.screenshot({ path: path.join(outDir, `pitot_diagnose_list_${dev}.png`) });
   const file = await page.evaluate(async () => (await fetch('/systems-lab/content/pitot-static-diagnose.json')).json());
   const sc = file.scenarios.find((s) => s.id === 'ps-dx-02');
@@ -170,6 +172,7 @@ for (const dev of ['desktop', 'iphone_15', 'android_small']) {
   check(dev, 'scenario scored 1 of 2 with plausible-answer feedback and debrief', /1 of 2/.test(res) && /Telling the possibilities apart/.test(res)
     && /Reasonable, but not the best/.test(await page.textContent(`#ps-dx-02-${sc.steps[0].id}-fb`)), res.slice(0, 80));
   await page.screenshot({ path: path.join(outDir, `pitot_diagnose_feedback_${dev}.png`), fullPage: dev === 'desktop' });
+  check(dev, 'no stray "null"/"undefined" text in a scenario', !/(null|undefined)/.test(await page.innerText('.dx-run')));
   await page.waitForTimeout(200);
   const w = (await page.evaluate(() => window.__writes)).find((x) => x.row?.attempt_type === 'diagnostic_scenario');
   check(dev, 'scenario attempt row: item id, idempotency key, verdicts', w && w.row.item_id === 'ps-dx-02' && /^[0-9a-f-]{36}$/.test(w.row.client_attempt_id) && w.row.results[0].verdict === 'plausible' && w.row.passed === false, w?.row);
@@ -219,6 +222,7 @@ for (const dev of ['desktop', 'iphone_se', 'iphone_15', 'tablet', 'phone_landsca
   await page.click('.dx-open[aria-describedby="dx-obj-o3-dx-02"]');
   await page.waitForSelector('.dx-form');
   const st = await page.evaluate(() => APEX_O360.state());
+  check(dev, 'engine scenario: no stray "null"/"undefined" text', !/(null|undefined)/.test(await page.innerText('.dx-run')));
   check(dev, 'engine scenario sets crank 370 (cyl 3 compressing)', Math.round(st.crank_deg) === 370 && st.cylinders.find((c) => c.cylinder === 3).phase === 'compression');
   if (DEVICES[dev].isMobile && DEVICES[dev].viewport.height > DEVICES[dev].viewport.width && DEVICES[dev].viewport.width < 980) {
     check(dev, 'engine pinned while answering a scenario (portrait)', await page.$eval('.o360-stage', (e) => getComputedStyle(e).position === 'sticky'));

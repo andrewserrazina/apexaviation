@@ -10,7 +10,7 @@ import { createGuide, createQuiz } from './lib/lesson.js';
 import { createDiagnose } from './lib/diagnose.js';
 import { recordLabAttempt, recordLabView, recordScenarioAttempt, loadLesson, saveLesson, nextLessonState, resumePoint,
   loadAllProgress, learningLevels } from './lib/progress.js';
-import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop } from './lib/shell.js';
+import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, revealTab } from './lib/shell.js';
 import { labTracker } from './lib/track.js';
 
 const PKG = '/systems-lab/packages/pitot-static/0.1.0';
@@ -110,6 +110,7 @@ function selectTab(id, { focusTab = false } = {}) {
   }
   $('workspace').hidden = !(id === 't-lab' || id === 't-guided' || id === 't-diagnose');
   $('main').dataset.tab = id;
+  revealTab($(id));
   if (focusTab) $(id).focus();
   if (id === 't-aircraft') startViewer(); else ui.viewer?.pause();
   if (id === 't-aircraft') ui.viewer?.resume();
