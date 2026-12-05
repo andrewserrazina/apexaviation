@@ -73,6 +73,11 @@ Every authoritative source cited by a finding in `CORRECTION_REGISTER.md`, conso
 
 Note: FAA Advisory Circular 61-136B (the device-approval/LOA AC) could not be fetched (FAA PDF 403'd; a Scribd mirror was JS-gated) — its specific BATD/AATD technical-distinction criteria and Letter-of-Authorization mechanics were **not** used in the article as a result. The expansion relies only on the verified §61.65 regulatory text itself, plus the article's pre-existing, appropriately hedged "confirm the device's current FAA authorization" language.
 
+| Source | Used for | Date checked | Access method |
+|---|---|---|---|
+| FAA-S-ACS-8C (November 2023), Appendix 1 "Instrument Proficiency Check" | IPC-05 (resolved) — required IPC task table and the exact BATD/AATD device-eligibility limits on `blog-ipc-what-to-expect.html` | 2026-12-05 | Gleim Aviation's reproduction PDF (`gleim.com/public/aviation/acs/Gleim_Aviation_ACS_Instrument.pdf`) — FAA's own PDF 403'd; downloaded and text-extracted locally with `pdftotext -layout` after the fetch agent could not read the binary PDF itself. Front matter/Revision History within the extracted text confirms this is genuinely FAA-S-ACS-8C, November 2023 (not a stale edition) |
+| 14 CFR §61.57(c), (d) (Cornell LII mirror) | The "Am I Current, or Do I Need an IPC?" worked currency-timeline example on `blog-ipc-what-to-expect.html` | 2026-12-05 | Cornell LII (`law.cornell.edu/cfr/text/14/61.57`) |
+
 ## Access-method disclosures (apply across multiple findings)
 
 - **eCFR.gov's human-facing pages blocked automated fetches** with an anti-bot redirect (`unblock.federalregister.gov`) in multiple research passes this session. Where this happened, the pass used either eCFR's own structured-data API export (`ecfr.gov/api/versioner/v1/full/...`, which serves the same current, official codified text as XML) or the Cornell Legal Information Institute's mirror (`law.cornell.edu/cfr/text/14/...`), which republishes the same in-force CFR text. Both are disclosed per-finding above; neither is a secondary summary or paraphrase.
