@@ -1,0 +1,59 @@
+// Shared page plumbing for the Systems Lab hub and every lab page: sign-in gate, registry, mode gating,
+// analytics context, WebGL detection and battery-friendly animation. Framework-free.
+import { currentContext, modeIsVisible } from './release.js';
+import { labTracker } from './track.js';
+
+export const REGISTRY_URL = '/systems-lab/content/labs.json';
+
+/** Same gate as v0.1: any signed-in member (same Supabase session as portal.html). localhost skips it so the
+ *  page can be tested without credentials. Returns the member id (or 'local'), or null after redirecting. */
+export async function requireSession(loginDest) {
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) return 'local';
+  try {
+    const { data } = await window.apexSupabase.auth.getSession();
+    const id = data?.session?.user?.id;
+    if (id) { labTracker.setContext({ profile_id: id }); return id; }
+  } catch { /* fall through to login */ }
+  location.replace(`/portal-login.html?dest=${encodeURIComponent(loginDest)}`);
+  return null;
+}
+
+export async function loadRegistry() {
+  const r = await fetch(REGISTRY_URL);
+  if (!r.ok) throw new Error(`registry ${r.status}`);
+  return r.json();
+}
+
+export const labEntry = (registry, id) => registry.labs.find((l) => l.id === id);
+
+/** Shows or hides each tab whose data-mode is gated by the registry. Returns the visible mode names. */
+export function applyModeGates(lab, ctx = currentContext()) {
+  const visible = [];
+  document.querySelectorAll('.lab-tab[data-mode]').forEach((tab) => {
+    const on = modeIsVisible(lab.modes[tab.dataset.mode], ctx);
+    tab.hidden = !on;
+    if (on) visible.push(tab.dataset.mode);
+  });
+  return visible;
+}
+
+export function webglAvailable() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch { return false; }
+}
+
+/** requestAnimationFrame loop that stops while the tab is hidden (battery and thermals on phones). */
+export function animationLoop(frame) {
+  let id = 0;
+  let last = performance.now();
+  const tick = (now) => { const dt = Math.min(0.1, (now - last) / 1000); last = now; frame(dt, now); id = requestAnimationFrame(tick); };
+  const start = () => { if (!id) { last = performance.now(); id = requestAnimationFrame(tick); } };
+  const stop = () => { cancelAnimationFrame(id); id = 0; };
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  start();
+  return { stop, start, get running() { return !!id; } };
+}
+
+export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

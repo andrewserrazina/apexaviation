@@ -96,13 +96,17 @@ test('quiz answers exist, ids are unique, and scoring works', () => {
   assert.ok(lesson.quiz.pass_score <= lesson.quiz.questions.length);
 });
 
-test('portal wiring: Systems Lab link is a plain link the section router ignores; login returns to the lab', () => {
+test('portal wiring: Systems Lab link (to the v0.2 hub) is a plain link the section router ignores; login returns to the lab', () => {
   const portal = read('../../site/portal.html');
-  const m = portal.match(/<a class="portal-nav__item" href="\/systems-lab\/pitot-static"[^>]*>/);
+  const m = portal.match(/<a class="portal-nav__item" href="\/systems-lab\/"[^>]*>/);
   assert.ok(m, 'nav link present');
   assert.ok(!/data-section/.test(m[0]), 'no data-section (portal-stable.js only routes [data-section])');
   assert.match(read('../../site/portal-stable.js'), /querySelectorAll\('\.portal-nav__item\[data-section\]'\)/);
   const login = read('../../site/portal-login.html');
   assert.match(login, /safeDest === 'systems-lab-pitot-static'[\s\S]{0,80}return 'systems-lab\/pitot-static'/);
-  assert.match(read('../../site/systems-lab/app.js'), /portal-login\.html\?dest=systems-lab-pitot-static/);
+  assert.match(login, /safeDest === 'systems-lab'\)[\s\S]{0,80}return 'systems-lab\/'/);
+  // v0.2: every page uses the shared gate in lib/shell.js with its own login destination.
+  assert.match(read('../../site/systems-lab/lib/shell.js'), /location\.replace\(`\/portal-login\.html\?dest=\$\{encodeURIComponent\(loginDest\)\}`\)/);
+  assert.match(read('../../site/systems-lab/app.js'), /requireSession\('systems-lab-pitot-static'\)/);
+  assert.match(read('../../site/systems-lab/hub.js'), /requireSession\('systems-lab'\)/);
 });

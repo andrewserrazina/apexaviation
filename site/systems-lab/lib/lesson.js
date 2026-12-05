@@ -12,10 +12,19 @@ function h(tag, attrs = {}, ...children) {
   return e;
 }
 
-/** Guided scenario. `runActions(actions)` applies a step's actions to the simulator; `setFocus(keys)` highlights
- *  instruments. Returns { show(index), index }. */
-export function createGuide(root, guided, { runActions, setFocus }) {
+/** Guided lesson (Learn mode), shared by every lab. `runActions(actions)` applies a step's actions to the
+ *  simulator; `setFocus(keys)` highlights instruments or parts. Optional:
+ *    objectives  string[] shown above the steps (from content/labs.json)
+ *    onStep(i)   called after each step is shown (progress saving; i is 0-based)
+ *    finishLabel text of the last step's button
+ *  Returns { show(index), index, count }. The student controls pacing: nothing advances on a timer. */
+export function createGuide(root, guided, { runActions, setFocus = () => {}, objectives = [], onStep, finishLabel = 'Take the knowledge check' }) {
   let index = 0;
+  if (objectives.length) {
+    root.append(h('details', { class: 'guide__objectives', open: true },
+      h('summary', {}, 'Learning objectives'),
+      h('ul', {}, ...objectives.map((o) => h('li', {}, o)))));
+  }
   const title = h('h3', { class: 'guide__title', tabindex: '-1' });
   const body = h('p', { class: 'guide__body' });
   const explainBtn = h('button', { type: 'button', class: 'lab-btn lab-btn--ghost', 'aria-expanded': 'false',
@@ -50,15 +59,16 @@ export function createGuide(root, guided, { runActions, setFocus }) {
     explain.hidden = true;
     explainBtn.setAttribute('aria-expanded', 'false');
     back.disabled = index === 0;
-    next.textContent = index === guided.steps.length - 1 ? 'Take the knowledge check' : 'Next';
+    next.textContent = index === guided.steps.length - 1 ? finishLabel : 'Next';
     progress.setAttribute('aria-valuenow', String(index + 1));
     progress.setAttribute('aria-label', `Step ${index + 1} of ${guided.steps.length}`);
     progress.firstChild.style.width = `${((index + 1) / guided.steps.length) * 100}%`;
     runActions(s.actions);
     setFocus(s.watch || []);
     if (moveFocus) title.focus();
+    onStep?.(index);
   }
-  return { show, get index() { return index; } };
+  return { show, get index() { return index; }, count: guided.steps.length };
 }
 
 /** Pure scoring, shared by the UI and the tests. */
