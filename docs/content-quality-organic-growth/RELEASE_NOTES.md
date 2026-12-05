@@ -3,8 +3,9 @@
 Branch: `claude/content-quality-organic-growth` (forked from `claude/project-takeoff`, which
 remains unmerged — this branch does not conflict with or duplicate its homepage/pricing work)
 
-**Status: Release A and Release B implementation-complete, pending consolidated owner technical
-review. Not merged. Not deployed.**
+**Status: Release A, Release B, Release C, and Release D implementation-complete, pending
+consolidated owner technical review. Not merged. Not deployed.** See
+`FINAL_REVIEW_PACKAGE.md` for the full Release A–D consolidated summary.
 
 ---
 
@@ -109,11 +110,67 @@ anywhere.
 - A manual screen-reader/keyboard-navigation pass was not performed; automated `axe-core`
   scanning was, and is documented in `VALIDATION_REPORT.md`.
 
+## Release C — Educational Authority Expansion
+
+Scope: per the directive's explicit focus list (private pilot training/checkride prep, instrument
+training/proficiency, scenario-based ADM, cost/timeline guidance, Central Texas weather/airspace/
+airports, common misconceptions), prioritized by existing organic performance among the candidate
+articles, with the two explicitly-authorized shared-component corrections folded in first.
+
+1. **Shared component corrections** (explicitly authorized): fixed the PROG-03 sitewide footer
+   link-label mismatch (36 files) and the sitewide low-contrast micro-copy convention on 27 public
+   pages — both previously flagged backlog items from Release B.
+2. **Simulator-hours article** (highest Release C organic performance, 714 impressions): added the
+   full BATD/AATD/FTD/FFS device-credit comparison table and the §61.65(j) combined-cap explanation
+   with three worked examples.
+3. **IPC article**: resolved the Release A IPC-05 backlog item with the exact, verbatim
+   FAA-S-ACS-8C Appendix 1 device-eligibility rule (a BATD cannot be used for any part of an IPC);
+   added a three-stage worked §61.57(c)/(d) currency timeline.
+4. **Go-around article**: replaced vague stabilized-approach language with the Airplane Flying
+   Handbook's actual 7-element criteria, decision altitudes, and the three cardinal go-around
+   principles (Power/Attitude/Configuration).
+5. **Scenario-based training article**: added the precise ACS Knowledge/Risk-Management/Skills
+   task structure and a second, private-pilot-level worked scenario.
+6. **Central Texas weather article**: resolved WX-04/WX-05 (NTSB datalink-weather-lag finding, AIM
+   20 NM thunderstorm-avoidance figure); added a seasonal reference table and a worked planning
+   scenario.
+7. **Austin Class C airspace guide**: resolved CLASSC-05/06/07 (Mode C veil extends to 10,000 ft,
+   glider/balloon exception, §91.117 speed limits); added the instructional cross-section diagram
+   the original directive specifically requested.
+8. **Austin airport guide**: resolved AIRPORT-11 (dated disclaimer); expanded Taylor Municipal
+   (T74) coverage to match other airports' depth; added a side-by-side comparison table.
+9. **Private pilot timeline article**: added the full §61.109(a) hour breakdown, linked to the
+   existing illustrative budget table rather than duplicating cost figures, and added a "Common
+   Misconceptions" section.
+10. **Checkride readiness article**: reviewed in full — already strong going in; one light citation
+    fix (hyperlinked and explained the existing §91.213 reference).
+
+## Release D — Final Integration and Validation
+
+1. **Project Takeoff integration analysis**: established via `git merge-base` that this branch is
+   a strict linear superset of both `main` and `claude/project-takeoff` — there is no divergence to
+   reconcile. Verified pricing consistency and lead-capture/CRM non-interference directly. See
+   `PROJECT_TAKEOFF_INTEGRATION.md`.
+2. **SEO/structured-data audit**: fixed stale `sitemap.xml` lastmod dates (20 pages) and 13
+   over-length meta descriptions; verified canonical URLs, JSON-LD validity, indexability, and
+   robots.txt all already correct. See `SEO_STRUCTURED_DATA_AUDIT.md`.
+3. **Final consolidated validation**: production build (clean), lint (no new warnings), the 8
+   lead-capture/attribution/checkout/auth test files specifically (122/122, isolated/mocked
+   clients), full internal-link validation (57 paths, zero broken), and a fresh accessibility sweep
+   that caught and fixed two new contrast regressions this session's own Release C content
+   introduced. See `VALIDATION_REPORT.md` §7.
+4. **Final owner review package**: see `FINAL_REVIEW_PACKAGE.md` and
+   `DEPLOYMENT_AND_ROLLBACK_PLAN.md`.
+
 ## Documentation index
 
 - `CURRENT_STATE_AUDIT.md` — recalculated GSC baseline, scope, prior-sprint findings
-- `CORRECTION_REGISTER.md` — the full per-finding register (Release A and B)
+- `CORRECTION_REGISTER.md` — the full per-finding register (Release A, B, C, D)
 - `FAA_REFERENCE_REGISTER.md` — authoritative sources used, with access method and date checked
 - `CONVERSION_AND_SEO_PLAN.md` — funnel strategy and per-page conversion/SEO reasoning
-- `VALIDATION_REPORT.md` — test suite, console/visual/accessibility/link validation results
+- `SEO_STRUCTURED_DATA_AUDIT.md` — Release D SEO/structured-data/sitemap audit
+- `PROJECT_TAKEOFF_INTEGRATION.md` — branch ancestry, overlap analysis, recommended merge sequence
+- `VALIDATION_REPORT.md` — test suite, console/visual/accessibility/link validation results (A–D)
 - `RELEASE_NOTES.md` — this document
+- `FINAL_REVIEW_PACKAGE.md` — the consolidated executive summary for owner review
+- `DEPLOYMENT_AND_ROLLBACK_PLAN.md` — production deployment and rollback plan
