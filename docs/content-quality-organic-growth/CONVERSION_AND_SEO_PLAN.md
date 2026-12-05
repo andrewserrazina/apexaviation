@@ -70,12 +70,16 @@ funnel it belongs to before editing.
 
 ## 4. What this plan deliberately does not do
 
-- **No pricing changes.** Publicly advertised pricing ($185/$75/$260 aircraft/instruction/combined
-  rates; $55/hr Private Instruction; $29 Checkride Prep System; $129 Live Mock Oral) is unchanged
-  throughout Release A and B, per the owner's explicit instruction not to change advertised
-  pricing without approval. The updated internal planning assumption ($185+$70=$255/hr) was
-  used only to confirm the public $260 combined rate still holds as a reasonable public figure —
-  it was not published anywhere.
+- **No pricing changes (at the time this section was written).** Publicly advertised pricing
+  ($185/$75/$260 aircraft/instruction/combined rates; $55/hr Private Instruction; $29 Checkride
+  Prep System; $129 Live Mock Oral) was unchanged throughout Release A and B, per the owner's
+  explicit instruction not to change advertised pricing without approval. The internal planning
+  assumption at that time ($185+$70=$255/hr) was used only to confirm the public $260 combined
+  rate still held as a reasonable public figure — it was not published anywhere.
+  **Update (Final Owner Remediation Directive v1.0):** the owner has since explicitly approved
+  publishing that previously-internal rate — public pricing is now $185/hr aircraft, $70/hr
+  instruction, $255/hr combined. See `CORRECTION_REGISTER.md`'s pricing-audit entries for the full
+  change record; this section is left as originally written to preserve what was true at the time.
 - **No lease economics published.** The business-fact update instructed that confidential
   aircraft lease economics not be published; none of the Release B pages reference specific
   lease dollar amounts.

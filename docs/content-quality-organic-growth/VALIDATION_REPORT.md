@@ -168,8 +168,15 @@ validity, indexability, and robots.txt were all verified already correct.
 
 **Branch integration**: see `PROJECT_TAKEOFF_INTEGRATION.md` — confirmed via `git merge-base` that
 this branch is a strict linear superset of both `main` and `claude/project-takeoff`, so there is no
-merge conflict to reconcile. Pricing consistency ($185/$75/$260) re-verified directly across all
-five files that state it.
+merge conflict to reconcile. Pricing consistency ($185/$75/$260, as it stood at the time this
+section was written) re-verified directly across all five files that state it.
+
+**Update (Final Owner Remediation Directive v1.0):** the owner has since approved a rate change to
+$185/$70/$255; the public pricing figures referenced just above are from the Release D baseline and
+are superseded — see `CORRECTION_REGISTER.md`'s pricing-audit entries and
+`PROJECT_TAKEOFF_INTEGRATION.md` §8 for the current figures and the re-verified ancestry/pricing
+consistency check performed as part of that later directive (branch ancestry finding unchanged;
+Project Takeoff's own branch required a separate narrowly-scoped fix to match).
 
 ## 8. Overall verdict
 

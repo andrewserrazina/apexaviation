@@ -7,6 +7,16 @@ remains unmerged — this branch does not conflict with or duplicate its homepag
 consolidated owner technical review. Not merged. Not deployed.** See
 `FINAL_REVIEW_PACKAGE.md` for the full Release A–D consolidated summary.
 
+**Update (Final Owner Remediation Directive v1.0, 2026-12-05):** the owner has since reviewed this
+package, recorded several decisions (including a public pricing change — see note below), and
+authorized a bounded final remediation pass. A draft pull request (**PR #360**) now exists for this
+branch against `main`, and a second draft pull request (**PR #361**) carries the Project Takeoff +
+pricing-fix Stage 1 release candidate. The deployment strategy is now **staged**: Project Takeoff
+(Stage 1) reviewed and released first, this initiative (Stage 2) second. Full detail in
+`FINAL_REVIEW_PACKAGE.md`'s own remediation-phase addendum and `PROJECT_TAKEOFF_INTEGRATION.md` §8.
+This note is added here rather than rewriting the Release A–D record below, which remains exactly
+as it was written at the time.
+
 ---
 
 ## Release A — Technical Integrity (10 pages)
@@ -39,11 +49,19 @@ Updated business facts applied throughout: aircraft lease terms are negotiated i
 not yet executed (dependencies on aircraft acceptance, airport authorization, and insurance
 remain explicitly unconfirmed everywhere this appears, sitewide); minimum pre-launch objective
 of 5 committed recurring flight students by late February 2027; March 2027 remains a conditional
-target throughout. **Public pricing was not changed anywhere** ($185/hr aircraft, $75/hr
-instruction, $260/hr combined; $55/hr Private Instruction; $29 Checkride Prep System; $129 Live
-Mock Oral) — the updated internal planning assumption ($185+$70=$255/hr) was used only to confirm
-the public combined rate still holds, and confidential lease economics were not published
-anywhere.
+target throughout. **At the time of Release B, public pricing was not changed anywhere** ($185/hr
+aircraft, $75/hr instruction, $260/hr combined; $55/hr Private Instruction; $29 Checkride Prep
+System; $129 Live Mock Oral) — the internal planning assumption at that time ($185+$70=$255/hr)
+was used only to confirm the public combined rate still held, and confidential lease economics
+were not published anywhere.
+
+**Update (Final Owner Remediation Directive v1.0):** the owner has since formally approved the
+rate change this paragraph originally only used as an internal check — public pricing is now
+$185/hr aircraft, **$70/hr instruction, $255/hr combined** (down from $75/$260), applied across
+`pricing.html` and all three flight-training city pages that state it. Apex Advantage product
+pricing ($55/$29/$129) is unchanged. See `CORRECTION_REGISTER.md`'s pricing-audit entries and
+`PROJECT_TAKEOFF_INTEGRATION.md` §8.2 for the full detail, including the matching fix applied to
+Project Takeoff's own branch so a staged Stage 1 release doesn't publish the superseded figures.
 
 1. **Homepage** — softened guaranteed-same-instructor and no-scheduling-conflict overclaims;
    reworded the flight-training CTA banner (preferred site → proposed operating base; founding

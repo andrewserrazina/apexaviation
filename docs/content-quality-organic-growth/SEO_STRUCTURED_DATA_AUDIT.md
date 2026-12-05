@@ -54,6 +54,10 @@ properties" instruction, this was left alone rather than guessed at. **Owner dec
 `JobPosting` schema is wanted, it needs a real `datePosted` for the one genuinely open position,
 supplied by the owner, and must exclude the "Not Yet Hiring" card entirely.
 
+**Update (Final Owner Remediation Directive v1.0 §3):** reconfirmed this deferral during the later
+remediation pass — same reasoning, no `datePosted` has become available, nothing was fabricated or
+added. See `CORRECTION_REGISTER.md`'s "JOBPOSTING-01 (reverified)" entry.
+
 ## 5. Heading hierarchy — pre-existing issue found, out of scope for this pass
 
 An automated `axe-core` scan (already run for the accessibility pass — see
@@ -82,6 +86,15 @@ information-architecture exercise, not a per-page SEO correctness check.
 None of the 19 pages carry a `noindex` meta tag or header (checked directly). No AI-crawler-specific
 permissions exist on this site to begin with, and none were added, removed, or altered, per the
 directive's explicit "do not... alter AI crawler permissions without authorization."
+
+**Update (Final Owner Remediation Directive v1.0 §4):** this section only ever covered whether
+pages *can* be indexed (robots.txt/noindex), not whether Google/Bing/Brave have actually indexed
+them with current content. A dedicated pass on that broader question — including the specific
+stale Brave Search snapshot the owner reported — is in
+`CROSS_SEARCH_ENGINE_INDEXING_AUDIT.md`. Short version: the stale snapshot traces to an
+already-noindexed, already-redirected legacy draft page, not a live crawlability defect; Google's
+and Bing's actual indexing status could not be confirmed with this session's tools and is
+documented there as an open limitation, not inferred.
 
 ## Summary of changes made in this pass
 
