@@ -2093,7 +2093,7 @@
   margin-bottom:16px; border:1px solid rgba(244,180,0,0.2);
 }
 .map-placeholder svg { opacity:0.5; }
-.map-placeholder span { color:rgba(255,255,255,0.4); font-size:13px; }
+.map-placeholder span { color:var(--gray-2); font-size:13px; }
 
 /* ── Responsive ── */
 @media (max-width:900px) {
@@ -2282,7 +2282,7 @@ label.checkbox-item {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(255,255,255,0.4);
+  color: var(--gray-2);
   margin: 0 0 28px;
 }
 .social-proof-strip__quotes {
