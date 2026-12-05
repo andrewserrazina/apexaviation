@@ -6,8 +6,8 @@
 
 | Repository | Branch | Base | Tested head | Draft PR |
 |---|---|---|---|---|
-| apexaviation | `claude/systems-lab-v0.2` | e01a337 | e9f97f7 (code; later commits are docs only) | WEB_PR |
-| APOS | `systems/v0.2-foundation` | 0aa6214 | 1792325 | APOS_PR |
+| apexaviation | `claude/systems-lab-v0.2` | e01a337 | e9f97f7 (code; later commits are docs only) | #362 (draft) |
+| APOS | `systems/v0.2-foundation` | 0aa6214 | 1792325 | APOS #12 (draft) |
 
 Read in this order: CURRENT_STATE_AUDIT → RELEASE_NOTES → VALIDATION_REPORT → screenshots/ → the decisions below.
 

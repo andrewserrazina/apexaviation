@@ -14,7 +14,7 @@ physical-device pass (backlog O6).
 | e2e v0.2 (new) | — | **146/146** | `test/systems-lab/e2e/v02.e2e.mjs` |
 | Migration v169 (PGlite, local) | — | **23/23** | `test/systems-lab/db/v169.pglite.mjs` |
 | Portal vitest | 1373 pass / 5 fail | 1374 pass / 5 fail | `npx vitest run` in `portal/` |
-| APOS unittest | 455/455 | APOS_RESULT | `python -I -B -X utf8 -m unittest discover -s tests -t tests` |
+| APOS unittest | 455/455 | **459/459** (622 s) | `python -I -B -X utf8 -m unittest discover -s tests -t tests` |
 | APOS pitot matrix (new) | — | **29/29 pitot tests incl. matrix** | `-p "test_pitot_static*.py"` |
 
 The 5 portal failures are identical on base e01a337 (abandonedCheckoutRecovery, prepPackConversionSprint,
