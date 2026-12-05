@@ -89,8 +89,13 @@
 /* Portrait phones and small tablets: the engine stays pinned under the tabs while the controls, the guided lesson
    or a diagnostic scenario scroll beneath it, so the student can watch and read without scrolling back and forth. */
 @media (max-width: 979px) and (orientation: portrait) and (min-height: 600px) {
-  .lab-main:is([data-tab="t-engine"], [data-tab="t-guided"], [data-tab="t-diagnose"]) .o360-viewer {
+  /* Sticky stays inside its parent. Explore tab: the controls are inside .o360-stage, so the viewer pins within
+     it. Learn and Diagnose: the panel is a sibling of .o360-stage (whose control column is hidden), so the whole
+     stage pins instead. */
+  .lab-main[data-tab="t-engine"] .o360-viewer,
+  .lab-main:is([data-tab="t-guided"], [data-tab="t-diagnose"]) .o360-stage {
     position: sticky; top: 116px; z-index: 40; box-shadow: 0 10px 18px rgba(5, 14, 28, .65); }
+  .lab-main:is([data-tab="t-guided"], [data-tab="t-diagnose"]) .o360-stage { margin-top: 0; background: var(--light); }
   .lab-main:is([data-tab="t-engine"], [data-tab="t-guided"], [data-tab="t-diagnose"]) .o360-canvas {
     height: 34svh; min-height: 200px; aspect-ratio: auto; }
   /* One scrolling row of view buttons instead of two wrapped rows, to keep the pinned area short. */
