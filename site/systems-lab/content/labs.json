@@ -1,0 +1,74 @@
+{
+  "schema": "apex.systems-lab-registry/1",
+  "version": "0.2.0",
+  "note": "Registry for the Systems Lab hub and mode gating (lib/release.js). Statuses here are navigation gates, not instructor approvals; approvals live in the APOS release gates and each content file's review block. Planned labs are listed for orientation only and are not accessible.",
+  "acs_reference": {
+    "document": "FAA-S-ACS-6C, Private Pilot - Airplane Airman Certification Standards",
+    "level": "task",
+    "note": "Mapped at task level, matching the portal's acs_tasks register (I.G -> aircraft-systems, IX.C -> emergency). Element-level codes (K/R/S) are pending verification against the FAA PDF and are not shown to students."
+  },
+  "labs": [
+    {
+      "id": "pitot-static",
+      "number": "001",
+      "title": "Pitot-Static System",
+      "summary": "See why the airspeed indicator, altimeter and VSI read what they read, then block the system and watch what changes.",
+      "configuration": "PA-28-140 (AIR-001 educational model); instrument behaviour is generic",
+      "href": "/systems-lab/pitot-static",
+      "status": "released",
+      "package": "pitot-static/0.1.0",
+      "acs": [
+        { "code": "PA.I.G", "title": "Operation of Systems" },
+        { "code": "PA.IX.C", "title": "Systems and Equipment Malfunctions" }
+      ],
+      "modes": {
+        "explore": { "status": "released", "label": "Explore", "detail": "3-D aircraft, live instruments, four system states" },
+        "learn": {
+          "status": "released", "label": "Learn", "lesson": "guided", "steps": 8, "detail": "8-step guided failure",
+          "objectives": [
+            "Name the pressure source each instrument uses: the ASI uses pitot and static, the altimeter and VSI use static only.",
+            "Predict how each blockage the lab models changes the three instruments in level flight, a climb and a descent.",
+            "Recognise a blocked pitot inlet with a blocked drain: the ASI behaves like an altimeter.",
+            "Explain why a failure that looks normal in level flight can mislead you once you change altitude."
+          ],
+          "completion": "Reach the last guided step."
+        },
+        "check": { "status": "released", "label": "Check", "detail": "6-question knowledge check", "completion": "Score at or above the pass mark." },
+        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/pitot-static-diagnose.json", "detail": "Interpret instrument evidence", "completion": "Choose the best answer at every step of a scenario." }
+      },
+      "review": { "status": "Lesson and knowledge check instructor-reviewed 2026-11-29. Diagnose scenarios: draft, instructor review pending." }
+    },
+    {
+      "id": "o360-four-stroke",
+      "number": "002",
+      "title": "Inside the Engine",
+      "summary": "Turn the crankshaft through a full 720-degree cycle and follow each cylinder through intake, compression, power and exhaust.",
+      "configuration": "Lycoming O-360-A4M (educational model); not a statement about any particular aircraft",
+      "href": "/systems-lab/o360-engine",
+      "status": "candidate",
+      "package": "o360-engine/0.1.1",
+      "acs": [ { "code": "PA.I.G", "title": "Operation of Systems" } ],
+      "modes": {
+        "explore": { "status": "candidate", "label": "Explore", "detail": "Cutaway engine, crankshaft transport, part details" },
+        "learn": {
+          "status": "candidate", "label": "Learn", "lesson": "guided", "steps": 8, "detail": "8-step guided lesson",
+          "objectives": [
+            "Describe the four strokes and what the piston and both valves do in each.",
+            "Explain why one complete cycle takes two crankshaft revolutions (720 degrees).",
+            "Relate crankshaft position to the stroke each cylinder is in, using the firing order 1-3-2-4.",
+            "Tell the simplified 180-degree strokes apart from real valve timing (lead, lag and overlap)."
+          ],
+          "completion": "Reach the last guided step."
+        },
+        "check": { "status": "candidate", "label": "Check", "detail": "7-question knowledge check", "completion": "Score at or above the pass mark." },
+        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-four-stroke-diagnose.json", "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
+      },
+      "review": { "status": "Candidate: instructor technical review and TCDS E-286 latest-revision comparison pending (APOS release gates)." }
+    }
+  ],
+  "planned": [
+    { "number": "003", "title": "Carburetion", "summary": "Venturi, float bowl, mixture, carburetor heat and icing (Marvel-Schebler MA-4-5).", "stage": "Preproduction planning" },
+    { "number": "004", "title": "Ignition and Magnetos", "summary": "Dual magnetos, spark timing and the magneto check.", "stage": "Planned" },
+    { "number": "005", "title": "Aircraft Fuel Systems", "summary": "Tanks, selector, pumps, vents and fuel indications.", "stage": "Planned" }
+  ]
+}
