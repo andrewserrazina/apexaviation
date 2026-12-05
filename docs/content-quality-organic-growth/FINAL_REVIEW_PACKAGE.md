@@ -1,11 +1,56 @@
 # Final Owner Review Package — Content Quality & Organic Growth Initiative
 
-**Releases A–D, complete, pending consolidated owner technical review.**
+**Releases A–D, complete. Final remediation pass (below, §0) also complete. Pending consolidated
+owner technical review and deployment authorization.**
 **Branch: `claude/content-quality-organic-growth`. Not merged. Not deployed.**
+**Draft PRs open: #360 (this branch → `main`) and #361 (Project Takeoff + pricing fix → `main`,
+the Stage 1 release candidate). Neither is merged.**
 
 This document is the executive entry point. Every claim below is backed by one of the detailed
 documents in this same directory — this package summarizes and cross-references rather than
-repeating their full content.
+repeating their full content. Sections 1–13 are the original Release A–D package, preserved as
+written; §0 below records what has happened since, per the directive's instruction to reconcile
+documentation rather than rewrite history.
+
+## 0. Final Owner Remediation Directive v1.0 (2026-12-05) — what changed after Release A–D
+
+The owner reviewed the Release A–D package below, recorded a set of explicit decisions, and
+authorized a bounded final remediation pass — "a bounded closeout pass, not authorization for
+another broad development phase." Full detail in each area's own document; this is the summary.
+
+- **Owner decisions recorded:** public aircraft rental $185/hour wet (unchanged); public flight
+  instructor rate **$70/hour** (down from $75); combined dual rate **$255/hour** (down from $260);
+  AGI credential unconfirmed — removed from every public page that claimed Andrew holds it; IPC
+  article first-person anecdotes confirmed authentic by the owner (not independently verifiable,
+  recorded as owner-confirmed); deployment strategy is **staged** — Project Takeoff released
+  first (Stage 1), this initiative second (Stage 2).
+- **Pricing**: updated to $185/$70/$255 across every file that states it, including a matching
+  narrowly-scoped fix pushed to a new branch (`claude/project-takeoff-pricing-fix`, PR #361) so a
+  standalone Stage 1 deployment doesn't publish the now-superseded $75/$260 figures. Full audit
+  trail in `CORRECTION_REGISTER.md`'s pricing entries and `PROJECT_TAKEOFF_INTEGRATION.md` §8.2.
+- **Correction register dispositions**: every item §11 below listed as "most worth the owner's
+  attention" has been resolved, reverified, or given an explicit owner-confirmed disposition —
+  see the updated §11 below and `CORRECTION_REGISTER.md` for the complete, current state of every
+  finding (historical rows preserved, not rewritten; superseded rows marked as such).
+- **Cross-search-engine indexing audit**: new document, `CROSS_SEARCH_ENGINE_INDEXING_AUDIT.md`.
+  Traced the owner-reported stale Brave Search listing to an already-fixed legacy draft page (long
+  since noindexed and redirected); concluded the remainder is Brave's own re-crawl lag with no
+  self-service fix available; Google/Bing status could not be confirmed with this session's tools
+  and is documented as an open limitation.
+- **Staged Project Takeoff integration**: revalidated (not assumed) — branch ancestry unchanged,
+  but the pricing gap above was a real finding this pass surfaced that Release D's analysis didn't
+  need to address. Full detail, including Stage 1's standalone deployability and the squash/
+  rebase-sensitive Stage 2 prep, in `PROJECT_TAKEOFF_INTEGRATION.md` §8.
+- **Documentation reconciliation**: this section, plus addenda added to `RELEASE_NOTES.md`,
+  `VALIDATION_REPORT.md`, `CONVERSION_AND_SEO_PLAN.md`, `DEPLOYMENT_AND_ROLLBACK_PLAN.md` (now
+  carries a separate Stage 1 plan), and `SEO_STRUCTURED_DATA_AUDIT.md`.
+- **Final validation and final remediation report**: tracked separately — see this directory's
+  most recent work for current status; not yet complete as of this section being written.
+
+**Authorization boundary unchanged and re-confirmed:** nothing in this remediation pass was merged,
+deployed, or written to production. No real customer records, payments, or advertising spend were
+created. Passing tests and completed documentation are not authorization to publish — consolidated
+owner approval remains the gate.
 
 ---
 
@@ -35,7 +80,9 @@ internal links from that set.
   and ran a full final validation pass that caught and fixed two accessibility regressions this
   session's own work had introduced.
 
-**Nothing was merged or deployed. No pricing was changed. No production database writes were made.**
+**Nothing was merged or deployed. No production database writes were made.** (Public pricing *was*
+later changed, under explicit owner authorization — see §0 above; it was unchanged throughout
+Release A–D itself, as this sentence originally stated.)
 
 ## 2. Page-by-page change register
 
@@ -123,13 +170,19 @@ Flagged (not implemented) a `JobPosting` schema opportunity for `jobs.html` that
 
 ## 9. Project Takeoff integration and recommended merge sequence
 
-Full detail in `PROJECT_TAKEOFF_INTEGRATION.md`. The key finding: `git merge-base` confirms this
-branch is a strict linear superset of both `main` and `claude/project-takeoff` — neither has moved
-since this branch forked, so there is no divergence to reconcile and no merge conflict possible
-between the two initiatives. Pricing consistency ($185/$75/$260) was independently re-verified
-across all five files that state it. Two viable merge sequences are presented (single merge, or
-staged with Project Takeoff first) — the document recommends the owner choose based on review
-preference, not git necessity, since the mechanics are clean either way.
+Full detail in `PROJECT_TAKEOFF_INTEGRATION.md`. The original key finding: `git merge-base`
+confirms this branch is a strict linear superset of both `main` and `claude/project-takeoff` —
+neither has moved since this branch forked, so there is no divergence to reconcile and no merge
+conflict possible between the two initiatives. This was re-verified fresh, not assumed, as of
+2026-12-05 (§0 above), and still holds.
+
+**The deployment sequence is no longer an open choice** — the owner has decided: **staged**,
+Project Takeoff first (Stage 1), this initiative second (Stage 2). Stage 1's release candidate is
+PR #361 (`claude/project-takeoff-pricing-fix` → `main`), which also closes the pricing-consistency
+gap this pass found (Project Takeoff's own branch still stated the superseded $185/$75/$260
+figures). `PROJECT_TAKEOFF_INTEGRATION.md` §8 covers Stage 1's standalone deployability, its
+migration/Edge-Function/rollback profile, and what to re-check on PR #360 once Stage 1 actually
+merges.
 
 ## 10. Regression and validation results
 
@@ -141,28 +194,38 @@ customer records or payments); 57 internal links checked, zero broken; a full de
 Playwright sweep (40 page loads) with zero console/page errors; a fresh accessibility scan on
 every materially-revised page.
 
-## 11. Outstanding owner decisions
+## 11. Outstanding owner decisions (as of Release D — see §0 for current status)
 
-The complete list (20 open items) is in `CORRECTION_REGISTER.md`, each tagged `Backlog` or
-`requires owner decision`. The ones most worth the owner's attention first:
+This section is preserved as originally written at the end of Release D. **Every item listed below
+has since been resolved, reverified, or given an explicit owner-confirmed disposition** during the
+Final Owner Remediation Directive v1.0 pass — see `CORRECTION_REGISTER.md` for the current,
+authoritative state of each:
 
-- **PROG-05**: `programs.html`'s FAQ still describes "Checkride prep sessions" as a fixed
-  "60–90 minutes," which doesn't precisely match any of the three real products ($55/hr hourly
-  Private Instruction, $129 Mock Oral, $29 digital system). Needs a product-identity decision, not
-  a guess.
-- **A11Y-02 / A11Y-04**: the same two low-contrast conventions this release fixed on public pages
-  also appear, pre-existing, in the gated member-portal application (`portal-stable.js`) and on a
-  few other articles outside this directive's 20-page scope. Recommend a separate, dedicated
-  accessibility pass rather than folding into this one.
-- **`jobs.html` JobPosting schema**: would need a real `datePosted` the owner would have to supply.
-- **PPT-02/04/05**: three regulatory sub-requirements (night cross-country distance, towered-
-  airport landing count, 2-month practical-test recency) that would extend
-  `private-pilot-training.html`'s existing requirements stat grid — a layout change, so flagged for
-  approval before adding a 7th stat rather than done unilaterally.
-- **`fleet.html`**: a pre-existing aircraft-model inconsistency noted in Release A but not resolved
-  (flagged, not independently confirmed which figure is correct).
-- **IPC-09/10**: two tone/framing passages the author (Andrew) should confirm reflect his intended
-  meaning, not a factual dispute.
+- ~~**PROG-05**: `programs.html`'s FAQ still describes "Checkride prep sessions" as a fixed
+  "60–90 minutes"...~~ **Resolved.** Rewritten to describe the actual product (hourly-billed
+  Private Instruction time), matching the "Checkride Prep Session" card's own copy exactly.
+- ~~**A11Y-02 / A11Y-04**: ... Recommend a separate, dedicated accessibility pass...~~
+  **Reconfirmed deferred**, per the owner's explicit instruction to defer these and preserve
+  existing fixes. Not resolved in this pass by design — still awaiting a separate, dedicated
+  accessibility initiative.
+- ~~**`jobs.html` JobPosting schema**: would need a real `datePosted`...~~ **Reconfirmed deferred**
+  — still no real `datePosted` available; nothing fabricated.
+- ~~**PPT-02/04/05**: three regulatory sub-requirements... would extend the requirements stat
+  grid — a layout change, so flagged for approval...~~ **Resolved** — owner approval granted; the
+  stat grid was expanded from 6 to 10 items (adding PPT-02, PPT-03, PPT-04, PPT-05's content).
+- ~~**`fleet.html`**: a pre-existing aircraft-model inconsistency noted in Release A but not
+  resolved...~~ **Resolved** — direct inspection found the current file fully
+  internally consistent (N3939K, 1967 Piper PA-28-140, Taylor Municipal), no N64W or conflicting
+  tail number anywhere on the site. The underlying inconsistency this flag described is no longer
+  present in the file (most likely fixed by an intervening commit before the flag was last carried
+  forward — the same register-drift pattern caught earlier for PROG-03/PROG-13).
+- ~~**IPC-09/10**: two tone/framing passages the author (Andrew) should confirm reflect his
+  intended meaning...~~ **Resolved** — owner directive; both passages softened to acknowledge
+  aircraft/avionics variation while preserving the author's point and voice.
+
+No new "most worth the owner's attention" list is substituted here, since every item that
+generated one has a recorded disposition now; the full current backlog (deliberately deferred
+items, not blockers) is in `CORRECTION_REGISTER.md`.
 
 ## 12. Production deployment and rollback plan
 
@@ -173,11 +236,13 @@ deployment re-promotion, or a plain git revert).
 
 ## 13. Final pull request
 
-Not yet created — per the directive, **consolidated owner approval remains mandatory before any
-merge, deploy, or publish**, and this package exists to support that review, not to presuppose its
-outcome. Once the owner has reviewed this package and is ready, say so and a pull request will be
-opened against `main` from this branch (no merge, just the PR for review) carrying this same
-summary in its description.
+**Update: created.** [PR #360](https://github.com/andrewserrazina/apexaviation/pull/360),
+"Content Quality & Organic Growth: Release A–D (review only, do not merge)," draft, open, head
+`claude/content-quality-organic-growth` → base `main`. A second draft PR,
+[#361](https://github.com/andrewserrazina/apexaviation/pull/361), carries the Stage 1 release
+candidate (Project Takeoff + the pricing fix described in §0). Per the directive, **consolidated
+owner approval remains mandatory before any merge, deploy, or publish** — neither PR's existence,
+nor its passing checks, is that approval.
 
 ---
 
@@ -190,7 +255,8 @@ summary in its description.
 | `FAA_REFERENCE_REGISTER.md` | Every authoritative source used, access method, date checked |
 | `CONVERSION_AND_SEO_PLAN.md` | Funnel strategy and per-page conversion/SEO reasoning |
 | `SEO_STRUCTURED_DATA_AUDIT.md` | Release D SEO/structured-data/sitemap audit |
-| `PROJECT_TAKEOFF_INTEGRATION.md` | Branch ancestry, overlap analysis, merge sequence |
+| `CROSS_SEARCH_ENGINE_INDEXING_AUDIT.md` | Final remediation pass: Brave/Bing/Google indexing status audit |
+| `PROJECT_TAKEOFF_INTEGRATION.md` | Branch ancestry, overlap analysis, staged Stage 1/Stage 2 integration plan |
 | `VALIDATION_REPORT.md` | Test/build/lint/accessibility/link validation results, Release A–D |
 | `RELEASE_NOTES.md` | Per-release change summary |
 | `DEPLOYMENT_AND_ROLLBACK_PLAN.md` | Production deployment and rollback plan |
