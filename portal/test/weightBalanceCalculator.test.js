@@ -16,6 +16,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import WBCalcCore from '../../site/wb-calc-core.js'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const SOURCE_PATH = path.join(REPO_ROOT, 'site/portal-stable.js')
@@ -56,11 +57,11 @@ function runCalculator(inputs) {
   }
 
   // eslint-disable-next-line no-new-func
-  const factory = new Function('document', `
+  const factory = new Function('document', 'WBCalcCore', `
     ${initSrc}
     return initWeightBalanceCalculator
   `)
-  factory(documentStub)()
+  factory(documentStub, WBCalcCore)()
 
   const out = {}
   for (const [id, elObj] of elements) out[id] = elObj.textContent
