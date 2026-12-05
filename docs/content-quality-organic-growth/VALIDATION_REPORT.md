@@ -178,12 +178,114 @@ are superseded — see `CORRECTION_REGISTER.md`'s pricing-audit entries and
 consistency check performed as part of that later directive (branch ancestry finding unchanged;
 Project Takeoff's own branch required a separate narrowly-scoped fix to match).
 
-## 8. Overall verdict
+## 8. Final Owner Remediation Directive v1.0 — final validation pass (§7)
 
-No regressions found. All 1,538 automated tests pass. No new console/runtime errors on any
-changed page. No new broken internal links. The one new accessibility finding is a consistent
-reuse of an existing, pre-release sitewide convention rather than a newly-invented shortfall, and
-is logged for an explicit owner decision rather than silently fixed or silently ignored.
+Run against both stages' exact current release-candidate commits:
+
+- **Stage 2 (this branch, `claude/content-quality-organic-growth`):** tested at commit
+  `81e3e4671e3912576ab98af58f66576f8a139b2a` for the test/build/lint pass, with two further
+  accessibility fixes (below) applied immediately after and included in the next pushed commit.
+- **Stage 1 (`claude/project-takeoff-pricing-fix`, PR #361):** tested at commit
+  `5cb6473d5b33bf79b817175371b17cce77351066`.
+- **`main`:** `e01a3376d82c2eed000c862376aaa229987de307` (unchanged throughout this pass).
+
+**Regression baseline preserved:** `npx vitest run` in `portal/` — **1,538/1,538 passing, 52
+files**, both before and after this pass's fixes (re-run three times across this pass; identical
+result each time). Stage 1 separately re-confirmed at its own baseline, **1,511/1,511 passing, 50
+files** (lower count expected — Stage 2 adds its own test files on top).
+
+**Production build:** `npm run build` in `portal/` — clean, no errors, same bundle structure as
+prior passes.
+
+**Lint:** `npx oxlint` in `portal/` — 16 pre-existing warnings, all in `supabase/functions/`,
+`src/pages/MockOralAssessment.jsx`, and existing test files; **none in any file this branch's
+`git diff` against `claude/project-takeoff-pricing-fix` touches** (confirmed: this branch's only
+`portal/` changes since forking are two new test files, `wbCalcCore.test.js` and
+`weightBalanceCalculator.test.js`, neither of which appears in the warning list).
+
+**Pricing consistency, final sweep:** `grep` across every `site/*.html` file for `$75`/`$260`/
+`75/hour`/`75/hr`/`260/hour`/`260/hr` — zero matches. `$70/hr` and `$255` confirmed present and
+consistent across all five files that state them (`pricing.html`, the three flight-training city
+pages, `private-pilot-training.html`).
+
+**Illustrative budget recalculation, re-verified exactly:** 51.5 hrs × $255 = $13,132.50 (displayed
+≈$13,133); 10 hrs × $185 = $1,850 (displayed ≈$1,850); 38.25 hrs × $70 = $2,677.50 (displayed
+≈$2,678); exact sum $17,660.00, displayed total ≈$17,700 (nearest $100) — matches the live page
+exactly, re-derived independently rather than re-reading the prior session's own arithmetic.
+
+**Desktop + mobile Playwright/axe-core sweep:** 18 pages materially touched by this remediation
+pass (HOME/PPT/PROG/IPC/WX/CLASSC plus the credential-removal pages), at both 1280×900 and
+390×844, with `networkidle` + a settle delay to avoid font-load timing false positives — **36 page
+loads, 0 console/runtime errors.**
+
+Two **new** accessibility regressions were caught and fixed during this pass, both self-introduced
+earlier in this same remediation phase:
+- `private-pilot-training.html`: the new PPT-02/03/04/05 footer note and an adjacent pre-existing
+  line both used `rgba(255,255,255,0.45)` (4.49:1 — fails 4.5:1 AA), copied from a nearby
+  convention without checking contrast (the same mistake pattern caught once already in Release D).
+  **Fixed**: both switched to the existing `var(--gray-2)` token (`rgba(255,255,255,0.52)`,
+  5.25:1).
+- Four Release-C-authored `.table-scroll` containers (`blog-ipc-what-to-expect.html`,
+  `blog-central-texas-weather-for-pilots.html`, `blog-general-aviation-airports-austin-texas.html`,
+  `blog-how-many-simulator-hours-count-toward-instrument-rating.html`) were horizontally scrollable
+  (`overflow-x: auto`) with no keyboard access (`scrollable-region-focusable`). **Fixed**: added
+  `tabindex="0" role="region" aria-label="..."` to each, with a specific label describing that
+  table's actual content.
+
+**Remaining axe violations — confirmed pre-existing, not regressions, not touched by this
+initiative:** 10 total (identical across both viewports), all `link-in-text-block` or
+`color-contrast` findings whose exact HTML this session traced via `git log -S` to commits from
+well before this initiative began (`9a605a4`, `b09448f`, `34e9d95`, and Project Takeoff's own
+`pricing.html` labels) — `apex-advantage-private-instruction.html` (1 node), `flight-training-
+hutto.html` (3), `flight-training-taylor.html` (5), `private-pilot-training.html` (1, a different,
+pre-existing link from the two findings fixed above), and `pricing.html` (3, in content this
+branch never touched). These are logged here as newly-discovered, out-of-scope findings — not
+release blockers — consistent with the existing A11Y-02/04 deferred-pass pattern; not fixed in
+this pass since they fall outside this directive's authorized scope (sitewide accessibility debt
+predating this initiative, recommended for the same future dedicated accessibility pass A11Y-02/04
+already recommends).
+
+**Internal links:** 928 internal `href`s checked across the same 18 pages — **zero broken.**
+
+**Metadata/structured-data:** JSON-LD parse-validity re-confirmed on every page this pass touched;
+no malformed blocks.
+
+**FAA reference/technical-content verification:** WX-01 and CLASSC-11 fixes verified against this
+pass's own sourcing (NWS climate-summary magnitude check; FAA domestic special-event notices) —
+see `CORRECTION_REGISTER.md` for the full citation trail; IPC-05's ACS Appendix 1 fix and the
+§61.57 currency timeline (IPC-12) both reverified still live and accurate on the current page.
+
+**Lead-capture/CRM/attribution, auth/checkout:** covered by the automated suites above (Stage 1's
+1,511 tests include `captureWaitlistLead.test.js`, `submitWaitlistForm.test.js`, and the CRM/
+funnel-reporting tests; Stage 2's 1,538 include everything Stage 1 has plus this branch's own
+additions). **No live/manual test of a real waitlist submission, real CRM write, or real checkout
+was performed in this session** — per the directive's explicit prohibition on creating real
+customer records or processing real payments, and because this session has no isolated
+environment with its own Supabase project to safely exercise those flows outside of the automated
+mocked-client test suite. This is disclosed as an untestable dependency, not silently assumed
+passing: a manual spot-check with a real test submission, in a genuinely isolated environment, by
+whoever executes the deploy, remains recommended per `DEPLOYMENT_AND_ROLLBACK_PLAN.md`.
+
+**Migration/access-policy review:** covered in `PROJECT_TAKEOFF_INTEGRATION.md` §8.4 — all three
+Stage 1 migrations confirmed additive-only by direct inspection; no migration was applied to any
+real database in this session.
+
+**Secrets/config review:** `git diff` of this entire branch against `claude/project-takeoff-
+pricing-fix` (every file this initiative has touched, across all releases) scanned for API keys,
+tokens, passwords, and Supabase credentials — no matches outside documentation prose discussing
+the topic in the abstract.
+
+**Untestable dependencies, disclosed:** Google and Bing's actual search-index status (see
+`CROSS_SEARCH_ENGINE_INDEXING_AUDIT.md`); a real end-to-end lead-capture/CRM flow (above); Stage 1
+deployment-time steps (applying the three migrations, redeploying the Edge Function) that this
+session is not authorized to perform.
+
+## 9. Overall verdict
+
+No regressions found that weren't caught and fixed within this same pass (see §8). All 1,538
+automated tests pass on Stage 2 (1,511 on Stage 1 alone). No console/runtime errors on any changed
+page, at either viewport. No broken internal links. Ten pre-existing accessibility findings were
+newly surfaced but are explicitly out of this initiative's scope and logged, not silently ignored.
 **Consolidated owner technical review remains the gating step before any merge or deploy,** per
 the directive's authorization boundary — nothing in this report should be read as self-certifying
 production readiness.
