@@ -1,11 +1,23 @@
 # Project Takeoff Integration Analysis
 
-Prepared as part of Release D, per the directive's explicit ask to "establish the exact branch
-ancestry and dependencies... identify overlapping changes... verify that both funnels remain
-functional... confirm no production behavior is unintentionally removed... prepare a recommended
-merge sequence." This is a read-only analysis — no files were changed as part of this report.
+Prepared initially as part of Release D, per that directive's explicit ask to "establish the exact
+branch ancestry and dependencies... identify overlapping changes... verify that both funnels
+remain functional... confirm no production behavior is unintentionally removed... prepare a
+recommended merge sequence." Sections 1–7 below are that original Release D analysis, preserved
+as written.
 
-## 1. Branch ancestry — the key finding
+**Update — Final Owner Remediation Directive v1.0, §5 (2026-12-05):** the owner has since decided
+the deployment strategy is **staged** — Project Takeoff reviewed and released first (Stage 1),
+Content Quality & Organic Growth second (Stage 2) — superseding Release D's "Option A vs. Option
+B, owner's call" framing below with an actual decision. Section 8 is the new staged-integration
+analysis prepared against this directive; it revalidates the branch-ancestry finding against
+today's branch heads rather than assuming Release D's finding still holds, and documents a
+pricing-consistency gap Release D's analysis did not need to address (project-takeoff's own
+branch had not yet been updated to the owner's revised rates). Section 8 does not replace or
+rewrite Sections 1–7 — it records what has changed since, consistent with preserving this
+initiative's historical record.
+
+## 1. Branch ancestry — the key finding (Release D, original)
 
 ```
 origin/main (e01a337) ──► origin/claude/project-takeoff (c76bcfc) ──► claude/content-quality-organic-growth (HEAD)
@@ -121,3 +133,151 @@ of the lead-capture/CRM/attribution system end-to-end. That live-flow verificati
 real test waitlist entry and confirming it reaches the CRM with correct attribution, in an isolated
 environment, without creating real customer records) is covered separately in Release D's final
 consolidated validation pass.
+
+## 8. Staged integration analysis (Final Owner Remediation Directive v1.0, §5)
+
+### 8.1 Ancestry revalidated against today's branch heads — unchanged
+
+Section 1 above assumed the strict-superset relationship would still hold; this directive
+explicitly asked that assumption be re-checked, not re-asserted. Re-fetched all three branches and
+re-ran the merge-base checks fresh on 2026-12-05:
+
+```
+git fetch origin main claude/project-takeoff claude/content-quality-organic-growth
+git rev-parse origin/main origin/claude/project-takeoff origin/claude/content-quality-organic-growth
+  -> e01a3376d82c2eed000c862376aaa229987de307  (main)
+  -> c76bcfcfd8ea1d55bd812d59a4154fae697f30ce  (project-takeoff)
+  -> 86f8e3b1fc36cc927cf2e2c89c5ecee4012aa721  (content-quality-organic-growth, as of this section)
+
+git merge-base origin/main origin/claude/content-quality-organic-growth        -> e01a337 (main's own tip)
+git merge-base origin/claude/project-takeoff origin/claude/content-quality-organic-growth -> c76bcfc (project-takeoff's own tip)
+git merge-base origin/main origin/claude/project-takeoff                       -> e01a337 (main's own tip)
+```
+
+**Result: identical conclusion to Release D.** Neither `main` nor `project-takeoff` has received
+any commit since this branch forked — both merge-bases land exactly on the other branch's own tip.
+The strict linear chain `main ⊆ project-takeoff ⊆ content-quality-organic-growth` still holds, with
+zero git-level divergence to reconcile. This was verified fresh, not assumed.
+
+### 8.2 The one real gap this directive's pricing-consistency instruction surfaced
+
+Section 3's table above describes `pricing.html` and the three flight-training city pages as
+"Consistent" between the two initiatives — true as far as it went (this branch never touched the
+figures `project-takeoff` added), but that comparison was about *this branch's own edits*, not
+about whether `project-takeoff`'s figures were themselves still correct. They weren't: `project-takeoff`
+published the pricing figures at `$185/hr + $75/hr` and `$260/hr combined` — correct at the time,
+but superseded by the owner's subsequent rate-change decision ($75→$70, $260→$255). This branch
+already carries the corrected figures (Task 12, commit `6986c98`), but **`project-takeoff`'s own
+branch did not** — meaning a standalone Stage 1 deployment, exactly as the directive warned, would
+have published stale pricing to production.
+
+**Fix implemented, narrowly scoped, as authorized under §9 ("narrowly-scoped
+commits/branch pushes"):** a new branch, `claude/project-takeoff-pricing-fix`, forked directly from
+`claude/project-takeoff`'s tip, containing one additional commit that changes only the four
+dollar-figure lines (`site/pricing.html`, `site/flight-training-austin.html`,
+`site/flight-training-hutto.html`, `site/flight-training-taylor.html`) to `$185/hr + $70/hr` and
+`$255/hr combined` — no other content from this (Content Quality) branch was ported over, so Project
+Takeoff's own review scope stays isolated. Verified:
+
+- `npx vitest run` on this branch: 1,511/50 passing (Project Takeoff's own baseline, no
+  regression).
+- Playwright console/render check on all four files: no console errors.
+- A direct `grep` across every `site/*.html` file on this branch confirms no `$75` or `$260`
+  reference remains anywhere.
+- **Cross-branch text comparison:** the exact dollar-figure substrings in all four files are now
+  *identical* between `claude/project-takeoff-pricing-fix` and this branch's current state. This
+  matters directly for Stage 2 prep (§8.4 below): once Stage 1 ships with this fix, Stage 2 should
+  not need to touch these pricing lines again — they already match.
+
+Pushed to `origin/claude/project-takeoff-pricing-fix` and opened as a separate draft PR, **#361**
+("Project Takeoff + pricing fix: Stage 1 release candidate (review only, do not merge)"), against
+`main`. PR #361 is the recommended Stage 1 release candidate in full: it contains all 16 commits
+(Project Takeoff's original 15 plus the one pricing-fix commit) and is mergeable into `main` as a
+fast-forward today, independent of this (Content Quality) branch or PR #360.
+
+### 8.3 Can Stage 1 operate independently? Yes — confirmed, not assumed
+
+Re-examined every file Project Takeoff touches (§2 above) for any dependency on this branch's later
+Content Quality work: none found. Project Takeoff's lead-capture Edge Function, CRM views, and
+marketing-funnel dashboard are self-contained application/infrastructure code that does not
+reference any of this branch's content additions (new blog articles, credential-claim corrections,
+accessibility fixes). The three new Supabase migrations (v169–171) are additive (new tables/columns
+for failure logging, funnel stats, and geographic qualification) and carry no dependency on any
+schema object this branch introduces — this branch made no schema changes at all (its own Task 12
+pricing commit and every subsequent commit in this initiative are front-end/content/documentation
+only). **Stage 1 can deploy on its own with PR #361's scope and nothing else.**
+
+### 8.4 Stage 1 migration / config / deployment / rollback dependencies
+
+- **Database migrations:** three new SQL files (`portal/supabase-portal-schema-v169-waitlist-submission-failure-log.sql`,
+  `-v170-flight-training-funnel-stats.sql`, `-v171-geographic-qualification.sql`). All three are
+  purely additive (new tables/views/columns), per direct inspection — none alters or drops an
+  existing column used elsewhere, so this is a low-risk, forward-only migration set with no
+  observed destructive operations. These are **not applied to production** as part of this
+  analysis or any other work in this session (per §9's explicit prohibition on production
+  migrations) — applying them is a Stage 1 deployment-time action for the owner/ops to perform,
+  not something already done.
+- **Edge Function:** `capture-waitlist-lead` was modified (hardened) on `project-takeoff`. This
+  needs to be redeployed to Supabase as part of Stage 1's deployment — again, not done in this
+  session (no Edge Function deployments are authorized here).
+- **Environment/secrets:** no new environment variable or secret was introduced by Project
+  Takeoff's diff (confirmed by direct inspection of the Edge Function and migration diffs) — no
+  additional secret provisioning should be needed for Stage 1 beyond what the Edge Function already
+  used before this change.
+- **Rollback:** because all three migrations are additive, a Stage 1 rollback (reverting the app
+  code / Edge Function to their pre-Stage-1 state) would not require a destructive down-migration —
+  the new tables/columns would simply go unused, not break anything that reads the schema as it
+  stood before. A full rollback plan belongs in `DEPLOYMENT_AND_ROLLBACK_PLAN.md`, which should be
+  updated with a Stage-1-specific section before actual deployment (tracked under Documentation
+  reconciliation, Task 20).
+
+### 8.5 Stage 2 (this branch) prep against the Stage 1 baseline
+
+Per the directive's instruction not to assume squash/rebase effects away: if Stage 1 is merged into
+`main` as a **fast-forward** (which PR #361's mergeable-as-is state supports, since `main` hasn't
+moved), the resulting `main` will contain the exact same 16 commits, with the exact same SHAs, as
+`claude/project-takeoff-pricing-fix` currently has. Since this (Content Quality) branch already
+contains `project-takeoff`'s original 15 commits as a literal prefix of its own history (§1), a
+fast-forward Stage 1 merge would mean **15 of Stage 1's 16 commits are already shared ancestry**
+with this branch — only the one new pricing-fix commit would be new to `main` and not yet an
+ancestor of this branch.
+
+That one commit changes the same four files this branch's own Task 12 commit changed, to the same
+final text (confirmed character-for-character in §8.2). A merge of this branch into the
+post-Stage-1 `main` would therefore need to reconcile one shared-intent, differently-committed
+change per file — in practice, this is the lowest-risk kind of merge situation: both sides changed
+the identical lines to the identical resulting text, which standard three-way merge resolves
+automatically in the large majority of cases (and even in the rare case line-context alignment
+requires a manual pick, the correct resolution is simply "keep either side," since they match).
+**No content, migration, or functional conflict is anticipated between Stage 1 and Stage 2** beyond
+this single, already-understood, same-outcome pricing hunk.
+
+If, instead, Stage 1 is merged via squash or rebase (collapsing or rewriting the 16 commits into
+different SHAs), this branch's shared-ancestry advantage would be lost at the git level — a fresh
+`git merge-base` recalculation would then likely land back at `main`'s *pre-Stage-1* tip
+(`e01a337`), and a subsequent Stage 2 merge/rebase would show the *entire* Project Takeoff diff
+again as if it were new, even though the resulting file contents would still match. This would not
+corrupt anything, but it would make the Stage 2 PR diff much larger and harder to review than
+necessary. **Recommendation:** merge PR #361 into `main` as a plain fast-forward (not a squash or
+rebase) specifically to preserve this branch's existing shared ancestry and keep Stage 2's future
+diff scoped to its own actual changes.
+
+### 8.6 PR #360 (Stage 2) after Stage 1 deployment
+
+Once Stage 1 (PR #361) merges into `main`:
+
+- If merged as a fast-forward (recommended, §8.5), PR #360's base (`main`) will have moved forward
+  to include Project Takeoff's 15 original commits, which GitHub will recognize as already part of
+  PR #360's own history — **PR #360's diff should automatically narrow to show only this branch's
+  own Content Quality & Organic Growth commits**, not re-show Project Takeoff's changes as part of
+  PR #360. No action should be needed on PR #360 itself for this to take effect; this session
+  should re-verify it once Stage 1 has actually merged (recorded in the final deliverables report,
+  Task 22, as a post-deployment check rather than something confirmed today).
+- The one exception is the pricing-fix commit from PR #361 (not present in this branch's own
+  history, since it was authored independently on `claude/project-takeoff-pricing-fix`) — per §8.5,
+  this is expected to reconcile cleanly, but should be explicitly re-checked (a quick `git fetch` +
+  `git merge-base` + targeted diff on the four pricing files) once Stage 1 has actually merged,
+  rather than assumed to have resolved itself.
+- **This analysis does not merge, rebase published history destructively, or force-push either
+  branch.** PR #360 and PR #361 both remain open, draft, and unmerged. Both require consolidated
+  owner review and explicit deployment authorization before either is merged or deployed, per §9.
