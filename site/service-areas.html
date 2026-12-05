@@ -250,7 +250,7 @@
         <div>
           <h4>Training</h4>
           <a href="apex-advantage-private-instruction">Private Instruction</a>
-          <a href="programs#learning">Checkride Prep</a>
+          <a href="programs#available-now">Checkride Prep</a>
           <a href="apex-advantage-private-instruction">Private Instruction Near You</a>
           <a href="programs#recurrent">IPC &amp; Instrument</a>
           <a href="programs#recurrent">Flight Reviews</a>
@@ -282,5 +282,11 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="portal-supabase.js"></script>
+  <script src="analytics-events.js"></script>
+  <script>
+    if (window.apexTrack) apexTrack('landing_page_viewed', { landing_page: 'service_areas' });
+  </script>
 </body>
 </html>

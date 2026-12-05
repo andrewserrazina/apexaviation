@@ -17,6 +17,25 @@ export const PIPELINE_STAGE_OPTIONS = [
 ]
 export const PIPELINE_STAGE_LABELS = Object.fromEntries(PIPELINE_STAGE_OPTIONS.map(s => [s.value, s.label]))
 
+// Mirrors `check (geographic_qualification in (...))` added to `leads`
+// in supabase-portal-schema-v171-geographic-qualification.sql (Project
+// Takeoff Phase B, B4.1). Distinct from location_segment below --
+// geographic_qualification tracks whether this person is actually a
+// LOCAL Taylor-area training prospect, not which service type they
+// selected on the waitlist form. Only 'local_training_interest' is ever
+// set automatically (by capture-waitlist-lead, when the submission came
+// from the Taylor landing page); every other value is staff-set here in
+// the CRM based on what the lead actually says on a call -- see the
+// migration's header comment for the full policy.
+export const GEOGRAPHIC_QUALIFICATION_OPTIONS = [
+  { value: 'unclassified',            label: 'Unclassified' },
+  { value: 'local_training_interest', label: 'Local Training Interest (Taylor page)' },
+  { value: 'local',                   label: 'Local (Central Texas)' },
+  { value: 'future_local',            label: 'Future Local (Relocating)' },
+  { value: 'nonlocal',                label: 'Nonlocal' },
+]
+export const GEOGRAPHIC_QUALIFICATION_LABELS = Object.fromEntries(GEOGRAPHIC_QUALIFICATION_OPTIONS.map(s => [s.value, s.label]))
+
 // Mirrors `check (origin_platform in (...))` in the same migration.
 export const ORIGIN_PLATFORM_OPTIONS = [
   { value: 'tiktok',    label: 'TikTok' },

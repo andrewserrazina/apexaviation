@@ -167,7 +167,10 @@
 
         <h2 style="color:var(--white);font-size:26px;font-weight:800;margin:0 0 16px">What You Can Do Today, Before T74 Is Confirmed</h2>
         <p style="margin-bottom:16px">If you've never flown, or only taken a single discovery flight, your first lessons would focus on the basics: aircraft control, straight-and-level flight, climbs and descents, and getting comfortable with the airplane before anything more advanced. You don't have to wait for the Taylor location to start preparing — live 1-on-1 <a href="apex-advantage-private-instruction" style="color:var(--gold)">online ground instruction</a> is available today, from anywhere, and covers the material you'd need on day one in the aircraft.</p>
-        <p style="margin-bottom:32px">For the full proposal — where training would happen, what it would cost, how scheduling would work, and the interest-list signup — see the <a href="flight-training-taylor" style="color:var(--gold)">Taylor Municipal Airport (T74) training page</a>. The proposed rate for in-person training is <strong style="color:var(--white)">$185/hr for the aircraft with fuel included</strong>, plus <strong style="color:var(--white)">$75/hr for instruction</strong> — these are planning estimates, not finalized, pending airport approval and aircraft arrangements. See the full breakdown on the <a href="pricing" style="color:var(--gold)">pricing page</a>.</p>
+        <!-- Project Takeoff Phase B, B3.3: these figures must match
+             pricing.html, flight-training-austin.html, and
+             flight-training-taylor.html exactly. -->
+        <p style="margin-bottom:32px">For the full proposal — where training would happen, what it would cost, how scheduling would work, and the interest-list signup — see the <a href="flight-training-taylor" style="color:var(--gold)">Taylor Municipal Airport (T74) training page</a>. The proposed rate for in-person training is <strong style="color:var(--white)">$185/hr for the aircraft with fuel included</strong>, plus <strong style="color:var(--white)">$70/hr for instruction</strong> — these are planning estimates, not finalized, pending airport approval and aircraft arrangements. See the full breakdown on the <a href="pricing" style="color:var(--gold)">pricing page</a>.</p>
 
         <h2 style="color:var(--white);font-size:26px;font-weight:800;margin:0 0 16px">A CFI's Take: Why Ground Preparation Is Worth Starting Now</h2>
         <p style="margin-bottom:40px">Most of a private pilot certificate's required knowledge — airspace, weather, regulations, performance, systems — doesn't require an airplane to learn, only an airplane to apply. Students who show up to their first in-aircraft lesson having already worked through that material tend to spend their flight hours on the things that actually require an aircraft (stick-and-rudder feel, radio timing, traffic scanning) instead of relearning airspace rules in the cockpit. For Hutto students waiting on the Taylor proposal, that's the practical case for starting ground work now rather than waiting: the knowledge doesn't expire, and it directly shortens how long your eventual flight training takes once an aircraft is available.</p>
@@ -274,7 +277,7 @@
   <section class="section section--light" style="padding-top:0">
     <div class="container">
       <div style="max-width:800px;margin:0 auto;text-align:center">
-        <p style="color:rgba(255,255,255,0.4);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 14px">Nearby Areas</p>
+        <p style="color:var(--gray-2);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 14px">Nearby Areas</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
           <a href="flight-training-austin" style="color:rgba(255,255,255,0.75);font-size:14px;border:1px solid rgba(255,255,255,0.14);border-radius:100px;padding:8px 16px;text-decoration:none">Austin</a>
           <a href="flight-training-round-rock" style="color:rgba(255,255,255,0.75);font-size:14px;border:1px solid rgba(255,255,255,0.14);border-radius:100px;padding:8px 16px;text-decoration:none">Round Rock</a>
@@ -308,7 +311,7 @@
         <div>
           <h4>Training</h4>
           <a href="apex-advantage-private-instruction">Private Instruction</a>
-          <a href="programs#learning">Checkride Prep</a>
+          <a href="programs#available-now">Checkride Prep</a>
           <a href="apex-advantage-private-instruction">Private Instruction Near You</a>
           <a href="programs#recurrent">IPC &amp; Instrument</a>
           <a href="programs#recurrent">Flight Reviews</a>
@@ -337,5 +340,11 @@
     </div>
   </footer>
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="portal-supabase.js"></script>
+  <script src="analytics-events.js"></script>
+  <script>
+    if (window.apexTrack) apexTrack('landing_page_viewed', { landing_page: 'hutto' });
+  </script>
 </body>
 </html>

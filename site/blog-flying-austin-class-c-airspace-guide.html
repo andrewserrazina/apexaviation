@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Flying the Austin Class C: A Practical Guide | Apex Aviation</title>
-  <meta name="description" content="Austin-Bergstrom's Class C airspace is one of the busiest in Texas — here's the practical structure, radio work, and frequencies every Central Texas pilot needs." />
+  <meta name="description" content="A visual cross-section of Austin's Class C airspace, the Mode C veil that extends above the shelf, and the 91.117 speed limits that apply inside it." />
   <meta property="og:title" content="Flying the Austin Class C: A Practical Guide | Apex Aviation" />
-  <meta property="og:description" content="Austin-Bergstrom's Class C airspace is one of the busiest in Texas — here's the practical structure, radio work, and frequencies every Central Texas pilot needs." />
+  <meta property="og:description" content="A diagram of Austin's Class C structure, the transponder requirement that extends above the shelf to 10,000 ft, and the speed limits every Central Texas pilot is already subject to." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://apexaviationtx.com/blog-flying-austin-class-c-airspace-guide" />
   <meta property="og:site_name" content="Apex Aviation" />
@@ -24,6 +24,7 @@
     "@type": "Article",
     "headline": "Flying the Austin Class C: A Practical Guide for Central Texas Pilots",
     "datePublished": "2026-06-30",
+    "dateModified": "2026-12-05",
     "author": { "@type": "Person", "name": "Andrew Serrazina" },
     "publisher": { "@type": "Organization", "name": "Apex Aviation", "url": "https://apexaviationtx.com" },
     "url": "https://apexaviationtx.com/blog-flying-austin-class-c-airspace-guide",
@@ -121,7 +122,7 @@
 
 <section class="page-hero page-hero--article">
   <div class="container page-hero__content">
-    <p class="eyebrow">Texas Flying · 6 min read</p>
+    <p class="eyebrow">Texas Flying · 9 min read</p>
     <h1>Flying the Austin<br/><span>Class C Airspace.</span></h1>
     <p class="page-hero__subhead">A practical guide to structure, radio work, and frequencies for Central Texas pilots.</p>
   </div>
@@ -131,7 +132,7 @@
   <div class="article-container">
 
     <p>If you fly out of any of the general aviation airports in the Austin metro — KEDC, KGTU, KHYI, 50R, T74 — you're operating in or adjacent to one of the fastest-growing Class C airspace environments in the country.</p>
-    <p>Austin-Bergstrom International Airport (KAUS) handles over 20 million passengers a year and the traffic volume shows it. Southwest, American, Delta, United, and a growing list of international carriers all flow through a single Class C shelf that affects every GA pilot within 20 nautical miles.</p>
+    <p>Austin-Bergstrom International Airport (KAUS) handles over 20 million passengers a year and the traffic volume shows it. Southwest, American, Delta, United, and a growing list of international carriers all flow through a single Class C shelf, with a procedural service area extending to 20 nautical miles, that affects GA pilots throughout the Austin metro.</p>
     <p>Flying that airspace well is not complicated — but it requires knowing the rules, building a mental model of the system, and developing the radio fluency to communicate efficiently with approach control. Here's what Central Texas pilots need to know.</p>
 
     <h2>The Structure of Austin's Class C</h2>
@@ -140,12 +141,65 @@
       <li><strong>Inner ring (surface–4,500 ft MSL):</strong> from the surface through 4,500 feet MSL within 5 nautical miles of KAUS.</li>
       <li><strong>Outer ring (2,100–4,500 ft MSL):</strong> from 2,100 feet MSL through 4,500 feet MSL between 5 and 10 nautical miles of KAUS.</li>
     </ul>
+
+    <div class="airspace-diagram">
+      <svg viewBox="-40 0 840 440" role="img" aria-labelledby="classc-diagram-title classc-diagram-desc">
+        <title id="classc-diagram-title">Austin Class C airspace cross-section</title>
+        <desc id="classc-diagram-desc">A schematic side view showing the inner ring from the surface to 4,500 feet within 5 nautical miles of KAUS, the outer ring from 2,100 to 4,500 feet between 5 and 10 nautical miles, the Mode C veil extending to 10,000 feet within 10 nautical miles, and the non-regulatory outer area extending to 20 nautical miles.</desc>
+
+        <!-- ground line -->
+        <line x1="60" y1="380" x2="760" y2="380" stroke="#2d3748" stroke-width="2" />
+
+        <!-- outer area (10-20 NM), non-regulatory -->
+        <rect x="430" y="60" width="330" height="320" fill="#f7f8fa" stroke="#cbd5e0" stroke-width="1.5" stroke-dasharray="6 5" />
+        <text x="595" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#718096">Outer Area (10–20 NM) — procedural, non-regulatory</text>
+
+        <!-- outer ring (5-10 NM, 2100-4500ft) -->
+        <rect x="270" y="150" width="160" height="150" fill="#9fb3c8" fill-opacity="0.55" stroke="#0B1F3A" stroke-width="2" />
+
+        <!-- inner ring (0-5NM, surface-4500ft) -->
+        <rect x="60" y="150" width="210" height="230" fill="#0B1F3A" fill-opacity="0.85" stroke="#0B1F3A" stroke-width="2" />
+
+        <!-- Mode C veil line (10,000 ft, 0-10NM) -->
+        <line x1="60" y1="90" x2="430" y2="90" stroke="#F4B400" stroke-width="3" stroke-dasharray="10 6" />
+        <text x="248" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#b7791f">Mode C veil — transponder/ADS-B required to 10,000 ft MSL</text>
+
+        <!-- altitude gridlines/labels -->
+        <text x="50" y="384" text-anchor="end" font-size="13" fill="#2d3748">Surface</text>
+        <text x="50" y="304" text-anchor="end" font-size="13" fill="#2d3748">2,100 ft</text>
+        <text x="50" y="154" text-anchor="end" font-size="13" fill="#2d3748">4,500 ft</text>
+        <text x="50" y="94" text-anchor="end" font-size="13" fill="#2d3748">10,000 ft</text>
+
+        <!-- distance labels -->
+        <text x="60" y="404" text-anchor="middle" font-size="13" fill="#2d3748">KAUS</text>
+        <text x="270" y="404" text-anchor="middle" font-size="13" fill="#2d3748">5 NM</text>
+        <text x="430" y="404" text-anchor="middle" font-size="13" fill="#2d3748">10 NM</text>
+        <text x="760" y="404" text-anchor="middle" font-size="13" fill="#2d3748">20 NM</text>
+
+        <!-- ring labels -->
+        <text x="165" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Inner Ring</text>
+        <text x="165" y="288" text-anchor="middle" font-size="12" fill="#e2e8f0">Surface–4,500 ft</text>
+        <text x="350" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F3A">Outer Ring</text>
+        <text x="350" y="238" text-anchor="middle" font-size="12" fill="#1a202c">2,100–4,500 ft</text>
+      </svg>
+      <p class="airspace-diagram__caption">Schematic cross-section only — not to scale and not a substitute for a current sectional chart. Boundaries per the FAA's Federal Register airspace description; transponder/ADS-B requirement per 14 CFR §91.215(b)/§91.225.</p>
+    </div>
+
     <p>Before entering Class C, establish two-way radio communication with the appropriate ATC facility. An ATC response using your aircraft call sign, including "N12345, standby," establishes communication under the FAA AIM unless ATC specifically directs you to remain outside. A generic response without your call sign does not suffice. <a href="https://www.faa.gov/air_traffic/publications/aim_html/chap3_section_2.html" target="_blank" rel="noopener">See FAA AIM 3-2-4</a>.</p>
     <p>Above 4,500 feet MSL, or within the surrounding 10–20 NM outer area but outside Class C itself, different airspace rules apply; radar services may be available. Use a current sectional chart for the exact boundaries.</p>
+    <p><strong>A detail pilots often miss:</strong> the transponder/ADS-B Out requirement doesn't stop at the Class C ceiling. Under <a href="https://www.law.cornell.edu/cfr/text/14/91.215" target="_blank" rel="noopener">14 CFR §91.215(b)</a> and <a href="https://www.law.cornell.edu/cfr/text/14/91.225" target="_blank" rel="noopener">§91.225</a>, it extends above the shelf too — all the way up to 10,000 feet MSL within the same lateral boundaries (the "Mode C veil" shown above). Climb out of the Class C shelf itself and you can still be inside the altitude band that requires a transponder and ADS-B Out. The regulation does carve out one exception: an aircraft that was not originally certificated with an engine-driven electrical system — gliders and balloons, mainly — per §91.215(b)(3) and §91.225(e).</p>
+
+    <h2>Speed Limits You're Already Subject To</h2>
+    <p>Two speed restrictions under <a href="https://www.law.cornell.edu/cfr/text/14/91.117" target="_blank" rel="noopener">14 CFR §91.117</a> apply directly in and around this airspace, and they're easy to forget mid-transition:</p>
+    <ul>
+      <li><strong>200 knots indicated</strong> maximum when operating within 4 nautical miles of the primary airport of a Class C (or Class D) surface area, at or below 2,500 feet AGL.</li>
+      <li><strong>250 knots indicated</strong> maximum below 10,000 feet MSL, period — this one applies everywhere, not just near KAUS.</li>
+    </ul>
+    <p>Most GA piston singles never get close to either limit, but anyone flying something quicker — or transitioning the Class C in a hurry — needs to actually check their airspeed indicator, not just assume they're slow enough.</p>
 
     <h2>The Airports Around the Shelf</h2>
     <p>Understanding which airports sit inside, underneath, or adjacent to the Class C changes how you plan every flight.</p>
-    <p><strong>Austin Executive Airport (KEDC)</strong> — Georgetown sector, northeast of KAUS. Sits outside the Class C rings but within the outer area. Departures heading south toward KAUS will quickly enter Class C airspace; departures heading north toward Georgetown or beyond are generally clear. KEDC is the most popular GA airport in the metro and has its own active pattern — situational awareness matters here.</p>
+    <p><strong>Austin Executive Airport (KEDC)</strong> — Georgetown sector, northeast of KAUS. Sits outside the Class C rings but within the outer area. Departures heading south toward KAUS will quickly enter Class C airspace; departures heading north toward Georgetown or beyond are generally clear. KEDC is one of the busiest GA airports in the metro and has its own active pattern — situational awareness matters here.</p>
     <p><strong>Georgetown Executive (KGTU)</strong> — north of KAUS Class C. KGTU operates a control tower during published hours and offers instrument training opportunities. Check current tower hours and frequencies before arrival or departure.</p>
     <p><strong>San Marcos Regional (KHYI)</strong> — South of KAUS, outside the Class C rings. ILS-equipped, towered, and far enough south to offer a clean IFR environment without the KAUS traffic load.</p>
     <p><strong>Lago Vista TX/Rusty Allen (RYW) / Burnet (KBMQ)</strong> — northwest of Austin. Both offer opportunities to practice cross-country planning; review current airport information and Hill Country weather before flight.</p>
@@ -164,17 +218,11 @@
     <p>IFR clearance and release procedures depend on the departure airport. An untowered departure may involve a void time; a towered airport normally coordinates releases through its established procedures.</p>
 
     <h2>The Frequency Split</h2>
-    <p>Austin Approach/Departure uses multiple sectors depending on your position:</p>
-    <ul>
-      <li><strong>North/Northeast sector:</strong> 124.9</li>
-      <li><strong>South/Southwest sector:</strong> 127.15</li>
-      <li><strong>East sector:</strong> 135.9</li>
-    </ul>
-    <p>These can change, and ATC will hand you off as you transit. Have your radio ready for a frequency change mid-transit — this is normal and not a problem if you're expecting it.</p>
+    <p>Austin Approach/Departure uses multiple sectors (currently published as West, South, and East) depending on your position. These can change, and ATC will hand you off as you transit. Have your radio ready for a frequency change mid-transit — this is normal and not a problem if you're expecting it.</p>
     <p>Check the current sector frequencies on official aeronautical publications before each flight. Do not rely on a single suggested frequency for every entry point; verify the correct controller or obtain guidance before entering controlled airspace.</p>
 
     <h2>Special Flight Rules and Temporary Restrictions</h2>
-    <p>Austin hosts major events — Formula 1 at COTA, University of Texas games, political visits — that trigger TFRs over and around the city. These are not small. COTA TFRs can push 10-15 NM radius and stack up to 17,000 feet.</p>
+    <p>Austin hosts major events — Formula 1 at COTA, University of Texas games, political visits — that trigger TFRs over and around the city. These are not small: a COTA-scale TFR can extend well beyond the immediate venue and up to a significant altitude. The FAA publishes the exact radius and altitude for each specific event only a few days ahead, by NOTAM — don't plan around a prior year's figures.</p>
     <p>Make checking TFRs part of your preflight for every flight in this airspace, not just international travel. The FAA's official TFR feed at tfr.faa.gov is authoritative; ForeFlight pulls it automatically, but always double-check.</p>
 
     <h2>Building Confidence in the System</h2>
@@ -222,7 +270,7 @@
       <div>
         <h4>Training</h4>
         <a href="apex-advantage-private-instruction">Private Instruction</a>
-        <a href="programs#learning">Checkride Prep</a>
+        <a href="programs#available-now">Checkride Prep</a>
         <a href="apex-advantage-private-instruction">Private Instruction Near You</a>
           <a href="programs#recurrent">IPC &amp; Instrument</a>
         <a href="programs#recurrent">Flight Reviews</a>
@@ -300,6 +348,25 @@
 }
 .article-container li {
   margin-bottom: 8px;
+}
+.airspace-diagram {
+  margin: 0 0 28px;
+  padding: 20px;
+  background: #f7f8fa;
+  border-radius: 12px;
+  border: 1px solid #e8ecf0;
+}
+.airspace-diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.airspace-diagram__caption {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #596679;
+  font-style: italic;
+  line-height: 1.5;
 }
 .article-cta {
   margin-top: 48px;

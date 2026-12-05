@@ -238,7 +238,7 @@
   <section class="section section--light" style="padding-top:0">
     <div class="container">
       <div style="max-width:800px;margin:0 auto;text-align:center">
-        <p style="color:rgba(255,255,255,0.4);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 14px">Nearby Areas</p>
+        <p style="color:var(--gray-2);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 14px">Nearby Areas</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
           <a href="flight-training-austin" style="color:rgba(255,255,255,0.75);font-size:14px;border:1px solid rgba(255,255,255,0.14);border-radius:100px;padding:8px 16px;text-decoration:none">Austin</a>
           <a href="flight-training-taylor" style="color:rgba(255,255,255,0.75);font-size:14px;border:1px solid rgba(255,255,255,0.14);border-radius:100px;padding:8px 16px;text-decoration:none">Taylor</a>
@@ -269,7 +269,7 @@
         <div>
           <h4>Training</h4>
           <a href="apex-advantage-private-instruction">Private Instruction</a>
-          <a href="programs#learning">Checkride Prep</a>
+          <a href="programs#available-now">Checkride Prep</a>
           <a href="apex-advantage-private-instruction">Private Instruction Near You</a>
           <a href="programs#recurrent">IPC &amp; Instrument</a>
           <a href="programs#recurrent">Flight Reviews</a>
@@ -301,5 +301,11 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="portal-supabase.js"></script>
+  <script src="analytics-events.js"></script>
+  <script>
+    if (window.apexTrack) apexTrack('landing_page_viewed', { landing_page: 'elgin' });
+  </script>
 </body>
 </html>
