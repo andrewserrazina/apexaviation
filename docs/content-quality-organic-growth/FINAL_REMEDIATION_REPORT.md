@@ -157,7 +157,18 @@ differently-committed pricing hunk reconciling across the two branches) is analy
 | `main` | `e01a3376d82c2eed000c862376aaa229987de307` | Current production baseline (unmoved throughout this initiative) |
 | `claude/project-takeoff-pricing-fix` | `5cb6473d5b33bf79b817175371b17cce77351066` | **Stage 1 release candidate** (PR #361) |
 | `claude/project-takeoff` | `c76bcfcfd8ea1d55bd812d59a4154fae697f30ce` | Stage 1's original tip, before the pricing fix |
-| `claude/content-quality-organic-growth` | `9f496394c7bb82fb0a04d20904d1edbb7353012c` | **Stage 2 release candidate** (PR #360) |
+| `claude/content-quality-organic-growth` | `9f496394c7bb82fb0a04d20904d1edbb7353012c` (tested) → `c5a3641400ac9d36f951456a46ead54c274d725f` (current, see note) | **Stage 2 release candidate** (PR #360) |
+
+**Reconciliation note (Stage 1 Production Release Preflight, 2026-12-05):** `9f49639` was `HEAD`
+at the moment this report's own content was written — necessarily one commit *before* the commit
+that added this very file (`c5a3641`, "Add final remediation report"), which is an unavoidable
+chicken-and-egg artifact of a document citing its own pre-commit hash. **Not silently updated or
+retested as a new candidate**: `git diff --stat 9f49639 c5a3641` shows exactly one commit touching
+only `FINAL_REMEDIATION_REPORT.md` itself and `FINAL_REVIEW_PACKAGE.md`'s documentation index —
+zero `site/`, `portal/`, or other code/content changes. Every validation result in §10 below, run
+against `9f49639`, is therefore unaffected and still describes `c5a3641` accurately. `c5a3641` is
+PR #360's actual current head (independently confirmed via the GitHub API, 2026-12-05) and is the
+commit this report now treats as Stage 2's release candidate going forward.
 
 ## 10. Complete validation results
 
