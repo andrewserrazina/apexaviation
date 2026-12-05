@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/portal.css?v=restore-8eca623" />
-  <link rel="stylesheet" href="/systems-lab/systems-lab.css?v=0.1.0" />
+  <link rel="stylesheet" href="/systems-lab/systems-lab.css?v=0.2.0" />
   <script type="importmap">
     { "imports": { "three": "/systems-lab/vendor/three/three.module.min.js", "three/addons/": "/systems-lab/vendor/three/addons/" } }
   </script>
@@ -26,6 +26,7 @@
       <span class="portal-topbar__badge">Systems Lab</span>
     </div>
     <div class="portal-topbar__right">
+      <a href="/systems-lab/" class="portal-topbar__exit lab-hublink">Systems Lab</a>
       <a href="/portal.html" class="portal-topbar__exit">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Back to portal
@@ -45,9 +46,10 @@
 
     <div class="lab-tabs" role="tablist" aria-label="Systems Lab sections">
       <button class="lab-tab" role="tab" id="t-aircraft" aria-controls="p-aircraft" aria-selected="true">Aircraft</button>
-      <button class="lab-tab" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1">Lab</button>
-      <button class="lab-tab" role="tab" id="t-guided" aria-controls="p-guided" aria-selected="false" tabindex="-1">Guided failure</button>
-      <button class="lab-tab" role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">Knowledge check</button>
+      <button class="lab-tab" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1" data-mode="explore">Explore</button>
+      <button class="lab-tab" role="tab" id="t-guided" aria-controls="p-guided" aria-selected="false" tabindex="-1" data-mode="learn">Learn</button>
+      <button class="lab-tab" role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1" data-mode="check">Check</button>
+      <button class="lab-tab" role="tab" id="t-diagnose" aria-controls="p-diagnose" aria-selected="false" tabindex="-1" data-mode="diagnose" hidden>Diagnose <span class="lab-tab__chip">Draft</span></button>
     </div>
 
     <!-- Aircraft -->
@@ -136,7 +138,13 @@
 
       <section id="p-guided" class="lab-panel panel-side" role="tabpanel" aria-labelledby="t-guided" tabindex="0" hidden>
         <h2 id="guide-heading" class="panel-h"></h2>
+        <p id="guide-resume" class="guide__resume" role="status" hidden></p>
         <div id="guide"></div>
+      </section>
+
+      <section id="p-diagnose" class="lab-panel panel-side" role="tabpanel" aria-labelledby="t-diagnose" tabindex="0" hidden>
+        <h2 class="panel-h">Diagnose</h2>
+        <div id="diagnose"></div>
       </section>
     </div>
 
@@ -159,6 +167,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/portal-supabase.js?v=restore-8eca623"></script>
-  <script type="module" src="/systems-lab/app.js?v=0.1.0"></script>
+  <script src="/analytics-events.js"></script>
+  <script type="module" src="/systems-lab/app.js?v=0.2.0"></script>
 </body>
 </html>

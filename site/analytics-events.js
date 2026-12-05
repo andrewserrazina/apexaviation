@@ -312,7 +312,16 @@
     // opened fires once per visit to the feature; _section_viewed once per
     // workbook section opened; _all_complete once, the first time every
     // one of the 20 master-checklist sections reads 100% complete.
-    'checkride_binder_opened', 'checkride_binder_section_viewed', 'checkride_binder_all_complete'
+    'checkride_binder_opened', 'checkride_binder_section_viewed', 'checkride_binder_all_complete',
+    // Systems Lab (site/systems-lab/lib/track.js, docs/systems-lab-v0.2/
+    // ANALYTICS_EVENT_REGISTER.md). Learning milestones only, each deduped
+    // per page load: never per animation frame, slider move or hover.
+    // _opened and _quiz_completed already fired from the labs but were
+    // never listed, and before v0.2 the lab pages did not load this file,
+    // so window.apexTrack was undefined there and no lab event was sent.
+    'systems_lab_hub_viewed', 'systems_lab_opened', 'systems_lab_mode_entered',
+    'systems_lab_lesson_started', 'systems_lab_lesson_resumed', 'systems_lab_lesson_completed',
+    'systems_lab_quiz_completed', 'systems_lab_scenario_started', 'systems_lab_scenario_completed'
   ];
 
   // Checkride Prep Personalized Pitch A/B test (site/portal-stable.js) --
