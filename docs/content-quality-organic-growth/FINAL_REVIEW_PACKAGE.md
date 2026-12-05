@@ -259,5 +259,6 @@ nor its passing checks, is that approval.
 | `PROJECT_TAKEOFF_INTEGRATION.md` | Branch ancestry, overlap analysis, staged Stage 1/Stage 2 integration plan |
 | `VALIDATION_REPORT.md` | Test/build/lint/accessibility/link validation results, Release A–D |
 | `RELEASE_NOTES.md` | Per-release change summary |
-| `DEPLOYMENT_AND_ROLLBACK_PLAN.md` | Production deployment and rollback plan |
-| `FINAL_REVIEW_PACKAGE.md` | This document |
+| `DEPLOYMENT_AND_ROLLBACK_PLAN.md` | Production deployment and rollback plan (Stage 1 + Stage 2) |
+| `FINAL_REMEDIATION_REPORT.md` | **The 14-point final closeout deliverable — start here for current status** |
+| `FINAL_REVIEW_PACKAGE.md` | This document (the original Release A–D package, now with §0's addendum) |
