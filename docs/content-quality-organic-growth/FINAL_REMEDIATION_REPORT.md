@@ -226,6 +226,12 @@ Full detail: `DEPLOYMENT_AND_ROLLBACK_PLAN.md`, which now contains two distinct 
 - **PR #360** — [Content Quality & Organic Growth: Release A–D](https://github.com/andrewserrazina/apexaviation/pull/360) (Stage 2, draft, review only)
 - **PR #361** — [Project Takeoff + pricing fix: Stage 1 release candidate](https://github.com/andrewserrazina/apexaviation/pull/361) (Stage 1, draft, review only)
 
+**Update (Stage 1 Production Release Preflight, 2026-12-05):** `docs/project-takeoff/STAGE_1_RELEASE_PREFLIGHT.md`
+(on PR #361's branch) is the detailed preflight for Stage 1 specifically — backend compatibility,
+a deployment/rollback runbook, a real local merge simulation against Stage 2, and a CONDITIONAL GO
+recommendation pending two operator-side preconditions. Read it before executing §14's sequence
+below for Stage 1.
+
 ## 14. Recommended owner approval sequence
 
 1. **Review PR #361 first** (Stage 1). It's the smaller, more self-contained change (infrastructure
