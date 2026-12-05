@@ -188,7 +188,10 @@
         <p style="margin-bottom:32px">The proposed program would operate under <strong style="color:var(--white)">Part 61</strong>, with Andrew as primary instructor on one dedicated aircraft — the expected aircraft is a Piper PA-28, currently under lease negotiation. For independent study, we're planning to use <strong style="color:var(--white)">Sporty's</strong> as the primary ground-school course, supplemented by instructor-led ground sessions with Andrew — so you'd build your aeronautical knowledge on your own schedule and still get live, structured ground time before and after flights.</p>
 
         <h2 style="color:var(--white);font-size:26px;font-weight:800;margin:0 0 16px">What Would It Cost?</h2>
-        <p style="margin-bottom:20px">The rates we're proposing for this location are <strong style="color:var(--white)">$185/hour for the aircraft, with fuel included</strong>, and <strong style="color:var(--white)">$75/hour for instruction</strong> — $260 total for an hour that bills both. These are proposed rates for planning purposes, not a locked-in price list: ground instruction, checkride fees, and other training costs are separate and will affect what your total training actually costs.</p>
+        <!-- Project Takeoff Phase B, B3.3: these figures must match
+             pricing.html, flight-training-austin.html, and
+             flight-training-hutto.html exactly. -->
+        <p style="margin-bottom:20px">The rates we're proposing for this location are <strong style="color:var(--white)">$185/hour for the aircraft, with fuel included</strong>, and <strong style="color:var(--white)">$70/hour for instruction</strong> — $255 total for an hour that bills both. These are proposed rates for planning purposes, not a locked-in price list: ground instruction, checkride fees, and other training costs are separate and will affect what your total training actually costs.</p>
         <p style="margin-bottom:32px">We're not publishing a guaranteed number of hours to finish your certificate or a bundled package price. Every student progresses at a different pace, and a specific hour-count promise or discounted package isn't something we can responsibly commit to before we even know our own costs at a confirmed location. For the broader picture of what Apex charges across all of its programs, see our <a href="pricing" style="color:var(--gold)">full pricing page</a>.</p>
 
         <h2 style="color:var(--white);font-size:26px;font-weight:800;margin:0 0 16px">Never Flown Before? Only Done a Discovery Flight?</h2>
@@ -354,7 +357,7 @@
             </div>
           </div>
           <div class="form-group">
-            <label for="tRatesWork">Does $185/hr aircraft (fuel included) + $75/hr instruction work for you?</label>
+            <label for="tRatesWork">Does $185/hr aircraft (fuel included) + $70/hr instruction work for you?</label>
             <select id="tRatesWork" name="ratesWork">
               <option value="" disabled selected>Select one</option>
               <option value="Yes, that works for me">Yes, that works for me</option>
@@ -460,17 +463,11 @@
 
     var taylorForm = document.getElementById('taylorForm');
     var taylorSuccess = document.getElementById('taylorSuccess');
-    var taylorSubmitTracked = false;
     if (taylorForm) {
+      wireWaitlistFormStarted(taylorForm, 'taylor');
       taylorForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        submitToFormspree(taylorForm, taylorSuccess, function () {
-          if (taylorSubmitTracked) return;
-          taylorSubmitTracked = true;
-          if (window.apexTrack) apexTrack('landing_page_lead_submitted', { landing_page: 'taylor' });
-          else if (window.gtag) gtag('event', 'landing_page_lead_submitted', { landing_page: 'taylor' });
-          captureWaitlistLead(taylorForm);
-        });
+        submitWaitlistForm(taylorForm, taylorSuccess, 'taylor');
       });
     }
   </script>

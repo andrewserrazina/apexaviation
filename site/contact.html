@@ -315,5 +315,8 @@
        capture and portal-login.html's signup handler, which forwards
        it into create-free-account. -->
   <script src="analytics-events.js"></script>
+  <script>
+    if (window.apexTrack) apexTrack('landing_page_viewed', { landing_page: 'contact' });
+  </script>
 </body>
 </html>
