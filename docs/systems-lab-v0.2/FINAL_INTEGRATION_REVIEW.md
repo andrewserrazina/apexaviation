@@ -1,6 +1,8 @@
 # Systems Lab v0.2: final integration review (owner review gate)
 
-Date 2026-12-06. **Status: STOPPED AT THE OWNER REVIEW GATE.** Nothing merged, deployed, migrated or approved.
+Date 2026-12-06. **Status: STOPPED AT THE OWNER ACCEPTANCE GATE** (acceptance addendum, §15). Nothing merged,
+deployed, migrated or promoted. Instructor approval was given by the owner on 2026-12-06 and is recorded in
+INSTRUCTOR_REVIEW_PACKAGE.md §E; Claude recorded it and did not review independently.
 This updates FINAL_REVIEW_PACKAGE.md for the new production baseline; the other v0.2 documents still apply.
 
 ## 1. Current production baseline
@@ -272,14 +274,14 @@ ACS comparisons (documents unavailable).
 
 | # | Blocker | Blocks | Owner action |
 |---|---|---|---|
-| B1 | Instructor review not done | Promoting Diagnose (both labs), engine components, engine lab | Complete INSTRUCTOR_REVIEW_PACKAGE.md |
+| B1 | ~~Instructor review not done~~ **Closed 2026-12-06**: owner-provided approval of the whole package, recorded against exact content (INSTRUCTOR_REVIEW_PACKAGE.md §E) | — | Promotion itself still needs owner authorization (§15) |
 | B2 | TCDS E-286 Rev 21 not compared | Engine lab release (gate `tcds_latest_compared`) | Supply the Rev 21 PDF |
 | B3 | Physical-device pass not done | Website merge (owner's acceptance) | Run §8 |
 | B4 | v172 not applied | Server-side resume and saved scenario results (not the merge itself) | Approve migration |
-| B5 | Draft and candidate content is reachable by direct URL | Owner decision before merge | See below |
+| B5 | Draft and candidate content is reachable by direct URL | Merge of #362 | **Resolved in code** by the release packager; needs the Cloudflare build setting (§15.2) |
 | — | ACS element codes | Nothing (task-level tags only shown) | Supply FAA-S-ACS-6C when convenient |
 
-B5 detail: gating is navigation gating, not access control (documented in `lib/release.js` and SYSTEMS_LAB.md;
+B5 detail (superseded by §15.2): gating is navigation gating, not access control (documented in `lib/release.js` and SYSTEMS_LAB.md;
 labs are free to members and every `site/` file is public). After merge, the draft files
 `/systems-lab/content/*-diagnose.json` and `o360-four-stroke-components.json` would be fetchable by URL, though
 no production page shows them (verified: the UI loads them only on preview hosts; `#diagnose` falls back). The
@@ -298,3 +300,183 @@ physical-device pass, and the B5 decision.
 conflict-free with production and with Stage 2, every suite passes on the exact candidate, and the migration is
 correctly numbered and tested against the current production schema. B2 (Rev 21) blocks only releasing the engine
 lab, and B4 (v172) blocks only server-side saving, not the merge.
+
+## 15. Acceptance addendum (2026-12-06, Final Acceptance & Release Packaging Directive)
+
+Nothing merged, deployed, migrated or promoted. Stops at the owner acceptance gate.
+
+### 15.1 Exact hashes
+
+| Item | Commit |
+|---|---|
+| Production `main` | 39b6282 |
+| Systems Lab release candidate, code (`claude/systems-lab-v0.2`, PR #362) | **9cd2ca6** (approval record 19cf80f; later commits on the branch are docs only) |
+| Pitot-Static Diagnose promotion (`claude/systems-lab-v0.2-promote-pitot-diagnose`, not merged, no PR) | a328ba1 (on 9cd2ca6) |
+| Stage 2, PR #360 | **c9d9568** (current; it moved twice during this pass: c7079c9 → 8b8af09 → c9d9568) |
+| Local simulated merges, never pushed | 58544eb = 9cd2ca6 + c9d9568; 79e2236 = 9cd2ca6 + 8b8af09 |
+| APOS PR #12 | 1792325 (unchanged; on current APOS main 0aa6214) |
+
+### 15.2 Draft-content packaging decision and direct-URL verification
+
+Production today (read-only check of `apexaviationtx.com` and `apexaviation.pages.dev`):
+`/systems-lab/o360-engine`, `/systems-lab/content/o360-four-stroke-lesson.json` and
+`/systems-lab/packages/o360-engine/0.1.1/manifest.json` all return **200**. Served bytes equal `main`'s, so Cloudflare
+serves `site/` as is.
+
+Decision implemented (simplest option that does not rely on hidden navigation): **package the deploy artifact from
+an allowlist**. `scripts/systems-lab/package-site.mjs` copies `site/` and, for production, keeps under
+`site/systems-lab/` only the framework files plus the assets of labs and modes whose status in `content/labs.json`
+is `released`. Every other file is copied byte for byte. Unreleased lab pages get a 302 to the hub, placed before the
+404 catch-all. Previews (any other branch) get the full tree. With no branch signal it packages for production
+(fail closed), and any missing asset or kept file that imports an excluded one fails the build. The approved
+Pitot-Static lab is unchanged. The production hub lists Lab 002 as "In technical review", unlinked.
+
+Production artifact today leaves out 10 files: both diagnose JSONs, the engine components and lesson JSONs, the
+engine page, `o360-app.js`, `o360.css`, `lib/o360-cycle.js`, `lib/engine3d.js` and the engine package manifest.
+After the pitot promotion it leaves out 9.
+
+Verified in isolation (`test/systems-lab/e2e/package.e2e.mjs`: packaged artifact served with Cloudflare Pages
+rules emulated locally; nothing deployed): **83/83** on 9cd2ca6. This covers:
+- every excluded URL, plus alternate spellings (query strings, `.html`, trailing slash, directory, case, `//`, `./`,
+  `%00`), returns 404 or a redirect to the hub, with no draft text in any response;
+- this holds under both orderings of redirects and assets;
+- kept URLs return 200 and the preview artifact serves the drafts;
+- in Chrome on a preview-gated host and an iPhone-emulated production-like host: the hub links only Pitot-Static;
+- the pitot page shows Explore, Learn and Check only, the lesson and the 6-question check render, and the engine URL
+  lands on the hub;
+- no draft requests and no console errors.
+
+The promotion branch passes 85/85. `test/systems-lab/release-package.test.mjs` also checks:
+- the exact excluded set;
+- byte identity outside the lab;
+- the `_redirects` diff;
+- that no ≥40-character string from any excluded file appears anywhere in the artifact;
+- fail-closed behaviour.
+
+**Not yet effective.** Cloudflare must run the packager. That is a build-setting change on project `apexaviation`
+(build command and output directory; DEPLOYMENT_AND_ROLLBACK_PLAN.md step 2), and is **awaiting owner approval**.
+Until then, merging #362 would publish the drafts, and production keeps serving the engine page as it does today.
+
+Exposure this does not remove, which needs owner action:
+1. **The GitHub repository is public.** All draft content is readable on GitHub regardless of the site.
+2. **Branch previews (`*.pages.dev`) are public by URL.** Enable Cloudflare Access for preview deployments if
+   previews must be "authorized" only.
+3. **Past production deployments stay reachable at their unique `<hash>.apexaviation.pages.dev` URLs**, including
+   the current engine page. Delete old deployments in the dashboard if that matters.
+4. **Browsers that already fetched the engine package** keep their copy, because `/systems-lab/packages/*` is
+   cached as immutable. This is client cache, not a server URL.
+
+Also fixed: the bare production alias `apexaviation.pages.dev` was treated as a preview host, so draft navigation
+would have shown there. It is no longer treated as a preview.
+
+### 15.3 Latest Stage 2 compatibility (c9d9568)
+
+| Check | 9cd2ca6 (release candidate) | 9cd2ca6 + c9d9568 | 9cd2ca6 + 8b8af09 |
+|---|---|---|---|
+| Merge conflicts | — | **0** | 0 |
+| Portal vitest (LF checkout) | 1512/1512 (50 files) | **1561/1561 (52 files)** | 1556/1556 |
+| Portal build / oxlint | OK / exit 0, 17 warnings | OK / exit 0, 17 warnings | OK / exit 0, 17 warnings |
+| Lab unit tests | 78/78 | 78/78 | 78/78 |
+| e2e pitot / engine / v0.2 / package | 67/67, 54/54, 146/146, 83/83 | 67/67, 54/54, 146/146, 83/83 | same |
+| v172 PGlite (production order v168 → Takeoff v169–v171 → v172) | 32/32 | 32/32 | 32/32 |
+
+- **Project Takeoff conversion gating and duplicate-lead prevention:** after the merge, `site/script.js` and
+  `portal/test/submitWaitlistForm.test.js` are byte-identical to #360. They pass inside the 1561, including:
+  - no ad conversion on CRM failure (form or exit popup);
+  - no ad conversion on a duplicate;
+  - no second conversion on a repeated submission;
+  - event ordering.
+- **Lab analytics events:** the merged `site/analytics-events.js` keeps all nine lab events in the allowlist (lab
+  unit test).
+- **Portal navigation:** the menu entry and the portal-login destinations are covered by v0.2 e2e and lesson-content
+  tests.
+- **Migrations:** #360 adds no SQL; migration compatibility is unchanged.
+- **Branch base:** #360 is not based on current `main`. GitHub reports both #360 and #362 mergeable and clean, and
+  `main` + c9d9568 merges cleanly.
+
+### 15.4 Migration readiness (v172)
+
+- The SQL is unchanged. No defect was found on re-review: it is additive, existing rows satisfy the new checks, and
+  it is safe before or after the web merge.
+- Read-only today: production history still ends at `v171_geographic_qualification`, and the schema matches v172's
+  expectations (`attempt_type` check = knowledge_check only; none of the four new columns exist).
+- Preflight, verification and recovery steps are now in DEPLOYMENT_AND_ROLLBACK_PLAN.md. They include rechecking the
+  next free number immediately before applying.
+- Recommended: apply v172 before the website merge, and in any case before the pitot promotion, or diagnostic
+  attempts are not saved.
+
+### 15.5 Instructor review status
+
+- The owner (Andrew Serrazina, CFI/CFII) approved the complete package on 2026-12-06.
+- Recorded in INSTRUCTOR_REVIEW_PACKAGE.md §E and `instructor-approval-record.json` against the reviewed package
+  (7016064) and each content file's git blob.
+- Claude recorded it; it is not an independent technical review.
+- A test fails if any approved instructional content changes afterwards. Release metadata is excluded, so promotion
+  is not a content change.
+
+Effects:
+- **Pitot-Static Diagnose** is ready for promotion as an independent change (a328ba1). Promotion is not authorized
+  by the approval alone.
+- **Engine lab** stays `candidate` and out of the production artifact until TCDS E-286 current-revision
+  verification, the Rev 20 / current comparison and R7 are done.
+- APOS release gates are unchanged: APOS #12 changes no packages.
+
+### 15.6 Physical-device acceptance status
+
+**Not performed.** All browser results above are Chromium with device emulation.
+
+The §8 checklist stands, with one change: use review mode, e.g.
+`https://claude-systems-lab-v0-2.apexaviation.pages.dev/systems-lab/?review` (promotion preview:
+`https://claude-systems-lab-v0-2-prom.apexaviation.pages.dev/systems-lab/?review`).
+
+Review mode:
+- works only on branch-preview hosts and is remembered for the tab;
+- needs no sign-in;
+- drops the Supabase client;
+- shows a banner;
+- writes nothing.
+
+Verified on the real preview (desktop and iPhone emulation), 9/9:
+- 0 write requests and 0 requests to Supabase while using the hub, pitot Check and Diagnose, and the engine lab;
+- without `?review`, the sign-in gate still redirects.
+
+**Disclosure:** previews use the production Supabase project. Signing in on a preview *without* review mode writes
+lab views, lesson position, self-check attempts and analytics rows to production under that account.
+
+Record Safari and physical-device results in §8 separately from these emulation results.
+
+### 15.7 Privacy, performance, APOS
+
+- **Favicon and analytics:** the favicon fix and the third-party-tag guard test are unchanged and passing.
+- **First-party lab analytics:** still limited to the nine learning events. Review mode suppresses them on previews.
+- **Consent:** they are not assumed exempt from consent obligations; the separate marketing-site privacy and consent
+  review recommendation (§9) stands. No consent platform was added.
+- **APOS #12** (1792325, draft):
+  - adds only `tests/test_pitot_static_matrix.py` and a review document;
+  - no model, package, promotion, approval or deployment dependency;
+  - 459/459 at that commit.
+
+  Ready for separate owner merge authorization. Its document still reads "not approved" as of 2026-12-05; the
+  approval is recorded in this repository.
+
+### 15.8 Remaining release blockers (register)
+
+| # | Item | Blocks | Owner action |
+|---|---|---|---|
+| B1 | Instructor review | — | **Closed** (owner-provided approval, §15.5) |
+| B2 | TCDS E-286 current revision not verified or compared; R7 edition | Engine lab release only | Supply the current TCDS (DRS) and FAA-H-8083-32 edition |
+| B3 | Physical-device and Safari pass | Owner's acceptance of the merge | Run §8 with `?review` |
+| B4 | v172 not applied | Server-side resume, saved scenario results, the pitot promotion | Approve migration (preflight §15.4) |
+| B5 | Packager not wired into Cloudflare | Merging #362 without publishing drafts | Approve the build-setting change (§15.2) |
+| B6 | Public repo, public previews, old deployment URLs | Nothing in this release; residual exposure | Decide on Access / deployment cleanup (§15.2) |
+| — | ACS element codes | Nothing | Supply FAA-S-ACS-6C when convenient |
+
+**Recommendation: NO-GO for production today** (B3, B4, B5 open). **GO for owner acceptance.**
+
+Sequence:
+1. #360.
+2. Packager build settings together with the #362 merge.
+3. v172, either before (preferred) or right after.
+4. Promotion a328ba1.
+5. Engine lab only after B2.
+6. APOS #12 at any time.
