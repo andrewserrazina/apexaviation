@@ -1,14 +1,32 @@
 // Shared page plumbing for the Systems Lab hub and every lab page: sign-in gate, registry, mode gating,
 // analytics context, WebGL detection and battery-friendly animation. Framework-free.
-import { currentContext, modeIsVisible } from './release.js';
+import { currentContext, modeIsVisible, reviewModeFor, REVIEW_FLAG } from './release.js';
 import { labTracker } from './track.js';
 
 export const REGISTRY_URL = '/systems-lab/content/labs.json';
+
+/** Branch-preview review mode: drops the Supabase client before anything can be saved, so progress stays in this
+ *  browser and no analytics row is written. Returns true when active. */
+export function enterReviewMode() {
+  let stored = null;
+  try { stored = sessionStorage.getItem(REVIEW_FLAG); } catch { /* storage blocked */ }
+  if (!reviewModeFor(location.hostname, location.search, stored)) return false;
+  try { sessionStorage.setItem(REVIEW_FLAG, '1'); } catch { /* still on for this page */ }
+  window.apexSupabase = null;
+  const note = document.createElement('p');
+  note.className = 'lab-review-mode';
+  note.setAttribute('role', 'status');
+  note.textContent = 'Review mode (preview only): nothing is saved to any account and no analytics are recorded.';
+  document.body.prepend(note);
+  document.body.dataset.reviewMode = 'true';
+  return true;
+}
 
 /** Same gate as v0.1: any signed-in member (same Supabase session as portal.html). localhost skips it so the
  *  page can be tested without credentials. Returns the member id (or 'local'), or null after redirecting. */
 export async function requireSession(loginDest) {
   if (['localhost', '127.0.0.1'].includes(location.hostname)) return 'local';
+  if (enterReviewMode()) return 'review';
   try {
     const { data } = await window.apexSupabase.auth.getSession();
     const id = data?.session?.user?.id;

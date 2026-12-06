@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { LiveFlight } from '../../site/systems-lab/lib/pitot-static-sim.js';
 import { createCycle } from '../../site/systems-lab/lib/o360-cycle.js';
 import { evaluateScenario, checkObservation, validateDiagnoseFile, readPath } from '../../site/systems-lab/lib/diagnose.js';
-import { isPreviewHost, labIsLinked, modeIsVisible, visibleModes } from '../../site/systems-lab/lib/release.js';
+import { isPreviewHost, isBranchPreviewHost, reviewModeFor, labIsLinked, modeIsVisible, visibleModes } from '../../site/systems-lab/lib/release.js';
 import { createTracker, LAB_EVENTS } from '../../site/systems-lab/lib/track.js';
 import { LAB_IDS, attemptRow, scenarioAttemptRow, nextLessonState, resumePoint, lessonRow, learningLevels, newerOf,
   withRetry, isDuplicate, readLocalLesson, writeLocalLesson } from '../../site/systems-lab/lib/progress.js';
@@ -47,8 +47,8 @@ test('registry statuses match the real approval state (no mode marked released a
   const o360 = registry.labs.find((l) => l.id === 'o360-four-stroke');
   assert.equal(pitotLesson.status, 'instructor-reviewed');
   assert.equal(pitot.status, 'released');
-  assert.equal(pitot.modes.diagnose.status, 'draft', 'pitot scenarios are not reviewed');
-  assert.equal(o360.status, 'candidate', 'O-360 instructor review is still open');
+  assert.equal(pitot.modes.diagnose.status, 'draft', 'pitot scenarios are owner-approved but not promoted');
+  assert.equal(o360.status, 'candidate', 'O-360 release waits for the TCDS current-revision comparison');
   assert.equal(o360Lesson.status, 'candidate');
   assert.ok(o360Manifest.review.open_gates.includes('instructor_technical_review'));
   for (const m of Object.values(o360.modes)) assert.notEqual(m.status, 'released');
@@ -59,12 +59,49 @@ test('registry statuses match the real approval state (no mode marked released a
 test('release gating: drafts only on preview hosts; candidate labs never linked from production', () => {
   assert.ok(isPreviewHost('localhost') && isPreviewHost('127.0.0.1') && isPreviewHost('claude-systems-lab-v0-2.apexaviation.pages.dev'));
   assert.ok(!isPreviewHost('apexaviationtx.com') && !isPreviewHost('www.apexaviationtx.com') && !isPreviewHost('pages.dev.evil.com'));
+  // The bare project alias serves the production build: not a preview.
+  assert.ok(!isPreviewHost('apexaviation.pages.dev') && !isBranchPreviewHost('apexaviation.pages.dev'));
+  assert.ok(isBranchPreviewHost('claude-systems-lab-v0-2.apexaviation.pages.dev') && !isBranchPreviewHost('a.b.apexaviation.pages.dev.evil.com'));
   const [pitot, o360] = registry.labs;
   assert.deepEqual(visibleModes(pitot, PROD), ['explore', 'learn', 'check']);
   assert.deepEqual(visibleModes(pitot, PREVIEW), ['explore', 'learn', 'check', 'diagnose']);
   assert.ok(labIsLinked(pitot, PROD) && !labIsLinked(o360, PROD) && labIsLinked(o360, PREVIEW));
   assert.ok(!labIsLinked({ status: 'planned' }, PREVIEW));
   assert.ok(!modeIsVisible(undefined, PREVIEW) && !modeIsVisible({ status: 'draft' }, PROD));
+});
+
+test('review mode: only on branch previews, opened by ?review or the tab flag, never on production hosts', () => {
+  const B = 'claude-systems-lab-v0-2.apexaviation.pages.dev';
+  assert.equal(reviewModeFor(B, '?review', null), true);
+  assert.equal(reviewModeFor(B, '?utm_source=x&review=1', null), true);
+  assert.equal(reviewModeFor(B, '', '1'), true);
+  assert.equal(reviewModeFor(B, '', null), false);
+  for (const host of ['apexaviationtx.com', 'www.apexaviationtx.com', 'apexaviation.pages.dev', 'localhost', 'lab.apex.test']) {
+    assert.equal(reviewModeFor(host, '?review', '1'), false, host);
+  }
+});
+
+test('review mode drops the Supabase client before any write and marks the page', async () => {
+  const saved = { location: globalThis.location, sessionStorage: globalThis.sessionStorage, document: globalThis.document, window: globalThis.window };
+  const store = new Map();
+  const prepended = [];
+  const body = { dataset: {}, prepend: (n) => prepended.push(n) };
+  Object.assign(globalThis, {
+    location: { hostname: 'claude-systems-lab-v0-2.apexaviation.pages.dev', search: '?review' },
+    sessionStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+    document: { body, createElement: () => ({ setAttribute() {} }) },
+    window: { apexSupabase: { from() { throw new Error('must not be called'); } } },
+  });
+  try {
+    const { enterReviewMode, requireSession } = await import('../../site/systems-lab/lib/shell.js');
+    assert.equal(await requireSession('systems-lab'), 'review');
+    assert.equal(globalThis.window.apexSupabase, null);
+    assert.equal(store.get('apex-systems-lab-review'), '1');
+    assert.equal(body.dataset.reviewMode, 'true');
+    assert.match(prepended[0].textContent, /nothing is saved/);
+    globalThis.location = { hostname: 'apexaviationtx.com', search: '?review' };
+    assert.equal(enterReviewMode(), false);
+  } finally { Object.assign(globalThis, saved); }
 });
 
 // ------------------------------------------------------------------------------------------- diagnose content

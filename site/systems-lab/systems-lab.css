@@ -309,3 +309,6 @@ input[type="range"]:focus-visible { outline: 3px solid var(--gold-light); outlin
   .hub-progress td:nth-of-type(4)::before { content: 'Scenarios'; }
 }
 .lab-body .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Branch-preview review mode banner (lib/shell.js enterReviewMode). */
+.lab-review-mode { margin: 0; padding: 0.5rem 1rem; background: #F4B400; color: #0B1F3A; font-weight: 600; text-align: center; }

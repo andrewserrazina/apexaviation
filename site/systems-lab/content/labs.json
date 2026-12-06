@@ -7,6 +7,10 @@
     "level": "task",
     "note": "Mapped at task level, matching the portal's acs_tasks register (I.G -> aircraft-systems, IX.C -> emergency). Element-level codes (K/R/S) are pending verification against the FAA PDF and are not shown to students."
   },
+  "packaging": {
+    "note": "Release packager allowlist (scripts/systems-lab/package-site.mjs), paths relative to site/systems-lab/. The production artifact contains only these framework files plus the assets of released labs and released modes; every other file under site/systems-lab/ is left out. Previews get the full tree.",
+    "framework": ["index.html", "hub.js", "systems-lab.css", "content/labs.json", "lib/release.js", "lib/shell.js", "lib/track.js", "lib/progress.js", "lib/lesson.js", "lib/diagnose.js", "lib/dispose.js", "vendor/"]
+  },
   "labs": [
     {
       "id": "pitot-static",
@@ -17,6 +21,7 @@
       "href": "/systems-lab/pitot-static",
       "status": "released",
       "package": "pitot-static/0.1.0",
+      "assets": ["pitot-static.html", "app.js", "lib/pitot-static-sim.js", "lib/instruments.js", "lib/diagram.js", "lib/viewer3d.js", "packages/pitot-static/0.1.0/", "content/pitot-static-lesson.json"],
       "acs": [
         { "code": "PA.I.G", "title": "Operation of Systems" },
         { "code": "PA.IX.C", "title": "Systems and Equipment Malfunctions" }
@@ -36,7 +41,7 @@
         "check": { "status": "released", "label": "Check", "detail": "6-question knowledge check", "completion": "Score at or above the pass mark." },
         "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/pitot-static-diagnose.json", "detail": "Interpret instrument evidence", "completion": "Choose the best answer at every step of a scenario." }
       },
-      "review": { "status": "Lesson and knowledge check instructor-reviewed 2026-11-29. Diagnose scenarios: draft, instructor review pending." }
+      "review": { "status": "Lesson and knowledge check instructor-reviewed 2026-11-29. Diagnose scenarios owner-approved 2026-12-06 (docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_PACKAGE.md section E); status stays draft until the owner authorizes promotion." }
     },
     {
       "id": "o360-four-stroke",
@@ -47,6 +52,7 @@
       "href": "/systems-lab/o360-engine",
       "status": "candidate",
       "package": "o360-engine/0.1.1",
+      "assets": ["o360-engine.html", "o360-app.js", "o360.css", "lib/o360-cycle.js", "lib/engine3d.js", "packages/o360-engine/0.1.1/", "content/o360-four-stroke-lesson.json"],
       "acs": [ { "code": "PA.I.G", "title": "Operation of Systems" } ],
       "modes": {
         "explore": { "status": "candidate", "label": "Explore", "detail": "Cutaway engine, crankshaft transport, part details" },
@@ -61,9 +67,9 @@
           "completion": "Reach the last guided step."
         },
         "check": { "status": "candidate", "label": "Check", "detail": "7-question knowledge check", "completion": "Score at or above the pass mark." },
-        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-four-stroke-diagnose.json", "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
+        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-four-stroke-diagnose.json", "assets": ["content/o360-four-stroke-components.json"], "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
       },
-      "review": { "status": "Candidate: instructor technical review and TCDS E-286 latest-revision comparison pending (APOS release gates)." }
+      "review": { "status": "Candidate: content owner-approved 2026-12-06 (INSTRUCTOR_REVIEW_PACKAGE.md section E). Release blocked until TCDS E-286 current-revision verification and comparison and the R7 source check are complete (APOS release gates)." }
     }
   ],
   "planned": [
