@@ -1,7 +1,9 @@
 // Systems Lab analytics: a thin wrapper over the portal's window.apexTrack (site/analytics-events.js).
 // No separate analytics platform. Learning milestones only: never animation frames, slider moves or hovers.
 // Each (event, key) pair fires at most once per page load, so re-renders, retries and tab switches cannot
-// inflate counts. Consent and attribution stay with apexTrack itself.
+// inflate counts. apexTrack writes first-party rows (analytics_events) and forwards to gtag/fbq ONLY if those
+// globals exist; lab pages load no third-party tags (guarded by test/systems-lab/v02-framework.test.mjs), so lab
+// events stay first-party. The site has no consent mechanism (FINAL_INTEGRATION_REVIEW.md section 9).
 
 export const LAB_EVENTS = Object.freeze([
   'systems_lab_hub_viewed',        // hub page opened

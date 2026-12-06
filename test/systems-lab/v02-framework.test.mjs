@@ -290,3 +290,14 @@ test('disposeScene frees each geometry, material and texture exactly once', () =
   const freed = disposeScene({ traverse: (fn) => objs.forEach(fn) });
   assert.equal(freed, 5); assert.equal(n, 5);
 });
+
+test('lab pages load no third-party analytics or advertising tags (lab events stay first-party)', () => {
+  const dir = new URL('../../site/systems-lab/', import.meta.url);
+  const files = ['index.html', 'pitot-static.html', 'o360-engine.html', 'app.js', 'hub.js', 'o360-app.js',
+    ...fs.readdirSync(new URL('lib/', dir)).map((f) => `lib/${f}`)];
+  const thirdParty = /googletagmanager|gtag\/js|\bgtag\(|connect\.facebook|\bfbq\(|clarity\.ms|analytics\.tiktok|\bttq\.|snap\.licdn|doubleclick/;
+  for (const f of files) {
+    const src = fs.readFileSync(new URL(f, dir), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    assert.ok(!thirdParty.test(src), `${f} loads or calls a third-party tag`);
+  }
+});
