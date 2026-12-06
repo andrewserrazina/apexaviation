@@ -236,10 +236,14 @@ describe('Phase 4: no regression to analytics, lead capture, or noindex directiv
   })
 
   it('the Taylor lead form is still wired to Formspree + CRM capture (untouched by the href rewrite)', () => {
+    // Project Takeoff Phase B, B1.3: submitWaitlistForm() replaced the
+    // Formspree-gated submitToFormspree(...captureWaitlistLead(...))
+    // pattern sitewide -- see script.js's header comment on
+    // submitWaitlistForm(). Formspree is still submitted to in parallel
+    // inside that shared helper.
     const html = read('flight-training-taylor.html')
     expect(html).toContain('id="taylorForm"')
-    expect(html).toContain('submitToFormspree(taylorForm')
-    expect(html).toContain('captureWaitlistLead(taylorForm)')
+    expect(html).toContain('submitWaitlistForm(taylorForm')
   })
 
   it('the noindex set is exactly unchanged from Phase 3', () => {
