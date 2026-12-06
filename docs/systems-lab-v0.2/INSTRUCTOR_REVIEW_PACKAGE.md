@@ -1,10 +1,13 @@
 # Systems Lab v0.2: instructor technical review package
 
-**Nothing in this package is approved.** It is generated from the lab content files by
-`test/systems-lab/tools/build-review-package.mjs`; quoted text is exactly what students see. Decision fields are
-blank and must be completed by the reviewer (a certificated flight instructor). Claude has not recorded, and must
-not record, any approval. Until approved, DRAFT and CANDIDATE content stays hidden in production
-(`lib/release.js`: drafts on preview hosts only; the candidate engine lab is not linked in production).
+**Owner approval recorded 2026-12-06.** Andrew Serrazina (CFI/CFII), the owner, approved the
+complete package against the exact content blobs listed in §E. Claude entered the decision fields from that owner
+instruction; Claude did not perform an independent technical review. The approval promotes nothing by itself and does
+not waive the open engine source gates, physical-device acceptance or production release requirements (§E).
+
+Generated from the lab content files by `test/systems-lab/tools/build-review-package.mjs`; quoted text is exactly
+what students see. Content that is not promoted is left out of the production artifact by the release packager
+(`scripts/systems-lab/package-site.mjs`; FINAL_INTEGRATION_REVIEW.md, acceptance addendum).
 
 Content versions: pitot Diagnose 0.2.0 (draft); engine lesson 0.1.0 (candidate); engine components 0.2.0 (draft); engine Diagnose 0.2.0 (draft); engine package 0.1.1.
 
@@ -65,7 +68,7 @@ to the POH/AFM.
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. |
 
 ### A2. Diagnose scenarios (DRAFT)
 
@@ -123,7 +126,7 @@ Proposed disposition (Claude's proposal, not a decision): Approve if the wording
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. |
 
 #### ps-dx-02: The airspeed climbs with the airplane
 
@@ -179,7 +182,7 @@ Proposed disposition (Claude's proposal, not a decision): Approve if the wording
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. |
 
 #### ps-dx-03: Slowing down, but the airspeed does not move
 
@@ -234,7 +237,7 @@ Proposed disposition (Claude's proposal, not a decision): Approve if the wording
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. |
 
 #### ps-dx-04: The altimeter freezes in a descent
 
@@ -289,7 +292,7 @@ Proposed disposition (Claude's proposal, not a decision): Approve if the wording
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. |
 
 #### ps-dx-05: Three instruments that disagree with the airplane
 
@@ -344,7 +347,7 @@ Proposed disposition (Claude's proposal, not a decision): Approve if the wording
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. |
 
 #### ps-dx-06: After selecting the alternate static source
 
@@ -395,7 +398,7 @@ Proposed disposition (Claude's proposal, not a decision): Approve as a described
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. |
 
 ## B. Lab 002 Inside the Engine (CANDIDATE)
 
@@ -427,7 +430,7 @@ All values above cite Rev 20.
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 ### B2. Modelling assumptions shown or implied to students
 
@@ -449,7 +452,7 @@ Proposed disposition: Approve if these simplifications are acceptable for privat
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 ### B3. Strokes, timing modes, numbering, firing order and rotation (lesson text)
 
@@ -499,7 +502,7 @@ Proposed disposition: Approve if accurate; R7 (AMT Powerplant handbook) edition/
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 ### B4. Guided lesson: Guided lesson: one cylinder, two revolutions (screenshot 12)
 
@@ -571,7 +574,7 @@ Proposed disposition: Approve if accurate. Crank positions and stroke labels are
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 ### B5. Knowledge check (7 questions, pass mark 5)
 
@@ -641,7 +644,7 @@ Source: PHAK ch. 7; TCDS E-286 Note 9
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 ### B6. Component descriptions (DRAFT, screenshots 10 / 11)
 
@@ -660,7 +663,7 @@ Proposed disposition: Approve if accurate; PHAK ch. 7 page references to be conf
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 ### B7. Diagnose scenarios (DRAFT)
 
@@ -715,7 +718,7 @@ Proposed disposition (Claude's proposal, not a decision): Approve if accurate; t
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 #### o3-dx-02: Which cylinder fires next?
 
@@ -767,7 +770,7 @@ Proposed disposition (Claude's proposal, not a decision): Approve if accurate; t
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 #### o3-dx-03: A valve open at the wrong time
 
@@ -816,7 +819,7 @@ Proposed disposition (Claude's proposal, not a decision): Described only. Hold u
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 #### o3-dx-04: A cylinder that will not hold compression
 
@@ -865,21 +868,52 @@ Proposed disposition (Claude's proposal, not a decision): Described only. Hold u
 
 | Instructor decision | Initials / date | Comments |
 |---|---|---|
-| ☐ Approve ☐ Approve with changes ☐ Reject | | |
+| ☒ Approve ☐ Approve with changes ☐ Reject | A. / 2026-12-06 (owner-provided, recorded by Claude; §E) | Approved as reviewed. Does not waive the engine release gates (TCDS current revision, Rev comparison, R7). |
 
 ## C. Cross-cutting
 
 | ID | Item | Decision | Comments |
 |---|---|---|---|
-| X1 | Self-check wording: lab results are not ACS evidence and do not change readiness | ☐ Approve ☐ Change | |
-| X2 | ACS tags at task level only (PA.I.G both labs; PA.IX.C pitot); no element codes shown | ☐ Approve ☐ Change | |
-| X3 | Hub "In development" wording promises no dates | ☐ Approve ☐ Change | |
-| X4 | Safety framing: "fly pitch and power", "use the POH/AFM", no checklists in the lab | ☐ Approve ☐ Change | |
+| X1 | Self-check wording: lab results are not ACS evidence and do not change readiness | ☒ Approve ☐ Change | A. / 2026-12-06 (owner-provided) |
+| X2 | ACS tags at task level only (PA.I.G both labs; PA.IX.C pitot); no element codes shown | ☒ Approve ☐ Change | A. / 2026-12-06 (owner-provided) |
+| X3 | Hub "In development" wording promises no dates | ☒ Approve ☐ Change | A. / 2026-12-06 (owner-provided) |
+| X4 | Safety framing: "fly pitch and power", "use the POH/AFM", no checklists in the lab | ☒ Approve ☐ Change | A. / 2026-12-06 (owner-provided) |
 
 ## D. Sign-off (reviewer completes)
 
 | Scope | Reviewer (name, certificate type) | Date | Result |
 |---|---|---|---|
-| A. Pitot Diagnose ps-dx-01 … 06 | | | |
-| B. Engine lab (spec after Rev 21 comparison; content) | | | |
-| C. Cross-cutting | | | |
+| A. Pitot Diagnose ps-dx-01 … 06 | Andrew Serrazina, CFI/CFII (owner-provided approval) | 2026-12-06 | Approved. Ready for separate promotion; not promoted. |
+| B. Engine lab (spec after Rev 21 comparison; content) | Andrew Serrazina, CFI/CFII (owner-provided approval) | 2026-12-06 | Content approved. Release still blocked: TCDS current revision and comparison, R7. |
+| C. Cross-cutting | Andrew Serrazina, CFI/CFII (owner-provided approval) | 2026-12-06 | Approved. |
+
+## E. Approval record
+
+Source: Owner instruction given to Claude Code in the Systems Lab v0.2 acceptance session on 2026-12-06. Claude recorded it; Claude did not perform, and this record does not represent, an independent technical review.
+
+Scope: The complete Systems Lab v0.2 instructor review package: all Pitot-Static and Four-Stroke Engine instructional content, component descriptions, modelling assumptions, diagnostic scenarios, knowledge checks and answer explanations.
+
+Reviewed package: `docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_PACKAGE.md` at commit 7016064 (blob `f0b8ae32e30078d640fdfe3013998aa7f9d36d71`); code candidate d929626. Record: `docs/systems-lab-v0.2/instructor-approval-record.json`.
+
+Instructional content (release status and review metadata excluded) must still match the approved digest; the guard is
+`test/systems-lab/release-package.test.mjs`.
+
+| File | Version | Approved git blob | Content now |
+|---|---|---|---|
+| `site/systems-lab/content/pitot-static-diagnose.json` | 0.2.0 | `c59b67605a0e469e4121135000bf543dadc5eb3b` | unchanged |
+| `site/systems-lab/content/pitot-static-lesson.json` | 0.1.0 | `e4d64f49b41093f924aa54f8040a9759aee7fc77` | unchanged |
+| `site/systems-lab/packages/pitot-static/0.1.0/scenarios.json` | 0.1.0 | `c499f1bb73fdb2649bdeba119fada1180927cb1a` | unchanged |
+| `site/systems-lab/content/o360-four-stroke-lesson.json` | 0.1.0 | `9dbab2f36b610a7f0e78a272b455a74d48902437` | unchanged |
+| `site/systems-lab/content/o360-four-stroke-components.json` | 0.2.0 | `bcec527699055b785509e9fc71f4992ba0a343c2` | unchanged |
+| `site/systems-lab/content/o360-four-stroke-diagnose.json` | 0.2.0 | `5ea70883cb09c0ab8bf4ef7e62bb49a58aab7d1f` | unchanged |
+| `site/systems-lab/packages/o360-engine/0.1.1/manifest.json` | 0.1.1 | `2954a7bb40edf1992cdcc38707d2521cfd66dab0` | unchanged |
+| `site/systems-lab/content/labs.json` | 0.2.0 | `9337be89ee3c0edc7e18995876e77fc979d329ed` | unchanged |
+
+Not waived by this approval:
+
+- TCDS E-286 current-revision verification and Rev 20 / current comparison (engine release gate tcds_latest_compared)
+- FAA-H-8083-32 (AMT Powerplant) edition and section confirmation (R7)
+- Physical-device and Safari acceptance
+- Production release requirements: owner merge authorization, migration v172, packaging wiring, deployment
+
+Release effect: None by itself. Pitot-Static Diagnose is prepared for separate promotion; the engine lab stays candidate until its technical source requirements are satisfied. No content is promoted by this record.

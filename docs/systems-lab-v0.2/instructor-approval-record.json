@@ -1,0 +1,77 @@
+{
+  "schema": "apex.systems-lab-approval-record/1",
+  "recorded": "2026-12-06",
+  "approver": {
+    "name": "Andrew Serrazina",
+    "credentials": "CFI/CFII",
+    "role": "owner"
+  },
+  "source": "Owner instruction given to Claude Code in the Systems Lab v0.2 acceptance session on 2026-12-06. Claude recorded it; Claude did not perform, and this record does not represent, an independent technical review.",
+  "decision": "approve",
+  "scope": "The complete Systems Lab v0.2 instructor review package: all Pitot-Static and Four-Stroke Engine instructional content, component descriptions, modelling assumptions, diagnostic scenarios, knowledge checks and answer explanations.",
+  "reviewed_package": {
+    "file": "docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_PACKAGE.md",
+    "commit": "7016064",
+    "blob": "f0b8ae32e30078d640fdfe3013998aa7f9d36d71"
+  },
+  "reviewed_code_candidate": "d929626",
+  "content": [
+    {
+      "file": "site/systems-lab/content/pitot-static-diagnose.json",
+      "version": "0.2.0",
+      "blob": "c59b67605a0e469e4121135000bf543dadc5eb3b",
+      "content_sha256": "649444a0abf489cd498e9b675cbe541466daae566c424006dfff5154b5593f82"
+    },
+    {
+      "file": "site/systems-lab/content/pitot-static-lesson.json",
+      "version": "0.1.0",
+      "blob": "e4d64f49b41093f924aa54f8040a9759aee7fc77",
+      "content_sha256": "0d658623d6d062ce242d3a158ed7f10166e6eb6bde8dfd0dca923359c6aeffd0"
+    },
+    {
+      "file": "site/systems-lab/packages/pitot-static/0.1.0/scenarios.json",
+      "version": "0.1.0",
+      "blob": "c499f1bb73fdb2649bdeba119fada1180927cb1a",
+      "content_sha256": "85174c04282647724fca3b3932f1f0568dc991d948796039357e42e209ceb14d"
+    },
+    {
+      "file": "site/systems-lab/content/o360-four-stroke-lesson.json",
+      "version": "0.1.0",
+      "blob": "9dbab2f36b610a7f0e78a272b455a74d48902437",
+      "content_sha256": "44f05cb922d157e6627159a7876719e04a8cd29209c7ed75f3e0074c139c97a1"
+    },
+    {
+      "file": "site/systems-lab/content/o360-four-stroke-components.json",
+      "version": "0.2.0",
+      "blob": "bcec527699055b785509e9fc71f4992ba0a343c2",
+      "content_sha256": "e6b2e3f8f5e82c09544bbce25ed3852d1ad51fb67064ee374ba69009310c31b5"
+    },
+    {
+      "file": "site/systems-lab/content/o360-four-stroke-diagnose.json",
+      "version": "0.2.0",
+      "blob": "5ea70883cb09c0ab8bf4ef7e62bb49a58aab7d1f",
+      "content_sha256": "50a3110d7e752aa75442b3ce68c3cc83fc44a203803392a4a081d0137d78c062"
+    },
+    {
+      "file": "site/systems-lab/packages/o360-engine/0.1.1/manifest.json",
+      "version": "0.1.1",
+      "blob": "2954a7bb40edf1992cdcc38707d2521cfd66dab0",
+      "content_sha256": "febd97da44abe73a7daac3f80c4eb025ba0ddcf772acff920943a874a2a36065"
+    },
+    {
+      "file": "site/systems-lab/content/labs.json",
+      "version": "0.2.0",
+      "blob": "9337be89ee3c0edc7e18995876e77fc979d329ed",
+      "note": "Approved fields are the student-facing text (titles, summaries, configuration, mode labels, details, objectives, completion). Later status or packaging edits to this registry are not content changes; test/systems-lab/release-package.test.mjs checks the student-facing text is unchanged.",
+      "content_sha256": "43e6b308eed48c6606f234d7007834c32ac1caa08e33fc9de6a3426c056e6155"
+    }
+  ],
+  "not_waived": [
+    "TCDS E-286 current-revision verification and Rev 20 / current comparison (engine release gate tcds_latest_compared)",
+    "FAA-H-8083-32 (AMT Powerplant) edition and section confirmation (R7)",
+    "Physical-device and Safari acceptance",
+    "Production release requirements: owner merge authorization, migration v172, packaging wiring, deployment"
+  ],
+  "release_effect": "None by itself. Pitot-Static Diagnose is prepared for separate promotion; the engine lab stays candidate until its technical source requirements are satisfied. No content is promoted by this record.",
+  "digest_note": "content_sha256 = test/systems-lab/tools/approval-digest.mjs over the approved blob: instructional content only (release status and review metadata excluded; for labs.json, student-facing text only). test/systems-lab/release-package.test.mjs fails if any digest drifts."
+}
