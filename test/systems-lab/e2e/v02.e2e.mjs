@@ -117,13 +117,13 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   const labs = await page.$$eval('.hub-lab__title a', (a) => a.map((x) => x.getAttribute('href')));
   check(dev, 'production host: only the released lab is linked', JSON.stringify(labs) === '["/systems-lab/pitot-static"]', labs);
   check(dev, 'production host: O-360 listed as in technical review, not linked', /Inside the Engine[\s\S]*In technical review/.test(await page.textContent('#planned')));
-  check(dev, 'production host: draft challenges hidden', await page.$eval('#challenges', (e) => e.hidden));
-  check(dev, 'production host: no Diagnose mode link', !(await page.$$eval('a.hub-mode', (a) => a.map((x) => x.href).join())).includes('#diagnose'));
+  const dx = await page.$$eval('a.hub-mode', (a) => a.map((x) => x.getAttribute('href')).filter((h) => h.includes('#diagnose')));
+  check(dev, 'production host: only the released pitot Diagnose is linked', dx.length > 0 && dx.every((h) => h === '/systems-lab/pitot-static#diagnose'), dx);
   await page.screenshot({ path: path.join(outDir, 'hub_desktop_production_gating.png'), fullPage: true });
   await page.goto(`${PROD_LIKE}/systems-lab/pitot-static#diagnose`);
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 20000 });
-  check(dev, 'production host: pitot Diagnose tab hidden and #diagnose falls back to the first tab',
-    (await page.$eval('#t-diagnose', (e) => e.hidden)) && (await page.getAttribute('#t-aircraft', 'aria-selected')) === 'true');
+  check(dev, 'production host: released pitot Diagnose tab visible and #diagnose opens it',
+    !(await page.$eval('#t-diagnose', (e) => e.hidden)) && (await page.getAttribute('#t-diagnose', 'aria-selected')) === 'true');
   // a knowledge-check write keeps the v168 shape; a view marker is written; analytics carry profile_id
   await page.click('#t-check');
   await page.$$eval('#quiz fieldset', (fs) => fs.forEach((f) => f.querySelector('input[type=radio]')?.click()));
@@ -139,7 +139,8 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
     && ev.every((e) => e.profile_id === '11111111-1111-4111-8111-111111111111'), names);
   await page.click('#t-lab'); await page.click('#t-check'); await page.click('#t-lab');
   const again = (await page.evaluate(() => window.__writes)).filter((w) => w.table === 'analytics_events' && w.row.event_name === 'systems_lab_mode_entered').length;
-  check(dev, 'analytics: re-entering a mode does not send it again', again === 2, { mode_entered_events: again });
+  // diagnose (opened by #diagnose now that it is released), check and explore: one event each, no repeats.
+  check(dev, 'analytics: re-entering a mode does not send it again', again === 3, { mode_entered_events: again });
   check(dev, 'no task_evidence or readiness writes', !(await page.evaluate(() => window.__writes)).some((w) => /evidence|readiness/.test(w.table)));
   check(dev, 'no console errors', errs.length === 0, errs.slice(0, 3));
   await ctx.close();

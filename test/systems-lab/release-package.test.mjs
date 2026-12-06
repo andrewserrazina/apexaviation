@@ -29,7 +29,6 @@ const prodFiles = walk(PROD);
 
 // What is unreleased today. If a lab or mode is promoted, this list shrinks in the same commit.
 const UNRELEASED = [
-  'systems-lab/content/pitot-static-diagnose.json',
   'systems-lab/content/o360-four-stroke-components.json',
   'systems-lab/content/o360-four-stroke-diagnose.json',
   'systems-lab/content/o360-four-stroke-lesson.json',
@@ -61,7 +60,7 @@ test('production artifact keeps every approved pitot-static file and the framewo
     const hit = prodFiles.some((f) => (k.endsWith('/') ? f.startsWith(`systems-lab/${k}`) : f === `systems-lab/${k}`));
     assert.ok(hit, `${k} missing from production`);
   }
-  for (const f of ['systems-lab/pitot-static.html', 'systems-lab/app.js', 'systems-lab/content/pitot-static-lesson.json',
+  for (const f of ['systems-lab/pitot-static.html', 'systems-lab/app.js', 'systems-lab/content/pitot-static-lesson.json', 'systems-lab/content/pitot-static-diagnose.json',
     'systems-lab/packages/pitot-static/0.1.0/model/pa28-140.glb', 'systems-lab/index.html']) assert.ok(prodFiles.includes(f), f);
 });
 
@@ -94,16 +93,16 @@ test('production registry: only released labs and modes; the engine shows as in 
   assert.equal(prodRegistry.channel, 'production');
   assert.equal(prodRegistry.packaging, undefined);
   const [pitot, engine] = prodRegistry.labs;
-  assert.deepEqual(Object.keys(pitot.modes), ['explore', 'learn', 'check']);
+  assert.deepEqual(Object.keys(pitot.modes), ['explore', 'learn', 'check', 'diagnose']);
   assert.deepEqual(engine, { id: 'o360-four-stroke', number: '002', title: 'Inside the Engine', summary: registry.labs[1].summary, status: 'review', modes: {} });
-  assert.ok(!JSON.stringify(prodRegistry).includes('diagnose.json'));
+  assert.ok(!JSON.stringify(prodRegistry).includes('o360-four-stroke-diagnose.json'));
   // On any host, including *.pages.dev where drafts would otherwise show, the hub links only pitot-static.
   for (const ctx of [{ preview: false }, { preview: true }]) {
     const model = buildHubModel(prodRegistry, { lessonRows: [], attempts: [] }, ctx, {});
     assert.deepEqual(model.labs.map((l) => l.lab.id), ['pitot-static']);
-    assert.deepEqual(model.labs[0].modes, ['explore', 'learn', 'check']);
+    assert.deepEqual(model.labs[0].modes, ['explore', 'learn', 'check', 'diagnose']);
     assert.deepEqual(model.unlisted.map((l) => l.lab.id), ['o360-four-stroke']);
-    assert.equal(model.challenges.length, 0);
+    assert.deepEqual(model.challenges.map((l) => l.lab.id), ['pitot-static']);
   }
 });
 

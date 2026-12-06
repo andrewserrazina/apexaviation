@@ -47,12 +47,13 @@ test('registry statuses match the real approval state (no mode marked released a
   const o360 = registry.labs.find((l) => l.id === 'o360-four-stroke');
   assert.equal(pitotLesson.status, 'instructor-reviewed');
   assert.equal(pitot.status, 'released');
-  assert.equal(pitot.modes.diagnose.status, 'draft', 'pitot scenarios are owner-approved but not promoted');
+  assert.equal(pitot.modes.diagnose.status, 'released', 'pitot scenarios owner-approved 2026-12-06 and promoted');
+  assert.equal(pitotDx.status, 'released');
   assert.equal(o360.status, 'candidate', 'O-360 release waits for the TCDS current-revision comparison');
   assert.equal(o360Lesson.status, 'candidate');
   assert.ok(o360Manifest.review.open_gates.includes('instructor_technical_review'));
   for (const m of Object.values(o360.modes)) assert.notEqual(m.status, 'released');
-  for (const f of [pitotDx, o360Dx, o360Parts]) assert.equal(f.status, 'draft');
+  for (const f of [o360Dx, o360Parts]) assert.equal(f.status, 'draft');
 });
 
 // ------------------------------------------------------------------------------------------- release gating
@@ -63,7 +64,7 @@ test('release gating: drafts only on preview hosts; candidate labs never linked 
   assert.ok(!isPreviewHost('apexaviation.pages.dev') && !isBranchPreviewHost('apexaviation.pages.dev'));
   assert.ok(isBranchPreviewHost('claude-systems-lab-v0-2.apexaviation.pages.dev') && !isBranchPreviewHost('a.b.apexaviation.pages.dev.evil.com'));
   const [pitot, o360] = registry.labs;
-  assert.deepEqual(visibleModes(pitot, PROD), ['explore', 'learn', 'check']);
+  assert.deepEqual(visibleModes(pitot, PROD), ['explore', 'learn', 'check', 'diagnose']);
   assert.deepEqual(visibleModes(pitot, PREVIEW), ['explore', 'learn', 'check', 'diagnose']);
   assert.ok(labIsLinked(pitot, PROD) && !labIsLinked(o360, PROD) && labIsLinked(o360, PREVIEW));
   assert.ok(!labIsLinked({ status: 'planned' }, PREVIEW));
@@ -300,7 +301,7 @@ test('hub model: real progress only, candidate labs unlinked in production, cont
   assert.deepEqual(empty.labs.map((l) => l.lab.id), ['pitot-static']);
   assert.deepEqual(empty.unlisted.map((l) => l.lab.id), ['o360-four-stroke']);
   assert.equal(empty.next, null, 'no invented "continue" when there is no activity');
-  assert.equal(empty.challenges.length, 0, 'no draft challenges in production');
+  assert.deepEqual(empty.challenges.map((l) => l.lab.id), ['pitot-static'], 'only released challenges in production');
   assert.equal(lessonStatus(empty.labs[0]), 'Not started');
   assert.equal(checkStatus(empty.labs[0].levels.knowledge), 'Not taken');
   const progress = { lessonRows: [{ lesson_id: 'lab-pitot-static/guided', step_index: 2, completed: false, updated_at: '2026-12-04T00:00:00Z' }], attempts: [] };

@@ -9,7 +9,7 @@ Generated from the lab content files by `test/systems-lab/tools/build-review-pac
 what students see. Content that is not promoted is left out of the production artifact by the release packager
 (`scripts/systems-lab/package-site.mjs`; FINAL_INTEGRATION_REVIEW.md, acceptance addendum).
 
-Content versions: pitot Diagnose 0.2.0 (draft); engine lesson 0.1.0 (candidate); engine components 0.2.0 (draft); engine Diagnose 0.2.0 (draft); engine package 0.1.1.
+Content versions: pitot Diagnose 0.2.0 (released); engine lesson 0.1.0 (candidate); engine components 0.2.0 (draft); engine Diagnose 0.2.0 (draft); engine package 0.1.1.
 
 ## How to review (about 60-90 minutes)
 

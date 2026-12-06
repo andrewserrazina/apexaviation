@@ -39,9 +39,9 @@
           "completion": "Reach the last guided step."
         },
         "check": { "status": "released", "label": "Check", "detail": "6-question knowledge check", "completion": "Score at or above the pass mark." },
-        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/pitot-static-diagnose.json", "detail": "Interpret instrument evidence", "completion": "Choose the best answer at every step of a scenario." }
+        "diagnose": { "status": "released", "label": "Diagnose", "content": "/systems-lab/content/pitot-static-diagnose.json", "detail": "Interpret instrument evidence", "completion": "Choose the best answer at every step of a scenario." }
       },
-      "review": { "status": "Lesson and knowledge check instructor-reviewed 2026-11-29. Diagnose scenarios owner-approved 2026-12-06 (docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_PACKAGE.md section E); status stays draft until the owner authorizes promotion." }
+      "review": { "status": "Lesson and knowledge check instructor-reviewed 2026-11-29. Diagnose scenarios owner-approved 2026-12-06 (docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_PACKAGE.md section E) and released." }
     },
     {
       "id": "o360-four-stroke",

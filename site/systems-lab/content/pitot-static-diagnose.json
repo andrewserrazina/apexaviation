@@ -2,11 +2,11 @@
   "schema": "apex.systems-lab-diagnose/1",
   "lab": "pitot-static",
   "version": "0.2.0",
-  "status": "draft",
+  "status": "released",
   "package": "pitot-static/0.1.0",
   "review": {
-    "status": "Draft for instructor review. Not yet reviewed; shown only on preview builds.",
-    "checklist": "docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_CHECKLIST.md section C"
+    "status": "Reviewed by an Apex Aviation CFI/CFII on 2026-12-06.",
+    "checklist": "docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_PACKAGE.md section E"
   },
   "intro": "Each scenario sets the lab to a situation and shows you what the instruments read. Decide what the evidence supports, then what you would do. More than one cause can produce a symptom: the feedback explains what would tell them apart.",
   "scenarios": [
