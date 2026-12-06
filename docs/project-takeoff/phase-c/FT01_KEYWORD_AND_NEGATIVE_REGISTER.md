@@ -1,5 +1,12 @@
 # Phase C — FT01 Keyword and Negative Keyword Register
 
+> **Partially superseded:** the positive-keyword table below was organized against the original
+> four/two-ad-group structure. The current, authoritative ad-group split is **Local Training** and
+> **Training Costs** (`FT01_ACTIVATION_READINESS.md` §8, Addendum 3) — re-map each keyword below to
+> whichever of those two themes it actually fits (location/waitlist intent → Local Training;
+> cost/rate intent → Training Costs) when building the real campaign. The negative-keyword register
+> in §2 below is unaffected by the ad-group change and still applies as-is.
+
 **Date:** 2026-12-06
 **Companion to:** `FT01_GOOGLE_SEARCH_CAMPAIGN.md`. **No keyword or negative is added to any live
 Google Ads account by this document** — this is a reviewable register for whenever the owner builds

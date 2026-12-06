@@ -231,120 +231,140 @@ JSON after the edit (parsed directly, not assumed). No deployment or merge was p
 this document** — every figure that depends on this data is explicitly labeled as an assumption
 pending it.
 
-## 8. Recommended FT01 configuration
+## 8. Recommended FT01 configuration (superseded by the owner's revised strategy — see Addendum 3, §B for the full rationale; this section now states the current, authoritative configuration directly)
 
-**Campaign name:** `FT01 | Flight Training | Taylor-Austin | Search`
+**Campaign name:** `FT01 | Flight Training | Taylor-Austin | Search`. **Google Search only — Meta
+(FT02) and Branded advertising are both explicitly deferred**, not built, not activated.
 
-**Daily budget:** ~$10/day (from the $300 December ceiling ÷ ~30 days) — set as an actual daily
-budget cap in-platform, not just a mental target.
+**December ceiling: $300, Google Search only.** No Meta spend is part of this ceiling at all now
+(previously it was allocated $0 within a combined $300 that still nominally covered both channels;
+now the owner has removed Meta from scope entirely for December).
 
-**Campaign duration:** Continuous within December, re-evaluated at month-end against
-`ACQUISITION_ECONOMICS_MODEL.md`'s criteria for whether to continue into January's $700 ceiling.
+**Daily budget — must be recomputed from the actual activation date, never assumed to start
+December 1 (or any other specific date):**
 
-**Geographic targeting (consolidated from the earlier four-tier proposal, reasoned below):**
-Radius targeting centered on Taylor Municipal Airport (T74), covering Taylor/Hutto/Round
-Rock/Georgetown at full bid, Austin included at a **location bid adjustment of roughly −20 to −30%**
-rather than a separate ad group (see ad-group consolidation below) — reflecting the longer commute
-found in `LOCAL_MARKET_RESEARCH.md` without excluding real existing Austin-page traffic. Pflugerville
-and Elgin remain excluded from paid targeting until their drive time to T74 is independently
-confirmed.
+```
+daily_budget = $300 ÷ (days remaining in December, counting the activation day through Dec 31)
+```
 
-**Location presence setting:** "Presence" (people physically in the targeted area), not "Presence
-or interest" — appropriate for a genuinely local service business, and avoids paying for clicks
-from people merely searching about the area from elsewhere.
+No specific number is stated here as "the" daily budget, because the activation date is not yet
+known. Whoever sets this up in-platform should compute it fresh on the day of actual activation.
 
-**Ad groups — consolidated from the earlier four-group proposal to two:**
+**Ad groups — two, by theme, per the owner's revised strategy (replacing the prior Local
+Core/Branded split):**
 
-| Ad group | Rationale for consolidation |
-|---|---|
-| **Local Core** (Taylor/Hutto/Round Rock/Georgetown/Austin keywords together, Austin bid-adjusted as above) | At ~$10/day, four ad groups fragment the budget into samples too small for any of them to generate a usable signal in a month. One combined ad group concentrates impressions, giving Quality Score and ad-strength signals a real chance to develop before February's larger budget arrives. The city-tier distinction is preserved through location bid adjustments instead of separate ad groups — same targeting precision, less fragmentation. |
-| **Branded** (`apex aviation taylor`, `apex aviation flight training`) | Kept separate — branded traffic has fundamentally different intent and should never compete against or dilute the Local Core group's learning. |
+| Ad group | Theme | Geographic priority |
+|---|---|---|
+| **Ad Group 01: Local Training** | Location- and waitlist-intent keywords — "flight school taylor tx," "flight training near hutto," etc. | Taylor, Hutto, Georgetown, Round Rock prioritized. **Austin is considered separately** — not included in this ad group's geo targeting or keyword set for now. |
+| **Ad Group 02: Training Costs** | Cost/rate-intent keywords — "flight training cost," "how much does flight training cost taylor tx," etc. | Same geographic priority as Ad Group 01. |
 
-**Keywords and match types:** As listed in `FT01_KEYWORD_AND_NEGATIVE_REGISTER.md` §1, phrase/exact
-match preferred over broad given the tiny expected volume — unchanged from that document, now
-consolidated into the two ad groups above rather than four.
+**Austin's prior bid-adjusted inclusion is removed.** The owner's revised strategy treats Austin as
+a separate consideration, not a lower-priority inclusion inside these two groups — no Austin
+keyword or location targeting is part of either ad group as currently scoped. Revisiting Austin is
+a future decision, not part of this release candidate.
 
-**Negative keywords:** The full register in `FT01_KEYWORD_AND_NEGATIVE_REGISTER.md` §2, unchanged.
+**Match types: phrase and exact only** (per the owner's revised strategy — broad match is not used
+at all now, tightening the prior document's "phrase/exact preferred over broad" into an explicit
+exclusion of broad match entirely).
 
-**Bidding strategy — one explicit recommendation, not presented as interchangeable:**
-**"Maximize Clicks" with a manual max-CPC cap**, the cap set from the owner's own Keyword Planner
-CPC data (§7) rather than guessed here. Reasoning: Target CPA/ROAS strategies need meaningful
-conversion volume to learn from, and this program's entire historical conversion count is
-effectively zero (`ACQUISITION_ECONOMICS_MODEL.md` §3) — an automated-to-a-conversion-goal strategy
-would be optimizing blind. Pure, uncapped Manual CPC demands active, frequent bid management that
-isn't a reasonable ask for a $10/day campaign nobody is going to adjust hourly. Maximize Clicks with
-a hard CPC ceiling is the middle path: automated execution within a bound the owner sets, generating
-the volume needed to actually learn something before committing to a smarter strategy in January.
-**This is based on general current Google Ads platform capability, not a live check of this
-specific account — confirm against the account's actual bidding-strategy options during setup
-(§7).**
+**Negative keywords:** The existing register in `FT01_KEYWORD_AND_NEGATIVE_REGISTER.md` §2 still
+applies structurally (career-track/Part 141 confusion, wrong-product, wrong-geography, free/low-cost
+mismatch, job-seeker-intent categories) — that document is not rewritten here, but its keyword-level
+contents should be re-split across the two new ad groups above rather than the old four-group
+structure it was written against; see the pointer note added to the top of that file.
 
-**Conversion objective:** `flight_training_lead_created` (once a matching conversion action is
-confirmed or created in the account, per §7) — not clicks, not Formspree submissions, not the
-exit-popup path flagged in §5 as having its own integrity issue.
+**Bidding strategy: Maximize Clicks with a proposed initial $3.50 CPC limit, subject to
+account-side verification.** This is the owner's own figure, not this document's prior
+Keyword-Planner-pending placeholder — it supersedes the earlier "set the cap from Keyword Planner
+data, not guessed here" instruction now that the owner has actually supplied a number. **Still
+subject to account-side verification before use**, per §7's existing checklist: confirm the
+account's bidding-strategy options actually offer a CPC-capped Maximize Clicks configuration as
+described, and that $3.50 is sane against the account's own real CPC data once pulled.
 
-**Responsive search ad assets — corrected for Google Ads' actual limits (30 characters per
-headline, 90 per description); the original draft in this section's first version violated both
-limits on most assets (up to 44 characters on a headline, 182 on a description) and has been fully
-replaced below, with every asset's exact character count shown. Final copy remains the owner's
-call; this set is illustrative but, unlike the original, actually fits the format.**
+**Conversion objective:** `flight_training_lead_created`, filtered to a strict `duplicate === false`
+confirmation per the Remediation Addendum's conversion-integrity fix — unchanged in principle from
+the original recommendation, now backed by code that actually enforces it correctly, including
+against a malformed response (see Addendum 3, §B1).
 
-*Headlines (16, each ≤30 characters — exact count shown):*
+**Responsive search ad assets — split by ad group, each ≤15 headlines (Google Ads' actual per-ad
+limit; the prior single pooled set of 16 exceeded it) and ≤4 descriptions, every asset's exact
+character count shown (≤30/headline, ≤90/description):**
+
+**Ad Group 01: Local Training — 15 headlines**
 
 | Headline | Chars |
 |---|---:|
 | Taylor, TX Flight Training | 26 |
 | Founding Waitlist Now Open | 26 |
-| Part 61 Training — Planned | 26 |
-| Join the Waitlist — Free | 24 |
-| Ground School Live Today | 24 |
 | Near Hutto & Taylor, TX | 23 |
 | Near Round Rock, TX | 19 |
 | Near Georgetown, TX | 19 |
 | Taylor Municipal Airport | 24 |
+| Ground School Live Today | 24 |
+| Join the Waitlist — Free | 24 |
 | Personalized Roadmap | 20 |
 | Free 20-Min Consultation | 24 |
-| Apex Aviation — Taylor | 22 |
-| See Proposed Rates | 18 |
-| Honest, Upfront Pricing | 23 |
-| Planning, Not Promising | 23 |
 | No Flights Operating Yet | 24 |
+| Part 61 Training — Planned | 26 |
+| Flight Training, Taylor Area | 28 |
+| Central Texas Flight School | 27 |
+| Join the Founding Waitlist | 26 |
 
-*Descriptions (4, each ≤90 characters — exact count shown):*
+*Descriptions (4):*
 
 | Description | Chars |
 |---|---:|
 | Apex Aviation is planning Part 61 training at Taylor Municipal Airport. Not open yet. | 85 |
-| Proposed: $185/hr aircraft + $70/hr instruction, $255/hr combined. Not finalized yet. | 85 |
 | Online 1-on-1 ground instruction available now. In-person training is planned, not open. | 88 |
 | Free 20-min consultation. No payment or commitment required to join the waitlist. | 81 |
+| Serving Taylor, Hutto, Georgetown and Round Rock-area pilots. Join the founding waitlist. | 89 |
 
-Every headline still avoids implying active Taylor operations ("Operating Yet," "Planned,"
-"Not Open" all appear instead of any present-tense operating claim), preserves conditional launch
-positioning, and keeps the approved proposed pricing ($185/$70/$255) exactly as published
-elsewhere. "T74" was dropped from the first description purely to fit the 90-character limit —
-"Taylor Municipal Airport" alone is unambiguous without it.
+**Ad Group 02: Training Costs — 15 headlines**
 
-**Landing page — corrected per the Phase C.1 remediation directive's §4 review (see the Remediation
-Addendum, §A4, for the full reasoning):** `flight-training-taylor.html` as the single primary
-landing page for the entire Local Core ad group, including its Austin-leaning keywords.
-**Ad-level final URL overrides were the wrong mechanism for this** — a final URL set on an ad
-applies to that ad regardless of which keyword in the ad group triggered it, so it cannot reliably
-route by search intent the way the original recommendation implied; the technically correct tool
-for that would be a **keyword-level final URL override** (set directly on an individual keyword,
-which takes precedence over the ad's own URL), not an ad-level one. Given the $300/month budget, a
-single primary landing page is recommended over building keyword-level overrides for a handful of
-Austin-flavored keywords — simpler to manage, and the volume is too small for a page-level split to
-produce a learnable result anyway. `flight-training-taylor.html` for Branded, unchanged.
+| Headline | Chars |
+|---|---:|
+| See Proposed Rates | 18 |
+| Honest, Upfront Pricing | 23 |
+| Planning, Not Promising | 23 |
+| Flight Training Rates | 21 |
+| Transparent Rate Breakdown | 26 |
+| Proposed Rates, Not Final | 25 |
+| No Hidden Fees, Just Facts | 26 |
+| Ground School $55/hr Today | 26 |
+| What Flight Training Costs | 26 |
+| Aircraft + Instructor Rates | 27 |
+| Rates Still Being Finalized | 27 |
+| See Our Proposed Pricing | 24 |
+| Taylor Flight Training Cost | 27 |
+| Clear, Upfront Rate Info | 24 |
+| Founding Member Rate Info | 25 |
+
+*Descriptions (4):*
+
+| Description | Chars |
+|---|---:|
+| Proposed: $185/hr aircraft + $70/hr instruction, $255/hr combined. Not finalized yet. | 85 |
+| See our proposed flight training rates upfront. Nothing hidden, nothing final yet. | 82 |
+| Curious what flight training actually costs? See our proposed rate breakdown here. | 82 |
+| Founding members get priority access to locked-in rates once training opens. | 76 |
+
+Every headline in both sets still avoids implying active Taylor operations, preserves conditional
+launch positioning, and states the approved proposed pricing ($185/$70/$255) exactly as published
+elsewhere — unchanged standard from the prior version, now also correctly sized for the platform
+and split to match the two-ad-group structure.
+
+**Landing page:** `flight-training-taylor.html` as the single primary landing page for both ad
+groups — unchanged reasoning from the prior version (ad-level final URL overrides are the wrong
+mechanism for intent-based routing; a true per-keyword split would need keyword-level final URL
+overrides specifically, not attempted here given the budget size).
 
 **UTM conventions:** `utm_source=google&utm_medium=cpc&utm_campaign=FT01&utm_content={adgroupid}&utm_term={keyword}`
-— standard, auto-tagging-compatible, consistent with `CAMPAIGN_ATTRIBUTION_SPEC.md`'s existing
-FT01 convention.
+— unchanged, now naturally distinguishing the two ad groups via `utm_content`.
 
-**Initial monitoring rules:** Daily pacing check for the first week (per
-`CAMPAIGN_OPTIMIZATION_RULES.md`'s pacing rule — act immediately on pacing alone, no minimum
-sample), first search-terms review after the first full week, everything else per that document's
-existing table — unchanged, not re-specified here.
+**Initial monitoring rules, plus the revised cumulative-spend pause procedure:** Daily pacing check
+for the first week per `CAMPAIGN_OPTIMIZATION_RULES.md`'s existing pacing rule, **plus the revised
+$270 cumulative-spend pause threshold in Addendum 3, §B4**, which accounts for reporting delay and
+overdelivery more precisely than the original version did.
 
 ## 9. Manual sales operations checklist (daily, owner-operated — no automation built)
 
@@ -704,15 +724,195 @@ any kind was made.**
    Google Ads account-side access, ad-group consolidation approval) remains open, unchanged by this
    pass.
 
-## A12. Updated FT01 GO / NO-GO recommendation
+## A12. Updated FT01 GO / NO-GO recommendation (superseded by Addendum 3, §B6 below)
 
-**Still NO-GO on activating FT01 today — but the list of open items is now shorter and more
-precise than before this remediation.** The conversion-integrity defect that was this pass's
-reason for pausing is fixed and tested. What remains is: time (Stage 1's observation window),
-owner-side access (the Google Ads account itself), and a small number of explicit approvals (the
-corrected ad assets, the single-landing-page routing change, the budget-pacing procedure). None of
-these requires another development or research pass — every one is either a waiting period or a
-decision for the owner to make directly.
+**Original recommendation, for the record: still NO-GO on activating FT01 that day,** with a
+shorter, more precise open-item list than before that remediation. Addendum 3 below incorporates
+three further narrow acceptance checks plus the owner's revised strategy, and states the current
+recommendation.
+
+---
+
+# Addendum 3 — Release Acceptance Checks and Revised FT01 Strategy
+
+**Date:** 2026-12-06 (same day, following Addendum 1/2 directly)
+**Prepared per:** "Project Takeoff — FT01 Final Conversion Integrity Remediation" release
+acceptance directive. Three narrowly scoped acceptance checks on the prior remediation, plus
+incorporation of the owner's revised FT01 strategy into §8 above (edited in place, not duplicated
+here). **This section performs verification and a small, targeted code fix — no new development
+sprint, no new standalone document.** PR #360 remains draft and unmerged; no production change,
+advertising activation, expenditure, or production test submission was made.
+
+## B1. Acceptance check 1 — malformed/unexpected successful response bodies cannot generate unconfirmed advertising conversions
+
+**Finding before this check:** the Addendum 1/2 fix already prevented a *duplicate* submission from
+firing an ad conversion, but it had a narrower gap the acceptance check surfaced: `captureWaitlistLead()`
+treated any body it couldn't parse (empty, malformed, wrong shape) as `duplicate: false` by
+defaulting to the *permissive* interpretation — which would have let a genuinely ambiguous,
+unconfirmed response still fire an advertising conversion, exactly backwards from "prefer
+suppressing conversion signals when unique lead creation cannot be positively established."
+
+**Fix:** `captureWaitlistLead()` now resolves `duplicate` to one of three states, not two:
+- `false` — the body is a parsed object with `ok: true` and no `duplicate: true` — **positively
+  confirmed new**.
+- `true` — the body is a parsed object with `ok: true` and `duplicate: true` — **positively
+  confirmed existing-email update**.
+- `null` — the body could not be parsed, or parsed to something other than an object carrying
+  `ok: true` (empty object, wrong shape, non-object JSON, etc.) — **persisted (HTTP status still
+  trusted, so the visitor still sees success), but new-vs-duplicate status is unconfirmed.**
+
+Both call sites (`submitWaitlistForm()`, `submitExitPopupForm()`) were changed from `if
+(!result.duplicate)` to `if (result.duplicate === false)` — a strict equality check, so both
+`true` and `null` now correctly suppress the advertising-conversion signal, and only a positively
+confirmed new lead ever fires one.
+
+**Test evidence:** four new `captureWaitlistLead()` tests (unparseable body, empty-object body,
+wrong-shape body, non-object body) all assert `duplicate: null`; two new end-to-end tests
+(`submitWaitlistForm`, `submitExitPopupForm`) confirm an unconfirmed CRM response still shows
+success to the visitor but never fires `generate_lead`/`Lead`/`flight_training_interest_submitted`.
+Retry-exhaustion and network-throw tests updated to expect `duplicate: null` (previously `false`,
+which was the exact gap this check exists to close).
+
+## B2. Acceptance check 2 — funnel reporting and conversion imports must actually distinguish duplicates from new leads
+
+**Verified directly against the live production database, not assumed:** `get_flight_training_funnel_stats()`
+(the RPC `MarketingFunnel.jsx` reads) was read via `pg_get_functiondef` in this pass. Its
+`leads_created` figure is computed as:
+
+```sql
+(select count(distinct uid) from ev where event_name = 'flight_training_lead_created')
+```
+
+**This does not read the `duplicate` property at all.** It has its own, different, narrower dedup
+mechanism — `count(distinct uid)` where `uid` is `resolve_analytics_identity(anon_id, profile_id)`
+— which only collapses two submissions into one if they resolve to the *same browser/session
+identity* (e.g., a logged-in profile, or a persisted anon_id in the same browser). A duplicate
+submission from a genuinely different browser/device/session (the exact case the server-side
+`duplicate` flag exists to catch) is **not** caught by this mechanism and would still be counted as
+a second "lead created" in this internal report, even after the Addendum 1/2/3 fixes. **This
+confirms the directive's caution exactly: adding the `duplicate` payload property did not
+automatically update downstream reporting** — it's a new, correct signal that this SQL function
+simply doesn't consume yet.
+
+**What is already correctly protected, verified by the same read:** the *advertising-platform*
+conversion path (Google Ads/Meta imports, via `generate_lead`/`Lead`/
+`flight_training_interest_submitted`) is protected at the source — these events now never fire at
+all for a duplicate or unconfirmed outcome (§B1), so any future Google Ads conversion import built
+on them inherits that protection automatically, with no SQL change needed. The gap identified here
+is scoped entirely to the **internal** `MarketingFunnel.jsx` figure, not to anything that could
+inflate an actual ad-platform-reported conversion count or spend decision.
+
+**No production change was made to close this gap** — modifying `get_flight_training_funnel_stats()`
+is a database migration, outside this directive's authorization boundary (no additional
+migrations). This is disclosed as a known, verified, unresolved limitation of the internal funnel
+figure specifically: it should be read as "confirmed persistence events, deduplicated only within a
+resolvable analytics identity" rather than "unique new leads," until a future, separately
+authorized pass updates the RPC to read `duplicate` directly. `WEEKLY_REPORTING_TEMPLATE.md`'s
+existing manual smoke-test-exclusion instruction is a precedent for handling this kind of gap by
+hand in the interim, not a fix for it.
+
+## B3. Acceptance check 3 — RSA headline count
+
+**Finding:** the prior single, pooled set of 16 headlines exceeded Google Ads' actual 15-headline-
+per-ad limit. **Fixed** by splitting the asset pool across the two new ad groups (§8, above), each
+with exactly 15 headlines and 4 descriptions, every one individually character-counted
+(≤30/headline, ≤90/description) — not just count-limited but also re-verified against the
+character limits in the same pass, since the two constraints are independent and both matter.
+
+## B4. Revised FT01 strategy, incorporated into §8 above (summary; §8 is the authoritative detail)
+
+- December ceiling: **$300, Google Search only** — Meta's prior $0-but-nominally-in-scope framing
+  is retired; Meta is now fully out of the December budget entirely.
+- Two ad groups by theme: **Local Training**, **Training Costs** — replacing the prior Local
+  Core/Branded split. Branded advertising is deferred, not built.
+- Geographic priority: **Taylor, Hutto, Georgetown, Round Rock**; **Austin is considered
+  separately** — removed from both ad groups' targeting for now (previously it was included in
+  Local Core at a bid discount; that inclusion is now removed per the owner's own revised
+  prioritization).
+- **Phrase and exact match only** — broad match, previously "not preferred," is now excluded
+  entirely.
+- **Bidding: Maximize Clicks, proposed initial $3.50 CPC limit** — the owner's own figure,
+  superseding the prior "set this from Keyword Planner data" placeholder, still subject to
+  account-side verification that the account's bidding-strategy UI actually offers this
+  configuration (§7, unchanged).
+- **Daily budget must be recomputed from the actual activation date** — §8 now states this as an
+  explicit formula rather than illustrating it against today's date, since more time may pass
+  before activation and a stale worked example could otherwise be mistaken for a current figure.
+
+## B5. Revised $270 cumulative-spend pause procedure — accounting for reporting delay and overdelivery
+
+The original $270 threshold (90% of $300) already accounted for same-day overdelivery risk
+(Addendum 1, §A6). This pass adds the second factor the current directive names: **Google Ads'
+own spend reporting is not real-time — actual spend for a given day can take several hours, and in
+some cases up to a day, to fully reflect in the account's reporting views.** A pure "check
+cumulative spend daily, pause at $270" procedure could therefore still be looking at
+stale-by-several-hours data at the moment of the check. Revised procedure:
+
+1. Check cumulative spend **at the same time each day** (consistency matters more than any specific
+   hour) and treat the figure as a lagging indicator, not a live one.
+2. **Pause at $270 as before**, but additionally: if any single day's spend is trending unusually
+   high against the daily budget (a pacing signal, not a cumulative one — per
+   `CAMPAIGN_OPTIMIZATION_RULES.md`'s existing "act immediately on pacing alone" rule), treat that
+   as an earlier warning than the cumulative $270 figure alone would give, since reporting lag means
+   the cumulative total could already be higher than what's currently visible.
+3. Once paused, re-check cumulative spend again after the reporting-lag window (a day) to confirm
+   the actual final total before deciding whether any remaining budget exists to resume with.
+
+This remains a manual procedure — no automation was built for it, consistent with this directive's
+authorization boundary.
+
+## B6. Test results and final validation
+
+```
+Test Files  52 passed (52)
+     Tests  1560 passed (1560)
+```
+
+(1555 after Addendum 1/2 + 5 net new from this pass: the original single "unparseable body"
+test was replaced by four distinct malformed-response cases, plus two new end-to-end tests
+confirming the advertising-conversion suppression through both `submitWaitlistForm()` and
+`submitExitPopupForm()`). Production build completed cleanly. `node --check site/script.js`
+confirms valid syntax after all edits.
+
+- **Pricing consistency:** unaffected — no HTML file touched in this pass.
+- **Stage 1 functionality:** unaffected — this pass touched only `site/script.js` and one portal
+  test file; no migration, no Edge Function redeploy, no production write.
+- **No new migration introduced or required** — `get_flight_training_funnel_stats()`'s gap (§B2) is
+  disclosed, not patched, consistent with "no additional migrations unless a genuine blocker is
+  discovered" (a reporting-accuracy gap in an internal dashboard is not a blocker to FT01's own
+  activation readiness).
+- **No unrelated analytics event broken:** `EVENT_ALLOWLIST` unchanged; only the `duplicate`
+  property's possible values changed (two states to three), on the same two already-allow-listed
+  events.
+- **Apex Advantage acquisition campaigns remain unaffected:** unchanged from Addendum 1/2's
+  finding — no shared code path exists between this fix and that funnel's own events.
+- **PR #360 / current production compatibility:** re-verified with a fresh local merge simulation
+  against the live, current `origin/main` tip.
+
+**Exact tested commit hashes:**
+- `origin/main` tip, re-fetched fresh in this pass: `39b628251576f6387eae914485f88c318c7e5044`
+  (unchanged since Stage 1).
+- This acceptance-check pass's commit, pushed to `claude/content-quality-organic-growth`: recorded
+  immediately below once committed.
+
+## B7. Updated FT01 GO / NO-GO recommendation and freeze
+
+**Still NO-GO on activating FT01 today.** All three narrowly scoped acceptance checks are
+complete: the malformed-response conversion-safety gap is fixed and tested (§B1); the funnel-
+reporting duplicate-handling gap is verified, found real, and disclosed without a production
+change (§B2); the RSA headline count is corrected to within Google's actual 15-per-ad limit (§B3).
+The owner's revised FT01 strategy (two ad groups, Search-only, phrase/exact match, $3.50 CPC cap,
+Taylor/Hutto/Georgetown/Round Rock priority) is incorporated into §8 as the current, authoritative
+configuration.
+
+**The release candidate is frozen here.** No further development, research, or standalone
+documentation is initiated per this directive's explicit instruction. PR #360 remains draft and
+unmerged. Remaining items — Stage 1's observation window, the owner's own Google Ads account-side
+verification (including confirming the $3.50 CPC cap and Maximize Clicks are actually available in
+the account), and the explicit budget/activation approval itself — are all owner actions, not
+further engineering work.
+
+**Stopping at the owner approval gate.**
 
 ---
 

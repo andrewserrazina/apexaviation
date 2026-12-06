@@ -144,26 +144,38 @@ function captureWaitlistLead(form, attempt = 1) {
     }),
   }).then(async (response) => {
     if (!response.ok) throw new Error('capture-waitlist-lead returned ' + response.status);
-    // capture-waitlist-lead/index.ts returns {ok:true} for a genuinely
-    // new lead, or {ok:true, duplicate:true} when the email already
-    // existed (an update, not a new row) -- read here so callers can
-    // avoid double-counting a repeat submission as a second unique
-    // lead/advertising conversion (FT01 Conversion Integrity
-    // Remediation). Parsed defensively: the HTTP status is the
-    // authoritative success signal, `duplicate` is an optional
-    // refinement on top of it, so an unparseable/missing body still
-    // resolves as a successful, non-duplicate persistence rather than
-    // throwing.
-    let body = {};
-    try { body = await response.json(); } catch { /* keep default {} */ }
-    return { ok: true, duplicate: !!(body && body.duplicate === true) };
+    // capture-waitlist-lead/index.ts's own contract: a genuinely new
+    // lead returns exactly {ok:true}; an existing-email update returns
+    // {ok:true, duplicate:true}. The HTTP 200 status alone is still
+    // trusted as proof the request was persisted (unchanged from
+    // before this remediation -- the customer-facing success state
+    // depends only on that), but whether it was SPECIFICALLY a new,
+    // unique lead is only ever trusted when the body itself positively
+    // confirms it with `ok: true` in a parsed object -- a release
+    // acceptance check (FT01 Final Conversion Integrity Remediation,
+    // narrow acceptance pass) requires that a malformed, empty, or
+    // otherwise unexpected successful body can NEVER be read as
+    // confirmation of a new lead. `duplicate` therefore resolves to one
+    // of three states, not two: `false` (positively confirmed new),
+    // `true` (positively confirmed duplicate/update), or `null`
+    // (persisted, but new-vs-duplicate could not be positively
+    // established from this body). Callers must require a STRICT
+    // `duplicate === false` before firing any advertising-conversion
+    // signal -- both `true` and `null` suppress it, per "prefer
+    // suppressing conversion signals when unique lead creation cannot
+    // be positively established."
+    let body = null;
+    try { body = await response.json(); } catch { /* leave body null -- unparseable */ }
+    const bodyConfirmsOk = !!(body && typeof body === 'object' && body.ok === true);
+    const duplicate = bodyConfirmsOk ? (body.duplicate === true) : null;
+    return { ok: true, duplicate };
   }).catch((err) => {
     if (attempt < MAX_ATTEMPTS) {
       const delayMs = attempt * 600;
       return new Promise((resolve) => setTimeout(resolve, delayMs)).then(() => captureWaitlistLead(form, attempt + 1));
     }
     console.error('CRM lead capture failed after ' + MAX_ATTEMPTS + ' attempts; Formspree record (if any) was still submitted independently.', err);
-    return { ok: false, duplicate: false };
+    return { ok: false, duplicate: null };
   });
 }
 
@@ -208,12 +220,15 @@ function submitWaitlistForm(form, successEl, landingPage) {
       form.style.display = 'none';
       successEl.classList.add('visible');
       // "Successful persistence" fires regardless of duplicate status,
-      // carried on the payload; the advertising-platform-facing signals
-      // below only fire for a genuinely NEW lead, so a repeat/duplicate
-      // submission can never inflate a unique lead conversion count
-      // (FT01 Conversion Integrity Remediation).
+      // carried on the payload (true/false/null -- see
+      // captureWaitlistLead's own comment for what each means); the
+      // advertising-platform-facing signals below only fire when
+      // duplicate is STRICTLY false (positively confirmed new), so
+      // neither a repeat/duplicate submission nor an unconfirmed
+      // (malformed-response) outcome can ever inflate a unique lead
+      // conversion count (FT01 Conversion Integrity Remediation).
       if (window.apexTrack) window.apexTrack('flight_training_lead_created', { landing_page: landingPage, duplicate: result.duplicate });
-      if (!result.duplicate) {
+      if (result.duplicate === false) {
         apexTrackLead(form.id || 'form');
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'flight_training_interest_submitted', { form_id: form.id, page_path: window.location.pathname });
@@ -268,8 +283,11 @@ function submitExitPopupForm(form, successEl, dismissFn) {
     if (result.ok) {
       form.style.display = 'none';
       if (successEl) successEl.style.display = 'block';
+      // See submitWaitlistForm()'s identical comment: duplicate is
+      // true/false/null, and only a strict `false` may fire an
+      // advertising conversion.
       if (window.apexTrack) window.apexTrack('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: result.duplicate });
-      if (!result.duplicate) {
+      if (result.duplicate === false) {
         apexTrackLead('exitPopupForm');
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'flight_training_interest_submitted', { form_id: 'exitPopupForm', page_path: window.location.pathname });

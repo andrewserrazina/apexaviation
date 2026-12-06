@@ -1,5 +1,14 @@
 # Phase C — FT01 Google Search Campaign Specification
 
+> **Superseded:** the campaign structure, ad groups, bidding strategy, and RSA assets below reflect
+> the original Phase 3 draft. `FT01_ACTIVATION_READINESS.md` §8 (as of its Addendum 3) is the
+> current, authoritative FT01 configuration — two ad groups (Local Training, Training Costs),
+> Google Search only, phrase/exact match, Maximize Clicks with a $3.50 CPC cap, and
+> Taylor/Hutto/Georgetown/Round Rock geographic priority with Austin considered separately. This
+> file is kept for its background reasoning (keyword-strategy rationale, ad-copy compliance
+> constraints) and is not rewritten here — read `FT01_ACTIVATION_READINESS.md` for what to
+> actually build.
+
 **Date:** 2026-12-06
 **Scope:** Phase 3 of the Marketing Activation directive. A campaign-structure, geo-targeting,
 ad-copy, and bidding-strategy specification for a Google Search campaign, built from
