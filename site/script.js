@@ -142,16 +142,28 @@ function captureWaitlistLead(form, attempt = 1) {
       lessonWindow1: data.get('lessonWindow1') || '',
       lessonWindow2: data.get('lessonWindow2') || '',
     }),
-  }).then(response => {
-    if (response.ok) return true;
-    throw new Error('capture-waitlist-lead returned ' + response.status);
+  }).then(async (response) => {
+    if (!response.ok) throw new Error('capture-waitlist-lead returned ' + response.status);
+    // capture-waitlist-lead/index.ts returns {ok:true} for a genuinely
+    // new lead, or {ok:true, duplicate:true} when the email already
+    // existed (an update, not a new row) -- read here so callers can
+    // avoid double-counting a repeat submission as a second unique
+    // lead/advertising conversion (FT01 Conversion Integrity
+    // Remediation). Parsed defensively: the HTTP status is the
+    // authoritative success signal, `duplicate` is an optional
+    // refinement on top of it, so an unparseable/missing body still
+    // resolves as a successful, non-duplicate persistence rather than
+    // throwing.
+    let body = {};
+    try { body = await response.json(); } catch { /* keep default {} */ }
+    return { ok: true, duplicate: !!(body && body.duplicate === true) };
   }).catch((err) => {
     if (attempt < MAX_ATTEMPTS) {
       const delayMs = attempt * 600;
       return new Promise((resolve) => setTimeout(resolve, delayMs)).then(() => captureWaitlistLead(form, attempt + 1));
     }
     console.error('CRM lead capture failed after ' + MAX_ATTEMPTS + ' attempts; Formspree record (if any) was still submitted independently.', err);
-    return false;
+    return { ok: false, duplicate: false };
   });
 }
 
@@ -189,21 +201,85 @@ function submitWaitlistForm(form, successEl, landingPage) {
     body: new FormData(form),
   }).catch(() => { /* independent backup channel -- its own failure doesn't affect the CRM path below */ });
 
-  return captureWaitlistLead(form).then((crmOk) => {
+  return captureWaitlistLead(form).then((result) => {
     if (btn) { btn.disabled = false; btn.textContent = originalText; }
 
-    if (crmOk) {
+    if (result.ok) {
       form.style.display = 'none';
       successEl.classList.add('visible');
-      apexTrackLead(form.id || 'form');
-      if (window.apexTrack) window.apexTrack('flight_training_lead_created', { landing_page: landingPage });
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'flight_training_interest_submitted', { form_id: form.id, page_path: window.location.pathname });
+      // "Successful persistence" fires regardless of duplicate status,
+      // carried on the payload; the advertising-platform-facing signals
+      // below only fire for a genuinely NEW lead, so a repeat/duplicate
+      // submission can never inflate a unique lead conversion count
+      // (FT01 Conversion Integrity Remediation).
+      if (window.apexTrack) window.apexTrack('flight_training_lead_created', { landing_page: landingPage, duplicate: result.duplicate });
+      if (!result.duplicate) {
+        apexTrackLead(form.id || 'form');
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'flight_training_interest_submitted', { form_id: form.id, page_path: window.location.pathname });
+        }
       }
     } else {
       alert("We couldn't save your information just now. Please try again in a moment, or email info@apexaviationtx.com directly so we don't lose your spot.");
     }
-    return crmOk;
+    return result.ok;
+  });
+}
+
+// Same pattern as submitWaitlistForm() above (Formspree is an
+// independent, non-gating backup; captureWaitlistLead's CRM write is
+// the only thing that gates the success UI and advertising-conversion
+// signals), adapted for the exit-intent popup's own success/failure DOM
+// (plain style.display toggling, not the .visible class the page-level
+// waitlist forms use) so its existing CSS/markup needs no change.
+// Extracted into its own named, top-level function (previously inline
+// in the exit-popup IIFE below) so it's independently testable the same
+// way submitWaitlistForm is.
+//
+// FT01 Conversion Integrity Remediation: previously, this handler fired
+// the advertising-platform Lead/generate_lead signal as soon as
+// Formspree accepted the submission, without ever awaiting or checking
+// captureWaitlistLead's own result -- a CRM write that ultimately
+// failed (even after its own internal retries) could still report a
+// successful ad conversion. Also previously missing entirely: any
+// first-party apexTrack() call, so exit-popup leads never appeared in
+// flight_training_lead_created at all, unlike every other waitlist
+// entry point. Both are fixed here, using the exact same gating as
+// submitWaitlistForm().
+function submitExitPopupForm(form, successEl, dismissFn) {
+  const btn = form.querySelector('[type="submit"]');
+  const originalText = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+  if (window.apexTrack) window.apexTrack('landing_page_lead_submitted', { landing_page: 'exit_popup' });
+  else if (window.gtag) window.gtag('event', 'landing_page_lead_submitted', { landing_page: 'exit_popup' });
+
+  // Independent backup destination, parallel, non-gating -- never
+  // awaited, its own failure must never affect the CRM path below.
+  fetch('https://formspree.io/f/xzdqylpz', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: new FormData(form),
+  }).catch(() => { /* independent backup channel */ });
+
+  return captureWaitlistLead(form).then((result) => {
+    if (btn) { btn.disabled = false; btn.textContent = originalText; }
+
+    if (result.ok) {
+      form.style.display = 'none';
+      if (successEl) successEl.style.display = 'block';
+      if (window.apexTrack) window.apexTrack('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: result.duplicate });
+      if (!result.duplicate) {
+        apexTrackLead('exitPopupForm');
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'flight_training_interest_submitted', { form_id: 'exitPopupForm', page_path: window.location.pathname });
+        }
+      }
+      if (typeof dismissFn === 'function') setTimeout(dismissFn, 2800);
+    } else {
+      alert("We couldn't save your information just now. Please try again in a moment, or email info@apexaviationtx.com directly so we don't lose your spot.");
+    }
+    return result.ok;
   });
 }
 
@@ -403,32 +479,9 @@ document.querySelectorAll('.faq-item__question').forEach(btn => {
   const epForm = document.getElementById('exitPopupForm');
   const epSuccess = document.getElementById('exitPopupSuccess');
   if (epForm) {
-    epForm.addEventListener('submit', async (e) => {
+    epForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = epForm.querySelector('[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      try {
-        const res = await fetch('https://formspree.io/f/xzdqylpz', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(epForm),
-        });
-        if (res.ok) {
-          epForm.style.display = 'none';
-          epSuccess.style.display = 'block';
-          // Previously Formspree-only: popup leads never reached the CRM.
-          captureWaitlistLead(epForm);
-          apexTrackLead('exitPopupForm');
-          setTimeout(dismiss, 2800);
-        } else {
-          btn.disabled = false;
-          btn.textContent = 'Join the Waitlist';
-        }
-      } catch {
-        btn.disabled = false;
-        btn.textContent = 'Join the Waitlist';
-      }
+      submitExitPopupForm(epForm, epSuccess, dismiss);
     });
   }
   if (cfg.mode === 'cta') {
