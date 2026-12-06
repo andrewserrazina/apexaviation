@@ -8,15 +8,15 @@
 // Tables:
 //   portal_lesson_progress  lesson_id 'lab-<lab>'           exposure (last_viewed_at)            [existing]
 //                           lesson_id 'lab-<lab>/<lesson>'  guided lesson: completed, step_index,
-//                                                           content_version                      [v169 columns]
+//                                                           content_version                      [v172 columns]
 //   systems_lab_attempts    attempt_type 'knowledge_check'                                        [v168]
-//                           attempt_type 'diagnostic_scenario', item_id, client_attempt_id        [v169]
+//                           attempt_type 'diagnostic_scenario', item_id, client_attempt_id        [v172]
 
 export const LAB_IDS = Object.freeze(['pitot-static', 'o360-four-stroke']);
 const LOCAL_KEY = 'apex.systemsLab.lessons.v1';
 
 /** Pure: the row a knowledge-check result becomes. Throws on anything the table would reject. Shape unchanged
- *  since v168 so it keeps saving whether or not v169 has been applied. */
+ *  since v168 so it keeps saving whether or not v172 has been applied. */
 export function attemptRow(profileId, labId, labVersion, result) {
   if (!profileId) throw new Error('profileId required');
   if (!LAB_IDS.includes(labId)) throw new Error(`unknown lab ${labId}`);
@@ -32,7 +32,7 @@ export function attemptRow(profileId, labId, labVersion, result) {
   };
 }
 
-/** Pure: a diagnostic scenario attempt (needs v169). `clientAttemptId` makes retries idempotent. */
+/** Pure: a diagnostic scenario attempt (needs v172). `clientAttemptId` makes retries idempotent. */
 export function scenarioAttemptRow(profileId, labId, contentVersion, scenarioId, result, clientAttemptId) {
   const base = attemptRow(profileId, labId, contentVersion, result);
   if (!/^[a-z0-9][a-z0-9-]{1,63}$/.test(scenarioId || '')) throw new Error('bad scenario id');
@@ -67,7 +67,7 @@ export function nextLessonState(prev, { stepIndex, stepCount, contentVersion }) 
   };
 }
 
-/** Pure: the row a lesson position becomes (needs v169 for step_index / content_version). */
+/** Pure: the row a lesson position becomes (needs v172 for step_index / content_version). */
 export function lessonRow(profileId, labId, lessonId, state, now = new Date()) {
   if (!LAB_IDS.includes(labId)) throw new Error(`unknown lab ${labId}`);
   const at = now.toISOString();
@@ -123,7 +123,7 @@ export function learningLevels({ labId, lessonId, scenarioIds = [] }, { lessonRo
 }
 
 // ------------------------------------------------------------------------------------------- local fallback
-// Keeps the lesson position on this device when the member is offline or before v169 is applied. Cross-device
+// Keeps the lesson position on this device when the member is offline or before v172 is applied. Cross-device
 // resume needs the server row.
 function localStore() {
   try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch { return null; }
@@ -193,7 +193,7 @@ export async function recordScenarioAttempt(labId, contentVersion, scenarioId, r
   const row = scenarioAttemptRow(c.id, labId, contentVersion, scenarioId, result, clientAttemptId);
   const res = await withRetry(() => c.sb.from('systems_lab_attempts').insert(row));
   const saved = !res.error || isDuplicate(res.error);
-  if (!saved) console.warn('Systems Lab: scenario result not saved (v169 applied?)', res.error.message);
+  if (!saved) console.warn('Systems Lab: scenario result not saved (v172 applied?)', res.error.message);
   return { saved };
 }
 
@@ -206,12 +206,12 @@ export async function loadLesson(labId, lessonId) {
     const { data, error } = await c.sb.from('portal_lesson_progress')
       .select('lesson_id, completed, step_index, content_version, updated_at')
       .eq('profile_id', c.id).eq('lesson_id', lessonKey(labId, lessonId)).maybeSingle();
-    if (error) return local;            // e.g. v169 not applied (unknown column): local copy only
+    if (error) return local;            // e.g. v172 not applied (unknown column): local copy only
     return newerOf(data, local);
   } catch { return local; }
 }
 
-/** Save a lesson position. Always keeps a local copy; the server row needs v169. */
+/** Save a lesson position. Always keeps a local copy; the server row needs v172. */
 export async function saveLesson(labId, lessonId, state) {
   const now = new Date();
   writeLocalLesson(labId, lessonId, { ...state, updated_at: now.toISOString() });

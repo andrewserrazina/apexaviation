@@ -7,9 +7,9 @@ to `main` (Cloudflare Pages builds `site/`); database changes are separate and m
 
 1. **Preview review** (no production effect): Cloudflare Pages preview of `claude/systems-lab-v0.2`
    (`*.pages.dev`, DRAFT modes visible). Instructor and owner review; physical-device check.
-2. **Merge the website PR** (owner). Safe before v169: knowledge checks and lab views keep saving; lesson
+2. **Merge the website PR** (owner). Safe before v172: knowledge checks and lab views keep saving; lesson
    position is kept locally; scenario attempts are not saved (Diagnose is DRAFT and hidden in production anyway).
-3. **Apply v169** (owner, via the usual migration path). Additive; re-runnable; no downtime. Afterwards verify with
+3. **Apply v172** (owner, via the usual migration path). Additive; re-runnable; no downtime. Afterwards verify with
    read-only checks: the two new columns, the widened `attempt_type` check, the unique index.
 4. **Promote content** (owner, after instructor sign-off): change mode status in `content/labs.json`
    (`diagnose: draft → released`) in a small follow-up PR.
@@ -28,7 +28,7 @@ to `main` (Cloudflare Pages builds `site/`); database changes are separate and m
 | Change | Rollback | Data impact |
 |---|---|---|
 | Website | Revert the merge commit on `main` (Cloudflare redeploys) or roll back the Pages deployment | None; rows stay valid |
-| v169 | Normally leave in place (additive; old code ignores new columns). If removal is required: drop the unique index and the two check constraints, restore `attempt_type in ('knowledge_check')` **only after deleting diagnostic rows**, drop the four columns | Deleting diagnostic rows loses those self-check attempts; needs owner approval |
+| v172 | Normally leave in place (additive; old code ignores new columns). If removal is required: drop the unique index and the two check constraints, restore `attempt_type in ('knowledge_check')` **only after deleting diagnostic rows**, drop the four columns | Deleting diagnostic rows loses those self-check attempts; needs owner approval |
 | Content promotion | Set the mode back to `draft` | None |
 
 ## Not included

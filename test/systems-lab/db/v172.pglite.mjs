@@ -1,6 +1,8 @@
-// Local-only test of v168 + v169 in PGlite (WASM Postgres 17). Never touches a Supabase project.
+// Local-only test of v172 in PGlite (WASM Postgres 17) on a database built in production migration order:
+// v168 -> Project Takeoff v169, v170, v171 -> v172. Never touches a Supabase project.
+// (v172 was first prepared as v169; renumbered 2026-12-06 after Project Takeoff applied v169-v171.)
 //   npm i --prefix <scratch dir> @electric-sql/pglite@0.3   (not a repo dependency)
-//   node test/systems-lab/db/v169.pglite.mjs <repo root> <results.json>   (run with NODE_PATH or from <scratch dir>)
+//   node test/systems-lab/db/v172.pglite.mjs <repo root> <results.json>   (run with NODE_PATH or from <scratch dir>)
 // Simulates Supabase's auth.uid() and the
 // `authenticated` role; mirrors the production RLS policies read from pg_policies on 2026-12-05.
 import { PGlite } from '@electric-sql/pglite';
@@ -16,7 +18,17 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   create role authenticated nologin;
   grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated;
+  create table auth.users (id uuid primary key);
+  insert into auth.users values ('${A}'),('${B}'),('${ADMIN}');
   create table public.profiles (id uuid primary key, role text not null default 'student');
+  -- Stubs for objects the Project Takeoff migrations reference (exist in production; shapes read from
+  -- information_schema on 2026-12-06). Only what v169-v171 need to apply.
+  create function public.is_staff() returns boolean language sql stable as $$ select exists (select 1 from public.profiles where id = auth.uid() and role in ('admin','instructor')) $$;
+  create function public.is_admin(uid uuid) returns boolean language sql stable as $$ select exists (select 1 from public.profiles where id = uid and role = 'admin') $$;
+  create table public.analytics_events (id bigserial primary key, anon_id text, profile_id uuid, event_name text not null, properties jsonb not null default '{}', created_at timestamptz not null default now());
+  create function public.resolve_analytics_identity(a text, p uuid) returns text language sql immutable as $$ select coalesce(p::text, a) $$;
+  create table public.leads (id uuid primary key default gen_random_uuid(), email text, pipeline_stage text not null default 'new', location_segment text, created_at timestamptz default now());
+  insert into public.leads (email) values ('lead@example.test');
   insert into public.profiles values ('${A}','student'),('${B}','student'),('${ADMIN}','admin');
   create table public.portal_lesson_progress (
     profile_id uuid not null references public.profiles(id) on delete cascade, lesson_id text not null,
@@ -26,16 +38,20 @@ await db.exec(`
   create policy "Users manage their own lesson progress" on public.portal_lesson_progress for all using (auth.uid() = profile_id) with check (auth.uid() = profile_id);
   create policy "Admins can view all lesson progress" on public.portal_lesson_progress for select using (exists (select 1 from profiles where profiles.id = auth.uid() and profiles.role = 'admin'));
   grant select on public.profiles to authenticated;
-  -- a pre-existing ordinary lesson row and a v168 knowledge-check row must survive v169 unchanged
+  -- a pre-existing ordinary lesson row and a v168 knowledge-check row must survive v172 unchanged
   insert into public.portal_lesson_progress (profile_id, lesson_id, completed) values ('${A}', 'weather-1', true);
 `);
 const read = (f) => fs.readFileSync(`${repo}/portal/${f}`, 'utf8');
 await db.exec(read('supabase-portal-schema-v168-systems-lab-attempts.sql'));
 await db.exec(`insert into public.systems_lab_attempts (profile_id, lab_id, lab_version, score, total, passed) values ('${A}','pitot-static','0.1.0',5,6,true)`);
-const v169 = read('supabase-portal-schema-v169-systems-lab-progress.sql');
-await db.exec(v169);
-let again = true; try { await db.exec(v169); } catch (e) { again = e.message; }
-ok('v169 applies cleanly and is re-runnable', again === true, again);
+// Project Takeoff Stage 1, already applied in production
+for (const f of ['supabase-portal-schema-v169-waitlist-submission-failure-log.sql', 'supabase-portal-schema-v170-flight-training-funnel-stats.sql', 'supabase-portal-schema-v171-geographic-qualification.sql']) await db.exec(read(f));
+const fnBefore = Number((await db.query(`select count(*) c from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows[0].c);
+const polBefore = (await db.query(`select tablename, policyname from pg_policies where schemaname = 'public' and tablename not in ('systems_lab_attempts','portal_lesson_progress') order by 1, 2`)).rows;
+const v172 = read('supabase-portal-schema-v172-systems-lab-progress.sql');
+await db.exec(v172);
+let again = true; try { await db.exec(v172); } catch (e) { again = e.message; }
+ok('v172 applies cleanly and is re-runnable', again === true, again);
 await db.exec(`grant select, insert, update, delete on public.portal_lesson_progress, public.systems_lab_attempts to authenticated;`);
 const old = await db.query(`select (select count(*) from portal_lesson_progress where lesson_id='weather-1' and step_index is null and completed) l, (select count(*) from systems_lab_attempts where attempt_type='knowledge_check' and item_id is null) a`);
 ok('existing lesson and attempt rows unchanged', Number(old.rows[0].l) === 1 && Number(old.rows[0].a) === 1);
@@ -96,9 +112,35 @@ ok('view marker upsert still works (no step columns)', !(await as(A, () => err(i
 const objs = await db.query(`select count(*) c from pg_trigger t join pg_class c on c.oid = t.tgrelid where c.relname in ('systems_lab_attempts','portal_lesson_progress') and not t.tgisinternal`);
 ok('no triggers on lab tables', Number(objs.rows[0].c) === 0);
 const fns = await db.query(`select count(*) c from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`);
-ok('no functions created in public', Number(fns.rows[0].c) === 0);
+ok('v172 creates no functions (public function count unchanged)', Number(fns.rows[0].c) === fnBefore, `${fns.rows[0].c} vs ${fnBefore}`);
+
+// --- more attempts, devices and versions
+const dx2 = P.scenarioAttemptRow(A, 'pitot-static', '0.2.0-draft', 'ps-dx-02', { score: 2, total: 2, passed: true, results: [] }, crypto.randomUUID());
+ok('a second attempt at the same scenario is a new row (multiple attempts kept)', !(await as(A, () => err(insert('systems_lab_attempts', dx2)))));
+const lv = P.learningLevels({ labId: 'pitot-static', lessonId: 'guided', scenarioIds: ['ps-dx-01', 'ps-dx-02'] }, {
+  lessonRows: (await as(A, () => db.query(`select * from portal_lesson_progress`))).rows,
+  attempts: (await as(A, () => db.query(`select * from systems_lab_attempts`))).rows });
+ok('levels from stored rows: 2 attempts at ps-dx-02 count once, interpreted after the pass', lv.application.attempted === 1 && lv.application.interpreted === 1 && lv.knowledge.attempts === 2 && lv.completion === true, lv);
+// cross-device: device 2 has no local copy; it reads the server row the first device wrote
+const server = (await as(A, () => db.query(`select * from portal_lesson_progress where lesson_id = 'lab-pitot-static/guided'`))).rows[0];
+const d2 = P.resumePoint(P.newerOf(null, server), { stepCount: 8, contentVersion: '0.2.0' });
+ok('cross-device resume: second device resumes from the server row', d2.stepIndex === 2 && d2.resumed && d2.completed, d2);
+const staleLocal = { ...server, step_index: 6, updated_at: new Date(Date.parse(server.updated_at) - 60000).toISOString() };
+ok('newer server row wins over an older local copy', P.newerOf(staleLocal, server) === server);
+const vNext = P.resumePoint(server, { stepCount: 8, contentVersion: '0.3.0' });
+ok('saved position from another content version restarts at step 0 but keeps completion', vNext.stepIndex === 0 && vNext.completed === true, vNext);
+
+// --- Project Takeoff objects unaffected by v172
+const polAfter = (await db.query(`select tablename, policyname from pg_policies where schemaname = 'public' and tablename not in ('systems_lab_attempts','portal_lesson_progress') order by 1, 2`)).rows;
+ok('policies on non-lab tables identical before and after v172', JSON.stringify(polAfter) === JSON.stringify(polBefore) && polAfter.some((r) => r.tablename === 'waitlist_submission_failures'), polAfter);
+const gq = await db.query(`select geographic_qualification g from public.leads`);
+ok('leads.geographic_qualification (v171) intact', gq.rows[0]?.g === 'unclassified');
+const stats = await as(ADMIN, () => db.query(`select public.get_flight_training_funnel_stats() s`));
+ok('get_flight_training_funnel_stats (v170) still runs for an admin', stats.rows[0].s.total_leads_all_time === 1, stats.rows[0].s);
+const denied = await as(A, () => err(db.query(`select public.get_flight_training_funnel_stats()`)));
+ok('...and still refuses a student', /Admin access required/.test(denied?.message || ''), denied?.message);
 
 const failed = results.filter((r) => !r.pass);
-fs.writeFileSync(process.argv[3] || 'v169-results.json', JSON.stringify({ engine: 'PGlite 0.3 (PostgreSQL 17, WASM), local only', results }, null, 2));
+fs.writeFileSync(process.argv[3] || 'v172-results.json', JSON.stringify({ engine: 'PGlite 0.3 (PostgreSQL 17, WASM), local only', results }, null, 2));
 console.log(JSON.stringify({ total: results.length, passed: results.length - failed.length, failed: failed.length }));
 process.exit(failed.length ? 1 : 0);

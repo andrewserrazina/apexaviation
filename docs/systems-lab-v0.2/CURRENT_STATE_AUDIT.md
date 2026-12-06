@@ -19,7 +19,7 @@ pg_policies only; no student rows were read) or by running the test suites.
 | Document | Claim | Reality | Action |
 |---|---|---|---|
 | STUDENT_PORTAL_AUDIT_2026-11 A5 | Lab not reachable from the portal | Fixed by #349 | Closed |
-| … A6 | Lab results not saved | Fixed by #358 (v168) | Closed; v0.2 extends with v169 (not applied) |
+| … A6 | Lab results not saved | Fixed by #358 (v168) | Closed; v0.2 extends with v172 (not applied) |
 | … A7 | Free vs paid | Owner decided free for members (2026-11-30, recorded in v168) | Closed; no entitlement change in v0.2 |
 | SYSTEMS_LAB_002_PLAN §8.1 | Operator's Manual needed | Read 2026-11-30; gate `operators_manual_verified = true` | Closed |
 | … §8.3 | Merge order #349 before #354 | Both merged | Closed |
@@ -33,8 +33,8 @@ pg_policies only; no student rows were read) or by running the test suites.
 |---|---|---|---|
 | F1 | Lab pages never loaded `analytics-events.js`, so every `apexTrack` call was a no-op; lab events were not in the allowlist | High (no product data) | Yes |
 | F2 | Engine lab had no WebGL fallback (blank canvas) and neither lab disposed GPU resources | Medium | Yes |
-| F3 | Guided lessons restart at step 1 on every visit | Medium | Yes (local now; server after v169) |
-| F4 | Database cannot store diagnostic attempts or lesson position | Medium | v169 prepared, NOT applied |
+| F3 | Guided lessons restart at step 1 on every visit | Medium | Yes (local now; server after v172) |
+| F4 | Database cannot store diagnostic attempts or lesson position | Medium | v172 prepared, NOT applied |
 | F5 | On phones the engine canvas was mostly empty and the lesson text sat below the fold | Medium | Yes (engine pinned, 34svh) |
 | F6 | Pitot sticky instrument stage covered the screen in phone landscape | Medium | Yes |
 | F7 | No shared hub; each lab was a separate page with its own gate code | Low | Yes (`/systems-lab/` hub, shared shell) |
@@ -63,5 +63,5 @@ pg_policies only; no student rows were read) or by running the test suites.
 
 ## 6. Prioritized backlog
 
-See IMPLEMENTATION_BACKLOG.md. Top items: (1) owner/instructor review of DRAFT content; (2) apply v169 with
+See IMPLEMENTATION_BACKLOG.md. Top items: (1) owner/instructor review of DRAFT content; (2) apply v172 with
 approval; (3) TCDS Rev 21; (4) physical-device test pass; (5) favicon size (site-wide).

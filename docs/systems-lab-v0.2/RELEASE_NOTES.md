@@ -20,7 +20,7 @@ Branches: apexaviation `claude/systems-lab-v0.2`, APOS `systems/v0.2-foundation`
 - Shared lab framework in `site/systems-lab/lib/` (shell, release gating, diagnose, progress, tracking, disposal).
 - Lab registry `content/labs.json`; DRAFT modes visible on preview hosts only.
 - Analytics actually sent from lab pages (they were silently dropped before); 9 deduplicated events.
-- Migration v169 prepared and tested locally; **not applied**.
+- Migration v172 prepared and tested locally; **not applied**.
 - APOS: pitot-static behaviour matrix test; O-360 source register and review checklist. No model or package change.
 
 ## Unchanged

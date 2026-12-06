@@ -36,4 +36,4 @@ Only scenarios the cycle model supports are simulated (directive: "only what the
 
 Each step has one `best`, zero or more `plausible` and the rest `incorrect` choices. Score = steps answered
 `best`; a scenario is "passed" (shown as Interpreted) only when every step is `best`. Attempts are stored with the
-scenario id and a client UUID for idempotent retries (needs v169).
+scenario id and a client UUID for idempotent retries (needs v172).

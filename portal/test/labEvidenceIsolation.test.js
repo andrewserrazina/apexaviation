@@ -30,16 +30,16 @@ const sqlFiles = [
 ]
 const functionFiles = walk(path.join(REPO, 'portal/supabase/functions'), ['.ts', '.sql'])
 
-const LAB_MIGRATIONS = ['supabase-portal-schema-v168-systems-lab-attempts.sql', 'supabase-portal-schema-v169-systems-lab-progress.sql']
+const LAB_MIGRATIONS = ['supabase-portal-schema-v168-systems-lab-attempts.sql', 'supabase-portal-schema-v172-systems-lab-progress.sql']
 
 describe('lab data never reaches readiness', () => {
-  it('only the v168 and v169 migrations mention Systems Lab tables in SQL', () => {
+  it('only the v168 and v172 migrations mention Systems Lab tables in SQL', () => {
     const hits = sqlFiles.filter((f) => LAB_MARKERS.test(read(f))).map((f) => path.basename(f)).sort()
     expect(hits).toEqual(LAB_MIGRATIONS)
   })
 
   it('no SQL that writes evidence or computes readiness references lab data', () => {
-    // v168/v169 are checked by their own test below (their comments explain they never write task_evidence).
+    // v168/v172 are checked by their own test below (their comments explain they never write task_evidence).
     const evidenceSql = sqlFiles.filter((f) => !LAB_MIGRATIONS.includes(path.basename(f)) && /task_evidence|compute_readiness_snapshot/.test(read(f)))
     expect(evidenceSql.length).toBeGreaterThan(5)
     for (const f of evidenceSql) expect(read(f), path.basename(f)).not.toMatch(LAB_MARKERS)

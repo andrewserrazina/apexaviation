@@ -11,7 +11,7 @@ modules/systems/o360_engine   ──export──▶ packages/o360-engine/0.1.1
                                           lib/  shared framework (v0.2)
                                           content/  registry + lesson/diagnose/component JSON
                                           index.html + hub.js, pitot-static.html + app.js, o360-engine.html + o360-app.js
-Supabase (existing project)               portal_lesson_progress, systems_lab_attempts (v168; v169 prepared)
+Supabase (existing project)               portal_lesson_progress, systems_lab_attempts (v168; v172 prepared)
 ```
 
 Generic behaviour (pitot-static physics, four-stroke cycle) lives in APOS and is aircraft-independent.

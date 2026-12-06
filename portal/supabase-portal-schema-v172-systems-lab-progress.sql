@@ -1,4 +1,8 @@
--- v169: Systems Lab v0.2 progress (docs/systems-lab-v0.2/PROGRESS_AND_MASTERY_DESIGN.md).
+-- v172: Systems Lab v0.2 progress (docs/systems-lab-v0.2/PROGRESS_AND_MASTERY_DESIGN.md).
+--
+-- Renumbered 2026-12-06: first prepared on branch claude/systems-lab-v0.2 as v169. Project Takeoff Stage 1
+-- (PR #361) then applied v169-v171 to production; production migration history ended at
+-- v171_geographic_qualification when checked read-only, so this is v172. SQL unchanged by the renumbering.
 --
 -- Two additions, both additive:
 --   1. portal_lesson_progress gains step_index and content_version so a guided lesson

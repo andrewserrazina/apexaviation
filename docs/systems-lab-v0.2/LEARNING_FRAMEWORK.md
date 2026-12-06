@@ -9,7 +9,7 @@ One framework for every lab, extending the v0.1 tabs rather than replacing them.
 | Explore | Free play with the model | Change state, select parts, move the crank / fly the airplane | Exposure (lab view row) |
 | Learn | Guided, ordered explanation | Step through 8 steps with objectives; resumes where left | Completion (lesson row, sticky) |
 | Check | Knowledge self-check | Answer 6–7 questions, see explanations | Knowledge (attempt row, `knowledge_check`) |
-| Diagnose | Interpret evidence | Read the setup and observations, choose the best explanation, read the debrief | Application (attempt row, `diagnostic_scenario`, needs v169) |
+| Diagnose | Interpret evidence | Read the setup and observations, choose the best explanation, read the debrief | Application (attempt row, `diagnostic_scenario`, needs v172) |
 
 Pitot-static also keeps its "Aircraft" tab (3-D aircraft tour). Old URL hashes (`#lab`, `#guided`, `#quiz`) still work.
 

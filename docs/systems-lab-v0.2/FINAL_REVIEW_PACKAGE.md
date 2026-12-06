@@ -20,7 +20,7 @@ Read in this order: CURRENT_STATE_AUDIT → RELEASE_NOTES → VALIDATION_REPORT 
 | 2 Student experience | Hub; consistent navy/gold styling; engine part panel; phone layouts fixed; WebGL fallback; keyboard, zoom, reduced motion |
 | 3 Learning framework | Explore / Learn / Check / Diagnose in both labs on shared, versioned schemas, extending v0.1 |
 | 4 Diagnostic scenarios | 6 pitot (5 simulated, 1 described), 4 engine (2 simulated, 2 described); all DRAFT |
-| 5 Progress and mastery | Resume, sticky completion, idempotent attempts, four levels; v169 prepared and tested locally, NOT applied; readiness untouched and guarded |
+| 5 Progress and mastery | Resume, sticky completion, idempotent attempts, four levels; v172 prepared and tested locally, NOT applied; readiness untouched and guarded |
 | 6 Unified hub | `/systems-lab/` shows real saved progress only; candidate lab unlinked in production; drafts preview-only |
 | 7 Analytics | Existing apexTrack; lab pages now actually send; 9 events, deduplicated, no per-frame events |
 | 8 Lab 003 plan | SYSTEMS_LAB_003_CARBURETION_PLAN.md (qualitative, no invented numbers) |
@@ -30,11 +30,11 @@ Read in this order: CURRENT_STATE_AUDIT → RELEASE_NOTES → VALIDATION_REPORT 
 ## 3. Decisions needed from the owner
 
 1. **Instructor review** of DRAFT Diagnose content (both labs) and engine component text — INSTRUCTOR_REVIEW_CHECKLIST.md.
-2. **Apply migration v169** (or not yet). Until applied, lesson position is per-device and scenario attempts are not saved.
+2. **Apply migration v172** (or not yet). Until applied, lesson position is per-device and scenario attempts are not saved.
 3. **TCDS E-286 Rev 21**: supply the PDF so it can be compared with Rev 20 (O-360 release gate).
 4. **ACS element codes**: FAA-S-ACS-6C PDF needed (automated download refused); task-level tags are in place.
 5. **Physical-device testing** on your phone(s) and a tablet, ideally on the preview deploy.
-6. **Merge order**: website PR first (safe before v169), then v169, then content promotion, then APOS PR.
+6. **Merge order**: website PR first (safe before v172), then v172, then content promotion, then APOS PR.
 7. Site-wide (outside this scope): the 1.99 MB favicon; an analytics consent policy.
 8. Start Lab 003 or not (and any paid MA-4-5 manual).
 
@@ -46,6 +46,6 @@ or approved package changed; no EP numbers used.
 
 ## 5. Evidence
 
-Tests: VALIDATION_REPORT.md. Screenshots: `screenshots/01…15`. Migration test: `test/systems-lab/db/v169.pglite.mjs`.
+Tests: VALIDATION_REPORT.md. Screenshots: `screenshots/01…15`. Migration test: `test/systems-lab/db/v172.pglite.mjs`.
 APOS review documents: `docs/reviews/O360_ENGINE_V0_2_SOURCE_REGISTER_AND_REVIEW_CHECKLIST.md`,
 `docs/reviews/PITOT_STATIC_V1_1_TECHNICAL_REVIEW.md` (unsigned).
