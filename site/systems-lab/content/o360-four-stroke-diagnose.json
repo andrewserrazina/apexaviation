@@ -1,0 +1,177 @@
+{
+  "schema": "apex.systems-lab-diagnose/1",
+  "lab": "o360-four-stroke",
+  "version": "0.2.0",
+  "status": "draft",
+  "package": "o360-engine/0.1.1",
+  "review": {
+    "status": "Draft for instructor review. Not yet reviewed; shown only on preview builds.",
+    "checklist": "docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_CHECKLIST.md section D"
+  },
+  "intro": "These exercises use the engine model to practise reading the four-stroke cycle. The model shows normal operation only: where a scenario describes a fault, the fault is described, not simulated, and the engine shows the normal state for comparison. No rpm, power or temperature is modelled.",
+  "scenarios": [
+    {
+      "id": "o3-dx-01",
+      "title": "Which stroke is cylinder 1 in?",
+      "objective": "Identify a stroke from the valve positions and the piston's direction, not from a label.",
+      "simulated": true,
+      "acs": ["PA.I.G"],
+      "configuration": "Lab model: Lycoming O-360-A4M educational cutaway, normal operation, simplified strokes view.",
+      "initial_conditions": "The crankshaft is stopped at 330 degrees. You are following cylinder 1.",
+      "setup": [ { "pause": true }, { "view": "cutaway" }, { "focus": 1 }, { "timing": "simplified" }, { "crank": 330 } ],
+      "observations": [
+        { "text": "Both valves of cylinder 1 are closed.", "check": { "metric": "cyl.1.intake_lift", "op": "~", "value": 0, "margin": 0 } },
+        { "text": "The piston is moving toward the cylinder head.", "check": { "metric": "cyl.1.moving_in", "eq": false } },
+        { "text": "The spark has not fired yet.", "check": { "metric": "cyl.1.burning", "eq": false } }
+      ],
+      "steps": [
+        {
+          "id": "stroke",
+          "prompt": "Which stroke is cylinder 1 in?",
+          "choices": [
+            { "id": "a", "text": "Compression", "verdict": "best", "feedback": "Valves closed and the piston moving toward the head: the mixture is being squeezed before the spark.", "check": { "metric": "cyl.1.phase", "eq": "compression" } },
+            { "id": "b", "text": "Power", "verdict": "incorrect", "feedback": "In the power stroke the valves are also closed, but the piston moves away from the head, pushed by the burning gas." },
+            { "id": "c", "text": "Exhaust", "verdict": "incorrect", "feedback": "The piston moves toward the head in the exhaust stroke too, but the exhaust valve is open." },
+            { "id": "d", "text": "Intake", "verdict": "incorrect", "feedback": "In the intake stroke the intake valve is open and the piston moves away from the head." }
+          ]
+        },
+        {
+          "id": "next",
+          "prompt": "What happens next in cylinder 1, shortly before top centre?",
+          "choices": [
+            { "id": "a", "text": "The spark plugs fire, 25 degrees before top centre", "verdict": "best", "feedback": "The O-360 type certificate gives ignition timing of 25 degrees before top centre, so the mixture is already burning when the piston starts the power stroke." },
+            { "id": "b", "text": "The exhaust valve opens", "verdict": "incorrect", "feedback": "The exhaust valve opens near the end of the power stroke, about one crankshaft turn later." },
+            { "id": "c", "text": "The spark fires exactly at top centre", "verdict": "plausible", "feedback": "That is the simplified picture, but the real timing is 25 degrees before top centre, because the mixture needs time to burn." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Compression and power both have closed valves; the piston's direction separates them. Compression and exhaust both move the piston toward the head; the exhaust valve separates them.",
+        "safety": "Understanding the cycle is the foundation for later lessons on ignition, carburetion and engine indications. It is not a troubleshooting procedure."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 7, Reciprocating Engines", "FAA TCDS E-286 Rev 20 (ignition timing 25 degrees BTC)"],
+      "limitations": ["Stroke boundaries are the simplified 180-degree teaching version.", "Valve timing in the model is representative, not Lycoming cam data."]
+    },
+    {
+      "id": "o3-dx-02",
+      "title": "Which cylinder fires next?",
+      "objective": "Relate crankshaft position to cylinder events using the firing order 1-3-2-4.",
+      "simulated": true,
+      "acs": ["PA.I.G"],
+      "configuration": "Lab model: O-360-A4M educational cutaway, all cylinders shown.",
+      "initial_conditions": "The crankshaft is stopped at 370 degrees, just after cylinder 1 fired.",
+      "setup": [ { "pause": true }, { "view": "cutaway" }, { "focus": "all" }, { "crank": 370 } ],
+      "observations": [
+        { "text": "Cylinder 1 has just started its power stroke.", "check": { "metric": "cyl.1.phase", "eq": "power" } },
+        { "text": "Cylinder 3 is in its compression stroke.", "check": { "metric": "cyl.3.phase", "eq": "compression" } },
+        { "text": "Cylinder 2 is starting its intake stroke and cylinder 4 is in its exhaust stroke.", "check": { "metric": "cyl.4.phase", "eq": "exhaust" } }
+      ],
+      "steps": [
+        {
+          "id": "next",
+          "prompt": "Which cylinder fires next?",
+          "choices": [
+            { "id": "a", "text": "Cylinder 3", "verdict": "best", "feedback": "The O-360's firing order is 1-3-2-4, and cylinder 3 is the one now compressing its charge." },
+            { "id": "b", "text": "Cylinder 2", "verdict": "plausible", "feedback": "Numerical order would say 2, but cylinders do not fire in number order. Cylinder 2 has only just begun its intake stroke." },
+            { "id": "c", "text": "Cylinder 4", "verdict": "incorrect", "feedback": "Cylinder 4 is pushing out exhaust; it fired one crankshaft turn ago and will not fire again until last in the sequence." }
+          ]
+        },
+        {
+          "id": "interval",
+          "prompt": "How far does the crankshaft turn between one firing and the next?",
+          "choices": [
+            { "id": "a", "text": "180 degrees", "verdict": "best", "feedback": "Four firings share a 720-degree cycle, one every 180 degrees, so a power stroke is always under way somewhere." },
+            { "id": "b", "text": "360 degrees", "verdict": "incorrect", "feedback": "That would give only two firings per cycle. Each cylinder fires once per 720 degrees, and there are four cylinders." },
+            { "id": "c", "text": "720 degrees", "verdict": "incorrect", "feedback": "720 degrees is the time between two firings of the same cylinder." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Find the cylinder that is compressing: it fires next. Then follow the firing order around.",
+        "safety": "Firing order matters to maintenance work such as ignition lead routing; it is a fact to understand, not something a pilot adjusts."
+      },
+      "sources": ["Lycoming Operator's Manual 60297-12, Section 2 (firing order 1-3-2-4)", "FAA-H-8083-25C (PHAK) ch. 7"],
+      "limitations": ["The 180-degree spacing is shown by the model's crank geometry, which an instructor still has to confirm (technical review §3 item 4)."]
+    },
+    {
+      "id": "o3-dx-03",
+      "title": "A valve open at the wrong time",
+      "objective": "Explain why each valve must be closed during the power stroke, using the correct sequence as the reference.",
+      "simulated": false,
+      "acs": ["PA.I.G"],
+      "configuration": "Described, not simulated: a sketch shows cylinder 1's intake valve open during its power stroke. The lab model shows the correct sequence for comparison.",
+      "initial_conditions": "The lab is stopped at 450 degrees with cylinder 1 halfway through its power stroke.",
+      "setup": [ { "pause": true }, { "view": "cutaway" }, { "focus": 1 }, { "timing": "valves" }, { "crank": 450 } ],
+      "observations": [
+        { "text": "In the lab model, both of cylinder 1's valves are closed at this point.", "check": { "metric": "cyl.1.exhaust_lift", "op": "~", "value": 0, "margin": 0 } },
+        { "text": "The sketch you are given shows the intake valve open at the same point." }
+      ],
+      "steps": [
+        {
+          "id": "effect",
+          "prompt": "If the intake valve really were open during the power stroke, what would happen?",
+          "choices": [
+            { "id": "a", "text": "Burning gas would escape into the induction system instead of pushing the piston, so that cylinder would make little or no power", "verdict": "best", "feedback": "The power stroke depends on a sealed cylinder. An open valve lets the pressure out instead of using it on the piston." },
+            { "id": "b", "text": "More power, because extra mixture could enter", "verdict": "incorrect", "feedback": "During the power stroke the cylinder pressure is far higher than in the intake, so gas flows out, not in." },
+            { "id": "c", "text": "Nothing noticeable, because the other cylinders make up for it", "verdict": "plausible", "feedback": "The other cylinders keep the engine turning, but the affected cylinder's contribution would be lost and the engine would run rough. That is not 'nothing'." }
+          ]
+        },
+        {
+          "id": "reference",
+          "prompt": "During which stroke are both valves closed in the simplified cycle?",
+          "choices": [
+            { "id": "a", "text": "Compression and power", "verdict": "best", "feedback": "Both strokes need a sealed cylinder: to squeeze the mixture, then to use the burning gas." },
+            { "id": "b", "text": "Intake and exhaust", "verdict": "incorrect", "feedback": "Those are exactly the strokes in which one valve is open." },
+            { "id": "c", "text": "Only the power stroke", "verdict": "incorrect", "feedback": "Compression needs closed valves too, or the mixture would be pushed back out." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Use the correct sequence as the reference: intake valve open for intake, both closed for compression and power, exhaust open for exhaust. Real engines add lead, lag and overlap around those boundaries.",
+        "safety": "Valve and timing faults are diagnosed by maintenance personnel. A pilot notices their effects, such as roughness, and follows the POH/AFM."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 7, Reciprocating Engines", "FAA-H-8083-32B (AMT Powerplant) ch. 1, valve timing"],
+      "limitations": ["Not simulated: the model cannot show a valve fault.", "No roughness, rpm or power change is modelled."]
+    },
+    {
+      "id": "o3-dx-04",
+      "title": "A cylinder that will not hold compression",
+      "objective": "Connect a leaking valve to lost compression and reduced power, and recognise what would confirm it.",
+      "simulated": false,
+      "acs": ["PA.I.G"],
+      "configuration": "Described, not simulated: cylinder 2's exhaust valve does not seat fully. The lab model shows normal compression for comparison.",
+      "initial_conditions": "The lab is stopped at crankshaft 560 degrees, with cylinder 2 early in its compression stroke.",
+      "setup": [ { "pause": true }, { "view": "cutaway" }, { "focus": 2 }, { "timing": "simplified" }, { "crank": 560 } ],
+      "observations": [
+        { "text": "In the normal model, cylinder 2 is in its compression stroke.", "check": { "metric": "cyl.2.phase", "eq": "compression" } },
+        { "text": "Described: in the faulty cylinder, some of the charge leaks past the exhaust valve as the piston rises." }
+      ],
+      "steps": [
+        {
+          "id": "effect",
+          "prompt": "What is the most likely effect on that cylinder?",
+          "choices": [
+            { "id": "a", "text": "Lower compression, so a weaker power stroke from that cylinder", "verdict": "best", "feedback": "Charge that leaks out is not compressed or burned in the cylinder, so less pressure is available to push the piston." },
+            { "id": "b", "text": "Higher compression", "verdict": "incorrect", "feedback": "A leak can only reduce the pressure the cylinder builds." },
+            { "id": "c", "text": "No effect, because both spark plugs still fire", "verdict": "incorrect", "feedback": "Dual ignition makes the spark more reliable; it cannot replace a charge that has leaked away." }
+          ]
+        },
+        {
+          "id": "confirm",
+          "prompt": "What would confirm a leak like this?",
+          "choices": [
+            { "id": "a", "text": "A compression test by a qualified maintenance technician", "verdict": "best", "feedback": "Compression testing, such as the differential pressure test described in the AMT Powerplant handbook, measures how well each cylinder seals." },
+            { "id": "b", "text": "Watching the cylinder in this lab", "verdict": "incorrect", "feedback": "The lab shows a normal engine only. It cannot diagnose a real engine." },
+            { "id": "c", "text": "Roughness during the engine run-up", "verdict": "plausible", "feedback": "Roughness is a reason to suspect a problem, but many faults cause roughness. It points to a check; it does not confirm the cause." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Several faults reduce a cylinder's power, including ignition and induction problems. A compression test isolates the sealing of the cylinder from those causes.",
+        "safety": "If an engine runs rough, follow the POH/AFM and have it inspected; do not fly to diagnose it."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 7", "FAA-H-8083-32B (AMT Powerplant) ch. 1, compression testing"],
+      "limitations": ["Not simulated: no leak, pressure, rpm or power change is modelled."]
+    }
+  ]
+}

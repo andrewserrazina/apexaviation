@@ -70,5 +70,5 @@ test('no claim that the engine is installed in AIR-001 or the Apex fleet', () =>
 test('login sends members back to this lab, and the page uses the same gate', () => {
   const login = read('../../site/portal-login.html');
   assert.match(login, /safeDest === 'systems-lab-o360-engine'[\s\S]{0,80}return 'systems-lab\/o360-engine'/);
-  assert.match(read('../../site/systems-lab/o360-app.js'), /portal-login\.html\?dest=systems-lab-o360-engine/);
+  assert.match(read('../../site/systems-lab/o360-app.js'), /requireSession\('systems-lab-o360-engine'\)/);
 });

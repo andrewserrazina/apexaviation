@@ -1,5 +1,9 @@
 # Systems Lab (v0.1): Pitot-Static
 
+> **v0.2 (branch `claude/systems-lab-v0.2`, not merged):** the portal link now opens the hub at `/systems-lab/`,
+> and both labs share the framework in `site/systems-lab/lib/`. Current architecture, status and review items:
+> `docs/systems-lab-v0.2/` (start with FINAL_REVIEW_PACKAGE.md). Sections below describe v0.1.
+
 An interactive PA-28-140 pitot-static lab for Apex Advantage members. The page is
 `site/systems-lab/pitot-static.html`, served at `/systems-lab/pitot-static`. It is linked from the
 **Learn** section of `site/portal.html`.

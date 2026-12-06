@@ -43,6 +43,8 @@ const crankOf = (page) => page.$eval('#crank-out', e => parseInt(e.textContent, 
 const browser = await chromium.launch({ executablePath: chromeExe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 for (const [dev, opts] of Object.entries(DEVICES)) {
   const ctx = await browser.newContext(opts);
+  // v0.2 lab pages load analytics-events.js: keep test runs out of the production analytics_events table.
+  await ctx.route('**/analytics-events.js*', r => r.fulfill({ contentType: 'text/javascript', body: 'window.apexTrack = function () {};' }));
   const page = await ctx.newPage();
   const errs = [];
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -113,17 +115,20 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
 
   // guided lesson
   await page.click('#t-guided');
+  await page.waitForSelector('.guide__title:not(:empty)');
   if (opts.isMobile) {
-    // One column: the lesson text must start right under the engine, not below the whole control column.
-    const gap = await page.evaluate(() => document.getElementById('g-title').getBoundingClientRect().top - document.getElementById('engine-canvas').getBoundingClientRect().bottom);
-    check(dev, 'guided lesson starts right under the engine on phones', gap >= 0 && gap < 220, { gap });
+    // v0.2: the engine stays pinned under the tabs while the lesson scrolls beneath it.
+    check(dev, 'engine stage is pinned on the guided tab (phones)', await page.$eval('.o360-stage', (e) => getComputedStyle(e).position === 'sticky'));
     check(dev, 'control column hidden on the guided tab (phones)', await page.$eval('.o360-side', (e) => getComputedStyle(e).display === 'none'));
-    const canvas = await page.locator('#engine-canvas').boundingBox();
-    check(dev, 'phone canvas is 4:3, not a tall empty band', Math.abs(canvas.width / canvas.height - 4 / 3) < 0.05, canvas);
+    await page.$eval('.guide__title', (e) => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    await page.waitForTimeout(150);
+    const geo = await page.evaluate(() => ({ vt: document.querySelector('.o360-viewer').getBoundingClientRect().top, vb: document.querySelector('.o360-viewer').getBoundingClientRect().bottom,
+      tt: document.querySelector('.guide__title').getBoundingClientRect().top, tb: document.querySelector('.guide__title').getBoundingClientRect().bottom, h: innerHeight }));
+    check(dev, 'engine stays on screen above the lesson step while reading it (phones)', geo.vt >= 0 && geo.vb <= geo.tt + 1 && geo.tb <= geo.h + 1, geo);
   }
-  const g0 = await page.textContent('#g-count');
-  await page.click('#g-next');
-  const g1 = await page.textContent('#g-count');
+  const g0 = await page.getAttribute('.guide__progress', 'aria-valuenow');
+  await page.click('.guide__nav .lab-btn--primary');
+  const g1 = await page.getAttribute('.guide__progress', 'aria-valuenow');
   check(dev, 'guided lesson advances', g0 !== g1, { g0, g1 });
   await shot('05_guided');
 

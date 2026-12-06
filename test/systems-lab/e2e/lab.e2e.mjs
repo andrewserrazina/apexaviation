@@ -50,6 +50,8 @@ const DEVICES = {
 const browser = await chromium.launch({ executablePath: chromeExe });
 for (const [dev, opts] of Object.entries(DEVICES)) {
   const ctx = await browser.newContext(opts);
+  // v0.2 lab pages load analytics-events.js: keep test runs out of the production analytics_events table.
+  await ctx.route('**/analytics-events.js*', r => r.fulfill({ contentType: 'text/javascript', body: 'window.apexTrack = function () {};' }));
   if (REMOTE) await ctx.route('**/portal-supabase.js*', r => r.fulfill({ contentType: 'text/javascript', body: SESSION_STUB }));
   const page = await ctx.newPage();
   const errs = [];
@@ -78,7 +80,7 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   check(dev, '"Find the pitot mast" selects PITOT_MAST_L', await page.evaluate(() => APEX_LAB.viewer().selected()) === 'PITOT_MAST_L');
   check(dev, 'info card shows the lesson note', /left wing/i.test(await page.textContent('#info-desc')));
   await page.evaluate(() => APEX_LAB.viewer().select(null));
-  await page.evaluate(() => document.getElementById('viewer-canvas').scrollIntoView({ block: 'center' }));
+  await page.evaluate(() => document.getElementById('viewer-canvas').scrollIntoView({ block: 'center', behavior: 'instant' }));
   const p = await page.evaluate(() => APEX_LAB.viewer().screenPos('FUSELAGE'));
   if (opts.hasTouch) await page.touchscreen.tap(p.x, p.y); else await page.mouse.click(p.x, p.y);
   await page.waitForTimeout(300);
@@ -89,9 +91,10 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   // keyboard tabs
   await page.focus('#t-aircraft');
   await page.keyboard.press('ArrowRight');
-  check(dev, 'ArrowRight moves to the Lab tab', await page.getAttribute('#t-lab', 'aria-selected') === 'true');
+  check(dev, 'ArrowRight moves to the Explore tab', await page.getAttribute('#t-lab', 'aria-selected') === 'true');
   await page.keyboard.press('End');
-  check(dev, 'End moves to the Knowledge check tab', await page.getAttribute('#t-check', 'aria-selected') === 'true');
+  // v0.2: on 127.0.0.1 (a preview host) the last visible tab is the draft Diagnose tab.
+  check(dev, 'End moves to the last visible tab (Diagnose on preview hosts)', await page.getAttribute('#t-diagnose', 'aria-selected') === 'true');
   await page.keyboard.press('Home');
   await page.click('#t-lab');
 
