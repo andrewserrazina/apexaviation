@@ -2,6 +2,9 @@
 
 **Status: STOPPED AT THE OWNER REVIEW GATE.** Nothing is merged, deployed, migrated or approved.
 
+**Updated 2026-12-06:** see FINAL_INTEGRATION_REVIEW.md for the integration with production (Project Takeoff),
+the migration renumbered to v172, the portal-failure reconciliation and the current GO / NO-GO.
+
 ## 1. What to review
 
 | Repository | Branch | Base | Tested head | Draft PR |
@@ -35,7 +38,7 @@ Read in this order: CURRENT_STATE_AUDIT → RELEASE_NOTES → VALIDATION_REPORT 
 4. **ACS element codes**: FAA-S-ACS-6C PDF needed (automated download refused); task-level tags are in place.
 5. **Physical-device testing** on your phone(s) and a tablet, ideally on the preview deploy.
 6. **Merge order**: website PR first (safe before v172), then v172, then content promotion, then APOS PR.
-7. Site-wide (outside this scope): the 1.99 MB favicon; an analytics consent policy.
+7. Site-wide (outside this scope): an analytics consent policy. (The 2 MB icon was lab-only and is fixed.)
 8. Start Lab 003 or not (and any paid MA-4-5 manual).
 
 ## 4. Boundaries kept

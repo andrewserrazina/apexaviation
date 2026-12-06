@@ -1,5 +1,8 @@
 # Systems Lab v0.2: validation report
 
+**Superseded for release purposes by FINAL_INTEGRATION_REVIEW.md §4 and §12 (2026-12-06):** the portal failures
+below are a CRLF-checkout artefact (all pass on LF checkouts) and the lab pages no longer load the 2 MB icon.
+
 Date 2026-12-05. **Device coverage is emulated only:** Chromium 1255 with Playwright device emulation on
 Windows. No physical phone or tablet, and no Safari/WebKit engine, was used. Results do not substitute for the
 physical-device pass (backlog O6).

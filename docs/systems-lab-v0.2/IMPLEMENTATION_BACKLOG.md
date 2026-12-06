@@ -40,7 +40,7 @@ Status key: DONE (on branch, tested) · OWNER (needs an owner or instructor deci
 
 | ID | Item | Size |
 |---|---|---|
-| E1 | Shrink `/apexfacivon.png` (1.99 MB favicon on every page) | S (site-wide; separate PR) |
+| E1 | `/apexfacivon.png` (2.0 MB) was the tab icon of the three lab pages only (not site-wide) | DONE 2026-12-06: lab pages use `/favicon.svg`; see FINAL_INTEGRATION_REVIEW.md §10 |
 | E2 | Hub: show local-only lesson progress before v172 is applied | S |
 | E3 | Alternate static source in APOS model (only if the reference aircraft is confirmed to have one) | M |
 | E4 | WebKit/Safari engine in e2e (Playwright WebKit not installed locally) | S |

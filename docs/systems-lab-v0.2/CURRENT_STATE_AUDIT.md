@@ -40,7 +40,7 @@ pg_policies only; no student rows were read) or by running the test suites.
 | F7 | No shared hub; each lab was a separate page with its own gate code | Low | Yes (`/systems-lab/` hub, shared shell) |
 | F8 | No Diagnose mode or scenario schema | Feature gap | Yes (DRAFT content) |
 | F9 | Alternate static source and combined pitot + static icing not modelled | Model limit | No: documented; ps-dx-06 is described, not simulated |
-| F10 | Site favicon `/apexfacivon.png` is 1.99 MB and loads on every page (largest asset on every lab page) | Medium (site-wide performance) | No: outside scope, logged in backlog |
+| F10 | Site favicon `/apexfacivon.png` is 1.99 MB and loads on every page (largest asset on every lab page) | Medium (site-wide performance) | Corrected 2026-12-06: lab pages only; fixed (backlog E1) |
 | F11 | No consent mechanism found for analytics in site code | Governance | No: owner item (applies site-wide) |
 
 ## 4. Overlap with other active branches

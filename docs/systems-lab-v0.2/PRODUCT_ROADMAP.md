@@ -28,5 +28,5 @@ confirmation and the matching POH/AFM.
 
 ## Platform work alongside
 
-Physical-device test pass; WebKit in e2e; favicon size; server-side resume after v172; recordings for marketing
+Physical-device test pass; WebKit in e2e; server-side resume after v172; recordings for marketing
 only after release approval.
