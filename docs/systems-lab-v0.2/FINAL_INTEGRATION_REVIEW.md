@@ -24,7 +24,7 @@ Other release candidates reviewed:
 
 | Repository | Branch | Tested commit | What it is |
 |---|---|---|---|
-| apexaviation | `claude/systems-lab-v0.2` | **RC_WEB** | v0.2 + merge of main 39b6282 (12befd2) + v172 renumbering (4adf9fc) + narrow fixes (this pass) |
+| apexaviation | `claude/systems-lab-v0.2` | **d929626** (code) | v0.2 + merge of main 39b6282 (12befd2) + v172 renumbering (4adf9fc) + narrow fixes (this pass) |
 | APOS | `systems/v0.2-foundation` | **1792325** | Unchanged; base = current APOS main |
 
 Integration method: an ordinary merge commit of `origin/main` into the branch (no rebase, no force-push, history kept).
@@ -32,8 +32,8 @@ Overlap with Stage 1: one file, `site/analytics-events.js` (both event-list addi
 parses). GitHub now reports #362 as mergeable (`clean`); the earlier "not mergeable" state was GitHub's view before
 main settled, and the trial merge had no conflicts.
 
-Stage 2 (#360) was **not** merged into the branch. It was simulated in a throwaway worktree (RC_WEB + #360,
-commit 441279c, not pushed): clean merge, no conflicts; results in §12. Stage 2's own files overlapping Systems
+Stage 2 (#360) was **not** merged into the branch. It was simulated in a throwaway worktree (d929626 + #360,
+commit 129e663, not pushed): clean merge, no conflicts; results in §12. Stage 2's own files overlapping Systems
 Lab: `site/analytics-events.js`, `site/portal.html` (portal menu link), both auto-merged.
 
 Narrow fixes in this pass (each a demonstrated issue, not a redesign):
@@ -78,8 +78,8 @@ failed `toContain`. Two of the files fail to load at all, which is why test tota
 |---|---|---|---|
 | 1. Original Systems Lab baseline | e01a337 | 1373 pass / 5 fail (6 files) | **1495 / 1495 pass** |
 | 2. Current production main | 39b6282 | 1389 pass / 5 fail (same 6 files) | **1511 / 1511 pass** |
-| 3. Integrated release candidate | RC_WEB_TESTED | 1390 pass / 5 fail (same 6 files) | **1512 / 1512 pass** |
-| 4. Simulated Stage 2 integration | 441279c (local) | 1417 pass / 5 fail (same 6 files) | **1539 / 1539 pass** |
+| 3. Integrated release candidate | d929626 | 1390 pass / 5 fail (same 6 files; measured at 4adf9fc) | **1512 / 1512 pass** |
+| 4. Simulated Stage 2 integration | 129e663 (local) | 1417 pass / 5 fail (same 6 files; measured on 4adf9fc + #360) | **1539 / 1539 pass** |
 
 Same dependencies in all four (portal `package-lock.json` identical across e01a337, main, RC and #360). Affected
 files and disposition, all **environment (line endings)**: `abandonedCheckoutRecovery`, `dpeProviderErrorHandling`
@@ -103,7 +103,7 @@ Recommendation (separate from this release): make those six tests normalise `\r\
 No finding about Rev 21 is claimed. The model and all engine facts still cite Rev 20 (APOS source register).
 **Owner to supply:** the PDF of FAA TCDS **E-286 Revision 21** (Lycoming O-360 series; the directive gives the
 date as 30 April 2013), ideally downloaded from DRS so currency can be confirmed (a DRS page screenshot showing it
-is the current revision is enough for that). Comparison then covers: O-360-A4M row and Notees for rated power/rpm,
+is the current revision is enough for that). Comparison then covers: O-360-A4M row and Notes for rated power/rpm,
 bore/stroke/displacement, compression ratio 8.5:1, timing 25° BTC, Slick 4051/4050 magnetos, MA-4-5 carburetor,
 dry weight 261 lb, rotation and numbering notes. If nothing affecting the model changed, the result is documented
 and no approved asset is regenerated.
@@ -232,7 +232,41 @@ Rollback: unchanged (DEPLOYMENT_AND_ROLLBACK_PLAN.md).
 
 ## 12. Validation results (exact commits)
 
-RC_RESULTS
+Website code candidate **d929626** (branch head adds documentation commits only). APOS **1792325**.
+Stage 2 simulation **129e663** = d929626 + #360 head c7079c9 (local, not pushed). All browser runs: Chromium 1255,
+Playwright device emulation, Windows, local server; **not physical devices, not Safari/WebKit**.
+
+| Suite | Commit | Result |
+|---|---|---|
+| Lab unit tests incl. browser/APOS parity fixtures, release gating, analytics dedupe, third-party-tag guard (`node --test test/systems-lab/`) | d929626 | **67/67** |
+| e2e Pitot-Static (desktop, iPhone, small Android) | d929626 | **67/67** |
+| e2e Inside the Engine | d929626 | **54/54** |
+| e2e v0.2: hub on 7 viewports, production-host gating, Diagnose, resume, analytics rows/events, no-WebGL, reduced motion, 200 % zoom, keyboard, tap targets, perf/heap | d929626 | **146/146** |
+| Isolated migration v172 (PGlite, production order v168→v171→v172) | d929626 | **32/32** |
+| Portal vitest, LF checkout (incl. readiness isolation guard `labEvidenceIsolation`) | d929626 | **1512/1512** |
+| Portal vitest, LF checkout, Stage 2 simulation | 129e663 | **1539/1539** |
+| Portal vitest, LF checkout, production main / original base | 39b6282 / e01a337 | 1511/1511 / 1495/1495 |
+| Portal production build (`vite build`) | d929626 | Success |
+| Portal lint (`oxlint`) | d929626 vs 39b6282 | Exit 0; 17 warnings, identical to main (none new) |
+| APOS full regression (`unittest discover`, 2026-12-06) | 1792325 | **459/459** (520 s) |
+| Site build | — | None: `site/` is static (Cloudflare Pages serves it as-is); preview deploy of 11e2db6 succeeded on both Pages projects |
+
+Release gating verified (v0.2 e2e, production-host emulation via a non-preview hostname with a stubbed signed-in
+client): only the released pitot lab is linked; the engine lab is listed as in review and not linked; Diagnose is
+hidden in both labs; `#diagnose` in the URL falls back to Explore; draft JSON is never fetched by the page.
+Direct-URL reachability of files is covered in §13 B5. Authentication and entitlement: labs require a signed-in
+member and no purchase (unchanged since v0.1; e2e uses a stubbed session; no entitlement code touched). Analytics:
+9 events, each once per key per page load, carrying `profile_id`; no per-frame events; no third-party forwarding
+on lab pages. Readiness scoring: untouched; guarded by the portal test above and the PGlite "no functions/triggers"
+checks.
+
+Cold-load performance (emulated desktop, local server) after the icon fix: hub 465 ms / 351 KB (was 2254 KB);
+pitot 746 ms / 2728 KB (was 4631 KB; largest now the aircraft model 1456 KB); engine 957 ms / 1117 KB (was 3020 KB).
+JS heap after 4 pitot↔engine round trips: 5.1, 5.1, 5.2, 5.2 MB (no growth).
+
+**Not tested:** physical devices; Safari/WebKit; screen readers (VoiceOver/TalkBack); real network conditions;
+v172 on a real Supabase instance (only PGlite); a signed-in run against production data with v172; the TCDS and
+ACS comparisons (documents unavailable).
 
 ## 13. Remaining release blockers
 
