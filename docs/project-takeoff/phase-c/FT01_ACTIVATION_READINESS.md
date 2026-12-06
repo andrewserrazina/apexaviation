@@ -676,12 +676,12 @@ unaffected by this pass, which touched no HTML file.
   to still carry the Phase C.1 metadata fix intact.
 
 **Exact tested commit hashes:**
-- This remediation's commit (on `claude/content-quality-organic-growth`): recorded at commit time
-  in §A10 below, once committed.
+- This remediation's commit, pushed to `claude/content-quality-organic-growth`: `5eee18d`.
 - `origin/main` tip at time of this validation: `39b628251576f6387eae914485f88c318c7e5044` (unchanged
   since the Stage 1 merge — re-fetched fresh in this pass, not assumed).
 - Merge-base between the two: `c76bcfcfd8ea1d55bd812d59a4154fae697f30ce`.
-- Resulting merged tree (no conflicts): `662c11b8af13ec0fed11c71ed5aac745a96a8f50`.
+- Resulting merged tree (no conflicts, computed before this commit landed; `pricing.html`'s fix
+  confirmed present in it): `662c11b8af13ec0fed11c71ed5aac745a96a8f50`.
 
 ## A10. Commit record
 
