@@ -281,3 +281,39 @@ Once Stage 1 (PR #361) merges into `main`:
 - **This analysis does not merge, rebase published history destructively, or force-push either
   branch.** PR #360 and PR #361 both remain open, draft, and unmerged. Both require consolidated
   owner review and explicit deployment authorization before either is merged or deployed, per §9.
+
+### 8.7 Stage 2 revalidation — performed after Stage 1's actual deployment (2026-12-06)
+
+Stage 1 (PR #361) was merged into `main` as commit `39b628251576f6387eae914485f88c318c7e5044`
+(a real two-parent merge commit, not a fast-forward, squash, or rebase) and deployed to production
+at `2026-12-06T01:38:31Z`, per the Stage 1 Production Deployment Directive v1.0. This is the
+read-only Stage 2 revalidation that directive's §12 authorized.
+
+**§8.5's prediction confirmed, with one nuance:** the merge was a real merge commit rather than a
+fast-forward, so `git merge-base origin/main origin/claude/content-quality-organic-growth` now
+resolves to `c76bcfc` (Project Takeoff's original tip) rather than the new `main` tip — the one new
+pricing-fix commit and the merge commit itself are not literally ancestors of this branch. This
+does not affect PR #360's own "Files changed" view (a three-dot diff from that same merge-base, so
+it still shows only this branch's own commits) or its mergeability — **re-confirmed directly, not
+assumed**: `gh api .../pulls/360` reports `mergeable: true, mergeable_state: "clean"` against the
+live current `main`, and this session additionally ran the actual merge locally (a real merge of
+`origin/claude/content-quality-organic-growth` into the real, current post-Stage-1 `origin/main`,
+never pushed, deleted immediately after) — **zero conflicts**, confirmed by `git status` and a
+search for conflict markers, with `site/pricing.html` resolving to the correct `$185/hr + $70/hr` /
+`$255/hr combined` text exactly as predicted.
+
+**Stage 1 functionality preserved:** `npx vitest run` against this real merged state —
+**1,538/1,538 passing, 52 files**, identical to Stage 2's own standalone result. `npm run build`
+completed cleanly.
+
+**Pricing consistency:** confirmed correct in the merged result (above).
+
+**New integration risks: none identified.** A search of `portal/src` and `portal/supabase` for
+`geographic_qualification`, `get_flight_training_funnel_stats`, and `waitlist_submission_failures`
+finds only the original Project-Takeoff-authored references this branch already inherited as
+shared ancestry — Content Quality & Organic Growth never duplicated, shadowed, or independently
+reimplemented any of Stage 1's new objects.
+
+**Not performed, consistent with §12's read-only scope:** no merge, no deploy, no modification of
+PR #360's actual content. The one documentation update in this section is itself the "updated
+Stage 2 review report" §12 authorizes preparing.
