@@ -892,8 +892,7 @@ confirms valid syntax after all edits.
 **Exact tested commit hashes:**
 - `origin/main` tip, re-fetched fresh in this pass: `39b628251576f6387eae914485f88c318c7e5044`
   (unchanged since Stage 1).
-- This acceptance-check pass's commit, pushed to `claude/content-quality-organic-growth`: recorded
-  immediately below once committed.
+- This acceptance-check pass's commit, pushed to `claude/content-quality-organic-growth`: `971f455`.
 
 ## B7. Updated FT01 GO / NO-GO recommendation and freeze
 
