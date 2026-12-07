@@ -323,4 +323,146 @@ conversation, not committed into the repository itself.
 
 ---
 
+# Final Deployment Preflight
+
+**Date:** 2026-12-07
+**Prepared per:** "Accept PR #363 as implementation-complete. Freeze the current release candidate
+at 182f5d2." **This section is a preflight only. PR #363 has not been merged. Nothing below was
+executed as a production action — merge is explicitly conditioned on separate owner authorization,
+not granted by the directive that requested this preflight.**
+
+## P1. Release candidate frozen
+
+**Commit `182f5d2ac0af4d1ade2a89ce335d8a1489aacc4c`** on `claude/systems-lab-marketing-page` is the
+frozen release candidate. No further commits will be added to this branch unless the owner asks for
+another change — this preflight makes no code change of its own beyond the maintenance-requirement
+comment in §P7 below, added and tested before this section was written.
+
+## P2. Current production main and exact PR head
+
+- `origin/main`: **`5a31c84ee26426f62de48714beb46a540164e8d2`** — re-fetched fresh in this pass, the
+  same commit that merged PR #360 (Stage 2); unchanged since.
+- PR #363 head: **`182f5d2ac0af4d1ade2a89ce335d8a1489aacc4c`** — confirmed via the GitHub API
+  directly, matching the frozen candidate exactly.
+- PR #363 base SHA (`5a31c84...`) matches current `main` exactly — **no drift, the PR is based on
+  the actual current production tip, not a stale one.**
+
+## P3. CI and mergeability
+
+Checked directly against the frozen head commit, not inferred from an earlier run:
+
+| Check | Result |
+|---|---|
+| `lint-test-build` | success |
+| `Cloudflare Pages: apexaviation` | success |
+| `Cloudflare Pages: apexadvantage` | success |
+| `Workers Builds: apexaviationgroup` | success |
+| `Supabase Preview` | skipped (expected in PR context — this check only runs, and only fails, on a direct push to `main`, per every prior observation in this project) |
+
+`mergeable: true`, `mergeable_state: "clean"` (GitHub API, checked fresh).
+
+## P4. Incremental change scope
+
+`git diff origin/main...182f5d2` — **8 files changed, 837 insertions(+), 2 deletions(-):**
+
+```
+docs/systems-lab-marketing/SYSTEMS_LAB_LANDING_PAGE_ASSESSMENT.md  (new, this document)
+site/apex-advantage-systems-lab.html                                (new page)
+site/apex-advantage.html                                            (+8, internal links)
+site/blog-pitot-static-system-failures-airspeed-indicator.html       (+1/-1, CTA text)
+site/images/systems-lab-pitot-static-screenshot.jpg                  (new image)
+site/instrument-rating-training.html                                 (+2, one line)
+site/private-pilot-training.html                                     (+2/-1, one line)
+site/sitemap.xml                                                     (+6, one entry)
+```
+
+Every file is static site content or documentation. **Confirmed by direct search, not assumed: zero
+files matching any database migration, schema, Supabase function, portal application code,
+pricing, entitlement, or billing path appear anywhere in this diff.**
+
+## P5. Cloudflare deployment and rollback reference
+
+Current production Cloudflare Pages deployments (both built from `main` @ `5a31c84`, confirmed via
+the same check-run that would build PR #363's own preview):
+- `apexaviation` project: deployment `c7346def-d492-48e8-ad65-6a4d620f5ccb`.
+- `apexadvantage` project: deployment `f1296e88-515b-448f-bc53-94383f98dd60`.
+
+**These are the rollback reference.** Because this change set is purely additive static content (no
+migration, no Edge Function redeploy, no entitlement change), rollback — if ever needed — is
+trivial and has zero data-integrity implications: either revert the merge commit and let CI
+redeploy automatically, or roll back to the above deployment IDs directly in the Cloudflare
+dashboard. No database state depends on this change in either direction.
+
+## P6. Live Pitot-Static destination — confirmed available now, before merge
+
+Fetched directly from production: `https://apexaviationtx.com/systems-lab/pitot-static` →
+**HTTP 200**, page title confirmed (`Pitot-Static System · Systems Lab | Apex Advantage`). The
+primary CTA this new page points every visitor toward is live and working right now, independent of
+whether or when PR #363 itself merges.
+
+## P7. Standing requirement: keep release-status copy current
+
+**Recorded here, not as a page edit** — adding an in-page comment was considered, but would have
+moved the page's own content past the exact frozen commit (`182f5d2`) the owner specified, so it was
+deliberately left out of the frozen candidate rather than silently extending it. The requirement
+itself: **whenever a new Systems Lab module or learning mode (Explore/Learn/Check/Diagnose) is
+actually promoted to production, the Lab Collection section's status badges, descriptions, and
+CTAs — and the framework-section footnote, and the FAQ answers/structured data — must all be
+updated in the same change that promotes it**, verified against the real deployed state (and the
+release registry, once PR #362 ships one), not assumed, the same way this page's original claims
+were verified rather than assumed. This requirement should be applied as part of whatever future
+change actually performs a promotion — at that point, adding it as an in-page comment too (not just
+here) is reasonable and no longer conflicts with any frozen candidate.
+
+## P8. Post-deployment verification procedure — PREPARED, NOT YET EXECUTED
+
+This is the exact procedure to run once the owner gives separate authorization to merge. **Nothing
+in this section has been run.** No synthetic production registration or advertising conversion will
+be created as part of it without separate authorization, per the directive.
+
+1. **Public landing page availability:** fetch `https://apexaviationtx.com/apex-advantage-systems-lab`
+   directly, confirm HTTP 200 and that the served HTML matches what was committed (not a stale
+   cache).
+2. **Desktop and mobile rendering:** load the live URL in Playwright at the same three viewports
+   used throughout this review (1440×900, 390×844, 768×1024) and screenshot each — emulation, same
+   caveat as every prior screenshot in this engagement.
+3. **Internal navigation and links:** click through (or programmatically verify `href`s of) every
+   link added or changed in §P4 — the new page's own nav/footer, the `apex-advantage.html` feature
+   tile/nav/footer entries, the blog CTA, and the one-line mentions on the two training pages —
+   confirm each resolves to a real, live page.
+4. **Registration/sign-in routing:** confirm the primary CTA's live `href`
+   (`portal-login.html?view=signup&dest=systems-lab-pitot-static`) actually reaches the real sign-in/
+   registration flow and that a successful sign-in returns to the Pitot-Static lab, per that page's
+   existing `dest=` handling (read, not re-tested with a real account in this preflight).
+5. **UTM forwarding:** load the live page with `?utm_source=...` present and confirm (via DOM
+   inspection, not a real submitted lead) that the forwarded query string appears on both
+   `data-apx-cta` and `data-apx-utm-link` hrefs, matching the local verification already performed
+   in the Acceptance Addendum.
+6. **Analytics initialization and actual event delivery:** repeat the `window.apexTrack`
+   instrumentation approach from the Acceptance Addendum (§A3) against the **live** URL, confirming
+   `landing_page_viewed` actually fires with the live page's real script loading order — this is the
+   one check most worth re-running post-deploy specifically, since it was the exact class of defect
+   found and fixed in this round.
+7. **Canonical URL and sitemap:** confirm the live page's `<link rel="canonical">` matches its own
+   URL exactly, and that `https://apexaviationtx.com/sitemap.xml` includes the new entry.
+8. **Accurate released-vs-upcoming content claims:** re-confirm, against whatever is live in
+   production *at deployment time* (not assumed to be unchanged from this preflight), that Lab 001's
+   Explore/Learn/Check are still genuinely released and Diagnose still is not — i.e., re-run the same
+   kind of direct verification §1 of the original assessment performed, not just trust that nothing
+   changed.
+9. **No links to candidate engine content:** confirm no href anywhere on the live page points to
+   `/systems-lab/o360-engine` or exposes any Lab 002 asset path.
+10. **No console errors:** load the live page with Playwright console/page-error listeners attached,
+    same method used throughout this review, confirm zero errors.
+
+## P9. What this preflight does not do
+
+- Does not merge PR #363.
+- Does not execute §P8 — that happens only after separate owner authorization, and this document
+  will be updated with the actual results at that time, not before.
+- Does not touch PR #362, apply migration v172, promote any instructional content, activate any
+  subscription, or modify any advertising campaign.
+
+---
+
 **Train Beyond the Checkride.**
