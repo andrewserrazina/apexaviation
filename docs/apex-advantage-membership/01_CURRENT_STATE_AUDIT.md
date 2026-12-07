@@ -108,4 +108,4 @@ However, much of the code still checks `checkride_prep_unlocked` directly instea
 4. **F4, Apple handles one product only.** The verify path hard-rejects any type other than `Non-Consumable`, and the notifications receiver handles only REFUND/REVOKE. Subscriptions need new handling: SUBSCRIBED, DID_RENEW, DID_FAIL_TO_RENEW (with GRACE_PERIOD), EXPIRED, DID_CHANGE_RENEWAL_STATUS, REFUND and REVOKE.
 5. **F5, Systems Lab assets cannot be monetised as delivered.** The source is public on GitHub and the files are public on Cloudflare.
 6. **F6, no WebView.** The app is portrait-locked and has no WebView yet, so the native lab needs a new binary.
-7. **F7, stale comments.** Membership price constants ($19/$190) do not match the directive's proposal ($14.99/$119.99), and the code comments describing deployment status are out of date.
+7. **F7, stale comments.** Membership price constants ($19/$190) do not match the current proposal ($14.99/$149.99; see 11 §1), and the code comments describing deployment status are out of date.

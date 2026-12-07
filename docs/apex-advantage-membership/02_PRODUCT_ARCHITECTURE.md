@@ -4,7 +4,7 @@
 
 **Apex Advantage Free.** Available to every signed-in account, on web and iOS.
 
-**Apex Advantage Plus.** Proposed at $14.99 per month or $119.99 per year. These are planning figures, not approved prices (decision D1).
+**Apex Advantage Plus.** Proposed at $14.99 per month or $149.99 per year. $119.99 per year is reserved as a *possible* introductory promotional price and is not an approved offer. All three are recommendations pending final owner approval (decisions D1 and D6; see [11](11_OWNER_REVIEW_DECISIONS.md)).
 
 **Separately priced, never included in Plus.**
 - Instructor-led services: Private Instruction ($55) and mock orals ($129/$179).
@@ -15,6 +15,8 @@
 - Ground School pack (5 accounts).
 
 Plus never removes or reduces anything a person already owns. An account's access is the **union** of what its membership gives and what it has bought.
+
+The reverse also holds: **owning Checkride Prep (purchased or legacy) does not grant Plus, and does not grant lifetime access to future Plus features.** A Prep owner keeps exactly the capabilities Prep gives today, for life. Anything new that is added to Plus later is reached through Plus.
 
 ## 2. Feature placement (proposal for D2)
 
@@ -44,6 +46,8 @@ Consequences:
 - **A client-side paywall on a lab hides navigation and nothing else.** Anyone who can open devtools or read GitHub can reach the lab. This proposal therefore never describes a Systems Lab gate as protecting paid content.
 - The owner's decision that foundational labs are free fits these facts. Labs work best as **free acquisition and engagement surfaces**, which also suits the marketing page in milestone M2.
 - **Server-side progress, attempts and resume can be member-only.** They are stored in RLS-protected tables, so their value can belong to Plus even when the lab itself is public. A free account could keep its local progress while synced history and analytics are Plus-only. This is optional (D2).
+
+**Recommended direction (pending owner approval):** foundational labs stay free. The option to monetise **future advanced labs and diagnostic experiences** is kept open, but only through properly protected content delivery as described below, never through a client-side gate on public assets.
 
 What a genuinely premium lab would need (decision D9, not proposed for now):
 1. Premium lab content, meaning lesson, diagnose and scenario JSON and possibly 3-D packages, published from APOS to a **private** store (a private Supabase Storage bucket or a private R2 bucket). It must not be committed to the public repository.

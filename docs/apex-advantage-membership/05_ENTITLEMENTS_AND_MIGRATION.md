@@ -48,7 +48,7 @@ An entitlement is **active** when both of these hold:
 - `coalesce(grace_until, expires_at, 'infinity') > now()`
 - `environment = 'production'`, or the profile is an admin or reviewer
 
-There is one exception to the rule above: `billing_retry` without grace counts as active only if the owner chooses that (decision D6 / §5).
+There is one exception to the rule above: `billing_retry` without grace counts as active only for the short retry window recommended in §5, subject to owner approval.
 
 ### Capability function (redefined additively)
 
@@ -103,6 +103,7 @@ Migration principles:
 - **Backfill is idempotent** because of the unique `(source, source_ref, entitlement, scope)` key. It is re-runnable, and it is checked by count reconciliation (31 prep-capable profiles before = 31 after).
 - **The flags are never cleared.** `checkride_prep_unlocked` stays as a compatibility mirror: the writers keep setting it, and the reader ORs it in. It can be retired later behind a separate owner decision.
 - **Communication:** "You already own Checkride Prep. That doesn't change. Plus adds X, Y, Z." An optional loyalty offer for Prep owners is decision D3.
+- **No implied Plus.** Backfilled Prep and legacy grants carry `entitlement = 'checkride_prep'` only. They are never written as `plus`, so they never pick up features added to Plus later.
 
 ## 5. Lifecycle state machine (the same states for both rails)
 
@@ -144,3 +145,31 @@ Expired users see their history in summary form, with premium detail views behin
 - **Stripe:** `client_reference_id` / `metadata.profile_id`, with the Stripe customer stored on the grant.
 - **One Plus per account:** a second purchase on the other rail is blocked before checkout. The web checks the ledger. iOS checks `bootstrap.entitlements.plus.active` and shows "You're already a member via the web — manage it there" instead of the purchase sheet.
 - **Double-pay edge case:** if both rails do end up active, the support playbook says to refund the newer one. The ledger tolerates it either way, because access is a union.
+
+## 8. Overlapping grants
+
+One account can hold several grants at once. The rules are:
+
+| Overlap | Rule |
+|---|---|
+| Checkride Prep (lifetime) + Plus | Union. Prep capabilities stay on when Plus expires, is refunded or is revoked. Plus capabilities come only from the Plus grant. |
+| Plus on Stripe + Plus on Apple | Union; access lasts until the later of the two ends. Support refunds the newer one (§7). Reconciliation flags the account for follow-up. |
+| Plus monthly → annual (same rail) | One grant per subscription; the plan field changes. Apple: one `originalTransactionId` across the group. Stripe: one subscription id. No duplicate grant. |
+| Plus expired, later re-subscribed | A new grant row (new `source_ref`) on Stripe; the same row reactivated on Apple (same `originalTransactionId`). History is untouched either way (§6). |
+| Admin comp + paid Plus | Union. Revoking the comp never affects the paid grant, and the reverse. |
+| Refund of one grant | Changes only that grant's row. Other grants, including legacy and Prep, are never touched (§5). |
+
+**Rule:** no handler ever reads one grant to decide the status of a different grant. Every lifecycle event is keyed by `(source, source_ref)`.
+
+## 9. Coverage checklist
+
+| Concern | Where it is handled |
+|---|---|
+| Refunds | §5 (Stripe `charge.refunded`, Apple `REFUND`), 09 §2; policy decision D13 |
+| Revocations and chargebacks | §5 (`REVOKE`, `charge.dispute.created`) |
+| Overlapping grants | §8 |
+| Subscription expiry | §5, §6 (history kept) |
+| Purchase restoration | §5 (Restore row), 07 §4 |
+| Secure WebView message validation | 04 §2, "Bridge message validation" |
+| Existing customer access preservation | §4, the matrix test in §3, 11 §2 |
+| Direct `checkride_prep_unlocked` checks | §3 and 11 §3: **mandatory before activation** |

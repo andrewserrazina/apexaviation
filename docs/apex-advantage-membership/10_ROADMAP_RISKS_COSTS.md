@@ -17,7 +17,7 @@ Every milestone ends at an owner gate.
 | **M6** | Sandbox subscription billing | Stripe in test mode: `join-membership` at the D1 prices, opened beyond admin **only in test mode**; new handlers for `invoice.paid`, `charge.refunded` and disputes; writes go to the ledger. Apple sandbox: subscription group, auto-renewable verification, full V2 notification handling, daily reconciliation. Purchase and management UI behind a feature flag that is off in production. | M5, D5, D6, D11 | Sandbox acceptance | 2.5–3.5 weeks |
 | **M7** | Cross-platform purchase and lifecycle testing | Scripted matrix: each rail × {buy, renew, cancel, grace, retry, expire, refund, restore, second device, second account, web↔app visibility, account deletion}, plus legacy cohort regression. Accelerated sandbox renewals; Stripe test clocks. | M6 | Test report sign-off | 1 week |
 | **M8** | App Store submission | The build with subscriptions **live in StoreKit** but the paywall disabled server-side by a capability flag. Products submitted with the binary. Review notes cover the reviewer account, restore and terms links. Privacy label, ToS and privacy policy updated (D12). | M7, D12 | Submit approval | 2–4 days + review |
-| **M9** | Membership activation | Turn on the server feature flag: the web checkout opens to all, the iOS purchase screen shows, and the comparison page goes live. Monitor reconciliation drift, webhook failures and support tickets daily for 2 weeks. A rollback is a flag flip; **grants already sold are honoured.** | M8 approved | Launch approval | 1 day + monitoring |
+| **M9** | Membership activation | **Precondition: the F2 reconciliation in 11 §3 is complete and its matrix test passes in production.** Then turn on the server feature flag: the web checkout opens to all, the iOS purchase screen shows, and the comparison page goes live. Monitor reconciliation drift, webhook failures and support tickets daily for 2 weeks. A rollback is a flag flip; **grants already sold are honoured.** | M8 approved | Launch approval | 1 day + monitoring |
 
 Total engineering effort is roughly **9–12 weeks** from M2 to M9, excluding review and owner wait time. M3 and M4 deliver value without any billing work and can ship on their own.
 
@@ -45,7 +45,7 @@ If only the essentials are funded, run these milestones, in this order:
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
 | Lifecycle edge cases mis-handled under Option A (grace, retry, out-of-order) | Med | High: wrongful lockout or free access | One state machine, ordering guard, daily reconciliation, M7 matrix, RevenueCat trigger (06 §2) |
-| Existing premium checks miss Plus (F2) | High if skipped | High: members denied what they paid for | M5 matrix test is a release gate |
+| Existing premium checks miss Plus (F2) | High if skipped | High: members denied what they paid for | **Mandatory activation prerequisite (11 §3).** M5 matrix test is a release gate for M9 |
 | WebGL performance or memory on older iPhones (1.5 MB GLB, three.js) | Med | Med | M3 measurement, GLB compression (open from v0.1), text fallback, pause on background, dispose on exit |
 | WebView content-process termination | Low–Med | Low | `onContentProcessDidTerminate` handling, last step saved natively |
 | v172 not applied, so no server resume or diagnostics | Known | Low | Labs already degrade gracefully, and M4 depends on v172 |
@@ -60,7 +60,7 @@ If only the essentials are funded, run these milestones, in this order:
 | Free labs being public limits what can be monetised | Certain | Low–Med | Plus is anchored on server-gated content (02 §2) |
 | App Review rejects under 3.1.2 (ongoing value) or 3.1.3(b) | Low–Med | Med: delays launch | Clear review notes, both products in IAP, ongoing-content cadence evidence |
 | US link-out commission ruling changes the economics | Med | Low | Not used at launch (D7) |
-| A steep annual discount (33%) reduces revenue per user | Med | Low–Med | Owner reviews D1 |
+| An introductory annual price ($119.99) becomes the de facto price | Med | Low–Med | Standard annual is $149.99 (D1); any intro offer is time-boxed and owner-approved (D6) |
 | Refund policy unclear (Stripe refunds never revoke today) | Known | Low | Decide policy before M6 (09 §2) |
 | The small existing base (31 paying Prep accounts) offers limited conversion data | Certain | Low | Treat the first 90 days as an experiment, with server-confirmed analytics |
 

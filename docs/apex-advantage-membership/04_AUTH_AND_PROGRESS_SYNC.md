@@ -35,6 +35,23 @@ The app already has a Supabase session, encrypted at rest through `largeSecureSt
   - `systems_lab_attempts` (v168, extended by v172).
   - No new table is needed. **v172 must be applied first** (owner-gated, PR #362's preflight).
 
+### Bridge message validation (normative)
+
+Every rule below is enforced in native code. The lab is treated as untrusted input even though Apex ships it.
+
+1. **Origin and frame.** Accept a message only from the main frame, and only when its URL is under the allowlisted origin and path (`https://apexaviationtx.com/systems-lab/`). `onShouldStartLoadWithRequest` blocks navigation to any other origin, and `setSupportMultipleWindows` is off.
+2. **Size.** Drop any message larger than 16 KB before parsing.
+3. **Envelope.** It must parse as JSON with exactly `v` (=1), `id` (UUID), `type` and `payload`. Unknown keys and unknown versions are rejected.
+4. **Type allowlist.** Only the six types above. No type can write evidence, read another profile, change entitlements or open a URL.
+5. **Payload schema.** Each type has a strict schema (allowed keys, types, ranges and the regexes the database enforces). Anything that fails is dropped and counted, never partly applied.
+6. **Identity.** `profile_id`, `user_id` and similar keys in a payload are rejected outright. Identity comes only from the native session.
+7. **Released content only.** `lab_id`, `mode` and `lesson_id` must be in the released set from the production `labs.json` that the hub loaded. Messages about candidate or unreleased content are dropped.
+8. **Rate limit.** At most 10 writes per second and 500 per session. Excess messages are dropped.
+9. **Replies.** Native replies carry only `{id, ok}` or `{id, error_code}`. No row data beyond the requester's own resume position, and never a token or a profile id.
+10. **No entitlement decisions in the WebView.** The bridge never tells the lab what the user owns. Any future premium lab content is fetched by native code or by a server-checked endpoint (02 §3), never unlocked by a bridge message.
+
+Tests in M4 cover each rule with a malformed or hostile message.
+
 ## 3. Session lifecycle
 
 | Event | Behaviour |

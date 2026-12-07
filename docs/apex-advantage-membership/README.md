@@ -1,6 +1,7 @@
 # Apex Advantage Unified Membership & Native Systems Lab: Architecture Proposal v1.0
 
 Status: **PROPOSAL, AT THE ARCHITECTURE REVIEW GATE.** Nothing in this folder has been built, deployed, migrated, purchased or activated.
+Revised 2026-12-06 after owner review: recommended decisions recorded as **pending final owner approval** in [11](11_OWNER_REVIEW_DECISIONS.md).
 Prepared: 2026-12-06 against `origin/main` 5a31c84 (PR #360 merge) and draft PR #362 head 17bf076.
 Directive: *Apex Advantage Unified Membership & Native Systems Lab Initiative, Product Architecture Directive v1.0*.
 
@@ -45,25 +46,31 @@ The gaps are concentrated in four places:
 | 08 | [App Store compliance requirements](08_APP_STORE_COMPLIANCE.md) | 6, 7 |
 | 09 | [Security and privacy assessment](09_SECURITY_PRIVACY.md) | 4, 5 |
 | 10 | [Implementation milestones, risks and costs](10_ROADMAP_RISKS_COSTS.md) | 8, risks |
+| 11 | [Owner review: recommended decisions and activation prerequisites](11_OWNER_REVIEW_DECISIONS.md) | owner decisions, F2 reconciliation |
 
 ## Required owner decisions
 
-These are listed in order of how much they block. Each has a recommended default.
+These are listed in order of how much they block. The owner's review of 2026-12-06 recorded recommendations for most of them; **all remain pending final owner approval.** The authoritative list is [11 §5](11_OWNER_REVIEW_DECISIONS.md).
 
 | # | Decision | Recommended default | Blocks |
 |---|---|---|---|
-| D1 | **Membership price.** The directive proposes $14.99/$119.99. The built (unsold) Stripe product is $19/$190. | $14.99/$119.99, if Checkride Prep ($29 one-time) stays on sale beside it. Confirm the annual price (33% off monthly) is intentional. | M5 |
+| D1 | **Membership price.** The built (unsold) Stripe product is $19/$190. | **Recorded: $14.99 / month and $149.99 / year**, replacing the earlier $119.99 annual assumption. Pending final approval. | M5 |
 | D2 | **What Plus includes.** | DPE banks, scenario library, Checkride Prep, Checkride Binder, advanced readiness insights. Foundational labs stay free. AI features (Ask Andrew, AI CFI) are a separate decision because of their variable cost. | M5 |
-| D3 | **Existing Checkride Prep buyers (31 accounts).** | Keep their lifetime Prep access permanently. Do not convert them to a subscription. Optionally offer a loyalty discount on Plus. | M5 |
+| D3 | **Existing Checkride Prep buyers (31 accounts).** | **Recorded:** preserve purchased and legacy Prep entitlements for life, unchanged. **No automatic lifetime access to future Plus features.** Loyalty offer still open. | M5 |
 | D4 | **Does Checkride Prep ($29 one-time) stay on sale once Plus launches?** | Yes for 90 days, then review the data. | M5 |
-| D5 | **Billing architecture.** | Direct Stripe + StoreKit 2 with a server ledger (no RevenueCat). | M6 |
-| D6 | **Free trial or introductory offer?** | None at launch. Simpler and lower review risk. Add one later if the data supports it. | M6 |
+| D5 | **Billing architecture.** | **Recorded:** Stripe web billing + Apple IAP with the existing server-side verification, one ledger. | M6 |
+| D6 | **Free trial or introductory offer?** | **Recorded:** $119.99 / year reserved as a *potential* introductory price. Not an approved offer; terms need approval. | M6 |
 | D7 | **US-storefront external purchase link (Stripe checkout from inside iOS).** | Not at launch. The commission is under remand (see 08 §4). Revisit when it is settled. | — |
-| D8 | **Native lab delivery: remote production URL or bundled assets.** | Remote production URL with offline fallback text (see 03 §4). | M3 |
-| D9 | **Premium Systems Labs (any lab behind Plus).** | Not until private content delivery exists (02 §3). | future |
-| D10 | **Android.** | Out of scope. Ledger and product IDs are designed so it can be added. | — |
-| D11 | **Small Business Program enrollment** (Apple 15% rate). | Confirm it is enrolled before M6. | M6 |
+| D8 | **Native lab delivery.** | **Recorded:** native hub + shared WebView runtime as the feasibility direction. Remote production URL with offline fallback text (03 §4). | M3 |
+| D9 | **Premium Systems Labs.** | **Recorded:** foundational labs stay free; advanced labs and diagnostics may be monetised later **only** through protected delivery (02 §3). | future |
+| D10 | **Android and RevenueCat.** | **Recorded: deferred.** Ledger and product IDs are designed so they can be added. | — |
+| D11 | **Small Business Program enrollment** (Apple 15% rate). | **Recorded:** verify enrolment before finalising any financial assumption. | M6 |
 | D12 | **Legal copy.** Terms of Service and privacy policy updates for auto-renewing subscriptions. | Owner or counsel drafts. This proposal only lists the required elements. | M8 |
+| D13 | **Refund policy.** | A full refund revokes Plus; one-time purchases follow today's behaviour. | M6 |
+
+Instructor-led services stay separately priced (recorded).
+
+**Mandatory activation prerequisite:** every direct `checkride_prep_unlocked` access check must be reconciled with capabilities, and the access matrix must pass, before membership is activated. See [11 §3](11_OWNER_REVIEW_DECISIONS.md).
 
 ## Authorisation boundary observed
 
