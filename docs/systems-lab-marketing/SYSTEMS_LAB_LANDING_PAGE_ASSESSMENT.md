@@ -465,4 +465,146 @@ be created as part of it without separate authorization, per the directive.
 
 ---
 
+# Production Deployment Record — PR #363 Merged
+
+**Date:** 2026-12-07
+**Authorization:** Explicit owner authorization for "the controlled production merge and deployment
+of PR #363," received after the Final Deployment Preflight (§P1-P9) above, subject to the 8 numbered
+safeguards in that authorization.
+
+## D1. Pre-merge reconfirmation (safeguard 1)
+
+- Production `main` immediately before merge: `5a31c84ee26426f62de48714beb46a540164e8d2` — unchanged
+  from §P2, no drift.
+- PR #363 head immediately before merge: `c3a009f518af0a5757e45c1c704c433b5e35d16b` (one commit past
+  the frozen `182f5d2`, documentation-only — see §D2).
+- CI on that head, all green: `lint-test-build` success, `Cloudflare Pages: apexadvantage` success,
+  `Cloudflare Pages: apexaviation` success, `Workers Builds: apexaviationgroup` success, `Supabase
+  Preview` skipped (expected — matches every prior PR-context observation in this project).
+- `mergeable_state: clean`.
+
+## D2. Frozen-implementation verification (safeguard 2)
+
+- `git log 182f5d2..c3a009f --oneline`: exactly one commit, `c3a009f — Final deployment preflight for
+  PR #363 (no merge)`.
+- That commit's diffstat: `SYSTEMS_LAB_LANDING_PAGE_ASSESSMENT.md` only, 142 insertions, 0 deletions.
+- `git diff 182f5d2..c3a009f -- site/apex-advantage-systems-lab.html`: empty — byte-identical to the
+  frozen candidate.
+- `git diff 182f5d2..c3a009f --name-only | grep -v '^docs/'`: no output — confirmed no non-documentation
+  file changed between the frozen candidate and the merged head.
+
+## D3. Cloudflare rollback reference confirmation (safeguard 3)
+
+Re-checked against the pre-merge production commit `5a31c84`: both deployment IDs captured in the
+preflight (§P5) were reconfirmed current and successful immediately before merge —
+`apexaviation` → `c7346def-d492-48e8-ad65-6a4d620f5ccb`, `apexadvantage` →
+`f1296e88-515b-448f-bc53-94383f98dd60`. Both remained valid rollback targets at merge time.
+
+## D4. Merge execution and deployment monitoring (safeguard 4)
+
+- PR #363 marked ready for review (`draft: false`), then merged via `merge` method (not
+  squash/rebase, consistent with prior PR #360/#361 handling).
+- **Merge commit: `2e4a75058355ed874c3e8af6326c034635e84a83`**
+- Production `main` confirmed to point to this commit post-merge.
+- New Cloudflare/CI check-runs on the merge commit, all completed:
+  - `Cloudflare Pages: apexaviation` → success, deployment `daf591cb-0095-4a67-b9cb-b5f2ecb9b6ae`
+  - `Cloudflare Pages: apexadvantage` → success, deployment `b8bddce8-7a57-48fb-9c36-f55e14d97f28`
+  - `Workers Builds: apexaviationgroup` → success
+  - `lint-test-build` → success
+  - `Supabase Preview` → **failure** — investigated (see §D7); confirmed pre-existing drift
+    ("Remote migration versions not found in local migrations directory"), present identically on
+    the pre-merge production commit `5a31c84` as well, and unrelated to PR #363 (which touched zero
+    migration files). Not a regression introduced by this deployment.
+
+## D5. Post-deployment verification — all 10 checks (§P8) executed against live production
+
+1. **Public landing page availability:** `https://apexaviationtx.com/apex-advantage-systems-lab` →
+   HTTP 200. Served HTML diffed against the committed file: identical except for Cloudflare's own
+   automatic email-obfuscation rewriting of the `mailto:` link (a standard Cloudflare feature, not a
+   content discrepancy). **PASS.**
+2. **Desktop and mobile rendering:** Playwright screenshots captured at 1440×900, 390×844, and
+   768×1024. All three render correctly with intact Apex branding, layout, and content. **PASS.**
+3. **Internal navigation and links:** all 26 unique internal links discovered on the live page
+   (new page's own nav/footer/FAQ anchors, `apex-advantage.html`'s feature tile/nav/footer, the blog
+   CTA, the two training-page one-liners, portal-login routes) returned HTTP 200. **PASS.**
+4. **Registration/sign-in routing:** all three primary CTAs resolve to
+   `portal-login.html?view=signup&dest=systems-lab-pitot-static`, confirmed live (HTTP 200). **PASS.**
+5. **UTM forwarding:** loaded live page with `?utm_source=google&utm_medium=cpc&utm_campaign=ft01`;
+   confirmed the query string is correctly appended to both `data-apx-cta` and `data-apx-utm-link`
+   hrefs. **PASS.**
+6. **Analytics initialization and actual event delivery:** `window.apexTrack` instrumentation against
+   the live URL confirmed `landing_page_viewed` fires exactly once with the correct
+   `{ landing_page: 'systems-lab-marketing' }` payload — the exact defect class fixed in the
+   Acceptance Addendum is confirmed resolved in production. **PASS.**
+7. **Canonical URL and sitemap:** live `<link rel="canonical">` matches
+   `https://apexaviationtx.com/apex-advantage-systems-lab` exactly; live `sitemap.xml` includes the
+   new entry. **PASS.**
+8. **Accurate released-vs-upcoming content claims:** re-verified directly against current production
+   main (not assumed unchanged) — Lab 001 Pitot-Static is `listed: true` in the live portal nav with
+   Explore/Learn/Check live and no Diagnose mode present in the live `app.js`; Lab 002 (o360-engine)
+   is `listed: false` with manifest status `"instructor technical review pending"`; Lab 003
+   (Carburetion) has zero implementation on main. All three match the live marketing page's claims
+   exactly. PR #362 (which holds the unreleased Diagnose mode) reconfirmed still open/draft/unmerged.
+   **PASS.**
+9. **No links to candidate engine content:** confirmed no href on the live page references
+   `/systems-lab/o360-engine` or any Lab 002 asset path. **PASS.**
+10. **No console errors:** Playwright console/page-error listeners attached to the live page recorded
+    zero console errors and zero page errors. **PASS.**
+
+**Methodological note:** an automated full-page screenshot initially appeared to show the Lab
+Collection card grid as blank. Investigation found this was an artifact of Playwright's
+`scrollIntoViewIfNeeded()` capturing the section mid-transition, immediately after it triggered the
+site's existing scroll-reveal `IntersectionObserver` (defined in `site/script.js`, applied to
+`.program-card` and other card classes sitewide, already used on the homepage — not something
+introduced by this page). Re-checked after allowing the CSS transition to settle (~1.2s): all three
+cards render fully opaque with correct content, matching the committed design exactly. Confirmed via
+a settled element screenshot. This was a testing-timing artifact, not a production defect.
+
+## D6. Existing functionality, authentication, attribution, and instructional access (safeguard 7)
+
+- `apex-advantage.html`: HTTP 200, zero page errors, new Systems Lab feature tile present and linking
+  correctly.
+- Existing production Pitot-Static Systems Lab instructional experience
+  (`/systems-lab/pitot-static`): HTTP 200, zero page errors — confirmed unaffected by this deployment.
+- `portal-login.html` auth-entry routing: HTTP 200, `dest=systems-lab-pitot-static` parameter
+  preserved through the route.
+- UTM/attribution forwarding spot-checked on an existing, unrelated page (`/pricing`): confirmed still
+  functioning.
+
+## D7. Supabase Preview check — investigation detail
+
+The `Supabase Preview` check's failure annotation reads: `"Remote migration versions not found in
+local migrations directory."` This reflects a pre-existing drift between the remote database's
+migration history and the repository's `supabase/migrations/` directory, unrelated to this PR. It was
+confirmed present identically on the production commit immediately prior to this merge (`5a31c84`),
+and PR #363's full diff contains zero changes to any migration file. No action was taken on this per
+the explicit scope of this authorization (which covers only PR #363); it is recorded here for owner
+awareness, not remediated.
+
+## D8. Outstanding limitations
+
+- The `Supabase Preview` CI check remains in a pre-existing failing state unrelated to this
+  deployment (§D7). Not remediated under this authorization's scope.
+- No synthetic production registrations or advertising conversions were generated, per the explicit
+  prohibition in this authorization.
+- PR #362, migration v172, instructional content promotion, subscription billing, entitlement
+  changes, and advertising campaign activation remain untouched and unauthorized, consistent with
+  every prior phase of this engagement.
+- The standing requirement to update the marketing page's release-status copy whenever a new Systems
+  Lab module or learning mode is promoted (recorded in the Acceptance Addendum, §A-adjacent) remains
+  a documentation-only requirement, not yet implemented as an in-page mechanism, by deliberate choice
+  to preserve the frozen candidate hash through the preflight and merge.
+
+## D9. Summary
+
+PR #363 (Apex Advantage Systems Lab Public Marketing Landing Page) merged to production at commit
+`2e4a75058355ed874c3e8af6326c034635e84a83`. Both Cloudflare Pages deployments succeeded
+(`apexaviation` → `daf591cb-0095-4a67-b9cb-b5f2ecb9b6ae`, `apexadvantage` →
+`b8bddce8-7a57-48fb-9c36-f55e14d97f28`). All 10 post-deployment verification checks from §P8 passed.
+Existing Apex Advantage functionality, authentication routing, attribution, and instructional access
+confirmed unaffected. No material regression identified; no rollback required. Deployment and
+verification complete.
+
+---
+
 **Train Beyond the Checkride.**
