@@ -27,10 +27,10 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "What is Apex Advantage Systems Lab?", "acceptedAnswer": { "@type": "Answer", "text": "Systems Lab is an interactive aviation systems education feature inside the free Apex Advantage member portal. It uses 3-D visualizations, guided scenarios, and knowledge checks to help pilots build a conceptual understanding of how aircraft systems actually work, rather than memorizing isolated facts." } },
+      { "@type": "Question", "name": "What is Apex Advantage Systems Lab?", "acceptedAnswer": { "@type": "Answer", "text": "Systems Lab is an interactive aviation systems education feature inside the Apex Advantage member portal. It uses 3-D visualizations, guided scenarios, and knowledge checks to help pilots build a conceptual understanding of how aircraft systems actually work, rather than memorizing isolated facts." } },
       { "@type": "Question", "name": "Who is Systems Lab designed for?", "acceptedAnswer": { "@type": "Answer", "text": "Student pilots working toward a certificate, pilots preparing for a checkride, and any certificated pilot who wants a deeper conceptual refresher on aircraft systems and instrument behavior." } },
-      { "@type": "Question", "name": "How do I access Systems Lab?", "acceptedAnswer": { "@type": "Answer", "text": "Systems Lab is included free for every signed-in Apex Advantage member. Create a free account or sign in, and Systems Lab is available from your member portal." } },
-      { "@type": "Question", "name": "Does Systems Lab work on mobile devices?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Systems Lab is built as a responsive web experience that works in a mobile browser as well as on desktop." } },
+      { "@type": "Question", "name": "How do I access Systems Lab?", "acceptedAnswer": { "@type": "Answer", "text": "Create a free Apex Advantage account or sign in, and the Pitot-Static System lab is available today from your member portal at no cost." } },
+      { "@type": "Question", "name": "Does Systems Lab work on mobile devices?", "acceptedAnswer": { "@type": "Answer", "text": "Systems Lab is built as a responsive web experience designed to work in a mobile browser as well as on desktop. Testing to date has used browser emulation of mobile viewports; verification on physical devices and Safari is still in progress." } },
       { "@type": "Question", "name": "Can Systems Lab help me prepare for my checkride?", "acceptedAnswer": { "@type": "Answer", "text": "Systems Lab can support checkride preparation by building conceptual understanding of systems and instrument behavior examiners commonly ask about. It is a supplement to, not a substitute for, your ground school, your CFI's instruction, and the ACS." } },
       { "@type": "Question", "name": "Is Systems Lab aircraft-specific?", "acceptedAnswer": { "@type": "Answer", "text": "The current Pitot-Static System lab models a Piper PA-28-140 for illustrative purposes. It teaches the general pitot-static principles that apply across most piston training aircraft, but it is not a substitute for your specific aircraft's POH/AFM." } },
       { "@type": "Question", "name": "Does Systems Lab replace flight instruction or the POH?", "acceptedAnswer": { "@type": "Answer", "text": "No. Systems Lab is an educational supplement. It does not replace aircraft-specific manuals, flight instruction, approved training devices, or operational procedures." } },
@@ -68,7 +68,7 @@
     }
     .sl-hero__shot-bar span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.18); display: inline-block; }
     .sl-hero__shot img { display: block; width: 100%; height: auto; }
-    .sl-hero__shot-caption { font-size: 12px; color: rgba(255,255,255,0.4); padding: 10px 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .sl-hero__shot-caption { font-size: 12px; color: var(--gray-2); padding: 10px 14px; border-top: 1px solid rgba(255,255,255,0.08); }
 
     .sl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; max-width: 1040px; margin: 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
     .sl-step { text-align: center; padding: 36px 26px; background: #162C4F; }
@@ -79,7 +79,7 @@
     .sl-lab-card { display: flex; flex-direction: column; height: 100%; }
     .sl-lab-card__visual { border-radius: 10px; overflow: hidden; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.1); background: #0B1F3A; }
     .sl-lab-card__visual img { display: block; width: 100%; height: auto; }
-    .sl-lab-card__visual-placeholder { aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 13px; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 10px, rgba(255,255,255,0.015) 10px 20px); }
+    .sl-lab-card__visual-placeholder { aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; color: var(--gray-2); font-size: 13px; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 10px, rgba(255,255,255,0.015) 10px 20px); }
     .sl-lab-card__num { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .sl-lab-card__status {
       display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
@@ -167,11 +167,11 @@
         <p class="page-hero__sub" style="max-width:560px;margin-bottom:0">Explore interactive aircraft systems, visualize how individual components work together, and develop a deeper understanding of the aircraft you fly.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px">
           <a href="portal-login.html?view=signup&amp;dest=systems-lab-pitot-static" class="btn btn--primary" data-apx-cta data-apx-cta-location="systems_lab_hero_primary">Explore Systems Lab</a>
-          <a href="apex-advantage" class="btn btn--ghost" data-apx-cta data-apx-cta-location="systems_lab_hero_secondary">Discover Apex Advantage</a>
+          <a href="apex-advantage" class="btn btn--ghost" data-apx-utm-link>Discover Apex Advantage</a>
         </div>
-        <div style="display:flex;gap:10px;align-items:center;margin-top:20px;font-size:13px;color:rgba(255,255,255,0.45)">
+        <div style="display:flex;gap:10px;align-items:center;margin-top:20px;font-size:13px;color:var(--gray-2)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Included free for every signed-in Apex Advantage member
+          Start learning for free. Explore the Pitot-Static Systems Lab with your free Apex Advantage account.
         </div>
       </div>
       <div class="sl-hero__shot">
@@ -213,9 +213,10 @@
           <p>Apply systems knowledge to realistic malfunction scenarios and evaluate instrument indications.</p>
         </div>
       </div>
-      <p style="text-align:center;font-size:13px;color:rgba(255,255,255,0.45);max-width:700px;margin:28px auto 0">
-        Explore, Learn, and Check are live today in Lab 001 — Pitot-Static System. Diagnose is in active
-        development and will be labeled when it ships; it is not yet available.
+      <p style="text-align:center;font-size:13px;color:var(--gray-2);max-width:700px;margin:28px auto 0">
+        Explore, Learn, and Check are live today in Lab 001 — Pitot-Static System. Diagnose content has
+        been instructor-approved and is awaiting deployment; it will be labeled here when it ships and
+        is not yet available.
       </p>
     </div>
   </section>
@@ -238,7 +239,7 @@
           <div class="sl-lab-card__num">Lab 001</div>
           <span class="sl-lab-card__status sl-lab-card__status--released">Released</span>
           <h3>Pitot-Static System</h3>
-          <p>Explain the relationship between pitot pressure, static pressure, and flight instrument indications on a 3-D PA-28-140 — explore the aircraft, work a guided failure scenario, and take the knowledge check. Diagnose-stage malfunction scenarios are in active development and not yet available.</p>
+          <p>Explain the relationship between pitot pressure, static pressure, and flight instrument indications on a 3-D PA-28-140 — explore the aircraft, work a guided failure scenario, and take the knowledge check. Diagnose-stage malfunction scenarios have been instructor-approved and are awaiting deployment — not yet available.</p>
           <a href="portal-login.html?view=signup&amp;dest=systems-lab-pitot-static" class="btn btn--primary" style="margin-top:12px" data-apx-cta data-apx-cta-location="systems_lab_card_001">Explore Lab</a>
         </div>
 
@@ -297,7 +298,7 @@
           <p>Practicing how to read a developing problem supports better real-time decision-making in the aircraft.</p>
         </div>
       </div>
-      <p style="text-align:center;font-size:13px;color:rgba(255,255,255,0.4);max-width:720px;margin:32px auto 0">
+      <p style="text-align:center;font-size:13px;color:var(--gray-2);max-width:720px;margin:32px auto 0">
         Systems Lab is an educational supplement. It does not claim or imply improved checkride pass rates, specific
         student performance outcomes, accident prevention, or any guaranteed learning outcome.
       </p>
@@ -343,7 +344,7 @@
 
       <div class="faq-item">
         <button class="faq-item__question" aria-expanded="false">What is Apex Advantage Systems Lab?<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="faq-item__answer"><p>Systems Lab is an interactive aviation systems education feature inside the free Apex Advantage member portal. It uses 3-D visualizations, guided scenarios, and knowledge checks to help pilots build a conceptual understanding of how aircraft systems actually work, rather than memorizing isolated facts.</p></div>
+        <div class="faq-item__answer"><p>Systems Lab is an interactive aviation systems education feature inside the Apex Advantage member portal. It uses 3-D visualizations, guided scenarios, and knowledge checks to help pilots build a conceptual understanding of how aircraft systems actually work, rather than memorizing isolated facts.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-item__question" aria-expanded="false">Who is Systems Lab designed for?<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -351,11 +352,11 @@
       </div>
       <div class="faq-item">
         <button class="faq-item__question" aria-expanded="false">How do I access Systems Lab?<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="faq-item__answer"><p>Systems Lab is included free for every signed-in Apex Advantage member. Create a free account or sign in, and Systems Lab is available from your member portal.</p></div>
+        <div class="faq-item__answer"><p>Create a free Apex Advantage account or sign in, and the Pitot-Static System lab is available today from your member portal at no cost.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-item__question" aria-expanded="false">Does Systems Lab work on mobile devices?<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="faq-item__answer"><p>Yes. Systems Lab is built as a responsive web experience that works in a mobile browser as well as on desktop.</p></div>
+        <div class="faq-item__answer"><p>Systems Lab is built as a responsive web experience designed to work in a mobile browser as well as on desktop. Testing to date has used browser emulation of mobile viewports; verification on physical devices and Safari is still in progress.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-item__question" aria-expanded="false">Can Systems Lab help me prepare for my checkride?<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -382,10 +383,10 @@
   <section class="section section--light" style="text-align:center">
     <div class="container">
       <h2 class="section__title" style="margin-bottom:16px">See what you fly. Understand why it works.</h2>
-      <p class="section__desc" style="max-width:560px;margin:0 auto 28px">Free with your Apex Advantage account — start with the Pitot-Static System lab today.</p>
+      <p class="section__desc" style="max-width:560px;margin:0 auto 28px">Start learning for free — explore the Pitot-Static System lab today with your free Apex Advantage account.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
         <a href="portal-login.html?view=signup&amp;dest=systems-lab-pitot-static" class="btn btn--primary" data-apx-cta data-apx-cta-location="systems_lab_final_cta">Explore Systems Lab</a>
-        <a href="apex-advantage" class="btn btn--ghost" data-apx-cta data-apx-cta-location="systems_lab_final_cta_secondary">Discover Apex Advantage</a>
+        <a href="apex-advantage" class="btn btn--ghost" data-apx-utm-link>Discover Apex Advantage</a>
       </div>
     </div>
   </section>
@@ -443,8 +444,19 @@
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
-  <script src="analytics-events.js" defer></script>
+  <!-- Deliberately not deferred: analytics-events.js must finish defining
+       window.apexTrack before the inline script below runs. A `defer`
+       attribute here would postpone both external scripts until after the
+       whole document parses, but this classic (non-deferred) inline
+       script still runs immediately at its position in the source -- it
+       would then run BEFORE either deferred script, finding apexTrack
+       undefined and silently never firing landing_page_viewed. Verified
+       empirically (Playwright instrumentation of window.apexTrack) before
+       this fix and confirmed fixed after it. Matches the same
+       non-deferred ordering every other marketing page on this site
+       already uses (e.g. flight-training-taylor.html). -->
+  <script src="script.js"></script>
+  <script src="analytics-events.js"></script>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
@@ -452,9 +464,19 @@
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
         if (params.has(k)) pairs.push(k + '=' + encodeURIComponent(params.get(k)));
       });
+      // data-apx-cta: a genuine registration/sign-in entry point (routes
+      // to portal-login.html). Both appends UTM params AND fires
+      // registration_started on click -- clicking it really is the start
+      // of registration. data-apx-utm-link: a plain same-site navigation
+      // link to another marketing page (e.g. "Discover Apex Advantage").
+      // It forwards UTM params for attribution continuity on the page it
+      // lands on, but must NOT fire registration_started -- browsing to
+      // another marketing page is not starting registration, and
+      // conflating the two would misattribute a registration-start count
+      // to someone who never reached the sign-in flow at all.
       if (pairs.length) {
         var query = pairs.join('&');
-        document.querySelectorAll('[data-apx-cta]').forEach(function (a) {
+        document.querySelectorAll('[data-apx-cta], [data-apx-utm-link]').forEach(function (a) {
           a.href = a.href + (a.href.indexOf('?') === -1 ? '?' : '&') + query;
         });
       }
