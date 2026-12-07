@@ -157,4 +157,170 @@ unchanged, no auth required.
 
 ---
 
+# Acceptance Addendum — Final Acceptance Refinement
+
+**Date:** 2026-12-07
+**Prepared per:** "Apex Advantage Systems Lab / Marketing Landing Page — Final Acceptance
+Refinement." Six targeted refinements to the already-accepted page, on the same branch
+(`claude/systems-lab-marketing-page`), PR #363 kept **draft and unmerged** throughout. No
+production deployment, billing activation, entitlement change, content promotion, or advertising
+expenditure was made.
+
+## A1. Subscription-compatible messaging
+
+Revised the hero note, final-CTA copy, and two FAQ answers (visible text and matching `FAQPage`
+JSON-LD, kept word-for-word identical to each other) to describe **current, present-tense free
+access** rather than an implied permanent guarantee:
+
+- Hero: now reads exactly "Start learning for free. Explore the Pitot-Static Systems Lab with your
+  free Apex Advantage account." as specified.
+- "How do I access Systems Lab?" now reads: "Create a free Apex Advantage account or sign in, and
+  the Pitot-Static System lab is available today from your member portal at no cost." — scoped to
+  Lab 001 specifically and to today, not "every Systems Lab module, forever."
+- No subscription name, price, premium-tier label, or release date was added anywhere — none
+  exists to name, and inventing one would violate the directive's own prohibition.
+- Current free access is unchanged and unrestricted; nothing was gated.
+
+## A2. Internal discoverability — implemented, not just recommended this time
+
+| Page | Change |
+|---|---|
+| `apex-advantage.html` | New 5th tile in the existing "Everything you need to start is free" feature grid (reuses the exact existing `.apx-feature-card` pattern, same icon style); added to the Training dropdown (desktop nav), mobile nav, and footer Training column. |
+| `blog-pitot-static-system-failures-airspeed-indicator.html` | Extended the article's existing `.article-cta` paragraph (not a new section) to lead with a Systems Lab link, keeping the original Apex Aviation mention after it. |
+| `private-pilot-training.html` | One new line, matching the exact existing single-sentence cross-link pattern already used on that page (the adjacent "Also considering Austin proper?" line). |
+| `instrument-rating-training.html` | One new line in the same pattern, placed right after the existing Apex Advantage callout — this page is the most topically relevant of the two, since pitot-static instrument failures are core instrument-rating material. |
+
+All four files were confirmed, again, to be untouched by PR #362 (which only touches
+`site/systems-lab/*`, `site/portal.html`, `site/portal-login.html`, and `site/analytics-events.js`)
+before editing any of them. No nav, blog, or training page received more than one new link/line —
+deliberately narrow, not a sitewide promotional sweep.
+
+## A3. Analytics correctness — a real defect found, fixed, and verified both ways
+
+**The suspected execution-order defect was real, and was verified empirically before any fix was
+applied**, per the directive's explicit instruction not to rely on reasoning about script
+semantics alone:
+
+1. Instrumented `window.apexTrack` via `page.addInitScript` (installed before any page script runs)
+   to record every call, then loaded the page as originally shipped.
+2. **Result: zero calls recorded.** `landing_page_viewed` never fired. Root cause: `script.js` and
+   `analytics-events.js` both carried a `defer` attribute, which postpones external-script execution
+   until after the document finishes parsing — but the classic (non-deferred) inline script that
+   calls `apexTrack('landing_page_viewed', ...)` still executes immediately at its position in the
+   source, which is *before* either deferred script has run. `window.apexTrack` was therefore
+   `undefined` at the moment the inline script's `if (window.apexTrack)` guard checked it, so the
+   call silently never happened.
+3. **Fix:** removed `defer` from both script tags, matching the exact, already-proven ordering every
+   other marketing page on this site already uses (confirmed against `flight-training-taylor.html`,
+   which fires its own `landing_page_viewed` call via the identical plain-blocking-script pattern).
+4. **Re-verified with the same instrumentation after the fix:** `landing_page_viewed` now fires
+   exactly once, with the correct `{ landing_page: 'systems-lab-marketing' }` payload.
+
+**`data-apx-cta` misattribution, found and fixed:** the two "Discover Apex Advantage" secondary
+links were marked `data-apx-cta`, which fires `registration_started` on click — correct for the
+primary (signup-routing) CTAs, wrong for a plain navigation link to another marketing page.
+Clicking through to browse `apex-advantage.html` is not starting registration, and counting it as
+one would misattribute real registration-funnel data. Fixed by introducing `data-apx-utm-link` (UTM
+query-param forwarding only, reusing the exact same forwarding logic — no new event, no duplicated
+code) for the two secondary links, while `data-apx-cta` stays exactly as it already works sitewide
+for the three genuine signup-routing CTAs. Verified empirically, both directions:
+- Clicking the secondary link: **zero** `apexTrack` calls recorded.
+- Clicking the primary link: `registration_started` fires with the correct `location`.
+- With `?utm_source=test&utm_medium=email` on the page URL, **both** link types correctly carry the
+  UTM pair through to their `href` — attribution is preserved for both, only the event differs.
+
+**Event taxonomy, final mapping (no new event introduced anywhere in this pass):**
+
+| Concept | Event |
+|---|---|
+| Landing page visit | `landing_page_viewed` (now confirmed actually firing) |
+| Systems Lab CTA interaction that is a genuine registration start | `registration_started` (only on `data-apx-cta` links) |
+| Plain navigation to another marketing page | No event — UTM-forwarded only, via `data-apx-utm-link` |
+| Registration completion | `registration_completed` (existing, server-side, unaffected) |
+| First meaningful Systems Lab engagement | `systems_lab_quiz_completed`, already fired inside the lab itself (`site/systems-lab/app.js`) — this page still does not read, duplicate, or forward any of Systems Lab's own first-party analytics, and no student instructional performance is sent to any advertising platform by this page or by the lab itself. |
+
+No database migration was introduced or needed for any of this.
+
+## A4. Release claim accuracy
+
+- **Pitot-Static Diagnose:** now described as "instructor-approved and awaiting deployment" (hero
+  card and framework footnote), replacing the previous generic "in active development" framing —
+  this correctly reflects that content approval is complete and only release/promotion remains
+  open, per the owner's confirmation. No candidate content, asset, or instructional text was
+  exposed to make this change; the wording change is the only edit.
+- **Inside the Engine:** unchanged — its own release gates (`instructor_technical_review`,
+  `tcds_latest_compared`) are genuinely still open, so "in technical review" remains accurate as
+  written. No link to it was added or exists anywhere on the page.
+- **Mobile compatibility:** the FAQ answer and its matching structured-data text now explicitly
+  state that testing to date has used browser emulation and that physical-device/Safari
+  verification is still in progress — no longer an unqualified "yes, it works."
+
+## A5. Accessibility — contrast audit
+
+Built a small, self-contained automated contrast auditor (no `axe-core` or similar tool is
+available in this environment) that walks every rendered text node on the live page, reads its
+actual computed color and effective background, alpha-composites where needed, and computes the
+real WCAG relative-luminance contrast ratio against the correct AA threshold for that text's size
+and weight.
+
+- **First run (before this pass's fixes): 5 confirmed failures** — every one of them was an ad hoc
+  `rgba(255,255,255,0.3–0.45)` value used directly in inline styles, instead of the site's own
+  already-vetted `--gray-2` token (0.52 alpha), which exists precisely because this exact class of
+  problem was already found and fixed sitewide in an earlier pass of this project. All 5 instances
+  were switched to `var(--gray-2)`.
+- **Second run (after the fix): zero failures across all 32 unique color/background/size
+  combinations found on the page.**
+- This automated sweep is broader than, and supersedes, last time's manual/grep-based spot check —
+  but it is still not a substitute for a full accessibility audit tool, and this document does not
+  claim full WCAG conformance on that basis. Manual keyboard, heading-hierarchy, image-alt-text, and
+  FAQ-toggle checks from the original assessment are preserved and were re-confirmed unaffected by
+  this pass's changes.
+
+## A6. Integration and regression — fresh verification
+
+- **Re-fetched `origin/main` fresh:** `5a31c84ee26426f62de48714beb46a540164e8d2` — this is the same
+  commit that merged PR #360 (Project Takeoff Stage 2), confirming the directive's "now including
+  merged Project Takeoff Stage 2" instruction is already satisfied; no further movement of `main`
+  has occurred since.
+- **Re-fetched PR #362 (Systems Lab v0.2) fresh:** `17bf076ff294387539a88931b57464374561b718` —
+  unchanged from the prior pass's read.
+- **`git merge-tree` re-run against both, with this pass's own commit as the tip:** zero conflicts
+  against `main` (resulting tree `76dcd2f42cf7b53660e5123cf49bb0eb5600b9cc`) and zero conflicts
+  against PR #362 (resulting tree `fbd2dc90b7cc6e1f7653410621977f596c164123`) — both confirmed by
+  exit code, not assumed.
+- **Production release packaging / independent Pitot-Static Diagnose promotion:** unaffected either
+  way — this branch touches no file the packager (`scripts/systems-lab/package-site.mjs`) or its
+  allowlist (`content/labs.json`, both only on PR #362) reads from or writes to; a future promotion
+  of Diagnose alone would not require any change to this marketing page, since its own copy already
+  describes Diagnose as "awaiting deployment" without committing to when or alongside what else it
+  ships.
+- **Future native application integration boundaries:** checked for an iOS Universal Links /
+  Android App Links configuration (`apple-app-site-association`, `assetlinks.json`) that this page's
+  URL or links could collide with — **none exists anywhere in this repository**, confirmed by a
+  direct search, not assumed. The existing iPhone app (linked from `apex-advantage.html`) does not
+  currently claim any web URL as a deep link, so there is no boundary for this page to respect or
+  violate.
+- **Regression suite:** `portal` vitest suite — **52 files / 1570 tests passing**, unchanged count
+  from before this pass (no new test added or removed; the page-metadata parametrized check already
+  covered the new page as of the prior pass). Production build completed cleanly.
+- **Exact tested commit hashes:** this pass's own commit on `claude/systems-lab-marketing-page`:
+  `f899fa4`. Tested against `main` @ `5a31c84` and PR #362 @ `17bf076`, both re-fetched fresh in
+  this same pass, not reused from the prior one.
+
+## A7. Updated screenshots
+
+Fresh desktop (1440×900), mobile (390×844), and tablet (768×1024) renders were captured after all
+six refinements, via Playwright emulation (not physical-device testing) — attached to this PR's
+conversation, not committed into the repository itself.
+
+## A8. What this addendum does not do
+
+- Does not merge or deploy anything — PR #363 remains draft, `main` and PR #362 are both untouched
+  by this branch.
+- Does not activate billing, name a subscription tier, or change any entitlement.
+- Does not promote, link to, or expose any Lab 002 (Inside the Engine) asset.
+- Does not claim full WCAG accessibility conformance — see §A5's explicit caveat.
+
+---
+
 **Train Beyond the Checkride.**
