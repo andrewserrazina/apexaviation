@@ -150,6 +150,7 @@ export const INJECTED_BRIDGE_JS = `
   var failTimeoutMs = 20000;
   var start = Date.now();
   var poll = setInterval(function () {
+    if (!document.body) return; // injectedJavaScriptBeforeContentLoaded can fire before <body> parses
     if (document.body.dataset.ready === 'true') {
       if (!readyPosted) { readyPosted = true; post({ type: 'lab_ready' }); }
       clearInterval(poll);
