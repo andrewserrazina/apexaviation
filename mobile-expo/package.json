@@ -33,7 +33,7 @@
     "react-native-url-polyfill": "^4.0.0"
   },
   "overrides": {
-    "decode-uri-component": "0.5.1"
+    "decode-uri-component": "file:../../vendor/decode-uri-component-cjs"
   },
   "devDependencies": {
     "@react-native/jest-preset": "^0.86.3",
