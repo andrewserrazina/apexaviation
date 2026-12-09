@@ -103,6 +103,16 @@ if (form) {
   });
 }
 
+// CFI/CFII job application form (Taylor Municipal Airport, T74)
+const cfiForm = document.getElementById('cfiApplicationForm');
+const cfiSuccessMsg = document.getElementById('cfiApplicationSuccess');
+if (cfiForm) {
+  cfiForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitToFormspree(cfiForm, cfiSuccessMsg);
+  });
+}
+
 // Lands the lead in the CRM (leads table). Project Takeoff Phase B,
 // B1.3: this is the AUTHORITATIVE persistence path for every
 // waitlist-style form on the site -- submitWaitlistForm() below only
