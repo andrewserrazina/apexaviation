@@ -32,6 +32,9 @@
     "react-native-screens": "~4.26.0",
     "react-native-url-polyfill": "^4.0.0"
   },
+  "overrides": {
+    "decode-uri-component": "0.5.1"
+  },
   "devDependencies": {
     "@react-native/jest-preset": "^0.86.3",
     "@testing-library/react-native": "^14.0.1",
