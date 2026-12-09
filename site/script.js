@@ -76,6 +76,9 @@ async function submitToFormspree(form, successEl, onSuccess) {
       if (form.id === 'contactForm' && typeof window.gtag === 'function') {
         window.gtag('event', 'contact_form_submitted', { page_path: window.location.pathname });
       }
+      if (form.id === 'cfiApplicationForm' && typeof window.gtag === 'function') {
+        window.gtag('event', 'cfi_application_submitted', { page_path: window.location.pathname });
+      }
     } else {
       const data = await res.json();
       const msg = data.errors ? data.errors.map(e => e.message).join(', ') : 'Something went wrong. Please email info@apexaviationtx.com directly.';
