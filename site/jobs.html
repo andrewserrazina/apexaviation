@@ -301,8 +301,13 @@
       </div>
 
       <div class="contact__form-wrap" style="max-width:720px;margin:0 auto">
-        <form class="contact__form" id="cfiApplicationForm" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="CFI/CFII Application — Taylor Municipal Airport (T74)" />
+        <form class="contact__form" id="cfiApplicationForm" action="https://formspree.io/f/xzdqylpz" method="POST">
+          <!-- action/method above are a no-JS fallback only: if script.js's
+               submit handler doesn't attach, the browser posts straight to
+               Formspree instead of the default GET-to-this-page, which
+               would otherwise leak every answer (name, phone, flight
+               hours, ...) into the URL as query parameters. -->
+          <input type="hidden" name="_subject" value="Apex Aviation Job Application: CFI/CFII — Taylor Municipal Airport (T74)" />
           <input type="hidden" name="sourceLabel" value="Careers — CFI/CFII Taylor (T74)" />
 
           <div class="form-row">
@@ -343,18 +348,18 @@
             </div>
             <div class="form-group">
               <label for="cfiTotalTime">Total flight time (hours)</label>
-              <input type="number" id="cfiTotalTime" name="totalFlightTime" min="0" required />
+              <input type="number" id="cfiTotalTime" name="totalFlightTime" min="0" step="0.1" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="cfiDualGiven">Total dual instruction given (hours)</label>
-              <input type="number" id="cfiDualGiven" name="dualInstructionGiven" min="0" required />
+              <input type="number" id="cfiDualGiven" name="dualInstructionGiven" min="0" step="0.1" required />
             </div>
             <div class="form-group">
               <label for="cfiPa28">PA-28 flight experience (hours)</label>
-              <input type="number" id="cfiPa28" name="pa28Experience" min="0" />
+              <input type="number" id="cfiPa28" name="pa28Experience" min="0" step="0.1" />
             </div>
           </div>
 
@@ -387,17 +392,13 @@
           </div>
 
           <div class="form-group">
-            <label for="cfiResume">Résumé (optional)</label>
-            <input type="file" id="cfiResume" name="resume" accept=".pdf,.doc,.docx" />
-          </div>
-
-          <div class="form-group">
             <label for="cfiComments">Additional comments</label>
             <textarea id="cfiComments" name="comments" rows="4" placeholder="Anything else we should know?"></textarea>
           </div>
 
           <button type="submit" class="btn btn--primary btn--full">Apply to Join Apex</button>
-          <p class="form__note">Andrew reviews every application personally. No spam, ever.</p>
+          <p class="form__note">Andrew reviews every application personally. No spam, ever. We don't collect a résumé here — if we'd like a copy, we'll request it by email after reviewing your application. Prefer to apply by email instead? Write to <a href="mailto:info@apexaviationtx.com?subject=CFI/CFII Application — Taylor Municipal Airport (T74)" style="color:inherit;text-decoration:underline">info@apexaviationtx.com</a> with your résumé attached.</p>
+          <p class="form__note">By applying, you agree to our <a href="privacy" style="color:inherit;text-decoration:underline">Privacy Policy</a>. Please don't include your students' personal information.</p>
         </form>
         <div class="form__success" id="cfiApplicationSuccess">
           <h3>Thanks for applying.</h3>

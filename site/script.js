@@ -65,7 +65,10 @@ async function submitToFormspree(form, successEl, onSuccess) {
       form.style.display = 'none';
       successEl.classList.add('visible');
       if (typeof onSuccess === 'function') onSuccess();
-      apexTrackLead(form.id || 'form');
+      // Recruitment applications are not student-acquisition leads --
+      // skip the standard generate_lead/Meta Lead signal for this form
+      // so job applicants never contaminate conversion reporting.
+      if (form.id !== 'cfiApplicationForm') apexTrackLead(form.id || 'form');
       // Track successful submissions, never just clicks or invalid forms.
       if ((form.id === 'waitlistForm' || form.id === 'taylorForm' || form.id === 'austinForm') && typeof window.gtag === 'function') {
         window.gtag('event', 'flight_training_interest_submitted', {
