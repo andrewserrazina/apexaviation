@@ -372,12 +372,27 @@
        full calculator (all stations, CG envelope check, downloadable
        worksheet) still requires the free account below.
   ════════════════════════════════════════════════════════════ -->
+  <section class="section section--light">
+    <div class="container" style="max-width:760px">
+      <h2 class="section__title" style="margin-bottom:16px">Weight, arm, moment, and CG -- in plain terms</h2>
+      <p style="line-height:1.8;margin-bottom:16px"><strong>Weight</strong> is how much a station (the pilot, a passenger, baggage, fuel) actually weighs, in pounds. <strong>Arm</strong> is how far that station sits from the aircraft's reference datum, in inches -- a fixed distance specific to your airplane, taken straight from its POH/AFM weight and balance data. <strong>Moment</strong> is simply weight &times; arm for that station, in pound-inches. Add every station's weight for a <strong>total weight</strong>, add every station's moment for a <strong>total moment</strong>, then divide: <strong>total moment &divide; total weight = center of gravity (CG)</strong>, in inches from the datum. Compare the calculated weight and CG with the aircraft's approved weight limits and CG envelope. The free demonstration below calculates the values; the full registered calculator also provides an envelope check.</p>
+      <div style="background:#162C4F;border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-lg);padding:28px 32px;margin-bottom:16px">
+        <p style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px">A simple worked example -- illustrative math only</p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:10px">Two stations only, to show the arithmetic -- not a real or complete loading condition: empty aircraft at 1,600 lb, arm 85.0 in; one pilot at 170 lb, arm 80.5 in. A real preflight calculation would also include fuel, passengers, and baggage, and would check the result against the aircraft's CG envelope.</p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:4px">Empty aircraft moment: 1,600 &times; 85.0 = <strong>136,000 lb-in</strong></p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:10px">Pilot moment: 170 &times; 80.5 = <strong>13,685 lb-in</strong></p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:0">Total weight 1,770 lb, total moment 149,685 lb-in &rarr; CG = 149,685 &divide; 1,770 = <strong>84.6 in</strong> aft of the datum.</p>
+      </div>
+      <p style="line-height:1.8;color:var(--gray)">That 84.6 in only means something next to your specific aircraft's approved forward and aft CG limits at that weight, published in its POH/AFM -- limits vary by aircraft and sometimes by weight. The free demo below shows this same arithmetic live -- weight, moment, CG, and density altitude -- but it does not check the result against any CG envelope; a registered Apex Advantage account adds the complete calculator with every station, plus the actual CG envelope pass/check and maneuvering speed (Va). And even a passing envelope check is only one condition of airworthiness, not the whole of it -- it doesn't substitute for the aircraft's required inspections, equipment, and maintenance status. You're responsible for checking any real loading against your aircraft's own approved data before you treat it as airworthy.</p>
+    </div>
+  </section>
+
   <section class="section section--navy cp-reveal">
     <div class="container">
       <div class="section__header">
         <div class="section__eyebrow">Free Demo — No Account Required</div>
         <h2 class="section__title">Type a number in.<br/><em class="accent">Watch it calculate.</em></h2>
-        <p class="section__desc" style="max-width:620px">Try it right now, no signup — edit any gold cell below and every subtotal recalculates live: zero fuel weight, takeoff weight, CG, and density altitude. This is illustrative example data, not a real aircraft's actual loading.</p>
+        <p class="section__desc" style="max-width:620px">Try it right now, no signup — edit any gold cell below and every subtotal recalculates live: zero fuel weight, takeoff weight, CG, and density altitude. This is illustrative example data, not a real aircraft's actual loading. Studying for your checkride? See how this fits into the <a href="private-pilot-acs-study-guide" style="color:var(--gold);text-decoration:underline">Private Pilot ACS</a> risk-management and skills areas.</p>
       </div>
 
       <div class="cp-sample-card">
