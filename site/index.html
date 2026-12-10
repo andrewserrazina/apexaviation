@@ -21,6 +21,7 @@
   {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
+    "@id": "https://apexaviationtx.com/#organization",
     "name": "Apex Aviation",
     "description": "A free member portal and 300+ question DPE Checkride Prep System are live today. Apex Advantage Private Instruction — 1-on-1 time with an instructor, $55 per hour, every certificate level — is running now, and personalized Part 61 flight training is planned to begin in the Austin, Texas area, targeting March 2027, subject to airport approval and aircraft availability. The expected training aircraft is a Piper PA-28, with lease terms negotiated in principle, pending final execution.",
     "url": "https://apexaviationtx.com",
@@ -43,49 +44,55 @@
         {
           "@type": "Offer",
           "availability": "https://schema.org/InStock",
+          "areaServed": { "@type": "Country", "name": "United States" },
           "itemOffered": {
             "@type": "Course",
             "name": "Free Member Portal & Checkride Prep System",
-            "description": "Free portal access including the '10 Questions DPEs Love to Ask' guide, plus an optional 300+ question DPE-style Checkride Prep System for Private Pilot applicants (Instrument Rating and Commercial Pilot content is in development). Available now."
+            "description": "Free portal access including the '10 Questions DPEs Love to Ask' guide, plus an optional 300+ question DPE-style Checkride Prep System for Private Pilot applicants (Instrument Rating and Commercial Pilot content is in development). Available now, nationwide."
           }
         },
         {
           "@type": "Offer",
           "availability": "https://schema.org/InStock",
+          "areaServed": { "@type": "Country", "name": "United States" },
           "itemOffered": {
             "@type": "Service",
             "name": "Apex Advantage Private Instruction",
-            "description": "1-on-1 time with an Apex Advantage instructor — ground school content, checkride prep, oral prep, or whatever the student needs. $55 per hour, every certificate level."
+            "description": "1-on-1 time with an Apex Advantage instructor — ground school content, checkride prep, oral prep, or whatever the student needs. $55 per hour, every certificate level, delivered virtually anywhere in the U.S."
           }
         },
         {
           "@type": "Offer",
-          "availability": "https://schema.org/PreOrder",
           "itemOffered": {
             "@type": "Course",
             "name": "IPC — Instrument Proficiency Check",
-            "description": "FAA-accepted Instrument Proficiency Check planned to be flown in the actual aircraft with a CFII. Targeting Austin, TX, March 2027."
+            "description": "FAA-accepted Instrument Proficiency Check planned to be flown in the actual aircraft with a CFII. Not yet available; targeting Austin, TX, March 2027, subject to airport approval and aircraft availability."
           }
         },
         {
           "@type": "Offer",
-          "availability": "https://schema.org/PreOrder",
           "itemOffered": {
             "@type": "Course",
             "name": "Flight Review / BFR",
-            "description": "FAA Biennial Flight Review and Rusty Pilot reintegration planned to be flown in the actual aircraft. Targeting Austin, TX, March 2027."
+            "description": "FAA Biennial Flight Review and Rusty Pilot reintegration planned to be flown in the actual aircraft. Not yet available; targeting Austin, TX, March 2027, subject to airport approval and aircraft availability."
           }
         }
       ]
     },
     "founder": {
       "@type": "Person",
+      "@id": "https://apexaviationtx.com/about#andrew-serrazina",
       "name": "Andrew Serrazina",
       "jobTitle": "Founder & Chief Flight Instructor",
       "hasCredential": ["CFI", "CFII", "Comm. ASEL", "Comm. AMEL", "Inst. Airplane"]
     },
-    "openingDate": "2027-03-01",
-    "sameAs": []
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61590455400224",
+      "https://www.instagram.com/apexaviationtx",
+      "https://www.youtube.com/@apexaviationtx",
+      "https://www.tiktok.com/@apexaviationtx",
+      "https://www.linkedin.com/company/apex-aviation-tx"
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -704,7 +711,7 @@
       </div>
       <div class="footer__links">
         <div>
-          <h4>Training</h4>
+          <h3>Training</h3>
           <a href="apex-advantage-private-instruction">Private Instruction</a>
           <a href="programs#available-now">Checkride Prep</a>
           <a href="programs#recurrent">IPC &amp; Instrument</a>
@@ -712,7 +719,7 @@
           <a href="https://apps.apple.com/us/app/apex-advantage/id6813649836" target="_blank" rel="noopener">Get the App (iOS)</a>
         </div>
         <div>
-          <h4>Company</h4>
+          <h3>Company</h3>
           <a href="about">About Apex</a>
           <a href="instructors">Our Instructors</a>
           <a href="fleet">Our Aircraft</a>
@@ -721,7 +728,7 @@
           <a href="about#founder">Andrew Serrazina</a>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <a href="mailto:info@apexaviationtx.com">info@apexaviationtx.com</a>
           <a href="apex-advantage-private-instruction#book">Book a Session</a>
           <span style="color:var(--gray-2);font-size:14px">Austin, Texas</span>
