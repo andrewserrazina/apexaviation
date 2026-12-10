@@ -24,7 +24,8 @@ These are historical page-level GSC metrics supplied for this task, not independ
 - Organic clicks
 - CTR
 - Impression-weighted average position
-- Where attribution is available: organic-sourced registrations (free portal signups), Mock Oral / Private Instruction bookings, and Checkride Prep purchases attributable to sessions landing on one of these 6 URLs (via existing GA4 `page_path` dimension already present in this site's event payloads — no new tracking was added in this PR).
+- Where attribution is available: organic-sourced registrations (free portal signups), Mock Oral / Private Instruction bookings, and Checkride Prep purchases, attributed using GA4's **session default channel group / source-medium** (filtered to `organic search`) combined with the **landing page** dimension for one of these 6 URLs, then joined to the existing conversion events already fired on this site (`generate_lead`, `flight_training_interest_submitted`, `contact_form_submitted`, purchase/booking events where present).
+- **Correction from the original SEO03 report**: a GA4 event's `page_path` property alone (the page a user was *on* when an event fired) does **not** establish that the originating session's acquisition channel was organic search, nor that the user's first-touch landing page was one of these 6 URLs — a session can land organically on one of these pages and convert several pages later, or land elsewhere and simply pass through one of them. Source/medium plus the landing-page dimension (both standard GA4 dimensions, no new tracking needed) are required to make this an actual organic-landing-page attribution, not just a same-page event correlation. No new analytics events were added in this PR.
 
 ## How to read the result
 
