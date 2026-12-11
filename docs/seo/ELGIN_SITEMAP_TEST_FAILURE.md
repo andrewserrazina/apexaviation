@@ -1,5 +1,7 @@
 # Existing CI failure: Elgin city page is in the sitemap but noindexed
 
+> **Update 2026-12-11:** the recommended fix is prepared as **SEO06, draft PR #376** (`claude/seo06-elgin-sitemap-consistency`). It removes only the Elgin sitemap entry and keeps the noindex. Portal suite: 1,590/1,590 tests pass. Not merged.
+
 Documented 2026-12-11 during LAB002-R4. **Nothing was changed.** The noindex policy stays as intended. This note only records the failure, so it isn't mistaken for a Systems Lab regression.
 
 ## Symptom
