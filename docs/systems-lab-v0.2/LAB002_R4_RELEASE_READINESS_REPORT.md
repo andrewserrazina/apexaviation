@@ -2,6 +2,41 @@
 
 Prepared 2026-12-11. **Nothing in this report was executed against production.** Nothing was merged, deployed, promoted or applied. Migration v172 and the Cloudflare settings are untouched.
 
+## Update: after SEO06 merge (2026-12-11, latest)
+
+**Owner acceptances recorded (development milestones, not instructor approvals):**
+- the offline v172 result (32/32, limitations kept);
+- the carburetor-designation evidence. The specification amendment stays **proposed**, pending explicit instructor approval and package 0.1.2;
+- the restored fixed balance-web geometry, in principle. The distinction from pendulum dampers is preserved, and no further geometry changes were requested.
+
+**SEO06 #376** (owner-authorised):
+- marked ready and merged with a merge commit: **`c859832`**;
+- Cloudflare Pages `apexaviation` production deployment succeeded;
+- the production `sitemap.xml` is byte-identical to the merge commit: 60 unique URLs, only the Elgin entry removed, all other `<loc>`/`lastmod` pairs unchanged;
+- `/flight-training-elgin` returns 200 with `noindex, follow`.
+
+| Branch | Head | Main merged | Suites | Offline v172 |
+|---|---|---|---|---|
+| #362 `claude/systems-lab-v0.2` | `7f33b3e` (code identical to `dd3ccc3`) | `c859832` | unit 78, engine 54, v0.2 146, package 83, pitot 67: all pass | **32/32** on `7f33b3e` (and `dd3ccc3`) |
+| #374 `claude/lab002-r2-polish` | see PR description (restack `87bf7ad`) | via #362 | unit 84, engine 76, v0.2 146, package 83, pitot 67: all pass | n/a (no DB change) |
+
+GitHub CI results are in the PR descriptions.
+
+**Separate CI item: Supabase Preview.**
+- On `main` it fails with "Remote migration versions not found in local migrations directory", at `2273b59`, `08a8859` and `c859832`. It is skipped on PR branches.
+- Cause: the live project has migrations applied directly that aren't in `supabase/migrations/`.
+- It existed before this work and isn't caused by #362, #374 or #376. #362 adds nothing under `supabase/`, so the integration can't apply v172 (runbook §6a).
+
+**Still open:**
+- FAA DRS authentication;
+- instructor approval: callouts, the carburetor amendment / package 0.1.2, and the technical review;
+- physical devices;
+- backup / recovery point;
+- Cloudflare packaging;
+- v172 production apply;
+- the #362 and #374 merges;
+- LAB 002 promotion.
+
 ## Update: final pre-deployment preparation (2026-12-11, later)
 
 | Item | Result |
@@ -155,9 +190,9 @@ Every device result so far comes from emulation: Playwright with SwiftShader. Em
 
 | Gate | Owner | Status |
 |---|---|---|
-| G0: #362 reconciled with main, all suites green | Claude | **MET** (`58f5d43`, `main` `12364c8`) |
+| G0: #362 reconciled with main, all suites green | Claude | **MET** (`7f33b3e`, `main` `c859832`) |
 | G1: Cloudflare `apexaviation` packager wired, same sitting as the merge (section 4) | Owner | OPEN |
-| G2: v172 preflight then apply. Live read-only check 2026-12-11: newest applied migration v171, schema as expected. Offline PGlite test (P5) prepared, not run. Recovery point (P6) not verified | Owner | OPEN |
+| G2: v172 preflight then apply. Live read-only check 2026-12-11: newest applied migration v171, schema as expected. Offline PGlite test (P5) 32/32 on `7f33b3e`. Recovery point (P6) not verified | Owner | OPEN |
 | G3: explicit owner merge authorisation for #362. GitHub CI on `bc73ebf` has no new failures: the only failure, the `flight-training-elgin` sitemap test, also fails on `main` | Owner | OPEN (CI part MET) |
 | G4: owner phone check of hub and pitot lab (section 5, first row) | Owner | OPEN |
 | G5: post-deploy URL verification (`DEPLOYMENT_AND_ROLLBACK_PLAN.md`) | Claude, on authorisation | after G1–G3 |
