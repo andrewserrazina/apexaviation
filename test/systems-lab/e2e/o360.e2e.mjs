@@ -118,7 +118,8 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   await page.waitForSelector('.guide__title:not(:empty)');
   if (opts.isMobile) {
     // v0.2: the engine stays pinned under the tabs while the lesson scrolls beneath it.
-    check(dev, 'engine stage is pinned on the guided tab (phones)', await page.$eval('.o360-stage', (e) => getComputedStyle(e).position === 'sticky'));
+    // R2: the lesson sits in the rail inside .o360-stage, so the viewer itself is the pinned element.
+    check(dev, 'engine viewer is pinned on the guided tab (phones)', await page.$eval('.o360-viewer', (e) => getComputedStyle(e).position === 'sticky'));
     check(dev, 'control column hidden on the guided tab (phones)', await page.$eval('.o360-side', (e) => getComputedStyle(e).display === 'none'));
     await page.$eval('.guide__title', (e) => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
     await page.waitForTimeout(150);

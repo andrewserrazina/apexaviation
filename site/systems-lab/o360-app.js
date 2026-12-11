@@ -35,6 +35,7 @@ function render() {
   $('focus-name').textContent = `Cylinder ${cs.cylinder}`;
   $('phase-title').textContent = ph.title;
   $('phase-title').dataset.phase = cs.phase;
+  $('phase-card').dataset.phase = cs.phase;
   $('phase-short').textContent = ph.short;
   $('valve-in').textContent = cs.intake_lift > 0 ? 'open' : 'closed';
   $('valve-in').dataset.open = cs.intake_lift > 0;
@@ -55,7 +56,17 @@ function render() {
     $('phase-explain').textContent = ph.explain;
     $('phase-source').textContent = `Source: ${ph.source}`;
     $('phase-live').textContent = `Cylinder ${cs.cylinder}: ${ph.title} stroke.`;
+    cuePhaseChange();
   }
+}
+
+// A short fade on the stroke card when the stroke changes, so the change is noticed without reading every line.
+function cuePhaseChange() {
+  if (reducedMotion) return;
+  const card = $('phase-card');
+  card.classList.remove('o360-phase--changed');
+  void card.offsetWidth;            // restart the animation
+  card.classList.add('o360-phase--changed');
 }
 
 function setPlaying(on) {
@@ -99,10 +110,11 @@ function buildTimeline() {
   const svg = $('timeline');
   const NS = 'http://www.w3.org/2000/svg';
   const el = (name, attrs) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  // Stroke names sit in an HTML row above the bars: SVG text would be stretched by preserveAspectRatio="none".
+  const labels = $('tl-labels');
   ['intake', 'compression', 'power', 'exhaust'].forEach((p, i) => {
     svg.append(el('rect', { x: pct(i * 180), y: 0, width: pct(180), height: 10, class: `tl-phase tl-phase--${p}` }));
-    const t = el('text', { x: pct(i * 180 + 90), y: 6.8, class: 'tl-label', 'text-anchor': 'middle' });
-    t.textContent = lesson.phases[p].title; svg.append(t);
+    labels.append(Object.assign(document.createElement('span'), { textContent: lesson.phases[p].title, className: `o360-tl__label o360-tl__label--${p}` }));
   });
   const band = (open, close, y, cls) => {
     if (close >= open) svg.append(el('rect', { x: pct(open), y, width: pct(close - open), height: 4, class: cls }));
@@ -117,7 +129,7 @@ function buildTimeline() {
 }
 
 const TAB_MODE = { 't-engine': 'explore', 't-guided': 'learn', 't-check': 'check', 't-diagnose': 'diagnose', 't-about': 'sources' };
-function selectTab(id) {
+function selectTab(id, { user = false } = {}) {
   document.querySelectorAll('.lab-tab').forEach((t) => {
     const on = t.id === id;
     t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
@@ -127,18 +139,29 @@ function selectTab(id) {
   // right under the (sticky) engine instead of below the whole control column.
   $('main').dataset.tab = id;
   revealTab($(id));
+  if (user) bringWorkspaceIntoView(id);
   if (id === 't-guided' && !ui.guideStarted) { ui.guideStarted = true; startGuide(); }
   if (TAB_MODE[id] !== 'sources') labTracker.once('systems_lab_mode_entered', { lab: LAB_ID, mode: TAB_MODE[id] });
 }
 
+// When the student picks a tab, bring that tab's workspace up to just under the (sticky) tab bar, whether they were
+// reading the introduction above it or were far down the previous tab.
+function bringWorkspaceIntoView(id) {
+  const first = ['t-check', 't-about'].includes(id) ? $($(id).getAttribute('aria-controls')) : document.querySelector('.o360-stage');
+  const tabs = document.querySelector('.lab-tabs');
+  const below = (parseFloat(getComputedStyle(tabs).top) || 0) + tabs.offsetHeight;   // where the bar sits once pinned
+  const delta = first.getBoundingClientRect().top - below - 8;
+  if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: reducedMotion ? 'instant' : 'smooth' });
+}
+
 function wire() {
-  document.querySelectorAll('.lab-tab').forEach((t) => t.addEventListener('click', () => selectTab(t.id)));
+  document.querySelectorAll('.lab-tab').forEach((t) => t.addEventListener('click', () => selectTab(t.id, { user: true })));
   document.querySelector('.lab-tabs').addEventListener('keydown', (e) => {
     const tabs = [...document.querySelectorAll('.lab-tab')].filter((t) => !t.hidden);
     const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
     const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
       : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
-    if (n !== null) { e.preventDefault(); selectTab(tabs[n].id); tabs[n].focus(); }
+    if (n !== null) { e.preventDefault(); selectTab(tabs[n].id, { user: true }); tabs[n].focus({ preventScroll: true }); }
   });
   $('btn-play').addEventListener('click', () => setPlaying(!sim.playing));
   $('btn-back').addEventListener('click', () => { setPlaying(false); sim.crank = norm720(sim.crank - 5); render(); });
@@ -149,7 +172,7 @@ function wire() {
   document.querySelectorAll('[data-view-mode]').forEach((b) => b.addEventListener('click', () => runActions([{ view: b.dataset.viewMode }])));
   document.querySelectorAll('[data-timing]').forEach((b) => b.addEventListener('click', () => runActions([{ timing: b.dataset.timing }])));
   document.querySelectorAll('[data-camera]').forEach((b) => b.addEventListener('click', () => view.frame(b.dataset.camera)));
-  document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { selectTab(b.dataset.goto); $(b.dataset.goto).focus(); }));
+  document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { selectTab(b.dataset.goto, { user: true }); $(b.dataset.goto).focus({ preventScroll: true }); }));
   $('part-select').addEventListener('change', (e) => { if (e.target.value) onSelect({ kind: e.target.value, cylinder: null }); });
 }
 
@@ -185,6 +208,8 @@ async function startGuide() {
   if (r.resumed) {
     $('guide-resume').hidden = false;
     $('guide-resume').textContent = `Welcome back: resuming at step ${r.stepIndex + 1} of ${ui.guide.count}.`;
+    const obj = $('guide').querySelector('.guide__objectives');
+    if (obj) obj.open = false;      // returning students already saw the objectives: lead with the step
     labTracker.once('systems_lab_lesson_resumed', { lab: LAB_ID, lesson: LESSON_ID, step: r.stepIndex + 1 });
   } else {
     labTracker.once('systems_lab_lesson_started', { lab: LAB_ID, lesson: LESSON_ID });
@@ -240,6 +265,7 @@ function fillText() {
   const gates = (manifest.review.open_gates || []).map((g) => { const li = document.createElement('li'); li.textContent = GATE_TEXT[g] || g; return li; });
   $('spec-pending').replaceChildren(...(pend.length ? pend.map(row) : gates));
   $('guided-heading').textContent = lesson.guided.title;
+  $('hero-steps').textContent = `${lesson.guided.steps.length} short steps, then a ${lesson.quiz.questions.length}-question check`;
   $('quiz-heading').textContent = lesson.quiz.title;
   const sel = $('part-select');
   for (const kind of Object.keys(lesson.components)) sel.append(new Option(partInfo(kind).name, kind));
@@ -288,7 +314,9 @@ async function boot() {
   buildTimeline(); wire();
   ui.guide = createGuide($('guide'), lesson.guided, { runActions, objectives: lab.modes.learn.objectives, onStep: onGuideStep,
     finishLabel: 'Go to the knowledge check' });
-  $('guide').addEventListener('guide-done', () => { selectTab('t-check'); $('t-check').focus(); });
+  // Phones: objectives start collapsed (one tap to open) so the first step is visible under the pinned engine.
+  if (window.matchMedia('(max-width: 979px)').matches) { const obj = $('guide').querySelector('.guide__objectives'); if (obj) obj.open = false; }
+  $('guide').addEventListener('guide-done', () => { selectTab('t-check', { user: true }); $('t-check').focus({ preventScroll: true }); });
   createQuiz($('quiz'), lesson.quiz, { onResult: (r) => {
     labTracker.always('systems_lab_quiz_completed', { lab: LAB_ID, lab_version: manifest.version, score: r.score, total: r.total, passed: r.passed });
     recordLabAttempt(LAB_ID, manifest.version, r);   // self-check only, never ACS evidence
