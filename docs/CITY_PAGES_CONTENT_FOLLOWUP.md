@@ -97,15 +97,15 @@ wording matches the Austin page, and link to Austin for metro context.
    `site/sitemap.xml`.
 4. Request indexing in Search Console.
 
-## Known failing test (not a regression)
+## Sitemap consistency (SEO06, 2026-12-11)
 
-`portal/test/cityPagesSeoConsolidation.test.js`'s "lists no noindexed city
-page" assertion fails on `main` as of this Elgin noindex (and will keep
-failing until Elgin's noindex is lifted per the steps above). This was
-confirmed independently during OPS01 (business phone rollout, PR #375) by
-stashing that PR's changes and re-running the suite against unmodified
-`main` — same single failure, unrelated to that PR's content. Anyone
-running the full portal suite on an unrelated branch should expect this
-one failure and not treat it as something their own change broke. This
-note does not change the indexing decision above; Elgin stays `noindex,
-follow` until it gets its content rewrite.
+While Elgin is noindexed it must **not** be listed in `site/sitemap.xml`. Listing a noindexed URL sends search engines contradictory signals, and `portal/test/cityPagesSeoConsolidation.test.js` ("lists no noindexed city page") enforces this.
+
+SEO02 (`0b6df90`, PR #370, 2026-12-10) added the Elgin URL to the sitemap while the noindex was still in place. That made the assertion fail on `main` from #370 onwards. OPS01 (#375) confirmed the failure was not caused by its own change. SEO06 removed the entry again; no other sitemap entry changed.
+
+**Current state:**
+- `flight-training-elgin.html` keeps `noindex, follow`.
+- It is not in the sitemap.
+- It is still linked from `service-areas.html` and the city pages, so crawlers can follow it.
+- The rewrite requirement above is unchanged.
+- Step 3 of "Lifting Elgin's noindex" (re-add it to the sitemap) happens only together with step 2.
