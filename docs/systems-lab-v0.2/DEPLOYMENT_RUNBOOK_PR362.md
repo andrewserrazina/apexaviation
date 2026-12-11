@@ -59,11 +59,28 @@ Read-only checks run 2026-12-11:
 | P2 | #362 re-merged with the then-current `main` if `main` moved again. All Systems Lab suites pass on the final head | Claude | Met at `7ac8197` (re-check if `main` moves) |
 | P3 | GitHub CI on the final head: `physics-parity-and-content` passes. `lint-test-build` has no failure other than the existing Elgin sitemap test (`docs/seo/ELGIN_SITEMAP_TEST_FAILURE.md`), which also fails on `main` and is fixed by SEO06 #376 (draft). If #376 merges first, re-merge `main` and expect `lint-test-build` fully green | Claude | Check on `7ac8197` |
 | P4 | Owner phone check of hub and pitot-static on the #362 preview (`IPHONE_TEST_CHECKLIST.md`, part A) | Owner | OPEN |
-| P5 | v172 offline test passes (32/32) on the exact commit (procedure below) | Claude, **after owner authorisation to install PGlite** | **OPEN**: prepared, not run |
+| P5 | v172 offline test passes (32/32) on the exact commit (procedure below) | Claude (owner authorised 2026-12-11) | **MET at `58f5d43`**: 32/32. **Re-run if the shipped commit differs** |
 | P6 | Recovery point: the owner confirms point-in-time recovery is enabled for `ApexAdvantage` (Dashboard → Database → Backups), or takes a manual backup | Owner | **OPEN** (not verified) |
 | P7 | A quiet window of about 30 minutes, with the owner at the Cloudflare dashboard and someone able to run the checks | Owner | OPEN |
 
-### P5 procedure: prepared, **not run** (waiting for owner authorisation to install PGlite)
+### P5 result (2026-12-11, owner-authorised)
+
+| | |
+|---|---|
+| Commit tested | `58f5d4303beb9ae5d992e6a3c518e846db1b7bfc` (`claude/systems-lab-v0.2`) |
+| Environment | Node v26.13.1, npm 11.20.0, **@electric-sql/pglite 0.3.16** (PostgreSQL 17 in WASM), installed with `--no-save` in an isolated scratch folder outside every repository |
+| Database | In-memory PGlite, built from production migrations v168 → v169 → v170 → v171 → v172. **No connection to Supabase or production** |
+| Result | **32 / 32 passed, 0 failed** |
+| Checks | applies cleanly and re-runs; existing rows unchanged; knowledge-check and diagnostic inserts; duplicate `client_attempt_id` → 23505 (treated as saved); per-member independence; no inserts for others; `item_id` rules; unknown `attempt_type` rejected; append-only (no update/delete); own-rows read and admin read-all; lesson position save, uniqueness, sticky completion, resume read-back; no cross-member writes; `step_index` / `content_version` bounds; view-marker upsert; no triggers; no new functions; multiple attempts kept; mastery levels from stored rows; cross-device resume; server-newer-wins; restart-on-content-version-change keeps completion; non-lab policies identical; v171 `leads.geographic_qualification` intact; v170 funnel stats still run for an admin and refuse a student |
+| Repository effect | none: worktree clean before and after, no `node_modules` or lockfile change |
+
+**Limitations:**
+- PGlite isn't the hosted Supabase stack. `auth.uid()` and the `authenticated` role are simulated, and the RLS policies are recreated from `pg_policies` as read on 2026-12-05, then re-checked read-only on 2026-12-11 (§0).
+- Project Takeoff objects are stubbed to the shapes v169–v171 need.
+- Hosted features (PostgREST, Realtime, extensions) aren't exercised.
+- The result applies only to the commit above.
+
+### P5 procedure (as run)
 
 Everything happens in a scratch folder outside the repository. No repository dependency, lockfile, production database or migration record is touched.
 
