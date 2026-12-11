@@ -1,0 +1,160 @@
+# LAB002-R4: Release-readiness report (Systems Lab v0.2 #362 and LAB 002 polish #374)
+
+Prepared 2026-12-11. **Nothing in this report was executed against production.** Nothing was merged, deployed, promoted or applied. Migration v172 and the Cloudflare settings are untouched.
+
+## Verdict
+
+| Release | Decision | Why |
+|---|---|---|
+| **#362 Systems Lab v0.2** (hub, Pitot-Static Explore/Learn/Check; LAB 002 listed "In technical review") | **NO-GO today. GO once gates G1–G4 are met by the owner.** No engineering blocker remains. | Needs owner actions: Cloudflare packager wiring, v172 apply, merge authorisation, owner phone check |
+| **#374 LAB 002 polish** (merged into #362's branch, still excluded from production) | **NO-GO for merge before #362.** After #362 it can merge safely: production packaging keeps LAB 002 out | Stacked on #362 |
+| **LAB 002 promotion to RELEASED** | **NO-GO** | Gates L1–L5 open: TCDS Rev 21, instructor technical review, revised callouts plus acceptance, physical devices |
+
+## 1. Branch reconciliation
+
+| Branch / PR | Before | After | Conflicts |
+|---|---|---|---|
+| `claude/systems-lab-v0.2` (#362) | `17bf076`, 40+ commits behind main | **`bc73ebf`**: merge of main `08a8859` (#363–#373) | **None.** `site/portal.html` and `site/portal-login.html` changed on both sides and auto-merged: main changed colour tokens and an ISA row, v0.2 changed the Systems Lab nav link. Separate hunks |
+| `claude/lab002-r2-polish` (#374) | `00f823c` on old v0.2 | **`7624193`**: merge of updated v0.2 | **None** |
+
+**Main's new Systems Lab files:**
+- `site/apex-advantage-systems-lab.html` (#363) lists Lab 002 as "Currently under instructor technical review before release". That stays accurate.
+- It has no links into `/systems-lab/`.
+- The sitemap lists only the marketing page. The lab pages carry `noindex, nofollow`.
+
+### Coordination with OPS01 (#375, business phone number)
+
+- I didn't touch the OPS01 branch (`claude/business-phone-rollout`, head `79aa3df`).
+- The only file it shares with #362/#374 is `site/portal.html`. OPS01 adds a Phone row in the membership panel; v0.2 changes the nav link.
+- A trial merge of OPS01 onto `7624193` applied cleanly (not committed). **Either PR can merge first.** If #362 lands first, OPS01's merge still auto-resolves, and the reverse is also true.
+- Recommended order: OPS01 first, because it is independent and doesn't need Cloudflare build changes. Then re-run the Systems Lab suites on #362 before merging it.
+
+## 2. Regression results (2026-12-10/11)
+
+| Suite | #362 at `bc73ebf` | #374 at `7624193` |
+|---|---|---|
+| `node --test test/systems-lab/` | 78 / 78 | 84 / 84 |
+| `e2e/o360.e2e.mjs` (engine lab, 3 devices plus reduced motion) | 54 / 54 | 76 / 76 |
+| `e2e/v02.e2e.mjs` (hub, both labs, 6 profiles, 200 % zoom, no-WebGL) | 146 / 146 | 146 / 146 |
+| `e2e/package.e2e.mjs` (production packaging) | 83 / 83 | 83 / 83 |
+| `e2e/lab.e2e.mjs` (pitot-static) | 67 / 67 | 67 / 67 |
+
+**Not run locally:**
+- `portal/` vitest: no `node_modules` here. v0.2 adds `portal/test/labEvidenceIsolation.test.js`, which GitHub CI runs on push.
+- Root `test/*.test.mjs`: 0/2, **failing identically on `main`**. They import compiled output (`test/__v119_compiled`, `__mobile_push_token_compiled`) produced by a build step this environment doesn't run. Not related to these PRs.
+- Physical devices: see section 5.
+
+## 3. Release-only packaging (verified)
+
+`scripts/systems-lab/package-site.mjs` was run on `7624193`, which includes #374's draft callouts.
+
+| Channel | Result |
+|---|---|
+| `CF_PAGES_BRANCH=main` (production) | copied 185, **excluded 11**, plus redirects `/systems-lab/o360-engine` and `/systems-lab/o360-engine.html` → `/systems-lab/` (302) |
+| Any other branch (preview) | copied 196, excluded 0 (full tree, for review) |
+
+**The 11 files excluded in production:**
+- **Pitot-static:** `content/pitot-static-diagnose.json`. It leaves the exclusion list once the owner-approved pitot Diagnose promotion merges.
+- **Engine lab, 10 files:**
+  - `content/o360-four-stroke-callouts.json`
+  - `content/o360-four-stroke-components.json`
+  - `content/o360-four-stroke-diagnose.json`
+  - `content/o360-four-stroke-lesson.json`
+  - `lib/engine3d.js`
+  - `lib/o360-cycle.js`
+  - `o360-app.js`
+  - `o360-engine.html`
+  - `o360.css`
+  - `packages/o360-engine/0.1.1/manifest.json`
+
+With only #362 merged, the count is 10: #374's callouts file does not exist yet.
+
+**Limitation:** packaging protects the production domain and `apexaviation.pages.dev`, which builds from `main`. It does not protect branch previews (`*.apexaviation.pages.dev`), which are public and serve the full tree. See `docs/seo/alternate-host-indexing-2026-12-10.md` for the Cloudflare Access option. Enabling it would also gate the review previews.
+
+## 4. Cloudflare configuration changes required (owner, dashboard)
+
+**Only one project changes: Cloudflare Pages `apexaviation`**, which serves `site/` to apexaviationtx.com.
+
+| Setting (Workers & Pages → `apexaviation` → Settings → Build) | Today | Required |
+|---|---|---|
+| Build command | (none) | `node scripts/systems-lab/package-site.mjs --src site --out dist` |
+| Build output directory | `site` | `dist` |
+| Root directory | repository root (assumed) | unchanged. If it's set to `site`, use `node ../scripts/systems-lab/package-site.mjs --src . --out ../dist` and output `../dist` |
+| Environment | production and preview | both. The script picks the channel from `CF_PAGES_BRANCH` |
+
+- **Timing:** apply in the same sitting as the #362 merge. Until then `main` has no script, the build fails, and Cloudflare keeps serving the last good deployment. Nothing breaks live, but nothing new deploys either. That would block OPS01 or any other main deploy, so **don't change the settings ahead of the merge**.
+- **Verify:** the build log shows `systems-lab packager: channel=production copied=… excluded=10`. Then the URL checks in `DEPLOYMENT_AND_ROLLBACK_PLAN.md` "Verification after each step", row 4.
+- **Rollback:** clear the build command and set the output directory back to `site`.
+- **No change** to:
+  - Pages project `apexadvantage` (the React portal, root `portal/`)
+  - Workers project `apexaviationgroup` (`group/` only; its separate build-scope proposal is on `claude/cloudflare-build-scope`)
+  - DNS, Access, Workers routes, `_headers` or `_redirects`
+
+## 5. Physical-device acceptance (outstanding: none performed yet)
+
+Every device result so far comes from emulation: Playwright with SwiftShader. Emulation doesn't count toward these gates.
+
+| Area | Document | Needed for |
+|---|---|---|
+| Hub, Pitot-Static lab, sign-in, progress, portal Systems Lab card | `INSTRUCTOR_REVIEW_CHECKLIST.md` "Mobile reading on your own phone"; `FINAL_INTEGRATION_REVIEW.md` | **G4** (#362 release) |
+| LAB 002 engine lab: 3-D model, opening state, callouts, performance, reduced motion, no-WebGL, orientation | `LAB002_R3_DEVICE_ACCEPTANCE_CHECKLIST.md` | **L4** (LAB 002 release) |
+
+**Minimum device set:**
+- a current iPhone (Safari)
+- an SE-class iPhone
+- a mid-range Android (Chrome)
+- a tablet
+- a desktop with two browsers
+
+**Must-measure items that emulation can't give:**
+- frame rate while playing the engine on the mid-range Android and the older iPhone
+- device heat after 2 minutes of play
+- that nothing renders while paused, checked via battery and heat
+- touch orbit and pinch behaviour
+- VoiceOver and TalkBack announcements
+
+## 6. Instructor content and technical validation
+
+- **Callouts (R4 item 1): blocked.** The owner's revised callout text hasn't been received. The draft file still holds the R3 wording with `status: "draft"`, preview-only gating and production exclusion. When the text arrives, replace it verbatim, bump the version, regenerate the digest in `LAB002_R3_CALLOUTS_ACCEPTANCE.md`, and keep draft status until approval is recorded.
+- **90° start:** preserved (`EXPLORE_START_CRANK = 90`), and asserted in unit and e2e tests.
+- **TCDS and technical review:** the requirements are written in `LAB002_R4_TECHNICAL_VALIDATION_REQUIREMENTS.md`:
+  - Gate A: Rev 20 → Rev 21 comparison table, 12 items
+  - Gate B: model behaviour, approximations, R3 geometry, draft content, R7/R4 references
+
+## 7. GO / NO-GO gates
+
+### #362: Systems Lab v0.2 to production
+
+| Gate | Owner | Status |
+|---|---|---|
+| G0: #362 reconciled with main, all suites green | Claude | **MET** (`bc73ebf`) |
+| G1: Cloudflare `apexaviation` packager wired, same sitting as the merge (section 4) | Owner | OPEN |
+| G2: v172 preflight then apply. Repo check: main's newest migration file is still v171, so the v172 number is free. The live `list_migrations` check happens just before applying | Owner | OPEN |
+| G3: explicit owner merge authorisation for #362; GitHub CI green on `bc73ebf` | Owner | OPEN |
+| G4: owner phone check of hub and pitot lab (section 5, first row) | Owner | OPEN |
+| G5: post-deploy URL verification (`DEPLOYMENT_AND_ROLLBACK_PLAN.md`) | Claude, on authorisation | after G1–G3 |
+
+### #374: LAB 002 polish into v0.2
+
+| Gate | Status |
+|---|---|
+| Reconciled with updated v0.2, all suites green | **MET** (`7624193`) |
+| Draft callouts excluded from production | **MET** (verified, section 3) |
+| Owner merge authorisation (merge after #362, or into v0.2 before #362) | OPEN |
+
+### LAB 002 promotion to RELEASED
+
+| Gate | Status |
+|---|---|
+| L1: TCDS E-286 Rev 21 supplied and compared (Gate A) | OPEN: owner to supply PDF |
+| L2: instructor technical review signed (Gate B) | OPEN |
+| L3: owner's revised callouts incorporated and acceptance recorded | OPEN: text not received |
+| L4: physical-device checklist passed | OPEN |
+| L5: owner promotion authorisation; then status `candidate → released`, packager allowlist, new package version | OPEN |
+
+## 8. Owner decisions requested
+
+1. Send the revised "Why it matters" callout text (R4 item 1).
+2. Supply the TCDS E-286 Rev 21 PDF.
+3. Choose the merge order: recommended OPS01 #375 → #362 with the Cloudflare packager wiring and v172 → #374.
+4. Do the physical-device passes, or nominate a tester.
