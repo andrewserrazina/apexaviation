@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Systems Lab | Apex Advantage</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Apex Advantage Systems Lab: interactive aircraft systems for Apex Advantage members." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/portal.css?v=restore-8eca623" />
+  <link rel="stylesheet" href="/systems-lab/systems-lab.css?v=0.2.0" />
+</head>
+<body class="lab-body">
+  <a class="lab-skip" href="#main">Skip to the Systems Lab</a>
+  <header class="portal-topbar">
+    <div class="portal-topbar__left">
+      <a href="/portal.html" class="portal-topbar__logo"><img src="/apex-logo-nav.png" alt="Apex Advantage portal" width="45" height="30" /></a>
+      <div class="portal-topbar__divider"></div>
+      <span class="portal-topbar__badge">Systems Lab</span>
+    </div>
+    <div class="portal-topbar__right">
+      <a href="/portal.html" class="portal-topbar__exit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to portal
+      </a>
+    </div>
+  </header>
+
+  <div id="lab-gate" class="lab-gate" role="status">Checking your sign-in…</div>
+
+  <main id="main" class="lab-main hub" hidden>
+    <section class="lab-hero">
+      <p class="lab-eyebrow">Apex Advantage</p>
+      <h1 class="lab-title">Systems Lab</h1>
+      <p class="lab-subtitle">Interactive aircraft systems you can take apart, run and break. Explore each system freely, learn it step by step, check your understanding, then practise interpreting what the instruments and the engine tell you.</p>
+      <p class="lab-disclaimer">Educational models, not certified simulations. Always use the aircraft's POH/AFM.</p>
+    </section>
+
+    <section id="continue" class="hub-section" aria-labelledby="continue-h" hidden>
+      <h2 id="continue-h" class="hub-h2">Continue learning</h2>
+      <div id="continue-body"></div>
+    </section>
+
+    <section class="hub-section" aria-labelledby="labs-h">
+      <h2 id="labs-h" class="hub-h2">Aircraft systems</h2>
+      <ul id="labs" class="hub-labs" role="list"></ul>
+    </section>
+
+    <section id="progress" class="hub-section" aria-labelledby="progress-h">
+      <h2 id="progress-h" class="hub-h2">Your progress</h2>
+      <p class="hub-note">Saved to your account. Lab checks are self-checks scored in your browser: they show what you have practised here and do not change your checkride readiness score.</p>
+      <div id="progress-body"></div>
+    </section>
+
+    <section id="challenges" class="hub-section" aria-labelledby="challenges-h" hidden>
+      <h2 id="challenges-h" class="hub-h2">Diagnostic challenges <span class="lab-tab__chip">Draft</span></h2>
+      <p class="hub-note">Scenario exercises: read the evidence, decide what it supports, and see what would tell the possibilities apart.</p>
+      <ul id="challenges-list" class="hub-challenges" role="list"></ul>
+    </section>
+
+    <section class="hub-section" aria-labelledby="planned-h">
+      <h2 id="planned-h" class="hub-h2">In development</h2>
+      <p class="hub-note">Not available yet. Listed so you know what is coming; dates are not promised.</p>
+      <ul id="planned" class="hub-planned" role="list"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/portal-supabase.js?v=restore-8eca623"></script>
+  <script src="/analytics-events.js"></script>
+  <script type="module" src="/systems-lab/hub.js?v=0.2.0"></script>
+</body>
+</html>

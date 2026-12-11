@@ -1,32 +1,25 @@
-// Apex Advantage Systems Lab: Pitot-Static (v0.1). Static ES module page; no build step.
+// Apex Advantage Systems Lab: Pitot-Static (v0.2). Static ES module page; no build step.
+// Modes (docs/systems-lab-v0.2/LEARNING_FRAMEWORK.md): Explore (Aircraft + Explore tabs), Learn (guided lesson),
+// Check (knowledge check), Diagnose (scenarios; draft content, preview builds only until reviewed).
 // Physics: lib/pitot-static-sim.js (APOS port, parity-tested). Content: content/pitot-static-lesson.json.
 // Package (APOS export): packages/pitot-static/<version>/ (manifest, scenarios, GLB).
 import { LiveFlight, MODES } from './lib/pitot-static-sim.js';
 import { createAsi, createAltimeter, createVsi } from './lib/instruments.js';
 import { createDiagram, createPressureBars } from './lib/diagram.js';
 import { createGuide, createQuiz } from './lib/lesson.js';
-import { recordLabAttempt, recordLabView } from './lib/progress.js';
+import { createDiagnose } from './lib/diagnose.js';
+import { recordLabAttempt, recordLabView, recordScenarioAttempt, loadLesson, saveLesson, nextLessonState, resumePoint,
+  loadAllProgress, learningLevels } from './lib/progress.js';
+import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, revealTab } from './lib/shell.js';
+import { labTracker } from './lib/track.js';
 
 const PKG = '/systems-lab/packages/pitot-static/0.1.0';
 const LESSON_URL = '/systems-lab/content/pitot-static-lesson.json';
-const LOGIN_URL = '/portal-login.html?dest=systems-lab-pitot-static';
+const LAB_ID = 'pitot-static';
+const LESSON_ID = 'guided';
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const partName = (n) => n.replace(/_L$/, ' (left)').replace(/_R$/, ' (right)').replaceAll('_', ' ').toLowerCase();
-
-// ------------------------------------------------------------------------------------------- sign-in gate
-// All signed-in Apex Advantage members (owner decision, v0.1). Same Supabase session as portal.html (same origin).
-// localhost / 127.0.0.1 skip the gate so the page can be tested without credentials.
-async function requireSession() {
-  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-  if (local) return true;
-  try {
-    const { data } = await window.apexSupabase.auth.getSession();
-    if (data?.session) return true;
-  } catch { /* fall through to login */ }
-  location.replace(LOGIN_URL);
-  return false;
-}
 
 // ------------------------------------------------------------------------------------------- simulator
 let flight = new LiveFlight({ altitudeFt: 3000, kcas: 95 });
@@ -68,6 +61,7 @@ function runActions(actions = []) {
     if (a.type === 'reset') resetFlight(a);
     else if (a.type === 'mode') setMode(a.mode);
     else if (a.type === 'target') setTarget(a);
+    else if (a.type === 'advance') render(flight.advance(a.seconds));   // diagnose setups: jump ahead in sim time
   }
 }
 
@@ -98,16 +92,15 @@ function render(s) {
   $('time-badge').textContent = timeScale > 1 ? `Time ×${timeScale}` : '';
 }
 
-let last = performance.now();
-function loop(now) {
-  const dt = Math.min(0.1, (now - last) / 1000);     // clamp after background tabs
-  last = now;
+// Runs only while the page is visible; the instruments update only while the workspace is on screen.
+function frame(dt) {
   if (!$('workspace').hidden) render(flight.advance(dt * timeScale));
-  requestAnimationFrame(loop);
 }
 
 // ------------------------------------------------------------------------------------------- tabs
-const TABS = ['t-aircraft', 't-lab', 't-guided', 't-check'];
+const TABS = ['t-aircraft', 't-lab', 't-guided', 't-check', 't-diagnose'];
+const visibleTabs = () => TABS.filter((t) => !$(t).hidden);
+const MODE_OF = { 't-aircraft': 'explore', 't-lab': 'explore', 't-guided': 'learn', 't-check': 'check', 't-diagnose': 'diagnose' };
 function selectTab(id, { focusTab = false } = {}) {
   for (const t of TABS) {
     const tab = $(t), on = t === id;
@@ -115,23 +108,27 @@ function selectTab(id, { focusTab = false } = {}) {
     tab.tabIndex = on ? 0 : -1;
     $(tab.getAttribute('aria-controls')).hidden = !on;
   }
-  $('workspace').hidden = !(id === 't-lab' || id === 't-guided');
+  $('workspace').hidden = !(id === 't-lab' || id === 't-guided' || id === 't-diagnose');
+  $('main').dataset.tab = id;
+  revealTab($(id));
   if (focusTab) $(id).focus();
   if (id === 't-aircraft') startViewer(); else ui.viewer?.pause();
   if (id === 't-aircraft') ui.viewer?.resume();
-  if (id === 't-guided' && !ui.guideStarted) { ui.guide.show(0); ui.guideStarted = true; }
-  if (id === 't-lab') focus = [];
-  if (id === 't-guided') ui.guide.show(ui.guide.index);
-  history.replaceState(null, '', `#${id.slice(2)}`);
+  if (id === 't-guided' && !ui.guideStarted) { startGuide(); ui.guideStarted = true; }
+  else if (id === 't-guided') ui.guide.show(ui.guide.index);
+  if (id === 't-lab' || id === 't-diagnose') focus = [];
+  labTracker.once('systems_lab_mode_entered', { lab: LAB_ID, mode: MODE_OF[id] });
+  history.replaceState(null, '', `#${HASH_OF[id]}`);
 }
 function wireTabs() {
   for (const t of TABS) $(t).addEventListener('click', () => selectTab(t));
   document.querySelector('.lab-tabs').addEventListener('keydown', (e) => {
-    const i = TABS.indexOf(document.activeElement.id);
+    const tabs = visibleTabs();
+    const i = tabs.indexOf(document.activeElement.id);
     if (i < 0) return;
-    const j = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length
-      : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1;
-    if (j >= 0) { e.preventDefault(); selectTab(TABS[j], { focusTab: true }); }
+    const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length
+      : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+    if (j >= 0) { e.preventDefault(); selectTab(tabs[j], { focusTab: true }); }
   });
   document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => selectTab(b.dataset.goto, { focusTab: true })));
 }
@@ -142,7 +139,7 @@ function startViewer() {
   ui.viewerStarted = true;
   const status = $('viewer-status');
   const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
-  if (!gl) { status.textContent = '3-D view needs WebGL, which this browser has turned off. The system lab still works.'; return; }
+  if (!gl) { showViewerFallback('3-D view needs WebGL, which this browser has turned off.'); return; }
   import('./lib/viewer3d.js').then(({ createAircraftViewer }) => {
     ui.viewer = createAircraftViewer({
       canvas: $('viewer-canvas'), glbUrl: `${PKG}/model/pa28-140.glb`,
@@ -151,7 +148,7 @@ function startViewer() {
         const sel = $('part-select');
         for (const n of ui.viewer.components()) sel.append(new Option(partName(n), n));
       },
-      onError: () => { status.textContent = 'The aircraft model could not load. The system lab still works.'; },
+      onError: () => { showViewerFallback('The aircraft model could not load.'); },
       onSelect: (info) => {
         // Lesson notes are written for students; the GLB description (model provenance) is the fallback.
         const note = info && lesson.components[info.name];
@@ -162,15 +159,81 @@ function startViewer() {
         $('part-select').value = info ? info.name : '';
       },
     });
-  }).catch(() => { status.textContent = 'The 3-D view could not start. The system lab still works.'; });
+  }).catch(() => { showViewerFallback('The 3-D view could not start.'); });
 }
+
+// Text alternative when 3-D is unavailable: the essential facts the model would show, from the reviewed lesson.
+function showViewerFallback(reason) {
+  const status = $('viewer-status');
+  status.hidden = false;
+  status.classList.add('viewer__status--fallback');
+  status.replaceChildren();
+  const p = document.createElement('p');
+  p.textContent = `${reason} Everything else in the lab still works. What the model shows:`;
+  const ul = document.createElement('ul');
+  for (const note of Object.values(lesson.components)) ul.append(Object.assign(document.createElement('li'), { textContent: note }));
+  status.append(p, ul);
+  document.body.dataset.webgl = 'unavailable';
+}
+
+// ------------------------------------------------------------------------------------------- Learn: resume
+async function startGuide() {
+  const saved = await loadLesson(LAB_ID, LESSON_ID);
+  const r = resumePoint(saved, { stepCount: ui.guide.count, contentVersion: lesson.version });
+  ui.lessonState = saved && saved.content_version === lesson.version ? saved : (saved ? { completed: saved.completed } : null);
+  if (r.resumed) {
+    $('guide-resume').hidden = false;
+    $('guide-resume').textContent = `Welcome back: resuming at step ${r.stepIndex + 1} of ${ui.guide.count}.`;
+    labTracker.once('systems_lab_lesson_resumed', { lab: LAB_ID, lesson: LESSON_ID, step: r.stepIndex + 1 });
+  } else {
+    labTracker.once('systems_lab_lesson_started', { lab: LAB_ID, lesson: LESSON_ID });
+  }
+  ui.guideReady = true;
+  ui.guide.show(r.stepIndex);
+}
+
+function onGuideStep(i) {
+  if (!ui.guideReady) return;
+  const state = nextLessonState(ui.lessonState, { stepIndex: i, stepCount: ui.guide.count, contentVersion: lesson.version });
+  if (state.completed && !ui.lessonState?.completed) labTracker.once('systems_lab_lesson_completed', { lab: LAB_ID, lesson: LESSON_ID });
+  ui.lessonState = state;
+  saveLesson(LAB_ID, LESSON_ID, state);
+}
+
+// ------------------------------------------------------------------------------------------- Diagnose
+async function startDiagnose(lab) {
+  const file = await fetch(lab.modes.diagnose.content).then((r) => r.json());
+  const progress = await loadAllProgress();
+  const levels = () => learningLevels({ labId: LAB_ID, lessonId: LESSON_ID, scenarioIds: file.scenarios.map((s) => s.id) }, progress);
+  ui.diagnose = createDiagnose($('diagnose'), file, {
+    status: (id) => levels().scenarioStatus[id],
+    setup: async (s) => { setTimeScale(1); runActions(s.setup); focus = s.watch || ['asi', 'altimeter', 'vsi']; },
+    onStart: (s) => labTracker.once('systems_lab_scenario_started', { lab: LAB_ID, scenario: s.id }),
+    onComplete: (s, r) => {
+      labTracker.always('systems_lab_scenario_completed', { lab: LAB_ID, scenario: s.id, content_version: file.version, score: r.score, total: r.total, passed: r.passed });
+      progress.attempts.unshift({ lab_id: LAB_ID, attempt_type: 'diagnostic_scenario', item_id: s.id, passed: r.passed, completed_at: new Date().toISOString() });
+      recordScenarioAttempt(LAB_ID, file.version, s.id, r);   // self-check only, never ACS evidence
+    },
+  });
+}
+
+function setTimeScale(k) {
+  timeScale = k;
+  const r = document.querySelector(`input[name="tscale"][value="${k}"]`);
+  if (r) r.checked = true;
+}
+
+const HASH_OF = { 't-aircraft': 'aircraft', 't-lab': 'explore', 't-guided': 'learn', 't-check': 'check', 't-diagnose': 'diagnose' };
+// v0.1 hashes (#lab, #guided) still open the same tabs.
+const TAB_OF_HASH = { aircraft: 't-aircraft', explore: 't-lab', lab: 't-lab', learn: 't-guided', guided: 't-guided', check: 't-check', diagnose: 't-diagnose' };
 
 // ------------------------------------------------------------------------------------------- boot
 async function boot() {
-  if (!(await requireSession())) return;
-  const [lessonRes, manifestRes] = await Promise.all([fetch(LESSON_URL), fetch(`${PKG}/manifest.json`)]);
+  if (!(await requireSession('systems-lab-pitot-static'))) return;
+  const [lessonRes, manifestRes, registry] = await Promise.all([fetch(LESSON_URL), fetch(`${PKG}/manifest.json`), loadRegistry()]);
   lesson = await lessonRes.json();
   const manifest = await manifestRes.json();
+  const lab = labEntry(registry, LAB_ID);
 
   $('lab-title').textContent = lesson.title;
   $('lab-subtitle').textContent = lesson.subtitle;
@@ -206,13 +269,16 @@ async function boot() {
   document.querySelectorAll('input[name="tscale"]').forEach(r => r.addEventListener('change', () => { timeScale = Number(r.value); }));
   $('btn-reset').addEventListener('click', () => { resetFlight(); setMode('normal'); });
 
-  ui.guide = createGuide($('guide'), lesson.guided, { runActions, setFocus: (keys) => { focus = keys; } });
+  ui.guide = createGuide($('guide'), lesson.guided, { runActions, setFocus: (keys) => { focus = keys; },
+    objectives: lab.modes.learn.objectives, onStep: onGuideStep });
   $('guide').addEventListener('guide-done', () => selectTab('t-check', { focusTab: true }));
   createQuiz($('quiz'), lesson.quiz, { onResult: (r) => {
-    window.apexTrack?.('systems_lab_quiz_completed', { lab: 'pitot-static', lab_version: manifest.version, score: r.score, total: r.total, passed: r.passed });
+    labTracker.always('systems_lab_quiz_completed', { lab: LAB_ID, lab_version: manifest.version, score: r.score, total: r.total, passed: r.passed });
     recordLabAttempt('pitot-static', manifest.version, r);   // self-check only, never ACS evidence
   } });
-  recordLabView('pitot-static');
+  recordLabView(LAB_ID);
+  const shownModes = applyModeGates(lab);
+  if (shownModes.includes('diagnose')) startDiagnose(lab).catch((e) => { console.warn('Diagnose unavailable', e); $('t-diagnose').hidden = true; });
 
   $('btn-find-pitot').addEventListener('click', () => { startViewer(); ui.viewer?.ready && ui.viewer.focusComponent('PITOT_MAST_L'); });
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => ui.viewer?.setView(b.dataset.view)));
@@ -223,9 +289,10 @@ async function boot() {
   render(flight.snapshot());
   $('lab-gate').remove();
   $('main').hidden = false;
-  const start = { aircraft: 't-aircraft', lab: 't-lab', guided: 't-guided', check: 't-check' }[location.hash.slice(1)] || 't-aircraft';
-  selectTab(start);
-  requestAnimationFrame((t) => { last = t; loop(t); });
+  const wanted = TAB_OF_HASH[location.hash.slice(1)];
+  selectTab(wanted && !$(wanted).hidden ? wanted : 't-aircraft');
+  ui.loop = animationLoop(frame);
+  labTracker.once('systems_lab_opened', { lab: LAB_ID, version: manifest.version });
   document.body.dataset.ready = 'true';
 }
 
@@ -233,11 +300,15 @@ async function boot() {
 window.APEX_LAB = {
   get ready() { return document.body.dataset.ready === 'true'; },
   snapshot: () => flight.snapshot(),
-  setTimeScale: (k) => { timeScale = k; },
+  setTimeScale,
   advance: (s) => render(flight.advance(s)),
   runActions, selectTab,
   viewer: () => ui.viewer,
+  diagnose: () => ui.diagnose,
 };
+
+// Release WebGL and stop the loop when leaving the page (back/forward cache or navigation to another lab).
+window.addEventListener('pagehide', () => { ui.loop?.stop(); ui.viewer?.dispose?.(); });
 
 boot().catch((err) => {
   console.error(err);
