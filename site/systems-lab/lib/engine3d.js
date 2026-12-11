@@ -220,13 +220,15 @@ export function createEngineView(canvas, { manifest, cycle, onSelect, reducedMot
   rodShape.holes.push(new THREE.Path().absarc(0, 0, 0.068, 0, Math.PI * 2, true), new THREE.Path().absarc(rodLen, 0, 0.038, 0, Math.PI * 2, true));
   const rodGeo = new THREE.ExtrudeGeometry(rodShape, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 1, curveSegments: 12 });
   rodGeo.rotateY(-Math.PI / 2); rodGeo.translate(0.025, 0, 0);
-  // Crank throw: two plain cheeks and the crankpin, along local +z at radius r. No counterweights or pendulum
-  // dampers are drawn: TCDS E-286 Rev 21 Notes 5 and 12 give those only to models with a "6" in the designation,
-  // and the O-360-A4M has none.
+  // Crank throw: two cheeks with fixed balance webs and the crankpin, along local +z at radius r. The webs stand for
+  // the balancing mass forged into the crankshaft (Lycoming PC-306-A4M, Figure 6). They are NOT pendulum dampers:
+  // TCDS E-286 Note 12 and Operator's Manual 60297-12 p.1-3 give pendulum counterweights only to "6" models, and
+  // the O-360-A4M has none, so none are drawn. Shapes are representative.
   const throwParts = [];
   const pinG = new THREE.CylinderGeometry(0.068, 0.068, 0.17, 20); pinG.rotateZ(Math.PI / 2); pinG.translate(0, 0, r); throwParts.push(pinG);
   for (const sx of [-0.1, 0.1]) {
     const cheek = new THREE.BoxGeometry(0.035, 0.17, r + 0.17); cheek.translate(sx, 0, (r - 0.17) / 2 + 0.085 - 0.06); throwParts.push(cheek);
+    const cw = new THREE.CylinderGeometry(0.2, 0.2, 0.035, 24, 1, false, Math.PI / 2, Math.PI); cw.rotateZ(Math.PI / 2); cw.translate(sx, 0, 0); throwParts.push(cw);
   }
   const throwGeo = mergeGeometries(throwParts.map(prep));
 

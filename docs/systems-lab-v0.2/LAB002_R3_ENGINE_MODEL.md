@@ -53,7 +53,7 @@ None of this is a Lycoming dimension. It is sized from the bore so proportions r
 | Spark plugs | none | Two per head (dual ignition, as in the approved component text): electrode, thread, hex, ceramic insulator, terminal |
 | Piston | plain cylinder | Crown, three ring grooves, hollow skirt, wrist pin |
 | Connecting rod | box | Tapered rod profile with big-end and small-end eyes. Fixed length, as a real rod has |
-| Crankshaft | plain cylinder | Main journal, one throw per cylinder (two plain cheeks and a crankpin; counterweight lobes were removed in R4 because TCDS E-286 Notes 5 and 12 give counterweights and dampers only to "6" models, not the -A4M), and a propeller flange with six bolt heads, so rotation shows from outside |
+| Crankshaft | plain cylinder | Main journal, one throw per cylinder (two cheeks with representative fixed balance webs and a crankpin; the webs stand for the integral counterbalance shown in Lycoming IPC PC-306-A4M Fig. 6, and no pendulum dampers are drawn, since TCDS E-286 Note 12 gives those only to "6" models), and a propeller flange with six bolt heads, so rotation shows from outside |
 
 ### Accuracy notes
 

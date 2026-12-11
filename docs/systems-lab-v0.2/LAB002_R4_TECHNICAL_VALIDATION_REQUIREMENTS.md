@@ -50,29 +50,20 @@ Gate A's comparison was completed on 2026-12-11 against a third-party copy of Re
 | A11 | -A4M variant (`a4m_variant`) | Identical to -A4A (stiffer crankshaft than -A3A) except Slick 4051/4050 magnetos; no crankshaft dampers | Yes | -A4M "Identical to O-360-A4A except is equipped with Slick 4051 and 4050 magnetos instead of with Bendix S4LN-21 and S4LN-204 magnetos"; -A4A "Similar to O-360-A3A except has stiffer crankshaft" (Note 5, p.9). Crankshaft dampers "See Note 12" (p.2); Note 12 (p.13) | **Same** |
 | A12 | Other notes affecting the -A4M | n/a | n/a | Note 3 (p.6, accessory drives): an eligibility footnote names -A4A, -A4AD, -A4D, -A4M, -A4N, -A4P; no student content covers accessory drives. Note 4 (p.9): spark plugs per Lycoming SI 1042. Notes 10–11 (p.13): cancelled models and starters/alternators, none -A4M-specific. Rev 21-revised pages (1, 5, 9–13) contain no -A4M value that differs from the manifest **except A9** | No other student-facing change found |
 
-**A9 carburetor note:**
-- Rev 21's Note 9 table lists **LVC-5-5BPA** for the -A4M. The manifest, from the Rev 20 reading, says MA-4-5.
-- The same table gives MA-4-5 to other models (for example -A3D, -A4AD, -A4D).
-- Claude can't tell whether this is a real Rev 21 change, a transcription in Rev 21, or a misreading of the Rev 20 copy: the Rev 20 PDF isn't available to re-check.
-- **Do not change the manifest on this basis alone.** The reviewer must:
-  1. confirm the -A4M carburetion entry against the official DRS copy of Rev 21, and re-check Rev 20;
-  2. decide what to show students, for example "see TCDS Note 9 and Lycoming SI 1523", or remove the part number;
-  3. make any change in a new package version (0.1.2) with a new approval entry.
-- Until then, the A9 row blocks `tcds_latest_compared`.
+**A9 carburetor: reconciled 2026-12-11** (see `LAB002_TECHNICAL_RECONCILIATION.md` §1).
+- LVC-5-5BPA in the TCDS is Lycoming's own model designation (SL L254).
+- Lycoming SI 1523G Table 1 (p.4) cross-references it, for the O, LO-360-A, -C family, to AVStar LVC-5-5BPA and Marvel-Schebler MA-4-5.
+- Operator's Manual 60297-12 Table 1 lists MA-4-5 for the -A4M.
 
-### Note 12: crankshaft dampers and the illustration
+So this is a designation difference, not a conflict. A proposed student-facing amendment is waiting for instructor acceptance (new package 0.1.2). Until then, the A9 row keeps `tcds_latest_compared` open.
 
-Note 12 (Rev 21, p.13) says: "Engines of this series incorporate no crankshaft dampers unless the digit '6' follows the model designation… Engines so designated have one 6.3 and one 8th order pendulum type counter-weight." Note 5 (p.9) likewise gives a counterweighted crankshaft only to the "6" models (-A1F6, -A1G6, -A1H6).
+### Note 12: crankshaft dampers and the illustration (corrected 2026-12-11)
 
-The O-360-A4M has no "6", so **no crankshaft dampers or pendulum counterweights**. This agrees with the manifest's `a4m_variant` ("no crankshaft dampers").
+Note 12 (Rev 21, p.13) and Operator's Manual 60297-12 (p.1-3) say that only models with a "6" in the designation have **pendulum-type counterweights (dynamic dampers) attached** to the crankshaft. The O-360-A4M has none, which agrees with the manifest's `a4m_variant`.
 
-**The R3 illustration conflicted:** each crank throw had a half-disc counterweight lobe, which could suggest counterweights apply to every O-360 model.
+That is not the same as having no balancing mass. Lycoming IPC PC-306-A4M, Figure 6 (pp.10–11), shows the -A4M's one-piece crankshaft (13B47134) with integral counterbalance webs, and lists no damper parts.
 
-**Corrected in R4:**
-- The lobes are removed. Each throw now has two plain cheeks and a crankpin (`lib/engine3d.js`, crank throw comment cites Notes 5 and 12).
-- `LAB002_R3_ENGINE_MODEL.md` is updated to match.
-- No pendulum damper is drawn anywhere, and no student text mentions counterweights or dampers apart from the manifest row quoted above.
-- This removes geometry rather than adding any. The reviewer should still confirm under B3 that the plain-cheek illustration is acceptable.
+The R4 change that removed the R3 balance webs was therefore an over-correction, and it has been **reverted**. The webs are restored exactly as accepted in R3, now documented as fixed balancing mass, and no pendulum dampers are drawn. Details and remaining representative differences: `LAB002_TECHNICAL_RECONCILIATION.md` §2.
 
 ### Gate A status
 
@@ -81,7 +72,7 @@ The O-360-A4M has no "6", so **no crankshaft dampers or pendulum counterweights*
 | A-doc: Rev 21 obtained, hashed, complete, variants and pages recorded | **MET** (third-party copies) |
 | A-auth: copy authenticated against the official FAA DRS record | **OPEN.** Owner: open drs.faa.gov in a browser, search "E-286", download Revision 21 and give it to Claude. If its SHA-256 equals `7ff02bbc…58ae2`, the third-party copy is authenticated. If not, re-run the comparison on the official copy |
 | A-cmp: 12-item comparison | **Done. 11 same, 1 different (A9 carburetor)** |
-| A-res: A9 resolved by the reviewer, manifest updated in a new version if needed | **OPEN** |
+| A-res: A9 resolved by the reviewer, manifest updated in a new version if needed | **OPEN**: explained by SI 1523G; amendment proposed, waiting for instructor acceptance |
 
 `tcds_latest_compared` stays **false** until A-auth and A-res are met. When they are:
 1. Cite Rev 21 in `sources.tcds` and the `spec` sources.
@@ -127,7 +118,7 @@ See `LAB002_R3_ENGINE_MODEL.md`. The reviewer confirms none of the following mis
 - [ ] The valve-train layout is schematic (valves fore and aft, pushrods under the cylinders, rocker covers). It is not the O-360's actual valve angle, rocker geometry or port positions. Is the "schematic" note sufficient?
 - [ ] Two spark plugs per cylinder (dual ignition): placement is schematic.
 - [ ] Finned barrels and heads, case shape, sump and propeller flange are illustrative.
-- [ ] Crank throws are drawn with plain cheeks: no counterweights or dampers, per TCDS Notes 5 and 12 for the -A4M (R4 correction). Acceptable?
+- [ ] Crank throws show representative fixed balance webs (integral counterbalance, per IPC PC-306-A4M Fig. 6) and no pendulum dampers (TCDS Note 12). Acceptable?
 - [ ] The section cutaway is a teaching view, not a maintenance procedure.
 
 ### B4. Content (DRAFT items)

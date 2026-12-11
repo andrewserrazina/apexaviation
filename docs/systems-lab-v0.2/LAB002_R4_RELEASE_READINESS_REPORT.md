@@ -8,8 +8,10 @@ Prepared 2026-12-11. **Nothing in this report was executed against production.**
 |---|---|
 | Branches | `main` is now `12364c8` (OPS01 #375 merged, step 1 of the accepted order). #362 re-merged with it: **`58f5d43`**, no conflicts, `portal.html` keeps the phone row and the hub link. #374 restacked: see the PR head. All suites pass on both: #362 unit 78, engine 54, v0.2 146, package 83, pitot 67; #374 unit 84, engine 76, v0.2 146, package 83, pitot 67 |
 | TCDS Rev 21 | Retrieved (2 byte-identical third-party copies, SHA-256 `7ff02bbc…58ae2`, 13 pages, Rev 21, April 30, 2013; -A4M listed). Comparison: **11 same, 1 different (A9 carburetor: Rev 21 Note 9 says LVC-5-5BPA, the manifest says MA-4-5)**. FAA DRS authentication not achieved. Detail: `LAB002_R4_TECHNICAL_VALIDATION_REQUIREMENTS.md` |
-| Note 12 (crankshaft dampers) | The -A4M has none. The R4 illustration's crank throws now have plain cheeks (counterweight lobes removed), so the model doesn't imply counterweights or dampers apply to all models |
-| v172 offline test | Prepared (runbook P5 procedure), **not run**: waiting for owner authorisation to install PGlite outside the repo |
+| Note 12 (crankshaft dampers) | The -A4M has no pendulum dampers, but IPC PC-306-A4M Fig. 6 shows integral balance webs. The R4 lobe removal was reverted to the accepted R3 geometry, now documented as fixed balance webs (`LAB002_TECHNICAL_RECONCILIATION.md`) |
+| A9 carburetor | Reconciled: LVC-5-5BPA is Lycoming's designation, cross-referenced to MA-4-5 by SI 1523G. Student-facing amendment proposed, not applied |
+| v172 offline test (later) | **32/32 pass** (PGlite 0.3.16, #362 `58f5d43`) |
+| v172 offline test | Authorised and run: 32/32 pass (see below) |
 | Live database (read-only) | Newest applied migration v171. The schema matches what v172 expects (runbook §0) |
 | SEO06 | **Draft PR #376**: removes only the Elgin sitemap entry. Portal 52/52 files, 1,590/1,590 tests, lint exit 0, build succeeds. Not merged |
 
