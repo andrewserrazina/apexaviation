@@ -2,6 +2,26 @@
 
 Prepared 2026-12-11. **Nothing in this report was executed against production.** Nothing was merged, deployed, promoted or applied. Migration v172 and the Cloudflare settings are untouched.
 
+## Update: final pre-deployment preparation (2026-12-11, later)
+
+| Item | Result |
+|---|---|
+| Branches | `main` is now `12364c8` (OPS01 #375 merged, step 1 of the accepted order). #362 re-merged with it: **`58f5d43`**, no conflicts, `portal.html` keeps the phone row and the hub link. #374 restacked: see the PR head. All suites pass on both: #362 unit 78, engine 54, v0.2 146, package 83, pitot 67; #374 unit 84, engine 76, v0.2 146, package 83, pitot 67 |
+| TCDS Rev 21 | Retrieved (2 byte-identical third-party copies, SHA-256 `7ff02bbc…58ae2`, 13 pages, Rev 21, April 30, 2013; -A4M listed). Comparison: **11 same, 1 different (A9 carburetor: Rev 21 Note 9 says LVC-5-5BPA, the manifest says MA-4-5)**. FAA DRS authentication not achieved. Detail: `LAB002_R4_TECHNICAL_VALIDATION_REQUIREMENTS.md` |
+| Note 12 (crankshaft dampers) | The -A4M has none. The R4 illustration's crank throws now have plain cheeks (counterweight lobes removed), so the model doesn't imply counterweights or dampers apply to all models |
+| v172 offline test | Prepared (runbook P5 procedure), **not run**: waiting for owner authorisation to install PGlite outside the repo |
+| Live database (read-only) | Newest applied migration v171. The schema matches what v172 expects (runbook §0) |
+| SEO06 | **Draft PR #376**: removes only the Elgin sitemap entry. Portal 52/52 files, 1,590/1,590 tests, lint exit 0, build succeeds. Not merged |
+
+**Gates still pending** (none verified):
+- physical devices (G4, L4);
+- instructor acceptance of the callouts and the technical review (L2, L3);
+- database recovery point (runbook P6);
+- Cloudflare packaging (G1);
+- v172 (G2);
+- all merge authorisations (G3, #374, #376);
+- TCDS authentication and the A9 decision (L1).
+
 ## Verdict
 
 | Release | Decision | Why |
@@ -133,9 +153,9 @@ Every device result so far comes from emulation: Playwright with SwiftShader. Em
 
 | Gate | Owner | Status |
 |---|---|---|
-| G0: #362 reconciled with main, all suites green | Claude | **MET** (`bc73ebf`) |
+| G0: #362 reconciled with main, all suites green | Claude | **MET** (`58f5d43`, `main` `12364c8`) |
 | G1: Cloudflare `apexaviation` packager wired, same sitting as the merge (section 4) | Owner | OPEN |
-| G2: v172 preflight then apply. Repo check: main's newest migration file is still v171, so the v172 number is free. The live `list_migrations` check happens just before applying | Owner | OPEN |
+| G2: v172 preflight then apply. Live read-only check 2026-12-11: newest applied migration v171, schema as expected. Offline PGlite test (P5) prepared, not run. Recovery point (P6) not verified | Owner | OPEN |
 | G3: explicit owner merge authorisation for #362. GitHub CI on `bc73ebf` has no new failures: the only failure, the `flight-training-elgin` sitemap test, also fails on `main` | Owner | OPEN (CI part MET) |
 | G4: owner phone check of hub and pitot lab (section 5, first row) | Owner | OPEN |
 | G5: post-deploy URL verification (`DEPLOYMENT_AND_ROLLBACK_PLAN.md`) | Claude, on authorisation | after G1–G3 |
@@ -152,7 +172,7 @@ Every device result so far comes from emulation: Playwright with SwiftShader. Em
 
 | Gate | Status |
 |---|---|
-| L1: TCDS E-286 Rev 21 supplied and compared (Gate A) | **Partly met.** Rev 21 retrieved (2 identical third-party copies, SHA-256 `7ff02bbc…58ae2`, 13 pages, dated April 30, 2013) and the 12-item comparison is done: 11 same, **A9 carburetor differs** (Rev 21 lists LVC-5-5BPA for the -A4M; the manifest says MA-4-5). **OPEN:** official FAA DRS authentication, and the reviewer's decision on A9 |
+| L1: TCDS E-286 Rev 21 supplied and compared (Gate A) | **Partly met. Comparison complete; authentication and A9 open.** Rev 21 retrieved (2 identical third-party copies, SHA-256 `7ff02bbc…58ae2`, 13 pages, dated April 30, 2013) and the 12-item comparison is done: 11 same, **A9 carburetor differs** (Rev 21 lists LVC-5-5BPA for the -A4M; the manifest says MA-4-5). **OPEN:** official FAA DRS authentication, and the reviewer's decision on A9 |
 | L2: instructor technical review signed (Gate B) | OPEN. Includes the R4 crank-cheek correction (Note 12: no dampers on the -A4M) |
 | L3: owner's revised callouts incorporated and acceptance recorded | Incorporated: 0.2.0, commit `8f66e4c`. Acceptance OPEN |
 | L4: physical-device checklist passed | OPEN |
