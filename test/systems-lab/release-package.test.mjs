@@ -39,6 +39,7 @@ const UNRELEASED = [
   'systems-lab/lib/o360-cycle.js',
   'systems-lab/lib/engine3d.js',
   'systems-lab/packages/o360-engine/0.1.1/manifest.json',
+  'systems-lab/content/o360-four-stroke-callouts.json',   // LAB002-R3 draft callouts: preview only
 ];
 
 test('channel: Cloudflare main is production, other branches preview, and no signal means production', () => {

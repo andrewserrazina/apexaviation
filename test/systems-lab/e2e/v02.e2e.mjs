@@ -225,7 +225,7 @@ for (const dev of ['desktop', 'iphone_se', 'iphone_15', 'tablet', 'phone_landsca
   check(dev, 'engine scenario: no stray "null"/"undefined" text', !/(null|undefined)/.test(await page.innerText('.dx-run')));
   check(dev, 'engine scenario sets crank 370 (cyl 3 compressing)', Math.round(st.crank_deg) === 370 && st.cylinders.find((c) => c.cylinder === 3).phase === 'compression');
   if (DEVICES[dev].isMobile && DEVICES[dev].viewport.height > DEVICES[dev].viewport.width && DEVICES[dev].viewport.width < 980) {
-    check(dev, 'engine pinned while answering a scenario (portrait)', await page.$eval('.o360-stage', (e) => getComputedStyle(e).position === 'sticky'));
+    check(dev, 'engine pinned while answering a scenario (portrait)', await page.$eval('.o360-viewer', (e) => getComputedStyle(e).position === 'sticky'));
     // Scroll the reading position down to the questions: the engine must still be on screen above them.
     await page.$eval('.dx-form legend', (e) => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
     await page.waitForTimeout(150);
