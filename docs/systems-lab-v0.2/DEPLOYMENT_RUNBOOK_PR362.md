@@ -12,7 +12,7 @@ This runbook covers step 2. It replaces the ordering section of `DEPLOYMENT_AND_
 
 ## 0. Current production state (read-only checks, 2026-12-11)
 
-### Website: Cloudflare Pages `apexaviation` → apexaviationtx.com (checked at `main` `08a8859`; `main` is now `12364c8` with OPS01, which changes no Systems Lab URL)
+### Website: Cloudflare Pages `apexaviation` → apexaviationtx.com (Systems Lab URLs checked at `main` `08a8859`. `main` is now `c859832`: OPS01 #375 and SEO06 #376, neither of which changes a Systems Lab URL. SEO06 deployed 2026-12-11; production sitemap has 60 URLs, Elgin excluded and still `noindex, follow`)
 
 | URL on apexaviationtx.com | Today | After step 2 |
 |---|---|---|
@@ -56,10 +56,10 @@ Read-only checks run 2026-12-11:
 | # | Prerequisite | Who | Status 2026-12-11 |
 |---|---|---|---|
 | P1 | OPS01 #375 merged and live, or explicitly deferred | Owner | **MET**: merged to `main` as `12364c8`. #362 re-merged with it (`7ac8197`); `portal.html` keeps both the phone row and the hub link |
-| P2 | #362 re-merged with the then-current `main` if `main` moved again. All Systems Lab suites pass on the final head | Claude | Met at `7ac8197` (re-check if `main` moves) |
-| P3 | GitHub CI on the final head: `physics-parity-and-content` passes. `lint-test-build` has no failure other than the existing Elgin sitemap test (`docs/seo/ELGIN_SITEMAP_TEST_FAILURE.md`), which also fails on `main` and is fixed by SEO06 #376 (draft). If #376 merges first, re-merge `main` and expect `lint-test-build` fully green | Claude | Check on `7ac8197` |
+| P2 | #362 re-merged with the then-current `main` if `main` moved again. All Systems Lab suites pass on the final head | Claude | **Met** on the head recorded in §7 (`main` `c859832`). Re-check if `main` moves |
+| P3 | GitHub CI on the final head: `physics-parity-and-content` and `lint-test-build` pass (the Elgin failure was resolved by SEO06 #376, merged `c859832`) | Claude | See §7 |
 | P4 | Owner phone check of hub and pitot-static on the #362 preview (`IPHONE_TEST_CHECKLIST.md`, part A) | Owner | OPEN |
-| P5 | v172 offline test passes (32/32) on the exact commit (procedure below) | Claude (owner authorised 2026-12-11) | **MET at `58f5d43`**: 32/32. **Re-run if the shipped commit differs** |
+| P5 | v172 offline test passes (32/32) on the exact commit (procedure below) | Claude (owner authorised 2026-12-11) | **MET** on the head recorded in §7 (also 32/32 at `58f5d43` and `dd3ccc3`). **Re-run if the shipped commit differs** |
 | P6 | Recovery point: the owner confirms point-in-time recovery is enabled for `ApexAdvantage` (Dashboard → Database → Backups), or takes a manual backup | Owner | **OPEN** (not verified) |
 | P7 | A quiet window of about 30 minutes, with the owner at the Cloudflare dashboard and someone able to run the checks | Owner | OPEN |
 
@@ -184,9 +184,28 @@ Any 200 in that block means packaging didn't run. Do **R1** immediately.
 | **R3**: packaging settings must be undone | Clear the build command; output directory back to `site` | **Only after** reverting #362. Otherwise drafts become reachable at their URLs |
 | **R4**: v172 must be removed (rare) | Per `DEPLOYMENT_AND_ROLLBACK_PLAN.md` "Rollback": drop the unique index and two checks; restore the `attempt_type` check **only after deleting diagnostic rows**; drop the four columns | Loses diagnostic attempts and step progress. Needs owner approval and the P6 recovery point |
 
+## 6a. Supabase GitHub integration ("Supabase Preview" check)
+
+- On pushes to `main`, the Supabase GitHub integration fails with **"Remote migration versions not found in local migrations directory."** This happened at `2273b59`, `08a8859` and `c859832`, and is skipped on PR branches.
+- **Cause:** the live project has migrations applied directly (for example v168–v171) that aren't in `supabase/migrations/`. This repository keeps portal migrations as `portal/supabase-portal-schema-v*.sql`.
+- **Effect on this release:**
+  - #362 adds **nothing** under `supabase/`, so the integration can't apply v172 on merge. v172 stays a deliberate manual step (S2).
+  - The check stays red after S4. It isn't caused by #362, and it isn't a deployment failure of the website.
+- Fixing the drift (pulling remote migration history into `supabase/migrations/`, or reconfiguring the integration) is a separate owner/DB decision. Out of scope here; see DB01 #364.
+
 ## 6. Out of scope for this runbook
 
 - #374 (step 3): merge after #362 is live. Production output stays the same except that the callouts file is excluded (11 files), and the smoke test's inaccessibility block applies unchanged.
 - Pitot Diagnose promotion: owner-approved 2026-12-06, but it is a separate merge of `claude/systems-lab-v0.2-promote-pitot-diagnose`, after v172.
 - LAB 002 promotion (step 4): blocked by TCDS Rev 21, instructor technical review, callout acceptance and device gates (`LAB002_R4_RELEASE_READINESS_REPORT.md`, on the #374 branch).
 - Branch previews stay public (`*.apexaviation.pages.dev`) and serve drafts. Gating them is a separate owner decision: `docs/seo/alternate-host-indexing-2026-12-10.md`.
+
+## 7. Verification record (2026-12-11, after SEO06)
+
+| Item | Result |
+|---|---|
+| `main` | `c859832`: merge of SEO06 #376 (owner-authorised), deployed to production. Sitemap 60 URLs; Elgin excluded, still `noindex, follow` |
+| #362 reconciled | `dd3ccc3` merges `main` `c859832`. No conflicts. Later commits on this branch are documentation-only (this runbook); the exact head is in the PR description |
+| Systems Lab suites at `dd3ccc3` | unit 78/78, engine e2e 54/54, v0.2 e2e 146/146 (6 profiles, 200 % zoom, no-WebGL), package e2e 83/83, pitot e2e 67/67 |
+| Offline v172 (PGlite 0.3.16, Node v26.13.1) | 32/32 at `dd3ccc3`, re-run on the final documentation head (see PR description) |
+| Repository effect of the tests | none (worktree clean) |
