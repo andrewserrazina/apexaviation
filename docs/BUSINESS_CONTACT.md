@@ -61,6 +61,41 @@ Customer-facing transactional/lifecycle emails:
 - `portal/src/lib/email.js` (ground-school broadcast email — independent
   template, not part of the byte-identity group) — same footer addition.
 
+### Edge Functions that must be redeployed for this to take effect
+
+Supabase Edge Functions are deployed independently of `git push` — pushing
+this branch/merging this PR does **not** update the live functions.
+Confirmed by fetching the currently-deployed `create-free-account` source
+via the Supabase MCP tools: its live code still has the pre-rollout
+footer (no phone line), matching what every other un-redeployed function
+here would show. The following four functions carry the phone-number
+edit in their forced-inline email template and need `deploy_edge_function`
+(or equivalent) after this PR merges for real outbound emails to include
+the phone number:
+
+- `create-free-account`
+- `create-checkout-session`
+- `stripe-webhook`
+- `send-lifecycle-emails`
+
+`_shared/emailTemplate.ts` itself is never imported by any deployed Edge
+Function (confirmed by grepping every function for an actual import
+statement, not just a comment reference) — it exists only as the
+canonical source that `portal/test/emailTemplates.test.js` directly
+imports under Node/Vitest and that the four functions above are checked
+against. Redeploying it is a no-op; it isn't an Edge Function on its own.
+
+`portal/src/lib/email.js` (ground-school broadcast) is portal frontend
+code, shipped with the portal's own build/deploy, not a Supabase Edge
+Function — no separate Supabase deploy needed for it.
+
+Also found during this audit, **out of scope for this rollout**:
+`send-referral-nudge/index.ts` has its own independent
+`emailTemplateReferralNudge()` function (not derived from the shared
+shell) that was not touched here and does not include the phone number.
+Flagging it for a future decision rather than silently expanding this
+PR's scope.
+
 ## What this rollout did NOT touch
 
 - No pre-existing business or personal phone number was found anywhere
