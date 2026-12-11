@@ -12,7 +12,7 @@ This runbook covers step 2. It replaces the ordering section of `DEPLOYMENT_AND_
 
 ## 0. Current production state (read-only checks, 2026-12-11)
 
-### Website: Cloudflare Pages `apexaviation` → apexaviationtx.com, built from `main` `08a8859`
+### Website: Cloudflare Pages `apexaviation` → apexaviationtx.com (checked at `main` `08a8859`; `main` is now `12364c8` with OPS01, which changes no Systems Lab URL)
 
 | URL on apexaviationtx.com | Today | After step 2 |
 |---|---|---|
@@ -55,13 +55,30 @@ Read-only checks run 2026-12-11:
 
 | # | Prerequisite | Who | Status 2026-12-11 |
 |---|---|---|---|
-| P1 | OPS01 #375 merged and live, or explicitly deferred. Its only overlap with #362 is `site/portal.html`, in separate sections, and the trial merge is clean | Owner | OPEN |
-| P2 | #362 re-merged with the then-current `main` if `main` moved after `bc73ebf`. All Systems Lab suites pass on the final head | Claude | Met at `bc73ebf` |
-| P3 | GitHub CI on the final head: `physics-parity-and-content` passes. `lint-test-build` has no failure other than the existing Elgin sitemap test (`docs/seo/ELGIN_SITEMAP_TEST_FAILURE.md`), which also fails on `main` | Claude | Met at `bc73ebf` |
+| P1 | OPS01 #375 merged and live, or explicitly deferred | Owner | **MET**: merged to `main` as `12364c8`. #362 re-merged with it (`7ac8197`); `portal.html` keeps both the phone row and the hub link |
+| P2 | #362 re-merged with the then-current `main` if `main` moved again. All Systems Lab suites pass on the final head | Claude | Met at `7ac8197` (re-check if `main` moves) |
+| P3 | GitHub CI on the final head: `physics-parity-and-content` passes. `lint-test-build` has no failure other than the existing Elgin sitemap test (`docs/seo/ELGIN_SITEMAP_TEST_FAILURE.md`), which also fails on `main` and is fixed by SEO06 #376 (draft). If #376 merges first, re-merge `main` and expect `lint-test-build` fully green | Claude | Check on `7ac8197` |
 | P4 | Owner phone check of hub and pitot-static on the #362 preview (`IPHONE_TEST_CHECKLIST.md`, part A) | Owner | OPEN |
-| P5 | v172 offline test `node test/systems-lab/db/v172.pglite.mjs <repo>` passes (32/32) on the exact commit. Needs `@electric-sql/pglite` installed outside the repo; not installed in this environment | Claude, once the owner approves installing PGlite | OPEN |
-| P6 | Recovery point: the owner confirms point-in-time recovery is enabled for `ApexAdvantage` (Dashboard → Database → Backups), or takes a manual backup | Owner | OPEN |
+| P5 | v172 offline test passes (32/32) on the exact commit (procedure below) | Claude, **after owner authorisation to install PGlite** | **OPEN**: prepared, not run |
+| P6 | Recovery point: the owner confirms point-in-time recovery is enabled for `ApexAdvantage` (Dashboard → Database → Backups), or takes a manual backup | Owner | **OPEN** (not verified) |
 | P7 | A quiet window of about 30 minutes, with the owner at the Cloudflare dashboard and someone able to run the checks | Owner | OPEN |
+
+### P5 procedure: prepared, **not run** (waiting for owner authorisation to install PGlite)
+
+Everything happens in a scratch folder outside the repository. No repository dependency, lockfile, production database or migration record is touched.
+
+```sh
+SCRATCH="<session scratchpad>/pglite-v172"     # outside the repo
+REPO="C:/Apex/apexaviation-v02"                 # worktree at the exact #362 commit being shipped
+mkdir -p "$SCRATCH" && cd "$SCRATCH"
+npm init -y >/dev/null
+npm i --no-save --no-audit --no-fund @electric-sql/pglite@0.3   # downloads PGlite (WASM Postgres 17) from npm
+cp "$REPO/test/systems-lab/db/v172.pglite.mjs" .                 # ESM bare imports resolve next to the script, not via NODE_PATH
+node v172.pglite.mjs "$REPO" results.json                         # expect 32/32, no FAIL lines
+git -C "$REPO" rev-parse HEAD                                     # record the commit tested
+```
+
+The test builds a fresh in-memory database in production order: v168, then v169–v171 (read from `$REPO/portal/`), then v172. It checks the schema, constraints, RLS and the client writes in `site/systems-lab/lib/progress.js`. It never connects to Supabase. Afterwards, delete `$SCRATCH`.
 
 ## 2. Sequence (one sitting)
 
