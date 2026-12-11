@@ -34,7 +34,7 @@ function template(content) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
       <tr><td style="padding:20px 24px 28px;border-top:1px solid #E5E7EB;">
         <p style="font-size:12px;color:#4B5563;margin:16px 0 0;text-align:center;font-family:Arial,Helvetica,sans-serif;">
-          Apex Aviation &middot; Austin, TX &middot; <a href="${ORIGIN}/ground-schedule" style="color:#4B5563;text-decoration:underline;">View Schedule</a>
+          Apex Aviation &middot; Austin, TX &middot; (512) 273-7510 &middot; <a href="${ORIGIN}/ground-schedule" style="color:#4B5563;text-decoration:underline;">View Schedule</a>
         </p>
       </td></tr>
     </table>

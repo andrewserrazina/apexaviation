@@ -96,3 +96,16 @@ wording matches the Austin page, and link to Austin for metro context.
 3. Re-add `https://apexaviationtx.com/flight-training-elgin` to
    `site/sitemap.xml`.
 4. Request indexing in Search Console.
+
+## Known failing test (not a regression)
+
+`portal/test/cityPagesSeoConsolidation.test.js`'s "lists no noindexed city
+page" assertion fails on `main` as of this Elgin noindex (and will keep
+failing until Elgin's noindex is lifted per the steps above). This was
+confirmed independently during OPS01 (business phone rollout, PR #375) by
+stashing that PR's changes and re-running the suite against unmodified
+`main` — same single failure, unrelated to that PR's content. Anyone
+running the full portal suite on an unrelated branch should expect this
+one failure and not treat it as something their own change broke. This
+note does not change the indexing decision above; Elgin stays `noindex,
+follow` until it gets its content rewrite.
