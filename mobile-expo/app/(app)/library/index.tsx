@@ -127,6 +127,18 @@ export default function LibraryTabScreen() {
         <Button label="Open Ground School" onPress={() => router.push('/(app)/ground-school')} />
       </Card>
 
+      {__DEV__ ? (
+        // MOB03A-R3: temporary DEV-only entry point into the Systems Lab
+        // feasibility prototype (app/(app)/dev/systems-lab-prototype.tsx),
+        // same href: null + explicit-button pattern as Ground School above.
+        // Never rendered in a production build -- remove once the
+        // prototype graduates to a real integration or is no longer needed.
+        <Card>
+          <SectionHeader title="Systems Lab Prototype (dev)" subtitle="Internal feasibility test -- not for students" />
+          <Button label="Open Systems Lab Prototype" onPress={() => router.push('/(app)/dev/systems-lab-prototype')} />
+        </Card>
+      ) : null}
+
       {packs.length === 0 ? (
         <EmptyState title="Nothing here yet" message="Study Packs will appear here as they become available." />
       ) : (

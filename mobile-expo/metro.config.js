@@ -21,4 +21,16 @@ const config = getDefaultConfig(projectRoot)
 config.watchFolders = [workspaceRoot]
 config.resolver.nodeModulesPaths = [path.resolve(projectRoot, 'node_modules')]
 
+// .glb is not in Expo's default assetExts. Narrow, low-collision addition
+// (nothing else in this app uses .glb) so the Systems Lab feasibility
+// prototype's one real binary asset (dev/systems-lab-prototype/assets/
+// systems-lab/packages/pitot-static/0.1.0/model/pa28-140.glb) can be
+// require()'d and resolved to a real on-device file via expo-asset, the
+// same way any other Metro asset is -- see
+// dev/systems-lab-prototype/SystemsLabPrototypeScreen's materialization
+// step for why this one file uses the asset pipeline while its sibling
+// .js/.css/.json files (sourceExts, not assetExts, and not safe to add
+// globally) are embedded as text instead.
+config.resolver.assetExts = [...config.resolver.assetExts, 'glb']
+
 module.exports = config
