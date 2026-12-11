@@ -152,8 +152,8 @@ Every device result so far comes from emulation: Playwright with SwiftShader. Em
 
 | Gate | Status |
 |---|---|
-| L1: TCDS E-286 Rev 21 supplied and compared (Gate A) | OPEN: the candidate URL did not resolve on 2026-12-11, and DRS verification wasn't possible (see the technical validation requirements) |
-| L2: instructor technical review signed (Gate B) | OPEN |
+| L1: TCDS E-286 Rev 21 supplied and compared (Gate A) | **Partly met.** Rev 21 retrieved (2 identical third-party copies, SHA-256 `7ff02bbc…58ae2`, 13 pages, dated April 30, 2013) and the 12-item comparison is done: 11 same, **A9 carburetor differs** (Rev 21 lists LVC-5-5BPA for the -A4M; the manifest says MA-4-5). **OPEN:** official FAA DRS authentication, and the reviewer's decision on A9 |
+| L2: instructor technical review signed (Gate B) | OPEN. Includes the R4 crank-cheek correction (Note 12: no dampers on the -A4M) |
 | L3: owner's revised callouts incorporated and acceptance recorded | Incorporated: 0.2.0, commit `8f66e4c`. Acceptance OPEN |
 | L4: physical-device checklist passed | OPEN |
 | L5: owner promotion authorisation; then status `candidate → released`, packager allowlist, new package version | OPEN |

@@ -9,57 +9,84 @@ The manifest is `site/systems-lab/packages/o360-engine/0.1.1/manifest.json`. Its
 - `release_gates`: `operators_manual_verified: true`, `tcds_latest_compared: false`, `instructor_technical_review: false`
 - `open_gates`: `["tcds_latest_compared", "instructor_technical_review"]`
 
-Nothing in this file has been checked yet. It is a work list. Claude cannot close either gate: the Rev 21 PDF is not obtainable by automated means (the FAA DRS refuses non-browser clients), and the technical review needs a qualified instructor.
+Gate A's comparison was completed on 2026-12-11 against a third-party copy of Rev 21 (below). Gate B is still a work list. Claude cannot close either gate: authenticating the Rev 21 copy needs the official FAA DRS, which refuses non-browser clients; the A9 discrepancy needs a reviewer's decision; and the technical review needs a qualified instructor.
 
 ## Gate A: TCDS E-286 current revision (`tcds_latest_compared`)
 
 **What's needed first:** the owner supplies the FAA PDF of **TCDS E-286, Revision 21**, the current revision for the Lycoming O-360 series. The model was validated against Rev 20 (2009-08-10), from a copy in an NTSB docket.
 
-### Retrieval attempt, 2026-12-11: unsuccessful. Gate A stays OPEN
-
-The owner located a candidate copy and asked for it to be retrieved, verified against the FAA DRS record, and compared.
+### Document record (retrieved 2026-12-11 18:26 UTC)
 
 | Field | Record |
 |---|---|
-| Candidate URL (owner-supplied) | `https://courses.etlaviation.com/wp-content/uploads/2023/10/HO-360-Type-Certificate-Data-Sheet-E-286.pdf` |
-| Stated identity (owner, unverified) | FAA TCDS E-286, Revision 21, dated April 30, 2013 |
-| Provenance | Third-party training-provider website, not an FAA host. Even if retrieved, it would need comparison with the FAA DRS record before it could close the gate |
-| Retrieval date and time | 2026-12-11, about 18:15 UTC |
-| Result | **Not retrieved.** The hostname `courses.etlaviation.com` did not resolve: `curl` error 6 "Could not resolve host", including via public DNS-over-HTTPS. An independent web fetch also failed (`getaddrinfo ENOTFOUND`). No bytes were received |
-| SHA-256 | **None.** There is no file to hash |
-| Applicable engine variants, page references | **Not determinable** without the document |
-| Official FAA DRS verification | **Not performed.** DRS refuses non-browser clients, as already recorded in `FINAL_INTEGRATION_REVIEW.md` §5, and the browser extension was not connected in this session |
-| Comparison table below | **Not filled in.** No Rev 21 value was invented or inferred |
+| Copy 1 | `https://docs.northeastcomanche.org/tcds/e_286-rev_21.pdf` (owner-supplied). HTTP 200, `application/pdf`, 73,696 bytes |
+| Copy 2 | `https://openairdocs.org/files/sha256/7f/f0/7ff02bbc15a2ed76530a5c20e55f82b4459495b43dd8446c5736757d09858ae2` (owner-supplied). HTTP 200, `application/pdf`, 73,696 bytes |
+| SHA-256 (both) | `7ff02bbc15a2ed76530a5c20e55f82b4459495b43dd8446c5736757d09858ae2` |
+| Copies compared | **Byte-identical.** The hashes match each other and the content address in the openairdocs URL |
+| Provenance | Both are third-party hosts, not FAA. The 2026-12-11 attempt at the earlier candidate (`courses.etlaviation.com`) failed: the host doesn't resolve |
+| PDF metadata | PDF 1.5, 13 pages, letter size, not encrypted. Title "Microsoft Word - E-286_Rev_21.doc", Producer Acrobat Distiller 10.1.1, created and modified 2013-05-23 |
+| Revision (page 1 header) | **E-286 Revision 21, Lycoming Engines, April 30, 2013** |
+| Completeness | Pages are numbered "Page n of 13" with no gaps, and the last page ends "....END....". The page-revision index on page 1 lists 13 pages: **pages 1, 5, 9, 10, 11, 12, 13 at Rev 21**; page 2 at Rev 16, 3 at 17, 4 at 16, 6 at 16, 7 and 8 at 18. The document is internally consistent and complete |
+| Variants covered (page 1) | O-360: the -A, -B, -C, -D, -E, -F, -G and -J series listed on page 1, **including -A4M**. LO-360: -A1G6D, -A1H6, -E1AD, -E1A6D, -E2AD, -E1BD, -E2BD. HO-360: -A1A, -B1A, -B1B, -C1A |
+| Official FAA DRS verification | **Not achieved.** `drs.faa.gov` serves a browser-only app (HTML shell, 200), and its data API returns 403 to non-browser clients. The Claude in Chrome extension was not connected. **Authentication gate stays OPEN** (see below) |
+| Rev 20 baseline | The values recorded in manifest `spec` (Rev 20, 2009-08-10, NTSB-docket copy). The Rev 20 PDF isn't in the repository, so only those values could be compared, not page-for-page text |
 
-Possible paths to close this gate:
-1. **Preferred:** the owner downloads E-286 from the FAA DRS (drs.faa.gov → Type Certificate Data Sheets → "E-286") in a browser and puts the PDF in the repository or the session. Claude then records the SHA-256, revision, date, page count, the variants covered (confirm the O-360-A4M is listed) and the page reference for each item, and fills in the table.
-2. The owner downloads the etlaviation copy in a browser, if the site is reachable from their network. It still has to be checked against the DRS record: same revision number, date and page count.
-3. Connect the Claude in Chrome extension and ask again, so Claude can open DRS in a browser session.
+### Rev 20 vs Rev 21 comparison (O-360-A4M)
 
-Until one of these is done, `tcds_latest_compared` stays `false`, and LAB 002 stays NO-GO.
+"Shown?" means the item appears in the lab's Specifications panel (`o360-app.js` lists every confirmed `spec` entry) or in lesson text.
 
-Compare each item below between Rev 20 and Rev 21. All of them are `confirmed` against Rev 20 in the manifest's `spec` block.
-
-| # | Item (manifest key) | Rev 20 value used | Shown to students? | Rev 21 value | Same? |
+| # | Item (manifest key) | Rev 20 value used | Shown? | Rev 21 value and page | Same? |
 |---|---|---|---|---|---|
-| A1 | Type (`type`) | 4HO-A: four cylinder, horizontally opposed, air cooled, direct drive | Yes (Learn, specs) | | |
-| A2 | Bore (`bore_in`) | 5.125 in | Yes, and drives geometry | | |
-| A3 | Stroke (`stroke_in`) | 4.375 in | Yes, and drives geometry and motion | | |
-| A4 | Displacement (`displacement_cuin`) | 361 cu in | Yes | | |
-| A5 | Compression ratio, -A4M (`compression_ratio`) | 8.5:1 | Yes | | |
-| A6 | Rated power (`rated_power`) | 180 hp at 2700 rpm (max continuous and takeoff, sea level) | Yes | | |
-| A7 | Ignition timing (`spark_timing_btc_deg`) | 25° BTC | Yes, and drives spark timing | | |
-| A8 | Ignition (`ignition`) | Dual: Slick 4051; 4050 or 4051 magnetos | "Dual ignition" only; part numbers not shown | | |
-| A9 | Carburetor (`carburetor`) | Volare MA-4-5 | Check against the Learn/Diagnose text | | |
-| A10 | Dry weight, -A4M (`dry_weight_lb`) | 261 lb | Check | | |
-| A11 | -A4M variant note (`a4m_variant`) | Same as -A4A except Slick 4051/4050 magnetos; no crankshaft dampers | Not shown | | |
-| A12 | Any new note, AD reference or model change affecting the -A4M | n/a | n/a | | |
+| A1 | Type (`type`) | 4HO-A: four cylinder, horizontally opposed, air cooled, direct drive | Yes | "4HO-A Direct Drive" (p.1 table); "Four cylinder, horizontally opposed, air cooled, direct drive" (Note 5, O-360-A1A basic model, p.9) | **Same** |
+| A2 | Bore (`bore_in`) | 5.125 in | Yes, and geometry | 5.125 (p.2, "Bore and stroke, in. 5.125 X 4.375") | **Same** |
+| A3 | Stroke (`stroke_in`) | 4.375 in | Yes, and motion | 4.375 (p.2) | **Same** |
+| A4 | Displacement (`displacement_cuin`) | 361 cu in | Yes | 361 (p.2) | **Same** |
+| A5 | Compression ratio (`compression_ratio`) | 8.5:1 | Yes | -A4M 8.5:1 (Note 9, p.12) | **Same** |
+| A6 | Rated power (`rated_power`) | 180 hp at 2700 rpm, max continuous and takeoff, sea level | Yes | Max continuous 180-2700 (p.1, column that includes -A4M); takeoff 180-2700 (p.2) | **Same** |
+| A7 | Ignition timing (`spark_timing_btc_deg`) | 25° BTC | Yes, and spark timing | 25 (p.2, "Timing, °BTC") | **Same** |
+| A8 | Ignition (`ignition`) | Dual: Slick 4051; 4050 or 4051 | Yes | -A4M "Slick 4051; 4050 or 4051" (Note 9, p.12); "Slick 4051 and 4050 magnetos" (Note 5, p.9) | **Same** |
+| A9 | Carburetor (`carburetor`) | Volare (formerly Precision / Facet / Marvel-Schebler) **MA-4-5** | **Yes** (Specifications panel) | -A4M row, Carburetion column: **LVC-5-5BPA** (Note 9, p.12), visually confirmed on the rendered page and in the PDF text layer. Footnote: "For alternate carburetors see latest revision of Lycoming Service Instruction 1523" | **DIFFERENT. Needs resolution before release** (see A9 note) |
+| A10 | Dry weight (`dry_weight_lb`) | 261 lb | Yes | -A4M 261 (Note 5, p.9) | **Same** |
+| A11 | -A4M variant (`a4m_variant`) | Identical to -A4A (stiffer crankshaft than -A3A) except Slick 4051/4050 magnetos; no crankshaft dampers | Yes | -A4M "Identical to O-360-A4A except is equipped with Slick 4051 and 4050 magnetos instead of with Bendix S4LN-21 and S4LN-204 magnetos"; -A4A "Similar to O-360-A3A except has stiffer crankshaft" (Note 5, p.9). Crankshaft dampers "See Note 12" (p.2); Note 12 (p.13) | **Same** |
+| A12 | Other notes affecting the -A4M | n/a | n/a | Note 3 (p.6, accessory drives): an eligibility footnote names -A4A, -A4AD, -A4D, -A4M, -A4N, -A4P; no student content covers accessory drives. Note 4 (p.9): spark plugs per Lycoming SI 1042. Notes 10–11 (p.13): cancelled models and starters/alternators, none -A4M-specific. Rev 21-revised pages (1, 5, 9–13) contain no -A4M value that differs from the manifest **except A9** | No other student-facing change found |
 
-**To close Gate A:**
-1. Fill in the table. Any difference must be fixed in the manifest `spec`, and in student text where it is shown.
-2. Changing the manifest or approved content invalidates the instructor-approval digests (`instructor-approval-record.json`), so it needs a new approval entry.
-3. Update the manifest's `sources.tcds` to cite Rev 21 and set `tcds_latest_compared: true` in a new package version (0.1.2). Don't edit 0.1.1 in place: it is under the approval digest.
-4. Update `TECHNICAL_REFERENCE_REGISTER.md` R5a to "Verified" with the date.
+**A9 carburetor note:**
+- Rev 21's Note 9 table lists **LVC-5-5BPA** for the -A4M. The manifest, from the Rev 20 reading, says MA-4-5.
+- The same table gives MA-4-5 to other models (for example -A3D, -A4AD, -A4D).
+- Claude can't tell whether this is a real Rev 21 change, a transcription in Rev 21, or a misreading of the Rev 20 copy: the Rev 20 PDF isn't available to re-check.
+- **Do not change the manifest on this basis alone.** The reviewer must:
+  1. confirm the -A4M carburetion entry against the official DRS copy of Rev 21, and re-check Rev 20;
+  2. decide what to show students, for example "see TCDS Note 9 and Lycoming SI 1523", or remove the part number;
+  3. make any change in a new package version (0.1.2) with a new approval entry.
+- Until then, the A9 row blocks `tcds_latest_compared`.
+
+### Note 12: crankshaft dampers and the illustration
+
+Note 12 (Rev 21, p.13) says: "Engines of this series incorporate no crankshaft dampers unless the digit '6' follows the model designation… Engines so designated have one 6.3 and one 8th order pendulum type counter-weight." Note 5 (p.9) likewise gives a counterweighted crankshaft only to the "6" models (-A1F6, -A1G6, -A1H6).
+
+The O-360-A4M has no "6", so **no crankshaft dampers or pendulum counterweights**. This agrees with the manifest's `a4m_variant` ("no crankshaft dampers").
+
+**The R3 illustration conflicted:** each crank throw had a half-disc counterweight lobe, which could suggest counterweights apply to every O-360 model.
+
+**Corrected in R4:**
+- The lobes are removed. Each throw now has two plain cheeks and a crankpin (`lib/engine3d.js`, crank throw comment cites Notes 5 and 12).
+- `LAB002_R3_ENGINE_MODEL.md` is updated to match.
+- No pendulum damper is drawn anywhere, and no student text mentions counterweights or dampers apart from the manifest row quoted above.
+- This removes geometry rather than adding any. The reviewer should still confirm under B3 that the plain-cheek illustration is acceptable.
+
+### Gate A status
+
+| Sub-gate | Status |
+|---|---|
+| A-doc: Rev 21 obtained, hashed, complete, variants and pages recorded | **MET** (third-party copies) |
+| A-auth: copy authenticated against the official FAA DRS record | **OPEN.** Owner: open drs.faa.gov in a browser, search "E-286", download Revision 21 and give it to Claude. If its SHA-256 equals `7ff02bbc…58ae2`, the third-party copy is authenticated. If not, re-run the comparison on the official copy |
+| A-cmp: 12-item comparison | **Done. 11 same, 1 different (A9 carburetor)** |
+| A-res: A9 resolved by the reviewer, manifest updated in a new version if needed | **OPEN** |
+
+`tcds_latest_compared` stays **false** until A-auth and A-res are met. When they are:
+1. Cite Rev 21 in `sources.tcds` and the `spec` sources.
+2. Set the gate to true in package 0.1.2, with a new approval entry. **Don't edit 0.1.1 in place**: it is under the approval digest.
+3. Update `TECHNICAL_REFERENCE_REGISTER.md` R5a.
 
 ## Gate B: instructor technical review (`instructor_technical_review`)
 
@@ -100,6 +127,7 @@ See `LAB002_R3_ENGINE_MODEL.md`. The reviewer confirms none of the following mis
 - [ ] The valve-train layout is schematic (valves fore and aft, pushrods under the cylinders, rocker covers). It is not the O-360's actual valve angle, rocker geometry or port positions. Is the "schematic" note sufficient?
 - [ ] Two spark plugs per cylinder (dual ignition): placement is schematic.
 - [ ] Finned barrels and heads, case shape, sump and propeller flange are illustrative.
+- [ ] Crank throws are drawn with plain cheeks: no counterweights or dampers, per TCDS Notes 5 and 12 for the -A4M (R4 correction). Acceptable?
 - [ ] The section cutaway is a teaching view, not a maintenance procedure.
 
 ### B4. Content (DRAFT items)
