@@ -64,9 +64,21 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   await page.locator('#engine-canvas').scrollIntoViewIfNeeded();
   await shot('01_cutaway');
 
+  // R3: render budget, opening state, draft callouts (localhost counts as a preview host)
+  const info0 = await page.evaluate(() => window.APEX_O360.renderInfo());
+  check(dev, 'R3: frame within budget (<= 100 draw calls, <= 50k triangles)', info0 && info0.calls <= 100 && info0.triangles <= 50000, info0);
+  check(dev, 'R3: "Why it matters" callout shown for the current stroke (preview)', await page.$eval('#phase-why', (e) => !e.hidden && e.textContent.length > 40));
+  check(dev, 'R3: timeline callout shown (preview)', await page.$eval('#timeline-why', (e) => !e.hidden));
+  check(dev, 'R3: valve rows named IN and EX on the timeline', (await page.$$eval('.o360-tl__row', (els) => els.map((e) => e.textContent))).join() === 'IN,EX');
+
   // transport (the lab autoplays unless reduced motion is set: pause first so the step is measurable)
   check(dev, 'autoplays on load', (await page.textContent('#btn-play')).trim() === 'Pause');
   await page.click('#btn-play');
+  await page.waitForTimeout(500);       // let the tap's scroll/resize settle (each legitimately renders once)
+  const f0 = (await page.evaluate(() => window.APEX_O360.renderInfo())).frames;
+  await page.waitForTimeout(800);
+  const f1 = (await page.evaluate(() => window.APEX_O360.renderInfo())).frames;
+  check(dev, 'R3: no frames rendered while paused and idle (render on demand)', f1 === f0, { f0, f1 });
   const c0 = await crankOf(page);
   await page.click('#btn-fwd');
   const c1 = await crankOf(page);
@@ -111,11 +123,14 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
     if (t !== before) { picked = { t, fx, fy }; break outer; }
   }
   check(dev, 'tapping the engine selects a part', picked, picked);
+  await page.selectOption('#part-select', 'piston');
+  check(dev, 'R3: choosing a part from the list names it in the panel', /piston/i.test(await page.textContent('#part-title')));
   await shot('04_part_selected');
 
   // guided lesson
   await page.click('#t-guided');
   await page.waitForSelector('.guide__title:not(:empty)');
+  await page.waitForTimeout(900);       // R2+: choosing a tab smooth-scrolls its workspace into view; let it finish
   if (opts.isMobile) {
     // v0.2: the engine stays pinned under the tabs while the lesson scrolls beneath it.
     // R2: the lesson sits in the rail inside .o360-stage, so the viewer itself is the pinned element.
@@ -150,6 +165,26 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   await shot('07_sources', true);
 
   check(dev, 'no console errors', errs.length === 0, errs.slice(0, 5));
+  await ctx.close();
+}
+
+// R3: opening state and reduced motion (no autoplay, so the opening angle is what the student sees first).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  await ctx.route('**/analytics-events.js*', r => r.fulfill({ contentType: 'text/javascript', body: 'window.apexTrack = function () {};' }));
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/systems-lab/o360-engine`);
+  await page.waitForFunction(() => window.APEX_O360?.ready, null, { timeout: 40000 });
+  const st = await page.evaluate(() => window.APEX_O360.state().cylinders.find((c) => c.cylinder === 1));
+  check('reduced_motion', 'R3: opens mid-intake: intake valve open, exhaust valve closed', st.phase === 'intake' && st.intake_lift > 0.9 && st.exhaust_lift === 0,
+    { local: st.local_deg, in: st.intake_lift, ex: st.exhaust_lift });
+  check('reduced_motion', 'R3: stroke card says intake open / exhaust closed', (await page.textContent('#valve-in')) === 'open' && (await page.textContent('#valve-ex')) === 'closed');
+  check('reduced_motion', 'R3: no autoplay under reduced motion', (await page.textContent('#btn-play')).trim() === 'Play');
+  await page.click('[data-camera="top"]');
+  await page.waitForTimeout(200);
+  const fa = (await page.evaluate(() => window.APEX_O360.renderInfo())).frames;
+  await page.waitForTimeout(500);
+  check('reduced_motion', 'R3: camera preset jumps (no easing frames after it lands)', (await page.evaluate(() => window.APEX_O360.renderInfo())).frames === fa);
   await ctx.close();
 }
 
