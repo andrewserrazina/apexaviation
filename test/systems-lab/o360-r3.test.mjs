@@ -37,14 +37,15 @@ test('callouts carry the owner-supplied wording verbatim and are a separate draf
   assert.equal(callouts.status, 'draft');
   assert.match(callouts.review.status, /pending instructor acceptance/);
   assert.deepEqual(callouts.phases, {
-    intake: 'The cylinder draws in the fuel-air mixture needed for combustion. Restrictions can reduce available engine power.',
-    compression: 'Compressing the mixture prepares it for efficient combustion. Poor compression can reduce engine performance.',
-    power: 'Combustion drives the piston, producing torque that ultimately turns the propeller.',
-    exhaust: 'Removing burned gases prepares the cylinder for its next intake stroke.',
+    intake: 'The cylinder draws in a fuel-air mixture. Restrictions in the induction system can reduce airflow and available engine power.',
+    compression: 'The piston compresses the fuel-air mixture before ignition. Poor cylinder compression can reduce engine power and efficiency.',
+    power: 'Expanding combustion gases drive the piston, turning the crankshaft and ultimately the propeller.',
+    exhaust: 'The piston expels burned gases, preparing the cylinder for the next intake stroke.',
   });
-  assert.equal(callouts.timeline, 'Staggered power strokes across the four cylinders help maintain continuous engine rotation.');
+  assert.equal(callouts.timeline, 'Staggered power strokes across the four cylinders help deliver smoother, more continuous torque to the crankshaft.');
   const lesson = read('../../site/systems-lab/content/o360-four-stroke-lesson.json');
-  assert.ok(!lesson.includes('Restrictions can reduce available engine power'), 'approved lesson file untouched');
+  assert.ok(!lesson.includes('Restrictions in the induction system'), 'approved lesson file untouched');
+  assert.equal(callouts.version, '0.2.0');
 });
 
 test('callouts stay out of production: preview-host gate in the page and not in the release packager allowlist', () => {

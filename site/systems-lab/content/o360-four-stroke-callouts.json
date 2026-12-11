@@ -2,20 +2,20 @@
   "schema": "apex.systems-lab-callouts/1",
   "id": "o360-four-stroke-callouts",
   "lab": "o360-four-stroke",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "review": {
     "status": "pending instructor acceptance",
-    "requested": "2026-12-10",
-    "source": "Owner brief LAB002-R3, section 3 (wording supplied by the owner, CFI/CFII). Recorded by Claude; not yet accepted for release.",
+    "requested": "2026-12-11",
+    "source": "Owner response to LAB002-R4 (2026-12-11), revised wording supplied by the owner (CFI/CFII), replacing the LAB002-R3 text. Recorded verbatim by Claude; not yet accepted for release.",
     "record": "docs/systems-lab-v0.2/LAB002_R3_CALLOUTS_ACCEPTANCE.md"
   },
   "label": "Why it matters",
   "phases": {
-    "intake": "The cylinder draws in the fuel-air mixture needed for combustion. Restrictions can reduce available engine power.",
-    "compression": "Compressing the mixture prepares it for efficient combustion. Poor compression can reduce engine performance.",
-    "power": "Combustion drives the piston, producing torque that ultimately turns the propeller.",
-    "exhaust": "Removing burned gases prepares the cylinder for its next intake stroke."
+    "intake": "The cylinder draws in a fuel-air mixture. Restrictions in the induction system can reduce airflow and available engine power.",
+    "compression": "The piston compresses the fuel-air mixture before ignition. Poor cylinder compression can reduce engine power and efficiency.",
+    "power": "Expanding combustion gases drive the piston, turning the crankshaft and ultimately the propeller.",
+    "exhaust": "The piston expels burned gases, preparing the cylinder for the next intake stroke."
   },
-  "timeline": "Staggered power strokes across the four cylinders help maintain continuous engine rotation."
+  "timeline": "Staggered power strokes across the four cylinders help deliver smoother, more continuous torque to the crankshaft."
 }
