@@ -3007,33 +3007,33 @@
 
     function recalc() {
       var bewW = num('wb-bew-weight'), bewM = num('wb-bew-moment');
-      var bewA = bewW ? bewM / bewW : 0;
+      var bewA = WBCalcCore.arm(bewM, bewW);
 
-      var frontW = num('wb-front-weight'), frontA = num('wb-front-arm'), frontM = frontW * frontA;
-      var rearW = num('wb-rear-weight'), rearA = num('wb-rear-arm'), rearM = rearW * rearA;
-      var bagW = num('wb-bag-weight'), bagA = num('wb-bag-arm'), bagM = bagW * bagA;
+      var frontW = num('wb-front-weight'), frontA = num('wb-front-arm'), frontM = WBCalcCore.moment(frontW, frontA);
+      var rearW = num('wb-rear-weight'), rearA = num('wb-rear-arm'), rearM = WBCalcCore.moment(rearW, rearA);
+      var bagW = num('wb-bag-weight'), bagA = num('wb-bag-arm'), bagM = WBCalcCore.moment(bagW, bagA);
 
       var zfwW = bewW + frontW + rearW + bagW;
       var zfwM = bewM + frontM + rearM + bagM;
-      var zfwA = zfwW ? zfwM / zfwW : 0;
+      var zfwA = WBCalcCore.arm(zfwM, zfwW);
 
-      var fuelW = num('wb-fuel-weight'), fuelA = num('wb-fuel-arm'), fuelM = fuelW * fuelA;
+      var fuelW = num('wb-fuel-weight'), fuelA = num('wb-fuel-arm'), fuelM = WBCalcCore.moment(fuelW, fuelA);
 
       var rampW = zfwW + fuelW;
       var rampM = zfwM + fuelM;
-      var rampA = rampW ? rampM / rampW : 0;
+      var rampA = WBCalcCore.arm(rampM, rampW);
 
-      var taxiW = num('wb-taxi-weight'), taxiA = num('wb-taxi-arm'), taxiM = taxiW * taxiA;
+      var taxiW = num('wb-taxi-weight'), taxiA = num('wb-taxi-arm'), taxiM = WBCalcCore.moment(taxiW, taxiA);
 
       var toW = rampW - taxiW;
       var toM = rampM - taxiM;
-      var toA = toW ? toM / toW : 0;
+      var toA = WBCalcCore.arm(toM, toW);
 
-      var burnW = num('wb-burn-weight'), burnA = num('wb-burn-arm'), burnM = burnW * burnA;
+      var burnW = num('wb-burn-weight'), burnA = num('wb-burn-arm'), burnM = WBCalcCore.moment(burnW, burnA);
 
       var ldgW = toW - burnW;
       var ldgM = toM - burnM;
-      var ldgA = ldgW ? ldgM / ldgW : 0;
+      var ldgA = WBCalcCore.arm(ldgM, ldgW);
 
       var mgw = num('wb-mgw');
 
@@ -3071,17 +3071,19 @@
       ldgStatusEl.className = ldgPass ? 'wb-status-pass' : 'wb-status-check';
 
       var altimeter = num('wb-altimeter'), fieldElev = num('wb-field-elev'), oat = num('wb-oat');
-      var pa = 1000 * (29.92 - altimeter) + fieldElev;
-      var da = 120 * (oat - 15) + pa;
+      var pa = WBCalcCore.pressureAltitude(altimeter, fieldElev);
+      var isaTemp = WBCalcCore.isaTempAtPressureAltitude(pa);
+      var da = WBCalcCore.densityAltitude(pa, oat);
       setText('wb-pa', fmt0(pa));
+      setText('wb-isa-temp', fmt1(isaTemp));
       setText('wb-da', fmt0(da));
 
       var vaMax = num('wb-va-max');
       setText('wb-va-to-weight', fmt0(toW));
       setText('wb-va-ldg-weight', fmt0(ldgW));
       setText('wb-va-mgw', fmt0(mgw));
-      var vaTo = mgw > 0 && toW > 0 ? vaMax * Math.sqrt(toW / mgw) : 0;
-      var vaLdg = mgw > 0 && ldgW > 0 ? vaMax * Math.sqrt(ldgW / mgw) : 0;
+      var vaTo = WBCalcCore.vaAtWeight(vaMax, toW, mgw);
+      var vaLdg = WBCalcCore.vaAtWeight(vaMax, ldgW, mgw);
       setText('wb-va-to', fmt1(vaTo));
       setText('wb-va-ldg', fmt1(vaLdg));
     }

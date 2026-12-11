@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free Tool: Weight &amp; Balance Calculator | Apex Advantage</title>
-  <meta name="description" content="Get the free interactive Weight & Balance Calculator instantly when you create your Apex Advantage account — PA-28-181 weight & balance, CG envelope check, density altitude, and Va, plus a downloadable Excel worksheet." />
+  <meta name="description" content="Get the free interactive Weight & Balance Calculator with your Apex Advantage account -- CG envelope, density altitude, Va, plus a downloadable worksheet." />
   <meta property="og:title" content="Free Tool: Weight & Balance Calculator | Apex Advantage" />
   <meta property="og:description" content="An interactive weight & balance calculator built on the same six-step method taught in Apex Advantage Module 13 — free the moment you sign up, plus a downloadable worksheet you can adapt to any aircraft." />
   <meta property="og:type" content="website" />
@@ -128,9 +128,30 @@
     .cp-sample-row__text { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.8; }
     .cp-sample-row--eval .cp-sample-row__text { color: rgba(255,255,255,0.65); font-style: italic; }
     .cp-sample-table { width: 100%; border-collapse: collapse; }
-    .cp-sample-table th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.4); padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .cp-sample-table th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-2); padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .cp-sample-table td { font-size: 13.5px; color: rgba(255,255,255,0.8); padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .cp-sample-table tr.cp-sample-table--total td { font-weight: 800; color: var(--gold); }
+    .wb-demo-input {
+      width: 100%; max-width: 100px; background: rgba(244,180,0,0.08); border: 1px solid rgba(244,180,0,0.3);
+      border-radius: 6px; color: #fff; font-size: 13.5px; font-weight: 600; padding: 6px 8px; font-family: inherit;
+    }
+    .wb-demo-input:focus { outline: none; border-color: var(--gold); background: rgba(244,180,0,0.14); }
+    .wb-demo-input::-webkit-outer-spin-button, .wb-demo-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .wb-demo-input { -moz-appearance: textfield; }
+    .wb-demo-table .wb-demo-computed { font-weight: 700; color: #fff; }
+    .wb-demo-altitude {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 16px; align-items: end;
+      margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .wb-demo-altitude label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.45); margin-bottom: 6px; }
+    .wb-demo-altitude .wb-demo-input { max-width: none; width: 100%; }
+    .wb-demo-altitude__result { display: flex; flex-direction: column; }
+    .wb-demo-altitude__result span { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.45); margin-bottom: 6px; }
+    .wb-demo-altitude__result strong { font-size: 18px; color: var(--gold); font-weight: 800; }
+    @media (max-width: 640px) {
+      .wb-demo-table { font-size: 12px; }
+      .wb-demo-table .wb-demo-input { max-width: 72px; font-size: 12px; padding: 5px 6px; }
+    }
     .cp-creator {
       display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: start; max-width: 780px; margin: 0 auto;
       background: #162C4F; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 40px;
@@ -284,7 +305,7 @@
               Get the Free Calculator
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <div style="font-size:12px;color:rgba(255,255,255,0.4);text-align:center">
+            <div style="font-size:12px;color:var(--gray-2);text-align:center">
               Free Forever &nbsp;·&nbsp; No Credit Card &nbsp;·&nbsp; Works on Phone, Tablet, or Computer
             </div>
           </div>
@@ -315,7 +336,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:16px 28px">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.75)">Adapts to Any Aircraft</span>
+        <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.75)">Editable for Any Aircraft</span>
       </div>
     </div>
   </div>
@@ -343,14 +364,35 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       1B. FREE TOOL PREVIEW
+       1B. FREE, NO-LOGIN DEMO — actually interactive (Content Quality
+       & Organic Growth Initiative §19). Reuses wb-calc-core.js, the
+       same verified math the full member-portal calculator runs on
+       (see portal-stable.js) -- no separate/duplicate formula
+       implementation. Illustrative PA-28-181 example data only; the
+       full calculator (all stations, CG envelope check, downloadable
+       worksheet) still requires the free account below.
   ════════════════════════════════════════════════════════════ -->
+  <section class="section section--light">
+    <div class="container" style="max-width:760px">
+      <h2 class="section__title" style="margin-bottom:16px">Weight, arm, moment, and CG -- in plain terms</h2>
+      <p style="line-height:1.8;margin-bottom:16px"><strong>Weight</strong> is how much a station (the pilot, a passenger, baggage, fuel) actually weighs, in pounds. <strong>Arm</strong> is how far that station sits from the aircraft's reference datum, in inches -- a fixed distance specific to your airplane, taken straight from its POH/AFM weight and balance data. <strong>Moment</strong> is simply weight &times; arm for that station, in pound-inches. Add every station's weight for a <strong>total weight</strong>, add every station's moment for a <strong>total moment</strong>, then divide: <strong>total moment &divide; total weight = center of gravity (CG)</strong>, in inches from the datum. Compare the calculated weight and CG with the aircraft's approved weight limits and CG envelope. The free demonstration below calculates the values; the full registered calculator also provides an envelope check.</p>
+      <div style="background:#162C4F;border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-lg);padding:28px 32px;margin-bottom:16px">
+        <p style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px">A simple worked example -- illustrative math only</p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:10px">Two stations only, to show the arithmetic -- not a real or complete loading condition: empty aircraft at 1,600 lb, arm 85.0 in; one pilot at 170 lb, arm 80.5 in. A real preflight calculation would also include fuel, passengers, and baggage, and would check the result against the aircraft's CG envelope.</p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:4px">Empty aircraft moment: 1,600 &times; 85.0 = <strong>136,000 lb-in</strong></p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:10px">Pilot moment: 170 &times; 80.5 = <strong>13,685 lb-in</strong></p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:0">Total weight 1,770 lb, total moment 149,685 lb-in &rarr; CG = 149,685 &divide; 1,770 = <strong>84.6 in</strong> aft of the datum.</p>
+      </div>
+      <p style="line-height:1.8;color:var(--gray)">That 84.6 in only means something next to your specific aircraft's approved forward and aft CG limits at that weight, published in its POH/AFM -- limits vary by aircraft and sometimes by weight. The free demo below shows this same arithmetic live -- weight, moment, CG, and density altitude -- but it does not check the result against any CG envelope; a registered Apex Advantage account adds the complete calculator with every station, plus the actual CG envelope pass/check and maneuvering speed (Va). And even a passing envelope check is only one condition of airworthiness, not the whole of it -- it doesn't substitute for the aircraft's required inspections, equipment, and maintenance status. You're responsible for checking any real loading against your aircraft's own approved data before you treat it as airworthy.</p>
+    </div>
+  </section>
+
   <section class="section section--navy cp-reveal">
     <div class="container">
       <div class="section__header">
-        <div class="section__eyebrow">Free Resource</div>
+        <div class="section__eyebrow">Free Demo — No Account Required</div>
         <h2 class="section__title">Type a number in.<br/><em class="accent">Watch it calculate.</em></h2>
-        <p class="section__desc" style="max-width:620px">Every gold cell is editable — change your weights, arms, or fuel load and the entire calculator recalculates live: subtotals, CG, pressure and density altitude, and Va all update instantly.</p>
+        <p class="section__desc" style="max-width:620px">Try it right now, no signup — edit any gold cell below and every subtotal recalculates live: zero fuel weight, takeoff weight, CG, and density altitude. This is illustrative example data, not a real aircraft's actual loading. Studying for your checkride? See how this fits into the <a href="private-pilot-acs-study-guide" style="color:var(--gold);text-decoration:underline">Private Pilot ACS</a> risk-management and skills areas.</p>
       </div>
 
       <div class="cp-sample-card">
@@ -358,28 +400,71 @@
           <div class="cp-sample-card__header-dot" style="background:#ff5f57"></div>
           <div class="cp-sample-card__header-dot" style="background:#febc2e"></div>
           <div class="cp-sample-card__header-dot" style="background:#28c840"></div>
-          <span class="cp-sample-card__label">Calculator Preview — PA-28-181 Example</span>
+          <span class="cp-sample-card__label">Live Demo — Illustrative PA-28-181 Example</span>
         </div>
         <div class="cp-sample-card__body">
-          <table class="cp-sample-table">
+          <table class="cp-sample-table wb-demo-table" id="wbDemoTable">
             <thead><tr><th>Item</th><th>Weight (lb)</th><th>Arm (in)</th><th>Moment (lb-in)</th></tr></thead>
             <tbody>
-              <tr><td>Basic Empty Weight</td><td>1,645.1</td><td>88.0</td><td>144,846</td></tr>
-              <tr><td>Front Pilots</td><td>160.0</td><td>80.5</td><td>12,880</td></tr>
-              <tr><td>Rear Passengers</td><td>320.0</td><td>118.1</td><td>37,792</td></tr>
-              <tr><td>Usable Fuel</td><td>288.0</td><td>95.0</td><td>27,360</td></tr>
-              <tr class="cp-sample-table--total"><td>TAKEOFF WEIGHT</td><td>2,425.1</td><td>92.8</td><td>224,974</td></tr>
+              <tr>
+                <td>Basic Empty Weight</td>
+                <td><input type="number" step="0.1" class="wb-demo-input" id="wbd-bew-weight" value="1645.1" aria-label="Basic empty weight, pounds" /></td>
+                <td><input type="number" step="0.1" class="wb-demo-input" id="wbd-bew-arm" value="88.0" aria-label="Basic empty weight arm, inches" /></td>
+                <td class="wb-demo-computed" id="wbd-bew-moment">144,846</td>
+              </tr>
+              <tr>
+                <td>Front Pilots</td>
+                <td><input type="number" step="0.1" class="wb-demo-input" id="wbd-front-weight" value="160.0" aria-label="Front pilots weight, pounds" /></td>
+                <td><input type="number" step="0.1" class="wb-demo-input" id="wbd-front-arm" value="80.5" aria-label="Front pilots arm, inches" /></td>
+                <td class="wb-demo-computed" id="wbd-front-moment">12,880</td>
+              </tr>
+              <tr>
+                <td>Rear Passengers</td>
+                <td><input type="number" step="0.1" class="wb-demo-input" id="wbd-rear-weight" value="320.0" aria-label="Rear passengers weight, pounds" /></td>
+                <td><input type="number" step="0.1" class="wb-demo-input" id="wbd-rear-arm" value="118.1" aria-label="Rear passengers arm, inches" /></td>
+                <td class="wb-demo-computed" id="wbd-rear-moment">37,792</td>
+              </tr>
+              <tr>
+                <td>Usable Fuel</td>
+                <td><input type="number" step="0.1" class="wb-demo-input" id="wbd-fuel-weight" value="288.0" aria-label="Usable fuel weight, pounds" /></td>
+                <td><input type="number" step="0.1" class="wb-demo-input" id="wbd-fuel-arm" value="95.0" aria-label="Usable fuel arm, inches" /></td>
+                <td class="wb-demo-computed" id="wbd-fuel-moment">27,360</td>
+              </tr>
+              <tr class="cp-sample-table--total">
+                <td>RAMP WEIGHT</td>
+                <td class="wb-demo-computed" id="wbd-to-weight">2,425.1</td>
+                <td class="wb-demo-computed" id="wbd-to-arm">92.8</td>
+                <td class="wb-demo-computed" id="wbd-to-moment">224,974</td>
+              </tr>
             </tbody>
           </table>
+          <div class="wb-demo-altitude">
+            <div>
+              <label for="wbd-altimeter">Altimeter (in Hg)</label>
+              <input type="number" step="0.01" class="wb-demo-input" id="wbd-altimeter" value="29.85" />
+            </div>
+            <div>
+              <label for="wbd-field-elev">Field Elevation (ft)</label>
+              <input type="number" step="1" class="wb-demo-input" id="wbd-field-elev" value="17" />
+            </div>
+            <div>
+              <label for="wbd-oat">OAT (°C)</label>
+              <input type="number" step="0.1" class="wb-demo-input" id="wbd-oat" value="24" />
+            </div>
+            <div class="wb-demo-altitude__result">
+              <span>Density Altitude</span>
+              <strong id="wbd-da">1,188 ft</strong>
+            </div>
+          </div>
         </div>
       </div>
 
       <div style="text-align:center;margin-top:32px">
         <a href="portal-login.html?view=signup&dest=weight-balance" class="btn--cta-primary" style="max-width:340px">
-          Get the Free Calculator
+          Get the Full Calculator — Free
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <p style="color:rgba(255,255,255,0.4);font-size:13px;margin-top:14px">Plus CG envelope check, pressure/density altitude, maneuvering speed (Va), and a downloadable Excel worksheet — all free, all inside your member portal.</p>
+        <p style="color:var(--gray-2);font-size:13px;margin-top:14px">This demo is a simplified preview. Your free account adds baggage/taxi/burn-fuel stations, the CG envelope check (PASS/CHECK), maneuvering speed (Va), and a downloadable Excel worksheet you can adapt to any aircraft.</p>
       </div>
     </div>
   </section>
@@ -492,8 +577,8 @@
           <div class="cp-why-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <h3>Adapts to Any Aircraft</h3>
-          <p>Swap the arms, moments, and limits for your own aircraft's POH data, in the calculator or the downloadable worksheet — nothing else needs to change.</p>
+          <h3>Editable for Any Aircraft</h3>
+          <p>Swap the arms, moments, and limits for your own aircraft's POH data, in the calculator or the downloadable worksheet — nothing else needs to change. You're responsible for entering your specific aircraft's correct current figures; the calculator doesn't verify them for you.</p>
         </div>
       </div>
     </div>
@@ -648,7 +733,7 @@
       </div>
       <div class="footer__links">
         <div>
-          <h4>Training</h4>
+          <h3>Training</h3>
           <a href="apex-advantage">Apex Advantage</a>
           <a href="apex-advantage">Apex Advantage</a>
           <a href="checkride-prep">Checkride Prep</a>
@@ -659,7 +744,7 @@
           <a href="apex-advantage-private-instruction">Private Instruction</a>
         </div>
         <div>
-          <h4>Company</h4>
+          <h3>Company</h3>
           <a href="about">About Apex</a>
           <a href="instructors">Our Instructors</a>
           <a href="fleet">Our Aircraft</a>
@@ -669,7 +754,7 @@
           <a href="/#waitlist">Founding Members</a>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <a href="mailto:info@apexaviationtx.com">info@apexaviationtx.com</a>
           <a href="apex-advantage-private-instruction#book">Book a Session</a>
           <span style="color:var(--gray-2);font-size:14px">Austin, Texas</span>
@@ -707,6 +792,60 @@
     };
   </script>
   <script src="script.js"></script>
+  <script src="wb-calc-core.js?v=20261205-wb-public-demo"></script>
+  <script>
+    // Content Quality & Organic Growth Initiative §19: the public,
+    // no-login demo. Reuses WBCalcCore (site/wb-calc-core.js) -- the
+    // same verified formulas the full member-portal calculator runs on
+    // -- rather than a second, separately-maintained implementation.
+    (function () {
+      var table = document.getElementById('wbDemoTable');
+      if (!table || typeof WBCalcCore === 'undefined') return;
+
+      function num(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? 0 : v;
+      }
+      function setText(id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+      function fmt0(n) { return Math.round(n).toLocaleString(); }
+      function fmt1(n) { return n.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+
+      function recalcDemo() {
+        var bewW = num('wbd-bew-weight'), bewA = num('wbd-bew-arm'), bewM = WBCalcCore.moment(bewW, bewA);
+        var frontW = num('wbd-front-weight'), frontA = num('wbd-front-arm'), frontM = WBCalcCore.moment(frontW, frontA);
+        var rearW = num('wbd-rear-weight'), rearA = num('wbd-rear-arm'), rearM = WBCalcCore.moment(rearW, rearA);
+        var fuelW = num('wbd-fuel-weight'), fuelA = num('wbd-fuel-arm'), fuelM = WBCalcCore.moment(fuelW, fuelA);
+
+        var toW = bewW + frontW + rearW + fuelW;
+        var toM = bewM + frontM + rearM + fuelM;
+        var toA = WBCalcCore.arm(toM, toW);
+
+        setText('wbd-bew-moment', fmt0(bewM));
+        setText('wbd-front-moment', fmt0(frontM));
+        setText('wbd-rear-moment', fmt0(rearM));
+        setText('wbd-fuel-moment', fmt0(fuelM));
+        setText('wbd-to-weight', fmt1(toW));
+        setText('wbd-to-arm', toW ? fmt1(toA) : '');
+        setText('wbd-to-moment', fmt0(toM));
+
+        var altimeter = num('wbd-altimeter'), fieldElev = num('wbd-field-elev'), oat = num('wbd-oat');
+        var pa = WBCalcCore.pressureAltitude(altimeter, fieldElev);
+        var da = WBCalcCore.densityAltitude(pa, oat);
+        setText('wbd-da', fmt0(da) + ' ft');
+      }
+
+      table.querySelectorAll('.wb-demo-input').forEach(function (input) {
+        input.addEventListener('input', recalcDemo);
+      });
+      document.querySelectorAll('.wb-demo-altitude .wb-demo-input').forEach(function (input) {
+        input.addEventListener('input', recalcDemo);
+      });
+      recalcDemo();
+    })();
+  </script>
   <script>
     (function () {
       var stickyCta = document.getElementById('cpStickyCta');
