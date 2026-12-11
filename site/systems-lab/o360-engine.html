@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/portal.css?v=restore-8eca623" />
   <link rel="stylesheet" href="/systems-lab/systems-lab.css?v=0.2.0" />
-  <link rel="stylesheet" href="/systems-lab/o360.css?v=0.2.1" />
+  <link rel="stylesheet" href="/systems-lab/o360.css?v=0.2.2" />
   <script type="importmap">
     { "imports": { "three": "/systems-lab/vendor/three/three.module.min.js", "three/addons/": "/systems-lab/vendor/three/addons/" } }
   </script>
@@ -81,6 +81,7 @@
           <p class="o360-phase__who"><span class="o360-phase__label">Now</span> <span id="focus-name">Cylinder 1</span> · <span id="local-out"></span></p>
           <h2 id="phase-title" class="o360-phase__title">Intake</h2>
           <p id="phase-short" class="o360-phase__short"></p>
+          <p id="phase-why" class="o360-why" hidden><span class="o360-why__k">Why it matters</span> <span class="o360-why__draft">Draft · pending instructor review</span><span id="phase-why-text" class="o360-why__t"></span></p>
           <ul class="o360-facts">
             <li class="o360-fact"><span class="o360-fact__k">Intake valve</span> <strong id="valve-in" class="o360-valve o360-valve--in"></strong></li>
             <li class="o360-fact"><span class="o360-fact__k">Exhaust valve</span> <strong id="valve-ex" class="o360-valve o360-valve--ex"></strong></li>
@@ -127,10 +128,14 @@
             </div>
             <div class="o360-tl">
               <div id="tl-labels" class="o360-tl__labels" aria-hidden="true"></div>
+              <div class="o360-tl__plot">
+              <span class="o360-tl__row o360-tl__row--in" aria-hidden="true">IN</span><span class="o360-tl__row o360-tl__row--ex" aria-hidden="true">EX</span>
               <svg id="timeline" class="o360-timeline" viewBox="0 -1 100 23" preserveAspectRatio="none" role="img" aria-label="One 720-degree cycle of the followed cylinder: four simplified strokes, representative valve-open windows, the spark at 25 degrees before top centre, and the current position."></svg>
+              </div>
             </div>
             <p class="o360-legend"><span><span class="o360-key o360-key--in"></span>intake valve open</span> <span><span class="o360-key o360-key--ex"></span>exhaust valve open</span> <span><span class="o360-key o360-key--spark"></span>spark</span></p>
             <p id="timing-explain" class="o360-hint"></p>
+            <p id="timeline-why" class="o360-why" hidden><span class="o360-why__k">Why it matters</span> <span class="o360-why__draft">Draft · pending instructor review</span><span id="timeline-why-text" class="o360-why__t"></span></p>
             <table class="o360-all" aria-label="Simplified stroke of each cylinder right now">
               <caption class="o360-all__cap">All four cylinders right now</caption>
               <thead><tr><th scope="col">Cyl 1</th><th scope="col">Cyl 2</th><th scope="col">Cyl 3</th><th scope="col">Cyl 4</th></tr></thead>
@@ -194,6 +199,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/portal-supabase.js?v=restore-8eca623"></script>
   <script src="/analytics-events.js"></script>
-  <script type="module" src="/systems-lab/o360-app.js?v=0.2.1"></script>
+  <script type="module" src="/systems-lab/o360-app.js?v=0.2.2"></script>
 </body>
 </html>

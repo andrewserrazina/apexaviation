@@ -1,0 +1,21 @@
+{
+  "schema": "apex.systems-lab-callouts/1",
+  "id": "o360-four-stroke-callouts",
+  "lab": "o360-four-stroke",
+  "version": "0.1.0",
+  "status": "draft",
+  "review": {
+    "status": "pending instructor acceptance",
+    "requested": "2026-12-10",
+    "source": "Owner brief LAB002-R3, section 3 (wording supplied by the owner, CFI/CFII). Recorded by Claude; not yet accepted for release.",
+    "record": "docs/systems-lab-v0.2/LAB002_R3_CALLOUTS_ACCEPTANCE.md"
+  },
+  "label": "Why it matters",
+  "phases": {
+    "intake": "The cylinder draws in the fuel-air mixture needed for combustion. Restrictions can reduce available engine power.",
+    "compression": "Compressing the mixture prepares it for efficient combustion. Poor compression can reduce engine performance.",
+    "power": "Combustion drives the piston, producing torque that ultimately turns the propeller.",
+    "exhaust": "Removing burned gases prepares the cylinder for its next intake stroke."
+  },
+  "timeline": "Staggered power strokes across the four cylinders help maintain continuous engine rotation."
+}

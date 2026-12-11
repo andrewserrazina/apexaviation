@@ -87,6 +87,15 @@ body[data-webgl="unavailable"] .o360-viewer__tools, body[data-webgl="unavailable
 .o360-phase__explain { margin: 12px 0 6px; padding-top: 12px; border-top: 1px solid var(--o360-line); color: var(--text); font-size: 14px; line-height: 1.6; }
 .o360-source { margin: 0; font-size: 11.5px; color: var(--gray); font-style: italic; }
 
+/* "Why it matters" callouts (draft, preview hosts only until instructor acceptance) */
+.o360-why { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(244, 180, 0, .07); border: 1px solid rgba(244, 180, 0, .28);
+  font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.o360-why__k { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.o360-why__draft { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; color: var(--gray); border: 1px dashed var(--border);
+  border-radius: 6px; padding: 0 5px; vertical-align: 1px; }
+.o360-why__t { display: block; margin-top: 4px; }
+.lab-main[data-tab="t-guided"] .o360-why { display: none; }
+
 /* ------------------------------------------------------------------ control cards */
 .o360-side { min-width: 0; display: grid; gap: 12px; }
 .o360-card { background: var(--o360-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px 16px; }
@@ -124,6 +133,11 @@ body[data-webgl="unavailable"] .o360-viewer__tools, body[data-webgl="unavailable
 .o360-tl__label--intake { background: #1d4ed8; } .o360-tl__label--compression { background: #3730a3; }
 .o360-tl__label--power { background: #c2410c; } .o360-tl__label--exhaust { background: #4b5563; }
 .o360-timeline { width: 100%; height: 64px; display: block; }
+.o360-tl__plot { position: relative; }
+/* Valve rows are named, not only coloured (IN above EX). Positions follow the SVG rows (viewBox y 12-16 and 17-21 of -1..22). */
+.o360-tl__row { position: absolute; left: 4px; font-size: 9px; font-weight: 800; line-height: 11px; letter-spacing: .04em; color: #fff;
+  text-shadow: 0 0 3px #000, 0 0 2px #000; pointer-events: none; }
+.o360-tl__row--in { top: calc(64px * 13 / 23 - 5px); } .o360-tl__row--ex { top: calc(64px * 18 / 23 - 5px); }
 .tl-phase { stroke: #0b1627; stroke-width: .3; }
 .tl-phase--intake { fill: #1d4ed8; } .tl-phase--compression { fill: #3730a3; } .tl-phase--power { fill: #c2410c; } .tl-phase--exhaust { fill: #4b5563; }
 .tl-valve--in { fill: #3b82f6; } .tl-valve--ex { fill: #ef4444; }

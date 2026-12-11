@@ -8,19 +8,27 @@ import { recordLabAttempt, recordLabView, recordScenarioAttempt, loadLesson, sav
   loadAllProgress, learningLevels } from './lib/progress.js';
 import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, webglAvailable, prefersReducedMotion, revealTab } from './lib/shell.js';
 import { labTracker } from './lib/track.js';
+import { currentContext } from './lib/release.js';
 
 const PKG = '/systems-lab/packages/o360-engine/0.1.1';
 const LESSON_URL = '/systems-lab/content/o360-four-stroke-lesson.json';
 const COMPONENTS_URL = '/systems-lab/content/o360-four-stroke-components.json';
+// "Why it matters" callouts (LAB002-R3): draft, pending instructor acceptance, so shown on preview hosts only and
+// not in the release packager's allowlist (content/labs.json). Kept out of the approved lesson file on purpose.
+const CALLOUTS_URL = '/systems-lab/content/o360-four-stroke-callouts.json';
 const LAB_ID = 'o360-four-stroke';
 const LESSON_ID = 'guided';
+// Explore opens at 90 degrees of cylinder 1's cycle: mid-intake in the simplified strokes, and in the valve-events
+// view the intake valve is near full lift while the exhaust valve is closed (it closes 20 degrees after TDC).
+// Verified by test/systems-lab/o360-r3.test.mjs. The transport still reaches every angle of the 720-degree cycle.
+export const EXPLORE_START_CRANK = 90;
 const BASE_DEG_PER_S = 90;                 // 1x = one 720-degree cycle in 8 s (deliberately slow, not engine rpm)
 const $ = (id) => document.getElementById(id);
 const reducedMotion = prefersReducedMotion();
 
 const sim = { crank: 0, playing: false, speed: 0.25, lastPhase: null };
 const ui = {};
-let cycle, view, lesson, manifest, parts;
+let cycle, view, lesson, manifest, parts, callouts;
 
 function focusCyl() { return view.focus === 'all' ? cycle.model.firing_order[0] : view.focus; }
 
@@ -55,6 +63,9 @@ function render() {
     sim.lastPhase = `${cs.cylinder}:${cs.phase}`;
     $('phase-explain').textContent = ph.explain;
     $('phase-source').textContent = `Source: ${ph.source}`;
+    const why = callouts?.phases?.[cs.phase];
+    $('phase-why').hidden = !why;
+    $('phase-why-text').textContent = why || '';
     $('phase-live').textContent = `Cylinder ${cs.cylinder}: ${ph.title} stroke.`;
     cuePhaseChange();
   }
@@ -197,6 +208,7 @@ function onSelect(part) {
   $('part-src').hidden = !info.source;
   $('part-src').textContent = info.source ? `Source: ${info.source}` : '';
   $('part-select').value = part.kind;
+  view.highlight?.(part);
   if (part.cylinder) { view.setFocus(part.cylinder); $('focus').value = String(part.cylinder); sim.lastPhase = null; render(); }
 }
 
@@ -265,6 +277,8 @@ function fillText() {
   const gates = (manifest.review.open_gates || []).map((g) => { const li = document.createElement('li'); li.textContent = GATE_TEXT[g] || g; return li; });
   $('spec-pending').replaceChildren(...(pend.length ? pend.map(row) : gates));
   $('guided-heading').textContent = lesson.guided.title;
+  $('timeline-why').hidden = !callouts?.timeline;
+  $('timeline-why-text').textContent = callouts?.timeline || '';
   $('hero-steps').textContent = `${lesson.guided.steps.length} short steps, then a ${lesson.quiz.questions.length}-question check`;
   $('quiz-heading').textContent = lesson.quiz.title;
   const sel = $('part-select');
@@ -275,7 +289,7 @@ function fillText() {
 // work without 3-D, so the lesson, check and scenarios stay usable.
 function textOnlyView() {
   let focus = 1;
-  return { update() {}, setView() {}, setTiming() {}, frame() {}, dispose() {},
+  return { update() {}, setView() {}, setTiming() {}, frame() {}, highlight() {}, dispose() {},
     setFocus(f) { focus = f === 'all' ? 'all' : Number(f); }, get focus() { return focus; } };
 }
 
@@ -292,11 +306,12 @@ async function boot() {
   const registry = await loadRegistry();
   const lab = labEntry(registry, LAB_ID);
   const showDraft = applyModeGates(lab);
-  [manifest, lesson, parts] = await Promise.all([
+  [manifest, lesson, parts, callouts] = await Promise.all([
     fetch(`${PKG}/manifest.json`).then((r) => r.json()),
     fetch(LESSON_URL).then((r) => r.json()),
     // Draft part details follow the same gate as the other draft content.
     (showDraft.includes('diagnose') ? fetch(COMPONENTS_URL).then((r) => r.json()).catch(() => null) : Promise.resolve(null)),
+    (currentContext().preview ? fetch(CALLOUTS_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null)),
   ]);
   cycle = createCycle(manifest.model);
   $('lab-gate').hidden = true; $('main').hidden = false;
@@ -323,7 +338,7 @@ async function boot() {
   } });
   if (showDraft.includes('diagnose')) startDiagnose(lab).catch((e) => { console.warn('Diagnose unavailable', e); $('t-diagnose').hidden = true; });
   setTiming('simplified');
-  runActions([{ view: 'cutaway' }, { focus: 1 }, { crank: 0 }]);
+  runActions([{ view: 'cutaway' }, { focus: 1 }, { crank: EXPLORE_START_CRANK }]);
   setPlaying(!reducedMotion);
   ui.loop = animationLoop(frame);
   selectTab('t-engine');
@@ -338,6 +353,7 @@ window.APEX_O360 = {
   state: () => cycle.engineState(sim.crank),
   runActions, selectTab,
   diagnose: () => ui.diagnose,
+  renderInfo: () => view?.info ?? null,
 };
 
 window.addEventListener('pagehide', () => { ui.loop?.stop(); view?.dispose?.(); });
