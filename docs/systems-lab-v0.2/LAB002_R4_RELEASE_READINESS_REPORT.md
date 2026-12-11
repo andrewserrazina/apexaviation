@@ -40,7 +40,13 @@ Prepared 2026-12-11. **Nothing in this report was executed against production.**
 | `e2e/lab.e2e.mjs` (pitot-static) | 67 / 67 | 67 / 67 |
 
 **Not run locally:**
-- `portal/` vitest: no `node_modules` here. v0.2 adds `portal/test/labEvidenceIsolation.test.js`, which GitHub CI runs on push.
+- `portal/` vitest: no `node_modules` here, so it was taken from GitHub CI instead.
+
+**GitHub CI on `bc73ebf`:**
+- `physics-parity-and-content`: success.
+- Cloudflare Pages `apexaviation` and `apexadvantage` and Workers `apexaviationgroup` preview builds: success.
+- `lint-test-build`: **failure**, 51 of 52 test files passing (including v0.2's `labEvidenceIsolation.test.js`). The one failure is `cityPagesSeoConsolidation.test.js` → "lists no noindexed city page" (`flight-training-elgin` is in `sitemap.xml` but noindexed).
+- **That exact failure is on `main` `08a8859` too.** The SEO work merged in #370–#372 introduced it; #362 neither causes nor touches it. Someone needs to fix it on main (SEO owner); it's out of scope here and not a v0.2 blocker.
 - Root `test/*.test.mjs`: 0/2, **failing identically on `main`**. They import compiled output (`test/__v119_compiled`, `__mobile_push_token_compiled`) produced by a build step this environment doesn't run. Not related to these PRs.
 - Physical devices: see section 5.
 
@@ -130,7 +136,7 @@ Every device result so far comes from emulation: Playwright with SwiftShader. Em
 | G0: #362 reconciled with main, all suites green | Claude | **MET** (`bc73ebf`) |
 | G1: Cloudflare `apexaviation` packager wired, same sitting as the merge (section 4) | Owner | OPEN |
 | G2: v172 preflight then apply. Repo check: main's newest migration file is still v171, so the v172 number is free. The live `list_migrations` check happens just before applying | Owner | OPEN |
-| G3: explicit owner merge authorisation for #362; GitHub CI green on `bc73ebf` | Owner | OPEN |
+| G3: explicit owner merge authorisation for #362. GitHub CI on `bc73ebf` has no new failures: the only failure, the `flight-training-elgin` sitemap test, also fails on `main` | Owner | OPEN (CI part MET) |
 | G4: owner phone check of hub and pitot lab (section 5, first row) | Owner | OPEN |
 | G5: post-deploy URL verification (`DEPLOYMENT_AND_ROLLBACK_PLAN.md`) | Claude, on authorisation | after G1–G3 |
 
