@@ -78,7 +78,6 @@ describe('email suppression: server-side cron respects email_marketing_opt_out',
     'await processReactivationInactive(supabase, profile, results)',
     'await processWeeklyProgress(supabase, profile, allQuestions, categoryIds, results)',
     'await processWeakArea(supabase, profile, allQuestions, categoryIds, results)',
-    'await processCheckrideUpsell(supabase, profile, results)',
   ]
   it.each(suppressedCalls)('%s is only reached when marketingSuppressed is false', (callText) => {
     const idx = lifecycleSource.indexOf(callText)
@@ -92,6 +91,40 @@ describe('email suppression: server-side cron respects email_marketing_opt_out',
     const window = lifecycleSource.slice(Math.max(0, idx - 400), idx)
     expect(window, `no marketingSuppressed guard found before: ${callText}`).toMatch(/marketingSuppressed\)/)
     expect(window.includes('async function')).toBe(false)
+  })
+
+  // processCheckrideUpsell(supabase, profile, results) has TWO call sites
+  // as of the OPS01-R3 lifecycle-email source reconciliation (ported from
+  // the function's own live deployed source -- see
+  // docs/lifecycle-email-reconciliation/): the urgent-upsell reservation
+  // loop near the top of the handler, and the main per-profile loop
+  // below it (the original, pre-reconciliation call site, still gated by
+  // the shared marketingSuppressed flag exactly as before). Each site
+  // enforces the opt-out through a different, but equally real,
+  // mechanism, so they're checked separately rather than by the generic
+  // marketingSuppressed-proxy loop above (which assumes exactly one call
+  // site per marker and would silently check the wrong one now that
+  // there are two).
+  it('the urgent-upsell reservation loop\'s call to processCheckrideUpsell is gated by an inline opt-out check', () => {
+    const marker = 'for (const profile of rotatedProfiles) {'
+    const loopStart = lifecycleSource.indexOf(marker)
+    expect(loopStart, 'urgent-upsell rotation loop not found').toBeGreaterThan(-1)
+    const callIdx = lifecycleSource.indexOf('await processCheckrideUpsell(supabase, profile, results)', loopStart)
+    expect(callIdx, 'processCheckrideUpsell call not found inside the urgent-upsell loop').toBeGreaterThan(-1)
+    expect(callIdx - loopStart, 'processCheckrideUpsell call site is not the first one, something moved').toBeLessThan(2000)
+    const window = lifecycleSource.slice(loopStart, callIdx)
+    expect(window, 'urgent-upsell loop is missing its opt-out continue-guard').toMatch(/profile\.email_marketing_opt_out[^\n]*\)\s*continue/)
+  })
+
+  it('the main loop\'s call to processCheckrideUpsell is still gated by marketingSuppressed', () => {
+    const marker = 'for (const profile of rotatedProfiles) {'
+    const firstLoopIdx = lifecycleSource.indexOf(marker)
+    const mainLoopIdx = lifecycleSource.indexOf(marker, firstLoopIdx + 1)
+    expect(mainLoopIdx, 'main per-profile loop (second rotatedProfiles loop) not found').toBeGreaterThan(-1)
+    const callIdx = lifecycleSource.indexOf('await processCheckrideUpsell(supabase, profile, results)', mainLoopIdx)
+    expect(callIdx, 'processCheckrideUpsell call not found inside the main loop').toBeGreaterThan(-1)
+    const window = lifecycleSource.slice(Math.max(mainLoopIdx, callIdx - 400), callIdx)
+    expect(window, 'no marketingSuppressed guard found before the main loop\'s processCheckrideUpsell call').toMatch(/marketingSuppressed\)/)
   })
 
   // Relationship/milestone sequences -- must NOT be gated by the opt-out.

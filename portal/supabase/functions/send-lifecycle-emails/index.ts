@@ -2449,6 +2449,87 @@ serve(async (req) => {
   const categoryIds: string[] = (categories ?? []).map((c: any) => c.id)
   const allQuestions: Question[] = questions ?? []
 
+  // Urgent checkride-prep upsell reservation (OPS01-R3 source
+  // reconciliation, Dec 2026) -- ported from the function's own live
+  // deployed source (v71), which carried this feature with no comments
+  // of its own (deployed as a stripped/minified build, not raw TS) and
+  // no trace anywhere in this repository's git history. Preserved
+  // exactly as found in production; see
+  // docs/lifecycle-email-reconciliation/ for the full reconciliation
+  // record, including the deployed-vs-repo diff that surfaced this.
+  //
+  // Reserves up to three of this run's send slots specifically for
+  // members closest to their checkride (checkride_timing within_14_days
+  // or within_30_days) who haven't yet unlocked Checkride Prep, and
+  // processes them in a daily-rotating order rather than the profiles
+  // query's own ascending-id order -- without the rotation, the same
+  // low-id profiles would always win these reserved slots first on every
+  // run, permanently starving every higher-id eligible profile whenever
+  // eligible volume exceeds the reservation (exactly the backlog
+  // scenario the Stage 4 reordering above this block was also written
+  // for). rotationDay changes once every 24h, so the sort order -- and
+  // therefore which eligible profiles the three reserved slots land on
+  // -- rotates daily; checkride-timing urgency still strictly outranks
+  // rotation (within_14_days profiles always sort before within_30_days
+  // ones, which always sort before everyone else), so "closer to the
+  // checkride" always wins the reservation first, and only the ordering
+  // *within* an urgency tier rotates.
+  //
+  // This loop duplicates (does not replace) processCheckrideUpsell's own
+  // call inside the main per-profile loop below -- a profile reserved a
+  // slot here and already fully handled (an email actually sent, a
+  // dedup/suppression skip, or a schedule day not yet reached) is a
+  // correct, cheap no-op when the main loop reaches it again later,
+  // since every one of processCheckrideUpsell's own checks (unlock
+  // state, activation-sequence deferral, per-day
+  // hasMilestoneFired/markMilestoneSent dedup) are idempotent and keyed
+  // off database state, not run-local state.
+  //
+  // Preserves every existing protection, unchanged:
+  //   - Unsubscribe/opt-out: filtered explicitly below (profile.
+  //     email_marketing_opt_out), the same way the main loop's own
+  //     marketingSuppressed check gates its (non-urgent) call to this
+  //     same processCheckrideUpsell.
+  //   - Per-day-stage dedup and the checkride_timing-driven send
+  //     cadence: entirely inside processCheckrideUpsell itself
+  //     (hasMilestoneFired/markMilestoneSent, CHECKRIDE_TIMING_SCHEDULES)
+  //     -- unchanged, not reimplemented here.
+  //   - Global send caps and the 24h cross-campaign marketing-recipient
+  //     cooldown: processCheckrideUpsell already calls sendEmail(...,
+  //     { marketingRecipientCap: true }), the same options every other
+  //     marketing campaign in this file uses -- unchanged. The explicit
+  //     results.__sendBudget check below is a cheap pre-filter so a
+  //     capped-out run doesn't even attempt the three reserved slots,
+  //     not a second, parallel enforcement mechanism.
+  //   - Already-unlocked members: filtered explicitly below
+  //     (profile.checkride_prep_unlocked), matching
+  //     processCheckrideUpsell's own internal early-return for the
+  //     same condition (redundant on purpose -- cheaper to skip before
+  //     the call than inside it, for exactly the 3 reserved slots this
+  //     loop can ever consume).
+  const rotationDay = Math.floor(Date.now() / 86400000)
+  const rotatedProfiles = [...(profiles ?? [])].sort((a: any, b: any) => {
+    const rank = (p: any) => p.checkride_timing === 'within_14_days' ? 0 : p.checkride_timing === 'within_30_days' ? 1 : 2
+    const priority = rank(a) - rank(b)
+    if (priority) return priority
+    const hash = (p: any) => { let h = rotationDay; for (const ch of String(p.id)) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0; return h >>> 0 }
+    return hash(a) - hash(b)
+  })
+  results.urgent_upsell_attempted = 0
+  results.urgent_upsell_sent = 0
+  for (const profile of rotatedProfiles) {
+    if (results.urgent_upsell_sent >= 3) break
+    if (results.__sendBudget?.successes >= GLOBAL_SEND_SUCCESS_CAP || results.__sendBudget?.failures >= GLOBAL_SEND_FAILURE_CAP) break
+    if (!profile.email || profile.email_marketing_opt_out || profile.checkride_prep_unlocked) continue
+    if (!['within_14_days', 'within_30_days'].includes(profile.checkride_timing)) continue
+    try {
+      results.urgent_upsell_attempted++
+      const before = results.checkride_upsell
+      await processCheckrideUpsell(supabase, profile, results)
+      if (results.checkride_upsell > before) results.urgent_upsell_sent++
+    } catch (err) { results.errors.push(`urgent_checkride_upsell:${profile.id}: ${err}`) }
+  }
+
   // Reactivation priority fix (Stage 4 production-readiness audit, Oct
   // 2026): these five calls used to run AFTER the big per-profile loop
   // below. GLOBAL_SEND_SUCCESS_CAP/GLOBAL_SEND_FAILURE_CAP are shared
@@ -2479,7 +2560,16 @@ serve(async (req) => {
   await processAbandonedCheckoutsFollowup(supabase, results)
   await processReadinessAssessmentFollowup(supabase, results)
 
-  for (const profile of profiles ?? []) {
+  // Iterates rotatedProfiles (not profiles ?? [] directly), matching the
+  // live source this was reconciled from -- the same daily-rotating
+  // order the urgent-upsell reservation above uses, not plain ascending
+  // profile.id. Without this, every campaign below would still process
+  // in a fixed id order every single run, so whichever profiles happen
+  // to have the lowest ids would permanently win the limited global send
+  // caps over every higher-id eligible profile -- the exact starvation
+  // failure mode the rotation above exists to prevent, just reachable
+  // here too if this loop used a different order than that one.
+  for (const profile of rotatedProfiles) {
     // Resource-limit fix (Stage 5, Oct 2026): once EITHER global send
     // budget is exhausted, sendEmail() already refuses every further
     // non-exempt call regardless of which campaign calls it (both caps
