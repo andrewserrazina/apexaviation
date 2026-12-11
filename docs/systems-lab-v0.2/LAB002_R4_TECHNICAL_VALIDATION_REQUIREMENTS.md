@@ -15,6 +15,29 @@ Nothing in this file has been checked yet. It is a work list. Claude cannot clos
 
 **What's needed first:** the owner supplies the FAA PDF of **TCDS E-286, Revision 21**, the current revision for the Lycoming O-360 series. The model was validated against Rev 20 (2009-08-10), from a copy in an NTSB docket.
 
+### Retrieval attempt, 2026-12-11: unsuccessful. Gate A stays OPEN
+
+The owner located a candidate copy and asked for it to be retrieved, verified against the FAA DRS record, and compared.
+
+| Field | Record |
+|---|---|
+| Candidate URL (owner-supplied) | `https://courses.etlaviation.com/wp-content/uploads/2023/10/HO-360-Type-Certificate-Data-Sheet-E-286.pdf` |
+| Stated identity (owner, unverified) | FAA TCDS E-286, Revision 21, dated April 30, 2013 |
+| Provenance | Third-party training-provider website, not an FAA host. Even if retrieved, it would need comparison with the FAA DRS record before it could close the gate |
+| Retrieval date and time | 2026-12-11, about 18:15 UTC |
+| Result | **Not retrieved.** The hostname `courses.etlaviation.com` did not resolve: `curl` error 6 "Could not resolve host", including via public DNS-over-HTTPS. An independent web fetch also failed (`getaddrinfo ENOTFOUND`). No bytes were received |
+| SHA-256 | **None.** There is no file to hash |
+| Applicable engine variants, page references | **Not determinable** without the document |
+| Official FAA DRS verification | **Not performed.** DRS refuses non-browser clients, as already recorded in `FINAL_INTEGRATION_REVIEW.md` §5, and the browser extension was not connected in this session |
+| Comparison table below | **Not filled in.** No Rev 21 value was invented or inferred |
+
+Possible paths to close this gate:
+1. **Preferred:** the owner downloads E-286 from the FAA DRS (drs.faa.gov → Type Certificate Data Sheets → "E-286") in a browser and puts the PDF in the repository or the session. Claude then records the SHA-256, revision, date, page count, the variants covered (confirm the O-360-A4M is listed) and the page reference for each item, and fills in the table.
+2. The owner downloads the etlaviation copy in a browser, if the site is reachable from their network. It still has to be checked against the DRS record: same revision number, date and page count.
+3. Connect the Claude in Chrome extension and ask again, so Claude can open DRS in a browser session.
+
+Until one of these is done, `tcds_latest_compared` stays `false`, and LAB 002 stays NO-GO.
+
 Compare each item below between Rev 20 and Rev 21. All of them are `confirmed` against Rev 20 in the manifest's `spec` block.
 
 | # | Item (manifest key) | Rev 20 value used | Shown to students? | Rev 21 value | Same? |
@@ -83,7 +106,7 @@ See `LAB002_R3_ENGINE_MODEL.md`. The reviewer confirms none of the following mis
 
 - [ ] Component panel text, `content/o360-four-stroke-components.json` (8 parts).
 - [ ] Diagnose scenarios o3-dx-01 to o3-dx-04. Scenarios 03 and 04 are described, not simulated.
-- [ ] "Why it matters" callouts, `content/o360-four-stroke-callouts.json`: see `LAB002_R3_CALLOUTS_ACCEPTANCE.md`. The owner's revised text (R4 item 1) is not yet received; the current file holds the R3 text.
+- [ ] "Why it matters" callouts, `content/o360-four-stroke-callouts.json` **version 0.2.0** (the owner's revised text, 2026-12-11): see `LAB002_R3_CALLOUTS_ACCEPTANCE.md`.
 
 ### B5. References
 
@@ -103,4 +126,4 @@ See `LAB002_R3_ENGINE_MODEL.md`. The reviewer confirms none of the following mis
 |---|---|---|---|
 | A: TCDS E-286 Rev 21 compared | | | |
 | B: Instructor technical review | | | |
-| B4: Callouts accepted (revised text) | | | |
+| B4: Callouts 0.2.0 accepted | | | |

@@ -152,9 +152,9 @@ Every device result so far comes from emulation: Playwright with SwiftShader. Em
 
 | Gate | Status |
 |---|---|
-| L1: TCDS E-286 Rev 21 supplied and compared (Gate A) | OPEN: owner to supply PDF |
+| L1: TCDS E-286 Rev 21 supplied and compared (Gate A) | OPEN: the candidate URL did not resolve on 2026-12-11, and DRS verification wasn't possible (see the technical validation requirements) |
 | L2: instructor technical review signed (Gate B) | OPEN |
-| L3: owner's revised callouts incorporated and acceptance recorded | OPEN: text not received |
+| L3: owner's revised callouts incorporated and acceptance recorded | Incorporated: 0.2.0, commit `8f66e4c`. Acceptance OPEN |
 | L4: physical-device checklist passed | OPEN |
 | L5: owner promotion authorisation; then status `candidate → released`, packager allowlist, new package version | OPEN |
 
