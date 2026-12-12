@@ -3,16 +3,26 @@
 // (PrivateInstructionDashboard.jsx) with no way to change its date,
 // time, or instructor. This adds: a deep link from the calendar straight
 // into an edit popup (mirroring how flight lessons/ground classes
-// already behave), and reschedule_private_instruction_booking()
-// (supabase-portal-schema-v173), an admin-only RPC that reschedules a
-// confirmed booking without ever mutating a booked availability row's
-// own date/time in place -- see PrivateInstructionAvailability.jsx's
-// own saveEdit(), whose `.eq('status', 'open')` guard exists
-// specifically so a booked slot is never edited out from under its
-// booking. Structural/source-text assertions, matching this repo's
-// convention for pages and SQL migrations that can't be imported
-// directly under Node/vitest (Supabase client, react-router, or a
-// Postgres-only function body).
+// already behave), and reschedule_private_instruction_booking(), an
+// admin-only RPC that reschedules a confirmed booking without ever
+// mutating a booked availability row's own date/time in place -- see
+// PrivateInstructionAvailability.jsx's own saveEdit(), whose
+// `.eq('status', 'open')` guard exists specifically so a booked slot is
+// never edited out from under its booking. Structural/source-text
+// assertions, matching this repo's convention for pages and SQL
+// migrations that can't be imported directly under Node/vitest
+// (Supabase client, react-router, or a Postgres-only function body).
+//
+// v173 shipped the function; v174 (`create or replace`, same name and
+// signature) is a same-day hotfix for a real bug it reported live: its
+// conflict check counted ANY overlapping availability row for the
+// instructor, including a merely-published 'open' slot that was never
+// actually booked -- rejecting a reschedule into the instructor's own
+// open availability, exactly backwards from the point of publishing
+// that availability. v174 is read here as the source of truth for the
+// function's current, live behavior; v173's own (superseded) file is
+// left on disk unedited, matching this repo's append-only migration
+// convention, and is not re-asserted on here.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -21,7 +31,7 @@ import path from 'node:path'
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const read = (p) => readFileSync(path.join(REPO_ROOT, p), 'utf8').replace(/\r\n/g, '\n')
 
-const MIGRATION_PATH = 'portal/supabase-portal-schema-v173-private-instruction-reschedule.sql'
+const MIGRATION_PATH = 'portal/supabase-portal-schema-v174-private-instruction-reschedule-open-slot-fix.sql'
 const DASHBOARD_PATH = 'portal/src/pages/PrivateInstructionDashboard.jsx'
 const CALENDAR_PATH = 'portal/src/pages/OperationsCalendar.jsx'
 const EVENTS_PATH = 'portal/src/lib/operationsEvents.js'
@@ -31,7 +41,7 @@ const dashboard = read(DASHBOARD_PATH)
 const calendar = read(CALENDAR_PATH)
 const events = read(EVENTS_PATH)
 
-describe('reschedule_private_instruction_booking() (v173 migration)', () => {
+describe('reschedule_private_instruction_booking() (current behavior, v174)', () => {
   it('is admin-only', () => {
     expect(migration).toMatch(/if not public\.is_admin\(auth\.uid\(\)\) then\s*\n\s*raise exception/)
   })
@@ -51,6 +61,22 @@ describe('reschedule_private_instruction_booking() (v173 migration)', () => {
     expect(block).toContain('instructor_id = v_old_slot.instructor_id')
     expect(block).toContain('id <> v_old_slot.id')
     expect(block).toContain('class_date = p_class_date')
+  })
+
+  // v174 fix: reported live on a real reschedule attempt -- the
+  // conflict check previously counted every overlapping availability
+  // row regardless of status, so moving a booking into a time that
+  // happened to fall inside the instructor's own published-but-unclaimed
+  // 'open' availability was rejected as a "conflict". An 'open' slot is
+  // not occupied time; only 'booked' (an actual session) or 'blocked'
+  // (the instructor explicitly marked themselves unavailable -- see
+  // PrivateInstructionAvailability.jsx's toggleCloseReopen()) are.
+  it('does not treat a merely-published "open" availability slot as a conflict -- only booked/blocked slots block a reschedule', () => {
+    const idx = migration.indexOf('select count(*) into v_conflict_count')
+    expect(idx).toBeGreaterThan(-1)
+    const block = migration.slice(idx, idx + 400)
+    expect(block).toContain("status in ('booked', 'blocked')")
+    expect(block).not.toMatch(/status\s*=\s*'open'/)
   })
 
   it('never updates the original availability row\'s own date/time -- it inserts a new booked slot instead', () => {
