@@ -9,12 +9,14 @@ import {
   EVENT_TYPES, EVENT_TYPE_LABELS, EVENT_TYPE_TONES, EVENT_TYPE_LINKS, fetchOperationsEvents,
 } from '../lib/operationsEvents'
 
-// The two event types that can actually be created for a single date in
-// one step -- private instruction and mock orals are availability-slot
-// systems (students book themselves against a range), not a "schedule
-// one event on this day" flow, so they don't get a quick-create action
-// here; their own pages are still reachable from the nav as usual.
-const QUICK_SCHEDULE_TYPES = [EVENT_TYPES.LESSON, EVENT_TYPES.GROUND_CLASS]
+// Mock Orals remain a pure availability-slot system (students book
+// themselves against a published range) with no "schedule one event on
+// this day" admin action -- its own page is still reachable from the
+// nav as usual. Private Instruction now has one too (create_private_
+// instruction_booking(), v175): an admin can book a student directly
+// onto an instructor's calendar for any time, bypassing the student-
+// facing paid Stripe checkout entirely.
+const QUICK_SCHEDULE_TYPES = [EVENT_TYPES.LESSON, EVENT_TYPES.GROUND_CLASS, EVENT_TYPES.PRIVATE_INSTRUCTION]
 
 const ALL_TYPES = Object.values(EVENT_TYPES)
 
