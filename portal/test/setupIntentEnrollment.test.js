@@ -66,7 +66,9 @@ describe('create-setup-intent: Apex Ops customer identity, never shared with Ape
 
 describe('stripe-webhook: setup_intent.succeeded', () => {
   it('is routed through the existing combined webhook endpoint, not a second endpoint/signing secret', () => {
-    expect(webhookSource).toContain("PAY01_EVENTS = ['setup_intent.succeeded']")
+    const match = webhookSource.match(/PAY01_EVENTS = (\[[^\]]*\])/)
+    expect(match, 'PAY01_EVENTS array not found').toBeTruthy()
+    expect(JSON.parse(match[1].replace(/'/g, '"'))).toContain('setup_intent.succeeded')
   })
 
   it('handleSetupIntentSucceeded takes profile_id from the SetupIntent\'s own server-set metadata, not from anything the client could tamper with', () => {

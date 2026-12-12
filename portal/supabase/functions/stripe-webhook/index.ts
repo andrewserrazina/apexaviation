@@ -73,6 +73,16 @@
 //     that a payment method was saved is safe to do unconditionally;
 //     actually charging anything with it (PAY01-E) is a separate,
 //     separately-gated step.
+//   'payment_intent.succeeded' — marks the linked invoice (by
+//     metadata.invoice_id, set server-side by create-payment-intent,
+//     never client-supplied) paid via record_invoice_payment() (v180),
+//     the same atomic status <> 'paid' guard handlePayInvoice() already
+//     uses for the legacy Checkout flow, and records a payments ledger
+//     row with Stripe's own fee breakdown once the underlying charge's
+//     balance_transaction is available.
+//   'payment_intent.payment_failed' — records the failed attempt via
+//     record_invoice_payment_failure() (v180); never touches the
+//     invoice's status.
 //
 // Idempotency: every event is recorded in stripe_webhook_events first;
 // a unique-constraint failure there means Stripe is retrying an event
@@ -84,7 +94,8 @@
 //   https://<project-ref>.supabase.co/functions/v1/stripe-webhook
 // listening for `checkout.session.completed`, `customer.subscription.
 // updated`, `customer.subscription.deleted`, `invoice.payment_failed`,
-// and `setup_intent.succeeded` -- then copy its signing secret into
+// `setup_intent.succeeded`, `payment_intent.succeeded`, and
+// `payment_intent.payment_failed` -- then copy its signing secret into
 // STRIPE_WEBHOOK_SECRET above.
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
@@ -1325,6 +1336,53 @@ async function handleSetupIntentSucceeded(supabase: any, setupIntent: Stripe.Set
   }
 }
 
+// PAY01-E -- the only two places record_invoice_payment()/record_
+// invoice_payment_failure() (v180) are called. Those two RPCs have no
+// internal authorization check of their own and are explicitly REVOKEd
+// from anon/authenticated (see v180's header comment for why that
+// REVOKE, not a missing GRANT, is the real security boundary on this
+// project) -- this webhook, running as the service-role client, is
+// their only legitimate caller.
+async function handlePaymentIntentSucceeded(supabase: any, paymentIntent: Stripe.PaymentIntent) {
+  const invoiceId = paymentIntent.metadata?.invoice_id as string | undefined
+  if (!invoiceId) return // not a PAY01 invoice payment (e.g. some other future PaymentIntent use) -- nothing for this handler to do
+
+  // balance_transaction carries Stripe's own fee breakdown, but is only
+  // present once the charge has actually settled -- expand it rather
+  // than assume it's already attached to the event payload.
+  let feeCents: number | null = null
+  const chargeId = typeof paymentIntent.latest_charge === 'string' ? paymentIntent.latest_charge : paymentIntent.latest_charge?.id
+  if (chargeId) {
+    try {
+      const charge = await stripe.charges.retrieve(chargeId, { expand: ['balance_transaction'] })
+      const bt = charge.balance_transaction as Stripe.BalanceTransaction | null
+      if (bt && typeof bt === 'object') feeCents = bt.fee
+    } catch (err) {
+      console.error('stripe-webhook: could not retrieve balance_transaction for fee reconciliation', err)
+    }
+  }
+
+  const { error } = await supabase.rpc('record_invoice_payment', {
+    p_invoice_id: invoiceId,
+    p_stripe_payment_intent_id: paymentIntent.id,
+    p_amount_cents: paymentIntent.amount_received,
+    p_stripe_fee_cents: feeCents,
+  })
+  if (error) throw error
+}
+
+async function handlePaymentIntentFailed(supabase: any, paymentIntent: Stripe.PaymentIntent) {
+  const invoiceId = paymentIntent.metadata?.invoice_id as string | undefined
+  if (!invoiceId) return
+  const { error } = await supabase.rpc('record_invoice_payment_failure', {
+    p_invoice_id: invoiceId,
+    p_stripe_payment_intent_id: paymentIntent.id,
+    p_amount_cents: paymentIntent.amount,
+    p_failure_reason: paymentIntent.last_payment_error?.message ?? 'unknown',
+  })
+  if (error) throw error
+}
+
 // Revenue Funnel + Attribution Integrity sprint (Section 5) -- safety
 // ceiling well past Stripe's own ~3-day automatic retry schedule. Exists
 // only to stop a wedged event from retrying forever if it's ever manually
@@ -1404,7 +1462,7 @@ serve(async (req) => {
   }
 
   const SUBSCRIPTION_EVENTS = ['customer.subscription.updated', 'customer.subscription.deleted', 'invoice.payment_failed']
-  const PAY01_EVENTS = ['setup_intent.succeeded']
+  const PAY01_EVENTS = ['setup_intent.succeeded', 'payment_intent.succeeded', 'payment_intent.payment_failed']
   if (event.type !== 'checkout.session.completed' && !SUBSCRIPTION_EVENTS.includes(event.type) && !PAY01_EVENTS.includes(event.type)) {
     await supabase.from('stripe_webhook_events').update({ status: 'processed', processed_at: new Date().toISOString() }).eq('event_id', event.id)
     return new Response(JSON.stringify({ received: true, ignored: event.type }), { status: 200 })
@@ -1421,6 +1479,10 @@ serve(async (req) => {
       await handleInvoicePaymentFailed(supabase, event.data.object as Stripe.Invoice, event.type)
     } else if (event.type === 'setup_intent.succeeded') {
       await handleSetupIntentSucceeded(supabase, event.data.object as Stripe.SetupIntent)
+    } else if (event.type === 'payment_intent.succeeded') {
+      await handlePaymentIntentSucceeded(supabase, event.data.object as Stripe.PaymentIntent)
+    } else if (event.type === 'payment_intent.payment_failed') {
+      await handlePaymentIntentFailed(supabase, event.data.object as Stripe.PaymentIntent)
     } else if (session) {
       const purpose = session.metadata?.purpose
 
