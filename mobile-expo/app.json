@@ -7,6 +7,9 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
+    "assetBundlePatterns": [
+      "dev/systems-lab-prototype/assets/**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.apexaviationtx.advantage",

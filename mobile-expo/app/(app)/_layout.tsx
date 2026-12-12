@@ -79,6 +79,17 @@ function AppTabs() {
       {/* Delete Account is reached from Profile's own card, not a
           dedicated bottom tab -- same href: null pattern above. */}
       <Tabs.Screen name="delete-account" options={{ href: null }} />
+      {/* MOB03A dev-only Systems Lab feasibility prototype
+          (app/(app)/dev/systems-lab-prototype.tsx): Expo Router's Tabs
+          navigator only matches a nested route if it's registered here,
+          same as every other href: null screen above -- without this
+          entry the route 404s ("Unmatched Route") regardless of the
+          file existing. The screen itself still guards with
+          `if (!__DEV__) return null` plus a production redirect; this
+          registration alone does not expose it to production users, nor
+          does it add a visible tab. Reached from a DEV-only button on
+          the Library tab, not a dedicated bottom tab. */}
+      <Tabs.Screen name="dev/systems-lab-prototype" options={{ href: null }} />
     </Tabs>
   )
 }

@@ -1,0 +1,205 @@
+{
+  "schema": "apex.systems-lab-lesson/1",
+  "id": "pitot-static",
+  "version": "0.1.0",
+  "status": "instructor-reviewed",
+  "review": {
+    "date": "2026-11-29",
+    "basis": "Instructor launch brief 'Apex Systems Lab v0.1 - Final Launch Preparation': calibrated-airspeed terminology, normal VSI lag, propwash claim removed; 4 states, 8 guided steps and 6 quiz answers verified against the APOS-parity simulator; real-account acceptance test on the Cloudflare preview passed"
+  },
+  "package": "pitot-static/0.1.0",
+  "aircraft": "PA-28-140 (AIR-001 educational model)",
+  "title": "Pitot-Static System",
+  "subtitle": "See why each instrument reads what it reads, then break the system and watch what changes.",
+  "disclaimer": "Educational training model. Not certified, not a flight simulator, and not for flight planning or operational use. Always use the aircraft's POH/AFM.",
+  "states": {
+    "normal": {
+      "title": "Normal",
+      "short": "Pitot and static pressure both reach the instruments.",
+      "explain": "The airspeed indicator compares pitot (ram) pressure with static pressure. The altimeter and VSI use static pressure only. In this model the ASI has no instrument or position error, so indicated airspeed equals calibrated airspeed. The VSI normally lags: when a climb or descent starts or stops, it takes several seconds to settle on the new rate. That lag is not a failure.",
+      "source": "PHAK p. 8-8; Piper SM 753-586 para 10-33 (VSI lag)",
+      "watch": ["asi", "altimeter", "vsi"]
+    },
+    "pitot_blocked_drain_open": {
+      "title": "Pitot inlet blocked, drain open",
+      "short": "Ram air is cut off, and the pitot line bleeds down through the drain hole.",
+      "explain": "With no ram air coming in, pitot pressure leaks out of the drain until it equals static pressure. With no difference left, the airspeed indicator falls toward zero. The altimeter and VSI are unaffected because the static port is still open.",
+      "source": "FAA-H-8083-15B (IFH) p. 5-3",
+      "watch": ["asi"]
+    },
+    "pitot_and_drain_blocked": {
+      "title": "Pitot inlet and drain blocked",
+      "short": "The pressure in the pitot line is trapped.",
+      "explain": "The airspeed indicator now compares a fixed, trapped pitot pressure with a changing static pressure, so it behaves like an altimeter. It reads higher as you climb and lower as you descend, and it no longer responds to changes in calibrated airspeed.",
+      "source": "FAA-H-8083-25C (PHAK) p. 8-10",
+      "watch": ["asi"]
+    },
+    "static_blocked": {
+      "title": "Static port blocked",
+      "short": "The pressure in the static line is trapped.",
+      "explain": "The altimeter freezes at the altitude where the port blocked, and the VSI settles at zero. The airspeed indicator still gets live pitot pressure but compares it with the old static pressure. It reads low in a climb and high in a descent.",
+      "source": "FAA-H-8083-25C (PHAK) pp. 8-10 to 8-11",
+      "watch": ["altimeter", "vsi", "asi"]
+    }
+  },
+  "components": {
+    "PITOT_MAST_L": "Pitot mast under the left wing. The forward-facing tube senses ram (pitot) pressure. On the PA-28-140 the static port is on this mast too (Piper SM 753-586 para 10-23).",
+    "WING_L": "Left wing. The pitot mast is mounted underneath it."
+  },
+  "guided": {
+    "id": "ice-in-the-pitot-tube",
+    "title": "Guided scenario: ice in the pitot tube",
+    "intro": "You're cruising at 3,000 ft and 95 kt in visible moisture. The temperature is near freezing. Follow the steps, watch the instruments, then check your understanding.",
+    "steps": [
+      {
+        "id": "cruise",
+        "title": "1. Normal cruise",
+        "body": "Everything is working. Note the airspeed, altitude and vertical speed. The 'Actual' column (calibrated airspeed) and the 'Indicated' column agree.",
+        "actions": [{ "type": "reset", "altitudeFt": 3000, "kcas": 95 }],
+        "watch": ["asi", "altimeter", "vsi"],
+        "explain": "The ASI shows the difference between pitot and static pressure. At 95 kt calibrated airspeed that difference is about 14.7 hPa (1,470 Pa), less than 2% of the air pressure around you."
+      },
+      {
+        "id": "ice-blocks",
+        "title": "2. Ice closes the inlet and the drain",
+        "body": "Ice has sealed the pitot tube's inlet and its drain hole. Stay level at the same speed. Does anything look wrong?",
+        "actions": [{ "type": "mode", "mode": "pitot_and_drain_blocked" }],
+        "watch": ["asi"],
+        "explain": "Nothing changes yet. The trapped pressure matches the moment the ice formed, so in level flight at a steady speed the ASI looks normal. That is what makes this failure easy to miss."
+      },
+      {
+        "id": "climb",
+        "title": "3. Climb at a constant 95 kt",
+        "body": "Climb to 3,700 ft at 700 fpm. Your calibrated airspeed stays at 95 kt. Watch the ASI.",
+        "actions": [{ "type": "target", "altitudeFt": 3700, "rateFpm": 700, "kcas": 95 }],
+        "watch": ["asi"],
+        "explain": "Static pressure falls as you climb, but the trapped pitot pressure doesn't. The difference grows, so the ASI reads higher and higher. A pilot who believes it might pitch up to 'slow down', even though the calibrated airspeed hasn't changed."
+      },
+      {
+        "id": "slow",
+        "title": "4. Slow to 75 kt",
+        "body": "Reduce the calibrated airspeed to 75 kt and hold altitude. What does the ASI do?",
+        "actions": [{ "type": "target", "kcas": 75 }],
+        "watch": ["asi"],
+        "explain": "Nothing. Without ram air the ASI can't sense airspeed changes. It only responds to altitude now, like an altimeter."
+      },
+      {
+        "id": "descend",
+        "title": "5. Descend back to 3,000 ft",
+        "body": "Descend at 700 fpm and watch the ASI again.",
+        "actions": [{ "type": "target", "altitudeFt": 3000, "rateFpm": 700 }],
+        "watch": ["asi"],
+        "explain": "Now static pressure rises toward the trapped pitot pressure, so the ASI reads lower. In both directions it is wrong, and the altimeter and VSI are still right."
+      },
+      {
+        "id": "drain-open",
+        "title": "6. Compare: only the inlet blocked",
+        "body": "Start again at 3,000 ft and 95 kt. This time ice blocks only the inlet and the drain hole stays open.",
+        "actions": [{ "type": "reset", "altitudeFt": 3000, "kcas": 95 }, { "type": "mode", "mode": "pitot_blocked_drain_open" }],
+        "watch": ["asi"],
+        "explain": "The pitot line bleeds out through the drain until it equals static pressure, and the ASI drops toward zero in level flight. A different blockage gives a different symptom."
+      },
+      {
+        "id": "static",
+        "title": "7. Compare: static port blocked",
+        "body": "Reset, block the static port, then climb to 3,500 ft.",
+        "actions": [{ "type": "reset", "altitudeFt": 3000, "kcas": 95 }, { "type": "mode", "mode": "static_blocked" }, { "type": "target", "altitudeFt": 3500, "rateFpm": 700 }],
+        "watch": ["altimeter", "vsi", "asi"],
+        "explain": "The altimeter freezes and the VSI settles at zero, because neither can sense the changing static pressure. The ASI reads low in the climb, since it compares live pitot pressure with the old, higher static pressure."
+      },
+      {
+        "id": "takeaway",
+        "title": "8. What to remember",
+        "body": "Each blockage leaves a fingerprint:\n• Inlet blocked, drain open: the ASI falls to zero.\n• Inlet and drain blocked: the ASI acts like an altimeter.\n• Static blocked: the altimeter freezes, the VSI reads zero, and the ASI is wrong whenever altitude changes.\nCross-check pitch attitude and power against what the airspeed indicator says.",
+        "actions": [],
+        "watch": [],
+        "explain": "Now take the knowledge check."
+      }
+    ]
+  },
+  "quiz": {
+    "id": "pitot-static-check",
+    "title": "Knowledge check",
+    "pass_score": 5,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does the airspeed indicator actually measure?",
+        "choices": [
+          { "id": "a", "text": "Static pressure only" },
+          { "id": "b", "text": "The difference between pitot (impact) pressure and static pressure" },
+          { "id": "c", "text": "Pitot pressure only" },
+          { "id": "d", "text": "The rate of change of static pressure" }
+        ],
+        "answer": "b",
+        "feedback": "The ASI is a differential pressure gauge: pitot pressure minus static pressure.",
+        "source": "PHAK p. 8-8"
+      },
+      {
+        "id": "q2",
+        "prompt": "Ice blocks the pitot inlet but the drain hole stays open. In level flight, the airspeed indicator will…",
+        "choices": [
+          { "id": "a", "text": "Freeze at the last reading" },
+          { "id": "b", "text": "Read higher as the flight continues" },
+          { "id": "c", "text": "Drop toward zero" },
+          { "id": "d", "text": "Keep reading correctly" }
+        ],
+        "answer": "c",
+        "feedback": "Pitot pressure vents through the drain until it equals static pressure, so the differential and the indicated airspeed fall toward zero.",
+        "source": "IFH p. 5-3"
+      },
+      {
+        "id": "q3",
+        "prompt": "The pitot inlet and drain are both blocked. You climb at a constant calibrated airspeed. The airspeed indicator reads…",
+        "choices": [
+          { "id": "a", "text": "Higher than the actual airspeed" },
+          { "id": "b", "text": "Lower than the actual airspeed" },
+          { "id": "c", "text": "Zero" },
+          { "id": "d", "text": "Correctly" }
+        ],
+        "answer": "a",
+        "feedback": "The trapped pitot pressure stays the same while static pressure falls with altitude, so the differential grows and the ASI acts like an altimeter.",
+        "source": "PHAK p. 8-10"
+      },
+      {
+        "id": "q4",
+        "prompt": "The static port is blocked. Which pair of indications do you expect?",
+        "choices": [
+          { "id": "a", "text": "Altimeter frozen, VSI reads zero" },
+          { "id": "b", "text": "Altimeter normal, VSI reads zero" },
+          { "id": "c", "text": "Altimeter frozen, VSI normal" },
+          { "id": "d", "text": "Both normal; only the ASI is affected" }
+        ],
+        "answer": "a",
+        "feedback": "Both instruments depend only on static pressure. With it trapped, the altimeter stops moving and the VSI sees no change.",
+        "source": "PHAK pp. 8-10 to 8-11"
+      },
+      {
+        "id": "q5",
+        "prompt": "The static port is blocked and you descend. The airspeed indicator reads…",
+        "choices": [
+          { "id": "a", "text": "Lower than the actual airspeed" },
+          { "id": "b", "text": "Higher than the actual airspeed" },
+          { "id": "c", "text": "Zero" },
+          { "id": "d", "text": "Correctly" }
+        ],
+        "answer": "b",
+        "feedback": "Live pitot pressure rises as you descend, but it's compared with the old, lower static pressure. The differential is too large, so the ASI reads high.",
+        "source": "PHAK p. 8-11"
+      },
+      {
+        "id": "q6",
+        "prompt": "On the PA-28-140, where are the pitot tube and the static port?",
+        "choices": [
+          { "id": "a", "text": "Pitot under the left wing; static ports on both sides of the tail cone" },
+          { "id": "b", "text": "Both on the pitot mast under the left wing" },
+          { "id": "c", "text": "Pitot on the vertical fin; static port on the left wing" },
+          { "id": "d", "text": "Both on the nose, below the spinner" }
+        ],
+        "answer": "b",
+        "feedback": "The PA-28-140's pitot mast under the left wing carries both the pitot tube and the static port. Find it in the 3-D aircraft. Because they share one mast, icing at the mast can affect both.",
+        "source": "Piper SM 753-586 para 10-23"
+      }
+    ]
+  }
+}
