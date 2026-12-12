@@ -2,6 +2,7 @@
 // explorer (modules/aircraft/viewer). Loaded lazily by app.js, so the rest of the lab works without WebGL.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { disposeScene, disposeRenderer } from './dispose.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const HIGHLIGHT = new THREE.Color(0xf4b400);   // Apex gold
@@ -138,6 +139,7 @@ export function createAircraftViewer({ canvas, glbUrl, onSelect = () => {}, onRe
   return {
     select, focusComponent, setView,
     pause() { running = false; },
+    dispose() { running = false; controls.dispose(); disposeScene(scene); disposeRenderer(renderer); },
     resume() { if (!running) { running = true; requestAnimationFrame(loop); } },
     get ready() { return state.ready; },
     components: () => [...state.components.keys()].sort(),

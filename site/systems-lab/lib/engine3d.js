@@ -6,6 +6,7 @@
 // right (+z), even on the left (-z) -- numbering and rotation sense are PENDING verification (manifest.review).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { disposeScene, disposeRenderer } from './dispose.js';
 
 const S = 0.1;                       // scene units per inch
 const COLORS = {
@@ -209,11 +210,13 @@ export function createEngineView(canvas, { manifest, cycle, onSelect, reducedMot
     if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
-  new ResizeObserver(resize).observe(canvas);
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
   let running = true;
   renderer.setAnimationLoop(() => { if (!running) return; controls.update(); renderer.render(scene, camera); });
 
   resize(); frame('three_quarter'); applyView();
   return { update, setView, setFocus, setTiming, frame, get view() { return view; }, get focus() { return focus; },
-    get timing() { return timing; }, get state() { return lastState; }, stop() { running = false; renderer.setAnimationLoop(null); } };
+    get timing() { return timing; }, get state() { return lastState; }, stop() { running = false; renderer.setAnimationLoop(null); },
+    dispose() { running = false; ro.disconnect(); controls.dispose(); disposeScene(scene); disposeRenderer(renderer); } };
 }
