@@ -30,12 +30,12 @@ describe('toTenths / meterDeltaTenths -- no floating-point drift', () => {
     expect(tenthsToHours(meterDeltaTenths(8821.2, 8822.4))).toBe(1.2)
   })
 
-  it('rejects a zero duration', () => {
-    expect(() => meterDeltaTenths(1245.3, 1245.3)).toThrow(RangeError)
+  it('a zero duration (dispatch scrubbed before engine start, taxi-only) is not an error -- returns 0, not a throw', () => {
+    expect(meterDeltaTenths(1245.3, 1245.3)).toBe(0)
   })
 
   it('rejects a negative duration (ending reading before starting reading)', () => {
-    expect(() => meterDeltaTenths(1246.8, 1245.3)).toThrow(/must be strictly greater/)
+    expect(() => meterDeltaTenths(1246.8, 1245.3)).toThrow(/must not be less than/)
   })
 
   it('rejects non-finite input', () => {
@@ -112,6 +112,48 @@ describe('PAY01 acceptance case, end to end', () => {
     expect(subtotalCents(items)).toBe(39850)
   })
 
+  it('the founder\'s instructional hours are still recorded for utilization/reporting even though compensation is $0.00', () => {
+    const comp = calculateInstructorCompensation({ flightHours: 1.5, groundHours: 0.5, compensationRateCentsPerHour: 3500, isZeroCompensation: true })
+    expect(comp.amountCents).toBe(0)
+    expect(comp.billableTenths).toBe(20) // 1.5h + 0.5h = 2.0h = 20 tenths -- must not be discarded to 0
+  })
+
+  it('rejects negative instructional hours even in the zero-compensation (founder) branch, which skips the usual rate/quantity check', () => {
+    expect(() => calculateInstructorCompensation({ flightHours: -1, groundHours: 0, compensationRateCentsPerHour: 3500, isZeroCompensation: true }))
+      .toThrow(RangeError)
+  })
+
+  it('rejects negative instructional hours in the paid-instructor branch too', () => {
+    expect(() => calculateInstructorCompensation({ flightHours: 1, groundHours: -0.5, compensationRateCentsPerHour: 3500 }))
+      .toThrow(RangeError)
+  })
+
+  it('a scrubbed dispatch (zero meter movement) produces no rental line, but a standalone ground-instruction line still bills', () => {
+    const items = buildFlightSessionLineItems({
+      aircraftRental: { startReading: 1245.3, endReading: 1245.3, rateCentsPerHour: 17900, basisLabel: 'hobbs' },
+      flightInstructionHours: null,
+      groundInstructionHours: { hours: 0.5, rateCentsPerHour: 6500 },
+    })
+    expect(items.map((i) => i.kind)).toEqual(['ground_instruction']) // no $0.00 rental line cluttering the invoice
+    expect(subtotalCents(items)).toBe(3250)
+  })
+
+  it('rejects negative flight-instruction hours instead of silently omitting the line', () => {
+    expect(() => buildFlightSessionLineItems({
+      aircraftRental: null,
+      flightInstructionHours: { hours: -1, rateCentsPerHour: 6500 },
+      groundInstructionHours: null,
+    })).toThrow(/flightInstructionHours.hours/)
+  })
+
+  it('rejects NaN ground-instruction hours instead of silently omitting the line -- a caller bug must surface, not vanish', () => {
+    expect(() => buildFlightSessionLineItems({
+      aircraftRental: null,
+      flightInstructionHours: null,
+      groundInstructionHours: { hours: NaN, rateCentsPerHour: 6500 },
+    })).toThrow(/groundInstructionHours.hours/)
+  })
+
   it('a no-instructor solo rental produces only the aircraft rental line', () => {
     const items = buildFlightSessionLineItems({ aircraftRental, flightInstructionHours: null, groundInstructionHours: null })
     expect(items).toHaveLength(1)
@@ -153,6 +195,10 @@ describe('Fixed fees and discounts', () => {
     expect(() => buildFixedFeeLineItem({ description: 'bad', amountCents: 159.5 })).toThrow(TypeError)
   })
 
+  it('rejects a negative fixed-fee amount -- a credit belongs in buildDiscountLineItem, not a negative fee', () => {
+    expect(() => buildFixedFeeLineItem({ description: 'bad', amountCents: -500 })).toThrow(/buildDiscountLineItem/)
+  })
+
   it('a discount is represented as a negative amount from a positive magnitude input', () => {
     const item = buildDiscountLineItem({ description: '10% new-student credit', amountCents: 2000 })
     expect(item.amountCents).toBe(-2000)
@@ -185,16 +231,38 @@ describe('Tax -- never invented, never silently applied (Phase K)', () => {
   })
 
   it('applies a configured synthetic tax rule correctly, in integer cents', () => {
-    const rules = [{ classification: 'aircraft_rental', ratePermille: 82 }] // 8.2%
+    const rules = [{ classification: 'aircraft_rental', rateBasisPoints: 825 }] // 8.25%
     const taxLines = applyTax(items, rules)
     expect(taxLines).toHaveLength(1)
-    expect(taxLines[0].amountCents).toBe(Math.round(26850 * 82 / 1000))
+    expect(taxLines[0].amountCents).toBe(Math.round(26850 * 825 / 10000))
+  })
+
+  it('represents a two-decimal tax rate exactly -- basis points, not permille, which cannot express 8.25%', () => {
+    const rules = [{ classification: 'aircraft_rental', rateBasisPoints: 825 }] // 8.25% exactly; permille can only hit 8.2% or 8.3%
+    const taxLines = applyTax(items, rules)
+    expect(taxLines[0].description).toContain('8.25%')
+    expect(taxLines[0].amountCents).toBe(2215) // 26850 * 0.0825 = 2215.125 -> round half-up -> 2215
   })
 
   it('never taxes a discount line (negative amount) even if a matching rule exists', () => {
     const discount = buildDiscountLineItem({ description: 'Promo', amountCents: 500 })
-    const rules = [{ classification: 'discount', ratePermille: 82 }]
+    const rules = [{ classification: 'discount', rateBasisPoints: 825 }]
     expect(applyTax([discount], rules)).toEqual([])
+  })
+
+  it('rejects a malformed tax rule (negative rate) instead of silently computing a negative or nonsensical tax line', () => {
+    const rules = [{ classification: 'aircraft_rental', rateBasisPoints: -10 }]
+    expect(() => applyTax(items, rules)).toThrow(/invalid rateBasisPoints/)
+  })
+
+  it('rejects a tax rule over 100% (10000 basis points) as a data error, not a rate to act on', () => {
+    const rules = [{ classification: 'aircraft_rental', rateBasisPoints: 10001 }]
+    expect(() => applyTax(items, rules)).toThrow(/invalid rateBasisPoints/)
+  })
+
+  it('rejects a non-integer tax rate', () => {
+    const rules = [{ classification: 'aircraft_rental', rateBasisPoints: 82.5 }]
+    expect(() => applyTax(items, rules)).toThrow(/invalid rateBasisPoints/)
   })
 })
 

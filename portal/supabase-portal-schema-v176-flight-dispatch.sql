@@ -120,11 +120,17 @@ create table public.flight_dispatches (
       and returned_by is not null
     )
   ),
+  -- A dispatch that was opened but never actually flown (scrubbed
+  -- before engine start, taxi-only, etc.) legitimately returns with
+  -- the ending reading equal to the starting one -- zero billable
+  -- aircraft time, not an error. Only a decrease is rejected: that
+  -- can only mean a meter reset/replacement, which must go through
+  -- record_meter_replacement()'s separate, audited path.
   constraint flight_dispatches_ending_after_starting check (
-    ending_hobbs is null or ending_hobbs > starting_hobbs
+    ending_hobbs is null or ending_hobbs >= starting_hobbs
   ),
   constraint flight_dispatches_ending_tach_after_starting check (
-    ending_tach is null or ending_tach > starting_tach
+    ending_tach is null or ending_tach >= starting_tach
   ),
   constraint flight_dispatches_void_fields_present check (
     status <> 'voided' or (voided_at is not null and voided_by is not null and void_reason is not null)
@@ -190,6 +196,36 @@ create policy "Admins manage the billing outbox"
   on public.billing_outbox for all
   using (public.is_admin(auth.uid()))
   with check (public.is_admin(auth.uid()));
+
+-- This is a durable ledger of "this activity was processed for
+-- billing consideration" (comment above return_flight_dispatch()) --
+-- an "admin for all" RLS policy, by itself, lets an admin UPDATE or
+-- DELETE a row through the API same as INSERT/SELECT, which would
+-- let the processing history itself be rewritten or erased. The job
+-- queue's own state machine (status/attempts/last_error/processed_at/
+-- invoice_id) legitimately changes as a background consumer works a
+-- row, so this is not fully immutable like aircraft_meter_replacements
+-- below -- only its identity/provenance is locked for the life of the
+-- row, and the row itself can never be deleted.
+create or replace function public.billing_outbox_guard_immutability()
+returns trigger
+language plpgsql
+as $$
+begin
+  if tg_op = 'DELETE' then
+    raise exception 'billing_outbox rows are a permanent processing ledger and cannot be deleted';
+  end if;
+  if new.source_type is distinct from old.source_type or new.source_id is distinct from old.source_id
+     or new.created_at is distinct from old.created_at then
+    raise exception 'billing_outbox.source_type, source_id and created_at cannot be changed once written';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger billing_outbox_guard_immutability_trigger
+  before update or delete on public.billing_outbox
+  for each row execute function public.billing_outbox_guard_immutability();
 
 -- ─────────────────────────────────────────────────────────────────
 -- 4. create_flight_dispatch() -- the only sanctioned way to open a
@@ -315,11 +351,14 @@ begin
   if v_dispatch.status <> 'dispatched' then
     raise exception 'Dispatch % is already % -- it cannot be returned again', p_dispatch_id, v_dispatch.status;
   end if;
-  if p_ending_hobbs <= v_dispatch.starting_hobbs then
-    raise exception 'Ending Hobbs (%) must be greater than the starting reading (%)', p_ending_hobbs, v_dispatch.starting_hobbs;
+  -- Equal to the starting reading is allowed -- a dispatch that was
+  -- never actually flown (scrubbed, taxi-only) legitimately returns
+  -- with zero accrued meter time. Only a decrease is rejected.
+  if p_ending_hobbs < v_dispatch.starting_hobbs then
+    raise exception 'Ending Hobbs (%) must not be less than the starting reading (%)', p_ending_hobbs, v_dispatch.starting_hobbs;
   end if;
-  if p_ending_tach <= v_dispatch.starting_tach then
-    raise exception 'Ending tach (%) must be greater than the starting reading (%)', p_ending_tach, v_dispatch.starting_tach;
+  if p_ending_tach < v_dispatch.starting_tach then
+    raise exception 'Ending tach (%) must not be less than the starting reading (%)', p_ending_tach, v_dispatch.starting_tach;
   end if;
   if p_billable_flight_instruction_hours < 0 or p_billable_ground_instruction_hours < 0 then
     raise exception 'Billable instructional hours cannot be negative';
@@ -431,6 +470,29 @@ create policy "Admins manage meter replacement records"
   using (public.is_admin(auth.uid()))
   with check (public.is_admin(auth.uid()));
 
+-- This table exists specifically so a meter reset/replacement is
+-- "never a silent UPDATE" (comment above) -- a permanent, auditable
+-- record. The RLS policy above governs who can act through the API,
+-- not whether the action is allowed at all; without this trigger, an
+-- admin could still UPDATE or DELETE a row through the API (the "for
+-- all" policy covers every command), which would defeat the entire
+-- point of keeping this as an audit trail. Unlike billing_outbox,
+-- nothing about this table is a working job-state machine, so it is
+-- fully immutable: no column may ever change and no row may ever be
+-- removed, by anyone, once written.
+create or replace function public.aircraft_meter_replacements_guard_immutability()
+returns trigger
+language plpgsql
+as $$
+begin
+  raise exception 'aircraft_meter_replacements rows are a permanent audit record and cannot be changed or deleted';
+end;
+$$;
+
+create trigger aircraft_meter_replacements_guard_immutability_trigger
+  before update or delete on public.aircraft_meter_replacements
+  for each row execute function public.aircraft_meter_replacements_guard_immutability();
+
 create or replace function public.record_meter_replacement(
   p_aircraft_id uuid,
   p_new_hobbs numeric,
@@ -452,13 +514,26 @@ begin
   if p_reason is null or btrim(p_reason) = '' then
     raise exception 'A reason is required for a meter replacement';
   end if;
-  if exists (select 1 from public.flight_dispatches where aircraft_id = p_aircraft_id and status = 'dispatched') then
-    raise exception 'Aircraft has an active dispatch -- return or void it before recording a meter replacement';
-  end if;
 
+  -- Lock the aircraft row BEFORE checking for an active dispatch, not
+  -- after. create_flight_dispatch() takes this exact same row lock
+  -- before it inserts its flight_dispatches row, so locking first here
+  -- makes the two functions mutually exclusive on this aircraft: either
+  -- this transaction's lock wins and the dispatch has to wait (and will
+  -- then see the just-updated meter readings as its own baseline), or
+  -- the dispatch's lock wins and this existence check -- now run only
+  -- after acquiring the same lock the dispatch already held -- correctly
+  -- sees the just-inserted row and rejects the replacement. Checking
+  -- existence before taking the lock (the previous order) left a window
+  -- where a dispatch could be inserted between the check and the lock,
+  -- letting a meter replacement silently reset the aircraft's readings
+  -- out from under an aircraft that was, by then, already dispatched.
   select * into v_aircraft from public.aircraft where id = p_aircraft_id for update;
   if v_aircraft is null then
     raise exception 'Aircraft not found';
+  end if;
+  if exists (select 1 from public.flight_dispatches where aircraft_id = p_aircraft_id and status = 'dispatched') then
+    raise exception 'Aircraft has an active dispatch -- return or void it before recording a meter replacement';
   end if;
 
   insert into public.aircraft_meter_replacements (aircraft_id, previous_hobbs, previous_tach, new_hobbs, new_tach, reason, authorized_by)

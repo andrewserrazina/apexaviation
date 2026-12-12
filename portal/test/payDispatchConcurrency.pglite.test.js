@@ -276,22 +276,38 @@ describe('return_flight_dispatch(): return workflow', () => {
     expect(outboxRows).toHaveLength(1)
   })
 
-  it('rejects a return with an ending Hobbs at or before the starting reading', async () => {
+  it('rejects a return with an ending Hobbs below the starting reading (a decrease, not a scrub)', async () => {
     const admin = await insertProfile('admin')
     const student = await insertProfile('student')
     const aircraft = await insertAircraft()
     await asUser(admin)
     const id = await dispatch({ aircraftId: aircraft, studentId: student })
-    await expect(db.query(`select return_flight_dispatch($1, 1245.3, 8822.4, 0, 0, null, null, null)`, [id])).rejects.toThrow(/Ending Hobbs/)
+    await expect(db.query(`select return_flight_dispatch($1, 1244.9, 8822.4, 0, 0, null, null, null)`, [id])).rejects.toThrow(/Ending Hobbs/)
   })
 
-  it('rejects a return with an ending tach at or before the starting reading', async () => {
+  it('rejects a return with an ending tach below the starting reading (a decrease, not a scrub)', async () => {
     const admin = await insertProfile('admin')
     const student = await insertProfile('student')
     const aircraft = await insertAircraft()
     await asUser(admin)
     const id = await dispatch({ aircraftId: aircraft, studentId: student })
-    await expect(db.query(`select return_flight_dispatch($1, 1246.8, 8821.2, 0, 0, null, null, null)`, [id])).rejects.toThrow(/Ending tach/)
+    await expect(db.query(`select return_flight_dispatch($1, 1246.8, 8820.9, 0, 0, null, null, null)`, [id])).rejects.toThrow(/Ending tach/)
+  })
+
+  it('accepts a return where ending readings equal starting readings -- a dispatch scrubbed before engine start, not an error', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    const aircraft = await insertAircraft()
+    await asUser(admin)
+    const id = await dispatch({ aircraftId: aircraft, studentId: student })
+    await db.query(`select return_flight_dispatch($1, 1245.3, 8821.2, 0, 0.5, null, 'Scrubbed for weather before engine start; ground briefing completed', null)`, [id])
+    const { rows } = await db.query(`select status, ending_hobbs, ending_tach, billable_ground_instruction_hours from public.flight_dispatches where id = $1`, [id])
+    expect(rows[0].status).toBe('returned')
+    expect(Number(rows[0].ending_hobbs)).toBe(1245.3)
+    expect(Number(rows[0].ending_tach)).toBe(8821.2)
+    expect(Number(rows[0].billable_ground_instruction_hours)).toBe(0.5)
+    const { rows: outboxRows } = await db.query(`select * from public.billing_outbox where source_id = $1`, [id])
+    expect(outboxRows).toHaveLength(1) // still enqueued for billing -- ground instruction may still need invoicing
   })
 
   it('rejects negative billable instructional hours', async () => {
@@ -395,6 +411,26 @@ describe('record_meter_replacement(): audited administrative correction', () => 
     await dispatch({ aircraftId: aircraft, studentId: student })
     await expect(db.query(`select record_meter_replacement($1, 0, 0, 'test')`, [aircraft])).rejects.toThrow(/active dispatch/)
   })
+
+  // PGlite is a single, embedded connection -- it cannot run two
+  // transactions genuinely concurrently, so the actual race (a dispatch
+  // inserted in the gap between record_meter_replacement()'s existence
+  // check and its aircraft lock) cannot be reproduced by interleaving
+  // real queries in this harness. What can be verified directly from
+  // the function's own source is the fix for that race: the row lock on
+  // aircraft (`for update`) must be acquired BEFORE the "any active
+  // dispatch?" existence check, not after -- otherwise a dispatch could
+  // be inserted, by a truly concurrent session, in the gap between the
+  // two, letting a meter replacement silently reset readings out from
+  // under an aircraft that is, by then, already dispatched.
+  it('locks the aircraft row before checking for an active dispatch (closes the gap a concurrent dispatch could land in)', () => {
+    const fn = MIGRATION_SQL.slice(MIGRATION_SQL.indexOf('function public.record_meter_replacement'))
+    const lockIdx = fn.indexOf('for update')
+    const existsIdx = fn.indexOf("exists (select 1 from public.flight_dispatches")
+    expect(lockIdx).toBeGreaterThan(-1)
+    expect(existsIdx).toBeGreaterThan(-1)
+    expect(lockIdx).toBeLessThan(existsIdx)
+  })
 })
 
 describe('flight_dispatches table constraints (defense in depth, independent of the RPCs)', () => {
@@ -420,5 +456,74 @@ describe('flight_dispatches table constraints (defense in depth, independent of 
        values ($1, $2, 'joyride', $3, 1245.3, 8821.2)`,
       [aircraft, student, admin]
     )).rejects.toThrow()
+  })
+})
+
+describe('aircraft_meter_replacements: immutable audit trail, enforced by the database, not just RLS', () => {
+  async function recordReplacement(aircraft) {
+    const { rows } = await db.query(`select record_meter_replacement($1, 10, 10, 'instrument swap') as id`, [aircraft])
+    return rows[0].id
+  }
+
+  it('an admin -- who passes the "for all" RLS policy -- still cannot UPDATE a replacement row', async () => {
+    const admin = await insertProfile('admin')
+    const aircraft = await insertAircraft()
+    await asUser(admin)
+    const id = await recordReplacement(aircraft)
+    await expect(db.query(`update public.aircraft_meter_replacements set reason = 'rewritten' where id = $1`, [id]))
+      .rejects.toThrow(/permanent audit record and cannot be changed or deleted/)
+  })
+
+  it('an admin still cannot DELETE a replacement row', async () => {
+    const admin = await insertProfile('admin')
+    const aircraft = await insertAircraft()
+    await asUser(admin)
+    const id = await recordReplacement(aircraft)
+    await expect(db.query(`delete from public.aircraft_meter_replacements where id = $1`, [id]))
+      .rejects.toThrow(/permanent audit record and cannot be changed or deleted/)
+  })
+})
+
+describe('billing_outbox: provenance is immutable, lifecycle fields are not, rows are never deleted', () => {
+  it('the job-queue lifecycle fields (status, attempts, last_error, processed_at, invoice_id) can still be updated -- this is a working queue, not a frozen ledger', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    const aircraft = await insertAircraft()
+    await asUser(admin)
+    const id = await dispatch({ aircraftId: aircraft, studentId: student })
+    await db.query(`select return_flight_dispatch($1, 1246.8, 8822.4, 0, 0, null, null, null)`, [id])
+    const { rows } = await db.query(`select id from public.billing_outbox where source_id = $1`, [id])
+    const outboxId = rows[0].id
+    await expect(db.query(
+      `update public.billing_outbox set status = 'processing', attempts = attempts + 1 where id = $1`, [outboxId]
+    )).resolves.not.toThrow()
+    const { rows: after } = await db.query(`select status, attempts from public.billing_outbox where id = $1`, [outboxId])
+    expect(after[0].status).toBe('processing')
+    expect(after[0].attempts).toBe(1)
+  })
+
+  it('rejects changing source_type or source_id once written, even on an otherwise-legitimate update', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    const aircraft = await insertAircraft()
+    await asUser(admin)
+    const id = await dispatch({ aircraftId: aircraft, studentId: student })
+    await db.query(`select return_flight_dispatch($1, 1246.8, 8822.4, 0, 0, null, null, null)`, [id])
+    const { rows } = await db.query(`select id from public.billing_outbox where source_id = $1`, [id])
+    await expect(db.query(
+      `update public.billing_outbox set source_id = gen_random_uuid() where id = $1`, [rows[0].id]
+    )).rejects.toThrow(/cannot be changed once written/)
+  })
+
+  it('rejects deleting a billing_outbox row outright', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    const aircraft = await insertAircraft()
+    await asUser(admin)
+    const id = await dispatch({ aircraftId: aircraft, studentId: student })
+    await db.query(`select return_flight_dispatch($1, 1246.8, 8822.4, 0, 0, null, null, null)`, [id])
+    const { rows } = await db.query(`select id from public.billing_outbox where source_id = $1`, [id])
+    await expect(db.query(`delete from public.billing_outbox where id = $1`, [rows[0].id]))
+      .rejects.toThrow(/permanent processing ledger and cannot be deleted/)
   })
 })

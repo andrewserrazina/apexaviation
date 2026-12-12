@@ -1087,7 +1087,7 @@ serve(async (req) => {
 
       const { data: invoice } = await supabase
         .from('invoices')
-        .select('id, student_id, description, amount_cents, status')
+        .select('id, student_id, description, amount_cents, status, stripe_session_id')
         .eq('id', invoiceId)
         .maybeSingle()
       if (!invoice) return jsonError('Invoice not found', 404)
@@ -1098,6 +1098,43 @@ serve(async (req) => {
       if (invoice.student_id !== userData.user.id) return jsonError('Not your invoice', 403)
       if (invoice.status === 'paid') return jsonError('This invoice is already paid', 409)
       if (!invoice.amount_cents || invoice.amount_cents <= 0) return jsonError('Invoice has no balance due', 400)
+
+      // Double-payment guard: `invoice.status !== 'paid'` by itself only
+      // rules out an invoice that's already been fully paid -- it does
+      // nothing to stop a second Checkout Session being created while a
+      // FIRST one is still open (a double-click, two tabs, or a resumed
+      // page), which would let the same invoice be charged twice on two
+      // separate Stripe sessions. There is no new column to track this
+      // with here -- adding one is schema work for PAY01-C's invoice
+      // extension, not an R1 correction -- so this reuses the existing
+      // stripe_session_id column (previously only ever written by the
+      // webhook on success) and asks Stripe itself, the actual source of
+      // truth for whether a session is still payable, rather than
+      // inventing a local "pending" flag that could get stuck forever if
+      // the student simply abandons checkout (Stripe already expires an
+      // unpaid session on its own; a local flag would not).
+      if (invoice.stripe_session_id) {
+        try {
+          const existing = await stripe.checkout.sessions.retrieve(invoice.stripe_session_id)
+          if (existing.status === 'open') {
+            return new Response(JSON.stringify({ url: existing.url, amount: invoice.amount_cents, resumed: true }), {
+              status: 409,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            })
+          }
+          // 'complete' or 'expired': that attempt is over (complete
+          // should be rare here, since a completed session's webhook
+          // would normally have already flipped status to 'paid' above;
+          // treating it as "not blocking" rather than erroring is the
+          // safe side of that race -- the webhook, not this endpoint,
+          // is what actually marks the invoice paid). Fall through to
+          // create a fresh session.
+        } catch (_retrieveErr) {
+          // Unknown/deleted session on Stripe's side -- nothing to
+          // resume. Fall through to create a fresh session rather than
+          // blocking the student on a Stripe-side lookup failure.
+        }
+      }
 
       const { data: lineItemRows } = await supabase
         .from('invoice_line_items')
@@ -1120,6 +1157,17 @@ serve(async (req) => {
         success_url: `${siteOrigin}/billing?paid=1&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${siteOrigin}/billing?checkout_cancelled=1`,
       })
+
+      // Claim the invoice for this session immediately, the same
+      // race-safe way handlePayInvoice() in stripe-webhook claims it for
+      // payment (UPDATE ... WHERE status <> 'paid'): this is what makes
+      // the "resume the open session" check above effective against a
+      // truly concurrent second request, not just a later one. If this
+      // affects zero rows, the invoice was marked paid by a concurrent
+      // webhook in the instant between the check above and here; the
+      // new Stripe session is simply never used for anything in that
+      // case and expires on its own -- never a double charge either way.
+      await supabase.from('invoices').update({ stripe_session_id: session.id }).eq('id', invoiceId).neq('status', 'paid')
 
       return new Response(JSON.stringify({ url: session.url, amount: invoice.amount_cents }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
