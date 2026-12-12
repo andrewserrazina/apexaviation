@@ -633,3 +633,64 @@ scheduling (`schedule.sql`/cron), no database migration, no Systems Lab
 configuration, no campaign pricing, no other Edge Function, and no new
 marketing campaign was introduced. `send-referral-nudge` remains
 untouched and deferred, as it was in OPS01-R2.
+
+## 11. PR #377 merge record (RELEASE01)
+
+Merged into `main` under RELEASE01's owner-granted merge authorization
+(Andrew Serrazina, 2026-12-12), after a final source-integrity
+preflight re-confirmed the diff against the live function was still
+exactly the 6 previously-verified hunks described in §3.6/§9 above (one
+disclosed phone-number line, one cosmetic string-concat-vs-template-
+literal difference — no new divergence):
+
+- Branch `claude/send-lifecycle-emails-deploy-blocked` merged with
+  `origin/main` first (commit `ac79c6d`) to pick up unrelated,
+  already-merged work (PRs #378–#380, private-instruction scheduling)
+  with no file overlap.
+- CI re-ran on the merge commit and passed in full: `lint-test-build`,
+  `Cloudflare Pages: apexaviation`, `Cloudflare Pages: apexadvantage`,
+  `Workers Builds: apexaviationgroup` all succeeded; `Supabase Preview`
+  skipped (pre-existing, unrelated to this PR — tracked under DB01/#364).
+- PR marked ready for review and merged via merge commit (not
+  squash/rebase): merge commit `e5a7a23c5eb040e9d5dc2f0b629d0a85d1091131`.
+- Post-merge verification: `portal/supabase/functions/send-lifecycle-emails/index.ts`
+  on `main` is byte-identical to the reconciled branch's version.
+
+**This merge updates only the repository's source of truth.** It does
+**not** redeploy the production Edge Function — the live function
+remains at `version 71` (the pre-reconciliation version, i.e. the one
+missing the urgent checkride-prep upsell feature that already shipped
+live out-of-band). Redeployment is a separate, owner-gated action.
+
+### Controlled redeployment runbook (prepared, not executed)
+
+1. **Pre-deploy snapshot**: already captured — see
+   `send-lifecycle-emails_DEPLOYED_v71_backup.ts` in this folder (the
+   exact live v71 source, confirmed byte-identical via SHA-256 at
+   multiple checks across this engagement).
+2. **Deploy**: `mcp__Supabase__deploy_edge_function` (project
+   `wqzfhcjsfzwrimvsudxy`, slug `send-lifecycle-emails`) using the
+   now-merged `main` source. This creates a new version (v72) — Supabase
+   Edge Functions are append-only versioned, so this is inherently
+   reversible (see step 4).
+3. **Immediate post-deploy verification**: re-fetch via
+   `mcp__Supabase__get_edge_function`, confirm the new version number
+   and confirm the deployed body matches `main` exactly (same
+   esbuild-normalized diff technique used throughout this engagement).
+4. **Rollback path**: if the new version misbehaves, redeploy the
+   contents of `send-lifecycle-emails_DEPLOYED_v71_backup.ts` as a new
+   version — restores exact prior behavior in one step, no code
+   archaeology needed.
+5. **Monitoring window**: watch `mcp__Supabase__query_logs` for the
+   function's logs for errors/invocation anomalies for a reasonable
+   window after deploy (this function runs on a schedule, not
+   per-request, so the first real signal is the next scheduled
+   invocation, not immediate request traffic).
+6. **No other production change is required or implied** — this
+   redeploy is source-only; no new migration, no schedule/cron change,
+   no Cloudflare change.
+
+**This runbook is prepared only. Per RELEASE01's authorization
+boundaries, actually invoking `deploy_edge_function` against production
+requires separate, explicit owner authorization and has not been done
+as part of this merge.**
