@@ -101,7 +101,7 @@ canonical source that `portal/test/emailTemplates.test.js` directly
 imports under Node/Vitest and that the four functions above are checked
 against. Redeploying it is a no-op; it isn't an Edge Function on its own.
 
-### Reconciled: send-lifecycle-emails (OPS01-R3, not yet deployed)
+### Reconciled: send-lifecycle-emails (OPS01-R3, independently reviewed OPS01-R4, not yet deployed/merged)
 
 OPS01-R2 stopped a controlled redeploy before it happened because the
 live function (v71) carried an "urgent checkride-prep upsell" send-slot

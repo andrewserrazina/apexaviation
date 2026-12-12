@@ -1,8 +1,16 @@
-# send-lifecycle-emails source reconciliation record (OPS01-R3)
+# send-lifecycle-emails source reconciliation record (OPS01-R3 / OPS01-R4)
 
-Status: **Reconciliation complete in the repository. NOT deployed.**
-Owner authorization is required before this function is redeployed —
-see "Deployment runbook" below.
+Status: **Reconciliation complete in the repository and independently
+reviewed (OPS01-R4). NOT deployed, NOT merged.** Owner authorization is
+still required for both — see "Deployment runbook" (§7) and the merge
+recommendation in the final OPS01-R4 report returned alongside this
+document.
+
+OPS01-R4 added: a correction to the resource-usage description (§3.5),
+a deterministic rotation-fairness simulation (§8), and a public-repository
+security review of the committed backup (§9). No code behavior changed
+as part of OPS01-R4 — see those sections for what was reviewed and what,
+if anything, is recommended for a future, separately-authorized change.
 
 ## 1. Background
 
@@ -135,17 +143,85 @@ genuinely live-only.
    the final `Response` — unchanged, still reached on every path out of
    the main loop including an early break.
 
-### 3.5 Resource usage implications
+### 3.5 Resource usage implications (corrected — OPS01-R4 §A)
 
-The reservation loop adds at most 3 extra `processCheckrideUpsell` calls
-per run (bounded, not proportional to profile count), each cheap-filtered
-before the real work (email/opt-out/unlock/timing-bucket checks, in that
-order, before any database RPC). It runs *before* the main loop, so on a
-capped-out run it can consume up to 3 of the shared global-cap budget
-that the main loop would otherwise have used for other campaigns — this
-is the intended, documented reservation, not a leak. It does not change
-the existing resource-limit (`WORKER_RESOURCE_LIMIT`) early-exit's own
-behavior in the main loop.
+**Correction to an earlier version of this section.** An earlier draft of
+this report stated the reservation loop "adds at most 3 extra
+`processCheckrideUpsell` calls per run (bounded, not proportional to
+profile count)." That is incorrect and is corrected here. The code caps
+**successful sends** at 3 (`if (results.urgent_upsell_sent >= 3) break`)
+— it does not cap the number of **profiles processed/attempted**.
+`portal/test/urgentUpsellRotation.test.js`'s own "reserved send-slot
+allocation" tests demonstrate this directly: with 7 eligible profiles
+that are each attempted but never actually convert into a send (the
+`processCheckrideUpsell` mock never increments `results.checkride_upsell`,
+simulating every profile hitting its own internal "not due yet"/
+`hasMilestoneFired` no-op path), `urgent_upsell_attempted` reaches **7**
+— every eligible profile in that run — while `urgent_upsell_sent` stays
+at 0 and the loop never breaks on the 3-slot check at all.
+
+**Corrected description:**
+
+- **Successful reserved sends are capped at 3 per run.** This part of
+  the earlier description was accurate and is unchanged.
+- **Every eligible profile can be processed (attempted), not just 3.**
+  The loop only stops early via the 3-slot check once 3 *sends* have
+  actually gone out. If the whole eligible population (members with
+  `checkride_timing` of `within_14_days`/`within_30_days`, an email,
+  not opted out, not yet unlocked) never converts into 3 real sends in
+  a given run — e.g. most of them are mid-schedule and not yet due per
+  `CHECKRIDE_TIMING_SCHEDULES`, or are deferred by the New Member
+  Activation window — the loop processes the entire eligible population
+  before falling through, exactly like the main loop does for its own
+  campaigns.
+- **Existing global send-budget protections still apply and are
+  unchanged.** The `results.__sendBudget` check
+  (`if (results.__sendBudget?.successes >= GLOBAL_SEND_SUCCESS_CAP ||
+  results.__sendBudget?.failures >= GLOBAL_SEND_FAILURE_CAP) break`)
+  still stops the reservation loop early once either global cap is
+  exhausted, same as before — this was correctly described previously
+  and is not affected by this correction. It bounds *sends*, not
+  *attempts*, same distinction as the 3-slot check.
+- **Additional database operations scale with the size of the eligible
+  population, not with a fixed constant of 3.** Each attempted profile
+  that reaches `processCheckrideUpsell` triggers at least one
+  `hasMilestoneFired` read (a `portal_events` select) per schedule day
+  still being considered (up to `CHECKRIDE_TIMING_SCHEDULES[bucket].length`
+  reads, walked highest-day-first, per profile) before either exiting on
+  a dedup hit or proceeding to a pricing RPC
+  (`get_checkride_prep_pricing`), a send, `markMilestoneSent`'s two
+  inserts (`portal_events` + `portal_email_log`), and the backfill
+  inserts for earlier schedule days. None of this is new behavior —
+  it is exactly what the live function already does — but the earlier
+  "at most 3 extra calls" framing understated it: a large eligible
+  backlog produces a correspondingly large number of these per-profile
+  database operations *before* any of the 3-slot or global-cap
+  short-circuits can apply to attempts (only to sends).
+- **Implications for the historical `WORKER_RESOURCE_LIMIT` incident.**
+  The documented Stage 5 incident (a real production run killed by the
+  platform's own resource limit) was caused by the *main* per-profile
+  loop processing its full backlog unconditionally; the fix there was
+  the early-exit `break` once a global cap is hit, which the main loop
+  still has, unchanged. The reservation loop sits *before* the main
+  loop and has **no equivalent per-profile-count bound of its own** —
+  only the 3-send and global-cap-on-sends checks described above, both
+  of which bound *outcomes*, not *attempts*. This means that if the
+  eligible-for-reservation population (within_14_days/within_30_days,
+  not yet unlocked) were to grow large while also rarely converting
+  into actual sends in a given run (e.g. most already mid-schedule and
+  not due), the reservation loop could itself re-accumulate the same
+  class of unbounded per-profile work the main loop's fix was written
+  to prevent — just scoped to a smaller, timing-filtered subset of
+  profiles rather than the whole table. **This is the live function's
+  existing, already-deployed behavior, not something introduced by this
+  reconciliation** — OPS01-R4 explicitly calls for documenting it
+  accurately, not for changing production execution behavior during
+  OPS01, and no change was made to this loop's bounding logic here.
+  It is noted here as a candidate for a future, separately-authorized
+  lifecycle-campaign engineering improvement (e.g. an explicit
+  per-run attempt cap on the reservation loop, independent of send
+  outcome) — not something this review changes or recommends changing
+  within OPS01.
 
 ### 3.6 Only remaining differences vs. live v71
 
@@ -308,7 +384,249 @@ part of OPS01-R3. The function currently live in production is still
 v71, exactly as backed up in §2/§6 above — the urgent-upsell feature
 intact, no phone-number line yet.
 
-## 8. What this reconciliation did NOT touch
+## 8. Rotation fairness characterization (OPS01-R4 §B)
+
+The three-sampled-day test in `urgentUpsellRotation.test.js`
+demonstrates that the winning set of 3 ids *can* change across different
+rotation days — it does not, on its own, establish how fair or
+starvation-resistant the rotation actually is at realistic population
+sizes over realistic time horizons. This section reports a deterministic
+simulation run separately for this review (not committed as a test —
+it is read-only characterization of existing behavior, not a pass/fail
+regression check with a "correct" answer to assert). It uses the
+**exact** `rank`/`hash`/sort logic from
+`send-lifecycle-emails/index.ts` lines 2510–2517, copied verbatim, with
+real-shaped (`crypto.randomUUID()`) ids, run over 30, 90, and 365
+consecutive rotation days at several population sizes. **The rotation
+algorithm itself was not modified for this review.**
+
+### 8.1 Single-tier fairness (isolates the hash; no urgency-tier contention)
+
+All profiles in one `checkride_timing` tier, so tier priority never
+interferes — this isolates the day-seeded hash's own behavior.
+
+| Population | Days | % ever selected | Min / max selections | Avg | Worst gap (days) |
+|---|---|---|---|---|---|
+| 10 | 30 | 100% | 2 / 15 | 9.0 | 14 |
+| 10 | 90 | 100% | 6 / 48 | 27.0 | 14 |
+| 10 | 365 | 100% | 27 / 197 | 109.5 | 14 |
+| 50 | 30 | 68% | 0 / 6 | 1.8 | 30 (never selected) |
+| 50 | 90 | 82% | 0 / 14 | 5.4 | 90 (never selected) |
+| 50 | 365 | 100% | 6 / 43 | 21.9 | 299 |
+| 200 | 30 | 24.5% | 0 / 3 | 0.45 | 30 (never selected) |
+| 200 | 90 | 35.5% | 0 / 7 | 1.35 | 90 (never selected) |
+| 200 | 365 | 81% | 0 / 25 | 5.475 | 365 (never selected) |
+
+At population sizes at or below the 3-slot reservation (not tested
+directly here but implied by the math: with ≤3 eligible profiles, every
+one is selected every single day, trivially 100% fair), fairness is
+excellent. At population 10, every profile is selected within the
+window and the worst observed gap tops out at 14 days. As population
+grows relative to the fixed 3-slot/day budget, an increasing fraction of
+the population goes the *entire* sampled window without ever winning a
+slot (19% at population 200 even over a full 365-day year) — this is an
+arithmetic consequence of a fixed-size reservation against a growing
+population (3 slots/day × 365 days = 1,095 slot-days against 200
+profiles is still only ~5.5 slots/profile on average, so variance alone
+produces some all-time losers), not necessarily evidence that the hash
+itself is poorly distributed. The *average* selection frequency in every
+row matches the expected value (`3 × days / population`) almost exactly,
+which is the correct signature of a roughly uniform distribution over
+this time horizon.
+
+### 8.2 Tier contention (realistic mixed population)
+
+`within_14_days` always outranks `within_30_days` by design (confirmed
+in §3.1/§3.2) — this is intentional and not something this review
+treats as a defect. The simulation quantifies exactly how total that
+priority is in practice:
+
+| within_14_days pop. | within_30_days pop. | Days | within_14_days: % ever / avg | within_30_days: % ever / avg |
+|---|---|---|---|---|
+| 0 | 20 | 365 | — | 100% / 54.75 |
+| 2 | 20 | 30 | 100% / 30.0 | 60% / 1.5 |
+| 2 | 20 | 365 | 100% / 365.0 | 95% / 18.25 |
+| 5 | 20 | 30 | 100% / 18.0 | **0% / 0** |
+| 5 | 20 | 365 | 100% / 219.0 | **0% / 0** |
+| 10 | 50 | 365 | 100% / 109.5 | **0% / 0** |
+| 50 | 50 | 365 | 100% / 21.9 | **0% / 0** |
+
+**Finding:** whenever at least 3 `within_14_days`-eligible profiles
+exist on every day of the sampled window (true starting at just 5 in
+this simulation, trivially true at realistic Apex Advantage member
+counts if even a handful of members are ever within 14 days of a
+checkride at once), `within_30_days` profiles receive **zero** reserved
+slots for the entire window — not merely fewer, but none at all, across
+every duration tested (30/90/365 days). This is the direct, expected
+consequence of `rank()` strictly outranking `hash()` in the sort (by
+design, confirmed intentional in §3.2), and the daily rotation does
+**not** mitigate it — rotation only reorders *within* a tier, never
+*across* tiers. This is accurately described in §3.1/§3.2's prose
+("checkride-timing urgency still strictly outranks rotation") but had
+not previously been quantified; it is now.
+
+### 8.3 Limitations of the current day-seeded hash
+
+1. **Cross-tier starvation is total, not partial, and is structural —
+   not a hash-quality issue at all.** See §8.2. Any population with ≥3
+   same-day `within_14_days` eligible profiles permanently starves every
+   `within_30_days` profile of a reserved slot, for as long as that
+   condition holds. The rotation only operates *within* the tier that
+   wins.
+2. **Ids sharing a long common prefix see a nearly rotation-day-invariant
+   relative order.** A targeted probe (20 synthetic ids sharing a common
+   30-character prefix, differing only in their last 6 characters,
+   single tier, 90 days) found only **15%** of that population was ever
+   selected across the whole window, with one id selected on **90 of 90**
+   days and the other 17 never selected once — despite `rotationDay`
+   changing every single day. Mechanically: `hash()` folds each
+   character into `h` via `Math.imul(h, 31) + charCode`, left to right;
+   two ids with an identical long prefix pass through the *same*
+   sequence of `rotationDay`-seeded multiplications for every shared
+   character, so their accumulated `h` values differ, going into the
+   final characters, by an offset that is itself a (large, but fixed
+   per day) multiple of 31 carried from the identical prefix — the
+   trailing characters where the ids actually differ contribute only
+   one or two more rounds of mixing before the loop ends, which is not
+   enough rounds to meaningfully re-randomize the *relative order*
+   between two already-very-close hash trajectories across different
+   `rotationDay` seeds. In practice, standard random UUIDv4 profile ids
+   (as Supabase generates) are vanishingly unlikely to share a long
+   prefix with each other, so this is a low-probability edge case for
+   this specific id scheme, not an active production problem — but it
+   is a real, demonstrated structural property of this specific hash
+   construction, disclosed here as asked rather than assumed away.
+3. **The hash is a deterministic function of `(id, rotationDay)` with
+   no cross-profile randomness or memory of past selections.** It does
+   not track who was actually selected on prior days and cannot
+   deliberately "catch up" an unlucky profile — any fairness is a
+   byproduct of the hash's distribution properties and population size
+   relative to the fixed 3-slot budget (§8.1), not an explicit fairness
+   guarantee. This is consistent with how the feature is already
+   described in the live source's own comments (ported in §3.1): it
+   claims to prevent *permanent* starvation of the same low-id profiles
+   every single day, which the data in §8.1 supports (no population
+   tested went 100% of the window without churn among winners at
+   realistic sizes), but it does not claim, and does not deliver,
+   proportional-to-population-size fairness guarantees.
+
+**No change was made to the rotation algorithm as part of this review.**
+Any recommended improvement to the tier-starvation behavior (§8.2) or
+the hash's prefix-correlation property (§8.3, item 2) is a candidate for
+a separate, future, explicitly-authorized lifecycle-campaign engineering
+initiative — not an OPS01 change. This report takes no position on
+whether such a change is warranted; it only documents current, observed
+behavior of what is already live in production.
+
+## 9. Public-repository security review of the committed v71 backup (OPS01-R4 §C)
+
+`docs/lifecycle-email-reconciliation/send-lifecycle-emails_DEPLOYED_v71_backup.ts`
+is committed to a **publicly accessible** repository. This section
+documents a review of its complete contents beyond a simple
+credential-prefix grep, specifically for the categories OPS01-R4 named.
+
+**Method:**
+- `detect-secrets` (Yelp, v1.5.0; installed for this review) full-file
+  scan using its complete default plugin set — `AWSKeyDetector`,
+  `AzureStorageKeyDetector`, `Base64HighEntropyString`,
+  `BasicAuthDetector`, `CloudantDetector`, `DiscordBotTokenDetector`,
+  `GitHubTokenDetector`, `GitLabTokenDetector`, `HexHighEntropyString`,
+  `IbmCloudIamDetector`, `IbmCosHmacDetector`, `IPPublicDetector`,
+  `JwtTokenDetector`, `KeywordDetector`, `MailchimpDetector`,
+  `NpmDetector`, `OpenAIDetector`, `PrivateKeyDetector`,
+  `PypiTokenDetector`, `SendGridDetector`, `SlackDetector`,
+  `SoftlayerDetector`, `SquareOAuthDetector`, `StripeDetector`,
+  `TelegramBotTokenDetector`, `TwilioKeyDetector`, `ArtifactoryDetector`
+  — **result: zero findings** (`"results": {}`).
+- Manual, broader pattern review (not limited to known credential
+  prefixes) for: email addresses, URLs/hostnames, phone-shaped strings,
+  Supabase project refs, JWT-shaped (`eyJ...`) strings, and every
+  `secret`/`token`/`key`/`password`-adjacent keyword with surrounding
+  context read by hand (not just matched).
+
+**Findings, by OPS01-R4's requested category:**
+
+1. **Hardcoded credentials/authentication material: none found.**
+   `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are read exclusively
+   via `Deno.env.get('SUPABASE_URL')` / `Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')`
+   — environment variable **names**, never literal values — and passed
+   straight to `createClient(SUPABASE_URL, SERVICE_ROLE_KEY)`.
+   `LIFECYCLE_CRON_SECRET` is handled the same way (`Deno.env.get(...)`,
+   compared against an incoming request header; never a literal secret
+   value in source). No JWT-shaped string, API key, or private key
+   material appears anywhere in the file.
+2. **Customer information: none found.** The only email address in the
+   file is `info@apexaviationtx.com` — the business's own public
+   contact address, already published on every page of the live
+   marketing site. No real member/customer email, name, or other PII is
+   hardcoded; all per-recipient data in the real function comes from
+   runtime database rows, never literals in source.
+3. **Sensitive internal endpoints: none found.** The only URLs in the
+   file are the business's own public domain
+   (`https://apexaviationtx.com`, already public) and two standard,
+   already-public third-party import sources
+   (`https://deno.land/std@0.168.0/...`, `https://esm.sh/@supabase/supabase-js@2`)
+   — the same CDN imports already present at the top of every other
+   Edge Function in this repository's tracked `main` source. No
+   internal-only hostname, admin path, or private API endpoint appears.
+4. **Private configuration: none found.** No Supabase project ref,
+   project URL, or any other project-identifying literal appears in the
+   file — every such value is read from an environment variable name,
+   never hardcoded.
+5. **Operational details:** the file does contain real business logic
+   — pricing tiers, `CHECKRIDE_TIMING_SCHEDULES` day cadences, global
+   send-cap constants, and (prior to this reconciliation) the
+   previously-undocumented urgent-upsell reservation logic itself. None
+   of this rises to a security exposure (it is ordinary application
+   logic, not a secret), and — more importantly — **none of it is newly
+   exposed by this commit**: this reconciliation ports the same logic,
+   value-for-value, into `portal/supabase/functions/send-lifecycle-emails/index.ts`
+   on `main`, which is itself tracked and already public. The backup
+   file's content is therefore a strict subset, informationally, of
+   what `main` now also discloses (confirmed by §3.6's 6-hunk diff —
+   the backup and the reconciled `main` source differ only in the phone
+   line and one cosmetic string formatting choice). Committing the
+   backup discloses nothing about Apex Aviation's business logic that
+   the reconciled, equally-public `main` branch doesn't already
+   disclose.
+
+**Conclusion: no sensitive information was found in the committed v71
+backup.** Nothing in it requires removal, redaction, or history
+rewriting. No Git history rewrite was performed or is recommended as a
+result of this review.
+
+**Recommended durable rollback-storage policy going forward:**
+
+1. Continue committing exact, byte-for-byte pre-deploy/post-deploy
+   snapshots of Edge Function source to the repository (version
+   controlled, diffable, and — as this review demonstrates — auditable
+   for accidental secret inclusion) rather than relying on ephemeral
+   session scratchpad storage, which is what blocked a timely rollback
+   reference during OPS01-R2.
+2. **Before every such commit**, run the same two-part check used in
+   this review — an automated scanner (`detect-secrets` or equivalent)
+   plus a manual pass for the five named categories above — as a
+   standing checklist step, not a one-off. This is cheap relative to
+   the cost of an accidental disclosure and should be treated as
+   mandatory for any future pre-deploy backup, not just this one.
+3. Adopt a consistent naming/location convention for these snapshots
+   (e.g. `docs/lifecycle-email-reconciliation/`-style per-function
+   folders, or a repo-wide `docs/edge-function-rollbacks/<function>/v<N>_<date>.ts`
+   convention) so multiple snapshots across time don't collide or get
+   confused about which version they represent. This review's backup
+   file is clearly named for its version (`v71`) and function; future
+   snapshots should keep that discipline.
+4. This policy applies only because these specific functions' source
+   contains no secrets by construction (every credential is read from
+   an environment variable name, never a literal). If any future Edge
+   Function's source ever legitimately needed to embed something more
+   sensitive than ordinary business logic, that function's snapshots
+   would need a different (non-public, or redacted) storage location —
+   this recommendation is scoped to functions matching the current,
+   verified "env-var-only secrets" pattern this repo's functions all
+   follow.
+
+## 10. What this reconciliation did NOT touch
 
 Per OPS01-R3's explicit restrictions: no change to production
 scheduling (`schedule.sql`/cron), no database migration, no Systems Lab
