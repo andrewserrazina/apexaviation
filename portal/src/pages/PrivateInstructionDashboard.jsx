@@ -38,21 +38,39 @@ export default function PrivateInstructionDashboard() {
 
   const [bookings, setBookings] = useState([])
   const [instructors, setInstructors] = useState([])
+  const [students, setStudents] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [instructorFilter, setInstructorFilter] = useState('')
 
   // Reschedule/reassign popup (admin only) -- see reschedule_private_
-  // instruction_booking() (supabase-portal-schema-v173) for why date/time
-  // changes go through an RPC rather than a plain update.
+  // instruction_booking() (supabase-portal-schema-v173/v174) for why
+  // date/time changes go through an RPC rather than a plain update.
   const [editBooking, setEditBooking] = useState(null)
   const [editForm, setEditForm] = useState(null)
   const [editError, setEditError] = useState('')
   const [editSaving, setEditSaving] = useState(false)
 
+  // Book a brand-new session directly (admin only) -- bypasses the
+  // student-facing paid Stripe checkout entirely. See
+  // create_private_instruction_booking() (v175).
+  const [showBookModal, setShowBookModal] = useState(false)
+  const [bookForm, setBookForm] = useState(null)
+  const [bookError, setBookError] = useState('')
+  const [bookSaving, setBookSaving] = useState(false)
+
   useEffect(() => { load() }, [])
-  useEffect(() => { if (isAdmin) loadInstructors() }, [isAdmin])
+  useEffect(() => { if (isAdmin) { loadInstructors(); loadStudents() } }, [isAdmin])
+
+  // Arriving here from OperationsCalendar's "+ Schedule" day action --
+  // open the Book Session flow pre-filled with the clicked date, same
+  // pattern Schedule.jsx/AdminGroundSchoolSchedule.jsx already use.
+  useEffect(() => {
+    if (!isAdmin || !location.state?.prefillDate) return
+    openBook(location.state.prefillDate)
+    navigate(location.pathname, { replace: true, state: null })
+  }, [isAdmin, location.state])
 
   async function load() {
     setLoading(true)
@@ -87,6 +105,14 @@ export default function PrivateInstructionDashboard() {
   async function loadInstructors() {
     const { data } = await supabase.from('profiles').select('id, full_name').eq('private_instruction_instructor', true).order('full_name')
     setInstructors(data ?? [])
+  }
+
+  // Private Instruction is open to every certificate level and every
+  // student type (unlike flight lessons, which are flight-students
+  // only) -- no student_type filter here.
+  async function loadStudents() {
+    const { data } = await supabase.from('profiles').select('id, full_name, email').eq('role', 'student').order('full_name')
+    setStudents(data ?? [])
   }
 
   async function assignInstructor(bookingId, instructorId) {
@@ -181,6 +207,50 @@ export default function PrivateInstructionDashboard() {
     load()
   }
 
+  function openBook(prefillDate = '') {
+    setBookForm({ profile_id: '', instructor_id: '', class_date: prefillDate, start_time: '', end_time: '' })
+    setBookError('')
+    setShowBookModal(true)
+  }
+
+  function closeBookModal() {
+    setShowBookModal(false)
+    setBookForm(null)
+    setBookError('')
+  }
+
+  function bookField(key, value) {
+    setBookForm(current => ({ ...current, [key]: value }))
+  }
+
+  async function handleBookSave(e) {
+    e.preventDefault()
+    if (!bookForm.profile_id) { setBookError('Student is required.'); return }
+    if (!bookForm.instructor_id) { setBookError('Instructor is required.'); return }
+    if (!bookForm.class_date || !bookForm.start_time || !bookForm.end_time) {
+      setBookError('Date, start time, and end time are required.')
+      return
+    }
+    if (bookForm.end_time <= bookForm.start_time) {
+      setBookError('End time must be after start time.')
+      return
+    }
+
+    setBookSaving(true)
+    setBookError('')
+    const { error: bookingError } = await supabase.rpc('create_private_instruction_booking', {
+      p_profile_id: bookForm.profile_id,
+      p_instructor_id: bookForm.instructor_id,
+      p_class_date: bookForm.class_date,
+      p_start_time: bookForm.start_time,
+      p_end_time: bookForm.end_time,
+    })
+    setBookSaving(false)
+    if (bookingError) { setBookError(bookingError.message); return }
+    closeBookModal()
+    load()
+  }
+
   const filtered = bookings.filter(b => {
     if (statusFilter && b.status !== statusFilter) return false
     if (instructorFilter === '__unassigned' && b.instructor_id) return false
@@ -196,7 +266,10 @@ export default function PrivateInstructionDashboard() {
           <h2 className="page-title">Private Instruction</h2>
           <p className="page-sub">{isAdmin ? 'All Private Instruction bookings — $55/hour, all certificate levels.' : 'Your assigned Private Instruction bookings.'}</p>
         </div>
-        <Link className="btn-secondary" to="/private-instruction-availability">Manage Instructors & Availability</Link>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {isAdmin && <button className="btn-primary-sm" onClick={() => openBook()}>+ Book Session</button>}
+          <Link className="btn-secondary" to="/private-instruction-availability">Manage Instructors & Availability</Link>
+        </div>
       </div>
 
       {isAdmin && (
@@ -291,6 +364,51 @@ export default function PrivateInstructionDashboard() {
               <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
                 <button type="button" className="btn-secondary" onClick={closeEditModal}>Cancel</button>
                 <button type="submit" className="btn-primary-sm" disabled={editSaving}>{editSaving ? 'Saving…' : 'Save Changes'}</button>
+              </div>
+            </div>
+          </form>
+        </Modal>
+      )}
+
+      {showBookModal && (
+        <Modal title="Book Private Instruction Session" onClose={closeBookModal}>
+          <form onSubmit={handleBookSave} className="modal-form">
+            {bookError && <div className="form-error">{bookError}</div>}
+            <p style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 16 }}>
+              Books the student directly onto the instructor's calendar -- no payment is collected through this flow.
+            </p>
+            <div className="form-group">
+              <label>Student</label>
+              <select value={bookForm.profile_id} onChange={e => bookField('profile_id', e.target.value)} required>
+                <option value="">Select student</option>
+                {students.map(s => <option key={s.id} value={s.id}>{s.full_name}{s.email ? ` (${s.email})` : ''}</option>)}
+              </select>
+            </div>
+            <div className="form-group">
+              <label>Instructor</label>
+              <select value={bookForm.instructor_id} onChange={e => bookField('instructor_id', e.target.value)} required>
+                <option value="">Select instructor</option>
+                {instructors.map(i => <option key={i.id} value={i.id}>{i.full_name}</option>)}
+              </select>
+            </div>
+            <div className="form-group">
+              <label>Date</label>
+              <input type="date" value={bookForm.class_date} onChange={e => bookField('class_date', e.target.value)} required />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Start Time</label>
+                <input type="time" value={bookForm.start_time} onChange={e => bookField('start_time', e.target.value)} required />
+              </div>
+              <div className="form-group">
+                <label>End Time</label>
+                <input type="time" value={bookForm.end_time} onChange={e => bookField('end_time', e.target.value)} required />
+              </div>
+            </div>
+            <div className="modal-form__actions">
+              <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
+                <button type="button" className="btn-secondary" onClick={closeBookModal}>Cancel</button>
+                <button type="submit" className="btn-primary-sm" disabled={bookSaving}>{bookSaving ? 'Booking…' : 'Book Session'}</button>
               </div>
             </div>
           </form>

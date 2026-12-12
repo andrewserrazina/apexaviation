@@ -155,3 +155,99 @@ describe('OperationsCalendar.jsx -> operationsEvents.js: Private Instruction dee
     expect(chipClickCount).toBe(2)
   })
 })
+
+// create_private_instruction_booking() (v175): lets an admin book a
+// student directly onto an instructor's calendar, bypassing the
+// student-facing paid Stripe checkout flow entirely. Added after the
+// v174 fix, on request, once it was clear the real need was "let me
+// schedule into any time that isn't actually occupied" rather than only
+// "let me reschedule an existing booking into one."
+const BOOKING_MIGRATION_PATH = 'portal/supabase-portal-schema-v175-private-instruction-admin-booking.sql'
+const bookingMigration = read(BOOKING_MIGRATION_PATH)
+
+describe('create_private_instruction_booking() (v175 migration)', () => {
+  it('is admin-only', () => {
+    expect(bookingMigration).toMatch(/if not public\.is_admin\(auth\.uid\(\)\) then\s*\n\s*raise exception/)
+  })
+
+  it('rejects an end time at or before the start time', () => {
+    expect(bookingMigration).toContain('if p_end_time <= p_start_time then')
+  })
+
+  it('requires a real student profile and a real instructor profile', () => {
+    expect(bookingMigration).toContain('if v_profile is null then')
+    expect(bookingMigration).toContain("if not exists (select 1 from public.profiles where id = p_instructor_id) then")
+  })
+
+  it('uses the same booked/blocked-only conflict rule as the reschedule RPC -- an open slot never blocks a new booking', () => {
+    const idx = bookingMigration.indexOf('select count(*) into v_conflict_count')
+    expect(idx).toBeGreaterThan(-1)
+    const block = bookingMigration.slice(idx, idx + 400)
+    expect(block).toContain('instructor_id = p_instructor_id')
+    expect(block).toContain("status in ('booked', 'blocked')")
+    expect(block).not.toMatch(/status\s*=\s*'open'/)
+  })
+
+  it('never requires an existing open slot -- it always creates its own fresh booked row', () => {
+    expect(bookingMigration).toContain("insert into public.private_instruction_availability (instructor_id, class_date, start_time, end_time, status)")
+    expect(bookingMigration).toMatch(/values\s*\(\s*p_instructor_id, p_class_date, p_start_time, p_end_time, 'booked'\s*\)/)
+  })
+
+  it('records a synthetic, clearly-marked stripe_session_id and zero amount -- no real payment is involved', () => {
+    const idx = bookingMigration.indexOf('insert into public.private_instruction_bookings')
+    expect(idx).toBeGreaterThan(-1)
+    const block = bookingMigration.slice(idx, idx + 400)
+    expect(block).toContain("'admin_' || gen_random_uuid()::text")
+    expect(block).toMatch(/,\s*0,\s*'confirmed'/)
+  })
+
+  it('is granted to authenticated (authorization is enforced inside the function, not by withholding the grant)', () => {
+    expect(bookingMigration).toContain('grant execute on function public.create_private_instruction_booking(uuid, uuid, date, time, time) to authenticated;')
+  })
+})
+
+describe('PrivateInstructionDashboard.jsx: admin "+ Book Session" popup', () => {
+  it('loads every student profile, not just flight students (Private Instruction is open to every certificate level)', () => {
+    expect(dashboard).toContain("supabase.from('profiles').select('id, full_name, email').eq('role', 'student').order('full_name')")
+    expect(dashboard).not.toContain("eq('student_type'")
+  })
+
+  it('the Book Session button is admin-only', () => {
+    expect(dashboard).toContain("{isAdmin && <button className=\"btn-primary-sm\" onClick={() => openBook()}>+ Book Session</button>}")
+  })
+
+  it('requires student, instructor, date, and both times before calling the RPC', () => {
+    const idx = dashboard.indexOf('async function handleBookSave')
+    expect(idx).toBeGreaterThan(-1)
+    const rpcIdx = dashboard.indexOf("supabase.rpc('create_private_instruction_booking'", idx)
+    expect(rpcIdx).toBeGreaterThan(idx)
+    const guardBlock = dashboard.slice(idx, rpcIdx)
+    expect(guardBlock).toContain("if (!bookForm.profile_id)")
+    expect(guardBlock).toContain("if (!bookForm.instructor_id)")
+    expect(guardBlock).toContain("bookForm.end_time <= bookForm.start_time")
+  })
+
+  it('opens the Book Session flow for a deep-linked prefillDate from OperationsCalendar\'s "+ Schedule" day action, admin-gated, and clears the nav state', () => {
+    const idx = dashboard.indexOf('location.state?.prefillDate')
+    expect(idx).toBeGreaterThan(-1)
+    const block = dashboard.slice(Math.max(0, idx - 200), idx + 400)
+    expect(block).toContain('!isAdmin')
+    expect(block).toContain('openBook(location.state.prefillDate)')
+    expect(block).toContain('navigate(location.pathname, { replace: true, state: null })')
+  })
+})
+
+describe('OperationsCalendar.jsx: Private Instruction joins the quick-schedule day action', () => {
+  it('Private Instruction is in QUICK_SCHEDULE_TYPES alongside flight lessons and ground classes', () => {
+    const idx = calendar.indexOf('const QUICK_SCHEDULE_TYPES =')
+    expect(idx).toBeGreaterThan(-1)
+    const line = calendar.slice(idx, calendar.indexOf('\n', idx))
+    expect(line).toContain('EVENT_TYPES.PRIVATE_INSTRUCTION')
+  })
+
+  it('Mock Oral is deliberately NOT included -- it remains a pure self-service availability-slot system', () => {
+    const idx = calendar.indexOf('const QUICK_SCHEDULE_TYPES =')
+    const line = calendar.slice(idx, calendar.indexOf('\n', idx))
+    expect(line).not.toContain('EVENT_TYPES.MOCK_ORAL')
+  })
+})
