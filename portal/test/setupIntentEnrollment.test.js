@@ -1,9 +1,11 @@
-// PAY01-D -- create-setup-intent/index.ts and stripe-webhook/index.ts's
-// setup_intent.succeeded handler. Deno/Stripe/Supabase edge functions
-// aren't executed under vitest in this repo (see checkoutObservability.
-// test.js's own header comment); this asserts against the real source
-// text/structure, the same established pattern, rather than trying to
-// execute it.
+// PAY01-D -- create-setup-intent/index.ts and pay01-stripe-webhook/
+// index.ts's setup_intent.succeeded handler (moved there from the
+// combined stripe-webhook in PAY01-R2 #3 -- see that function's header
+// comment for the isolation rationale). Deno/Stripe/Supabase edge
+// functions aren't executed under vitest in this repo (see
+// checkoutObservability.test.js's own header comment); this asserts
+// against the real source text/structure, the same established
+// pattern, rather than trying to execute it.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -11,7 +13,8 @@ import path from 'node:path'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const setupIntentSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/create-setup-intent/index.ts'), 'utf8')
-const webhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/stripe-webhook/index.ts'), 'utf8')
+const webhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/pay01-stripe-webhook/index.ts'), 'utf8')
+const legacyWebhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/stripe-webhook/index.ts'), 'utf8')
 
 describe('create-setup-intent: financial activation feature flag', () => {
   it('reads PAY01_PAYMENTS_ENABLED and requires the exact string "true" -- absent/anything else means disabled', () => {
@@ -64,11 +67,22 @@ describe('create-setup-intent: Apex Ops customer identity, never shared with Ape
   })
 })
 
-describe('stripe-webhook: setup_intent.succeeded', () => {
-  it('is routed through the existing combined webhook endpoint, not a second endpoint/signing secret', () => {
-    const match = webhookSource.match(/PAY01_EVENTS = (\[[^\]]*\])/)
-    expect(match, 'PAY01_EVENTS array not found').toBeTruthy()
-    expect(JSON.parse(match[1].replace(/'/g, '"'))).toContain('setup_intent.succeeded')
+describe('pay01-stripe-webhook: setup_intent.succeeded, isolated from the combined endpoint (PAY01-R2 #3)', () => {
+  it('is routed through the dedicated pay01-stripe-webhook endpoint, with its own signing secret', () => {
+    expect(webhookSource).toMatch(/PAY01_STRIPE_WEBHOOK_SECRET\s*=\s*Deno\.env\.get\('PAY01_STRIPE_WEBHOOK_SECRET'\)!/)
+    expect(webhookSource).not.toContain("Deno.env.get('STRIPE_WEBHOOK_SECRET')")
+  })
+
+  it('has its own idempotency ledger (pay01_webhook_events), not the Apex Advantage stripe_webhook_events table', () => {
+    expect(webhookSource).toContain(".from('pay01_webhook_events')")
+    expect(webhookSource).not.toContain("'stripe_webhook_events'")
+  })
+
+  it('the combined endpoint no longer handles any PAY01 event type or imports its handlers', () => {
+    expect(legacyWebhookSource).not.toContain('handleSetupIntentSucceeded')
+    expect(legacyWebhookSource).not.toContain('handlePaymentIntentSucceeded')
+    expect(legacyWebhookSource).not.toContain('handlePaymentIntentFailed')
+    expect(legacyWebhookSource).not.toMatch(/'setup_intent\.succeeded'|'payment_intent\.succeeded'|'payment_intent\.payment_failed'/)
   })
 
   it('handleSetupIntentSucceeded takes profile_id from the SetupIntent\'s own server-set metadata, not from anything the client could tamper with', () => {

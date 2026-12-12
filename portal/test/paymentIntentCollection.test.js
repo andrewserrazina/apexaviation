@@ -1,9 +1,10 @@
-// PAY01-E -- create-payment-intent/index.ts and stripe-webhook/index.ts's
-// payment_intent.succeeded/payment_intent.payment_failed handlers.
-// Deno/Stripe/Supabase edge functions aren't executed under vitest in
-// this repo; this asserts against the real source text/structure, the
-// same established pattern as checkoutObservability.test.js and
-// setupIntentEnrollment.test.js.
+// PAY01-E -- create-payment-intent/index.ts and pay01-stripe-webhook/
+// index.ts's payment_intent.succeeded/payment_intent.payment_failed
+// handlers (moved there from the combined stripe-webhook in PAY01-R2
+// #3). Deno/Stripe/Supabase edge functions aren't executed under
+// vitest in this repo; this asserts against the real source text/
+// structure, the same established pattern as checkoutObservability.
+// test.js and setupIntentEnrollment.test.js.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -11,7 +12,8 @@ import path from 'node:path'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const piSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/create-payment-intent/index.ts'), 'utf8')
-const webhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/stripe-webhook/index.ts'), 'utf8')
+const webhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/pay01-stripe-webhook/index.ts'), 'utf8')
+const legacyWebhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/stripe-webhook/index.ts'), 'utf8')
 
 describe('create-payment-intent: custom Apex-owned invoicing, never Stripe Invoicing', () => {
   it('never calls the Stripe Invoicing API', () => {
@@ -80,13 +82,17 @@ describe('create-payment-intent: authorization and off-session charging', () => 
   })
 })
 
-describe('stripe-webhook: payment_intent.succeeded / payment_intent.payment_failed', () => {
-  it('both are routed through the existing combined webhook endpoint', () => {
-    const match = webhookSource.match(/PAY01_EVENTS = (\[[^\]]*\])/)
-    expect(match, 'PAY01_EVENTS array not found').toBeTruthy()
-    const events = JSON.parse(match[1].replace(/'/g, '"'))
-    expect(events).toContain('payment_intent.succeeded')
-    expect(events).toContain('payment_intent.payment_failed')
+describe('pay01-stripe-webhook: payment_intent.succeeded / payment_intent.payment_failed, isolated from the combined endpoint (PAY01-R2 #3)', () => {
+  it('both are routed through the dedicated pay01-stripe-webhook endpoint, not the Apex Advantage one', () => {
+    expect(webhookSource).toContain("event.type === 'payment_intent.succeeded'")
+    expect(webhookSource).toContain("event.type === 'payment_intent.payment_failed'")
+    expect(webhookSource).toMatch(/PAY01_STRIPE_WEBHOOK_SECRET\s*=\s*Deno\.env\.get\('PAY01_STRIPE_WEBHOOK_SECRET'\)!/)
+  })
+
+  it('the combined endpoint no longer references these event types or their handlers at all', () => {
+    expect(legacyWebhookSource).not.toContain('handlePaymentIntentSucceeded')
+    expect(legacyWebhookSource).not.toContain('handlePaymentIntentFailed')
+    expect(legacyWebhookSource).not.toMatch(/'payment_intent\.succeeded'|'payment_intent\.payment_failed'/)
   })
 
   it('handlePaymentIntentSucceeded calls record_invoice_payment() via rpc(), the function with no internal auth check and an explicit REVOKE from authenticated/anon', () => {
