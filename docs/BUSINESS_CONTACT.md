@@ -73,10 +73,26 @@ edit in their forced-inline email template and need `deploy_edge_function`
 (or equivalent) after this PR merges for real outbound emails to include
 the phone number:
 
-- `create-free-account`
-- `create-checkout-session`
-- `stripe-webhook`
-- `send-lifecycle-emails`
+- `create-free-account` — **redeployed** (OPS01-R1, v51→v52), verified
+  byte-identical to the merged repo source.
+- `create-checkout-session` — **redeployed** (OPS01-R1, v74→v75).
+- `stripe-webhook` — **redeployed** (OPS01-R1, v70→v71), verified
+  byte-identical to the merged repo source (84KB, full-file diff).
+- `send-lifecycle-emails` — **Reconciled in the repository, NOT yet
+  deployed.** See "Reconciled: send-lifecycle-emails" below. OPS01-R2
+  stopped before deploying because of a real, unrelated functional
+  difference between the live function and this repo's source (an
+  undocumented "urgent checkride-prep upsell" feature, live-only). The
+  owner's OPS01-R3 decision was to preserve, not retire, that feature;
+  it has now been ported into this repo's source and verified
+  functionally exact against live except for the intended phone line.
+  A deploy still requires separate owner authorization — see the full
+  reconciliation record for the runbook.
+
+For all three redeployed functions, `verify_jwt` was explicitly set to
+`false` on every deploy call, matching each function's existing live
+configuration and `portal/supabase/config.toml` exactly — no
+authentication behavior changed.
 
 `_shared/emailTemplate.ts` itself is never imported by any deployed Edge
 Function (confirmed by grepping every function for an actual import
@@ -84,6 +100,45 @@ statement, not just a comment reference) — it exists only as the
 canonical source that `portal/test/emailTemplates.test.js` directly
 imports under Node/Vitest and that the four functions above are checked
 against. Redeploying it is a no-op; it isn't an Edge Function on its own.
+
+### Reconciled: send-lifecycle-emails (OPS01-R3, independently reviewed OPS01-R4, not yet deployed/merged)
+
+OPS01-R2 stopped a controlled redeploy before it happened because the
+live function (v71) carried an "urgent checkride-prep upsell" send-slot
+reservation feature that did not exist anywhere in this repository's
+history on any branch (confirmed via `git log --all -S`) — deploying the
+repo's then-current source would have silently removed it from
+production. The owner's OPS01-R3 decision: **preserve this feature, do
+not retire it.**
+
+It has now been ported into
+`portal/supabase/functions/send-lifecycle-emails/index.ts` on `main`,
+preserving every existing protection (unsubscribe/opt-out, per-day-stage
+dedup, global send caps, the 24h cross-campaign cooldown, already-unlocked
+exclusion) exactly as live enforces them. A full regression suite
+(`portal/test/urgentUpsellRotation.test.js`, new, plus updated assertions
+in `emailSuppressionPreferences.test.js` and
+`globalSendCapAndRecoverySafety.test.js`) passes — 53/53 test files,
+1609/1609 tests, with all mocked recipients/services, no real email or
+cron triggered. A rigorous esbuild-normalized, full-opcode diff against a
+freshly re-fetched live copy confirms the reconciliation is **functionally
+exact**: the only observable behavior difference from live is the
+intended phone-number line (plus one disclosed, non-functional,
+cosmetic string-concat-vs-template-literal difference in an error
+message).
+
+Full detail — the live-vs-main-vs-reconciled comparison, every
+intentional difference, the rollback source and recovery procedure, and
+the prepared (not yet executed) deployment runbook — is in the dedicated
+record: `docs/lifecycle-email-reconciliation/RECONCILIATION_REPORT.md`.
+The exact live v71 source is committed, byte-for-byte, at
+`docs/lifecycle-email-reconciliation/send-lifecycle-emails_DEPLOYED_v71_backup.ts`
+for rollback.
+
+**This function has not been redeployed.** Production is still running
+v71 exactly as backed up above (urgent-upsell feature intact, no
+phone-number line yet). Deployment requires separate owner
+authorization per OPS01-R3's explicit restriction.
 
 `portal/src/lib/email.js` (ground-school broadcast) is portal frontend
 code, shipped with the portal's own build/deploy, not a Supabase Edge
