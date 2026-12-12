@@ -23,6 +23,18 @@ function toneClass(type, prefix) {
   return tone ? ` ${prefix}--${tone}` : ''
 }
 
+// Private Instruction has no page of its own calendar to click into
+// (unlike flight lessons/ground classes, whose destination pages already
+// have their own click-to-edit calendar) -- its destination page
+// (PrivateInstructionDashboard.jsx) only ever showed a plain list. For
+// that type only, pass the clicked booking's id through router state so
+// the destination page can open its own edit popup immediately on
+// arrival, matching how editing already feels for every other type.
+function navStateFor(event) {
+  if (event.type === EVENT_TYPES.PRIVATE_INSTRUCTION) return { state: { openBookingId: event.recordId } }
+  return undefined
+}
+
 // The portal's new scheduling home: one calendar aggregating flight
 // lessons, ground classes, private instruction, and mock orals (read
 // side only -- each still lives in its own table and is still managed
@@ -111,7 +123,7 @@ export default function OperationsCalendar() {
           <div
             key={event.id}
             className={`cal-event${toneClass(event.type, 'cal-event')}${event.status === 'canceled' || event.status === 'no_show' ? ' cal-event--canceled' : ''}`}
-            onClick={e => { e.stopPropagation(); navigate(event.link) }}
+            onClick={e => { e.stopPropagation(); navigate(event.link, navStateFor(event)) }}
             title={`${EVENT_TYPE_LABELS[event.type]}: ${event.title}`}
           >
             <span>{format(event.date, 'h:mm a')} — {event.title}</span>
@@ -144,7 +156,7 @@ export default function OperationsCalendar() {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
                     <span className="agenda-row__time">{format(event.date, 'h:mm a')}</span>
-                    <button className="btn-link" onClick={() => navigate(event.link)}>Manage →</button>
+                    <button className="btn-link" onClick={() => navigate(event.link, navStateFor(event))}>Manage →</button>
                   </div>
                 </div>
               ))}

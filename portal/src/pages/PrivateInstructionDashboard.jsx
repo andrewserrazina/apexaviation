@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Layout from '../components/Layout'
+import Modal from '../components/Modal'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 
@@ -31,6 +32,8 @@ function fmtWhen(availability) {
 // wants to work on that hour.
 export default function PrivateInstructionDashboard() {
   const { profile } = useAuth()
+  const location = useLocation()
+  const navigate = useNavigate()
   const isAdmin = profile?.role === 'admin'
 
   const [bookings, setBookings] = useState([])
@@ -39,6 +42,14 @@ export default function PrivateInstructionDashboard() {
   const [error, setError] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [instructorFilter, setInstructorFilter] = useState('')
+
+  // Reschedule/reassign popup (admin only) -- see reschedule_private_
+  // instruction_booking() (supabase-portal-schema-v173) for why date/time
+  // changes go through an RPC rather than a plain update.
+  const [editBooking, setEditBooking] = useState(null)
+  const [editForm, setEditForm] = useState(null)
+  const [editError, setEditError] = useState('')
+  const [editSaving, setEditSaving] = useState(false)
 
   useEffect(() => { load() }, [])
   useEffect(() => { if (isAdmin) loadInstructors() }, [isAdmin])
@@ -50,7 +61,7 @@ export default function PrivateInstructionDashboard() {
       .from('private_instruction_bookings')
       .select(`
         *,
-        availability:private_instruction_availability(class_date, start_time, end_time, timezone),
+        availability:private_instruction_availability(class_date, start_time, end_time, timezone, instructor_id),
         instructor:profiles!instructor_id(full_name)
       `)
       .order('created_at', { ascending: false })
@@ -60,6 +71,18 @@ export default function PrivateInstructionDashboard() {
     else setBookings(data ?? [])
     setLoading(false)
   }
+
+  // Arriving here from OperationsCalendar's click on a Private
+  // Instruction event -- open the edit popup immediately for that
+  // booking, same "deep link straight into the edit flow" pattern
+  // Schedule.jsx/AdminGroundSchoolSchedule.jsx use for prefillDate, then
+  // clear the state so a refresh/back doesn't reopen it.
+  useEffect(() => {
+    if (!isAdmin || loading || !location.state?.openBookingId) return
+    const booking = bookings.find(b => b.id === location.state.openBookingId)
+    if (booking) openEdit(booking)
+    navigate(location.pathname, { replace: true, state: null })
+  }, [isAdmin, loading, bookings, location.state])
 
   async function loadInstructors() {
     const { data } = await supabase.from('profiles').select('id, full_name').eq('private_instruction_instructor', true).order('full_name')
@@ -89,6 +112,72 @@ export default function PrivateInstructionDashboard() {
     if (!window.confirm(`Cancel ${booking.full_name}'s Private Instruction session? The time slot will be released. This does not issue a refund.`)) return
     const { error: rpcError } = await supabase.rpc('cancel_private_instruction_booking', { p_booking_id: booking.id, p_reason: 'Canceled by admin' })
     if (rpcError) { alert(rpcError.message); return }
+    load()
+  }
+
+  function openEdit(booking) {
+    setEditBooking(booking)
+    setEditForm({
+      class_date: booking.availability?.class_date ?? '',
+      start_time: (booking.availability?.start_time ?? '').slice(0, 5),
+      end_time: (booking.availability?.end_time ?? '').slice(0, 5),
+      instructor_id: booking.instructor_id ?? '',
+    })
+    setEditError('')
+  }
+
+  function closeEditModal() {
+    setEditBooking(null)
+    setEditForm(null)
+    setEditError('')
+  }
+
+  function editField(key, value) {
+    setEditForm(current => ({ ...current, [key]: value }))
+  }
+
+  async function handleEditSave(e) {
+    e.preventDefault()
+    if (!editForm.class_date || !editForm.start_time || !editForm.end_time) {
+      setEditError('Date, start time, and end time are required.')
+      return
+    }
+    if (editForm.end_time <= editForm.start_time) {
+      setEditError('End time must be after start time.')
+      return
+    }
+
+    setEditSaving(true)
+    setEditError('')
+
+    const timeChanged = editForm.class_date !== editBooking.availability?.class_date
+      || editForm.start_time !== (editBooking.availability?.start_time ?? '').slice(0, 5)
+      || editForm.end_time !== (editBooking.availability?.end_time ?? '').slice(0, 5)
+
+    if (timeChanged) {
+      // Never edits the booked availability row's own date/time in
+      // place -- reschedule_private_instruction_booking() (v173) frees
+      // the original slot and books a fresh one at the new time instead,
+      // mirroring how cancellation already "reopens the slot".
+      const { error: rescheduleError } = await supabase.rpc('reschedule_private_instruction_booking', {
+        p_booking_id: editBooking.id,
+        p_class_date: editForm.class_date,
+        p_start_time: editForm.start_time,
+        p_end_time: editForm.end_time,
+      })
+      if (rescheduleError) { setEditError(rescheduleError.message); setEditSaving(false); return }
+    }
+
+    if (editForm.instructor_id !== (editBooking.instructor_id ?? '')) {
+      const { error: instructorError } = await supabase
+        .from('private_instruction_bookings')
+        .update({ instructor_id: editForm.instructor_id || null })
+        .eq('id', editBooking.id)
+      if (instructorError) { setEditError(instructorError.message); setEditSaving(false); return }
+    }
+
+    setEditSaving(false)
+    closeEditModal()
     load()
   }
 
@@ -160,6 +249,7 @@ export default function PrivateInstructionDashboard() {
                   <td><span className={statusBadgeClass(b.status)}>{b.status}</span></td>
                   <td>
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      {isAdmin && b.status === 'confirmed' && <button className="btn-link" onClick={() => openEdit(b)}>Edit</button>}
                       {b.status === 'confirmed' && <button className="btn-link" onClick={() => markCompleted(b)}>Mark Completed</button>}
                       {isAdmin && b.status === 'confirmed' && <button className="btn-link" onClick={() => markNoShow(b)}>No-Show</button>}
                       {isAdmin && b.status === 'confirmed' && <button className="btn-link" onClick={() => adminCancel(b)}>Cancel</button>}
@@ -170,6 +260,41 @@ export default function PrivateInstructionDashboard() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {editBooking && (
+        <Modal title={`Edit — ${editBooking.full_name}`} onClose={closeEditModal}>
+          <form onSubmit={handleEditSave} className="modal-form">
+            {editError && <div className="form-error">{editError}</div>}
+            <div className="form-group">
+              <label>Date</label>
+              <input type="date" value={editForm.class_date} onChange={e => editField('class_date', e.target.value)} required />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Start Time</label>
+                <input type="time" value={editForm.start_time} onChange={e => editField('start_time', e.target.value)} required />
+              </div>
+              <div className="form-group">
+                <label>End Time</label>
+                <input type="time" value={editForm.end_time} onChange={e => editField('end_time', e.target.value)} required />
+              </div>
+            </div>
+            <div className="form-group">
+              <label>Instructor</label>
+              <select value={editForm.instructor_id} onChange={e => editField('instructor_id', e.target.value)}>
+                <option value="">Unassigned</option>
+                {instructors.map(i => <option key={i.id} value={i.id}>{i.full_name}</option>)}
+              </select>
+            </div>
+            <div className="modal-form__actions">
+              <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
+                <button type="button" className="btn-secondary" onClick={closeEditModal}>Cancel</button>
+                <button type="submit" className="btn-primary-sm" disabled={editSaving}>{editSaving ? 'Saving…' : 'Save Changes'}</button>
+              </div>
+            </div>
+          </form>
+        </Modal>
       )}
     </Layout>
   )
