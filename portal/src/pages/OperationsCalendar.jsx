@@ -9,18 +9,32 @@ import {
   EVENT_TYPES, EVENT_TYPE_LABELS, EVENT_TYPE_TONES, EVENT_TYPE_LINKS, fetchOperationsEvents,
 } from '../lib/operationsEvents'
 
-// The two event types that can actually be created for a single date in
-// one step -- private instruction and mock orals are availability-slot
-// systems (students book themselves against a range), not a "schedule
-// one event on this day" flow, so they don't get a quick-create action
-// here; their own pages are still reachable from the nav as usual.
-const QUICK_SCHEDULE_TYPES = [EVENT_TYPES.LESSON, EVENT_TYPES.GROUND_CLASS]
+// Mock Orals remain a pure availability-slot system (students book
+// themselves against a published range) with no "schedule one event on
+// this day" admin action -- its own page is still reachable from the
+// nav as usual. Private Instruction now has one too (create_private_
+// instruction_booking(), v175): an admin can book a student directly
+// onto an instructor's calendar for any time, bypassing the student-
+// facing paid Stripe checkout entirely.
+const QUICK_SCHEDULE_TYPES = [EVENT_TYPES.LESSON, EVENT_TYPES.GROUND_CLASS, EVENT_TYPES.PRIVATE_INSTRUCTION]
 
 const ALL_TYPES = Object.values(EVENT_TYPES)
 
 function toneClass(type, prefix) {
   const tone = EVENT_TYPE_TONES[type]
   return tone ? ` ${prefix}--${tone}` : ''
+}
+
+// Private Instruction has no page of its own calendar to click into
+// (unlike flight lessons/ground classes, whose destination pages already
+// have their own click-to-edit calendar) -- its destination page
+// (PrivateInstructionDashboard.jsx) only ever showed a plain list. For
+// that type only, pass the clicked booking's id through router state so
+// the destination page can open its own edit popup immediately on
+// arrival, matching how editing already feels for every other type.
+function navStateFor(event) {
+  if (event.type === EVENT_TYPES.PRIVATE_INSTRUCTION) return { state: { openBookingId: event.recordId } }
+  return undefined
 }
 
 // The portal's new scheduling home: one calendar aggregating flight
@@ -111,7 +125,7 @@ export default function OperationsCalendar() {
           <div
             key={event.id}
             className={`cal-event${toneClass(event.type, 'cal-event')}${event.status === 'canceled' || event.status === 'no_show' ? ' cal-event--canceled' : ''}`}
-            onClick={e => { e.stopPropagation(); navigate(event.link) }}
+            onClick={e => { e.stopPropagation(); navigate(event.link, navStateFor(event)) }}
             title={`${EVENT_TYPE_LABELS[event.type]}: ${event.title}`}
           >
             <span>{format(event.date, 'h:mm a')} — {event.title}</span>
@@ -144,7 +158,7 @@ export default function OperationsCalendar() {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
                     <span className="agenda-row__time">{format(event.date, 'h:mm a')}</span>
-                    <button className="btn-link" onClick={() => navigate(event.link)}>Manage →</button>
+                    <button className="btn-link" onClick={() => navigate(event.link, navStateFor(event))}>Manage →</button>
                   </div>
                 </div>
               ))}
