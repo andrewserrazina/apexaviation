@@ -878,7 +878,7 @@ a { text-decoration: none; color: inherit; }
 .footer__social a:hover { color: var(--gold); }
 .footer__links { display: contents; }
 .footer__links > div { display: flex; flex-direction: column; gap: 2px; }
-.footer__links h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.footer__links h3 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
 .footer__links a { font-size: 14px; color: var(--gray-2); transition: color var(--transition); display: flex; align-items: center; min-height: 44px; }
 .footer__links a:hover { color: var(--white); }
 .footer__bottom {

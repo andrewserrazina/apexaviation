@@ -30,15 +30,17 @@ const sqlFiles = [
 ]
 const functionFiles = walk(path.join(REPO, 'portal/supabase/functions'), ['.ts', '.sql'])
 
+const LAB_MIGRATIONS = ['supabase-portal-schema-v168-systems-lab-attempts.sql', 'supabase-portal-schema-v172-systems-lab-progress.sql']
+
 describe('lab data never reaches readiness', () => {
-  it('only the v168 migration mentions Systems Lab tables in SQL', () => {
-    const hits = sqlFiles.filter((f) => LAB_MARKERS.test(read(f))).map((f) => path.basename(f))
-    expect(hits).toEqual(['supabase-portal-schema-v168-systems-lab-attempts.sql'])
+  it('only the v168 and v172 migrations mention Systems Lab tables in SQL', () => {
+    const hits = sqlFiles.filter((f) => LAB_MARKERS.test(read(f))).map((f) => path.basename(f)).sort()
+    expect(hits).toEqual(LAB_MIGRATIONS)
   })
 
   it('no SQL that writes evidence or computes readiness references lab data', () => {
-    // v168 itself is checked by its own test below (its comments explain it never writes task_evidence).
-    const evidenceSql = sqlFiles.filter((f) => !f.endsWith('v168-systems-lab-attempts.sql') && /task_evidence|compute_readiness_snapshot/.test(read(f)))
+    // v168/v172 are checked by their own test below (their comments explain they never write task_evidence).
+    const evidenceSql = sqlFiles.filter((f) => !LAB_MIGRATIONS.includes(path.basename(f)) && /task_evidence|compute_readiness_snapshot/.test(read(f)))
     expect(evidenceSql.length).toBeGreaterThan(5)
     for (const f of evidenceSql) expect(read(f), path.basename(f)).not.toMatch(LAB_MARKERS)
   })
@@ -48,8 +50,8 @@ describe('lab data never reaches readiness', () => {
     for (const f of functionFiles) expect(read(f), path.relative(REPO, f)).not.toMatch(LAB_MARKERS)
   })
 
-  it('the v168 migration adds no trigger, no evidence write and no member update/delete', () => {
-    const m = read(path.join(REPO, 'portal/supabase-portal-schema-v168-systems-lab-attempts.sql'))
+  it.each(LAB_MIGRATIONS)('%s adds no trigger, no function, no evidence write and no member update/delete', (file) => {
+    const m = read(path.join(REPO, 'portal', file))
     expect(m).not.toMatch(/create (or replace )?trigger|create (or replace )?function/i)
     expect(m).not.toMatch(/insert into public\.task_evidence|record_task_evidence/i)
     expect(m).not.toMatch(/for (update|delete|all)\b/i)

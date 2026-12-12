@@ -1,0 +1,58 @@
+{
+  "schema": "apex.systems-lab-components/1",
+  "lab": "o360-four-stroke",
+  "version": "0.2.0",
+  "status": "draft",
+  "review": { "status": "Draft for instructor review (checklist section D2). Replaces the one-line part notes when shown." },
+  "note": "Keys match the part kinds the engine view reports on selection (lib/engine3d.js). Relationships describe the educational model; geometry is representative.",
+  "components": {
+    "piston": {
+      "name": "Piston",
+      "function": "Moves in and out of the cylinder. Gas pressure on its crown during the power stroke is what turns the crankshaft.",
+      "relationships": "Joined to the connecting rod by the piston pin. Draws mixture in, compresses it, and pushes exhaust out on the other three strokes.",
+      "source": "FAA-H-8083-25C (PHAK) ch. 7"
+    },
+    "rod": {
+      "name": "Connecting rod",
+      "function": "Turns the piston's in-and-out motion into rotation of the crankshaft.",
+      "relationships": "Links the piston pin to a crankpin on the crankshaft. Its length in this model is an educational proportion (rod ratio 3.6), not an O-360 dimension.",
+      "source": "FAA-H-8083-32B (AMT Powerplant) ch. 1"
+    },
+    "crank": {
+      "name": "Crankshaft",
+      "function": "One shaft for all four cylinders; it drives the propeller directly on this direct-drive engine.",
+      "relationships": "Each cylinder completes one cycle in two crankshaft turns (720 degrees). The four firings, in the order 1-3-2-4, are spaced 180 degrees apart. Rotation is clockwise viewed from the rear.",
+      "source": "Lycoming 60297-12 §1-2; FAA TCDS E-286"
+    },
+    "barrel": {
+      "name": "Cylinder barrel",
+      "function": "The bore the piston slides in. Fins outside it carry heat away to the cooling air.",
+      "relationships": "Bolted to the crankcase; the cylinder head closes its outer end. O-360: 5.125 in bore, 4.375 in stroke.",
+      "source": "FAA TCDS E-286"
+    },
+    "head": {
+      "name": "Cylinder head",
+      "function": "Closes the cylinder and holds the intake and exhaust valves and two spark plugs.",
+      "relationships": "The two spark plugs in each head are fed by the two magnetos (dual ignition). Valve and plug positions in this model are schematic.",
+      "source": "FAA-H-8083-25C (PHAK) ch. 7; FAA TCDS E-286 (dual magnetos)"
+    },
+    "intake_valve": {
+      "name": "Intake valve",
+      "function": "Lets fuel-air mixture into the cylinder.",
+      "relationships": "Open for the intake stroke, closed for compression and power. Real engines open it slightly before top centre and close it after bottom centre; the model's timing is representative, not Lycoming cam data.",
+      "source": "FAA-H-8083-32B (AMT Powerplant) ch. 1"
+    },
+    "exhaust_valve": {
+      "name": "Exhaust valve",
+      "function": "Lets burned gas out of the cylinder.",
+      "relationships": "Opens near the end of the power stroke and stays open for the exhaust stroke. Briefly open together with the intake valve at top centre (valve overlap).",
+      "source": "FAA-H-8083-32B (AMT Powerplant) ch. 1"
+    },
+    "crankcase": {
+      "name": "Crankcase",
+      "function": "Houses and supports the crankshaft and carries the cylinders.",
+      "relationships": "Cylinders are horizontally opposed, two on each side: 1 and 3 on the right, 2 and 4 on the left, numbered front to rear (viewed from the rear).",
+      "source": "Lycoming 60297-12 §1"
+    }
+  }
+}
