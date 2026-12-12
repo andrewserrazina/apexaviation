@@ -3,10 +3,10 @@ name: Systems Lab CI
 on:
   push:
     branches: [main]
-    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
+    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'scripts/systems-lab/**', 'docs/systems-lab-v0.2/instructor-approval-record.json', 'site/_redirects', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
   pull_request:
     branches: [main]
-    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
+    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'scripts/systems-lab/**', 'docs/systems-lab-v0.2/instructor-approval-record.json', 'site/_redirects', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
 
 jobs:
   physics-parity-and-content:

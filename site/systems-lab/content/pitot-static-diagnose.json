@@ -1,0 +1,299 @@
+{
+  "schema": "apex.systems-lab-diagnose/1",
+  "lab": "pitot-static",
+  "version": "0.2.0",
+  "status": "draft",
+  "package": "pitot-static/0.1.0",
+  "review": {
+    "status": "Draft for instructor review. Not yet reviewed; shown only on preview builds.",
+    "checklist": "docs/systems-lab-v0.2/INSTRUCTOR_REVIEW_CHECKLIST.md section C"
+  },
+  "intro": "Each scenario sets the lab to a situation and shows you what the instruments read. Decide what the evidence supports, then what you would do. More than one cause can produce a symptom: the feedback explains what would tell them apart.",
+  "scenarios": [
+    {
+      "id": "ps-dx-01",
+      "title": "The airspeed unwinds in level cruise",
+      "objective": "Interpret a falling airspeed indication when the altimeter and VSI stay normal, and choose a safe first response.",
+      "simulated": true,
+      "acs": ["PA.I.G", "PA.IX.C"],
+      "configuration": "Lab model: the pitot inlet is blocked and the pitot drain hole is open. The static port is open.",
+      "initial_conditions": "Level at 3,000 ft and 95 KCAS in visible moisture near freezing. Power and pitch attitude unchanged for the last minute.",
+      "setup": [
+        { "type": "reset", "altitudeFt": 3000, "kcas": 95 },
+        { "type": "mode", "mode": "pitot_blocked_drain_open" },
+        { "type": "advance", "seconds": 20 }
+      ],
+      "observations": [
+        { "text": "The airspeed indicator has fallen to about zero over several seconds.", "check": { "metric": "indicated.asi_kt", "op": "<", "value": 10 } },
+        { "text": "The altimeter still shows 3,000 ft.", "check": { "metric": "indicated.altimeter_ft", "op": "~", "ref": "actual.altitude_ft", "margin": 30 } },
+        { "text": "The VSI shows level flight.", "check": { "metric": "indicated.vsi_fpm", "op": "~", "value": 0, "margin": 50 } },
+        { "text": "Power, pitch attitude and engine sound have not changed." }
+      ],
+      "steps": [
+        {
+          "id": "cause",
+          "prompt": "Which explanation best fits all of this evidence?",
+          "choices": [
+            { "id": "a", "text": "The pitot inlet is blocked while the drain is open", "verdict": "best", "feedback": "With the inlet blocked, ram air no longer enters the pitot line and the drain lets the remaining pressure escape, so the pitot line falls to static pressure and the ASI goes to zero. The static instruments are unaffected." },
+            { "id": "b", "text": "The static port is blocked", "verdict": "incorrect", "feedback": "A static blockage would freeze the altimeter and hold the VSI at zero during altitude changes. In level flight at constant speed it would not drive the ASI to zero." },
+            { "id": "c", "text": "The airplane really is slowing down", "verdict": "plausible", "feedback": "Always consider it first, but unchanged power, attitude and sound make a real loss of 95 kt very unlikely; the airplane would also be descending or stalling. Cross-checking power and attitude is what separates the two." },
+            { "id": "d", "text": "The pitot inlet and the drain are both blocked", "verdict": "incorrect", "feedback": "With both blocked, pressure is trapped and the ASI holds its last reading in level flight. It does not unwind to zero." }
+          ]
+        },
+        {
+          "id": "action",
+          "prompt": "What is the most appropriate first response?",
+          "choices": [
+            { "id": "a", "text": "Hold the known pitch attitude and power setting, then troubleshoot using the POH/AFM (for example pitot heat, if installed)", "verdict": "best", "feedback": "Pitch plus power gives a predictable airspeed without the ASI. Then apply the aircraft's own procedures; pitot heat is optional equipment on many trainers, so check what is installed." },
+            { "id": "b", "text": "Lower the nose to bring the indicated airspeed back up", "verdict": "incorrect", "feedback": "Chasing a failed indication with pitch would put the airplane into a dive while the real airspeed was fine." },
+            { "id": "c", "text": "Select the alternate static source", "verdict": "plausible", "feedback": "The alternate static source helps when the static port is blocked. Here the pitot side has failed, so it would not restore the airspeed indication." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Look at the other instruments and the airplane. A pitot-side failure leaves the altimeter and VSI behaving normally; a static failure shows up on all three during altitude changes; a real speed change comes with a change in power, attitude, sound or altitude.",
+        "safety": "Do not change pitch to chase an airspeed indication you do not trust. Fly a known attitude and power setting and leave the icing conditions if you can.",
+        "procedures": "Use the procedures in the aircraft's POH/AFM. This lab does not provide checklists."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 8, Blockage of the Pitot-Static System", "FAA-H-8083-15B (IFH) ch. 5, pitot-static instruments"],
+      "limitations": ["The drain time constant (2 s) is educational.", "Pitot heat and icing growth are not simulated; the blockage is applied at once."]
+    },
+    {
+      "id": "ps-dx-02",
+      "title": "The airspeed climbs with the airplane",
+      "objective": "Recognise trapped pitot pressure from an airspeed indication that rises during a climb at constant real airspeed.",
+      "simulated": true,
+      "acs": ["PA.I.G", "PA.IX.C"],
+      "configuration": "Lab model: the pitot inlet and the drain are both blocked. The static port is open.",
+      "initial_conditions": "The blockage formed in level flight at 3,000 ft and 95 KCAS. You then started a 700 fpm climb at the same calibrated airspeed.",
+      "setup": [
+        { "type": "reset", "altitudeFt": 3000, "kcas": 95 },
+        { "type": "mode", "mode": "pitot_and_drain_blocked" },
+        { "type": "advance", "seconds": 2 },
+        { "type": "target", "altitudeFt": 3700, "rateFpm": 700 },
+        { "type": "advance", "seconds": 60 }
+      ],
+      "observations": [
+        { "text": "Passing about 3,700 ft, the airspeed indicator shows far more than the 95 kt you are actually flying.", "check": { "metric": "indicated.asi_kt", "op": ">", "ref": "actual.kcas", "margin": 30 } },
+        { "text": "The altimeter agrees with your altitude.", "check": { "metric": "indicated.altimeter_ft", "op": "~", "ref": "actual.altitude_ft", "margin": 30 } },
+        { "text": "The VSI shows the climb.", "check": { "metric": "indicated.vsi_fpm", "op": ">", "value": 500 } },
+        { "text": "The pitch attitude is nose-up with climb power set." }
+      ],
+      "steps": [
+        {
+          "id": "cause",
+          "prompt": "What best explains an airspeed that keeps rising as you climb?",
+          "choices": [
+            { "id": "a", "text": "Pressure is trapped in the pitot line (inlet and drain blocked), so the ASI acts like an altimeter", "verdict": "best", "feedback": "The trapped pitot pressure stays fixed while static pressure falls with height, so the difference the ASI measures grows as you climb." },
+            { "id": "b", "text": "The airplane is accelerating", "verdict": "incorrect", "feedback": "With a nose-up attitude and climb power the airplane cannot gain 50 kt while climbing at 700 fpm. The evidence points to the indication, not the airplane." },
+            { "id": "c", "text": "The static port is blocked", "verdict": "incorrect", "feedback": "A static blockage would freeze the altimeter and show no climb on the VSI. Both are working here." },
+            { "id": "d", "text": "The pitot inlet is blocked but the drain is open", "verdict": "plausible", "feedback": "It is the right side of the system, but with the drain open the pressure leaks away and the ASI falls toward zero instead of rising." }
+          ]
+        },
+        {
+          "id": "risk",
+          "prompt": "What is the main hazard if you believe this airspeed indicator?",
+          "choices": [
+            { "id": "a", "text": "Raising the nose to reduce the 'excess' airspeed, which could lead to a stall", "verdict": "best", "feedback": "The indication reads high in a climb. A pilot who pitches up to slow down loses real airspeed while the ASI keeps reading high." },
+            { "id": "b", "text": "Exceeding the never-exceed speed", "verdict": "plausible", "feedback": "The ASI may show a speed near or above the red line, but the real speed has not changed. The overspeed risk belongs to the descent case, where the indication reads low and invites a steeper descent." },
+            { "id": "c", "text": "The altimeter will soon fail too", "verdict": "incorrect", "feedback": "The altimeter uses static pressure only, which is still working in this configuration." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Compare the ASI with attitude and power. An ASI that rises in a climb and falls in a descent while attitude and power say otherwise points to trapped pitot pressure. If the airspeed instead decays to zero, the drain is open.",
+        "safety": "Fly pitch and power, not the ASI. A trapped pitot reads high in a climb and low in a descent: both can lead to a loss of control if you chase them.",
+        "procedures": "Apply the POH/AFM procedure for an unreliable airspeed indication and for flight into icing conditions."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 8, Blockage of the Pitot-Static System", "FAA-H-8083-15B (IFH) ch. 5, pitot-static instruments"],
+      "limitations": ["Instrument and position error are not modelled; indicated airspeed equals calibrated airspeed when the system works.", "Combined pitot and static icing is not modelled. On the PA-28-140 the static port is on the pitot mast, so real icing could affect both."]
+    },
+    {
+      "id": "ps-dx-03",
+      "title": "Slowing down, but the airspeed does not move",
+      "objective": "Recognise that a trapped pitot line cannot show a real change in airspeed during level flight.",
+      "simulated": true,
+      "acs": ["PA.I.G", "PA.IX.C"],
+      "configuration": "Lab model: the pitot inlet and the drain are both blocked. The static port is open.",
+      "initial_conditions": "Level at 3,000 ft. The blockage formed at 95 KCAS. You then reduced power and raised the nose to hold altitude, and the airplane slowed to 75 KCAS.",
+      "setup": [
+        { "type": "reset", "altitudeFt": 3000, "kcas": 95 },
+        { "type": "mode", "mode": "pitot_and_drain_blocked" },
+        { "type": "advance", "seconds": 2 },
+        { "type": "target", "kcas": 75 },
+        { "type": "advance", "seconds": 20 }
+      ],
+      "observations": [
+        { "text": "The airspeed indicator still shows 95 kt.", "check": { "metric": "indicated.asi_kt", "op": "~", "value": 95, "margin": 1 } },
+        { "text": "The airplane's real calibrated airspeed is 75 kt (shown in the lab's Actual column, which a pilot does not have).", "check": { "metric": "actual.kcas", "op": "~", "value": 75, "margin": 1 } },
+        { "text": "The altimeter is steady at 3,000 ft and the VSI shows level flight.", "check": { "metric": "indicated.altimeter_ft", "op": "~", "value": 3000, "margin": 30 } },
+        { "text": "The pitch attitude is higher than in cruise and the power is lower." }
+      ],
+      "steps": [
+        {
+          "id": "cause",
+          "prompt": "Why does the airspeed indicator not respond to the deceleration?",
+          "choices": [
+            { "id": "a", "text": "The pitot line no longer senses ram air; its trapped pressure only changes with altitude", "verdict": "best", "feedback": "With the inlet and the drain blocked, the pitot line holds the pressure from the moment it was sealed. At constant altitude, static pressure is constant too, so the ASI cannot move." },
+            { "id": "b", "text": "The airspeed indicator lags behind like the VSI", "verdict": "incorrect", "feedback": "The ASI has no calibrated leak and no meaningful lag. A real change of 20 kt would show at once on a working ASI." },
+            { "id": "c", "text": "The static port is blocked", "verdict": "plausible", "feedback": "A static blockage also makes some indications unreliable, but at constant altitude a static blockage leaves the ASI working. The ASI's failure to follow a known speed change points to the pitot side." }
+          ]
+        },
+        {
+          "id": "cue",
+          "prompt": "Which cues would tell you the airplane is really slower than the ASI shows?",
+          "choices": [
+            { "id": "a", "text": "Reduced power, a higher pitch attitude to hold altitude, a quieter airflow and lighter, less effective controls", "verdict": "best", "feedback": "Those are the physical cues of slower flight. When they disagree with the ASI, believe the airplane and treat the ASI as unreliable." },
+            { "id": "b", "text": "A steady altimeter", "verdict": "incorrect", "feedback": "A steady altimeter only says you are holding altitude. It says nothing about airspeed." },
+            { "id": "c", "text": "The stall warning", "verdict": "plausible", "feedback": "If installed and working, a stall warning is a valuable cue, but it comes late. The earlier cues are attitude, power and the feel of the controls." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "A working ASI follows every real speed change at once. An ASI that ignores a known power and attitude change, and only moves when you change altitude, has trapped pitot pressure.",
+        "safety": "A frozen airspeed indication in level flight hides a slowing airplane. Approach and stall awareness must come from attitude, power and the airplane's feel.",
+        "procedures": "Use the POH/AFM procedure for an unreliable airspeed indication."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 8, Blockage of the Pitot-Static System"],
+      "limitations": ["The model's real-speed change is about 3 kt per second (educational).", "Stall warning and aircraft handling are not simulated."]
+    },
+    {
+      "id": "ps-dx-04",
+      "title": "The altimeter freezes in a descent",
+      "objective": "Identify a blocked static port from the altimeter, the VSI and the airspeed indicator during a descent.",
+      "simulated": true,
+      "acs": ["PA.I.G", "PA.IX.C"],
+      "configuration": "Lab model: the static port is blocked. The pitot inlet and the drain are open. The alternate static source is not simulated.",
+      "initial_conditions": "The static port became blocked at 4,000 ft and 95 KCAS. You then descended at 500 fpm to 3,700 ft at the same calibrated airspeed.",
+      "setup": [
+        { "type": "reset", "altitudeFt": 4000, "kcas": 95 },
+        { "type": "mode", "mode": "static_blocked" },
+        { "type": "advance", "seconds": 2 },
+        { "type": "target", "altitudeFt": 3700, "rateFpm": 500 },
+        { "type": "advance", "seconds": 90 }
+      ],
+      "observations": [
+        { "text": "The altimeter still reads 4,000 ft after the descent.", "check": { "metric": "indicated.altimeter_ft", "op": "~", "value": 4000, "margin": 10 } },
+        { "text": "The VSI showed no descent and reads zero.", "check": { "metric": "indicated.vsi_fpm", "op": "~", "value": 0, "margin": 30 } },
+        { "text": "The airspeed indicator reads higher than the airplane is really flying.", "check": { "metric": "indicated.asi_kt", "op": ">", "ref": "actual.kcas", "margin": 15 } },
+        { "text": "You reduced power and lowered the nose to descend." }
+      ],
+      "steps": [
+        {
+          "id": "cause",
+          "prompt": "Which failure fits all three instruments?",
+          "choices": [
+            { "id": "a", "text": "The static port is blocked", "verdict": "best", "feedback": "All three instruments use static pressure. Trapped static pressure freezes the altimeter, stops the VSI, and makes the ASI read high below the altitude where the blockage formed." },
+            { "id": "b", "text": "The pitot inlet and the drain are blocked", "verdict": "incorrect", "feedback": "That would leave the altimeter and VSI working. Here they have stopped." },
+            { "id": "c", "text": "The altimeter has failed mechanically", "verdict": "plausible", "feedback": "Possible on its own, but it would not explain the VSI showing no descent and the ASI reading high. One shared input, the static line, explains all three." }
+          ]
+        },
+        {
+          "id": "action",
+          "prompt": "What is the most appropriate response?",
+          "choices": [
+            { "id": "a", "text": "Follow the POH/AFM for a static source failure: on aircraft that have one, this normally means selecting the alternate static source", "verdict": "best", "feedback": "An alternate static source gives the instruments a second static pressure input. Whether one is fitted, where it is and any correction to apply all come from the aircraft's own documents." },
+            { "id": "b", "text": "Climb back to the indicated altitude", "verdict": "incorrect", "feedback": "The altimeter is frozen, so you would have no way to know when you reached it. Cross-check with other sources while you resolve the failure." },
+            { "id": "c", "text": "Turn on pitot heat", "verdict": "plausible", "feedback": "On airplanes whose static ports are on a heated pitot head this may help, but the first step is the POH/AFM procedure for static failure. Pitot heat alone does not address a fuselage static port." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "A static failure affects all three instruments, and the ASI error changes sign with altitude: high below the blockage altitude and low above it. A pitot failure leaves the altimeter and VSI working.",
+        "safety": "A frozen altimeter during a descent can hide terrain and traffic conflicts. Cross-check with every other source available and tell ATC if you rely on altitude reports.",
+        "procedures": "The aircraft's POH/AFM governs the use of any alternate static source and any corrections to apply."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 8, Blockage of the Pitot-Static System", "FAA-H-8083-15B (IFH) ch. 5, pitot-static instruments"],
+      "limitations": ["The alternate static source is not simulated.", "The ASI error size depends on the model's ISA atmosphere and is illustrative."]
+    },
+    {
+      "id": "ps-dx-05",
+      "title": "Three instruments that disagree with the airplane",
+      "objective": "Use a combination of conflicting indications to locate the failure and decide which information to trust.",
+      "simulated": true,
+      "acs": ["PA.I.G", "PA.IX.C"],
+      "configuration": "Lab model: the static port is blocked. The pitot inlet and the drain are open.",
+      "initial_conditions": "The static port became blocked at 3,000 ft and 95 KCAS. You then climbed 200 ft at the same calibrated airspeed with climb power.",
+      "setup": [
+        { "type": "reset", "altitudeFt": 3000, "kcas": 95 },
+        { "type": "mode", "mode": "static_blocked" },
+        { "type": "advance", "seconds": 2 },
+        { "type": "target", "altitudeFt": 3200, "rateFpm": 500 },
+        { "type": "advance", "seconds": 60 }
+      ],
+      "observations": [
+        { "text": "The altimeter still reads 3,000 ft.", "check": { "metric": "indicated.altimeter_ft", "op": "~", "value": 3000, "margin": 10 } },
+        { "text": "The VSI did not show the climb.", "check": { "metric": "indicated.vsi_fpm", "op": "~", "value": 0, "margin": 30 } },
+        { "text": "The airspeed indicator reads well below 95 kt.", "check": { "metric": "indicated.asi_kt", "op": "<", "ref": "actual.kcas", "margin": 15 } },
+        { "text": "Climb power and a nose-up attitude are set; the engine sounds normal." }
+      ],
+      "steps": [
+        {
+          "id": "cause",
+          "prompt": "Low airspeed, frozen altimeter, VSI at zero. Where is the problem most likely to be?",
+          "choices": [
+            { "id": "a", "text": "In the static system, which all three instruments share", "verdict": "best", "feedback": "One blocked static source explains every indication: no altitude change, no vertical speed, and an ASI reading low above the blockage altitude." },
+            { "id": "b", "text": "In the pitot system", "verdict": "incorrect", "feedback": "A pitot failure cannot freeze the altimeter or the VSI, which use static pressure only." },
+            { "id": "c", "text": "In two separate instruments that failed at the same time", "verdict": "plausible", "feedback": "Not impossible, but one shared cause is far more likely than independent failures. Start with the common input." }
+          ]
+        },
+        {
+          "id": "trust",
+          "prompt": "While you deal with it, which information is most useful for controlling the airplane?",
+          "choices": [
+            { "id": "a", "text": "Pitch attitude and power, cross-checked with any independent source of altitude available", "verdict": "best", "feedback": "The attitude indicator does not use the pitot-static system. Known attitude and power settings give predictable performance." },
+            { "id": "b", "text": "The airspeed indicator, because the pitot tube is working", "verdict": "incorrect", "feedback": "The ASI needs static pressure too. With the static line blocked its reading is wrong even though the pitot side is fine." },
+            { "id": "c", "text": "The VSI, after waiting for it to catch up", "verdict": "incorrect", "feedback": "The VSI is not lagging; it cannot see any pressure change at all while the static line is blocked." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Ask which input each instrument uses. When the altimeter and VSI misbehave together, the static source is suspect, and the ASI then becomes unreliable too.",
+        "safety": "A low airspeed indication in a climb invites lowering the nose, which can push the airplane past safe speeds while the ASI still reads low. Fly attitude and power.",
+        "procedures": "Use the POH/AFM procedure for static source failure, including any alternate static source and its correction."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 8, Blockage of the Pitot-Static System", "FAA-H-8083-15B (IFH) ch. 5, pitot-static instruments"],
+      "limitations": ["Independent altitude sources (for example GPS) and the attitude indicator are not part of this model."]
+    },
+    {
+      "id": "ps-dx-06",
+      "title": "After selecting the alternate static source",
+      "objective": "Anticipate the typical, generic change in indications when cabin static pressure replaces outside static pressure.",
+      "simulated": false,
+      "acs": ["PA.I.G", "PA.IX.C"],
+      "configuration": "Described, not simulated: a generic unpressurized airplane with an alternate static source inside the cabin. The lab's model does not include the alternate static source.",
+      "initial_conditions": "The static port is blocked in cruise. Following the POH/AFM, you select the alternate static source.",
+      "observations": [
+        { "text": "The instruments start moving again, but their readings change slightly from what they showed before the blockage." },
+        { "text": "Air flowing around the cabin usually leaves cabin pressure a little lower than outside static pressure." }
+      ],
+      "steps": [
+        {
+          "id": "effect",
+          "prompt": "With a slightly lower static pressure, what generic change should you expect?",
+          "choices": [
+            { "id": "a", "text": "The altimeter reads a little high, the airspeed reads a little high, and the VSI shows a brief climb", "verdict": "best", "feedback": "Lower static pressure looks like more altitude to the altimeter, a larger pitot-static difference to the ASI, and a sudden pressure drop (a climb) to the VSI." },
+            { "id": "b", "text": "All instruments read exactly as before the blockage", "verdict": "plausible", "feedback": "On some aircraft the difference is small, but it is rarely zero. The POH/AFM gives the actual corrections, if any." },
+            { "id": "c", "text": "The altimeter reads low and the airspeed reads low", "verdict": "incorrect", "feedback": "That would need cabin pressure higher than outside, which is not the usual case in an unpressurized airplane." }
+          ]
+        },
+        {
+          "id": "corrections",
+          "prompt": "Where do the corrections for your airplane come from?",
+          "choices": [
+            { "id": "a", "text": "The airplane's POH/AFM, such as an alternate static calibration table", "verdict": "best", "feedback": "Only the aircraft's own documents give its alternate static corrections and any required configuration, such as vents or heater settings." },
+            { "id": "b", "text": "A rule of thumb that applies to every airplane", "verdict": "incorrect", "feedback": "The size and even the direction of the error depend on the airplane and its configuration. The generic tendency is not a correction." },
+            { "id": "c", "text": "This lab", "verdict": "incorrect", "feedback": "This lab teaches the principle only. It does not model any aircraft's alternate static source or its errors." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Before selecting it, the instruments are frozen or wrong. After selecting it, they respond again with a small, usually high, offset.",
+        "safety": "Treat the new readings as approximate until you apply the POH/AFM corrections, especially for altitude near terrain and airspeed near the stall.",
+        "procedures": "Aircraft-specific: only the POH/AFM gives the location, use and corrections of the alternate static source."
+      },
+      "sources": ["FAA-H-8083-25C (PHAK) ch. 8, Blockage of the Pitot-Static System (alternate static source)", "Aircraft POH/AFM"],
+      "limitations": ["Not simulated. No aircraft-specific alternate static correction is given or implied."]
+    }
+  ]
+}

@@ -1,29 +1,34 @@
-// Systems Lab 002: Inside the Engine (Lycoming O-360-A4M), four-stroke prototype.
+// Systems Lab 002: Inside the Engine (Lycoming O-360-A4M), four-stroke candidate (v0.2).
+// Modes (docs/systems-lab-v0.2/LEARNING_FRAMEWORK.md): Explore (engine + transport), Learn (shared guided lesson),
+// Check (knowledge check), Diagnose (draft scenarios, preview builds only), plus Sources & limits.
 import { createCycle, norm720 } from './lib/o360-cycle.js';
-import { createEngineView } from './lib/engine3d.js';
-import { createQuiz } from './lib/lesson.js';
-import { recordLabAttempt, recordLabView } from './lib/progress.js';
+import { createGuide, createQuiz } from './lib/lesson.js';
+import { createDiagnose } from './lib/diagnose.js';
+import { recordLabAttempt, recordLabView, recordScenarioAttempt, loadLesson, saveLesson, nextLessonState, resumePoint,
+  loadAllProgress, learningLevels } from './lib/progress.js';
+import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, webglAvailable, prefersReducedMotion, revealTab } from './lib/shell.js';
+import { labTracker } from './lib/track.js';
+import { currentContext } from './lib/release.js';
 
 const PKG = '/systems-lab/packages/o360-engine/0.1.1';
 const LESSON_URL = '/systems-lab/content/o360-four-stroke-lesson.json';
-const LOGIN_URL = '/portal-login.html?dest=systems-lab-o360-engine';
+const COMPONENTS_URL = '/systems-lab/content/o360-four-stroke-components.json';
+// "Why it matters" callouts (LAB002-R3): draft, pending instructor acceptance, so shown on preview hosts only and
+// not in the release packager's allowlist (content/labs.json). Kept out of the approved lesson file on purpose.
+const CALLOUTS_URL = '/systems-lab/content/o360-four-stroke-callouts.json';
+const LAB_ID = 'o360-four-stroke';
+const LESSON_ID = 'guided';
+// Explore opens at 90 degrees of cylinder 1's cycle: mid-intake in the simplified strokes, and in the valve-events
+// view the intake valve is near full lift while the exhaust valve is closed (it closes 20 degrees after TDC).
+// Verified by test/systems-lab/o360-r3.test.mjs. The transport still reaches every angle of the 720-degree cycle.
+export const EXPLORE_START_CRANK = 90;
 const BASE_DEG_PER_S = 90;                 // 1x = one 720-degree cycle in 8 s (deliberately slow, not engine rpm)
 const $ = (id) => document.getElementById(id);
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = prefersReducedMotion();
 
-// Same gate as the pitot-static lab: any signed-in member (same Supabase session as portal.html); localhost skips it.
-async function requireSession() {
-  if (['localhost', '127.0.0.1'].includes(location.hostname)) return true;
-  try {
-    const { data } = await window.apexSupabase.auth.getSession();
-    if (data?.session) return true;
-  } catch { /* fall through */ }
-  location.replace(LOGIN_URL);
-  return false;
-}
-
-const sim = { crank: 0, playing: false, speed: 0.25, last: 0, lastPhase: null };
-let cycle, view, lesson, manifest;
+const sim = { crank: 0, playing: false, speed: 0.25, lastPhase: null };
+const ui = {};
+let cycle, view, lesson, manifest, parts, callouts;
 
 function focusCyl() { return view.focus === 'all' ? cycle.model.firing_order[0] : view.focus; }
 
@@ -38,6 +43,7 @@ function render() {
   $('focus-name').textContent = `Cylinder ${cs.cylinder}`;
   $('phase-title').textContent = ph.title;
   $('phase-title').dataset.phase = cs.phase;
+  $('phase-card').dataset.phase = cs.phase;
   $('phase-short').textContent = ph.short;
   $('valve-in').textContent = cs.intake_lift > 0 ? 'open' : 'closed';
   $('valve-in').dataset.open = cs.intake_lift > 0;
@@ -57,25 +63,33 @@ function render() {
     sim.lastPhase = `${cs.cylinder}:${cs.phase}`;
     $('phase-explain').textContent = ph.explain;
     $('phase-source').textContent = `Source: ${ph.source}`;
+    const why = callouts?.phases?.[cs.phase];
+    $('phase-why').hidden = !why;
+    $('phase-why-text').textContent = why || '';
     $('phase-live').textContent = `Cylinder ${cs.cylinder}: ${ph.title} stroke.`;
+    cuePhaseChange();
   }
+}
+
+// A short fade on the stroke card when the stroke changes, so the change is noticed without reading every line.
+function cuePhaseChange() {
+  if (reducedMotion) return;
+  const card = $('phase-card');
+  card.classList.remove('o360-phase--changed');
+  void card.offsetWidth;            // restart the animation
+  card.classList.add('o360-phase--changed');
 }
 
 function setPlaying(on) {
   sim.playing = on;
   $('btn-play').textContent = on ? 'Pause' : 'Play';
   $('btn-play').setAttribute('aria-pressed', String(on));
-  sim.last = performance.now();
 }
 
-function loop(now) {
-  if (sim.playing) {
-    const dt = Math.min((now - sim.last) / 1000, 0.1);
-    sim.crank = norm720(sim.crank + dt * BASE_DEG_PER_S * sim.speed);
-    render();
-  }
-  sim.last = now;
-  requestAnimationFrame(loop);
+function frame(dt) {
+  if (!sim.playing) return;
+  sim.crank = norm720(sim.crank + dt * BASE_DEG_PER_S * sim.speed);
+  render();
 }
 
 function setPressed(groupSel, value, attr) {
@@ -85,7 +99,7 @@ function setPressed(groupSel, value, attr) {
 function runActions(actions = []) {
   for (const a of actions) {
     if ('view' in a) { view.setView(a.view); setPressed('[data-view-mode]', a.view, 'viewMode'); }
-    if ('focus' in a) { view.setFocus(a.focus); $('focus').value = String(a.focus); }
+    if ('focus' in a) { view.setFocus(a.focus); $('focus').value = String(a.focus); sim.lastPhase = null; }
     if ('timing' in a) { setTiming(a.timing); }
     if ('crank' in a) { sim.crank = norm720(a.crank); }
     if ('speed' in a) { sim.speed = a.speed; $('speed').value = String(a.speed); }
@@ -107,10 +121,11 @@ function buildTimeline() {
   const svg = $('timeline');
   const NS = 'http://www.w3.org/2000/svg';
   const el = (name, attrs) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  // Stroke names sit in an HTML row above the bars: SVG text would be stretched by preserveAspectRatio="none".
+  const labels = $('tl-labels');
   ['intake', 'compression', 'power', 'exhaust'].forEach((p, i) => {
     svg.append(el('rect', { x: pct(i * 180), y: 0, width: pct(180), height: 10, class: `tl-phase tl-phase--${p}` }));
-    const t = el('text', { x: pct(i * 180 + 90), y: 6.8, class: 'tl-label', 'text-anchor': 'middle' });
-    t.textContent = lesson.phases[p].title; svg.append(t);
+    labels.append(Object.assign(document.createElement('span'), { textContent: lesson.phases[p].title, className: `o360-tl__label o360-tl__label--${p}` }));
   });
   const band = (open, close, y, cls) => {
     if (close >= open) svg.append(el('rect', { x: pct(open), y, width: pct(close - open), height: 4, class: cls }));
@@ -124,24 +139,40 @@ function buildTimeline() {
   svg.append(el('line', { id: 'tl-now', x1: 0, x2: 0, y1: -1, y2: 22, class: 'tl-now' }));
 }
 
-function selectTab(id) {
+const TAB_MODE = { 't-engine': 'explore', 't-guided': 'learn', 't-check': 'check', 't-diagnose': 'diagnose', 't-about': 'sources' };
+function selectTab(id, { user = false } = {}) {
   document.querySelectorAll('.lab-tab').forEach((t) => {
     const on = t.id === id;
     t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
     $(t.getAttribute('aria-controls')).hidden = !on;
   });
-  // Narrow screens use this to drop whatever the selected tab does not need (o360.css), so the guided
-  // lesson sits right under the engine instead of below the whole control column.
+  // Narrow screens use this to drop whatever the selected tab does not need (o360.css), so lesson text sits
+  // right under the (sticky) engine instead of below the whole control column.
   $('main').dataset.tab = id;
+  revealTab($(id));
+  if (user) bringWorkspaceIntoView(id);
+  if (id === 't-guided' && !ui.guideStarted) { ui.guideStarted = true; startGuide(); }
+  if (TAB_MODE[id] !== 'sources') labTracker.once('systems_lab_mode_entered', { lab: LAB_ID, mode: TAB_MODE[id] });
+}
+
+// When the student picks a tab, bring that tab's workspace up to just under the (sticky) tab bar, whether they were
+// reading the introduction above it or were far down the previous tab.
+function bringWorkspaceIntoView(id) {
+  const first = ['t-check', 't-about'].includes(id) ? $($(id).getAttribute('aria-controls')) : document.querySelector('.o360-stage');
+  const tabs = document.querySelector('.lab-tabs');
+  const below = (parseFloat(getComputedStyle(tabs).top) || 0) + tabs.offsetHeight;   // where the bar sits once pinned
+  const delta = first.getBoundingClientRect().top - below - 8;
+  if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: reducedMotion ? 'instant' : 'smooth' });
 }
 
 function wire() {
-  document.querySelectorAll('.lab-tab').forEach((t) => t.addEventListener('click', () => selectTab(t.id)));
+  document.querySelectorAll('.lab-tab').forEach((t) => t.addEventListener('click', () => selectTab(t.id, { user: true })));
   document.querySelector('.lab-tabs').addEventListener('keydown', (e) => {
-    const tabs = [...document.querySelectorAll('.lab-tab')];
+    const tabs = [...document.querySelectorAll('.lab-tab')].filter((t) => !t.hidden);
     const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-    const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : null;
-    if (n !== null) { selectTab(tabs[n].id); tabs[n].focus(); }
+    const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
+      : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+    if (n !== null) { e.preventDefault(); selectTab(tabs[n].id, { user: true }); tabs[n].focus({ preventScroll: true }); }
   });
   $('btn-play').addEventListener('click', () => setPlaying(!sim.playing));
   $('btn-back').addEventListener('click', () => { setPlaying(false); sim.crank = norm720(sim.crank - 5); render(); });
@@ -152,34 +183,76 @@ function wire() {
   document.querySelectorAll('[data-view-mode]').forEach((b) => b.addEventListener('click', () => runActions([{ view: b.dataset.viewMode }])));
   document.querySelectorAll('[data-timing]').forEach((b) => b.addEventListener('click', () => runActions([{ timing: b.dataset.timing }])));
   document.querySelectorAll('[data-camera]').forEach((b) => b.addEventListener('click', () => view.frame(b.dataset.camera)));
-  document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.goto)));
+  document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { selectTab(b.dataset.goto, { user: true }); $(b.dataset.goto).focus({ preventScroll: true }); }));
+  $('part-select').addEventListener('change', (e) => { if (e.target.value) onSelect({ kind: e.target.value, cylinder: null }); });
+}
+
+// Part details: the draft component file (function, relationships, source) on preview builds; otherwise the
+// one-line notes from the candidate lesson.
+function partInfo(kind) {
+  const d = parts?.components?.[kind];
+  if (d) return d;
+  const text = lesson.components[kind];
+  if (!text) return null;
+  const desc = text.split(':').slice(1).join(':').trim();
+  return { name: text.split(':')[0], function: desc.charAt(0).toUpperCase() + desc.slice(1) };
 }
 
 function onSelect(part) {
-  const text = lesson.components[part.kind];
-  if (!text) return;
-  $('part-title').textContent = part.cylinder ? `${text.split(':')[0]} (cylinder ${part.cylinder})` : text.split(':')[0];
-  const desc = text.split(':').slice(1).join(':').trim();
-  $('part-desc').textContent = desc.charAt(0).toUpperCase() + desc.slice(1);
+  const info = partInfo(part.kind);
+  if (!info) return;
+  $('part-title').textContent = part.cylinder ? `${info.name} (cylinder ${part.cylinder})` : info.name;
+  $('part-desc').textContent = info.function;
+  $('part-rel').hidden = !info.relationships;
+  $('part-rel').textContent = info.relationships || '';
+  $('part-src').hidden = !info.source;
+  $('part-src').textContent = info.source ? `Source: ${info.source}` : '';
+  $('part-select').value = part.kind;
+  view.highlight?.(part);
   if (part.cylinder) { view.setFocus(part.cylinder); $('focus').value = String(part.cylinder); sim.lastPhase = null; render(); }
 }
 
-function buildGuide() {
-  const steps = lesson.guided.steps;
-  let i = 0;
-  const show = () => {
-    const s = steps[i];
-    $('g-count').textContent = `Step ${i + 1} of ${steps.length}`;
-    $('g-title').textContent = s.title;
-    $('g-body').textContent = s.body;
-    $('g-explain').textContent = s.explain;
-    $('g-prev').disabled = i === 0;
-    $('g-next').textContent = i === steps.length - 1 ? 'Go to knowledge check →' : 'Next step →';
-    runActions(s.actions);
-  };
-  $('g-prev').addEventListener('click', () => { if (i > 0) { i--; show(); } });
-  $('g-next').addEventListener('click', () => { if (i < steps.length - 1) { i++; show(); } else selectTab('t-check'); });
-  $('t-guided').addEventListener('click', show);
+// ------------------------------------------------------------------------------------------- Learn (shared guide)
+async function startGuide() {
+  const saved = await loadLesson(LAB_ID, LESSON_ID);
+  const r = resumePoint(saved, { stepCount: ui.guide.count, contentVersion: lesson.version });
+  ui.lessonState = saved && saved.content_version === lesson.version ? saved : (saved ? { completed: saved.completed } : null);
+  if (r.resumed) {
+    $('guide-resume').hidden = false;
+    $('guide-resume').textContent = `Welcome back: resuming at step ${r.stepIndex + 1} of ${ui.guide.count}.`;
+    const obj = $('guide').querySelector('.guide__objectives');
+    if (obj) obj.open = false;      // returning students already saw the objectives: lead with the step
+    labTracker.once('systems_lab_lesson_resumed', { lab: LAB_ID, lesson: LESSON_ID, step: r.stepIndex + 1 });
+  } else {
+    labTracker.once('systems_lab_lesson_started', { lab: LAB_ID, lesson: LESSON_ID });
+  }
+  ui.guideReady = true;
+  ui.guide.show(r.stepIndex);
+}
+
+function onGuideStep(i) {
+  if (!ui.guideReady) return;
+  const state = nextLessonState(ui.lessonState, { stepIndex: i, stepCount: ui.guide.count, contentVersion: lesson.version });
+  if (state.completed && !ui.lessonState?.completed) labTracker.once('systems_lab_lesson_completed', { lab: LAB_ID, lesson: LESSON_ID });
+  ui.lessonState = state;
+  saveLesson(LAB_ID, LESSON_ID, state);
+}
+
+// ------------------------------------------------------------------------------------------- Diagnose
+async function startDiagnose(lab) {
+  const file = await fetch(lab.modes.diagnose.content).then((r) => r.json());
+  const progress = await loadAllProgress();
+  const levels = () => learningLevels({ labId: LAB_ID, lessonId: LESSON_ID, scenarioIds: file.scenarios.map((s) => s.id) }, progress);
+  ui.diagnose = createDiagnose($('diagnose'), file, {
+    status: (id) => levels().scenarioStatus[id],
+    setup: async (s) => runActions(s.setup),
+    onStart: (s) => { if (!s.simulated && s.setup) runActions(s.setup); labTracker.once('systems_lab_scenario_started', { lab: LAB_ID, scenario: s.id }); },
+    onComplete: (s, r) => {
+      labTracker.always('systems_lab_scenario_completed', { lab: LAB_ID, scenario: s.id, content_version: file.version, score: r.score, total: r.total, passed: r.passed });
+      progress.attempts.unshift({ lab_id: LAB_ID, attempt_type: 'diagnostic_scenario', item_id: s.id, passed: r.passed, completed_at: new Date().toISOString() });
+      recordScenarioAttempt(LAB_ID, file.version, s.id, r);   // self-check only, never ACS evidence
+    },
+  });
 }
 
 function fillText() {
@@ -204,28 +277,85 @@ function fillText() {
   const gates = (manifest.review.open_gates || []).map((g) => { const li = document.createElement('li'); li.textContent = GATE_TEXT[g] || g; return li; });
   $('spec-pending').replaceChildren(...(pend.length ? pend.map(row) : gates));
   $('guided-heading').textContent = lesson.guided.title;
+  $('timeline-why').hidden = !callouts?.timeline;
+  $('timeline-why-text').textContent = callouts?.timeline || '';
+  $('hero-steps').textContent = `${lesson.guided.steps.length} short steps, then a ${lesson.quiz.questions.length}-question check`;
   $('quiz-heading').textContent = lesson.quiz.title;
+  const sel = $('part-select');
+  for (const kind of Object.keys(lesson.components)) sel.append(new Option(partInfo(kind).name, kind));
+}
+
+// Text-and-diagram mode when WebGL is unavailable: the transport, stroke panel, timeline and cylinder table all
+// work without 3-D, so the lesson, check and scenarios stay usable.
+function textOnlyView() {
+  let focus = 1;
+  return { update() {}, setView() {}, setTiming() {}, frame() {}, highlight() {}, dispose() {},
+    setFocus(f) { focus = f === 'all' ? 'all' : Number(f); }, get focus() { return focus; } };
+}
+
+async function engineView(lab) {
+  if (!webglAvailable()) return null;
+  try {
+    const { createEngineView } = await import('./lib/engine3d.js');
+    return createEngineView($('engine-canvas'), { manifest, cycle, onSelect, reducedMotion });
+  } catch (e) { console.warn('3-D engine unavailable', e); return null; }
 }
 
 async function boot() {
-  if (!(await requireSession())) return;
-  [manifest, lesson] = await Promise.all([fetch(`${PKG}/manifest.json`).then((r) => r.json()), fetch(LESSON_URL).then((r) => r.json())]);
+  if (!(await requireSession('systems-lab-o360-engine'))) return;
+  const registry = await loadRegistry();
+  const lab = labEntry(registry, LAB_ID);
+  const showDraft = applyModeGates(lab);
+  [manifest, lesson, parts, callouts] = await Promise.all([
+    fetch(`${PKG}/manifest.json`).then((r) => r.json()),
+    fetch(LESSON_URL).then((r) => r.json()),
+    // Draft part details follow the same gate as the other draft content.
+    (showDraft.includes('diagnose') ? fetch(COMPONENTS_URL).then((r) => r.json()).catch(() => null) : Promise.resolve(null)),
+    (currentContext().preview ? fetch(CALLOUTS_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null)),
+  ]);
   cycle = createCycle(manifest.model);
   $('lab-gate').hidden = true; $('main').hidden = false;
   fillText();
-  view = createEngineView($('engine-canvas'), { manifest, cycle, onSelect, reducedMotion });
-  buildTimeline(); wire(); buildGuide();
+  view = await engineView(lab);
+  if (!view) {
+    view = textOnlyView();
+    document.body.dataset.webgl = 'unavailable';
+    $('engine-canvas').hidden = true;
+    $('viewer-status').textContent = '3-D view unavailable in this browser. The crankshaft controls, stroke panel, timeline and cylinder table below show the same cycle.';
+    $('viewer-status').classList.add('viewer__status--fallback');
+  } else {
+    $('viewer-status').hidden = true;
+  }
+  buildTimeline(); wire();
+  ui.guide = createGuide($('guide'), lesson.guided, { runActions, objectives: lab.modes.learn.objectives, onStep: onGuideStep,
+    finishLabel: 'Go to the knowledge check' });
+  // Phones: objectives start collapsed (one tap to open) so the first step is visible under the pinned engine.
+  if (window.matchMedia('(max-width: 979px)').matches) { const obj = $('guide').querySelector('.guide__objectives'); if (obj) obj.open = false; }
+  $('guide').addEventListener('guide-done', () => { selectTab('t-check', { user: true }); $('t-check').focus({ preventScroll: true }); });
   createQuiz($('quiz'), lesson.quiz, { onResult: (r) => {
-    window.apexTrack?.('systems_lab_quiz_completed', { lab: 'o360-four-stroke', lab_version: manifest.version, score: r.score, total: r.total, passed: r.passed });
-    recordLabAttempt('o360-four-stroke', manifest.version, r);   // self-check only, never ACS evidence
+    labTracker.always('systems_lab_quiz_completed', { lab: LAB_ID, lab_version: manifest.version, score: r.score, total: r.total, passed: r.passed });
+    recordLabAttempt(LAB_ID, manifest.version, r);   // self-check only, never ACS evidence
   } });
+  if (showDraft.includes('diagnose')) startDiagnose(lab).catch((e) => { console.warn('Diagnose unavailable', e); $('t-diagnose').hidden = true; });
   setTiming('simplified');
-  runActions([{ view: 'cutaway' }, { focus: 1 }, { crank: 0 }]);
-  $('viewer-status').hidden = true;
+  runActions([{ view: 'cutaway' }, { focus: 1 }, { crank: EXPLORE_START_CRANK }]);
   setPlaying(!reducedMotion);
-  requestAnimationFrame(loop);
-  window.apexTrack?.('systems_lab_opened', { lab: 'o360-four-stroke', version: manifest.version });
-  recordLabView('o360-four-stroke');
+  ui.loop = animationLoop(frame);
+  selectTab('t-engine');
+  labTracker.once('systems_lab_opened', { lab: LAB_ID, version: manifest.version });
+  recordLabView(LAB_ID);
+  document.body.dataset.ready = 'true';
 }
 
-boot().catch((e) => { console.error(e); $('lab-gate').textContent = 'The lab could not load. Please refresh, or return to the portal.'; });
+// Test and automation hooks (read-only state + the same actions the UI uses).
+window.APEX_O360 = {
+  get ready() { return document.body.dataset.ready === 'true'; },
+  state: () => cycle.engineState(sim.crank),
+  runActions, selectTab,
+  diagnose: () => ui.diagnose,
+  renderInfo: () => view?.info ?? null,
+};
+
+window.addEventListener('pagehide', () => { ui.loop?.stop(); view?.dispose?.(); });
+
+boot().catch((e) => { console.error(e); $('lab-gate').hidden = false; $('lab-gate').textContent = 'The lab could not load. Please refresh, or return to the portal.'; });

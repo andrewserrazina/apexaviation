@@ -461,9 +461,14 @@ describe('Stage 5: marketingRecipientCap scoping matches the existing email_mark
 
 describe('Stage 5: main per-profile loop stops once the global send budget is exhausted', () => {
   it('the loop body checks __sendBudget against both caps and breaks before any per-profile work, right after the loop opens', () => {
-    const loopMarker = 'for (const profile of profiles ?? []) {'
-    const loopStart = lifecycleSource.indexOf(loopMarker)
-    expect(loopStart).toBeGreaterThan(-1)
+    // The urgent-upsell rotation (OPS01-R3) added a first
+    // `for (const profile of rotatedProfiles) {` loop ahead of this one;
+    // the main loop this test cares about is the *second* occurrence.
+    const loopMarker = 'for (const profile of rotatedProfiles) {'
+    const firstLoopStart = lifecycleSource.indexOf(loopMarker)
+    expect(firstLoopStart).toBeGreaterThan(-1)
+    const loopStart = lifecycleSource.indexOf(loopMarker, firstLoopStart + 1)
+    expect(loopStart).toBeGreaterThan(firstLoopStart)
     const nextChunk = lifecycleSource.slice(loopStart, loopStart + 1200)
     expect(nextChunk).toContain('const budget = results.__sendBudget')
     expect(nextChunk).toContain('budget.successes >= GLOBAL_SEND_SUCCESS_CAP || budget.failures >= GLOBAL_SEND_FAILURE_CAP')
@@ -477,8 +482,10 @@ describe('Stage 5: main per-profile loop stops once the global send budget is ex
   // AFTER the loop in source, i.e. still execute on every path out of
   // the loop, including an early break.
   it('post-loop maintenance (run_streak_maintenance, processRecoverySortieNotifications, refresh_mission_progress) and the final Response all still appear after the loop -- an early break still reaches them', () => {
-    const loopStart = lifecycleSource.indexOf('for (const profile of profiles ?? []) {')
-    const loopBodyStart = loopStart + 'for (const profile of profiles ?? []) {'.length
+    const firstLoopStart = lifecycleSource.indexOf('for (const profile of rotatedProfiles) {')
+    const loopStart = lifecycleSource.indexOf('for (const profile of rotatedProfiles) {', firstLoopStart + 1)
+    expect(loopStart).toBeGreaterThan(firstLoopStart)
+    const loopBodyStart = loopStart + 'for (const profile of rotatedProfiles) {'.length
     const loopEnd = findMatchingBrace(lifecycleSource, lifecycleSource.indexOf('{', loopBodyStart - 1))
     const afterLoop = lifecycleSource.slice(loopEnd)
     expect(afterLoop.indexOf("supabase.rpc('run_streak_maintenance')")).toBeGreaterThan(-1)
@@ -623,10 +630,16 @@ describe('Deterministic cap allocation', () => {
   it('abandoned-checkout recovery and Readiness Assessment follow-up run BEFORE the bulk per-profile loop, so they claim cap slots first', () => {
     const abandonedCheckoutIdx = lifecycleSource.indexOf('await processAbandonedCheckouts(supabase, results)')
     const readinessFollowupIdx = lifecycleSource.indexOf('await processReadinessAssessmentFollowup(supabase, results)')
-    const mainLoopIdx = lifecycleSource.indexOf('for (const profile of profiles ?? [])')
+    // Two `for (const profile of rotatedProfiles)` loops exist since the
+    // urgent-upsell rotation (OPS01-R3): the first is the reserved-slot
+    // urgent-upsell pass, the second is the main bulk per-profile loop
+    // this test is actually about.
+    const firstRotatedLoopIdx = lifecycleSource.indexOf('for (const profile of rotatedProfiles)')
+    const mainLoopIdx = lifecycleSource.indexOf('for (const profile of rotatedProfiles)', firstRotatedLoopIdx + 1)
     expect(abandonedCheckoutIdx).toBeGreaterThan(-1)
     expect(readinessFollowupIdx).toBeGreaterThan(-1)
-    expect(mainLoopIdx).toBeGreaterThan(-1)
+    expect(firstRotatedLoopIdx).toBeGreaterThan(-1)
+    expect(mainLoopIdx).toBeGreaterThan(firstRotatedLoopIdx)
     expect(abandonedCheckoutIdx).toBeLessThan(mainLoopIdx)
     expect(readinessFollowupIdx).toBeLessThan(mainLoopIdx)
   })

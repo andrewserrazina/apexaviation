@@ -601,6 +601,10 @@
       if (safeDest === 'systems-lab-pitot-static') {
         return 'systems-lab/pitot-static' + (utmPairs.length ? '?' + utmPairs.join('&') : '');
       }
+      // Systems Lab hub (v0.2), same standalone-page pattern.
+      if (safeDest === 'systems-lab') {
+        return 'systems-lab/' + (utmPairs.length ? '?' + utmPairs.join('&') : '');
+      }
       // Systems Lab 002 (O-360 four-stroke prototype), same standalone-page pattern.
       if (safeDest === 'systems-lab-o360-engine') {
         return 'systems-lab/o360-engine' + (utmPairs.length ? '?' + utmPairs.join('&') : '');
