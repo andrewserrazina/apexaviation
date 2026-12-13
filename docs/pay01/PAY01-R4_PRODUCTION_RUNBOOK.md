@@ -59,35 +59,79 @@ modifies or deletes an existing row. The realistic failure mode isn't data loss 
 migration itself — it's wanting to undo the *rollout* (see §4) if something downstream
 turns out wrong, which doesn't need a point-in-time restore at all.
 
-## 2. Production migration sequence
+## 2. Production migration sequence — tracked procedure (corrected per Final Predeployment Review)
 
-Apply in the Supabase SQL editor, **in this exact order, one file at a time**, confirming
-each succeeds before starting the next (every file is already written to assume this
-exact sequence — each one's own header says "after vNNN"):
+**This section previously proposed SQL-Editor execution. That is corrected here.**
+DB01's migration-integrity audit (`docs/database-integrity/DB01_REMEDIATION_PLAN.md`,
+branch `claude/db01-migration-integrity-audit`) found that ~68 of 88 production
+migrations were applied via direct SQL execution and committed afterward only as loose
+`supabase-portal-schema-vNNN*.sql` files — never through the Supabase CLI's
+`supabase/migrations/` convention that the GitHub integration's "Supabase Preview" CI
+check reads. Its Step 4 recommendation is that **every future migration be applied
+through a path that writes a real, CLI-visible tracked row to
+`supabase_migrations.schema_migrations`, and committed to the repo as a properly named
+`supabase/migrations/<version>_<name>.sql` file using that row's actual version.**
+SQL-Editor paste and this session's own `execute_sql` tool do neither — they run the SQL
+but leave no tracked row at all, exactly how ~68 of today's migrations became untracked
+in the first place. `apply_migration` is the mechanism that actually satisfies Step 4:
+it applies the migration **and** writes the tracked row, atomically, with an
+auto-assigned timestamp version (not a guessed one).
+
+**This is documentation only. No `apply_migration` call against production is authorized
+by this document; the owner separately authorizes execution per the directive.**
+This does **not** touch the pre-existing ~68-migration backlog — no `migration repair`,
+no retroactive tracking of anything before v176. That remains DB01's Step 3, explicitly
+deferred pending separate owner authorization, and explicitly out of scope here
+("do not attempt an incidental DB01 repair").
+
+**For each of the 10 files, in this exact order** (each file's own header already assumes
+this sequence — "after vNNN"):
 
 ```
-supabase-portal-schema-v176-flight-dispatch.sql
-supabase-portal-schema-v177-ground-instruction-sessions.sql
-supabase-portal-schema-v178-invoice-lifecycle.sql
-supabase-portal-schema-v179-billing-customers.sql
-supabase-portal-schema-v180-payment-collection.sql
-supabase-portal-schema-v181-instructor-comp-maintenance.sql
-supabase-portal-schema-v182-pay01-webhook-isolation.sql
-supabase-portal-schema-v183-invoice-pdf-snapshots.sql
-supabase-portal-schema-v184-billing-rates-tax-rules.sql
-supabase-portal-schema-v185-external-payments.sql
+v176_flight_dispatch                  ← supabase-portal-schema-v176-flight-dispatch.sql
+v177_ground_instruction_sessions      ← supabase-portal-schema-v177-ground-instruction-sessions.sql
+v178_invoice_lifecycle                ← supabase-portal-schema-v178-invoice-lifecycle.sql
+v179_billing_customers                ← supabase-portal-schema-v179-billing-customers.sql
+v180_payment_collection                ← supabase-portal-schema-v180-payment-collection.sql
+v181_instructor_comp_maintenance      ← supabase-portal-schema-v181-instructor-comp-maintenance.sql
+v182_pay01_webhook_isolation          ← supabase-portal-schema-v182-pay01-webhook-isolation.sql
+v183_invoice_pdf_snapshots            ← supabase-portal-schema-v183-invoice-pdf-snapshots.sql
+v184_billing_rates_tax_rules          ← supabase-portal-schema-v184-billing-rates-tax-rules.sql
+v185_external_payments                ← supabase-portal-schema-v185-external-payments.sql
 ```
 
-After each file, a quick sanity check (not exhaustive — the real verification is §5):
-`select count(*) from information_schema.tables where table_schema='public' and
-table_name = '<the table that file just created>';` should return 1.
+For each one, in order, run all four steps before moving to the next file:
 
-**After all 10 apply cleanly**, run `get_advisors` (security + performance) against the
-project and review before moving to §3 — this session's own security review (#10) already
-covers the RLS/authorization surface exhaustively against the isolated environment; the
-advisor pass is a second, independent, production-specific check (e.g. missing indexes on
-the new tables' FK columns, which `get_advisors` catches and this review didn't
-specifically audit for).
+1. **Apply**: call `apply_migration(project_id="wqzfhcjsfzwrimvsudxy", name="<the vNNN_name
+   above>", query=<the exact, full, unmodified content of that file>)`. All 10 files are
+   well under the ~1MB limit (largest is 27KB, `v176`). This both runs the DDL and writes
+   the tracked row — there is no separate "tracking" step.
+2. **Verify the tracked row, using its real values, not assumed ones**:
+   ```sql
+   select version, name from supabase_migrations.schema_migrations order by version desc limit 1;
+   ```
+   Confirm `name` matches what was just applied, and record the exact `version` returned
+   (an auto-assigned timestamp, e.g. `20261213183045`) — this is the value the repo-side
+   file in step 4 must use, not a guess.
+3. **Quick sanity check** (not exhaustive — the real verification is §5):
+   `select count(*) from information_schema.tables where table_schema='public' and
+   table_name = '<the table that file just created>';` should return 1.
+4. **Commit the matching tracked file to the repo**, same content, named with the real
+   version from step 2: `supabase/migrations/<version>_<name>.sql` (e.g.
+   `supabase/migrations/20261213183045_v176_flight_dispatch.sql`) — this is the exact
+   naming convention this repo's own already-tracked migrations use (confirmed against
+   `supabase/migrations/20261111_private_pilot_syllabus_structure.sql` and siblings on the
+   `claude/db01-migration-integrity-audit` branch). This step is what makes the migration
+   visible to the GitHub integration's "Supabase Preview" check going forward, closing
+   DB01's Group-1 untracked-migration pattern for v176–v185 specifically (not retroactively
+   for anything earlier — see above).
+
+Only after all 10 files have gone through all 4 steps: **run `get_advisors`** (security +
+performance) against the project and review before moving to §3 — this session's own
+security review (#10) already covers the RLS/authorization surface exhaustively against
+the isolated environment; the advisor pass is a second, independent, production-specific
+check (e.g. missing indexes on the new tables' FK columns, which `get_advisors` catches
+and this review didn't specifically audit for).
 
 ## 3. Edge Function deployment
 
