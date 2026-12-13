@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { courses, estimate } from '../site/training-cost.mjs';
+import { courses, estimate, preset, budget, experienceGaps, illustrations } from '../site/training-cost.mjs';
 
 test('lesson budgets in cents, including ground briefings', () => {
   assert.equal(estimate(courses.private).total, 1762500);
@@ -21,7 +21,6 @@ test('invalid hours never generate a quote', () => {
   }
 });
 
-import { preset, budget, experienceGaps, illustrations } from '../site/training-cost.mjs';
 
 test('private illustration explicitly assigns the extra ten hours to dual', () => {
   const plan = preset('private', 'faa');

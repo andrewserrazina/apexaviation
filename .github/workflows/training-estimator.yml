@@ -12,21 +12,25 @@ permissions:
 
 jobs:
   estimator:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: node --test test/training-cost.test.mjs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: |
-          python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+      - run: python -m pip install playwright==1.56.0
+      - run: google-chrome --version
       - run: |
           python -m http.server 3012 --bind 127.0.0.1 --directory site &
           trap 'kill "$!"' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:3012/pricing.html -o /dev/null
-          python test/training_estimator_browser.py
+          if ! python test/training_estimator_browser.py 2>browser.log; then
+            cat browser.log
+            grep -E 'ERROR:|FAIL:|Error:' browser.log | sed 's/^/::error::/'
+            exit 1
+          fi
+          cat browser.log

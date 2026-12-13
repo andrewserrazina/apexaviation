@@ -148,6 +148,9 @@ function review(id, result) {
         missing(gaps.solo, plan.rentalOnly, 'solo if all aircraft-only time is solo');
       } else {
         missing(gaps.specialty, plan.specialHours, 'specialty training');
+        missing(gaps.pic, flight, 'minimum PIC shortfall');
+        missing(gaps.xc, flight, 'minimum cross-country PIC shortfall');
+        missing(gaps.instrument, plan.dual, 'minimum instrument training shortfall');
         notes.push('Confirm PIC, cross-country and instrument credit within planned flights.');
       }
     }
@@ -171,7 +174,7 @@ function update() {
     summary.textContent = invalid.length ? invalid.map(input =>
       `${input.labels[0].textContent} requires 0–${input.max} with up to two decimal places.`).join(' ') :
       'Check overlapping hours. Logged subsets must fit their totals, specialty hours must fit dual, and planned credits must fit flight hours.';
-    live.textContent = summary.textContent;
+    live.textContent = invalid.length > 1 ? 'Check the highlighted inputs.' : summary.textContent;
     return;
   }
   const { apex, external, contingency, total, weeks, average } = result;
@@ -196,9 +199,11 @@ function update() {
     ${row('Estimated investment · priced items', money(total))}
     <p>${timeline}</p>
     ${scenario.value === 'faa' ? `<p>${illustrations[program.value].note} Flight only. Ground costs excluded.</p>` : ''}
+    ${scenario.value === 'personal' ? `<p>Prior experience · ${Object.entries(plan.prior).map(([key, value]) =>
+      requirements[program.value][key][0] + ' ' + value + ' h').join(' · ')}</p>` : ''}
     <h3>Unpriced items and experience review</h3>
     <ul>${review(program.value, result)}</ul>
-    <p>Applicable taxes may affect actual costs. This estimate cannot establish checkride eligibility. Review your logbook and plan with an instructor.</p>`;
+    <p>Confirm briefing charges and aircraft rates with Apex. Applicable taxes may affect actual costs. This estimate cannot establish checkride eligibility. Review your logbook and plan with an instructor.</p>`;
   live.textContent = 'Estimated investment for priced items ' + money(total);
 }
 
@@ -210,7 +215,7 @@ controls.addEventListener('input', event => {
   const value = number.valueAsNumber;
   number.setAttribute('aria-invalid', String(!number.validity.valid));
   if (number.validity.valid) {
-    slider.max = Math.max(Number(slider.dataset.limit), value);
+    if (event.target === number) slider.max = Math.max(Number(slider.dataset.limit), value);
     slider.value = value;
   }
   const key = number.name;

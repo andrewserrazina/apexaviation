@@ -25,9 +25,7 @@ export const courses = {
 };
 
 export function estimate({ dual, rentalOnly, ground }) {
-  if (![dual, rentalOnly, ground].every(hours =>
-    Number.isFinite(hours) && hours >= 0 && hours <= 1000 &&
-    Number(hours.toFixed(2)) === hours)) return null;
+  if (![dual, rentalOnly, ground].every(value => valid(value, 1000))) return null;
 
   const aircraft = Math.round((dual + rentalOnly) * rental * 100);
   const flightInstruction = Math.round(dual * instruction * 100);
@@ -100,7 +98,7 @@ const rounded = value => Number(value.toFixed(2));
 
 export function experienceGaps(program, prior) {
   const rules = requirements[program];
-  if (!Object.keys(rules).every(key => valid(prior[key], 50000))) return null;
+  if (!rules || !prior || !Object.keys(rules).every(key => valid(prior[key], 50000))) return null;
   if (program === 'private' && rounded(prior.priorDual + prior.solo) > prior.total) return null;
   if (program === 'instrument' && prior.cfii > prior.instrument) return null;
   if (program === 'commercial' && (prior.xc > prior.pic ||
@@ -112,7 +110,7 @@ export function experienceGaps(program, prior) {
 export function budget(program, plan) {
   const { dual, rentalOnly, specialHours, expenses, reserve, weekly, plannedInstrument, plannedXC } = plan;
   const gaps = experienceGaps(program, plan.prior);
-  if (!valid(dual, 1000) || !valid(rentalOnly, 1000)) return null;
+  if (!expenses || !valid(dual, 1000) || !valid(rentalOnly, 1000)) return null;
   const hours = rounded(dual + rentalOnly);
   if (!gaps || !valid(specialHours, dual) ||
       (program !== 'commercial' && specialHours !== 0) ||

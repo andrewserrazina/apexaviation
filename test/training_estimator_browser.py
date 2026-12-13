@@ -18,7 +18,7 @@ class Estimator(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch(executable_path=shutil.which("chromium"))
+        cls.browser = cls.pw.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
 
     @classmethod
     def tearDownClass(cls):
