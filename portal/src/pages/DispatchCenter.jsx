@@ -156,13 +156,19 @@ export default function DispatchCenter() {
   const lessonsWithoutDispatch = todaysLessons.filter(l => !activeDispatches.some(d => d.lesson_id === l.id) && !recentReturns.some(d => d.lesson_id === l.id))
 
   function openDispatchModal(prefill = {}) {
+    // A pre-selected aircraft (e.g. dispatching straight from a
+    // reservation row) must prefill its current readings too, exactly
+    // like picking it from the dropdown does via dispatchAircraftSelected
+    // -- otherwise Starting Hobbs/Tach are required-but-empty and the
+    // form silently can't be submitted at all.
+    const ac = prefill.aircraft_id ? aircraftList.find(a => a.id === prefill.aircraft_id) : null
     setDispatchModal({
       aircraft_id: prefill.aircraft_id ?? '',
       student_id: prefill.student_id ?? '',
       instructor_id: prefill.instructor_id ?? '',
       activity_type: 'dual_instruction',
-      starting_hobbs: '',
-      starting_tach: '',
+      starting_hobbs: ac?.current_hobbs != null ? String(ac.current_hobbs) : '',
+      starting_tach: ac?.current_tach != null ? String(ac.current_tach) : '',
       fuel_at_dispatch_gal: '',
       discrepancy_explanation: '',
       lesson_id: prefill.lesson_id ?? '',
