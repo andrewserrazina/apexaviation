@@ -18,10 +18,12 @@ record of it having happened.
   with anything already in production (`information_schema.tables`/`routines`, empty
   result set). `aircraft.current_tach`, which `v176` assumes already exists rather than
   adding, does exist in production — confirmed, not assumed.
-- Full regression suite: **1956/1956 tests passing**, 76 files, zero regressions. Lint
-  clean (only pre-existing, unrelated warnings elsewhere in the repo). Build clean.
-- Full suite (1956 tests) + lint + build is also the acceptance gate for every commit
-  already on this branch — this preflight only confirms nothing drifted since.
+- Full regression suite: **1959/1959 tests passing**, 77 files, zero regressions (as of
+  commit `2d756d9`, which added the `create-checkout-session` financial-isolation fix
+  and its 3 dedicated tests during this Final Predeployment Review — see §3). Lint clean
+  (only pre-existing, unrelated warnings elsewhere in the repo). Build clean.
+- Full suite + lint + build is also the acceptance gate for every commit already on this
+  branch — this preflight only confirms nothing drifted since.
 
 ## 1. Recovery-point requirements (owner action — this session has no dashboard/Management-API access to verify or change it)
 
@@ -89,19 +91,43 @@ specifically audit for).
 
 ## 3. Edge Function deployment
 
-**Deploy only these two, for this operational-deployment scope:**
+**Deploy these three, for this operational-deployment scope:**
 
 ```
 finalize-invoice
 get-invoice-pdf
+create-checkout-session   (redeploy — fix, not new)
 ```
 
-Both have **zero Stripe dependency** — confirmed by reading both files' full source (no
-`Stripe` import, no `STRIPE_SECRET_KEY` reference) and by running the real, unmodified
-function files directly against the real isolated environment with no Stripe
-configuration present at all (§PAY01-R4 #7 verification, this session). Their only env
-vars (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) are auto-provided by the platform —
-**no owner secret-configuration step is needed for these two.**
+`finalize-invoice` and `get-invoice-pdf` have **zero Stripe dependency** — confirmed by
+reading both files' full source (no `Stripe` import, no `STRIPE_SECRET_KEY` reference) and
+by running the real, unmodified function files directly against the real isolated
+environment with no Stripe configuration present at all (§PAY01-R4 #7 verification, this
+session). Their only env vars (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) are
+auto-provided by the platform — **no owner secret-configuration step is needed for
+these two.**
+
+**`create-checkout-session` must also be redeployed, and this is not optional.** This
+Final Predeployment Review found that its `pay-invoice` purpose looked up any row in the
+shared `invoices` table by id with no check on `invoice_status` (the PAY01-lifecycle
+column `v178` adds — `null` for every legacy invoice, non-null for every PAY01 invoice).
+Production is currently running the **unpatched** version (`75`) of this function. That
+version is harmless *today* only because `invoice_status` doesn't exist in production
+yet (§0) — the moment `v178` lands (§2), a real PAY01 invoice becomes a row this legacy,
+live-Stripe endpoint can find, and until the fix is deployed, a student could call it
+with their own finalized PAY01 invoice's id and get a real Stripe Checkout Session
+created for it — collecting real money completely outside `PAY01_PAYMENTS_ENABLED` and
+the isolated `pay01-stripe-webhook`. The fix (commit `2d756d9`, branch
+`claude/pay01-ops-invoicing-payments`) adds the `invoice_status` check before the
+ownership/balance checks; it is unit-tested (`test/legacyCheckoutPay01Isolation.test.js`,
+`test/payInvoiceDuplicatePaymentGuard.test.js`, 10/10 passing, full suite 1959/1959) and
+live-verified against the isolated environment with a real finalized PAY01 invoice
+(`404 {"error":"This invoice cannot be paid through this endpoint"}`). **Sequencing
+implication for §7 (deployment order): this deploy must happen no later than §2's
+migrations** — ideally in the same step or immediately before — so a live PAY01 invoice
+is never exposed to the unpatched version, even briefly. This is a pure bug fix to an
+existing, already-live function; it carries the same risk profile as any other hotfix to
+a function already serving legacy Apex Advantage traffic, not new attack surface.
 
 **Do NOT deploy** `create-setup-intent`, `create-payment-intent`, or
 `pay01-stripe-webhook` as part of this operational deployment. Nothing in the approved
@@ -114,10 +140,12 @@ belong with #121 when that resumes, not with this rollout.
 ```bash
 supabase functions deploy finalize-invoice --project-ref wqzfhcjsfzwrimvsudxy
 supabase functions deploy get-invoice-pdf --project-ref wqzfhcjsfzwrimvsudxy
+supabase functions deploy create-checkout-session --project-ref wqzfhcjsfzwrimvsudxy
 ```
 
-No Edge Function secrets need to be set for either (see above) — this is deliberately a
-zero-secret-configuration deploy.
+No new Edge Function secrets need to be set for any of these three — `create-checkout-session`
+keeps its existing `STRIPE_SECRET_KEY` configuration unchanged; this is a code fix, not a
+configuration change.
 
 ## 4. Confirming live payment collection stays disabled
 
@@ -161,10 +189,21 @@ Nothing in §2/§3 enables payment collection. Specifically:
    `create-payment-intent` return `404` (not deployed) when hit directly — not `503`,
    `404`, proving they're genuinely absent, not just gated.
 6. **Existing Apex Advantage billing is unaffected**: load the existing Billing page as a
-   student with real Apex Advantage history and confirm it renders unchanged; confirm
-   `stripe-webhook` and `create-checkout-session` (the legacy functions) are still at
-   their pre-rollout versions (`71` and `75` respectively, confirmed via
-   `list_edge_functions` this session) — this rollout deploys zero new versions of either.
+   student with real Apex Advantage history, pay a real legacy (non-PAY01) invoice/item
+   through the normal Checkout flow, and confirm it completes exactly as before. Confirm
+   `stripe-webhook` stays at its pre-rollout version (`71`, confirmed via
+   `list_edge_functions` this session) — this rollout deploys zero new version of it.
+   `create-checkout-session` **is** redeployed by this rollout (§3, version `76`) — the
+   check here is that legacy Checkout behavior for a real legacy invoice is unchanged,
+   not that the function's version number stayed the same.
+7. **The legacy-isolation fix actually took effect**: as a real student with a real,
+   finalized PAY01 invoice (exists only once §2's migrations have run and at least one
+   invoice has been finalized through the approved Invoicing UI), call
+   `create-checkout-session` with `{"purpose":"pay-invoice","invoice_id":"<that invoice's id>"}`
+   and confirm it returns `404 {"error":"This invoice cannot be paid through this endpoint"}`
+   — not a real Checkout Session URL. This is the one live-production check that cannot be
+   substituted by anything already run in the isolated environment, since it depends on a
+   real `invoice_status` value only production's own schema can produce post-migration.
 
 ## 6. Rollback procedure
 
@@ -184,7 +223,13 @@ scheduling pages this never touched keep working throughout.
 finalize-invoice get-invoice-pdf --project-ref wqzfhcjsfzwrimvsudxy` (or redeploy the
 prior version if one existed, but there isn't one — these are new). This alone makes
 invoice finalization/PDF retrieval fail closed (clear errors to any caller) without
-touching data.
+touching data. **`create-checkout-session` is different: never delete it** — it is
+load-bearing for existing, legacy Apex Advantage payment collection, which must keep
+working through any PAY01 rollback. If a rollback is needed, its `invoice_status` check
+(the PAY01-isolation fix, §3) should stay in place regardless — it is a pure safety
+check with no legitimate caller relying on its absence, and removing it would only
+reopen the exact gap this review closed. There is no scenario in this rollout where
+reverting `create-checkout-session` to version `75` is the right move.
 
 **Tier 3 — Schema rollback (only if genuinely necessary, more invasive):** each
 migration's objects can be dropped in **reverse** order (v185 down to v176), since each
