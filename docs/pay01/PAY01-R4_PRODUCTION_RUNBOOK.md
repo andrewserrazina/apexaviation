@@ -1,0 +1,242 @@
+# PAY01-R4 — Production Migration, Deployment, Rollback and Smoke-Test Runbook
+
+Status: **Preparation only. Nothing in this document has been executed against production.**
+PR #381 stays in draft; no merge, no production migration, no production Edge Function
+deploy, no payment activation, no Stripe configuration change has happened or is
+authorized by this document alone. Every step below requires the owner to actually run
+it (or explicitly direct it to be run) — this is the runbook for that moment, not a
+record of it having happened.
+
+## 0. Preflight (already verified, this pass)
+
+- Branch `claude/pay01-ops-invoicing-payments` is 0 commits behind `main`
+  (merge-base = `main`'s current HEAD `a3670a6`), `mergeable: true`, all CI checks green
+  at HEAD `8c89dfee667d2c6019bbc97bf1ab6c65df297231`.
+- Production's real migration history (`supabase_migrations.schema_migrations`, read-only
+  query against project `wqzfhcjsfzwrimvsudxy`) ends at `v175_private_instruction_admin_booking`
+  (2026-12-12). No `v176`–`v185` entry exists. Zero PAY01 table or function names collide
+  with anything already in production (`information_schema.tables`/`routines`, empty
+  result set). `aircraft.current_tach`, which `v176` assumes already exists rather than
+  adding, does exist in production — confirmed, not assumed.
+- Full regression suite: **1956/1956 tests passing**, 76 files, zero regressions. Lint
+  clean (only pre-existing, unrelated warnings elsewhere in the repo). Build clean.
+- Full suite (1956 tests) + lint + build is also the acceptance gate for every commit
+  already on this branch — this preflight only confirms nothing drifted since.
+
+## 1. Recovery-point requirements (owner action — this session has no dashboard/Management-API access to verify or change it)
+
+Supabase's own backup model: Pro/Team/Enterprise plan projects get automatic daily
+backups; Point-in-Time Recovery (PITR) is a paid add-on giving down-to-the-second
+recovery (worst case ~2 minutes behind, billed hourly: 7-day retention ≈ $100/mo,
+14-day ≈ $200/mo, 28-day ≈ $400/mo). This session has no tool that reads or changes
+backup/PITR configuration — that is Dashboard (**Database → Backups**) or Management API
+(`GET /v1/projects/{ref}/database/backups`) territory, both of which require the owner's
+own access token.
+
+**Before running §2 below, the owner should:**
+1. Confirm in the Dashboard that a recent daily backup (or, if PITR is enabled, a
+   recovery point) exists from **before** the migration run — i.e., don't run the
+   migrations immediately after a plan downgrade or a backup-window gap.
+2. If the deployment window matters enough that losing up to a day of unrelated data
+   (any table, not just PAY01's) would be unacceptable, consider enabling PITR for the
+   duration of the rollout — a cost/owner decision, not something this session can or
+   should enable unilaterally.
+3. Know the exact PITR restore command in advance, in case it's ever needed (for
+   reference only, never to be run without the owner's explicit go-ahead in the moment):
+   ```bash
+   curl -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/backups/restore-pitr" \
+     -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+     -d '{"recovery_time_target_unix": "<unix timestamp just before the migration run>"}'
+   ```
+
+**Why the actual risk here is low, without that being a reason to skip the above:** every
+one of v176–v185's `ALTER TABLE` statements is `ADD COLUMN IF NOT EXISTS` (additive,
+nullable or defaulted, never a type change or a drop) and every `CREATE TABLE`/`CREATE
+FUNCTION` is for a name that doesn't exist yet (§0). Nothing in this migration set
+modifies or deletes an existing row. The realistic failure mode isn't data loss from the
+migration itself — it's wanting to undo the *rollout* (see §4) if something downstream
+turns out wrong, which doesn't need a point-in-time restore at all.
+
+## 2. Production migration sequence
+
+Apply in the Supabase SQL editor, **in this exact order, one file at a time**, confirming
+each succeeds before starting the next (every file is already written to assume this
+exact sequence — each one's own header says "after vNNN"):
+
+```
+supabase-portal-schema-v176-flight-dispatch.sql
+supabase-portal-schema-v177-ground-instruction-sessions.sql
+supabase-portal-schema-v178-invoice-lifecycle.sql
+supabase-portal-schema-v179-billing-customers.sql
+supabase-portal-schema-v180-payment-collection.sql
+supabase-portal-schema-v181-instructor-comp-maintenance.sql
+supabase-portal-schema-v182-pay01-webhook-isolation.sql
+supabase-portal-schema-v183-invoice-pdf-snapshots.sql
+supabase-portal-schema-v184-billing-rates-tax-rules.sql
+supabase-portal-schema-v185-external-payments.sql
+```
+
+After each file, a quick sanity check (not exhaustive — the real verification is §5):
+`select count(*) from information_schema.tables where table_schema='public' and
+table_name = '<the table that file just created>';` should return 1.
+
+**After all 10 apply cleanly**, run `get_advisors` (security + performance) against the
+project and review before moving to §3 — this session's own security review (#10) already
+covers the RLS/authorization surface exhaustively against the isolated environment; the
+advisor pass is a second, independent, production-specific check (e.g. missing indexes on
+the new tables' FK columns, which `get_advisors` catches and this review didn't
+specifically audit for).
+
+## 3. Edge Function deployment
+
+**Deploy only these two, for this operational-deployment scope:**
+
+```
+finalize-invoice
+get-invoice-pdf
+```
+
+Both have **zero Stripe dependency** — confirmed by reading both files' full source (no
+`Stripe` import, no `STRIPE_SECRET_KEY` reference) and by running the real, unmodified
+function files directly against the real isolated environment with no Stripe
+configuration present at all (§PAY01-R4 #7 verification, this session). Their only env
+vars (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) are auto-provided by the platform —
+**no owner secret-configuration step is needed for these two.**
+
+**Do NOT deploy** `create-setup-intent`, `create-payment-intent`, or
+`pay01-stripe-webhook` as part of this operational deployment. Nothing in the approved
+UI surface (Dispatch Center, Invoicing, Payroll, Financial Dashboard) calls any of them —
+#121 (the student payment-method UI that would call the first two) is explicitly deferred,
+and the webhook has no Stripe endpoint configured to send it anything yet regardless.
+Deploying them now would add dormant attack surface for no operational benefit; they
+belong with #121 when that resumes, not with this rollout.
+
+```bash
+supabase functions deploy finalize-invoice --project-ref wqzfhcjsfzwrimvsudxy
+supabase functions deploy get-invoice-pdf --project-ref wqzfhcjsfzwrimvsudxy
+```
+
+No Edge Function secrets need to be set for either (see above) — this is deliberately a
+zero-secret-configuration deploy.
+
+## 4. Confirming live payment collection stays disabled
+
+Nothing in §2/§3 enables payment collection. Specifically:
+
+- `create-setup-intent`/`create-payment-intent` are **not deployed** (§3) — they
+  physically do not exist as callable endpoints after this rollout.
+- Even if they were deployed later (e.g. alongside #121), both refuse with `503` unless
+  the `PAY01_PAYMENTS_ENABLED` Edge Function secret is the exact string `'true'` — a
+  secret no Supabase project has set by default, checked first in both files before any
+  other logic runs (confirmed by reading both files in full).
+- `pay01-stripe-webhook` (not deployed in this rollout either) never calls any
+  charge/confirm/capture Stripe API method — grepped its full source for
+  `stripe.(paymentIntents|setupIntents|charges|customers).(create|confirm|capture)`:
+  zero matches. It is a passive recorder of already-signed Stripe events, not an
+  initiator, by construction.
+- No Stripe API key of any kind (test or live) is referenced anywhere in this operational
+  deployment's scope.
+
+## 5. Post-deployment smoke tests (run these, in order, immediately after §2+§3; each
+## should take under two minutes)
+
+1. **Migrations applied cleanly**: `select count(*) from public.flight_dispatches;
+   select count(*) from public.invoices where invoice_status is not null; select count(*)
+   from public.tax_rules;` — all should return `0` (new tables, no data yet) without error.
+2. **RLS is live, not just present**: as a non-admin authenticated user (any real student
+   or instructor account), `select * from flight_dispatches limit 1;` via the REST API
+   should return an empty array, not an error and not someone else's row.
+3. **A real admin can load Dispatch Center, Invoicing, Payroll, and the Financial
+   Dashboard** without a console error — the four pages this document records owner
+   approval for (§13 of the PAY01-R4 directive). This is the actual UI smoke test; nothing
+   above substitutes for actually opening each page as a real admin.
+4. **`finalize-invoice`/`get-invoice-pdf` respond**: `curl -i -X OPTIONS
+   https://wqzfhcjsfzwrimvsudxy.supabase.co/functions/v1/finalize-invoice` should return
+   `200 ok` (the CORS preflight path, safe to call with no real data) — confirms the
+   function actually booted in the real hosted Edge Runtime (which has genuine,
+   untampered internet access, unlike this session's sandbox — see
+   `PAY01-R2_ISOLATED_ENV_ACCEPTANCE_TEST.md` and the diagnosis in task #7 of this
+   release for why that distinction matters here specifically).
+5. **Payment collection is still refused**: confirm `create-setup-intent` and
+   `create-payment-intent` return `404` (not deployed) when hit directly — not `503`,
+   `404`, proving they're genuinely absent, not just gated.
+6. **Existing Apex Advantage billing is unaffected**: load the existing Billing page as a
+   student with real Apex Advantage history and confirm it renders unchanged; confirm
+   `stripe-webhook` and `create-checkout-session` (the legacy functions) are still at
+   their pre-rollout versions (`71` and `75` respectively, confirmed via
+   `list_edge_functions` this session) — this rollout deploys zero new versions of either.
+
+## 6. Rollback procedure
+
+Every migration in v176–v185 is additive (new tables, new columns, new functions) and
+nothing in the approved UI surface is reachable by any role until an admin actually uses
+it — so the lowest-risk rollback, if something is wrong post-deploy, is almost always
+**"stop using it," not "undo the schema":**
+
+**Tier 1 — UI-level rollback (preferred, no data risk, instant):** revert the four
+route/nav entries (`/dispatch-center`, `/invoicing`, `/payroll`'s PAY01 section,
+`/financial-dashboard`) to hidden/unreachable, or redeploy the portal frontend from the
+commit before this rollout. The database schema and Edge Functions can stay in place
+inert — nothing calls them if the UI doesn't link to them, and the legacy Billing/
+scheduling pages this never touched keep working throughout.
+
+**Tier 2 — Edge Function rollback (fast, reversible):** `supabase functions delete
+finalize-invoice get-invoice-pdf --project-ref wqzfhcjsfzwrimvsudxy` (or redeploy the
+prior version if one existed, but there isn't one — these are new). This alone makes
+invoice finalization/PDF retrieval fail closed (clear errors to any caller) without
+touching data.
+
+**Tier 3 — Schema rollback (only if genuinely necessary, more invasive):** each
+migration's objects can be dropped in **reverse** order (v185 down to v176), since each
+only depends on what came before it:
+```sql
+-- v185
+drop function if exists public.record_external_invoice_payment(uuid, integer, text, text, text);
+-- v184
+drop function if exists public.set_billing_rate(text, uuid, integer, timestamptz);
+drop table if exists public.tax_rules;
+drop table if exists public.billing_rates;
+-- v183
+drop table if exists public.invoice_pdf_snapshots;
+-- v182
+drop table if exists public.pay01_webhook_events;
+-- v181
+drop function if exists public.record_maintenance_event(uuid, text, numeric, numeric, numeric, text);
+drop table if exists public.maintenance_events;
+drop function if exists public.record_instructor_payout(uuid[], text);
+drop function if exists public.record_instructor_compensation(...); -- match actual signature at rollback time
+drop table if exists public.instructor_compensation_entries;
+-- v180
+drop function if exists public.record_invoice_payment_failure(uuid, text, integer, text);
+drop function if exists public.record_invoice_payment(uuid, text, integer, integer);
+drop table if exists public.payments;
+-- v179
+drop function if exists public.detach_payment_method(uuid);
+drop table if exists public.payment_methods;
+drop table if exists public.billing_customers;
+-- v178
+drop function if exists public.void_invoice(uuid, text);
+drop function if exists public.finalize_invoice(uuid);
+drop function if exists public.create_draft_invoice(uuid, jsonb, text, uuid, uuid);
+alter table public.invoices drop column if exists invoice_status, drop column if exists finalized_at, drop column if exists finalized_by, drop column if exists voided_at, drop column if exists voided_by, drop column if exists void_reason, drop column if exists source_flight_dispatch_id, drop column if exists source_ground_instruction_id, drop column if exists invoice_number;
+drop sequence if exists public.invoice_number_seq;
+-- v177
+drop function if exists public.void_ground_instruction_session(uuid, text);
+drop function if exists public.record_ground_instruction_session(...); -- match actual signature
+drop table if exists public.ground_instruction_sessions;
+-- v176
+drop function if exists public.void_flight_dispatch(uuid, text);
+drop function if exists public.record_meter_replacement(uuid, numeric, numeric, text);
+drop table if exists public.aircraft_meter_replacements;
+drop function if exists public.return_flight_dispatch(...); -- match actual signature
+drop function if exists public.create_flight_dispatch(...); -- match actual signature
+drop table if exists public.billing_outbox;
+drop table if exists public.flight_dispatches;
+alter table public.aircraft drop column if exists current_hobbs, drop column if exists rental_rate_cents, drop column if exists lease_rate_cents, drop column if exists customer_billing_basis, drop column if exists lessor_billing_basis, drop column if exists grounded_until, drop column if exists grounded_reason;
+```
+Exact function signatures should be pulled live from `information_schema.routines` at
+rollback time rather than copied from this document verbatim, since a signature typo in
+a `DROP FUNCTION` fails closed (safe) but wastes a step. **This tier should only be used
+if Tier 1/2 genuinely aren't sufficient** — once any real operational data exists in these
+tables (a real dispatch, a real finalized invoice), a schema-level rollback destroys it;
+Tier 1/2 never do.
