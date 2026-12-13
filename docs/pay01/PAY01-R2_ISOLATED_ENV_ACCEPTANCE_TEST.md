@@ -81,3 +81,13 @@ Early in this test, logging in and landing on `/portal-select` resulted in a rea
 **Not established here, and still open:** the Edge-Function-dependent PDF generation/retrieval path (blocked by this session's sandboxing, not by the code); the full Stripe test-mode payment-collection flow (PAY01-R2 §121, next); and whether §7's profile-loading race is a real production concern.
 
 **Zero cost, zero production impact:** no Supabase branch was created, no production migration was applied, no production Edge Function was touched, and this entire environment ceases to exist when the session ends.
+
+## 9. Addendum: Instructor Compensation UI (PAY01-R2 §7), verified the same way
+
+After a worker restart killed the backgrounded `dockerd` process, Docker's own restart policy brought every container (including Postgres) back up automatically once `dockerd` was restarted, and the named volume holding all of the above data (profiles, aircraft, dispatches, the finalized invoice, billing rates) survived intact — confirmed by direct query before resuming. The new "PAY01 Operational Compensation" section added to `Payroll.jsx` was verified against that same live data, through the real UI:
+
+- Loaded `/payroll` as the real admin: the existing legacy table (unaffected, still $0.00 — no legacy `logbook_entries`/`scheduled_ground_classes` exist in this synthetic dataset) renders above a new, clearly-separated "PAY01 Operational Compensation" table showing the contracted instructor's real current rates ($60/hr flight, $40/hr ground, $25/hr compensation) and the real $32.50 accrued balance from §4's dispatch, with the founder instructor correctly showing $0.00 (zero-compensation).
+- Opened "Rates" → the modal correctly pre-filled from `billing_rates`.
+- Opened "Record Payout" → real `record_instructor_payout()` RPC call, with a real payout reference ("CHK-9001"). Confirmed in the database: `status` flipped `accrued → paid`, `paid_at` set, `payout_reference` stored. The UI immediately reflected it: Accrued dropped to $0.00, Paid shows $32.50, and the "Record Payout" link correctly disappeared (nothing left to pay out).
+
+Full suite re-run after this change: **1933/1933 passing.**
