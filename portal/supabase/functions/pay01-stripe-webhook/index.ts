@@ -5,7 +5,12 @@
 // education platform) also uses:
 //   'setup_intent.succeeded' — saves a payment_methods row (v179).
 //   'payment_intent.succeeded' — marks the linked invoice paid via
-//     record_invoice_payment() (v180) and records the fee/net split.
+//     record_invoice_payment() (v180), records the fee/net split, and
+//     (PAY01-R2 #3) generates and permanently stores the payment's
+//     durable receipt PDF (invoice_pdf_snapshots, v183) -- best-effort,
+//     see generateAndStoreReceiptSnapshot()'s own comment for why a
+//     rendering failure there must never block or retry the payment
+//     fact itself.
 //   'payment_intent.payment_failed' — records the failed attempt via
 //     record_invoice_payment_failure() (v180).
 //
@@ -58,6 +63,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14?target=denonext'
+import { buildReceiptPdfBytes } from '../_shared/invoicePdf.ts'
 
 const STRIPE_SECRET_KEY = Deno.env.get('STRIPE_SECRET_KEY')!
 const PAY01_STRIPE_WEBHOOK_SECRET = Deno.env.get('PAY01_STRIPE_WEBHOOK_SECRET')!
@@ -135,6 +141,75 @@ async function handlePaymentIntentSucceeded(supabase: any, paymentIntent: Stripe
     p_stripe_fee_cents: feeCents,
   })
   if (error) throw error
+
+  await generateAndStoreReceiptSnapshot(supabase, invoiceId, paymentIntent.id)
+}
+
+// PAY01-R2 #3 -- durable receipt PDF. Best-effort and isolated from
+// the payment-recording fact above on purpose: record_invoice_payment()
+// already succeeded by the time this runs (the invoice IS paid), and
+// a transient PDF-rendering problem must never turn into an endless
+// Stripe retry loop against an already-correctly-processed payment,
+// nor ever cause this event to be marked anything but 'processed'.
+// invoice_pdf_snapshots' own unique index on (payment_id) where
+// kind = 'receipt' makes a duplicate insert on a genuine retry a
+// harmless no-op here (caught below), not a second, possibly
+// different "the" receipt.
+async function generateAndStoreReceiptSnapshot(supabase: any, invoiceId: string, stripePaymentIntentId: string) {
+  try {
+    const { data: invoice } = await supabase
+      .from('invoices')
+      .select('id, invoice_number, invoice_status, student_id')
+      .eq('id', invoiceId)
+      .maybeSingle()
+    if (!invoice || invoice.invoice_status !== 'finalized') {
+      console.error(`pay01-stripe-webhook: invoice ${invoiceId} is not a finalized PAY01 invoice -- skipping receipt snapshot`)
+      return
+    }
+
+    const { data: payment } = await supabase
+      .from('payments')
+      .select('id, amount_cents, status, stripe_payment_intent_id, paid_at')
+      .eq('stripe_payment_intent_id', stripePaymentIntentId)
+      .maybeSingle()
+    if (!payment || payment.status !== 'succeeded') {
+      console.error(`pay01-stripe-webhook: no succeeded payment row for PaymentIntent ${stripePaymentIntentId} -- skipping receipt snapshot`)
+      return
+    }
+
+    const { data: profile } = await supabase.from('profiles').select('full_name').eq('id', invoice.student_id).maybeSingle()
+
+    const pdfBytes = await buildReceiptPdfBytes({
+      invoice: { id: invoice.id, invoiceNumber: invoice.invoice_number },
+      payment: {
+        id: payment.id,
+        amountCents: payment.amount_cents,
+        status: payment.status,
+        stripePaymentIntentId: payment.stripe_payment_intent_id,
+        paidAt: payment.paid_at,
+      },
+      studentName: profile?.full_name ?? null,
+    })
+    const digest = await crypto.subtle.digest('SHA-256', pdfBytes)
+    const sha256 = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')
+    // PostgREST expects bytea as Postgres's own hex-escape text format
+    // ('\x' + hex), not a JSON array of byte values.
+    const pdfBytesHex = '\\x' + Array.from(pdfBytes).map((b) => b.toString(16).padStart(2, '0')).join('')
+
+    const { error: insertErr } = await supabase.from('invoice_pdf_snapshots').insert({
+      invoice_id: invoice.id,
+      kind: 'receipt',
+      payment_id: payment.id,
+      pdf_bytes: pdfBytesHex,
+      byte_length: pdfBytes.length,
+      sha256,
+    })
+    if (insertErr && insertErr.code !== '23505') { // 23505 = unique_violation -- already snapshotted, not an error
+      console.error('pay01-stripe-webhook: failed to store receipt PDF snapshot', insertErr)
+    }
+  } catch (err) {
+    console.error('pay01-stripe-webhook: receipt PDF generation failed -- payment is still recorded as succeeded', err)
+  }
 }
 
 async function handlePaymentIntentFailed(supabase: any, paymentIntent: Stripe.PaymentIntent) {
