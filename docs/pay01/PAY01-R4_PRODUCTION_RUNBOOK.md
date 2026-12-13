@@ -7,6 +7,81 @@ authorized by this document alone. Every step below requires the owner to actual
 it (or explicitly direct it to be run) — this is the runbook for that moment, not a
 record of it having happened.
 
+## Master execution sequence (per the Final Predeployment Review's explicit ordering)
+
+The owner's directive specifies this exact 10-step sequence. It is reproduced here
+verbatim as the top-level order of operations; each step links to the section with its
+actual commands/verification. **No step below is authorized to run by this document
+alone — the owner separately authorizes execution**, per the directive.
+
+1. **Confirm owner authorization and recovery point** — owner confirms in the moment;
+   this session has no Dashboard/Management-API access to do this step itself (§1).
+2. **Refresh production schema and migration-history preflight** — re-run the exact
+   read-only checks in §0 immediately before step 4, not just once during this review, in
+   case anything changed in production between now and execution (a new migration landed,
+   a table was added some other way). Do not treat §0's results as still valid if real time
+   has passed since they were taken.
+3. **Verify the exact approved branch head and CI** — re-confirm `claude/pay01-ops-invoicing-payments`
+   is still 0 commits behind `main`, `mergeable: true`, and every CI check-run is green at
+   whatever the current HEAD is (this has moved since the owner's original approval of
+   `8c89dfee6`, most recently to `73e6708` with this review's corrections — re-verify
+   against the actual current HEAD at execution time, not a commit cited in this document).
+4. **Apply tracked additive migrations v176–v185** — §2, using `apply_migration` (the
+   tracked procedure), not SQL-Editor paste.
+5. **Verify database integrity and security advisors** — the `get_advisors` pass at the
+   end of §2, plus the sanity checks after each individual migration.
+6. **Deploy Edge Functions** — §3. The owner's own list here names `finalize-invoice` and
+   `get-invoice-pdf`. **This review adds a necessary third: `create-checkout-session`**,
+   redeployed with the financial-isolation fix (commit `2d756d9`) found during this same
+   review. See §3 for the full reasoning — in short, once step 4's migrations land,
+   production's still-unpatched `create-checkout-session` (version 75) becomes able to
+   collect real Stripe payment against a real PAY01 invoice, so its fix must be live no
+   later than step 4, not deployed as an afterthought once the gap is already open. The
+   three deploys in this step should happen together, immediately after step 4, before
+   step 8 (merge) — not interleaved with it.
+7. **Verify function authentication, availability and safe failure behavior** — the
+   `finalize-invoice`/`get-invoice-pdf` CORS-preflight check from §5 item 4, plus (new,
+   added by this review) explicitly calling the redeployed `create-checkout-session`
+   against a real PAY01 invoice and confirming the `404` isolation response (§5 item 7) —
+   do this now, as part of step 7, not only after the merge in step 9; it is meaningful
+   the moment step 6's deploy completes and does not need to wait for the frontend to be
+   live.
+8. **Merge the approved PR and monitor automatic frontend deployment.** This is the one
+   step this review had to verify against the repo's actual CI configuration rather than
+   just restate: `main`'s branch protection/GitHub integration runs three deploy-triggering
+   checks on every push to `main` — `Workers Builds: apexaviationgroup`, `Cloudflare Pages:
+   apexadvantage`, `Cloudflare Pages: apexaviation` (confirmed via the PR's own check-run
+   list; all three ran as checks on the PR's current HEAD and were green, which is Cloudflare's
+   *preview* build for the branch — the *production* deploy these same integrations perform
+   is what actually fires the moment the merge commit lands on `main`). There is no separate
+   manual "deploy frontend" step: merging **is** the trigger. This is exactly why steps
+   4–7 must come first — the merge makes the four approved PAY01 UI pages reachable in
+   production immediately and automatically, with no gap to react in, so the backend they
+   call must already be fully ready before that merge happens, not after. Monitor the
+   Cloudflare/Workers deploy to completion (the dashboard or the same check-run status via
+   the repo's commit-status API) before moving to step 9 — do not treat "merge succeeded"
+   as "deploy succeeded"; they are different events a few seconds to minutes apart.
+9. **Complete production smoke tests** — §5, all 7 items (items 1–6 from the original
+   pass, plus item 7 added by this review for the isolation fix — though as step 7 above
+   notes, item 7 can and should also be checked right after step 6, before the merge, as
+   an earlier, finer-grained signal).
+10. **Verify legacy Apex Advantage billing remains unaffected** — §5 item 6, specifically
+    re-run as its own explicit step per the directive, not folded silently into step 9: pay
+    a real legacy invoice through Checkout end-to-end and confirm it is unchanged.
+
+**If a safer ordering is necessary due to repository/deployment dependencies**: it is not,
+based on everything this review found. Steps 4–7 (schema, then Edge Functions, then their
+own verification) have no dependency on the merge happening first — Edge Functions deploy
+independently of frontend deploys on this platform (confirmed: `supabase functions deploy`
+is a separate command/pipeline from the Cloudflare Pages/Workers builds that fire on
+`main`), and the new tables/columns/functions are inert until the merged frontend's UI
+routes actually call them. The owner's stated order already correctly front-loads every
+backend change before the one step (merge) that cannot be staged or dry-run, which is the
+right choice given step 8 is irreversible-in-the-moment (the frontend goes live
+automatically); this review found nothing that requires reordering it, only the one
+addition (`create-checkout-session` riding along with step 6) and the one clarification
+(step 8's "automatic" is a specific, named CI mechanism, not a general assumption).
+
 ## 0. Preflight (already verified, this pass)
 
 - Branch `claude/pay01-ops-invoicing-payments` is 0 commits behind `main`
