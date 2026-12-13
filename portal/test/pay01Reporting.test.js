@@ -3,6 +3,9 @@ import { describe, it, expect } from 'vitest'
 import {
   summarizeRevenue, summarizeOutstandingInvoices,
   summarizeInstructorCompensation, summarizeInstructorUtilization, formatCents,
+  summarizeEarnedRevenue, summarizeBilledRevenue, summarizeTaxLiability,
+  summarizeLeaseExpense, summarizeFounderHours, normalizedLaborCostCents,
+  contributionMarginCents,
 } from '../src/lib/pay01Reporting.js'
 
 describe('summarizeRevenue', () => {
@@ -76,6 +79,104 @@ describe('summarizeInstructorUtilization', () => {
     ])
     const founder = summary.find((r) => r.instructorId === 'founder')
     expect(founder.hours).toBe(3.5)
+  })
+})
+
+describe('summarizeEarnedRevenue', () => {
+  it('counts both draft and finalized invoices, but not void', () => {
+    const summary = summarizeEarnedRevenue([
+      { amountCents: 10000, invoiceStatus: 'draft' },
+      { amountCents: 20000, invoiceStatus: 'finalized' },
+      { amountCents: 5000, invoiceStatus: 'void' },
+    ])
+    expect(summary.count).toBe(2)
+    expect(summary.amountCents).toBe(30000)
+  })
+})
+
+describe('summarizeBilledRevenue', () => {
+  it('counts only finalized invoices, excluding still-draft work', () => {
+    const summary = summarizeBilledRevenue([
+      { amountCents: 10000, invoiceStatus: 'draft' },
+      { amountCents: 20000, invoiceStatus: 'finalized' },
+    ])
+    expect(summary.count).toBe(1)
+    expect(summary.amountCents).toBe(20000)
+  })
+})
+
+describe('summarizeTaxLiability', () => {
+  it('sums only tax-kind line items, ignoring rental/instruction lines', () => {
+    const summary = summarizeTaxLiability([
+      { kind: 'aircraft_rental', amountCents: 15000 },
+      { kind: 'tax', amountCents: 1238 },
+      { kind: 'tax', amountCents: 495 },
+    ])
+    expect(summary.count).toBe(2)
+    expect(summary.amountCents).toBe(1733)
+  })
+})
+
+describe('summarizeLeaseExpense', () => {
+  it('computes lease cost on the lessor billing basis, not the customer basis', () => {
+    const aircraftById = new Map([
+      ['n12345', { leaseRateCentsPerHour: 8000, lessorBillingBasis: 'tach' }],
+    ])
+    const dispatches = [
+      { aircraftId: 'n12345', startingHobbs: 100, endingHobbs: 102, startingTach: 100, endingTach: 101.5 },
+    ]
+    expect(summarizeLeaseExpense(dispatches, aircraftById)).toBe(12000) // 1.5 tach hrs * $80/hr
+  })
+
+  it('contributes zero for a school-owned aircraft with no lease rate configured', () => {
+    const aircraftById = new Map([['n67890', { leaseRateCentsPerHour: null, lessorBillingBasis: 'hobbs' }]])
+    const dispatches = [{ aircraftId: 'n67890', startingHobbs: 50, endingHobbs: 52 }]
+    expect(summarizeLeaseExpense(dispatches, aircraftById)).toBe(0)
+  })
+})
+
+describe('summarizeFounderHours', () => {
+  it('sums only zero-compensation entries, separate from total utilization', () => {
+    const hours = summarizeFounderHours([
+      { instructorId: 'founder', billableTenths: 20, isZeroCompensation: true },
+      { instructorId: 'cfi-1', billableTenths: 10, isZeroCompensation: false },
+    ])
+    expect(hours).toBe(2)
+  })
+})
+
+describe('normalizedLaborCostCents', () => {
+  it('imputes founder hours at the average paid rate in the same period', () => {
+    const cost = normalizedLaborCostCents([
+      { amountCents: 6000, billableTenths: 20, isZeroCompensation: false }, // $30/hr paid
+      { amountCents: 0, billableTenths: 10, isZeroCompensation: true }, // 1 founder hour
+    ])
+    // actual cost 6000 + imputed founder (10 tenths * 300 cents/tenth) = 6000 + 3000
+    expect(cost).toBe(9000)
+  })
+
+  it('returns actual cost unchanged when there are no founder hours to impute', () => {
+    const cost = normalizedLaborCostCents([
+      { amountCents: 6000, billableTenths: 20, isZeroCompensation: false },
+    ])
+    expect(cost).toBe(6000)
+  })
+
+  it('returns null when founder hours exist but no paid rate exists to impute them at', () => {
+    const cost = normalizedLaborCostCents([
+      { amountCents: 0, billableTenths: 10, isZeroCompensation: true },
+    ])
+    expect(cost).toBeNull()
+  })
+})
+
+describe('contributionMarginCents', () => {
+  it('subtracts normalized labor cost and lease expense from billed revenue', () => {
+    expect(contributionMarginCents(50000, 20000, 5000)).toBe(25000)
+  })
+
+  it('returns null when normalized labor cost is null, rather than a misleading number', () => {
+    expect(contributionMarginCents(50000, null, 5000)).toBeNull()
   })
 })
 

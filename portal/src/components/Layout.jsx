@@ -48,6 +48,10 @@ const navGroups = [
       // ledger -- separate from legacy Billing above, which stays as-is.
       { to: '/invoicing',  label: 'Invoicing', roles: ['admin', 'office_manager'] },
       { to: '/payroll',    label: 'Payroll',   roles: ['admin'] },
+      // PAY01-R2 §8 -- revenue/liability/labor/margin reporting over
+      // PAY01's own tables, admin-only like the financial figures it
+      // surfaces (tax liability, instructor comp, lease expense).
+      { to: '/financial-dashboard', label: 'Financial Dashboard', roles: ['admin'] },
       { to: '/documents',  label: 'Documents', roles: ['admin', 'instructor', 'student'] },
     ],
   },

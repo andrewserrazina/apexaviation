@@ -35,6 +35,7 @@ const Nonbuyers = lazy(() => import('./pages/Nonbuyers'))
 const DpeContent = lazy(() => import('./pages/DpeContent'))
 const Reports = lazy(() => import('./pages/Reports'))
 const Payroll = lazy(() => import('./pages/Payroll'))
+const FinancialDashboard = lazy(() => import('./pages/FinancialDashboard'))
 const MockOralRequests = lazy(() => import('./pages/MockOralRequests'))
 const MockOralDashboard = lazy(() => import('./pages/MockOralDashboard'))
 const MockOralAvailability = lazy(() => import('./pages/MockOralAvailability'))
@@ -103,6 +104,7 @@ export default function App() {
                 <Route path="/dpe-content"     element={<ProtectedRoute adminOnly><DpeContent /></ProtectedRoute>} />
                 <Route path="/reports"         element={<ProtectedRoute adminOnly><Reports /></ProtectedRoute>} />
                 <Route path="/payroll"         element={<ProtectedRoute adminOnly><Payroll /></ProtectedRoute>} />
+                <Route path="/financial-dashboard" element={<ProtectedRoute adminOnly><FinancialDashboard /></ProtectedRoute>} />
                 <Route path="/mock-oral-requests" element={<ProtectedRoute roles={['admin', 'instructor']}><MockOralRequests /></ProtectedRoute>} />
                 <Route path="/mock-orals" element={<ProtectedRoute roles={['admin', 'instructor']}><MockOralDashboard /></ProtectedRoute>} />
                 <Route path="/mock-oral-availability" element={<ProtectedRoute roles={['admin', 'instructor']}><MockOralAvailability /></ProtectedRoute>} />
