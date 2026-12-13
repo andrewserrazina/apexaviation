@@ -89,7 +89,17 @@ begin
   if v_pm is null then
     raise exception 'Payment method not found';
   end if;
-  if v_pm.profile_id <> auth.uid() and not public.is_admin(auth.uid()) then
+  -- PAY01-R2 #10 (independent security review) -- `<>` against
+  -- auth.uid() is null-unsafe: for an unauthenticated (anon) caller,
+  -- auth.uid() is null, "<>" against null evaluates to null rather
+  -- than true, and `if null then` is treated as false in PL/pgSQL --
+  -- so the exception was silently never raised and any anonymous
+  -- caller who knew/guessed a payment_method_id could detach it.
+  -- Confirmed live against the isolated test stack (anon call
+  -- returned 204 success) before this fix; `is distinct from` is
+  -- null-safe and closes it. Caught before this migration was ever
+  -- applied to production.
+  if v_pm.profile_id is distinct from auth.uid() and not public.is_admin(auth.uid()) then
     raise exception 'Not authorized to remove this payment method';
   end if;
   if v_pm.status = 'detached' then

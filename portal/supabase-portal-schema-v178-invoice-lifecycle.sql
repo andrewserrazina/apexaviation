@@ -97,6 +97,27 @@ returns trigger
 language plpgsql
 as $$
 begin
+  -- PAY01-R2 #10 (independent security review): every other audit/
+  -- ledger table added alongside this one (invoice_line_items,
+  -- payments, instructor_compensation_entries, aircraft_meter_
+  -- replacements, billing_rates, maintenance_events,
+  -- invoice_pdf_snapshots) guards both UPDATE and DELETE. This trigger
+  -- only covered UPDATE, so a finalized or void invoice -- its own
+  -- line items already fully protected -- could still be deleted
+  -- outright by an admin or service_role direct call, with nothing
+  -- short of an incidental foreign-key constraint (which only holds
+  -- while line items still exist) standing in the way. A draft
+  -- invoice (no lifecycle commitment yet) is unaffected.
+  if tg_op = 'DELETE' then
+    if old.invoice_status = 'void' then
+      raise exception 'Invoice % is void and cannot be deleted', old.id;
+    end if;
+    if old.invoice_status = 'finalized' then
+      raise exception 'Invoice % is finalized and cannot be deleted', old.id;
+    end if;
+    return old;
+  end if;
+
   if old.invoice_status = 'void' then
     raise exception 'Invoice % is void and cannot be changed', old.id;
   end if;
@@ -129,7 +150,7 @@ end;
 $$;
 
 create trigger invoices_guard_finalized_immutability_trigger
-  before update on public.invoices
+  before update or delete on public.invoices
   for each row execute function public.invoices_guard_finalized_immutability();
 
 create or replace function public.invoice_line_items_guard_finalized_immutability()

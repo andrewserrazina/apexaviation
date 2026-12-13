@@ -274,6 +274,51 @@ describe('create_draft_invoice() / finalize_invoice() / void_invoice(): custom A
       .rejects.toThrow(/cannot be changed/)
   })
 
+  it('PAY01-R2 #10: a finalized invoice cannot be deleted directly either, not just edited', async () => {
+    // Regression for a real gap found during the independent security
+    // review: every other audit/ledger table this release touches
+    // (invoice_line_items, payments, instructor_compensation_entries,
+    // aircraft_meter_replacements, billing_rates, maintenance_events,
+    // invoice_pdf_snapshots) guards both UPDATE and DELETE, but this
+    // trigger only covered UPDATE -- so a finalized invoice (its own
+    // line items already fully protected) could be deleted outright by
+    // an admin or service_role direct call, with nothing but an
+    // incidental foreign-key constraint (which only holds while line
+    // items still exist) standing in the way.
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    await asUser(admin)
+    const { rows } = await db.query(`select create_draft_invoice($1, $2::jsonb) as id`, [student, lineItems()])
+    const invoiceId = rows[0].id
+    await db.query(`select finalize_invoice($1)`, [invoiceId])
+    await expect(db.query(`delete from public.invoices where id = $1`, [invoiceId]))
+      .rejects.toThrow(/finalized and cannot be deleted/)
+  })
+
+  it('a void invoice cannot be deleted directly either', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    await asUser(admin)
+    const { rows } = await db.query(`select create_draft_invoice($1, $2::jsonb) as id`, [student, lineItems()])
+    const invoiceId = rows[0].id
+    await db.query(`select void_invoice($1, 'test void')`, [invoiceId])
+    await expect(db.query(`delete from public.invoices where id = $1`, [invoiceId]))
+      .rejects.toThrow(/void and cannot be deleted/)
+  })
+
+  it('a draft invoice, with no lifecycle commitment yet, can still be deleted directly', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    await asUser(admin)
+    const { rows } = await db.query(`select create_draft_invoice($1, $2::jsonb) as id`, [student, lineItems()])
+    const invoiceId = rows[0].id
+    // A draft invoice's line items reference it by FK, so delete them
+    // first -- this test is only about the immutability trigger, not
+    // the unrelated FK constraint.
+    await db.query(`delete from public.invoice_line_items where invoice_id = $1`, [invoiceId])
+    await expect(db.query(`delete from public.invoices where id = $1`, [invoiceId])).resolves.not.toThrow()
+  })
+
   it('cannot finalize an invoice twice', async () => {
     const admin = await insertProfile('admin')
     const student = await insertProfile('student')

@@ -80,6 +80,7 @@ describe('billing_customers / payment_methods: structural constraints', () => {
   it('a second default is fine once the first is detached (partial index only covers active rows)', async () => {
     const student = await insertProfile('student')
     const { rows } = await db.query(`insert into public.payment_methods (profile_id, stripe_payment_method_id, type, is_default) values ($1, 'pm_1', 'card', true) returning id`, [student])
+    await asUser(student)
     await db.query(`select detach_payment_method($1)`, [rows[0].id])
     await expect(db.query(`insert into public.payment_methods (profile_id, stripe_payment_method_id, type, is_default) values ($1, 'pm_2', 'card', true)`, [student]))
       .resolves.not.toThrow()
@@ -118,6 +119,24 @@ describe('detach_payment_method()', () => {
     const { rows } = await db.query(`insert into public.payment_methods (profile_id, stripe_payment_method_id, type) values ($1, 'pm_1', 'card') returning id`, [student])
     await asUser(admin)
     await expect(db.query(`select detach_payment_method($1)`, [rows[0].id])).resolves.not.toThrow()
+  })
+
+  it('PAY01-R2 #10: rejects an anonymous (unauthenticated) caller, not just a different student', async () => {
+    // Regression for a real bug found during the independent security
+    // review: `v_pm.profile_id <> auth.uid()` is null-unsafe -- for an
+    // anonymous caller auth.uid() is null, "<>" against null is null
+    // (not true), and PL/pgSQL treats `if null then` as false, so the
+    // authorization check was silently skipped entirely and any
+    // unauthenticated caller who knew a payment_method_id could detach
+    // it. Confirmed live against a real isolated Supabase stack (an
+    // anon REST call returned 204 success) before the fix below
+    // (`is distinct from`, which is null-safe).
+    const student = await insertProfile('student')
+    const { rows } = await db.query(`insert into public.payment_methods (profile_id, stripe_payment_method_id, type) values ($1, 'pm_1', 'card') returning id`, [student])
+    await asUser(null)
+    await expect(db.query(`select detach_payment_method($1)`, [rows[0].id])).rejects.toThrow(/Not authorized/)
+    const { rows: after } = await db.query(`select status from public.payment_methods where id = $1`, [rows[0].id])
+    expect(after[0].status).toBe('active')
   })
 
   it('detaching an already-detached method is a no-op, not an error', async () => {
