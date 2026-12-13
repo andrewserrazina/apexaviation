@@ -249,83 +249,176 @@ Nothing in §2/§3 enables payment collection. Specifically:
    substituted by anything already run in the isolated environment, since it depends on a
    real `invoice_status` value only production's own schema can produce post-migration.
 
-## 6. Rollback procedure
+## 6. Rollback procedure (corrected per Final Predeployment Review — strengthened and validated)
 
-Every migration in v176–v185 is additive (new tables, new columns, new functions) and
-nothing in the approved UI surface is reachable by any role until an admin actually uses
-it — so the lowest-risk rollback, if something is wrong post-deploy, is almost always
-**"stop using it," not "undo the schema":**
+**Preference, stated explicitly per the directive: nondestructive rollback first, always.
+All real operational and financial records must be preserved.** Every migration in
+v176–v185 is additive (new tables, new columns, new functions) — the lowest-risk rollback,
+if something is wrong post-deploy, is almost always **"stop writing," not "undo the
+schema."** Tiers 0–2 below never destroy data; only Tier 3 does, and it should be treated
+as close to never-used in practice once any real operational data exists.
 
-**Tier 1 — UI-level rollback (preferred, no data risk, instant):** revert the four
-route/nav entries (`/dispatch-center`, `/invoicing`, `/payroll`'s PAY01 section,
-`/financial-dashboard`) to hidden/unreachable, or redeploy the portal frontend from the
-commit before this rollout. The database schema and Edge Functions can stay in place
-inert — nothing calls them if the UI doesn't link to them, and the legacy Billing/
-scheduling pages this never touched keep working throughout.
+**Tier 1 (UI-level) does NOT independently prevent direct RPC or REST calls** — hiding a
+route only stops navigation through the app's own UI; a caller who already has a
+student/instructor/admin JWT (a real browser session, a saved token, a replayed request)
+can still call any PAY01 RPC directly through PostgREST regardless of what the frontend
+renders. Tier 0 below is the real stop for that, and should be treated as the primary
+rollback mechanism, not an optional supplement to Tier 1.
 
-**Tier 2 — Edge Function rollback (fast, reversible):** `supabase functions delete
-finalize-invoice get-invoice-pdf --project-ref wqzfhcjsfzwrimvsudxy` (or redeploy the
-prior version if one existed, but there isn't one — these are new). This alone makes
-invoice finalization/PDF retrieval fail closed (clear errors to any caller) without
-touching data. **`create-checkout-session` is different: never delete it** — it is
-load-bearing for existing, legacy Apex Advantage payment collection, which must keep
-working through any PAY01 rollback. If a rollback is needed, its `invoice_status` check
-(the PAY01-isolation fix, §3) should stay in place regardless — it is a pure safety
-check with no legitimate caller relying on its absence, and removing it would only
-reopen the exact gap this review closed. There is no scenario in this rollout where
-reverting `create-checkout-session` to version `75` is the right move.
+**Tier 0 — Narrow server-side write-disable (fastest, most targeted, fully reversible,
+validated against the isolated environment with the real v176–v185 schema applied):**
+revoke `EXECUTE` on every PAY01 write RPC, for every role that can currently call it
+directly:
 
-**Tier 3 — Schema rollback (only if genuinely necessary, more invasive):** each
-migration's objects can be dropped in **reverse** order (v185 down to v176), since each
-only depends on what came before it:
 ```sql
+revoke all on function public.create_flight_dispatch(uuid, uuid, uuid, text, numeric, numeric, uuid, uuid, numeric, text) from public, authenticated, anon;
+revoke all on function public.return_flight_dispatch(uuid, numeric, numeric, numeric, numeric, numeric, text, text) from public, authenticated, anon;
+revoke all on function public.void_flight_dispatch(uuid, text) from public, authenticated, anon;
+revoke all on function public.record_meter_replacement(uuid, numeric, numeric, text) from public, authenticated, anon;
+revoke all on function public.record_ground_instruction_session(uuid, uuid, numeric, uuid, uuid, text, boolean) from public, authenticated, anon;
+revoke all on function public.void_ground_instruction_session(uuid, text) from public, authenticated, anon;
+revoke all on function public.create_draft_invoice(uuid, jsonb, text, uuid, uuid) from public, authenticated, anon;
+revoke all on function public.finalize_invoice(uuid) from public, authenticated, anon;
+revoke all on function public.void_invoice(uuid, text) from public, authenticated, anon;
+revoke all on function public.record_instructor_compensation(uuid, integer, integer, boolean, uuid, uuid) from public, authenticated, anon;
+revoke all on function public.record_instructor_payout(uuid[], text) from public, authenticated, anon;
+revoke all on function public.record_maintenance_event(uuid, text, numeric, numeric, numeric, text) from public, authenticated, anon;
+revoke all on function public.set_billing_rate(text, uuid, integer, timestamptz) from public, authenticated, anon;
+revoke all on function public.record_external_invoice_payment(uuid, integer, text, text, text) from public, authenticated, anon;
+revoke all on function public.detach_payment_method(uuid) from public, authenticated, anon;
+```
+
+(`record_invoice_payment`/`record_invoice_payment_failure` need no action — confirmed
+already permanently revoked from `authenticated`/`anon`, webhook-only via service role.)
+
+**A real finding from validating this against the isolated environment: revoking only
+from `authenticated, anon` is not enough.** Every one of these functions also carries
+Postgres's default `EXECUTE` grant to the `public` pseudo-role (confirmed via `\df+`:
+each one's ACL includes a bare `=X/postgres` entry, separate from the explicit
+`authenticated=X/postgres`/`anon=X/postgres` rows) — because `GRANT EXECUTE ... TO PUBLIC`
+is Postgres's default for every function unless a migration explicitly revokes it, and
+none of v176–v185's `CREATE FUNCTION` statements did. A revoke that names only
+`authenticated, anon` leaves that `PUBLIC` grant in place, and `authenticated`/`anon`
+inherit it — so `has_function_privilege('authenticated', ..., 'EXECUTE')` still returns
+`true` after such a revoke, meaning the "rollback" would silently not work. `revoke all
+... from public, authenticated, anon` (as above) is required, and was verified, function
+by function, to actually flip `has_function_privilege` to `false` for both `authenticated`
+and `anon` while leaving `service_role` (`true`) and `postgres`/table owner untouched — so
+nothing that runs under the service-role key (webhooks, the two deployed Edge Functions
+that read/write these tables directly rather than through these specific RPCs) is
+affected.
+
+**Fully reversible**: `grant execute on function <same signature> to authenticated,
+anon;` for each one restores exactly the prior state — verified in the same validation
+pass (re-granting flipped `has_function_privilege` back to `true`). No data is touched by
+either direction.
+
+**Tier 2 — Edge Function rollback (fast, reversible, no data risk):** `supabase functions
+delete finalize-invoice get-invoice-pdf --project-ref wqzfhcjsfzwrimvsudxy` (or redeploy
+the prior version if one existed, but there isn't one — these are new). This makes
+invoice finalization/PDF retrieval fail closed without touching data. **`create-checkout-session`
+is different: never delete it** — it is load-bearing for existing, legacy Apex Advantage
+payment collection, which must keep working through any PAY01 rollback. Its
+`invoice_status` isolation check (§3) should stay in place regardless of rollback state —
+it is a pure safety check with no legitimate caller relying on its absence.
+
+**Tier 3 — Schema rollback (destructive, last resort only, now actually validated —
+not a placeholder):** each migration's objects dropped in **reverse** order (v185 down to
+v176). The script below was run in full against the isolated environment inside an
+explicit transaction that ended in `ROLLBACK` (so the schema itself was never actually
+destroyed there — only every statement's correctness was confirmed), and every function
+signature is the real one read from `information_schema.routines`/`pg_proc` against that
+same environment — none are placeholders:
+
+```sql
+begin;
+
 -- v185
 drop function if exists public.record_external_invoice_payment(uuid, integer, text, text, text);
+
 -- v184
 drop function if exists public.set_billing_rate(text, uuid, integer, timestamptz);
 drop table if exists public.tax_rules;
 drop table if exists public.billing_rates;
--- v183
+
+-- v183 (drops invoice_pdf_snapshots and its own RLS policy along with it)
 drop table if exists public.invoice_pdf_snapshots;
+
 -- v182
 drop table if exists public.pay01_webhook_events;
+
 -- v181
 drop function if exists public.record_maintenance_event(uuid, text, numeric, numeric, numeric, text);
 drop table if exists public.maintenance_events;
 drop function if exists public.record_instructor_payout(uuid[], text);
-drop function if exists public.record_instructor_compensation(...); -- match actual signature at rollback time
+drop function if exists public.record_instructor_compensation(uuid, integer, integer, boolean, uuid, uuid);
 drop table if exists public.instructor_compensation_entries;
+
 -- v180
 drop function if exists public.record_invoice_payment_failure(uuid, text, integer, text);
 drop function if exists public.record_invoice_payment(uuid, text, integer, integer);
 drop table if exists public.payments;
+
 -- v179
 drop function if exists public.detach_payment_method(uuid);
 drop table if exists public.payment_methods;
 drop table if exists public.billing_customers;
--- v178
+
+-- v178: restore the two pre-v178 RLS policies BEFORE dropping invoice_status --
+-- a dependency the original (unvalidated) version of this script missed
+-- entirely. Without this, `alter table invoices drop column invoice_status`
+-- fails outright ("cannot drop column ... because other objects depend on
+-- it": the v178 policies below reference it directly) -- confirmed by
+-- actually hitting that exact error during validation. Restoring the
+-- pre-v178 policy text (read from v167's and v178's own migration files,
+-- the last point each existed without the invoice_status clause) instead
+-- of a blind CASCADE keeps legacy Billing's student-visibility behavior
+-- exactly as it was before PAY01 existed, rather than leaving the tables
+-- with whatever a CASCADE happened to leave standing.
+drop policy if exists "Students see own invoices; admins see all" on public.invoices;
+create policy "Students see own invoices; admins see all"
+  on public.invoices for select
+  using (
+    auth.uid() = student_id
+    or (exists (select 1 from public.profiles where profiles.id = auth.uid() and profiles.role = 'admin'))
+  );
+
+drop policy if exists "Students can view own invoice line items" on public.invoice_line_items;
+create policy "Students can view own invoice line items" on public.invoice_line_items
+  for select using (
+    exists (select 1 from public.invoices i where i.id = invoice_line_items.invoice_id and i.student_id = auth.uid())
+  );
+
 drop function if exists public.void_invoice(uuid, text);
 drop function if exists public.finalize_invoice(uuid);
 drop function if exists public.create_draft_invoice(uuid, jsonb, text, uuid, uuid);
 alter table public.invoices drop column if exists invoice_status, drop column if exists finalized_at, drop column if exists finalized_by, drop column if exists voided_at, drop column if exists voided_by, drop column if exists void_reason, drop column if exists source_flight_dispatch_id, drop column if exists source_ground_instruction_id, drop column if exists invoice_number;
 drop sequence if exists public.invoice_number_seq;
+
 -- v177
 drop function if exists public.void_ground_instruction_session(uuid, text);
-drop function if exists public.record_ground_instruction_session(...); -- match actual signature
+drop function if exists public.record_ground_instruction_session(uuid, uuid, numeric, uuid, uuid, text, boolean);
 drop table if exists public.ground_instruction_sessions;
+
 -- v176
 drop function if exists public.void_flight_dispatch(uuid, text);
 drop function if exists public.record_meter_replacement(uuid, numeric, numeric, text);
 drop table if exists public.aircraft_meter_replacements;
-drop function if exists public.return_flight_dispatch(...); -- match actual signature
-drop function if exists public.create_flight_dispatch(...); -- match actual signature
+drop function if exists public.return_flight_dispatch(uuid, numeric, numeric, numeric, numeric, numeric, text, text);
+drop function if exists public.create_flight_dispatch(uuid, uuid, uuid, text, numeric, numeric, uuid, uuid, numeric, text);
 drop table if exists public.billing_outbox;
 drop table if exists public.flight_dispatches;
 alter table public.aircraft drop column if exists current_hobbs, drop column if exists rental_rate_cents, drop column if exists lease_rate_cents, drop column if exists customer_billing_basis, drop column if exists lessor_billing_basis, drop column if exists grounded_until, drop column if exists grounded_reason;
+
+commit;  -- change to `rollback;` to re-validate without committing, as this review did
 ```
-Exact function signatures should be pulled live from `information_schema.routines` at
-rollback time rather than copied from this document verbatim, since a signature typo in
-a `DROP FUNCTION` fails closed (safe) but wastes a step. **This tier should only be used
-if Tier 1/2 genuinely aren't sufficient** — once any real operational data exists in these
-tables (a real dispatch, a real finalized invoice), a schema-level rollback destroys it;
-Tier 1/2 never do.
+
+**This tier should only be used if Tiers 0–2 genuinely aren't sufficient** — once any real
+operational data exists in these tables (a real dispatch, a real finalized invoice), this
+destroys it; Tiers 0–2 never do. If production has any real PAY01 rows by the time a
+rollback is considered, re-run this exact script's validation (inside a transaction ending
+in `rollback;`, exactly as done here) against a **fresh copy of production's actual
+schema** first — not just re-use this isolated environment's result — since a future
+migration could in principle add a new dependency this script doesn't yet account for,
+the same way the `invoice_status` RLS-policy dependency above was only caught by actually
+running it, not by reading the migration files.
