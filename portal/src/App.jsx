@@ -17,6 +17,7 @@ const OperationsCalendar = lazy(() => import('./pages/OperationsCalendar'))
 const Logbook = lazy(() => import('./pages/Logbook'))
 const TrainingRecords = lazy(() => import('./pages/TrainingRecords'))
 const Billing = lazy(() => import('./pages/Billing'))
+const Invoicing = lazy(() => import('./pages/Invoicing'))
 const GroundSchedule = lazy(() => import('./pages/GroundSchedule'))
 const Documents = lazy(() => import('./pages/Documents'))
 const Aircraft = lazy(() => import('./pages/Aircraft'))
@@ -89,6 +90,7 @@ export default function App() {
                 <Route path="/logbook"     element={<ProtectedRoute><Logbook /></ProtectedRoute>} />
                 <Route path="/training-records" element={<ProtectedRoute roles={['admin', 'instructor']}><TrainingRecords /></ProtectedRoute>} />
                 <Route path="/billing"     element={<ProtectedRoute><Billing /></ProtectedRoute>} />
+                <Route path="/invoicing"   element={<ProtectedRoute roles={['admin', 'office_manager']}><Invoicing /></ProtectedRoute>} />
                 <Route path="/ground-schedule" element={<ProtectedRoute><GroundSchedule /></ProtectedRoute>} />
                 <Route path="/attend/:type/:token" element={<Attend />} />
                 <Route path="/documents"       element={<ProtectedRoute><Documents /></ProtectedRoute>} />

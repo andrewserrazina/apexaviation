@@ -44,6 +44,9 @@ const navGroups = [
     label: 'Billing & Payroll',
     items: [
       { to: '/billing',    label: 'Billing',   roles: ['admin', 'instructor', 'student'] },
+      // PAY01 custom invoice lifecycle (draft/finalized/void) + payment
+      // ledger -- separate from legacy Billing above, which stays as-is.
+      { to: '/invoicing',  label: 'Invoicing', roles: ['admin', 'office_manager'] },
       { to: '/payroll',    label: 'Payroll',   roles: ['admin'] },
       { to: '/documents',  label: 'Documents', roles: ['admin', 'instructor', 'student'] },
     ],
