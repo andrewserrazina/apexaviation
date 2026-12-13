@@ -1087,10 +1087,24 @@ serve(async (req) => {
 
       const { data: invoice } = await supabase
         .from('invoices')
-        .select('id, student_id, description, amount_cents, status, stripe_session_id')
+        .select('id, student_id, description, amount_cents, status, stripe_session_id, invoice_status')
         .eq('id', invoiceId)
         .maybeSingle()
       if (!invoice) return jsonError('Invoice not found', 404)
+      // PAY01-R4 financial isolation: invoice_status is null for every
+      // legacy invoice this function was built for, and non-null
+      // ('draft' | 'finalized' | 'void', v178) for every PAY01 invoice --
+      // a completely separate lifecycle with its own payment collection
+      // path (gated behind PAY01_PAYMENTS_ENABLED) and its own isolated
+      // webhook, neither of which this legacy live-Stripe endpoint goes
+      // through. Without this check, this endpoint would still find a
+      // PAY01 invoice (same invoices table) and -- as long as its
+      // student_id and balance checks below happened to pass -- create a
+      // real live Stripe Checkout Session for it, collecting real money
+      // completely outside every PAY01 safeguard. This must be checked
+      // before the ownership/balance checks below, not after, so a PAY01
+      // invoice is refused the same way regardless of whose it is.
+      if (invoice.invoice_status !== null) return jsonError('This invoice cannot be paid through this endpoint', 404)
       // Service-role client bypasses RLS, so this is the actual
       // authorization check: only the student this invoice is billed to
       // can pay it through this endpoint. An admin collecting payment
