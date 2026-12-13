@@ -20,6 +20,7 @@ const Billing = lazy(() => import('./pages/Billing'))
 const GroundSchedule = lazy(() => import('./pages/GroundSchedule'))
 const Documents = lazy(() => import('./pages/Documents'))
 const Aircraft = lazy(() => import('./pages/Aircraft'))
+const DispatchCenter = lazy(() => import('./pages/DispatchCenter'))
 const Analytics = lazy(() => import('./pages/Analytics'))
 const MarketingFunnel = lazy(() => import('./pages/MarketingFunnel'))
 const Profile = lazy(() => import('./pages/Profile'))
@@ -78,6 +79,7 @@ export default function App() {
                 <Route path="/students"    element={<ProtectedRoute roles={['admin', 'office_manager']}><Students /></ProtectedRoute>} />
                 <Route path="/instructors" element={<ProtectedRoute><Instructors /></ProtectedRoute>} />
                 <Route path="/aircraft"    element={<ProtectedRoute><Aircraft /></ProtectedRoute>} />
+                <Route path="/dispatch-center" element={<ProtectedRoute roles={['admin', 'instructor']}><DispatchCenter /></ProtectedRoute>} />
                 <Route path="/analytics"   element={<ProtectedRoute adminOnly><Analytics /></ProtectedRoute>} />
                 <Route path="/marketing-funnel" element={<ProtectedRoute adminOnly><MarketingFunnel /></ProtectedRoute>} />
                 <Route path="/profile"     element={<ProtectedRoute><Profile /></ProtectedRoute>} />

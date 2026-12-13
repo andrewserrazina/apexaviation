@@ -32,6 +32,12 @@ const navGroups = [
     label: 'Fleet',
     items: [
       { to: '/aircraft', label: 'Aircraft', roles: ['admin', 'instructor', 'student'] },
+      // Dispatch/return/ground-instruction recording -- gated to
+      // exactly the roles create_flight_dispatch()/return_flight_
+      // dispatch()/record_ground_instruction_session() (v176/v177)
+      // actually authorize, so the UI never offers an action the
+      // backend would reject.
+      { to: '/dispatch-center', label: 'Dispatch Center', roles: ['admin', 'instructor'] },
     ],
   },
   {
