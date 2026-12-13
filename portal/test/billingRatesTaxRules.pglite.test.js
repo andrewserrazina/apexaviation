@@ -174,6 +174,51 @@ describe('tax_rules', () => {
     const { rows: updated } = await db.query(`update public.tax_rules set is_active = true where id = $1 returning updated_at`, [rows[0].id])
     expect(new Date(updated[0].updated_at).getTime()).toBeGreaterThan(new Date(rows[0].updated_at).getTime())
   })
+
+  describe('PAY01-R2 #11: activation requires a recorded, authenticated approval', () => {
+    it('cannot be inserted active without going through approval stamping failing the check constraint', async () => {
+      // A direct insert that tries to set is_active=true while also
+      // explicitly supplying approved_by/approved_at is still only
+      // ever trusted for auth.uid() -- the trigger overwrites both to
+      // the real caller regardless of what was submitted, so this
+      // just confirms activation succeeds with the REAL admin as
+      // approver, not the one passed in.
+      const admin = await insertProfile('admin')
+      const otherAdmin = await insertProfile('admin')
+      await asUser(admin)
+      const { rows } = await db.query(
+        `insert into public.tax_rules (classification, rate_basis_points, created_by, is_active, approved_by, approved_at)
+         values ('texas_sales_tax', 825, $1, true, $2, now() - interval '30 days') returning approved_by, approved_at`,
+        [admin, otherAdmin]
+      )
+      expect(rows[0].approved_by).toBe(admin) // never the spoofed otherAdmin
+      expect(new Date(rows[0].approved_at).getTime()).toBeGreaterThan(Date.now() - 5000) // not backdated
+    })
+
+    it('clears approval when deactivated, so reactivating later requires a fresh approval', async () => {
+      const admin = await insertProfile('admin')
+      await asUser(admin)
+      const { rows } = await db.query(
+        `insert into public.tax_rules (classification, rate_basis_points, created_by, is_active) values ('texas_sales_tax', 825, $1, true) returning id`,
+        [admin]
+      )
+      await db.query(`update public.tax_rules set is_active = false where id = $1`, [rows[0].id])
+      const { rows: after } = await db.query(`select approved_by, approved_at from public.tax_rules where id = $1`, [rows[0].id])
+      expect(after[0].approved_by).toBeNull()
+      expect(after[0].approved_at).toBeNull()
+    })
+
+    it('the check constraint itself blocks an active row with no approval, as a backstop independent of the trigger', async () => {
+      const admin = await insertProfile('admin')
+      await asUser(admin)
+      await db.query(`alter table public.tax_rules disable trigger tax_rules_set_updated_at_trigger`)
+      await expect(db.query(
+        `insert into public.tax_rules (classification, rate_basis_points, created_by, is_active) values ('texas_sales_tax', 825, $1, true)`,
+        [admin]
+      )).rejects.toThrow(/tax_rules_active_requires_approval/)
+      await db.query(`alter table public.tax_rules enable trigger tax_rules_set_updated_at_trigger`)
+    })
+  })
 })
 
 describe('billing_rates / tax_rules RLS, enforced for real via SET ROLE', () => {

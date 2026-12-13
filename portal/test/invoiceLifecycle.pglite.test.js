@@ -17,6 +17,9 @@ const read = (rel) => readFileSync(path.join(REPO_ROOT, rel), 'utf8')
 const V176 = read('portal/supabase-portal-schema-v176-flight-dispatch.sql')
 const V177 = read('portal/supabase-portal-schema-v177-ground-instruction-sessions.sql')
 const V178 = read('portal/supabase-portal-schema-v178-invoice-lifecycle.sql')
+// v178's finalize_invoice()/create_draft_invoice() reference tax_rules
+// (PAY01-R2 #11's server-side tax re-derivation).
+const V184 = read('portal/supabase-portal-schema-v184-billing-rates-tax-rules.sql')
 
 const BOOTSTRAP_SQL = `
   create extension if not exists pgcrypto;
@@ -100,6 +103,7 @@ beforeEach(async () => {
   await db.exec(V176)
   await db.exec(V177)
   await db.exec(V178)
+  await db.exec(V184)
 })
 
 afterAll(async () => {
@@ -317,6 +321,72 @@ describe('create_draft_invoice() / finalize_invoice() / void_invoice(): custom A
     // the unrelated FK constraint.
     await db.query(`delete from public.invoice_line_items where invoice_id = $1`, [invoiceId])
     await expect(db.query(`delete from public.invoices where id = $1`, [invoiceId])).resolves.not.toThrow()
+  })
+
+  describe('PAY01-R2 #11: tax is re-derived server-side, never trusted from the client', () => {
+    async function activateTaxRule(admin, classification, rateBasisPoints) {
+      await asUser(admin)
+      await db.query(
+        `insert into public.tax_rules (classification, rate_basis_points, created_by, is_active) values ($1, $2, $3, true)`,
+        [classification, rateBasisPoints, admin]
+      )
+    }
+
+    it('rejects a submitted tax line item when no active, approved tax rule accounts for it', async () => {
+      const admin = await insertProfile('admin')
+      const student = await insertProfile('student')
+      await asUser(admin)
+      const items = JSON.parse(lineItems())
+      items.push({ description: 'Sales tax', amountCents: 500, kind: 'tax' })
+      await expect(db.query(`select create_draft_invoice($1, $2::jsonb)`, [student, JSON.stringify(items)]))
+        .rejects.toThrow(/no active, approved tax rule accounts for it/)
+    })
+
+    it('accepts a tax line item that matches what an active, approved tax rule computes', async () => {
+      const admin = await insertProfile('admin')
+      const student = await insertProfile('student')
+      await activateTaxRule(admin, 'flight_instruction', 825) // 8.25% of the $97.50 flight_instruction line = $8.04
+      const items = JSON.parse(lineItems())
+      items.push({ description: 'flight_instruction tax (8.25%)', amountCents: 804, kind: 'tax' })
+      const { rows } = await db.query(`select create_draft_invoice($1, $2::jsonb) as id`, [student, JSON.stringify(items)])
+      const { rows: inv } = await db.query(`select amount_cents from public.invoices where id = $1`, [rows[0].id])
+      expect(inv[0].amount_cents).toBe(39850 + 804)
+    })
+
+    it('rejects a tax line item whose amount does not match the server-computed tax', async () => {
+      const admin = await insertProfile('admin')
+      const student = await insertProfile('student')
+      await activateTaxRule(admin, 'flight_instruction', 825)
+      const items = JSON.parse(lineItems())
+      items.push({ description: 'flight_instruction tax', amountCents: 50000, kind: 'tax' }) // nowhere near 804
+      await expect(db.query(`select create_draft_invoice($1, $2::jsonb)`, [student, JSON.stringify(items)]))
+        .rejects.toThrow(/does not match the server-computed tax/)
+    })
+
+    it('finalize_invoice() blocks finalization when the backing tax rule was deactivated after the draft was created', async () => {
+      const admin = await insertProfile('admin')
+      const student = await insertProfile('student')
+      await activateTaxRule(admin, 'flight_instruction', 825)
+      const items = JSON.parse(lineItems())
+      items.push({ description: 'flight_instruction tax', amountCents: 804, kind: 'tax' })
+      const { rows } = await db.query(`select create_draft_invoice($1, $2::jsonb) as id`, [student, JSON.stringify(items)])
+      const invoiceId = rows[0].id
+
+      await db.query(`update public.tax_rules set is_active = false where classification = 'flight_instruction'`)
+
+      await expect(db.query(`select finalize_invoice($1)`, [invoiceId]))
+        .rejects.toThrow(/tax configuration changed since this draft was created/)
+    })
+
+    it('finalize_invoice() still succeeds when the backing tax rule is unchanged', async () => {
+      const admin = await insertProfile('admin')
+      const student = await insertProfile('student')
+      await activateTaxRule(admin, 'flight_instruction', 825)
+      const items = JSON.parse(lineItems())
+      items.push({ description: 'flight_instruction tax', amountCents: 804, kind: 'tax' })
+      const { rows } = await db.query(`select create_draft_invoice($1, $2::jsonb) as id`, [student, JSON.stringify(items)])
+      await expect(db.query(`select finalize_invoice($1)`, [rows[0].id])).resolves.not.toThrow()
+    })
   })
 
   it('cannot finalize an invoice twice', async () => {

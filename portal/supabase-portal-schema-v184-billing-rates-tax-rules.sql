@@ -167,6 +167,18 @@ grant execute on function public.set_billing_rate(text, uuid, integer, timestamp
 --    exemption rule, for instance) and is_active is the single,
 --    explicit gate the admin billing UI (PAY01-R2 §5) controls --
 --    nothing here flips it on by itself.
+--
+--    PAY01-R2 #11 adds approved_by/approved_at, required together
+--    with is_active (enforced by the check constraint below): §11's
+--    directive is "maintain TAX01 classifications as configurable,
+--    unapproved production rules until written tax guidance is
+--    obtained" -- a bare is_active boolean is a single accidental
+--    click away from silently taxing real customers with no
+--    record of who decided that was correct or when. Requiring
+--    approved_by/approved_at makes activation an explicit, audited
+--    act, not an incidental one, and is checked again by
+--    create_draft_invoice()/finalize_invoice() below rather than
+--    trusted as a client-side computation.
 -- ─────────────────────────────────────────────────────────────────
 create table public.tax_rules (
   id uuid primary key default gen_random_uuid(),
@@ -174,10 +186,14 @@ create table public.tax_rules (
   rate_basis_points integer not null check (rate_basis_points >= 0 and rate_basis_points <= 10000),
   jurisdiction text,
   is_active boolean not null default false,
+  approved_by uuid references public.profiles(id),
+  approved_at timestamptz,
   note text,
   created_by uuid not null references public.profiles(id),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  constraint tax_rules_active_requires_approval
+    check (not is_active or (approved_by is not null and approved_at is not null))
 );
 
 create index tax_rules_active_idx on public.tax_rules (classification) where is_active;
@@ -189,16 +205,35 @@ create policy "Admins manage tax rules"
   using (public.is_admin(auth.uid()))
   with check (public.is_admin(auth.uid()));
 
+-- PAY01-R2 #11: approved_by/approved_at are never trusted from the
+-- client (that would make the "audited" part of the approval
+-- requirement meaningless -- anyone who could reach this table could
+-- just claim an admin approved it, or that it happened at a time it
+-- didn't). Whenever a row is active, approved_by/approved_at are
+-- unconditionally re-stamped to the authenticated caller and now() --
+-- not just on the inactive -> active transition -- so a client-
+-- supplied value in either column can never survive into the stored
+-- row, and whoever last touched an active rule is on record as
+-- responsible for it staying active. Deactivating a rule clears the
+-- approval, so reactivating it later requires a fresh, explicit
+-- approval rather than silently reusing a stale one.
 create or replace function public.tax_rules_set_updated_at()
 returns trigger
 language plpgsql
 as $$
 begin
   new.updated_at = now();
+  if new.is_active then
+    new.approved_by := auth.uid();
+    new.approved_at := now();
+  else
+    new.approved_by := null;
+    new.approved_at := null;
+  end if;
   return new;
 end;
 $$;
 
 create trigger tax_rules_set_updated_at_trigger
-  before update on public.tax_rules
+  before insert or update on public.tax_rules
   for each row execute function public.tax_rules_set_updated_at();

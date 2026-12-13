@@ -228,6 +228,10 @@ declare
   v_sort integer := 0;
   v_total bigint := 0;
   v_amount bigint;
+  v_submitted_tax bigint := 0;
+  v_expected_tax bigint := 0;
+  v_classification_subtotal bigint;
+  v_rule record;
 begin
   if not public.is_admin(auth.uid()) then
     raise exception 'Not authorized to create an invoice';
@@ -246,6 +250,17 @@ begin
   -- billingEngine.js's own LineItem shape exactly -- a real caller
   -- passes those objects through as-is, with no snake_case mapping
   -- step in between to get wrong.
+  --
+  -- The one exception is tax (PAY01-R2 #11): billingEngine.js's
+  -- applyTax() computes it client-side from whatever tax_rules rows
+  -- the browser happened to fetch, which is never trusted as the
+  -- source of truth for a tax amount actually charged to a real
+  -- customer. Every submitted 'tax' kind line item's total is
+  -- compared against what this function independently computes here,
+  -- server-side, from the currently active (and, per tax_rules'
+  -- own check constraint, currently approved) tax_rules rows applied
+  -- to the submitted non-tax line items' own kinds -- not from
+  -- anything the client asserts.
   for v_item in select * from jsonb_array_elements(p_line_items) loop
     if not (v_item ? 'description') or not (v_item ? 'amountCents') then
       raise exception 'Each line item requires description and amountCents, got %', v_item;
@@ -255,7 +270,31 @@ begin
       raise exception 'amountCents must be an integer, got %', v_item->>'amountCents';
     end if;
     v_total := v_total + v_amount;
+    if v_item->>'kind' = 'tax' then
+      v_submitted_tax := v_submitted_tax + v_amount;
+    end if;
   end loop;
+
+  for v_rule in select * from public.tax_rules where is_active loop
+    v_classification_subtotal := coalesce((
+      select sum((item->>'amountCents')::bigint)
+      from jsonb_array_elements(p_line_items) item
+      where item->>'kind' = v_rule.classification
+    ), 0);
+    v_expected_tax := v_expected_tax + round((v_classification_subtotal * v_rule.rate_basis_points) / 10000.0);
+  end loop;
+
+  if v_submitted_tax <> 0 and v_expected_tax = 0 then
+    raise exception 'create_draft_invoice: a tax line item totaling % cents was submitted but no active, approved tax rule accounts for it -- refusing to create an invoice with an unexplained tax charge', v_submitted_tax;
+  end if;
+  -- A few cents' tolerance covers independent per-classification
+  -- rounding accumulating differently client- vs server-side when
+  -- more than one tax rule applies to the same invoice; anything
+  -- beyond that is a real mismatch, not rounding noise.
+  if abs(v_submitted_tax - v_expected_tax) > 5 then
+    raise exception 'create_draft_invoice: submitted tax (% cents) does not match the server-computed tax (% cents) from currently active, approved tax rules -- refusing to trust a client-computed tax amount', v_submitted_tax, v_expected_tax;
+  end if;
+
   if v_total <= 0 then
     raise exception 'The line items'' total (%) must be greater than zero', v_total;
   end if;
@@ -314,6 +353,10 @@ as $$
 declare
   v_invoice record;
   v_line_total bigint;
+  v_stored_tax bigint;
+  v_expected_tax bigint := 0;
+  v_classification_subtotal bigint;
+  v_rule record;
 begin
   if not public.is_admin(auth.uid()) then
     raise exception 'Not authorized to finalize an invoice';
@@ -330,6 +373,24 @@ begin
   select coalesce(sum(amount_cents), 0) into v_line_total from public.invoice_line_items where invoice_id = p_invoice_id;
   if v_line_total != v_invoice.amount_cents then
     raise exception 'Invoice %''s line items (total %) no longer match its stated amount (%) -- cannot finalize', p_invoice_id, v_line_total, v_invoice.amount_cents;
+  end if;
+
+  -- PAY01-R2 #11: re-verify tax at the point of no return, not just at
+  -- draft time -- a tax_rules row can be deactivated (or its rate
+  -- changed) in the time between create_draft_invoice() computing this
+  -- draft and an admin finalizing it, and a finalized invoice must
+  -- never carry a tax charge that no currently active, approved rule
+  -- actually backs, since create_draft_invoice()'s own check only ever
+  -- ran once, against whatever was active at draft time.
+  select coalesce(sum(amount_cents), 0) into v_stored_tax
+    from public.invoice_line_items where invoice_id = p_invoice_id and kind = 'tax';
+  for v_rule in select * from public.tax_rules where is_active loop
+    select coalesce(sum(amount_cents), 0) into v_classification_subtotal
+      from public.invoice_line_items where invoice_id = p_invoice_id and kind = v_rule.classification;
+    v_expected_tax := v_expected_tax + round((v_classification_subtotal * v_rule.rate_basis_points) / 10000.0);
+  end loop;
+  if abs(v_stored_tax - v_expected_tax) > 5 then
+    raise exception 'Invoice %''s tax (% cents) no longer matches what currently active, approved tax rules compute (% cents) -- the tax configuration changed since this draft was created; void it and re-draft from the current session data before finalizing', p_invoice_id, v_stored_tax, v_expected_tax;
   end if;
 
   update public.invoices set

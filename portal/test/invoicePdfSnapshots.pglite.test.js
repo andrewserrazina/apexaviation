@@ -22,6 +22,9 @@ const V177 = read('portal/supabase-portal-schema-v177-ground-instruction-session
 const V178 = read('portal/supabase-portal-schema-v178-invoice-lifecycle.sql')
 const V180 = read('portal/supabase-portal-schema-v180-payment-collection.sql')
 const V183 = read('portal/supabase-portal-schema-v183-invoice-pdf-snapshots.sql')
+// v178's finalize_invoice()/create_draft_invoice() reference tax_rules
+// (PAY01-R2 #11's server-side tax re-derivation).
+const V184 = read('portal/supabase-portal-schema-v184-billing-rates-tax-rules.sql')
 
 const BOOTSTRAP_SQL = `
   create extension if not exists pgcrypto;
@@ -128,6 +131,7 @@ beforeEach(async () => {
   await db.exec(V176)
   await db.exec(V177)
   await db.exec(V178)
+  await db.exec(V184)
   await db.exec(V180)
   await db.exec(V183)
   // Mirrors the production default-ACL finding this migration's own
