@@ -81,6 +81,9 @@
     // authoritative persistence path, see that function's own header
     // comment) actually succeeds, not merely once the form was submitted.
     'waitlist_form_started', 'flight_training_lead_created',
+    'training_estimator_viewed', 'training_estimator_program_selected',
+    'training_estimator_preset_selected', 'training_estimator_interaction',
+    'training_estimator_copied', 'training_estimator_printed', 'training_estimator_plan_clicked',
     // Abandoned Checkout Recovery Repair (v152) -- the _clicked half of the
     // checkout_recovery_N_sent/_clicked/checkout_recovered funnel (see the
     // header comment above for the full event list and which half of each

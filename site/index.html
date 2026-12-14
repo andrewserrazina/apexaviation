@@ -750,6 +750,18 @@
     <a href="apex-advantage-private-instruction#book" class="btn btn--primary" data-home-cta="sticky_book">Book $55/hr</a>
   </div>
 
+  <script>
+    // One-shot program selection. Keep the normal lead and attribution flow.
+    try {
+      const interest = sessionStorage.getItem('apex_training_interest');
+      sessionStorage.removeItem('apex_training_interest');
+      const select = document.getElementById('wlInterest');
+      if (location.hash === '#waitlist' && interest &&
+          Array.from(select.options).some(option => option.value === interest)) {
+        select.value = interest;
+      }
+    } catch { /* Storage blocked. Leave the regular form unchanged. */ }
+  </script>
   <script src="script.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="portal-supabase.js"></script>
