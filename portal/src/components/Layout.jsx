@@ -32,13 +32,26 @@ const navGroups = [
     label: 'Fleet',
     items: [
       { to: '/aircraft', label: 'Aircraft', roles: ['admin', 'instructor', 'student'] },
+      // Dispatch/return/ground-instruction recording -- gated to
+      // exactly the roles create_flight_dispatch()/return_flight_
+      // dispatch()/record_ground_instruction_session() (v176/v177)
+      // actually authorize, so the UI never offers an action the
+      // backend would reject.
+      { to: '/dispatch-center', label: 'Dispatch Center', roles: ['admin', 'instructor'] },
     ],
   },
   {
     label: 'Billing & Payroll',
     items: [
       { to: '/billing',    label: 'Billing',   roles: ['admin', 'instructor', 'student'] },
+      // PAY01 custom invoice lifecycle (draft/finalized/void) + payment
+      // ledger -- separate from legacy Billing above, which stays as-is.
+      { to: '/invoicing',  label: 'Invoicing', roles: ['admin', 'office_manager'] },
       { to: '/payroll',    label: 'Payroll',   roles: ['admin'] },
+      // PAY01-R2 §8 -- revenue/liability/labor/margin reporting over
+      // PAY01's own tables, admin-only like the financial figures it
+      // surfaces (tax liability, instructor comp, lease expense).
+      { to: '/financial-dashboard', label: 'Financial Dashboard', roles: ['admin'] },
       { to: '/documents',  label: 'Documents', roles: ['admin', 'instructor', 'student'] },
     ],
   },

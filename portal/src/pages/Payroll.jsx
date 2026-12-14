@@ -4,6 +4,18 @@ import Layout from '../components/Layout'
 import Modal from '../components/Modal'
 import { PageHeader, StatsRow, Button, Table } from '../components/ui'
 
+// PAY01-R2 §7 -- the rate types set_billing_rate() (v184) accepts for an
+// instructor scope. aircraft_rental is scoped by aircraft, not shown here.
+const PAY01_RATE_TYPES = [
+  { value: 'flight_instruction', label: 'Flight Instruction (billed to student)' },
+  { value: 'ground_instruction', label: 'Ground Instruction (billed to student)' },
+  { value: 'instructor_compensation', label: 'Instructor Compensation (paid to instructor)' },
+]
+
+function money(cents) {
+  return `$${((cents ?? 0) / 100).toFixed(2)}`
+}
+
 const PERIOD_PRESETS = [
   { label: 'This Month', range: () => [firstOfMonth(), today()] },
   { label: 'Last Month', range: () => { const d = new Date(); d.setDate(1); d.setDate(0); const end = d.toISOString().slice(0, 10); d.setDate(1); return [d.toISOString().slice(0, 10), end] } },
@@ -52,6 +64,19 @@ export default function Payroll() {
 
   const [classesModal, setClassesModal] = useState(null) // { instructor }
 
+  // PAY01-R2 §7 -- a separate ledger from everything above. These
+  // entries come from record_instructor_compensation() (v181), which
+  // persists what calculateInstructorCompensation() (billingEngine.js)
+  // computed for an actual flight_dispatches/ground_instruction_
+  // sessions row -- never derived from logbook_entries/scheduled_ground_
+  // classes the way the legacy table above is. Kept in its own section
+  // throughout this page specifically so the two are never summed
+  // together into one "Total Pay" figure.
+  const [payComp, setPayComp] = useState([])
+  const [billingRates, setBillingRates] = useState([])
+  const [payoutModal, setPayoutModal] = useState(null) // { instructor, entries, reference, saving, error }
+  const [pay01RateModal, setPay01RateModal] = useState(null) // { instructor, flight_instruction, ground_instruction, instructor_compensation, saving, error }
+
   useEffect(() => { load() }, [periodStart, periodEnd])
 
   async function load() {
@@ -62,12 +87,16 @@ export default function Payroll() {
       { data: classData },
       { data: sessionData },
       { data: adjData },
+      { data: payCompData },
+      { data: rateData },
     ] = await Promise.all([
       supabase.from('profiles').select('id, full_name, email, hourly_rate, ground_school_rate').eq('role', 'instructor').order('full_name'),
       supabase.from('logbook_entries').select('instructor_id, duration_hours, date').gte('date', periodStart).lte('date', periodEnd),
       supabase.from('scheduled_ground_classes').select('instructor_id, title, class_date, start_time, end_time, status, actual_start_time, actual_end_time').gte('class_date', periodStart).lte('class_date', periodEnd),
       supabase.from('ground_sessions').select('instructor_id, scheduled_at, duration_minutes'),
       supabase.from('payroll_adjustments').select('*, instructor:instructor_id(full_name)').gte('created_at', periodStart).lte('created_at', `${periodEnd}T23:59:59`),
+      supabase.from('instructor_compensation_entries').select('*').gte('created_at', periodStart).lte('created_at', `${periodEnd}T23:59:59`).order('created_at', { ascending: false }),
+      supabase.from('billing_rates').select('*').in('rate_type', ['flight_instruction', 'ground_instruction', 'instructor_compensation']).is('effective_to', null),
     ])
     setInstructors(instructorData ?? [])
     setLogbook(logbookData ?? [])
@@ -77,6 +106,8 @@ export default function Payroll() {
       return d && d >= periodStart && d <= periodEnd
     }))
     setAdjustments(adjData ?? [])
+    setPayComp(payCompData ?? [])
+    setBillingRates(rateData ?? [])
     setLoading(false)
   }
 
@@ -169,13 +200,91 @@ export default function Payroll() {
     downloadCSV(`apex_payroll_${periodStart}_to_${periodEnd}.csv`, csv)
   }
 
+  // ── PAY01 operational compensation (v181) -- intentionally a
+  // separate set of helpers from everything above, never combined
+  // into the legacy payFor() total. ──────────────────────────────
+  function payCompFor(instructorId) {
+    return payComp.filter(e => e.instructor_id === instructorId)
+  }
+  function accruedCentsFor(instructorId) {
+    return payCompFor(instructorId).filter(e => e.status === 'accrued').reduce((s, e) => s + e.amount_cents, 0)
+  }
+  function paidCentsFor(instructorId) {
+    return payCompFor(instructorId).filter(e => e.status === 'paid').reduce((s, e) => s + e.amount_cents, 0)
+  }
+  function currentRate(instructorId, rateType) {
+    const r = billingRates.find(r => r.rate_type === rateType && r.scope_id === instructorId)
+    return r ? r.amount_cents : null
+  }
+
+  function openPayoutModal(inst) {
+    const entries = payCompFor(inst.id).filter(e => e.status === 'accrued')
+    setPayoutModal({ instructor: inst, entries, reference: '', saving: false, error: '' })
+  }
+
+  async function submitPayout(e) {
+    e.preventDefault()
+    setPayoutModal(f => ({ ...f, saving: true, error: '' }))
+    const { error } = await supabase.rpc('record_instructor_payout', {
+      p_entry_ids: payoutModal.entries.map(en => en.id),
+      p_payout_reference: payoutModal.reference,
+    })
+    if (error) { setPayoutModal(f => ({ ...f, saving: false, error: error.message })); return }
+    setPayoutModal(null)
+    load()
+  }
+
+  function openPay01RateModal(inst) {
+    setPay01RateModal({
+      instructor: inst,
+      flight_instruction: currentRate(inst.id, 'flight_instruction') != null ? (currentRate(inst.id, 'flight_instruction') / 100).toFixed(2) : '',
+      ground_instruction: currentRate(inst.id, 'ground_instruction') != null ? (currentRate(inst.id, 'ground_instruction') / 100).toFixed(2) : '',
+      instructor_compensation: currentRate(inst.id, 'instructor_compensation') != null ? (currentRate(inst.id, 'instructor_compensation') / 100).toFixed(2) : '',
+      saving: false,
+      error: '',
+    })
+  }
+
+  async function submitPay01Rates(e) {
+    e.preventDefault()
+    setPay01RateModal(f => ({ ...f, saving: true, error: '' }))
+    for (const rateType of ['flight_instruction', 'ground_instruction', 'instructor_compensation']) {
+      const value = pay01RateModal[rateType]
+      if (value === '') continue
+      const cents = Math.round(parseFloat(value) * 100)
+      if (cents === currentRate(pay01RateModal.instructor.id, rateType)) continue // unchanged -- don't churn a new effective-dated row for nothing
+      const { error } = await supabase.rpc('set_billing_rate', { p_rate_type: rateType, p_scope_id: pay01RateModal.instructor.id, p_amount_cents: cents })
+      if (error) { setPay01RateModal(f => ({ ...f, saving: false, error: error.message })); return }
+    }
+    setPay01RateModal(null)
+    load()
+  }
+
+  function exportPay01CSV() {
+    const csv = toCSV(
+      ['Instructor', 'Accrued ($)', 'Paid ($)', 'Entries'],
+      instructors.map(inst => [
+        inst.full_name,
+        (accruedCentsFor(inst.id) / 100).toFixed(2),
+        (paidCentsFor(inst.id) / 100).toFixed(2),
+        payCompFor(inst.id).length,
+      ])
+    )
+    downloadCSV(`apex_pay01_instructor_compensation_${periodStart}_to_${periodEnd}.csv`, csv)
+  }
+
   return (
     <Layout>
       <PageHeader
         eyebrow="Apex Operations"
         title="Payroll"
         description="Instructor hours & pay by period."
-        actions={<Button onClick={exportCSV}>⬇ Export CSV</Button>}
+        actions={(
+          <div style={{ display: 'flex', gap: 10 }}>
+            <Button onClick={exportCSV}>⬇ Export CSV</Button>
+            <Button onClick={exportPay01CSV}>⬇ Export PAY01 Compensation CSV</Button>
+          </div>
+        )}
       />
 
       <div className="pill-bar" style={{ marginBottom: 12 }}>
@@ -302,6 +411,90 @@ export default function Payroll() {
               <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
                 <button type="button" className="btn-secondary" onClick={() => setAdjModal(null)}>Cancel</button>
                 <button type="submit" className="btn-primary-sm" disabled={adjSaving}>{adjSaving ? 'Saving…' : 'Add Adjustment'}</button>
+              </div>
+            </div>
+          </form>
+        </Modal>
+      )}
+
+      <h3 style={{ marginTop: 32 }}>PAY01 Operational Compensation</h3>
+      <p style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 16, maxWidth: 760 }}>
+        Accrued from actual flight dispatches and ground-instruction sessions (Dispatch Center), via <code>record_instructor_compensation()</code> -- a separate ledger from the scheduling-based hours above. These two totals are never added together; adding them would double-count an instructor who is tracked both ways during the PAY01 rollout.
+      </p>
+      {instructors.length === 0 ? <p className="empty-state">No instructors found.</p> : (
+        <Table>
+          <thead>
+            <tr>
+              <th>Instructor</th>
+              <th>Flight Rate</th>
+              <th>Ground Rate</th>
+              <th>Comp Rate</th>
+              <th>Accrued (Unpaid)</th>
+              <th>Paid</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {instructors.map(inst => (
+              <tr key={inst.id}>
+                <td style={{ fontWeight: 600 }}>{inst.full_name}</td>
+                <td>{currentRate(inst.id, 'flight_instruction') != null ? `${money(currentRate(inst.id, 'flight_instruction'))}/hr` : '—'}</td>
+                <td>{currentRate(inst.id, 'ground_instruction') != null ? `${money(currentRate(inst.id, 'ground_instruction'))}/hr` : '—'}</td>
+                <td>{currentRate(inst.id, 'instructor_compensation') != null ? `${money(currentRate(inst.id, 'instructor_compensation'))}/hr` : '—'}</td>
+                <td style={{ fontWeight: 700 }}>{money(accruedCentsFor(inst.id))}</td>
+                <td style={{ color: 'var(--muted)' }}>{money(paidCentsFor(inst.id))}</td>
+                <td>
+                  <div style={{ display: 'flex', gap: 10 }}>
+                    <button className="btn-link" style={{ fontSize: 12 }} onClick={() => openPay01RateModal(inst)}>Rates</button>
+                    {accruedCentsFor(inst.id) > 0 && (
+                      <button className="btn-link" style={{ fontSize: 12 }} onClick={() => openPayoutModal(inst)}>Record Payout</button>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      )}
+
+      {payoutModal && (
+        <Modal title={`Record Payout — ${payoutModal.instructor.full_name}`} onClose={() => setPayoutModal(null)}>
+          <form onSubmit={submitPayout} className="modal-form">
+            {payoutModal.error && <div className="form-error">{payoutModal.error}</div>}
+            <p style={{ color: 'var(--muted)', fontSize: 13 }}>
+              This records that a payout for {payoutModal.entries.length} accrued {payoutModal.entries.length === 1 ? 'entry' : 'entries'} totaling {money(payoutModal.entries.reduce((s, e) => s + e.amount_cents, 0))} already happened some other way (check, manual ACH). It does not send any money.
+            </p>
+            <div className="form-group">
+              <label>Payout Reference (check #, transfer reference)</label>
+              <input type="text" value={payoutModal.reference} onChange={e => setPayoutModal(f => ({ ...f, reference: e.target.value }))} required placeholder="Check #1042" />
+            </div>
+            <div className="modal-form__actions">
+              <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
+                <button type="button" className="btn-secondary" onClick={() => setPayoutModal(null)}>Cancel</button>
+                <button type="submit" className="btn-primary-sm" disabled={payoutModal.saving}>{payoutModal.saving ? 'Recording…' : 'Record Payout'}</button>
+              </div>
+            </div>
+          </form>
+        </Modal>
+      )}
+
+      {pay01RateModal && (
+        <Modal title={`PAY01 Rates — ${pay01RateModal.instructor.full_name}`} onClose={() => setPay01RateModal(null)}>
+          <form onSubmit={submitPay01Rates} className="modal-form">
+            {pay01RateModal.error && <div className="form-error">{pay01RateModal.error}</div>}
+            <p style={{ color: 'var(--muted)', fontSize: 13 }}>
+              Setting a new rate here closes the current one and opens a new one, effective now -- it never rewrites what a past dispatch or session actually billed/paid at.
+            </p>
+            {PAY01_RATE_TYPES.map(rt => (
+              <div className="form-group" key={rt.value}>
+                <label>{rt.label} ($/hr)</label>
+                <input type="number" step="0.01" min="0" value={pay01RateModal[rt.value]} onChange={e => setPay01RateModal(f => ({ ...f, [rt.value]: e.target.value }))} placeholder="60.00" />
+              </div>
+            ))}
+            <div className="modal-form__actions">
+              <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
+                <button type="button" className="btn-secondary" onClick={() => setPay01RateModal(null)}>Cancel</button>
+                <button type="submit" className="btn-primary-sm" disabled={pay01RateModal.saving}>{pay01RateModal.saving ? 'Saving…' : 'Save Rates'}</button>
               </div>
             </div>
           </form>
