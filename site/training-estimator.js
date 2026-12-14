@@ -14,29 +14,34 @@ const expenseLimits = [500, 2000, 500, 2000, 1000, 1500, 6000];
 // Templates contain only internal labels, presets and numeric values.
 panel.innerHTML = `
   <h2 id="estimate-heading">Estimate your flight training cost</h2>
-  <p>Proposed Austin rates · $${rental}/hr wet rental + $${instruction}/hr instruction.
-    Rates are pending confirmation. No registration required.</p>
+  <p>Choose your program and adjust your hours to estimate your training investment.</p>
   <div class="tc-fields">
     <label>Training program<select id="tc-program">${Object.entries(courses).map(([id, course]) =>
       `<option value="${id}">${course.name}</option>`).join('')}</select></label>
-    <label>Scenario<select id="tc-scenario">
+  </div>
+  <div class="tc-live" role="status" aria-atomic="true"></div>
+  <div class="tc-controls"></div>
+  <div class="tc-summary"></div>
+  <div class="tc-actions">
+    <a class="btn btn--primary" href="/#waitlist">Request My Personalized Training Plan</a>
+  </div>
+  <details class="tc-advanced" id="tc-advanced">
+    <summary>Advanced planning options</summary>
+    <label>Starting point<select id="tc-scenario">
       <option value="apex">Apex syllabus</option>
       <option value="faa">FAA minimum illustration</option>
       <option value="personal">Personalized remaining training</option>
     </select></label>
-  </div>
-  <p>Changing program or scenario resets the plan. Editing hours customizes it.</p>
-  <div class="tc-plan"></div>
-  <div class="tc-live" role="status" aria-atomic="true"></div>
-  <div class="tc-controls"></div>
-  <button type="button" id="tc-reset">Reset to Apex syllabus</button>
-  <div class="tc-summary"></div>
-  <div class="tc-actions">
-    <button type="button" id="tc-copy">Copy estimate</button>
-    <button type="button" id="tc-print">Print estimate</button>
-    <a class="btn btn--primary" href="/#waitlist">Request My Personalized Training Plan</a>
-  </div>
-  <p>The waitlist receives your selected program only. Copy your estimate to share it during follow-up.</p>
+    <p>Changing program or starting point resets the estimate.</p>
+    <div class="tc-extra-controls"></div>
+    <details class="tc-requirements"><summary>Training requirements and assumptions</summary><div class="tc-plan"></div></details>
+    <div class="tc-secondary-actions">
+      <button type="button" id="tc-copy">Copy estimate</button>
+      <button type="button" id="tc-print">Print estimate</button>
+    </div>
+    <p>The waitlist receives your selected program only. Copy your estimate to share it during follow-up.</p>
+  </details>
+  <button type="button" id="tc-reset">Reset estimate</button>
   <div id="tc-feedback" role="status"></div>
   <textarea aria-label="Estimate to copy" readonly hidden></textarea>`;
 
@@ -45,6 +50,8 @@ const scenario = find('#tc-scenario');
 const live = find('.tc-live');
 const summary = find('.tc-summary');
 const controls = find('.tc-controls');
+const extraControls = find('.tc-extra-controls');
+const advanced = find('#tc-advanced');
 const feedback = find('#tc-feedback');
 const copy = find('#tc-copy');
 const print = find('#tc-print');
@@ -88,14 +95,14 @@ function render() {
       ' This flight-only illustration omits ground costs. It is not a minimum price.' : ''}</p>`;
 
   controls.innerHTML = `
-    <p id="tc-help">Use sliders or type larger amounts. Enter nonnegative values with up to two decimal places.</p>
-    <h3>Planned training · hours</h3>
-    <p>Count each flight once. Include extra experience building here. Ground includes instruction before and after flights.</p>
-    <div class="tc-fields">
-      ${field('dual', 'Dual aircraft', plan.dual, dual)}
-      ${field('rentalOnly', 'Aircraft only', plan.rentalOnly, solo)}
-      ${field('ground', 'Ground instruction', plan.ground, ground)}
-    </div>
+    <p id="tc-help">Slide or type your hours (up to two decimal places).</p>
+    <div class="tc-fields tc-main-hours">
+      <div>${field('dual', 'Dual aircraft', plan.dual, dual)}<small>${rental + instruction}/hr · Aircraft + instructor</small></div>
+      <div>${field('rentalOnly', 'Aircraft only', plan.rentalOnly, solo)}<small>${rental}/hr · Fuel included</small></div>
+      <div>${field('ground', 'Ground instruction', plan.ground, ground)}<small>${instruction}/hr · Includes planned briefings</small></div>
+    </div>`;
+  extraControls.innerHTML = `
+    <p>Count each flight once. Enter remaining hours separately from logged experience.</p>
     ${id === 'commercial' ? `<p>Within dual, set aside specialty hours for an outside provider. Enter their full flight charge under expenses.</p>
       ${field('specialHours', 'Specialty hours within dual', plan.specialHours, 20)}` : ''}
     ${id === 'instrument' ? `<p>Of the flights above, how many hours will qualify? These can overlap. Zero leaves credit unassigned.</p>
@@ -113,8 +120,8 @@ function render() {
       <div class="tc-fields">${Object.entries(requirements[id]).map(([key, [label, target]]) =>
         field(key, label, plan.prior[key], target, 50000)).join('')}</div>
     </div>
-    <details>
-      <summary>Third-party expenses · USD</summary>
+    <details class="tc-expenses">
+      <summary>Additional expenses · USD</summary>
       <p>Unverified planning allowances. Leave costs already included at zero. Exclude any briefing fees already counted under ground.</p>
       <div class="tc-fields">${Object.entries(allowances).map(([key, label], i) =>
         field(key, label, 0, expenseLimits[i], 100000)).join('')}</div>
@@ -169,9 +176,10 @@ function update() {
   feedback.textContent = '';
   find('textarea').hidden = true;
   const result = budget(program.value, plan);
-  const invalid = [...controls.querySelectorAll('input[type=number]')].filter(input => !input.validity.valid);
+  const invalid = [...panel.querySelectorAll('input[type=number]')].filter(input => !input.validity.valid);
   copy.disabled = print.disabled = !result || invalid.length > 0;
   if (copy.disabled) {
+    if (invalid.some(input => extraControls.contains(input)) || !result && !invalid.length) advanced.open = true;
     summary.textContent = invalid.length ? invalid.map(input =>
       `${input.labels[0].textContent} requires 0–${input.max} with up to two decimal places.`).join(' ') :
       'Check overlapping hours. Logged subsets must fit their totals, specialty hours must fit dual, and planned credits must fit flight hours.';
@@ -182,35 +190,39 @@ function update() {
   const timeline = weeks > 104
     ? `At ${plan.weekly} flight hours/week, this plan spans more than two years of flying. Increase weekly flight hours for a more practical planning timeline. The estimated investment is unchanged; no completion date is promised.`
     : weeks ? `At ${plan.weekly} flight hours/week, allow about ${weeks} flying week(s), averaging ${money(average)}/week across priced items. Weather, maintenance, proficiency and examiner availability can extend training. No completion date is promised.` : '';
+  const reviewOpen = find('.tc-review')?.open || false;
   summary.innerHTML = `
-    <h3>${courses[program.value].name} · ${scenario.selectedOptions[0].textContent}</h3>
-    <p>${result.hours} aircraft hours · ${plan.dual} dual + ${plan.rentalOnly} aircraft only · ${plan.ground} ground</p>
-    ${plan.specialHours ? `<p>${plan.specialHours} dual hours priced separately from Apex</p>` : ''}
-    ${program.value === 'instrument' ? `<p>Planned credit · ${plan.plannedInstrument} instrument + ${plan.plannedXC} cross-country PIC (may overlap)</p>` : ''}
+    <p class="tc-total-label">Estimated training investment · priced items</p>
+    <strong class="tc-total">${money(total)}</strong>
+    <p>${result.hours} aircraft hours · ${plan.ground} ground hours</p>
+    ${plan.specialHours && !plan.expenses.specialFee ? `<p class="tc-essential">${plan.specialHours} specialty flight hours require a separate quote and are excluded from this total.</p>` : ''}
+    ${plan.specialHours && plan.expenses.specialFee ? `<p>${plan.specialHours} specialty flight hours include your outside expense allowance.</p>` : ''}
+    ${scenario.value === 'faa' ? '<p class="tc-essential">Flight-only FAA illustration, not a minimum price. Ground training is excluded.</p>' : !plan.ground ? '<p class="tc-essential">Ground instruction is not included.</p>' : ''}
+    <p class="tc-disclosure">Proposed rates; actual costs vary with training progress. Unentered third-party costs, extra training and applicable taxes are not included. Confirm rates and briefing charges with Apex.</p>
     ${row('Apex wet rental', money(apex.aircraft))}
     ${row('Flight instruction', money(apex.flightInstruction))}
     ${row('Ground instruction', money(apex.groundInstruction))}
-    ${row('Apex training subtotal', money(apex.total))}
-    ${row(`Contingency (${plan.reserve}%)`, money(contingency))}
-    ${row('Training budget with reserve', money(apex.total + contingency))}
+    ${contingency ? row(`Contingency (${plan.reserve}%)`, money(contingency)) : ''}
     ${Object.entries(plan.expenses).filter(([, value]) => value).map(([key, value]) =>
       row(allowances[key], money(Math.round(value * 100)))).join('')}
-    ${row('Third-party allowances', money(external))}
-    <div class="tc-key" aria-hidden="true"><span>Apex</span><span>Reserve</span><span>External</span></div>
-    <div class="tc-bar" aria-hidden="true">${[apex.total, contingency, external].map(value =>
-      `<i style="flex-grow:${value}"></i>`).join('')}</div>
-    ${row('Estimated investment · priced items', money(total))}
     <p>${timeline}</p>
-    ${scenario.value === 'faa' ? `<p>${illustrations[program.value].note} Flight only. Ground costs excluded.</p>` : ''}
+    <details class="tc-review" ${reviewOpen ? 'open' : ''}>
+      <summary>Estimate details and eligibility notes</summary>
+      <p>${courses[program.value].name} · ${scenario.selectedOptions[0].textContent} · ${plan.dual} dual + ${plan.rentalOnly} aircraft only</p>
+      ${row('Apex training subtotal', money(apex.total))}
+      ${row('Third-party allowances', money(external))}
+      ${program.value === 'instrument' ? `<p>Planned credit · ${plan.plannedInstrument} instrument + ${plan.plannedXC} cross-country PIC (may overlap)</p>` : ''}
+      ${scenario.value === 'faa' ? `<p>${illustrations[program.value].note} Flight only. Ground costs excluded.</p>` : ''}
     ${scenario.value === 'personal' ? `<p>Prior experience · ${Object.entries(plan.prior).map(([key, value]) =>
       requirements[program.value][key][0] + ' ' + value + ' h').join(' · ')}</p>` : ''}
     <h3>Unpriced items and experience review</h3>
     <ul>${review(program.value, result)}</ul>
-    <p>Confirm briefing charges and aircraft rates with Apex. Applicable taxes may affect actual costs. This estimate cannot establish checkride eligibility. Review your logbook and plan with an instructor.</p>`;
+    <p>This estimate cannot establish checkride eligibility. Review your logbook and plan with an instructor.</p>
+    </details>`;
   live.textContent = 'Estimated investment for priced items ' + money(total);
 }
 
-controls.addEventListener('input', event => {
+panel.addEventListener('input', event => {
   const pair = event.target.closest('.tc-pair');
   if (!pair) return;
   const [number, slider] = pair.querySelectorAll('input');
@@ -249,10 +261,15 @@ scenario.onchange = () => {
 };
 find('#tc-reset').onclick = () => {
   scenario.value = 'apex';
+  advanced.open = false;
   render();
 };
 copy.onclick = async () => {
+  const details = find('.tc-review');
+  const wasOpen = details?.open;
+  if (details) details.open = true;
   const text = 'Apex Aviation · Proposed rates $185 wet / $70 instruction\n' + summary.innerText;
+  if (details) details.open = wasOpen;
   try {
     await navigator.clipboard.writeText(text);
     feedback.textContent = 'Estimate copied.';
@@ -265,6 +282,15 @@ copy.onclick = async () => {
     feedback.textContent = 'Copy the selected estimate manually.';
   }
 };
+let printReviewOpen;
+window.addEventListener('beforeprint', () => {
+  const details = find('.tc-review');
+  if (details) { printReviewOpen = details.open; details.open = true; }
+});
+window.addEventListener('afterprint', () => {
+  const details = find('.tc-review');
+  if (details && printReviewOpen !== undefined) details.open = printReviewOpen;
+});
 print.onclick = () => {
   track('printed');
   window.print();
