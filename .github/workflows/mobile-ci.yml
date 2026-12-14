@@ -54,6 +54,7 @@ jobs:
     if: github.event.pull_request.number == 385
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Observe public production package
         run: |
           for path in '' pitot-static content/labs.json o360-engine o360-app.js content/o360-four-stroke-lesson.json content/pitot-static-diagnose.json packages/o360-engine/0.1.1/manifest.json; do
@@ -62,12 +63,17 @@ jobs:
             if [[ "$path" == content/labs.json && "$status" == 200 ]]; then
               jq -e '.channel == "production" and ([.labs[] | select(.id == "pitot-static" and .status == "released" and .modes.diagnose == null)] | length == 1)' "$RUNNER_TEMP/response" && echo "::notice::Production registry confirms released Pitot without Diagnose"
             fi
+            file="site/systems-lab/$path"
+            if [[ -f "$file.html" ]]; then file="$file.html"; fi
+            if [[ -f "$file" ]] && cmp -s "$file" "$RUNNER_TEMP/response"; then
+              echo "::notice::Exact source match for $path"
+            fi
           done
-      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - working-directory: mobile-expo
+      - name: Run Expo Doctor online
+        working-directory: mobile-expo
         run: |
           npm ci
           set -o pipefail
@@ -75,3 +81,4 @@ jobs:
             grep -E '✖|checks passed|unexpected|failed|Warning:|Unknown packages' "$RUNNER_TEMP/doctor" | sed 's/^/::warning::/'
             exit 1
           }
+          grep -E 'checks passed|React Native Directory|Expo config .*schema' "$RUNNER_TEMP/doctor" | sed 's/^/::notice::/'

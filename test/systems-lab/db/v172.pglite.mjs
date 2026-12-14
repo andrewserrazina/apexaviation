@@ -48,10 +48,14 @@ await db.exec(`insert into public.systems_lab_attempts (profile_id, lab_id, lab_
 for (const f of ['supabase-portal-schema-v169-waitlist-submission-failure-log.sql', 'supabase-portal-schema-v170-flight-training-funnel-stats.sql', 'supabase-portal-schema-v171-geographic-qualification.sql']) await db.exec(read(f));
 const fnBefore = Number((await db.query(`select count(*) c from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows[0].c);
 const polBefore = (await db.query(`select tablename, policyname from pg_policies where schemaname = 'public' and tablename not in ('systems_lab_attempts','portal_lesson_progress') order by 1, 2`)).rows;
-const v172 = read('supabase-portal-schema-v172-systems-lab-progress.sql');
+// --v186 tests the forward migration directly on the pre-v172 schema.
+const r2 = process.argv.includes('--v186');
+const v172 = r2 ? fs.readFileSync(repo + '/supabase/migrations/20261214191000_v186_systems_lab_guided_progress.sql', 'utf8')
+  : read('supabase-portal-schema-v172-systems-lab-progress.sql');
+if (r2) ok('tracked migration matches portal mirror', v172 === read('supabase-portal-schema-v186-systems-lab-guided-progress.sql'));
 await db.exec(v172);
 let again = true; try { await db.exec(v172); } catch (e) { again = e.message; }
-ok('v172 applies cleanly and is re-runnable', again === true, again);
+ok('migration applies cleanly and is re-runnable', again === true, again);
 await db.exec(`grant select, insert, update, delete on public.portal_lesson_progress, public.systems_lab_attempts to authenticated;`);
 const old = await db.query(`select (select count(*) from portal_lesson_progress where lesson_id='weather-1' and step_index is null and completed) l, (select count(*) from systems_lab_attempts where attempt_type='knowledge_check' and item_id is null) a`);
 ok('existing lesson and attempt rows unchanged', Number(old.rows[0].l) === 1 && Number(old.rows[0].a) === 1);
@@ -110,9 +114,9 @@ ok('view marker upsert still works (no step columns)', !(await as(A, () => err(i
 
 // --- nothing beyond the declared changes
 const objs = await db.query(`select count(*) c from pg_trigger t join pg_class c on c.oid = t.tgrelid where c.relname in ('systems_lab_attempts','portal_lesson_progress') and not t.tgisinternal`);
-ok('no triggers on lab tables', Number(objs.rows[0].c) === 0);
+ok('only expected lab trigger', Number(objs.rows[0].c) === Number(r2));
 const fns = await db.query(`select count(*) c from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`);
-ok('v172 creates no functions (public function count unchanged)', Number(fns.rows[0].c) === fnBefore, `${fns.rows[0].c} vs ${fnBefore}`);
+ok('only expected public functions', Number(fns.rows[0].c) === fnBefore + Number(r2), `${fns.rows[0].c} vs ${fnBefore}`);
 
 // --- more attempts, devices and versions
 const dx2 = P.scenarioAttemptRow(A, 'pitot-static', '0.2.0-draft', 'ps-dx-02', { score: 2, total: 2, passed: true, results: [] }, crypto.randomUUID());
@@ -139,6 +143,33 @@ const stats = await as(ADMIN, () => db.query(`select public.get_flight_training_
 ok('get_flight_training_funnel_stats (v170) still runs for an admin', stats.rows[0].s.total_leads_all_time === 1, stats.rows[0].s);
 const denied = await as(A, () => err(db.query(`select public.get_flight_training_funnel_stats()`)));
 ok('...and still refuses a student', /Admin access required/.test(denied?.message || ''), denied?.message);
+
+if (r2) {
+  const key = "lesson_id = 'lab-pitot-static/guided'";
+  const current = async () => (await db.query(`select *, updated_at::text as revision from portal_lesson_progress where ${key}`)).rows[0];
+  const revision = (await current()).revision;
+  // Two clients read one snapshot. Commit native first and then stale web.
+  const cas = (step) => as(A, () => db.query(`update portal_lesson_progress set step_index=$1,
+    completed=false, updated_at='2099-01-01' where ${key} and updated_at=$2`, [step, revision]));
+  ok('first concurrent position update accepted', (await cas(5)).affectedRows === 1);
+  ok('stale second update rejected', (await cas(1)).affectedRows === 0 && (await current()).step_index === 5);
+  ok('server stamps revision despite fast clock', Date.parse((await current()).revision) < Date.now() + 60000);
+  await as(A, () => upsert(P.lessonRow(A, 'pitot-static', 'guided',
+    { ...st, step_index: 1, completed: false }, new Date('1999-01-01'))));
+  ok('legacy stale browser upsert cannot revoke completion', (await current()).completed);
+  ok('slow client cannot backdate revision', Date.parse((await current()).revision) > Date.now() - 60000);
+  await as(A, () => db.exec(`update portal_lesson_progress set content_version='0.10.0', step_index=0, completed=false where ${key}`));
+  const reset = await current();
+  ok('new content can restart while retaining completion', reset.content_version === '0.10.0' && reset.step_index === 0 && reset.completed);
+  await as(A, () => upsert(P.lessonRow(A, 'pitot-static', 'guided', { ...st, completed: false })));
+  const after = await current();
+  ok('older content cannot restore obsolete steps', after.content_version === '0.10.0' && after.step_index === 0 && after.completed);
+  await db.exec("update portal_lesson_progress set completed=false, updated_at='2001-01-01' where lesson_id='weather-1'");
+  ok('ordinary portal lesson can still clear completion and choose timestamp',
+    (await db.query("select * from portal_lesson_progress where lesson_id='weather-1' and not completed and updated_at='2001-01-01'")).rows.length === 1);
+  await db.exec("update portal_lesson_progress set updated_at='2001-01-01' where lesson_id='lab-pitot-static'");
+  ok('exposure markers unaffected', (await db.query("select * from portal_lesson_progress where lesson_id='lab-pitot-static' and updated_at='2001-01-01'")).rows.length === 1);
+}
 
 const failed = results.filter((r) => !r.pass);
 fs.writeFileSync(process.argv[3] || 'v172-results.json', JSON.stringify({ engine: 'PGlite 0.3 (PostgreSQL 17, WASM), local only', results }, null, 2));
