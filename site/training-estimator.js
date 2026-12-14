@@ -3,7 +3,7 @@ import {
 } from './training-cost.mjs';
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const money = cents => usd.format(cents / 100);
+const money = cents => usd.format((cents === 0 ? 0 : cents) / 100);
 const hours = value => Number(value.toFixed(2));
 const panel = document.querySelector('#training-cost');
 const find = selector => panel.querySelector(selector);
@@ -73,10 +73,11 @@ function render() {
   const [dual, solo, ground] = ranges[id];
   const personal = scenario.value === 'personal';
   const { section, paragraph } = course;
+  const subpart = { private: 'E', instrument: 'B', commercial: 'F' }[id];
   plan = preset(id, scenario.value);
   find('.tc-plan').innerHTML = `
     <strong>Selected FAA minimums</strong> ·
-    <a class="tc-rule" href="https://www.ecfr.gov/current/title-14/section-${section}#p-${section}(${paragraph})">14 CFR § ${section}(${paragraph})</a>
+    <a class="tc-rule" href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-${subpart}/section-${section}">14 CFR § ${section}(${paragraph})</a>
     <p>${course.minimum}</p>
     <strong>Apex syllabus budget</strong>
     <p class="tc-budget">${course.dual + course.rentalOnly} flight + ${course.ground} ground hours</p>
@@ -178,7 +179,9 @@ function update() {
     return;
   }
   const { apex, external, contingency, total, weeks, average } = result;
-  const timeline = weeks ? `At ${plan.weekly} flight hours/week, allow about ${weeks} flying week(s), averaging ${money(average)}/week across priced items. Weather, maintenance, proficiency and examiner availability can extend training. No completion date is promised.` : '';
+  const timeline = weeks > 104
+    ? `At ${plan.weekly} flight hours/week, this plan spans more than two years of flying. Increase weekly flight hours for a more practical planning timeline. The estimated investment is unchanged; no completion date is promised.`
+    : weeks ? `At ${plan.weekly} flight hours/week, allow about ${weeks} flying week(s), averaging ${money(average)}/week across priced items. Weather, maintenance, proficiency and examiner availability can extend training. No completion date is promised.` : '';
   summary.innerHTML = `
     <h3>${courses[program.value].name} · ${scenario.selectedOptions[0].textContent}</h3>
     <p>${result.hours} aircraft hours · ${plan.dual} dual + ${plan.rentalOnly} aircraft only · ${plan.ground} ground</p>

@@ -114,6 +114,27 @@ class Estimator(unittest.TestCase):
         self.assertIn("30 h cross-country PIC", self.summary.inner_text())
         self.assertIn("$14,455.00", self.summary.inner_text())
 
+    def test_release_polish(self):
+        self.open_page()
+        for course, subpart, section in [("private", "E", "61.109"), ("instrument", "B", "61.65"), ("commercial", "F", "61.129")]:
+            self.field("program").select_option(course)
+            self.assertEqual(self.panel.locator(".tc-rule").get_attribute("href"),
+                f"https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-{subpart}/section-{section}")
+        self.field("program").select_option("private")
+        self.field("weekly").fill("0.01")
+        self.assertIn("more than two years", self.summary.inner_text())
+        self.assertIn("$17,625.00", self.summary.inner_text())
+        self.field("dual").fill("-0")
+        self.field("rentalOnly").fill("-0")
+        self.field("ground").fill("-0")
+        self.assertNotIn("-$0.00", self.summary.inner_text())
+        self.assertIn("$0.00", self.summary.inner_text())
+        self.page.goto(f"{BASE}/private-pilot-training.html#budget")
+        self.assertEqual(self.page.locator("#budget").count(), 1)
+        self.assertEqual(self.page.locator("#training-cost").count(), 1)
+        self.page.goto(f"{BASE}/blog-how-long-does-it-take-to-get-a-private-pilot-license-in-austin-texas.html")
+        self.assertEqual(self.page.locator('a[href="private-pilot-training#training-cost"]').count(), 1)
+
     def test_analytics_and_exports(self):
         self.open_page()
         page = self.page

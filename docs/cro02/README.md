@@ -38,9 +38,9 @@ A personalized scenario starts with syllabus hours and no prior credit. Editing 
 
 Independent review supplied with R1 reported these eCFR sections current December 10, 2026. This environment returned HTTP 403 on direct retrieval. **An independent instructor must verify the current regulations, allocations, aircraft qualifications and billing assumptions before release.** No illustration is a universal minimum price or a checkride eligibility determination.
 
-- [§61.109(a)](https://www.ecfr.gov/current/title-14/section-61.109) uses 30 dual and 10 solo from zero. The example assigns the additional 10 hours beyond 20 dual to instruction. Required flight types still apply.
-- [§61.65(d)](https://www.ecfr.gov/current/title-14/section-61.65) assumes a private pilot with 50 qualifying XC PIC including 10 airplane, zero instrument and 40 planned qualifying CFII hours. The 15 CFII hours are nested. Ordinary taxi and visual flight can increase billed time.
-- [§61.129(a)](https://www.ecfr.gov/current/title-14/section-61.129) starts at 220 airplane hours, 90 PIC, 40 PIC XC and no applicable instrument or specialty training. It assigns 10 instrument dual, 10 qualifying specialty dual and 10 solo. At least 10 additional hours must satisfy both PIC and XC. Verify §61.129(a)(3)(ii) and (j), specified training, night, cross-country and solo conditions independently.
+- [§61.109(a)](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-E/section-61.109) uses 30 dual and 10 solo from zero. The example assigns the additional 10 hours beyond 20 dual to instruction. Required flight types still apply.
+- [§61.65(d)](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-B/section-61.65) assumes a private pilot with 50 qualifying XC PIC including 10 airplane, zero instrument and 40 planned qualifying CFII hours. The 15 CFII hours are nested. Ordinary taxi and visual flight can increase billed time.
+- [§61.129(a)](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-F/section-61.129) starts at 220 airplane hours, 90 PIC, 40 PIC XC and no applicable instrument or specialty training. It assigns 10 instrument dual, 10 qualifying specialty dual and 10 solo. At least 10 additional hours must satisfy both PIC and XC. Verify §61.129(a)(3)(ii) and (j), specified training, night, cross-country and solo conditions independently.
 
 FAA examples omit ground and all external costs until entered. All allowances are unverified, with zero indicating no budget assigned. The reserve applies to Apex charges only. Dollar amounts use cents, rounded once per charge and reserve. Average weekly investment divides priced items by the whole number of flying weeks rounded up. This does not forecast actual payments, taxes, interruptions or examiner schedules.
 
@@ -53,3 +53,7 @@ The shared tracker receives program and scenario codes for training_estimator_vi
 ## Reproduction
 
 From the repository root with Node, Python Playwright and Chrome or Chromium installed, run `node --test test/training-cost.test.mjs`. Serve `site/` with `python -m http.server 3012 --bind 127.0.0.1 --directory site` and run `python test/training_estimator_browser.py`. Set CAPTURE=1 to refresh the two pricing page panel screenshots. Eight route cases cover four pages at 1440×900 and 375×812. Three additional cases cover personalized expenses, program illustrations, and analytics with exports.
+
+## R3 release corrections
+
+Full canonical eCFR section paths replace abbreviated links; the old private budget fragment is retained and the blog link points to the current estimator. Currency formatting normalizes signed zero. Timelines beyond 104 flying weeks display a planning warning instead of an impractical week count; calculations and prices remain unchanged. Dedicated browser regression coverage added. Live public link accessibility and final CI remain release checks.
