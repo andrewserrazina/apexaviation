@@ -1,15 +1,14 @@
 # MOB03B · Controlled validation and rollback
 
-## Dependency register
+## Production deployment sequence and dependencies
 
-| Gate | Owner and evidence needed |
-|---|---|
-| Code and content | Independent reviewer verifies the exact SHA, release.json pins, device build provenance and no draft/review route. No educational promotion is authorized |
-| Database | Database owner confirms applied v168 and v172, profile policies, member read/write privileges, lesson columns and the profile/client attempt unique index in the intended test environment. If absent, pause cross-device validation and seek separate authorization |
-| Web | Web owner verifies Pages uses the production packager and output per the #362 runbook. Check hub and Pitot return 200, engine redirects to hub, engine assets and Diagnose JSON return 404. Resolve any unexpected exposure independently |
-| Shared-device privacy | Verify web account switching on the same browser. Existing web local fallback uses a lab/lesson key without a profile in site/systems-lab/lib/progress.js. Treat any cross-account carryover as a release blocker. Native caches are profile-scoped |
-| Connectivity | Repeat Expo Doctor with access to Expo and React Native Directory. Confirm public client configuration points to an authorized isolated environment with test users and no service-role key |
-| Distribution | Release owner approves paid EAS build and Apple upload separately. No submission or automatic distribution during engineering review |
+**Hold public release.** No deployment actions below are authorized by the remediation request. Obtain separate authorization for database, Cloudflare, merge, build and submission operations.
+
+1. **Contain web exposure first.** The December 14 public probes confirmed candidate and draft files are directly reachable. With owner authorization, the Pages operator should verify the production project, branch, root and build logs. From repository root use `node scripts/systems-lab/package-site.mjs --src site --out dist` with output `dist` as documented in the [runbook](../systems-lab-v0.2/DEPLOYMENT_RUNBOOK_PR362.md). Rebuild the approved main revision through the production channel. Purge affected cached responses if needed. Require 200 for the hub and Pitot, a filtered production registry, 302 to the hub for the engine route, and 404 for engine JS, lesson, manifest, callouts and Pitot Diagnose JSON. Stop if any candidate content remains accessible.
+2. **Stage the schema and both clients.** Rehearse the tracked v186 file on an authorized isolated copy. Verify v168, own-profile policies, existing data, column constraints and unique retry IDs. Check permission for conditional updates with returned rows. Complete the integrated checklist below using isolated test accounts before a production rollout. A paid TestFlight build or upload needs its own approval.
+3. **Database owner gate.** Recheck the live migration ledger and schema immediately before the window. Confirm history through v185, no version/timestamp collision or conflicting DDL, a recovery point, and no unrelated pending migrations in the deployment set. Coordinate any automatic integration on merge. With explicit authorization apply only `20261214191000_v186_systems_lab_guided_progress.sql` through the tracked migration process. Never apply the historical v172 draft or run the portal mirror separately. Verify the ledger, four columns, constraints, partial index, guided-only trigger and unchanged member policies before enabling clients.
+4. **Client release.** With approval, merge the validated revision and publish the web client through the verified packaging path. Recheck the URL matrix, versioned scripts and authenticated resume on approved accounts. Confirm old browser sessions cannot revoke completion. Stop on account crossover, failed sync or unintended exposure. Only then proceed with separately authorized native distribution. No educational promotion.
+5. **Observe and roll back.** Monitor sync errors, duplicate attempts and WebView failures. Pause distribution on regressions. Keep the packaging filter and additive schema in place when rolling clients back. Never roll back to an artifact exposing unreleased content. Any schema reversal needs separate recovery review.
 
 ## Reproduce before requesting a build
 
@@ -44,8 +43,12 @@ Record commit, asset hash, build ID, iOS version, device, tester and date. Use t
 - [ ] Switch tabs and background during a climb and while the aircraft is moving. Check frame activity falls to idle, no audio, foreground preserves state, and touch remains responsive. Use Instruments over 20 open/close cycles to verify WebView/GPU allocations settle without sustained growth.
 - [ ] Confirm first-party opened, started/resumed, lesson completion and quiz completion events are not doubled on retries or foregrounding. Verify no tokens, personal text or answers in analytics.
 
+- [ ] In one browser seed unowned v1 progress. Test anonymous → A → B → A, offline and online. Change users during load and while a save is pending. Verify no carryover or late upload and unchanged legacy data.
+- [ ] Hold an older browser tab open while native completes. Resume from a second browser, then save from the stale tab. Verify completion remains true. Test both clock directions, changed content version and a clean completed native cache with an incomplete remote row. Confirm repair preserves the remote step and version.
+- [ ] Confirm a non-lab lesson still allows normal completion changes, and exposure markers and readiness remain unaffected.
+
 Any account crossover, draft exposure, missing package, wrong resume, duplicate attempt, uncontrolled rendering or reproducible crash is a stop condition. Reproduce, document and retest before distribution.
 
 ## Rollback
 
-Before merge, leave the PR in draft or close it. For controlled testing, stop distribution, expire the affected build and direct testers to a previously approved build. Preserve unsynced test-device work where possible. If merged, obtain owner authorization for a revert PR restoring the prior mobile implementation and CI, rerun all gates and distribute a replacement only after approval. Leave v168/v172 and existing student rows intact. No database rollback, Cloudflare edit or content promotion is part of native rollback.
+Before merge, leave the PR in draft or close it. For controlled testing, stop distribution, expire the affected build and direct testers to a previously approved build. Preserve unsynced test-device work where possible. If merged, obtain owner authorization for a revert PR restoring the prior mobile implementation and CI, rerun all gates and distribute a replacement only after approval. Leave v168/v186 and existing student rows intact. No database rollback, Cloudflare edit or content promotion is part of native rollback.
