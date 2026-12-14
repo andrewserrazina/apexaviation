@@ -35,7 +35,8 @@ describe('create-checkout-session pay-invoice: resumes an open session instead o
   const branch = payInvoiceBranch()
 
   it('selects stripe_session_id on the invoice so a prior attempt can be checked', () => {
-    expect(branch).toMatch(/\.select\(['"]id, student_id, description, amount_cents, status, stripe_session_id, invoice_status['"]\)/)
+    expect(branch).toMatch(/\.select\(`\$\{baseInvoiceColumns\}, invoice_status`\)/)
+    expect(branch).toMatch(/baseInvoiceColumns = ['"]id, student_id, description, amount_cents, status, stripe_session_id['"]/)
   })
 
   it('retrieves the existing Stripe session when one is already on record for this invoice', () => {

@@ -1085,26 +1085,71 @@ serve(async (req) => {
       const invoiceId = body.invoice_id
       if (!invoiceId) return jsonError('Missing invoice_id', 400)
 
-      const { data: invoice } = await supabase
-        .from('invoices')
-        .select('id, student_id, description, amount_cents, status, stripe_session_id, invoice_status')
-        .eq('id', invoiceId)
-        .maybeSingle()
-      if (!invoice) return jsonError('Invoice not found', 404)
-      // PAY01-R4 financial isolation: invoice_status is null for every
-      // legacy invoice this function was built for, and non-null
-      // ('draft' | 'finalized' | 'void', v178) for every PAY01 invoice --
-      // a completely separate lifecycle with its own payment collection
-      // path (gated behind PAY01_PAYMENTS_ENABLED) and its own isolated
-      // webhook, neither of which this legacy live-Stripe endpoint goes
-      // through. Without this check, this endpoint would still find a
+      // PAY01-R4 financial isolation, made backward-compatible with the
+      // pre-v178 schema (Final Predeployment Review, round 2): invoice_status
+      // is null for every legacy invoice this function was built for, and
+      // non-null ('draft' | 'finalized' | 'void', v178) for every PAY01
+      // invoice -- a completely separate lifecycle with its own payment
+      // collection path (gated behind PAY01_PAYMENTS_ENABLED) and its own
+      // isolated webhook, neither of which this legacy live-Stripe endpoint
+      // goes through. Without this check, this endpoint would still find a
       // PAY01 invoice (same invoices table) and -- as long as its
       // student_id and balance checks below happened to pass -- create a
       // real live Stripe Checkout Session for it, collecting real money
-      // completely outside every PAY01 safeguard. This must be checked
-      // before the ownership/balance checks below, not after, so a PAY01
-      // invoice is refused the same way regardless of whose it is.
-      if (invoice.invoice_status !== null) return jsonError('This invoice cannot be paid through this endpoint', 404)
+      // completely outside every PAY01 safeguard.
+      //
+      // This function is intentionally deployed BEFORE the v176-v185
+      // migrations land, so invoice_status does not exist in production
+      // yet at first deploy. Selecting a column PostgREST doesn't know
+      // about fails the whole query (Postgres code 42703, "undefined
+      // column") -- confirmed directly against production -- which would
+      // otherwise turn into a false "Invoice not found" for every legacy
+      // invoice and take down all of today's Checkout payment collection.
+      // Handle exactly that one, specific, identifiable error by falling
+      // back to the pre-fix column list: with no invoice_status column at
+      // all, there is no PAY01 invoice lifecycle yet to isolate against,
+      // so every invoice in that world is necessarily legacy. Any OTHER
+      // database error is NOT given this treatment -- it fails closed
+      // (500, no Checkout Session created) rather than silently falling
+      // back to unprotected pre-fix behavior, so a real outage or a real
+      // future schema problem can never be misread as "must be the
+      // pre-migration case, allow it."
+      const baseInvoiceColumns = 'id, student_id, description, amount_cents, status, stripe_session_id'
+      let invoice: { id: string; student_id: string; description: string | null; amount_cents: number; status: string; stripe_session_id: string | null } | null = null
+      let invoiceStatus: string | null = null
+      {
+        const { data, error } = await supabase
+          .from('invoices')
+          .select(`${baseInvoiceColumns}, invoice_status`)
+          .eq('id', invoiceId)
+          .maybeSingle()
+        if (error) {
+          if (error.code === '42703') {
+            // Pre-v178 schema: invoice_status itself doesn't exist. The
+            // other 6 columns above are long-established and unrelated to
+            // this migration, so a 42703 on this exact select can only be
+            // this one new column -- safe and narrow to special-case.
+            const fallback = await supabase
+              .from('invoices')
+              .select(baseInvoiceColumns)
+              .eq('id', invoiceId)
+              .maybeSingle()
+            if (fallback.error) return jsonError('Unable to look up invoice', 500)
+            invoice = fallback.data
+            invoiceStatus = null
+          } else {
+            return jsonError('Unable to look up invoice', 500)
+          }
+        } else {
+          invoice = data
+          invoiceStatus = data ? data.invoice_status : null
+        }
+      }
+      if (!invoice) return jsonError('Invoice not found', 404)
+      // This must be checked before the ownership/balance checks below,
+      // not after, so a PAY01 invoice is refused the same way regardless
+      // of whose it is.
+      if (invoiceStatus !== null) return jsonError('This invoice cannot be paid through this endpoint', 404)
       // Service-role client bypasses RLS, so this is the actual
       // authorization check: only the student this invoice is billed to
       // can pay it through this endpoint. An admin collecting payment
