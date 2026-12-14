@@ -53,11 +53,10 @@ class Estimator(unittest.TestCase):
             p.getBoundingClientRect().right <= innerWidth"""))
         if os.getenv("CAPTURE") and slug == "pricing":
             self.panel.screenshot(path=f"docs/cro02/estimate-{width}.png")
+        self.assertFalse(self.field("scenario").is_visible())
+        self.assertFalse(self.panel.locator(".tc-rule").is_visible())
+        self.assertTrue(self.panel.locator(".tc-total").is_visible())
         self.field("program").focus()
-        self.page.keyboard.press("Tab")
-        self.assertTrue(self.field("scenario").evaluate("e => e === document.activeElement"))
-        self.page.keyboard.press("Tab")
-        self.assertTrue(self.page.locator(":focus").get_attribute("href").startswith("https://www.ecfr.gov/"))
         self.page.keyboard.press("Tab")
         self.assertTrue(self.field("dual").evaluate("e => e === document.activeElement"))
         self.field("dual").fill("250.25")
@@ -83,14 +82,16 @@ class Estimator(unittest.TestCase):
 
     def test_personal_and_expenses(self):
         self.open_page(width=375)
+        self.panel.locator("#tc-advanced > summary").click()
         self.field("scenario").select_option("personal")
         self.field("priorDual").fill("15")
         self.assertTrue(self.field("print").is_disabled())
         self.field("total").fill("25")
+        self.panel.locator(".tc-review > summary").click()
         self.assertIn("Qualifying dual 5 h", self.summary.inner_text())
         self.field("weekly").fill("3")
         self.field("reserve").fill("10")
-        self.panel.locator("summary").click()
+        self.panel.locator(".tc-expenses > summary").click()
         self.field("examiner").fill("500.25")
         self.assertIn("$19,887.75", self.summary.inner_text())
         self.assertIn("21 flying week", self.summary.inner_text())
@@ -100,22 +101,25 @@ class Estimator(unittest.TestCase):
 
     def test_program_scenarios(self):
         self.open_page()
+        self.panel.locator("#tc-advanced > summary").click()
         for course, price in [("private", "$9,500.00"), ("instrument", "$10,200.00"), ("commercial", "$4,400.00")]:
             self.field("program").select_option(course)
             self.field("scenario").select_option("faa")
             self.assertIn(price, self.summary.inner_text())
-        self.assertIn("10 specialty hours await", self.summary.inner_text())
-        self.panel.locator("summary").click()
+        self.assertIn("10 specialty flight hours require a separate quote", self.summary.inner_text())
+        self.panel.locator(".tc-expenses > summary").click()
         self.field("specialFee").fill("3200")
         self.assertIn("$7,600.00", self.summary.inner_text())
         self.field("program").select_option("instrument")
         self.field("plannedXC").fill("20")
         self.field("plannedInstrument").fill("40")
+        self.panel.locator(".tc-review > summary").click()
         self.assertIn("30 h cross-country PIC", self.summary.inner_text())
         self.assertIn("$14,455.00", self.summary.inner_text())
 
     def test_release_polish(self):
         self.open_page()
+        self.panel.locator("#tc-advanced > summary").click()
         for course, subpart, section in [("private", "E", "61.109"), ("instrument", "B", "61.65"), ("commercial", "F", "61.129")]:
             self.field("program").select_option(course)
             self.assertEqual(self.panel.locator(".tc-rule").get_attribute("href"),
@@ -143,6 +147,7 @@ class Estimator(unittest.TestCase):
         page.evaluate("window.scrollTo(0, 0)")
         self.panel.scroll_into_view_if_needed()
         self.field("program").select_option("instrument")
+        self.panel.locator("#tc-advanced > summary").click()
         self.field("scenario").select_option("personal")
         slider = self.panel.get_by_role("slider", name="Dual aircraft")
         for _ in range(4):

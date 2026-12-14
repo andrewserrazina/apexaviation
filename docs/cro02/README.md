@@ -57,3 +57,7 @@ From the repository root with Node, Python Playwright and Chrome or Chromium ins
 ## R3 release corrections
 
 Full canonical eCFR section paths replace abbreviated links; the old private budget fragment is retained and the blog link points to the current estimator. Currency formatting normalizes signed zero. Timelines beyond 104 flying weeks display a planning warning instead of an impractical week count; calculations and prices remain unchanged. Dedicated browser regression coverage added. Live public link accessibility and final CI remain release checks.
+
+## R4 student experience
+
+Default view shows the program, three hour controls, proposed hourly rates, prominent priced total, itemized training costs, concise exclusions and primary plan CTA. Advanced planning retains presets, prior experience, specialty hours, credit, reserve, weekly pace, expenses, regulatory references and exports. Detailed eligibility notes are expandable; commercial specialty exclusions and flight-only ground exclusions remain visible. No changes to training-cost.mjs, rates, presets, analytics or waitlist payload. Browser tests updated for the new disclosure layout; final CI and visual acceptance required.
