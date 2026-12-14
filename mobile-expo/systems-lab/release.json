@@ -1,0 +1,16 @@
+{
+  "id": "pitot-static",
+  "version": "0.1.0",
+  "steps": 8,
+  "questions": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+  ],
+  "pass": 5,
+  "sha256": "3cc7085e1cc9fcaa57388f65275d4b14e15b0c393f8a145f714a7a19e5d125a4",
+  "md5": "fc046dfdf4883fe76be5a5b2b46c9db1"
+}

@@ -89,6 +89,15 @@ function PackCard({ pack }: { pack: MobileStudyPackSummary }) {
   )
 }
 
+function SystemsLabCard() {
+  return (
+    <Card accent="gold">
+      <SectionHeader title="Systems Lab" subtitle="Explore a PA-28 in 3D and see how its instruments respond to a blockage." />
+      <Button label="Open Systems Lab" onPress={() => router.push('/(app)/library/systems-lab')} />
+    </Card>
+  )
+}
+
 export default function LibraryTabScreen() {
   const bootstrap = useBootstrapContext()
   // Sprint 1C Phase 2: Library is browsable without checkride_prep, so
@@ -106,7 +115,8 @@ export default function LibraryTabScreen() {
 
   if (error) {
     return (
-      <Screen scroll={false}>
+      <Screen>
+        <SystemsLabCard />
         <ErrorState message={error.userMessage} onRetry={refresh} />
       </Screen>
     )
@@ -118,6 +128,8 @@ export default function LibraryTabScreen() {
     <Screen refreshing={refreshing} onRefresh={refresh}>
       <SectionHeader title="Library" subtitle="Study Packs for focused, self-paced review" />
 
+      <SystemsLabCard />
+
       {/* Phase 3 (Ground School mobile): entry point card, mirroring
           Review Queue's own card-on-a-related-tab pattern rather than a
           dedicated bottom tab (see app/(app)/ground-school/_layout.tsx's
@@ -126,18 +138,6 @@ export default function LibraryTabScreen() {
         <SectionHeader title="Ground School" subtitle="The full 20-module Private Pilot curriculum workbook" />
         <Button label="Open Ground School" onPress={() => router.push('/(app)/ground-school')} />
       </Card>
-
-      {__DEV__ ? (
-        // MOB03A-R3: temporary DEV-only entry point into the Systems Lab
-        // feasibility prototype (app/(app)/dev/systems-lab-prototype.tsx),
-        // same href: null + explicit-button pattern as Ground School above.
-        // Never rendered in a production build -- remove once the
-        // prototype graduates to a real integration or is no longer needed.
-        <Card>
-          <SectionHeader title="Systems Lab Prototype (dev)" subtitle="Internal feasibility test -- not for students" />
-          <Button label="Open Systems Lab Prototype" onPress={() => router.push('/(app)/dev/systems-lab-prototype')} />
-        </Card>
-      ) : null}
 
       {packs.length === 0 ? (
         <EmptyState title="Nothing here yet" message="Study Packs will appear here as they become available." />

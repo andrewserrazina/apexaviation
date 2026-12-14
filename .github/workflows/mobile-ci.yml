@@ -5,12 +5,16 @@ on:
     branches: [main]
     paths:
       - 'mobile-expo/**'
+      - 'site/systems-lab/**'
+      - 'scripts/systems-lab/package-site.mjs'
       - 'shared/**'
       - '.github/workflows/mobile-ci.yml'
   pull_request:
     branches: [main]
     paths:
       - 'mobile-expo/**'
+      - 'site/systems-lab/**'
+      - 'scripts/systems-lab/package-site.mjs'
       - 'shared/**'
       - '.github/workflows/mobile-ci.yml'
   workflow_dispatch:
@@ -38,5 +42,9 @@ jobs:
           cache-dependency-path: mobile-expo/package-lock.json
 
       - run: npm ci
+      - run: npm run lab:verify
+      - run: node --test systems-lab/release.test.mjs
       - run: npm run typecheck
       - run: npm test -- --ci
+      - run: npx --no-install expo export --platform ios --max-workers 2
+      - run: node systems-lab/verify-export.mjs
