@@ -1085,12 +1085,71 @@ serve(async (req) => {
       const invoiceId = body.invoice_id
       if (!invoiceId) return jsonError('Missing invoice_id', 400)
 
-      const { data: invoice } = await supabase
-        .from('invoices')
-        .select('id, student_id, description, amount_cents, status')
-        .eq('id', invoiceId)
-        .maybeSingle()
+      // PAY01-R4 financial isolation, made backward-compatible with the
+      // pre-v178 schema (Final Predeployment Review, round 2): invoice_status
+      // is null for every legacy invoice this function was built for, and
+      // non-null ('draft' | 'finalized' | 'void', v178) for every PAY01
+      // invoice -- a completely separate lifecycle with its own payment
+      // collection path (gated behind PAY01_PAYMENTS_ENABLED) and its own
+      // isolated webhook, neither of which this legacy live-Stripe endpoint
+      // goes through. Without this check, this endpoint would still find a
+      // PAY01 invoice (same invoices table) and -- as long as its
+      // student_id and balance checks below happened to pass -- create a
+      // real live Stripe Checkout Session for it, collecting real money
+      // completely outside every PAY01 safeguard.
+      //
+      // This function is intentionally deployed BEFORE the v176-v185
+      // migrations land, so invoice_status does not exist in production
+      // yet at first deploy. Selecting a column PostgREST doesn't know
+      // about fails the whole query (Postgres code 42703, "undefined
+      // column") -- confirmed directly against production -- which would
+      // otherwise turn into a false "Invoice not found" for every legacy
+      // invoice and take down all of today's Checkout payment collection.
+      // Handle exactly that one, specific, identifiable error by falling
+      // back to the pre-fix column list: with no invoice_status column at
+      // all, there is no PAY01 invoice lifecycle yet to isolate against,
+      // so every invoice in that world is necessarily legacy. Any OTHER
+      // database error is NOT given this treatment -- it fails closed
+      // (500, no Checkout Session created) rather than silently falling
+      // back to unprotected pre-fix behavior, so a real outage or a real
+      // future schema problem can never be misread as "must be the
+      // pre-migration case, allow it."
+      const baseInvoiceColumns = 'id, student_id, description, amount_cents, status, stripe_session_id'
+      let invoice: { id: string; student_id: string; description: string | null; amount_cents: number; status: string; stripe_session_id: string | null } | null = null
+      let invoiceStatus: string | null = null
+      {
+        const { data, error } = await supabase
+          .from('invoices')
+          .select(`${baseInvoiceColumns}, invoice_status`)
+          .eq('id', invoiceId)
+          .maybeSingle()
+        if (error) {
+          if (error.code === '42703') {
+            // Pre-v178 schema: invoice_status itself doesn't exist. The
+            // other 6 columns above are long-established and unrelated to
+            // this migration, so a 42703 on this exact select can only be
+            // this one new column -- safe and narrow to special-case.
+            const fallback = await supabase
+              .from('invoices')
+              .select(baseInvoiceColumns)
+              .eq('id', invoiceId)
+              .maybeSingle()
+            if (fallback.error) return jsonError('Unable to look up invoice', 500)
+            invoice = fallback.data
+            invoiceStatus = null
+          } else {
+            return jsonError('Unable to look up invoice', 500)
+          }
+        } else {
+          invoice = data
+          invoiceStatus = data ? data.invoice_status : null
+        }
+      }
       if (!invoice) return jsonError('Invoice not found', 404)
+      // This must be checked before the ownership/balance checks below,
+      // not after, so a PAY01 invoice is refused the same way regardless
+      // of whose it is.
+      if (invoiceStatus !== null) return jsonError('This invoice cannot be paid through this endpoint', 404)
       // Service-role client bypasses RLS, so this is the actual
       // authorization check: only the student this invoice is billed to
       // can pay it through this endpoint. An admin collecting payment
@@ -1098,6 +1157,43 @@ serve(async (req) => {
       if (invoice.student_id !== userData.user.id) return jsonError('Not your invoice', 403)
       if (invoice.status === 'paid') return jsonError('This invoice is already paid', 409)
       if (!invoice.amount_cents || invoice.amount_cents <= 0) return jsonError('Invoice has no balance due', 400)
+
+      // Double-payment guard: `invoice.status !== 'paid'` by itself only
+      // rules out an invoice that's already been fully paid -- it does
+      // nothing to stop a second Checkout Session being created while a
+      // FIRST one is still open (a double-click, two tabs, or a resumed
+      // page), which would let the same invoice be charged twice on two
+      // separate Stripe sessions. There is no new column to track this
+      // with here -- adding one is schema work for PAY01-C's invoice
+      // extension, not an R1 correction -- so this reuses the existing
+      // stripe_session_id column (previously only ever written by the
+      // webhook on success) and asks Stripe itself, the actual source of
+      // truth for whether a session is still payable, rather than
+      // inventing a local "pending" flag that could get stuck forever if
+      // the student simply abandons checkout (Stripe already expires an
+      // unpaid session on its own; a local flag would not).
+      if (invoice.stripe_session_id) {
+        try {
+          const existing = await stripe.checkout.sessions.retrieve(invoice.stripe_session_id)
+          if (existing.status === 'open') {
+            return new Response(JSON.stringify({ url: existing.url, amount: invoice.amount_cents, resumed: true }), {
+              status: 409,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            })
+          }
+          // 'complete' or 'expired': that attempt is over (complete
+          // should be rare here, since a completed session's webhook
+          // would normally have already flipped status to 'paid' above;
+          // treating it as "not blocking" rather than erroring is the
+          // safe side of that race -- the webhook, not this endpoint,
+          // is what actually marks the invoice paid). Fall through to
+          // create a fresh session.
+        } catch (_retrieveErr) {
+          // Unknown/deleted session on Stripe's side -- nothing to
+          // resume. Fall through to create a fresh session rather than
+          // blocking the student on a Stripe-side lookup failure.
+        }
+      }
 
       const { data: lineItemRows } = await supabase
         .from('invoice_line_items')
@@ -1120,6 +1216,17 @@ serve(async (req) => {
         success_url: `${siteOrigin}/billing?paid=1&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${siteOrigin}/billing?checkout_cancelled=1`,
       })
+
+      // Claim the invoice for this session immediately, the same
+      // race-safe way handlePayInvoice() in stripe-webhook claims it for
+      // payment (UPDATE ... WHERE status <> 'paid'): this is what makes
+      // the "resume the open session" check above effective against a
+      // truly concurrent second request, not just a later one. If this
+      // affects zero rows, the invoice was marked paid by a concurrent
+      // webhook in the instant between the check above and here; the
+      // new Stripe session is simply never used for anything in that
+      // case and expires on its own -- never a double charge either way.
+      await supabase.from('invoices').update({ stripe_session_id: session.id }).eq('id', invoiceId).neq('status', 'paid')
 
       return new Response(JSON.stringify({ url: session.url, amount: invoice.amount_cents }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

@@ -17,9 +17,11 @@ const OperationsCalendar = lazy(() => import('./pages/OperationsCalendar'))
 const Logbook = lazy(() => import('./pages/Logbook'))
 const TrainingRecords = lazy(() => import('./pages/TrainingRecords'))
 const Billing = lazy(() => import('./pages/Billing'))
+const Invoicing = lazy(() => import('./pages/Invoicing'))
 const GroundSchedule = lazy(() => import('./pages/GroundSchedule'))
 const Documents = lazy(() => import('./pages/Documents'))
 const Aircraft = lazy(() => import('./pages/Aircraft'))
+const DispatchCenter = lazy(() => import('./pages/DispatchCenter'))
 const Analytics = lazy(() => import('./pages/Analytics'))
 const MarketingFunnel = lazy(() => import('./pages/MarketingFunnel'))
 const Profile = lazy(() => import('./pages/Profile'))
@@ -33,6 +35,7 @@ const Nonbuyers = lazy(() => import('./pages/Nonbuyers'))
 const DpeContent = lazy(() => import('./pages/DpeContent'))
 const Reports = lazy(() => import('./pages/Reports'))
 const Payroll = lazy(() => import('./pages/Payroll'))
+const FinancialDashboard = lazy(() => import('./pages/FinancialDashboard'))
 const MockOralRequests = lazy(() => import('./pages/MockOralRequests'))
 const MockOralDashboard = lazy(() => import('./pages/MockOralDashboard'))
 const MockOralAvailability = lazy(() => import('./pages/MockOralAvailability'))
@@ -78,6 +81,7 @@ export default function App() {
                 <Route path="/students"    element={<ProtectedRoute roles={['admin', 'office_manager']}><Students /></ProtectedRoute>} />
                 <Route path="/instructors" element={<ProtectedRoute><Instructors /></ProtectedRoute>} />
                 <Route path="/aircraft"    element={<ProtectedRoute><Aircraft /></ProtectedRoute>} />
+                <Route path="/dispatch-center" element={<ProtectedRoute roles={['admin', 'instructor']}><DispatchCenter /></ProtectedRoute>} />
                 <Route path="/analytics"   element={<ProtectedRoute adminOnly><Analytics /></ProtectedRoute>} />
                 <Route path="/marketing-funnel" element={<ProtectedRoute adminOnly><MarketingFunnel /></ProtectedRoute>} />
                 <Route path="/profile"     element={<ProtectedRoute><Profile /></ProtectedRoute>} />
@@ -87,6 +91,7 @@ export default function App() {
                 <Route path="/logbook"     element={<ProtectedRoute><Logbook /></ProtectedRoute>} />
                 <Route path="/training-records" element={<ProtectedRoute roles={['admin', 'instructor']}><TrainingRecords /></ProtectedRoute>} />
                 <Route path="/billing"     element={<ProtectedRoute><Billing /></ProtectedRoute>} />
+                <Route path="/invoicing"   element={<ProtectedRoute roles={['admin', 'office_manager']}><Invoicing /></ProtectedRoute>} />
                 <Route path="/ground-schedule" element={<ProtectedRoute><GroundSchedule /></ProtectedRoute>} />
                 <Route path="/attend/:type/:token" element={<Attend />} />
                 <Route path="/documents"       element={<ProtectedRoute><Documents /></ProtectedRoute>} />
@@ -99,6 +104,7 @@ export default function App() {
                 <Route path="/dpe-content"     element={<ProtectedRoute adminOnly><DpeContent /></ProtectedRoute>} />
                 <Route path="/reports"         element={<ProtectedRoute adminOnly><Reports /></ProtectedRoute>} />
                 <Route path="/payroll"         element={<ProtectedRoute adminOnly><Payroll /></ProtectedRoute>} />
+                <Route path="/financial-dashboard" element={<ProtectedRoute adminOnly><FinancialDashboard /></ProtectedRoute>} />
                 <Route path="/mock-oral-requests" element={<ProtectedRoute roles={['admin', 'instructor']}><MockOralRequests /></ProtectedRoute>} />
                 <Route path="/mock-orals" element={<ProtectedRoute roles={['admin', 'instructor']}><MockOralDashboard /></ProtectedRoute>} />
                 <Route path="/mock-oral-availability" element={<ProtectedRoute roles={['admin', 'instructor']}><MockOralAvailability /></ProtectedRoute>} />
