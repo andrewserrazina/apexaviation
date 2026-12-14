@@ -4,7 +4,7 @@
 import { createCycle, norm720 } from './lib/o360-cycle.js';
 import { createGuide, createQuiz } from './lib/lesson.js';
 import { createDiagnose } from './lib/diagnose.js';
-import { recordLabAttempt, recordLabView, recordScenarioAttempt, loadLesson, saveLesson, nextLessonState, resumePoint,
+import { recordLabAttempt, recordLabView, recordScenarioAttempt, lessonSession, nextLessonState, resumePoint,
   loadAllProgress, learningLevels } from './lib/progress.js';
 import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, webglAvailable, prefersReducedMotion, revealTab } from './lib/shell.js';
 import { labTracker } from './lib/track.js';
@@ -214,7 +214,8 @@ function onSelect(part) {
 
 // ------------------------------------------------------------------------------------------- Learn (shared guide)
 async function startGuide() {
-  const saved = await loadLesson(LAB_ID, LESSON_ID);
+  const saved = await ui.progress.load();
+  if (saved === undefined) return; // The account changed while loading.
   const r = resumePoint(saved, { stepCount: ui.guide.count, contentVersion: lesson.version });
   ui.lessonState = saved && saved.content_version === lesson.version ? saved : (saved ? { completed: saved.completed } : null);
   if (r.resumed) {
@@ -226,8 +227,8 @@ async function startGuide() {
   } else {
     labTracker.once('systems_lab_lesson_started', { lab: LAB_ID, lesson: LESSON_ID });
   }
-  ui.guideReady = true;
   ui.guide.show(r.stepIndex);
+  ui.guideReady = true;
 }
 
 function onGuideStep(i) {
@@ -235,7 +236,7 @@ function onGuideStep(i) {
   const state = nextLessonState(ui.lessonState, { stepIndex: i, stepCount: ui.guide.count, contentVersion: lesson.version });
   if (state.completed && !ui.lessonState?.completed) labTracker.once('systems_lab_lesson_completed', { lab: LAB_ID, lesson: LESSON_ID });
   ui.lessonState = state;
-  saveLesson(LAB_ID, LESSON_ID, state);
+  ui.progress.save(state);
 }
 
 // ------------------------------------------------------------------------------------------- Diagnose
@@ -302,7 +303,10 @@ async function engineView(lab) {
 }
 
 async function boot() {
-  if (!(await requireSession('systems-lab-o360-engine'))) return;
+  const owner = await requireSession('systems-lab-o360-engine');
+  if (!owner) return;
+  ui.progress = lessonSession(LAB_ID, LESSON_ID, owner);
+  window.addEventListener('online', () => ui.progress.retry());
   const registry = await loadRegistry();
   const lab = labEntry(registry, LAB_ID);
   const showDraft = applyModeGates(lab);

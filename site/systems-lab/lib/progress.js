@@ -13,7 +13,8 @@
 //                           attempt_type 'diagnostic_scenario', item_id, client_attempt_id        [v172]
 
 export const LAB_IDS = Object.freeze(['pitot-static', 'o360-four-stroke']);
-const LOCAL_KEY = 'apex.systemsLab.lessons.v1';
+// v1 was shared. Leave it untouched and never infer an owner.
+const localKey = id => 'apex.systemsLab.lessons.v2.' + (id ? 'profile.' + id : 'anonymous');
 
 /** Pure: the row a knowledge-check result becomes. Throws on anything the table would reject. Shape unchanged
  *  since v168 so it keeps saving whether or not v172 has been applied. */
@@ -128,14 +129,14 @@ export function learningLevels({ labId, lessonId, scenarioIds = [] }, { lessonRo
 function localStore() {
   try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch { return null; }
 }
-export function readLocalLesson(labId, lessonId, store = localStore()) {
-  try { return JSON.parse(store?.getItem(LOCAL_KEY) || '{}')[lessonKey(labId, lessonId)] || null; } catch { return null; }
+export function readLocalLesson(labId, lessonId, store = localStore(), id = null) {
+  try { return JSON.parse(store?.getItem(localKey(id)) || '{}')[lessonKey(labId, lessonId)] || null; } catch { return null; }
 }
-export function writeLocalLesson(labId, lessonId, row, store = localStore()) {
+export function writeLocalLesson(labId, lessonId, row, store = localStore(), id = null) {
   try {
-    const all = JSON.parse(store?.getItem(LOCAL_KEY) || '{}');
+    const all = JSON.parse(store?.getItem(localKey(id)) || '{}');
     all[lessonKey(labId, lessonId)] = row;
-    store?.setItem(LOCAL_KEY, JSON.stringify(all));
+    store?.setItem(localKey(id), JSON.stringify(all));
   } catch { /* private mode or full: ignore */ }
 }
 
@@ -197,29 +198,100 @@ export async function recordScenarioAttempt(labId, contentVersion, scenarioId, r
   return { saved };
 }
 
-/** Load this member's saved lesson position (server, else local). */
-export async function loadLesson(labId, lessonId) {
-  const local = readLocalLesson(labId, lessonId);
-  const c = await client();
-  if (!c) return local;
-  try {
-    const { data, error } = await c.sb.from('portal_lesson_progress')
-      .select('lesson_id, completed, step_index, content_version, updated_at')
-      .eq('profile_id', c.id).eq('lesson_id', lessonKey(labId, lessonId)).maybeSingle();
-    if (error) return local;            // e.g. v172 not applied (unknown column): local copy only
-    return newerOf(data, local);
-  } catch { return local; }
-}
+// One handle per open guide. Never infer ownership from the session at save
+// time: a tab can outlive the account that started the lesson.
+export function lessonSession(labId, lessonId, owner, store = localStore()) {
+  if (!owner) throw new Error('Lesson owner required');
+  const id = owner === 'local' || owner === 'review' ? null : owner;
+  const key = lessonKey(labId, lessonId);
+  const filter = { profile_id: id, lesson_id: key };
+  const columns = 'step_index,completed,content_version,updated_at';
+  const table = 'portal_lesson_progress';
+  const read = () => readLocalLesson(labId, lessonId, store, id);
+  const write = row => writeLocalLesson(labId, lessonId, row, store, id);
+  const account = async () => {
+    const c = await client();
+    return id ? (c?.id === id ? c : null) : (!c ? { id: null } : null);
+  };
+  let loaded = false;
+  let local;
+  let queue = Promise.resolve();
 
-/** Save a lesson position. Always keeps a local copy; the server row needs v172. */
-export async function saveLesson(labId, lessonId, state) {
-  const now = new Date();
-  writeLocalLesson(labId, lessonId, { ...state, updated_at: now.toISOString() });
-  const c = await client();
-  if (!c) return { saved: false, local: true };
-  const res = await withRetry(() => c.sb.from('portal_lesson_progress')
-    .upsert(lessonRow(c.id, labId, lessonId, state, now), { onConflict: 'profile_id,lesson_id' }));
-  return { saved: !res.error, local: true };
+  // A pending edit owns the revision it was based on. If another device
+  // advanced it, keep that device's position and carry completion forward.
+  async function reconcile() {
+    const c = await account();
+    if (!c) return false;
+    if (!id) return true;
+    const snapshot = local;
+    const { data: remote, error } = await c.sb.from(table).select(columns).match(filter).maybeSingle();
+    if (error) throw error;
+    if (!(await account())) return false;
+    const repair = snapshot?.completed && !remote?.completed;
+    const position = snapshot?.pending && (!remote || snapshot.revision === remote.updated_at);
+    let row = remote;
+    if (position || repair) {
+      const update = position || !remote ? {
+        completed: !!(snapshot.completed || remote?.completed),
+        step_index: snapshot.step_index, content_version: snapshot.content_version,
+      } : { completed: true };
+      const query = remote
+        ? c.sb.from(table).update(update).match(filter).eq('updated_at', remote.updated_at)
+        : c.sb.from(table).insert({ ...filter, ...update });
+      const saved = await query.select(columns).single();
+      if (saved.error || !saved.data) throw saved.error || new Error('Concurrent update');
+      row = saved.data;
+    }
+    if (!(await account())) return false;
+    if (row) {
+      const next = { ...row, revision: row.updated_at, pending: false };
+      if (snapshot === local) local = next;
+      else {
+        // A second click arrived while the first request was in flight.
+        if (position) local.revision = row.updated_at;
+        local.completed ||= !!row.completed;
+      }
+      write(local);
+    }
+    return true;
+  }
+
+  function sync() {
+    const run = async () => {
+      try { return await reconcile(); } catch (error) {
+        // Lost compare-and-swap or concurrent first insert. Re-read once
+        // to reconcile completion without replaying the stale position.
+        if (error?.code === 'PGRST116' || isDuplicate(error)) return reconcile();
+        throw error;
+      }
+    };
+    queue = queue.then(run, run);
+    return queue;
+  }
+
+  return {
+    async load() {
+      if (!(await account())) return undefined;
+      local = read();
+      try { await sync(); } catch { /* offline or missing schema: scoped fallback */ }
+      if (!(await account())) return undefined;
+      loaded = true;
+      return local || null;
+    },
+    async save(state) {
+      if (!loaded || !(await account())) return { saved: false };
+      local = { ...state, completed: !!(state.completed || local?.completed || read()?.completed),
+        revision: local?.revision ?? null, pending: !!id };
+      write(local);
+      try {
+        const current = await sync();
+        return { saved: !!id && current && !local.pending, local: true };
+      } catch { return { saved: false, local: true }; }
+    },
+    retry() {
+      if (loaded && local?.pending) return sync().catch(() => false);
+    },
+  };
 }
 
 /** Everything the hub and the lab badges need, for the signed-in member. */
@@ -230,6 +302,7 @@ export async function loadAllProgress() {
     c.sb.from('portal_lesson_progress').select('*').eq('profile_id', c.id).like('lesson_id', 'lab-%'),
     c.sb.from('systems_lab_attempts').select('*').eq('profile_id', c.id).order('completed_at', { ascending: false }).limit(500),
   ].map((p) => Promise.resolve(p).catch((e) => ({ error: e }))));
+  if ((await client())?.id !== c.id) return { signedIn: false, lessonRows: [], attempts: [] };
   return {
     signedIn: true,
     lessonRows: lessons.error ? [] : lessons.data || [],

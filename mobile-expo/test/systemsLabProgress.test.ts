@@ -55,6 +55,7 @@ it('does not send cached progress under a replacement or expired session', async
 })
 
 it('compares timestamps when writing and retains dirty state after a lost race', async () => {
+  await sync('a')
   await saveStep('a', 5)
   query.single.mockResolvedValueOnce({ error: { code: 'PGRST116' } })
   await expect(sync('a')).rejects.toThrow()
@@ -73,4 +74,34 @@ it('replays queued quiz with the same id after network failure and accepts dupli
   expect(await sync('a')).toMatchObject({ pending: false, passed: true })
   expect(insert.mock.calls[0][0]).toEqual(insert.mock.calls[1][0])
   expect(insert.mock.calls[1][0]).toMatchObject({ client_attempt_id: 'attempt-uuid', score: 5, profile_id: 'a' })
+})
+
+it('repairs incomplete remote completion from clean cache without replaying a stale version or step', async () => {
+  query.maybeSingle.mockResolvedValueOnce({ data: { ...web, completed: true, step_index: 7 } })
+  expect(await sync('a')).toMatchObject({ completed: true, pending: false })
+  const newer = { ...web, content_version: '0.2.0', updated_at: '2026-12-14T00:00:00.123456Z' }
+  query.maybeSingle.mockResolvedValueOnce({ data: newer })
+  query.single.mockResolvedValueOnce({ data: { ...newer, completed: true } })
+  expect(await sync('a')).toMatchObject({ completed: true, pending: false, step: 0 })
+  expect(query.update).toHaveBeenCalledWith({ completed: true })
+  expect(query.eq).toHaveBeenCalledWith('updated_at', newer.updated_at)
+})
+
+it('uses the observed revision even when the native clock is behind the server', async () => {
+  const future = { ...web, updated_at: '2099-12-31T00:00:00Z' }
+  query.maybeSingle.mockResolvedValue({ data: future })
+  await sync('a')
+  await saveStep('a', 6)
+  query.single.mockResolvedValueOnce({ data: { ...web, step_index: 6 } })
+  expect(await sync('a')).toMatchObject({ step: 6, pending: false })
+  expect(query.eq).toHaveBeenCalledWith('updated_at', future.updated_at)
+  expect(query.update).toHaveBeenCalledWith({ step_index: 6, completed: false, content_version: web.content_version })
+})
+
+it('keeps concurrent web completion and position over a fast offline clock', async () => {
+  await sync('a')
+  await saveStep('a', 1)
+  query.maybeSingle.mockResolvedValue({ data: { ...web, step_index: 7, completed: true, updated_at: '2025-01-01T00:00:00.000001Z' } })
+  expect(await sync('a')).toMatchObject({ step: 7, completed: true, pending: false })
+  expect(query.update).not.toHaveBeenCalled()
 })

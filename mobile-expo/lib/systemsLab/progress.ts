@@ -9,7 +9,7 @@ const lesson = 'lab-pitot-static/guided'
 const table = 'portal_lesson_progress'
 type Position = { step_index: number; completed: boolean; content_version: string; updated_at: string }
 type Attempt = { client_attempt_id: string; results: Answer[]; score: number; passed: boolean; lab_version: string }
-type Cache = { position?: Position; dirty?: boolean; attempts: Attempt[]; passed: boolean; viewed?: string }
+type Cache = { revision?: string; position?: Position; dirty?: boolean; attempts: Attempt[]; passed: boolean; viewed?: string }
 type Milestone = 'hub_viewed' | 'opened' | 'lesson_started' | 'lesson_resumed' | 'lesson_completed' | 'quiz_completed'
 
 export function resume(position?: Position) {
@@ -17,10 +17,11 @@ export function resume(position?: Position) {
   return position?.content_version === release.version && Number.isInteger(step) && step! >= 0 && step! < release.steps ? step! : 0
 }
 
-// Match web's newest timestamp and sticky completion. Never add credit for a mismatched step list.
-export function merge(local?: Position, remote?: Position) {
-  const newest = local && (!remote || Date.parse(local.updated_at) > Date.parse(remote.updated_at)) ? local : remote
-  return newest && { ...newest, completed: !!(remote?.completed || local?.completed) }
+// The server revision is opaque. Only an edit based on that exact revision
+// may move the cursor. Completion is independent of position and device time.
+export function merge(local?: Position, remote?: Position, basedOn?: string) {
+  const cursor = local && (!remote || basedOn === remote.updated_at) ? local : remote
+  return cursor && { ...cursor, completed: !!(remote?.completed || local?.completed) }
 }
 
 async function verify(user: string) {
@@ -59,7 +60,7 @@ export function saveStep(user: string, step: number) {
   return edit(user, cache => {
     const prev = cache.position
     const now = Date.now()
-    if (prev && Date.parse(prev.updated_at) > now + 60000) throw new Error('Check device clock')
+    if (!cache.dirty) cache.revision = prev?.updated_at
     cache.position = {
       step_index: step, completed: !!prev?.completed || step === release.steps - 1,
       content_version: release.version,
@@ -89,24 +90,33 @@ async function syncLesson(user: string, cache: Cache) {
     .select('step_index,completed,content_version,updated_at').match(filter).maybeSingle()
   if (error) throw error
   const remote: Position | undefined = data ?? undefined
-  const position = merge(cache.position, remote)
+  const move = !!cache.dirty && (!remote || cache.revision === remote.updated_at)
+  const repair = cache.position?.completed && !remote?.completed
+  let position = merge(cache.position, remote, move ? cache.revision : undefined)
   if (!position) return
-  const changed = cache.dirty && (!remote || position.updated_at !== remote.updated_at || position.completed !== remote.completed)
-  if (changed) {
+  if (move || repair) {
     await verify(user)
-    const row = { ...position, last_viewed_at: position.updated_at }
-    // A concurrent web write must win the race. Retry against a fresh snapshot on conflict.
+    // Repair even a clean cache. Never replay an old cursor just to set the bit.
+    const row = move || !remote ? {
+      step_index: position.step_index, completed: position.completed, content_version: position.content_version,
+    } : { completed: true }
     const query = remote
       ? supabase.from(table).update(row).match(filter).eq('updated_at', remote.updated_at)
       : supabase.from(table).insert({ ...filter, ...row })
-    const saved = await query.select('updated_at').single()
+    const saved = await query.select('step_index,completed,content_version,updated_at').single()
     if (saved.error || !saved.data) throw new Error('Sync conflict')
+    position = saved.data
   }
+  const confirmed = position
   await edit(user, latest => {
     if (latest.position?.updated_at === cache.position?.updated_at) {
-      latest.position = position
+      latest.position = confirmed
       latest.dirty = false
-    } else if (position.completed && latest.position) latest.position.completed = true
+      latest.revision = confirmed.updated_at
+    } else {
+      if (move) latest.revision = confirmed.updated_at
+      if (confirmed.completed && latest.position) latest.position.completed = true
+    }
   })
 }
 

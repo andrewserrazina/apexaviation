@@ -59,7 +59,7 @@ jobs:
         run: |
           for path in '' pitot-static content/labs.json o360-engine o360-app.js content/o360-four-stroke-lesson.json content/pitot-static-diagnose.json packages/o360-engine/0.1.1/manifest.json; do
             status=$(curl -sS --max-time 20 -o "$RUNNER_TEMP/response" -w '%{http_code}' "https://apexaviationtx.com/systems-lab/$path" || true)
-            echo "::notice::/systems-lab/$path HTTP $status"
+            echo "/systems-lab/$path HTTP $status"
             if [[ "$path" == content/labs.json && "$status" == 200 ]]; then
               jq -e '.channel == "production" and ([.labs[] | select(.id == "pitot-static" and .status == "released" and .modes.diagnose == null)] | length == 1)' "$RUNNER_TEMP/response" && echo "::notice::Production registry confirms released Pitot without Diagnose"
             fi
