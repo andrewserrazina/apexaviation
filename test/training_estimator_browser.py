@@ -249,6 +249,66 @@ class Estimator(unittest.TestCase):
         self.assertTrue(self.summary.is_visible())
         self.assertFalse(self.field("dual").is_visible())
 
+    def test_private_cost_guide(self):
+        self.open_page()
+        page = self.page
+        slug = "blog-private-pilot-cost-austin"
+        url = "https://apexaviationtx.com/" + slug
+        page.evaluate("localStorage.clear()")
+        page.goto(f"{BASE}/{slug}.html?utm_source=guide-test")
+        self.assertEqual(page.locator('link[rel="canonical"]').get_attribute("href"), url)
+        self.assertEqual(page.locator('meta[property="og:url"]').get_attribute("content"), url)
+        schemas = [json.loads(s) for s in page.locator('script[type="application/ld+json"]').all_text_contents()]
+        article, crumbs = schemas
+        self.assertEqual(article["@type"], "BlogPosting")
+        self.assertEqual(article["headline"], page.locator("h1").inner_text())
+        self.assertEqual(article["datePublished"], page.locator("time").get_attribute("datetime"))
+        self.assertEqual(crumbs["@type"], "BreadcrumbList")
+        self.assertEqual(crumbs["itemListElement"][-1]["item"], url)
+        for selector in ['property="og:image"', 'name="twitter:image"']:
+            self.assertEqual(page.locator(f'meta[{selector}]').get_attribute("content"), article["image"])
+        self.assertTrue(Path("site", article["image"].split(".com/")[1]).is_file())
+        self.assertEqual([e.text for e in ET.parse("site/sitemap.xml").iterfind(".//{*}loc")].count(url), 1)
+        for source in ["blog", CALCULATOR, "private-pilot-training"]:
+            self.assertIn(slug + '"', Path(f"site/{source}.html").read_text())
+        for width in [320, 375, 768, 1440]:
+            page.set_viewport_size({"width": width, "height": 812})
+            for image in page.locator("article img").all():
+                image.scroll_into_view_if_needed()
+                image.evaluate("img => img.decode()")
+            self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+            self.assertEqual(page.locator("article table").count(), 3)
+            for region in page.locator("article [role=region]").all():
+                region.focus()
+                self.assertTrue(region.evaluate("el => el === document.activeElement"))
+                if region.evaluate("el => el.scrollWidth > el.clientWidth"):
+                    page.keyboard.press("ArrowRight")
+                    page.wait_for_function("el => el.scrollLeft > 0", arg=region.element_handle())
+        calculator = f"{BASE}/{CALCULATOR}?program=private"
+        page.route(calculator, lambda r: r.fulfill(path=f"site/{CALCULATOR}.html", content_type="text/html"))
+        self.assertEqual(page.locator(f'article a[href="/{CALCULATOR}?program=private"]').count(), 3)
+        for target in ["calculator", "waitlist"]:
+            if target == "waitlist":
+                page.goto(f"{BASE}/{slug}.html")
+            page.evaluate("""document.addEventListener('click', () => {
+              sessionStorage.guideEvents = JSON.stringify(Array.from(dataLayer)
+                .filter(x => x[0] === 'event').map(x => [x[1], x[2].destination]));
+            }, {once:true})""")
+            link = page.locator("article a.btn" if target == "calculator" else 'article a[href="/#waitlist"]')
+            link.focus()
+            page.keyboard.press("Enter")
+            if target == "calculator":
+                page.wait_for_url(calculator)
+                self.assertEqual(self.field("program").input_value(), "private")
+                self.assertIn("$17,625.00", self.summary.inner_text())
+                self.panel.locator(".tc-quote a").click()
+            page.wait_for_url("**/#waitlist")
+            self.assertEqual(page.evaluate("JSON.parse(sessionStorage.guideEvents)"),
+                             [["landing_page_viewed", None], ["private_cost_article_cta_click", target]])
+            self.assertEqual(page.evaluate("localStorage.apex_utm_source"), "guide-test")
+            self.assertEqual(page.locator("#wlInterest").input_value(), "Private Pilot Training")
+            self.assertEqual(page.locator('#waitlist input[name="sourceLabel"]').count(), int(target == "calculator"))
+
     def test_calculator_attribution(self):
         self.open_page(CALCULATOR, 375, "?program=instrument&utm_source=budget-test")
         page = self.page

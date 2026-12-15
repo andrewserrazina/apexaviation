@@ -10,7 +10,7 @@ Desktop Training menus and mobile navigation link here from home, programs, Aust
 
 ## Reserved editorial paths
 
-These slugs are reserved for future articles. No pages, redirects, public links to the articles or sitemap entries were created. Use the corresponding calculator link when each article is approved.
+The private pilot guide is included in R2. Instrument and commercial paths remain reserved until their articles are approved.
 
 | Reserved article | Calculator destination |
 |---|---|
