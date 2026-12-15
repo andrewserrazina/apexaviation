@@ -1,6 +1,6 @@
 # MOB03B · Pitot-Static native release review
 
-**R2 remediation complete. NO-GO for production. Controlled device testing requires the isolated schema, a verified package and separate build authorization.** The accepted MOB03A device validation covers feasibility. The integrated release still needs an approved build and new device evidence.
+**Release on hold.** See [MOB03C](MOB03C.md) for current production observations, device status, database preflight and iOS gates. The following sections record earlier MOB03B evidence.
 
 ## Starting point and deployment reconciliation
 
@@ -16,7 +16,7 @@ Reconciled the reviewed commit `d51ae49df5b2596f731ae81ef8cdf8431069cd89` with m
 
 The supplied production audit confirmed v168 installed, v172 absent and history through v185. The four missing columns and attempt index are incorporated into the tracked v186 migration, mirrored under portal. No historical migration changed. The isolated fixture starts with the relevant v168–171 tables and policies. It does not recreate unrelated PAY01 infrastructure or inspect a live database.
 
-**Public exposure confirmed.** [Connected checks](https://github.com/andrewserrazina/apexaviation/actions/runs/49370281926/job/151940921893) returned exact repository bytes for the unfiltered registry, O-360 page, lesson and model manifest, and draft Pitot Diagnose JSON. [The earlier probe](https://github.com/andrewserrazina/apexaviation/actions/runs/49369527006/job/151938264297) also matched the engine JavaScript. Direct asset access bypasses discovery gates. Dashboard settings remain unknown. Locally the production packager excludes 11 files and redirects the engine route to the hub. Native continues to exclude both unreleased experiences. See [deployment sequence](DEVICE.md) before any release.
+**Historical R2 exposure before #386.** [Connected checks](https://github.com/andrewserrazina/apexaviation/actions/runs/49370281926/job/151940921893) returned exact repository bytes for the unfiltered registry, O-360 page, lesson and model manifest, and draft Pitot Diagnose JSON. [The earlier probe](https://github.com/andrewserrazina/apexaviation/actions/runs/49369527006/job/151938264297) also matched the engine JavaScript. Direct asset access bypasses discovery gates. Dashboard settings remain unknown. The R2 package excluded 11 files. LAB002-R5 subsequently released the web engine. Native remains Pitot-only. See [deployment sequence](DEVICE.md) before any release.
 
 ## Architecture and security review
 
