@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#0B1F3A"/>
+<rect x="50" y="47" width="7" height="88" fill="#F2C230"/>
+<text x="78" y="72" fill="#F2C230" font-family="sans-serif" font-size="20" font-weight="bold">APEX AVIATION  /  2027 PLANNING GUIDE</text>
+<text x="78" y="120" fill="white" font-family="sans-serif" font-size="39" font-weight="bold">$16,132.50 Apex training subtotal</text>
+<text x="78" y="155" fill="#DCE4EF" font-family="sans-serif" font-size="20">57.5 Apex aircraft hours  /  45 Apex dual  /  33.5 ground</text>
+<text x="78" y="205" fill="white" font-family="sans-serif" font-size="23">Aircraft rental</text>
+<text x="1122" y="205" text-anchor="end" fill="#F2C230" font-family="sans-serif" font-size="24" font-weight="bold">$10,637.50</text>
+<rect x="78" y="217" width="1044" height="12" rx="6" fill="#31445F"/>
+<rect x="78" y="217" width="1044.0" height="12" rx="6" fill="#F2C230"/>
+<text x="78" y="275" fill="white" font-family="sans-serif" font-size="23">Flight instruction</text>
+<text x="1122" y="275" text-anchor="end" fill="#F2C230" font-family="sans-serif" font-size="24" font-weight="bold">$3,150.00</text>
+<rect x="78" y="287" width="1044" height="12" rx="6" fill="#31445F"/>
+<rect x="78" y="287" width="309.2" height="12" rx="6" fill="#F2C230"/>
+<text x="78" y="345" fill="white" font-family="sans-serif" font-size="23">Ground instruction</text>
+<text x="1122" y="345" text-anchor="end" fill="#F2C230" font-family="sans-serif" font-size="24" font-weight="bold">$2,345.00</text>
+<rect x="78" y="357" width="1044" height="12" rx="6" fill="#31445F"/>
+<rect x="78" y="357" width="230.1" height="12" rx="6" fill="#F2C230"/>
+<text x="78" y="415" fill="white" font-family="sans-serif" font-size="23">Illustrative outside specialty training (separate)</text>
+<text x="1122" y="415" text-anchor="end" fill="#F2C230" font-family="sans-serif" font-size="24" font-weight="bold">$3,200.00</text>
+<rect x="78" y="427" width="1044" height="12" rx="6" fill="#31445F"/>
+<rect x="78" y="427" width="314.1" height="12" rx="6" fill="#F2C230"/>
+<text x="78" y="600" fill="#DCE4EF" font-family="sans-serif" font-size="17">Proposed rates. Outside specialty, other expenses, taxes and extra training excluded from Apex subtotal.</text>
+</svg>

@@ -250,12 +250,15 @@ class Estimator(unittest.TestCase):
         self.assertFalse(self.field("dual").is_visible())
 
     def test_private_cost_guide(self):
-        self.check_cost_guide("private-pilot", "instrument-rating")
+        self.check_cost_guide("private-pilot")
 
     def test_instrument_cost_guide(self):
-        self.check_cost_guide("instrument-rating", "private-pilot")
+        self.check_cost_guide("instrument-rating")
 
-    def check_cost_guide(self, course, other):
+    def test_commercial_cost_guide(self):
+        self.check_cost_guide("commercial-pilot")
+
+    def check_cost_guide(self, course):
         self.open_page()
         page = self.page
         slug = f"blog-{course}-cost-austin"
@@ -276,11 +279,13 @@ class Estimator(unittest.TestCase):
             self.assertEqual(page.locator(f'meta[{selector}]').get_attribute("content"), article["image"])
         self.assertTrue(Path("site", article["image"].split(".com/")[1]).is_file())
         self.assertEqual([e.text for e in ET.parse("site/sitemap.xml").iterfind(".//{*}loc")].count(url), 1)
-        for source in ["blog", CALCULATOR, course + "-training", f"blog-{other}-cost-austin"]:
+        for source in ["blog", CALCULATOR, course + "-training"]:
             self.assertIn(slug + '"', Path(f"site/{source}.html").read_text())
         self.assertEqual(page.locator("article img").count(), 2)
         self.assertNotIn("[FIGURE:", page.locator("article").inner_text())
-        self.assertEqual(page.locator(f'article a[href="/blog-{other}-cost-austin"]').count(), 1)
+        for other in {"private-pilot", "instrument-rating", "commercial-pilot"} - {course}:
+            self.assertEqual(page.locator(f'article a[href="/blog-{other}-cost-austin"]').count(), 1)
+            self.assertIn(slug + '"', Path(f"site/blog-{other}-cost-austin.html").read_text())
         for width in [320, 375, 768, 1440]:
             page.set_viewport_size({"width": width, "height": 812})
             for image in page.locator("article img").all():
