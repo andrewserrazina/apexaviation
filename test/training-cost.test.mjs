@@ -92,3 +92,13 @@ test('invalid money, time and contingency fail closed', () => {
   }
   assert.equal(budget('private', plan).weeks, 0);
 });
+
+test('Austin guide scenarios keep illustrative external expenses separate', () => {
+  const { dual, rentalOnly, ground } = courses.private;
+  assert.deepEqual([dual, rentalOnly, ground], [51, 10.5, 38.25]);
+  assert.deepEqual(estimate(courses.private),
+    { aircraft: 1137750, flightInstruction: 357000, groundInstruction: 267750, total: 1762500 });
+  for (const [extra, subtotal] of [[0, 17625], [5, 18900], [10, 20175], [20, 22725]]) {
+    assert.equal(budget('private', { ...preset('private', 'apex'), dual: dual + extra }).total, subtotal * 100);
+  }
+});
