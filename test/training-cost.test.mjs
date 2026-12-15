@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { courses, estimate, preset, budget, experienceGaps, illustrations } from '../site/training-cost.mjs';
+import { rental, courses, estimate, preset, budget, experienceGaps, illustrations } from '../site/training-cost.mjs';
 
 test('lesson budgets in cents, including ground briefings', () => {
   assert.equal(estimate(courses.private).total, 1762500);
@@ -153,5 +153,16 @@ test('commercial prior-hour gaps do not add automatic rental charges', () => {
     const result = budget('commercial', { ...faa, prior: { ...faa.prior, total } });
     assert.equal(result.gaps.total, gap);
     assert.equal(result.total, 440000);
+  }
+});
+
+test('rental expense sharing illustrates a split without discounting either calculator preset', () => {
+  assert.equal(rental / 2, 92.50);
+  for (const program of ['instrument', 'commercial']) {
+    const plan = preset(program, 'apex');
+    const extra = budget(program, { ...plan, rentalOnly: plan.rentalOnly + 20 });
+    const rentalCents = extra.total - budget(program, plan).total;
+    assert.equal(rentalCents, 370000);
+    assert.equal(rentalCents / 2, 185000);
   }
 });
