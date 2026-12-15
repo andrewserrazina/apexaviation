@@ -3,6 +3,7 @@
 // Supabase project contacted (client stubbed). Emulated Chrome only; not physical devices, not Safari.
 //
 //   node test/systems-lab/e2e/package.e2e.mjs <outDir> <playwright-core dir> <chrome.exe>
+import { stubClient } from './session-stub.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -117,8 +118,6 @@ const srv = cfServer(ART.production);
 const base = await listen(srv);
 const PROD_LIKE = base.replace('127.0.0.1', 'lab.apex.test');
 const browser = await chromium.launch({ executablePath: chromeExe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--host-resolver-rules=MAP lab.apex.test 127.0.0.1'] });
-const stub = `window.__writes=[];window.apexSupabase={from(t){const b={};const d=()=>Promise.resolve({data:[],error:null});['select','eq','like','order','limit'].forEach(m=>b[m]=()=>b);b.maybeSingle=()=>Promise.resolve({data:null,error:null});b.insert=b.upsert=(row)=>{window.__writes.push({t,row});return d();};b.then=(a,c)=>d().then(a,c);return b;},auth:{getSession:async()=>({data:{session:{user:{id:'11111111-1111-4111-8111-111111111111'}}}})}};`;
-
 // 127.0.0.1 counts as a preview host for lib/release.js, so these runs show that even preview-host gating cannot surface
 // anything the artifact does not contain; lab.apex.test is a production-like host.
 for (const [scope, origin, opts] of [
@@ -126,7 +125,7 @@ for (const [scope, origin, opts] of [
   ['iPhone 15 emulation, production-like host', PROD_LIKE, { viewport: { width: 393, height: 852 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }],
 ]) {
   const ctx = await browser.newContext(opts);
-  await ctx.route('**/portal-supabase.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: stub }));
+  await ctx.route('**/portal-supabase.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: stubClient(origin === PROD_LIKE) }));
   await ctx.route('**/supabase-js@2/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '/* offline */' }));
   const page = await ctx.newPage();
   const errs = [], bad = [];
@@ -161,7 +160,18 @@ for (const [scope, origin, opts] of [
   await page.click('#t-about');
   check(scope, 'representative models and qualifier', /Float-type carburetor.*MA-4-5.*LVC-5-5BPA.*approved engine installation/.test(await page.textContent('#spec-confirmed')));
   await page.click('#t-guided');
-  check(scope, 'engine lesson', await page.isVisible('#guided-heading'));
+  await page.waitForSelector('.guide__title:not(:empty)');
+  await page.click('.guide__nav .lab-btn--primary');
+  check(scope, 'engine advances to step two', await page.getAttribute('.guide__progress', 'aria-valuenow') === '2');
+  if (origin === PROD_LIKE) {
+    await page.waitForFunction(() => window.__writes.some(w => w.row.lesson_id === 'lab-o360-four-stroke/guided' && w.row.step_index === 1));
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.waitForFunction(() => document.body.dataset.ready === 'true');
+    await page.click('#t-guided');
+    await page.waitForSelector('#guide-resume:not([hidden])');
+    check(scope, 'signed-in engine resumes via server', await page.getAttribute('.guide__progress', 'aria-valuenow') === '2');
+  }
   await page.click('#t-check');
   check(scope, 'engine check', await page.locator('fieldset').count() === 7);
   check(scope, 'no console errors', errs.length === 0, errs.slice(0, 3));
