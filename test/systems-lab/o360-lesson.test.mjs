@@ -11,11 +11,11 @@ const lesson = JSON.parse(read('../../site/systems-lab/content/o360-four-stroke-
 const manifest = JSON.parse(read(`../../site/systems-lab/packages/${lesson.package}/manifest.json`));
 const cycle = createCycle(manifest.model);
 
-test('lesson is a labelled candidate written against the shipped package', () => {
+test('lesson is a released lesson written against the shipped package', () => {
   assert.equal(lesson.schema, 'apex.systems-lab-lesson/1');
   assert.equal(manifest.package, 'apex.systems.o360-engine');
-  assert.equal(lesson.status, 'candidate');
-  assert.equal(lesson.review.date, null);
+  assert.equal(lesson.status, 'released');
+  assert.equal(lesson.review.date, '2026-12-14');
   assert.match(lesson.disclaimer, /not a maintenance, overhaul or operating reference/i);
 });
 

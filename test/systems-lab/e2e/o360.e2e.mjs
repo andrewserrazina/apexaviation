@@ -64,7 +64,7 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   await page.locator('#engine-canvas').scrollIntoViewIfNeeded();
   await shot('01_cutaway');
 
-  // R3: render budget, opening state, draft callouts (localhost counts as a preview host)
+  // R3: render budget, opening state, approved callouts (localhost counts as a preview host)
   const info0 = await page.evaluate(() => window.APEX_O360.renderInfo());
   check(dev, 'R3: frame within budget (<= 100 draw calls, <= 50k triangles)', info0 && info0.calls <= 100 && info0.triangles <= 50000, info0);
   check(dev, 'R3: "Why it matters" callout shown for the current stroke (preview)', await page.$eval('#phase-why', (e) => !e.hidden && e.textContent.length > 40));

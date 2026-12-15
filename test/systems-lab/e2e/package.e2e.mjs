@@ -64,14 +64,16 @@ const check = (scope, name, ok, detail) => { results.checks.push({ scope, name, 
 // ---------------------------------------------------------------------------------------- 1. direct URLs (no browser)
 const EXCLUDED_URLS = [
   '/systems-lab/content/pitot-static-diagnose.json', '/systems-lab/content/o360-four-stroke-components.json',
-  '/systems-lab/content/o360-four-stroke-diagnose.json', '/systems-lab/content/o360-four-stroke-lesson.json',
-  '/systems-lab/o360-app.js', '/systems-lab/o360-app.js?v=0.2.0', '/systems-lab/o360.css?v=0.2.0', '/systems-lab/lib/o360-cycle.js', '/systems-lab/lib/engine3d.js',
+  '/systems-lab/content/o360-four-stroke-diagnose.json',
   '/systems-lab/packages/o360-engine/0.1.1/manifest.json', '/systems-lab/packages/o360-engine/0.1.1/', '/systems-lab/packages/o360-engine/',
   '/systems-lab/content/', '/systems-lab/content/pitot-static-diagnose', '/systems-lab/content/PITOT-STATIC-DIAGNOSE.json',
   '/systems-lab//content/pitot-static-diagnose.json', '/systems-lab/content/./pitot-static-diagnose.json', '/systems-lab/content/pitot-static-diagnose.json%00',
 ];
 const ENGINE_PAGE_URLS = ['/systems-lab/o360-engine', '/systems-lab/o360-engine.html', '/systems-lab/o360-engine/'];
-const KEPT_URLS = ['/systems-lab/', '/systems-lab/pitot-static', '/systems-lab/content/labs.json', '/systems-lab/content/pitot-static-lesson.json',
+const KEPT_URLS = ['/systems-lab/content/o360-four-stroke-lesson.json',
+  '/systems-lab/o360-app.js', '/systems-lab/o360-app.js?v=0.2.3', '/systems-lab/o360.css?v=0.2.2', '/systems-lab/lib/o360-cycle.js', '/systems-lab/lib/engine3d.js',
+  '/systems-lab/content/o360-four-stroke-callouts.json', '/systems-lab/packages/o360-engine/0.1.2/manifest.json',
+  '/systems-lab/', '/systems-lab/pitot-static', '/systems-lab/content/labs.json', '/systems-lab/content/pitot-static-lesson.json',
   '/systems-lab/packages/pitot-static/0.1.0/manifest.json', '/systems-lab/packages/pitot-static/0.1.0/scenarios.json', '/systems-lab/app.js?v=0.2.0'];
 
 async function probe(base, url) {
@@ -79,7 +81,7 @@ async function probe(base, url) {
   const body = Buffer.from(await r.arrayBuffer()).toString('utf8');
   return { status: r.status, location: r.headers.get('location'), body };
 }
-const draftMarkers = ['ps-dx-0', 'o3-dx-0', 'ENG-COMP', '"guided"', 'O-360-A4M', 'four-stroke'];
+const draftMarkers = ['ps-dx-0', 'o3-dx-0', 'ENG-COMP'];
 
 for (const redirectsFirst of [false, true]) {
   const scope = `production artifact (${redirectsFirst ? 'redirects before assets' : 'assets before redirects'})`;
@@ -88,14 +90,14 @@ for (const redirectsFirst of [false, true]) {
   for (const u of EXCLUDED_URLS) {
     const r = await probe(base, u);
     const leaked = draftMarkers.filter((m) => r.body.includes(m));
-    check(scope, `${u} not served`, (r.status === 404 || (r.status >= 300 && r.status < 400 && !/o360|diagnose|components/.test(r.location || ''))) && leaked.length === 0, { status: r.status, location: r.location, leaked });
+    check(scope, `${u} not served`, r.status === 404 && leaked.length === 0, { status: r.status, location: r.location, leaked });
   }
   for (const u of ENGINE_PAGE_URLS) {
     let r = await probe(base, u);
     const hops = [r.status];
     for (let i = 0; i < 3 && r.status >= 300 && r.status < 400; i++) { r = await probe(base, new URL(r.location, base).pathname); hops.push(r.status); }
-    check(scope, `${u} ends at the hub or the 404 page, never the engine lab`, (r.status === 200 && /id="labs"/.test(r.body)) || r.status === 404, { hops });
-    check(scope, `${u} response has no engine content`, !draftMarkers.some((m) => r.body.includes(m)));
+    check(scope, `${u} serves the engine (trailing slash may 404)`, (r.status === 200 && /o360-app.js/.test(r.body)) || (u.endsWith("/") && r.status === 404), { hops });
+    check(scope, `${u} response has no draft content`, !draftMarkers.some((m) => r.body.includes(m)));
   }
   for (const u of KEPT_URLS) check(scope, `${u} served`, (await probe(base, u)).status === 200);
   srv.close();
@@ -131,14 +133,12 @@ for (const [scope, origin, opts] of [
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('pageerror', (e) => errs.push(e.message));
   page.on('response', (r) => { if (r.status() >= 400 && r.url().includes('/systems-lab/')) bad.push(`${r.status()} ${r.url()}`); });
-  // The test itself navigates to the engine URL to check the redirect; only sub-resource requests count here.
-  page.on('request', (r) => { if (!r.isNavigationRequest() && /o360|diagnose\.json|components\.json/.test(r.url())) bad.push(`requested ${r.url()}`); });
+  page.on('request', (r) => { if (!r.isNavigationRequest() && /diagnose\.json|components\.json/.test(r.url())) bad.push(`requested ${r.url()}`); });
 
   await page.goto(`${origin}/systems-lab/`);
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 20000 });
   const links = await page.$$eval('.hub-lab__title a', (a) => a.map((x) => x.getAttribute('href')));
-  check(scope, 'hub links only the pitot-static lab', JSON.stringify(links) === '["/systems-lab/pitot-static"]', links);
-  check(scope, 'hub shows the engine as in technical review, unlinked', /Lab 002: Inside the Engine[\s\S]*In technical review/.test(await page.textContent('#planned')) && (await page.$$eval('#planned a', (a) => a.length)) === 0);
+  check(scope, 'hub links both labs', JSON.stringify(links) === '["/systems-lab/pitot-static","/systems-lab/o360-engine"]', links);
   check(scope, 'hub shows no Diagnose links or challenges', (await page.$eval('#challenges', (e) => e.hidden)) && !(await page.$$eval('a.hub-mode', (a) => a.map((x) => x.href).join())).includes('#diagnose'));
   await page.screenshot({ path: path.join(outDir, `package_hub_${scope.split(',')[0].replace(/\W+/g, '_')}.png`), fullPage: true });
 
@@ -152,9 +152,18 @@ for (const [scope, origin, opts] of [
   check(scope, 'pitot Check: 6-question knowledge check renders', (await page.$$eval('#quiz fieldset', (f) => f.length)) === 6);
   await page.screenshot({ path: path.join(outDir, `package_pitot_${scope.split(',')[0].replace(/\W+/g, '_')}.png`) });
 
-  await page.goto(`${origin}/systems-lab/o360-engine`);
-  await page.waitForLoadState('load');
-  check(scope, 'engine URL lands on the hub', new URL(page.url()).pathname === '/systems-lab/', page.url());
+  await page.goto(`${origin}/systems-lab/o360-engine#diagnose`);
+  await page.waitForFunction(() => document.body.dataset.ready === 'true');
+  check(scope, 'engine excludes Diagnose', await page.isHidden('#t-diagnose'));
+  check(scope, 'engine defaults to Explore', await page.getAttribute('#t-engine', 'aria-selected') === 'true');
+  check(scope, 'approved callouts', await page.isVisible('#phase-why') && await page.isVisible('#timeline-why'));
+  await page.screenshot({ path: path.join(outDir, origin === base ? 'engine-desktop.png' : 'engine-phone.png'), fullPage: true });
+  await page.click('#t-about');
+  check(scope, 'representative models and qualifier', /Float-type carburetor.*MA-4-5.*LVC-5-5BPA.*approved engine installation/.test(await page.textContent('#spec-confirmed')));
+  await page.click('#t-guided');
+  check(scope, 'engine lesson', await page.isVisible('#guided-heading'));
+  await page.click('#t-check');
+  check(scope, 'engine check', await page.locator('fieldset').count() === 7);
   check(scope, 'no console errors', errs.length === 0, errs.slice(0, 3));
   check(scope, 'no failed or draft requests under /systems-lab/', bad.length === 0, bad.slice(0, 5));
   await ctx.close();

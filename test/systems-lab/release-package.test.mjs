@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,14 +33,7 @@ const UNRELEASED = [
   'systems-lab/content/pitot-static-diagnose.json',
   'systems-lab/content/o360-four-stroke-components.json',
   'systems-lab/content/o360-four-stroke-diagnose.json',
-  'systems-lab/content/o360-four-stroke-lesson.json',
-  'systems-lab/o360-engine.html',
-  'systems-lab/o360-app.js',
-  'systems-lab/o360.css',
-  'systems-lab/lib/o360-cycle.js',
-  'systems-lab/lib/engine3d.js',
   'systems-lab/packages/o360-engine/0.1.1/manifest.json',
-  'systems-lab/content/o360-four-stroke-callouts.json',   // LAB002-R3 draft callouts: preview only
 ];
 
 test('channel: Cloudflare main is production, other branches preview, and no signal means production', () => {
@@ -56,7 +50,7 @@ test('production artifact leaves out exactly the unreleased lab files', () => {
   assert.equal(prodFiles.length, srcFiles.length - UNRELEASED.length);
 });
 
-test('production artifact keeps every approved pitot-static file and the framework', () => {
+test('production artifact keeps every approved lab file and the framework', () => {
   const { keep } = productionAllowlist(registry);
   for (const k of keep) {
     const hit = prodFiles.some((f) => (k.endsWith('/') ? f.startsWith(`systems-lab/${k}`) : f === `systems-lab/${k}`));
@@ -66,44 +60,46 @@ test('production artifact keeps every approved pitot-static file and the framewo
     'systems-lab/packages/pitot-static/0.1.0/model/pa28-140.glb', 'systems-lab/index.html']) assert.ok(prodFiles.includes(f), f);
 });
 
-test('everything outside the lab is byte-identical; _redirects only gains the hub redirects before the catch-all', () => {
+test('everything outside the lab is byte-identical; no engine redirect remains', () => {
   for (const f of prodFiles.filter((x) => !x.startsWith('systems-lab/') && x !== '_redirects')) {
     assert.ok(fs.readFileSync(path.join(PROD, f)).equals(fs.readFileSync(path.join(SITE, f))), `${f} changed`);
   }
   const src = fs.readFileSync(path.join(SITE, '_redirects'), 'utf8').split(/\r?\n/);
   const out = fs.readFileSync(path.join(PROD, '_redirects'), 'utf8').split(/\r?\n/);
-  const added = out.filter((l) => !src.includes(l));
-  assert.deepEqual(added, ['# Systems Lab release packager: labs not released to production redirect to the hub.',
-    '/systems-lab/o360-engine  /systems-lab/  302', '/systems-lab/o360-engine.html  /systems-lab/  302']);
-  assert.ok(out.indexOf(added[1]) < out.findIndex((l) => /^\/\*\s/.test(l)), 'redirect must precede the /* catch-all');
+  assert.deepEqual(out, src);
+  assert.deepEqual(productionAllowlist(registry).excludedLabs, []);
 });
 
-test('no text from an excluded file appears anywhere in the production artifact', () => {
+test('no unique draft instructional text appears in the production artifact', () => {
   const strings = new Set();
   const collect = (v) => {
     if (typeof v === 'string') { if (v.length >= 40) strings.add(v); } else if (v && typeof v === 'object') Object.values(v).forEach(collect);
   };
-  for (const f of UNRELEASED.filter((x) => x.endsWith('.json'))) collect(JSON.parse(fs.readFileSync(path.join(SITE, f), 'utf8')));
+  for (const f of UNRELEASED.filter((x) => x.includes('/content/'))) collect(JSON.parse(fs.readFileSync(path.join(SITE, f), 'utf8')));
+  // The released lesson and the draft components cite the same FAA chapter.
+  strings.delete('FAA-H-8083-25C (PHAK) ch. 7, Reciprocating Engines');
   assert.ok(strings.size > 100, 'expected a substantial sample of draft text');
   const texts = prodFiles.filter((f) => /\.(html|js|json|css|txt|xml|md)$/.test(f)).map((f) => [f, fs.readFileSync(path.join(PROD, f), 'utf8')]);
   for (const s of strings) for (const [f, t] of texts) assert.ok(!t.includes(s), `${f} contains excluded text: ${s.slice(0, 60)}`);
 });
 
-test('production registry: only released labs and modes; the engine shows as in review, unlinked', () => {
+test('production registry: only released labs and modes; both labs linked', () => {
   const prodRegistry = JSON.parse(fs.readFileSync(path.join(PROD, 'systems-lab/content/labs.json'), 'utf8'));
   assert.deepEqual(prodRegistry, productionRegistry(registry));
   assert.equal(prodRegistry.channel, 'production');
   assert.equal(prodRegistry.packaging, undefined);
   const [pitot, engine] = prodRegistry.labs;
   assert.deepEqual(Object.keys(pitot.modes), ['explore', 'learn', 'check']);
-  assert.deepEqual(engine, { id: 'o360-four-stroke', number: '002', title: 'Inside the Engine', summary: registry.labs[1].summary, status: 'review', modes: {} });
+  assert.equal(engine.status, 'released');
+  assert.deepEqual(Object.keys(engine.modes), ['explore', 'learn', 'check']);
+  assert.equal(engine.href, '/systems-lab/o360-engine');
   assert.ok(!JSON.stringify(prodRegistry).includes('diagnose.json'));
-  // On any host, including *.pages.dev where drafts would otherwise show, the hub links only pitot-static.
+  // On any host, including *.pages.dev where drafts would otherwise show, the hub links both released labs.
   for (const ctx of [{ preview: false }, { preview: true }]) {
     const model = buildHubModel(prodRegistry, { lessonRows: [], attempts: [] }, ctx, {});
-    assert.deepEqual(model.labs.map((l) => l.lab.id), ['pitot-static']);
+    assert.deepEqual(model.labs.map((l) => l.lab.id), ['pitot-static', 'o360-four-stroke']);
     assert.deepEqual(model.labs[0].modes, ['explore', 'learn', 'check']);
-    assert.deepEqual(model.unlisted.map((l) => l.lab.id), ['o360-four-stroke']);
+    assert.deepEqual(model.unlisted, []);
     assert.equal(model.challenges.length, 0);
   }
 });
@@ -122,8 +118,8 @@ test('packager fails closed on an allowlisted file that does not exist or an imp
   fs.writeFileSync(path.join(fixture, 'systems-lab/content/labs.json'), JSON.stringify(broken));
   assert.throws(() => packageSite({ src: fixture, out: path.join(tmp, 'x'), channel: 'production' }), /allowlisted asset not found: lib\/missing\.js/);
   fs.writeFileSync(path.join(fixture, 'systems-lab/content/labs.json'), JSON.stringify(registry));
-  fs.appendFileSync(path.join(fixture, 'systems-lab/hub.js'), "\nimport('./lib/engine3d.js');\n");
-  assert.throws(() => packageSite({ src: fixture, out: path.join(tmp, 'y'), channel: 'production' }), /hub\.js refers to lib\/engine3d\.js/);
+  fs.appendFileSync(path.join(fixture, 'systems-lab/hub.js'), "\nimport('./content/o360-four-stroke-components.json');\n");
+  assert.throws(() => packageSite({ src: fixture, out: path.join(tmp, 'y'), channel: 'production' }), /hub\.js refers to content\/o360-four-stroke-components\.json/);
   assert.throws(() => packageSite({ src: SITE, out: path.join(SITE, 'dist'), channel: 'production' }), /outside --src/);
 });
 
@@ -133,7 +129,50 @@ test('owner-approved instructional content is unchanged since approval (docs/sys
   assert.equal(record.approver.role, 'owner');
   assert.match(record.source, /did not perform.*independent technical review/);
   for (const c of record.content) {
-    const now = approvalDigest(c.file, JSON.parse(fs.readFileSync(path.join(ROOT, c.file), 'utf8')));
+    const body = JSON.parse(fs.readFileSync(path.join(ROOT, c.file), 'utf8'));
+    // Verify December 6 lesson text with its original package reference. R5 pins the new file below.
+    if (c.file.endsWith('/o360-four-stroke-lesson.json')) body.package = 'o360-engine/0.1.1';
+    const now = approvalDigest(c.file, body);
     assert.equal(now, c.content_sha256, `${c.file}: instructional content changed after approval; re-review required`);
   }
+});
+
+test('LAB002-R5 pins the exact web assets and preserves the independent verification gates', () => {
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/LAB002_R5_RELEASE.json')));
+  const engine = registry.labs.find((l) => l.id === record.lab);
+  assert.equal(record.owner_release_approval, '2026-12-14');
+  assert.equal(engine.package, record.package);
+  assert.deepEqual(record.modes, Object.keys(engine.modes).filter((k) => engine.modes[k].status === 'released'));
+  assert.deepEqual(engine.assets, record.assets.map((a) => a.file));
+  for (const asset of record.assets) {
+    const data = fs.readFileSync(path.join(PROD, 'systems-lab', asset.file), 'utf8').replace(/\r\n/g, '\n');
+    assert.equal(createHash('sha256').update(data).digest('hex'), asset.sha256, asset.file);
+    if (asset.file.endsWith('.json')) {
+      const json = JSON.parse(data);
+      assert.equal(json.version, asset.version);
+      assert.equal(approvalDigest(asset.file, json), asset.content_sha256);
+    }
+  }
+  const { review } = JSON.parse(fs.readFileSync(path.join(LAB, 'packages', engine.package, 'manifest.json')));
+  for (const gate of ['tcds_latest_compared', 'instructor_technical_review', 'faa_authentication', 'carburetor_review', 'physical_devices']) {
+    assert.equal(review.release_gates[gate], false);
+    assert.ok(review.open_gates.includes(gate));
+  }
+});
+
+test('withdrawing the engine restores both redirects before the catch-all and excludes its assets', () => {
+  const fixture = path.join(tmp, 'withdrawn');
+  const output = path.join(tmp, 'rollback');
+  fs.cpSync(SITE, fixture, { recursive: true });
+  const prior = structuredClone(registry);
+  const engine = prior.labs[1];
+  engine.status = 'candidate';
+  fs.writeFileSync(path.join(fixture, 'systems-lab/content/labs.json'), JSON.stringify(prior));
+  packageSite({ src: fixture, out: output, channel: 'production' });
+  const rules = fs.readFileSync(path.join(output, '_redirects'), 'utf8').split(/\r?\n/);
+  for (const suffix of ['', '.html']) {
+    const i = rules.indexOf(engine.href + suffix + '  /systems-lab/  302');
+    assert.ok(i >= 0 && i < rules.findIndex((l) => /^\/\*\s/.test(l)));
+  }
+  for (const asset of engine.assets) assert.ok(!fs.existsSync(path.join(output, 'systems-lab', asset)));
 });
