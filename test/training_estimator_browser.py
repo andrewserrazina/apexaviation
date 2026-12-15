@@ -1,11 +1,14 @@
 """Run with Python Playwright. Serve site/ on 3012 or set ESTIMATOR_URL."""
+import json
 import os
+import xml.etree.ElementTree as ET
 import shutil
 import unittest
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("ESTIMATOR_URL", "http://127.0.0.1:3012")
+CALCULATOR = "flight-training-cost-calculator"
 PAGES = {
     "pricing": ("private", "$17,625.00", "Private Pilot Training"),
     "private-pilot-training": ("private", "$17,625.00", "Private Pilot Training"),
@@ -25,7 +28,7 @@ class Estimator(unittest.TestCase):
         cls.browser.close()
         cls.pw.stop()
 
-    def open_page(self, slug="pricing", width=1440):
+    def open_page(self, slug="pricing", width=1440, query=""):
         self.page = page = self.browser.new_page(
             viewport={"width": width, "height": 812 if width == 375 else 900},
             permissions=["clipboard-read", "clipboard-write"], has_touch=width == 375)
@@ -37,7 +40,7 @@ class Estimator(unittest.TestCase):
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         self.addCleanup(lambda: self.assertEqual([e for e in errors if e != "supabase is not defined"], []))
-        page.goto(f"{BASE}/{slug}.html#training-cost")
+        page.goto(f"{BASE}/{slug}.html{query}#training-cost")
         self.panel = page.locator("#training-cost")
         self.field = lambda name: self.panel.locator("#tc-" + name)
         self.summary = self.panel.locator(".tc-summary")
@@ -164,6 +167,122 @@ class Estimator(unittest.TestCase):
             String(item[1]).startsWith('training_estimator_')).map(item => item[1])""")
         self.assertCountEqual(events, ["training_estimator_" + action for action in
             ("viewed", "program_selected", "preset_selected", "interaction", "copied", "printed", "plan_clicked")])
+
+
+    def test_calculator_navigation(self):
+        self.open_page("pricing", 375)
+        page = self.page
+        # Emulate Pages serving the static HTML at its clean URL.
+        page.route(BASE + "/" + CALCULATOR, lambda route: route.fulfill(
+            path="site/" + CALCULATOR + ".html", content_type="text/html"))
+        page.locator("#hamburger").click()
+        page.locator('#mobileMenu a[href="/flight-training-cost-calculator"]').click()
+        page.wait_for_url(BASE + "/" + CALCULATOR)
+        self.assertEqual(self.field("program").input_value(), "private")
+        self.assertEqual(page.locator("#training-cost").count(), 1)
+        for program in ["private", "instrument", "commercial"]:
+            self.assertEqual(page.locator(f'.cost-programs a[href="?program={program}"]').count(), 1)
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.goto(BASE + "/")
+        page.locator(".nav__dropdown-toggle").press("Enter")
+        link = page.locator('.nav__dropdown-menu a[href="/flight-training-cost-calculator"]')
+        link.press("Enter")
+        page.wait_for_url(BASE + "/" + CALCULATOR)
+        self.assertEqual(self.field("program").input_value(), "private")
+
+    def test_calculator_parity_and_metadata(self):
+        self.open_page(CALCULATOR)
+        page = self.page
+        canonical = "https://apexaviationtx.com/" + CALCULATOR
+        urls = ET.parse("site/sitemap.xml").findall(".//{*}loc")
+        self.assertEqual([u.text for u in urls].count(canonical), 1)
+        for source, (course, _, _) in PAGES.items():
+            page.goto(f"{BASE}/{source}.html?program=unexpected")
+            self.assertEqual(self.field("program").input_value(), course)
+            expected = self.summary.inner_text()
+            link = page.locator(".tc-link a").get_attribute("href")
+            query = "" if source == "pricing" else "?program=" + course
+            self.assertEqual(link, "/" + CALCULATOR + query)
+            page.goto(f"{BASE}/{CALCULATOR}.html{query}")
+            self.assertEqual(self.field("program").input_value(), course)
+            self.assertEqual(self.summary.inner_text(), expected)
+            self.assertEqual(page.locator('link[rel=canonical]').get_attribute("href"), canonical)
+            self.assertEqual(page.locator('meta[property="og:url"]').get_attribute("content"), canonical)
+            crumbs = json.loads(page.locator('script[type="application/ld+json"]').text_content())
+            self.assertEqual(crumbs["itemListElement"][-1]["item"], canonical)
+            self.assertEqual(page.locator("h1").count(), 1)
+            self.assertEqual(page.locator('meta[name=robots][content*="noindex"]').count(), 0)
+        self.assertIn("10 specialty hours", self.panel.locator(".tc-live").inner_text())
+        self.panel.locator(".tc-controls summary").click()
+        self.field("specialFee").fill("3200")
+        self.assertIn("$19,332.50", self.summary.inner_text())
+        self.assertNotIn("separate quote", self.panel.locator(".tc-live").inner_text())
+        self.field("specialHours").fill("56")
+        self.assertTrue(self.field("copy").is_disabled())
+        self.assertNotIn("$", self.panel.locator(".tc-live").inner_text())
+        for invalid in ["constructor", "__proto__", "unknown", ""]:
+            page.goto(f"{BASE}/{CALCULATOR}.html?program={invalid}")
+            self.assertEqual(self.field("program").input_value(), "private")
+
+    def test_calculator_mobile_and_keyboard(self):
+        self.open_page(CALCULATOR, 375)
+        page = self.page
+        for width in [320, 375, 768, 940, 1440]:
+            page.set_viewport_size({"width": width, "height": 812})
+            page.goto(f"{BASE}/{CALCULATOR}.html")
+            self.assertLess(self.field("program").bounding_box()["y"], 812)
+            self.assertLess(self.panel.locator(".tc-live").bounding_box()["y"], 812)
+            self.field("program").select_option("commercial")
+            self.field("scenario").select_option("personal")
+            self.panel.locator(".tc-controls summary").click()
+            self.assertTrue(self.panel.evaluate("e => e.scrollWidth <= e.clientWidth"))
+        self.field("program").focus()
+        for selector in ["#tc-scenario", ".tc-quote a", ".tc-assumptions summary"]:
+            page.keyboard.press("Tab")
+            self.assertTrue(page.locator(selector).evaluate("e => e === document.activeElement"))
+        page.keyboard.press("Enter")
+        self.assertTrue(self.panel.locator(".tc-rule").is_visible())
+        page.keyboard.press("Tab")
+        page.keyboard.press("Tab")
+        self.assertTrue(self.field("dual").evaluate("e => e === document.activeElement"))
+        page.emulate_media(media="print")
+        self.assertTrue(self.summary.is_visible())
+        self.assertFalse(self.field("dual").is_visible())
+
+    def test_calculator_attribution(self):
+        self.open_page(CALCULATOR, 375, "?program=instrument&utm_source=budget-test")
+        page = self.page
+        events = []
+        page.expose_function("captureEvents", lambda names: events.extend(names))
+        page.evaluate("""() => document.querySelector('.tc-quote a').addEventListener('click', () =>
+            window.captureEvents(Array.from(dataLayer).map(x => x[1]).filter(x =>
+              String(x).startsWith('training_estimator_') || x === 'landing_page_viewed')))""")
+        page.wait_for_function("Array.from(dataLayer).some(e => e[1] === 'training_estimator_viewed')")
+        self.field("program").select_option("commercial")
+        for value in ["52", "53", "54"]:
+            self.field("dual").fill(value)
+        page.wait_for_timeout(650)
+        self.panel.locator(".tc-quote a").click()
+        page.wait_for_url("**/#waitlist")
+        self.assertCountEqual(events, ["landing_page_viewed", "training_estimator_viewed",
+            "training_estimator_program_selected", "training_estimator_interaction", "training_estimator_plan_clicked"])
+        self.assertEqual(page.evaluate("localStorage.apex_utm_source"), "budget-test")
+        self.assertIn(CALCULATOR, page.evaluate("localStorage.apex_landing_page"))
+        self.assertEqual(page.locator("#wlInterest").input_value(), "Commercial Pilot")
+        leads = []
+        def intercept(route):
+            leads.append(route.request.post_data_json)
+            route.fulfill(json={"ok": True}, headers={"Access-Control-Allow-Origin": "*"})
+        page.route("**/functions/v1/capture-waitlist-lead", intercept)
+        for field, value in [("FirstName", "Test"), ("LastName", "Pilot"), ("Email", "test@example.com")]:
+            page.locator("#wl" + field).fill(value)
+        page.locator('#waitlistForm button[type=submit]').click()
+        page.locator("#waitlistSuccess.visible").wait_for()
+        self.assertEqual(len(leads), 1)
+        self.assertEqual(leads[0]["services"], ["Commercial Pilot"])
+        self.assertEqual(leads[0]["source"], "Website Waitlist (flight training cost calculator)")
+        page.reload()
+        self.assertEqual(page.locator('#waitlistForm [name=sourceLabel]').count(), 0)
 
 
 for path in PAGES:
