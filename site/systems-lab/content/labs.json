@@ -50,14 +50,14 @@
       "summary": "Turn the crankshaft through a full 720-degree cycle and follow each cylinder through intake, compression, power and exhaust.",
       "configuration": "Lycoming O-360-A4M (educational model); not a statement about any particular aircraft",
       "href": "/systems-lab/o360-engine",
-      "status": "candidate",
-      "package": "o360-engine/0.1.1",
-      "assets": ["o360-engine.html", "o360-app.js", "o360.css", "lib/o360-cycle.js", "lib/engine3d.js", "packages/o360-engine/0.1.1/", "content/o360-four-stroke-lesson.json"],
+      "status": "released",
+      "package": "o360-engine/0.1.2",
+      "assets": ["o360-engine.html", "o360-app.js", "o360.css", "lib/o360-cycle.js", "lib/engine3d.js", "packages/o360-engine/0.1.2/manifest.json", "content/o360-four-stroke-lesson.json", "content/o360-four-stroke-callouts.json"],
       "acs": [ { "code": "PA.I.G", "title": "Operation of Systems" } ],
       "modes": {
-        "explore": { "status": "candidate", "label": "Explore", "detail": "Cutaway engine, crankshaft transport, part details" },
+        "explore": { "status": "released", "label": "Explore", "detail": "Cutaway engine, crankshaft transport, part details" },
         "learn": {
-          "status": "candidate", "label": "Learn", "lesson": "guided", "steps": 8, "detail": "8-step guided lesson",
+          "status": "released", "label": "Learn", "lesson": "guided", "steps": 8, "detail": "8-step guided lesson",
           "objectives": [
             "Describe the four strokes and what the piston and both valves do in each.",
             "Explain why one complete cycle takes two crankshaft revolutions (720 degrees).",
@@ -66,10 +66,10 @@
           ],
           "completion": "Reach the last guided step."
         },
-        "check": { "status": "candidate", "label": "Check", "detail": "7-question knowledge check", "completion": "Score at or above the pass mark." },
-        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-four-stroke-diagnose.json", "assets": ["content/o360-four-stroke-components.json"], "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
+        "check": { "status": "released", "label": "Check", "detail": "7-question knowledge check", "completion": "Score at or above the pass mark." },
+        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-four-stroke-diagnose.json", "components": "/systems-lab/content/o360-four-stroke-components.json", "assets": ["content/o360-four-stroke-components.json"], "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
       },
-      "review": { "status": "Candidate: content owner-approved 2026-12-06 (INSTRUCTOR_REVIEW_PACKAGE.md section E). Release blocked until TCDS E-286 current-revision verification and comparison and the R7 source check are complete (APOS release gates)." }
+      "review": { "status": "Owner release approval 2026-12-14 for Explore, Learn and Check. Technical and device verification tracked separately." }
     }
   ],
   "planned": [

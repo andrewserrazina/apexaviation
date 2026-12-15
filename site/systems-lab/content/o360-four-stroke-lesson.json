@@ -2,12 +2,12 @@
   "schema": "apex.systems-lab-lesson/1",
   "id": "o360-four-stroke",
   "version": "0.1.0",
-  "status": "candidate",
+  "status": "released",
   "review": {
-    "date": null,
-    "basis": "Draft for instructor technical review. Not approved. Page references in FAA handbooks to be confirmed. Firing order, cylinder numbering and rotation verified against Lycoming Operator's Manual 60297-12 (2026-11-30); TCDS E-286 Rev 21 comparison and instructor review outstanding."
+    "date": "2026-12-14",
+    "basis": "Owner release approval for the existing lesson. Independent technical review remains open."
   },
-  "package": "o360-engine/0.1.1",
+  "package": "o360-engine/0.1.2",
   "engine": "Lycoming O-360-A4M (educational model)",
   "title": "Inside the Engine: Lycoming O-360-A4M",
   "subtitle": "Watch one crankshaft turn twice while each cylinder draws in, squeezes, burns and pushes out its charge.",

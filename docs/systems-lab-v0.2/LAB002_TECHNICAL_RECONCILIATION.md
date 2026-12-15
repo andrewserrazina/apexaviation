@@ -122,3 +122,16 @@ Replace the manifest `spec.carburetor` entry, in a **new package version 0.1.2**
 | A-auth, FAA DRS authentication of Rev 21 | **OPEN** |
 | B, instructor technical review (incl. B3 crankshaft representation) | **OPEN** |
 | Physical devices, backup verification, Cloudflare, v172 apply, merges, promotion | **OPEN** (unchanged) |
+
+## 4. LAB002-R5 web promotion prepared on 2026-12-14
+
+The owner approved web release of Explore, Learn and Check. [R5 release record](LAB002_R5_RELEASE.json) pins the eight engine assets by SHA-256 of LF-normalized text. The prior 0.1.1 manifest remains intact. Lesson 0.1.0 retains its instructional text and progress version, with a new package reference. Callouts 0.2.0 retain the owner's exact wording. The model and APOS fixtures are unchanged. Diagnose and its detailed component data stay preview-only.
+
+Package 0.1.2 stages the section 1 amendment using both representative designations and the installation qualifier. Keep the PR in draft until these items are evidenced:
+
+- Authenticate the current E-286 revision through FAA DRS and reconcile any differences. The two matching copies support the comparison only. Keep `tcds_latest_compared` false until A-auth and A-res close.
+- Obtain instructor acceptance of A9 and the [Gate B review](LAB002_R4_TECHNICAL_VALIDATION_REQUIREMENTS.md), including representative balance webs, timing and source checks. R7 scenario references remain outside this release.
+- Complete the [physical-device checklist](LAB002_R3_DEVICE_ACCEPTANCE_CHECKLIST.md), including older iPhone and mid-range Android smoothness, two-minute heat checks, tablet, Safari, orientation and accessibility. Record actual devices and results.
+- Verify Pages serves the filtered package on production and preserves branch previews. Raw site output exposes drafts. Require separate merge and deployment authorization.
+
+Record any further asset changes with new digests before merge. No native scope change.
