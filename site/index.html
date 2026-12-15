@@ -171,6 +171,7 @@
             <a href="private-pilot-training">Private Pilot</a>
             <a href="instrument-rating-training">Instrument Rating</a>
             <a href="commercial-pilot-training">Commercial Pilot</a>
+            <a href="/flight-training-cost-calculator">Cost Calculator</a>
             <a href="apex-advantage">Apex Advantage</a>
             <a href="apex-advantage-private-instruction">Private Instruction</a>
           </div>
@@ -193,6 +194,7 @@
       <a href="private-pilot-training">Private Pilot Training</a>
       <a href="instrument-rating-training">Instrument Rating</a>
       <a href="commercial-pilot-training">Commercial Pilot</a>
+      <a href="/flight-training-cost-calculator">Cost Calculator</a>
       <a href="apex-advantage">Apex Advantage</a>
       <a href="fleet">Our Aircraft</a>
       <a href="about">About</a>
@@ -754,11 +756,20 @@
     // One-shot program selection. Keep the normal lead and attribution flow.
     try {
       const interest = sessionStorage.getItem('apex_training_interest');
+      const calculator = sessionStorage.getItem('apex_calculator_referral') === '1';
+      sessionStorage.removeItem('apex_calculator_referral');
       sessionStorage.removeItem('apex_training_interest');
       const select = document.getElementById('wlInterest');
       if (location.hash === '#waitlist' && interest &&
           Array.from(select.options).some(option => option.value === interest)) {
         select.value = interest;
+        if (calculator) {
+          const source = document.createElement('input');
+          source.type = 'hidden';
+          source.name = 'sourceLabel';
+          source.value = 'Website Waitlist (flight training cost calculator)';
+          select.form.append(source);
+        }
       }
     } catch { /* Storage blocked. Leave the regular form unchanged. */ }
   </script>
