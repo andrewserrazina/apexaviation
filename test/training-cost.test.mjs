@@ -102,3 +102,20 @@ test('Austin guide scenarios keep illustrative external expenses separate', () =
     assert.equal(budget('private', { ...preset('private', 'apex'), dual: dual + extra }).total, subtotal * 100);
   }
 });
+
+test('Austin instrument guide prices independent scenarios with optional outside expenses', () => {
+  const plan = preset('instrument', 'apex');
+  assert.deepEqual([plan.dual, plan.ground, plan.rentalOnly], [49, 28, 0]);
+  assert.deepEqual(estimate(plan),
+    { aircraft: 906500, flightInstruction: 343000, groundInstruction: 196000, total: 1445500 });
+  assert.equal(budget('instrument', preset('instrument', 'faa')).total, 1020000);
+  const expenses = { ...plan.expenses, knowledge: 200, examiner: 900, checkride: 300, materials: 100 };
+  for (const [extraDual, rentalOnly, subtotal, withFees] of [
+    [0, 0, 14455, 15955], [5, 0, 15730, 17230], [10, 0, 17005, 18505],
+    [0, 20, 18155, 19655], [20, 0, 19555, 21055],
+  ]) {
+    const scenario = { ...plan, dual: plan.dual + extraDual, rentalOnly };
+    assert.equal(budget('instrument', scenario).total, subtotal * 100);
+    assert.equal(budget('instrument', { ...scenario, expenses }).total, withFees * 100);
+  }
+});

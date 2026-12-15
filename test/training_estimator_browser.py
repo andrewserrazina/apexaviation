@@ -250,9 +250,16 @@ class Estimator(unittest.TestCase):
         self.assertFalse(self.field("dual").is_visible())
 
     def test_private_cost_guide(self):
+        self.check_cost_guide("private-pilot", "instrument-rating")
+
+    def test_instrument_cost_guide(self):
+        self.check_cost_guide("instrument-rating", "private-pilot")
+
+    def check_cost_guide(self, course, other):
         self.open_page()
         page = self.page
-        slug = "blog-private-pilot-cost-austin"
+        slug = f"blog-{course}-cost-austin"
+        program, price, interest = PAGES[course + "-training"]
         url = "https://apexaviationtx.com/" + slug
         page.evaluate("localStorage.clear()")
         page.goto(f"{BASE}/{slug}.html?utm_source=guide-test")
@@ -269,8 +276,11 @@ class Estimator(unittest.TestCase):
             self.assertEqual(page.locator(f'meta[{selector}]').get_attribute("content"), article["image"])
         self.assertTrue(Path("site", article["image"].split(".com/")[1]).is_file())
         self.assertEqual([e.text for e in ET.parse("site/sitemap.xml").iterfind(".//{*}loc")].count(url), 1)
-        for source in ["blog", CALCULATOR, "private-pilot-training"]:
+        for source in ["blog", CALCULATOR, course + "-training", f"blog-{other}-cost-austin"]:
             self.assertIn(slug + '"', Path(f"site/{source}.html").read_text())
+        self.assertEqual(page.locator("article img").count(), 2)
+        self.assertNotIn("[FIGURE:", page.locator("article").inner_text())
+        self.assertEqual(page.locator(f'article a[href="/blog-{other}-cost-austin"]').count(), 1)
         for width in [320, 375, 768, 1440]:
             page.set_viewport_size({"width": width, "height": 812})
             for image in page.locator("article img").all():
@@ -284,30 +294,31 @@ class Estimator(unittest.TestCase):
                 if region.evaluate("el => el.scrollWidth > el.clientWidth"):
                     page.keyboard.press("ArrowRight")
                     page.wait_for_function("el => el.scrollLeft > 0", arg=region.element_handle())
-        calculator = f"{BASE}/{CALCULATOR}?program=private"
+        calculator = f"{BASE}/{CALCULATOR}?program={program}"
         page.route(calculator, lambda r: r.fulfill(path=f"site/{CALCULATOR}.html", content_type="text/html"))
-        self.assertEqual(page.locator(f'article a[href="/{CALCULATOR}?program=private"]').count(), 3)
+        self.assertEqual(page.locator(f'article a[href="/{CALCULATOR}?program={program}"]').count(), 3)
         for target in ["calculator", "waitlist"]:
             if target == "waitlist":
                 page.goto(f"{BASE}/{slug}.html")
             page.evaluate("""document.addEventListener('click', () => {
               sessionStorage.guideEvents = JSON.stringify(Array.from(dataLayer)
-                .filter(x => x[0] === 'event').map(x => [x[1], x[2].destination]));
+                .filter(x => x[0] === 'event').map(x => [x[1], x[2].destination, x[2].program]));
             }, {once:true})""")
             link = page.locator("article a.btn" if target == "calculator" else 'article a[href="/#waitlist"]')
             link.focus()
             page.keyboard.press("Enter")
             if target == "calculator":
                 page.wait_for_url(calculator)
-                self.assertEqual(self.field("program").input_value(), "private")
-                self.assertIn("$17,625.00", self.summary.inner_text())
+                self.assertEqual(self.field("program").input_value(), program)
+                self.assertIn(price, self.summary.inner_text())
                 self.panel.locator(".tc-quote a").click()
             page.wait_for_url("**/#waitlist")
             self.assertEqual(page.evaluate("JSON.parse(sessionStorage.guideEvents)"),
-                             [["landing_page_viewed", None], ["private_cost_article_cta_click", target]])
+                             [["landing_page_viewed", None, None], [f"{program}_cost_article_cta_click", target, program]])
             self.assertEqual(page.evaluate("localStorage.apex_utm_source"), "guide-test")
-            self.assertEqual(page.locator("#wlInterest").input_value(), "Private Pilot Training")
+            self.assertEqual(page.locator("#wlInterest").input_value(), interest)
             self.assertEqual(page.locator('#waitlist input[name="sourceLabel"]').count(), int(target == "calculator"))
+        self.assertEqual(self.submit_mock_lead()["services"], [interest])
 
     def test_calculator_attribution(self):
         self.open_page(CALCULATOR, 375, "?program=instrument&utm_source=budget-test")
@@ -329,6 +340,14 @@ class Estimator(unittest.TestCase):
         self.assertEqual(page.evaluate("localStorage.apex_utm_source"), "budget-test")
         self.assertIn(CALCULATOR, page.evaluate("localStorage.apex_landing_page"))
         self.assertEqual(page.locator("#wlInterest").input_value(), "Commercial Pilot")
+        lead = self.submit_mock_lead()
+        self.assertEqual(lead["services"], ["Commercial Pilot"])
+        self.assertEqual(lead["source"], "Website Waitlist (flight training cost calculator)")
+        page.reload()
+        self.assertEqual(page.locator('#waitlistForm [name=sourceLabel]').count(), 0)
+
+    def submit_mock_lead(self):
+        page = self.page
         leads = []
         def intercept(route):
             leads.append(route.request.post_data_json)
@@ -339,10 +358,7 @@ class Estimator(unittest.TestCase):
         page.locator('#waitlistForm button[type=submit]').click()
         page.locator("#waitlistSuccess.visible").wait_for()
         self.assertEqual(len(leads), 1)
-        self.assertEqual(leads[0]["services"], ["Commercial Pilot"])
-        self.assertEqual(leads[0]["source"], "Website Waitlist (flight training cost calculator)")
-        page.reload()
-        self.assertEqual(page.locator('#waitlistForm [name=sourceLabel]').count(), 0)
+        return leads[0]
 
 
 for path in PAGES:
