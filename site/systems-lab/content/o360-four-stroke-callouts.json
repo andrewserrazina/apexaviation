@@ -3,12 +3,11 @@
   "id": "o360-four-stroke-callouts",
   "lab": "o360-four-stroke",
   "version": "0.2.0",
-  "status": "draft",
+  "status": "released",
   "review": {
-    "status": "pending instructor acceptance",
-    "requested": "2026-12-11",
-    "source": "Owner response to LAB002-R4 (2026-12-11), revised wording supplied by the owner (CFI/CFII), replacing the LAB002-R3 text. Recorded verbatim by Claude; not yet accepted for release.",
-    "record": "docs/systems-lab-v0.2/LAB002_R3_CALLOUTS_ACCEPTANCE.md"
+    "status": "owner-approved",
+    "date": "2026-12-14",
+    "source": "LAB002-R5, owner-supplied R4 wording unchanged"
   },
   "label": "Why it matters",
   "phases": {

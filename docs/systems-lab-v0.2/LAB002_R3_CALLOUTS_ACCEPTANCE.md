@@ -1,15 +1,15 @@
 # LAB002 "Why it matters" callouts: instructor acceptance record
 
-**Status: PENDING INSTRUCTOR ACCEPTANCE.** These callouts are not part of the owner approval of 2026-12-06 (`instructor-approval-record.json`). That approval covers different files, and this file was not in it.
+**Status: OWNER RELEASE APPROVAL 2026-12-14 (LAB002-R5).** These callouts are not part of the owner approval of 2026-12-06 (`instructor-approval-record.json`). That approval covers different files, and this file was not in it.
 
 | | |
 |---|---|
 | File | `site/systems-lab/content/o360-four-stroke-callouts.json` |
-| Version | **0.2.0** (revised wording), `status: "draft"` |
+| Version | **0.2.0** (revised wording), `status: "released"` |
 | Content digest | `5796e0a5c2b1aaa7a5881e306cb374d14a9d7d81ed5e0d32addcc5411fbc3440` (`test/systems-lab/tools/approval-digest.mjs`, which ignores `status` and `review`) |
 | Git blob at recording | `16015a51bb4bf2895cc287225718404f9cf8b81e` |
 | Origin | Owner response to LAB002-R4 (2026-12-11): revised wording supplied by the owner and entered verbatim by Claude. It replaces the R3 text (version 0.1.0, digest `c3b73815…25c44c1`, blob `00b0ca80…`). Claude did not write, edit or technically review the text. |
-| Where students see it | **Preview hosts only** (localhost and Cloudflare branch previews), via the same preview gate as other draft content. It is not in the release packager's allowlist, so a production build never contains it. Each callout shows a "Draft · pending instructor review" chip. |
+| Placement | Explore stroke panel and timeline in the prepared web package. |
 
 ## Text submitted for acceptance (version 0.2.0)
 
@@ -37,20 +37,7 @@ These are observations, not proposed edits. The text has not been changed.
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-10 | Owner wording, LAB002-R3 brief §3 |
-| 0.2.0 | 2026-12-11 | Owner's revised wording, LAB002-R4 owner response. Supersedes 0.1.0; neither version was accepted |
+| 0.2.0 | 2026-12-11 | Owner's revised wording, LAB002-R4 owner response. Supersedes 0.1.0; pending at R4 |
+| 0.2.0 | 2026-12-14 | Owner approved release in LAB002-R5. Wording and content digest unchanged. |
 
-## To accept for release
-
-1. The instructor confirms the text, or supplies edits. Any edit changes the digest and needs a new record.
-2. Record the acceptance in `instructor-approval-record.json`: add an entry for this file with its version, blob and `content_sha256`, plus the approver, credentials and date.
-3. Change the file's `status` from `draft` to `candidate`.
-4. Remove the preview-host gate in `o360-app.js` (`CALLOUTS_URL`).
-5. Add `content/o360-four-stroke-callouts.json` to the lab's `assets` in `content/labs.json`.
-6. Remove the "Draft · pending instructor review" chip.
-7. Update `o360-r3.test.mjs` and `release-package.test.mjs` to match.
-
-Release of LAB 002 itself still depends on its existing gates (TCDS E-286 current revision and instructor technical review).
-
-| Decision | Name / credentials | Date | Notes |
-|---|---|---|---|
-| _pending_ | | | |
+The release metadata changes the Git blob to `1bd47328e715d3e0418756df205c51171a22adab`. See [R5 asset record](LAB002_R5_RELEASE.json). Independent technical review and device acceptance remain open.

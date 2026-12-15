@@ -21,7 +21,7 @@ const pitotDx = json(`${SITE}/systems-lab/content/pitot-static-diagnose.json`);
 const o360Dx = json(`${SITE}/systems-lab/content/o360-four-stroke-diagnose.json`);
 const pitotLesson = json(`${SITE}/systems-lab/content/pitot-static-lesson.json`);
 const o360Lesson = json(`${SITE}/systems-lab/content/o360-four-stroke-lesson.json`);
-const o360Manifest = json(`${SITE}/systems-lab/packages/o360-engine/0.1.1/manifest.json`);
+const o360Manifest = json(`${SITE}/systems-lab/packages/o360-engine/0.1.2/manifest.json`);
 const o360Parts = json(`${SITE}/systems-lab/content/o360-four-stroke-components.json`);
 const PROD = { preview: false }, PREVIEW = { preview: true };
 
@@ -48,10 +48,11 @@ test('registry statuses match the real approval state (no mode marked released a
   assert.equal(pitotLesson.status, 'instructor-reviewed');
   assert.equal(pitot.status, 'released');
   assert.equal(pitot.modes.diagnose.status, 'draft', 'pitot scenarios are owner-approved but not promoted');
-  assert.equal(o360.status, 'candidate', 'O-360 release waits for the TCDS current-revision comparison');
-  assert.equal(o360Lesson.status, 'candidate');
+  assert.equal(o360.status, 'released');
+  assert.equal(o360Lesson.status, 'released');
   assert.ok(o360Manifest.review.open_gates.includes('instructor_technical_review'));
-  for (const m of Object.values(o360.modes)) assert.notEqual(m.status, 'released');
+  assert.deepEqual(visibleModes(o360, PROD), ['explore', 'learn', 'check']);
+  assert.equal(o360.modes.diagnose.status, 'draft');
   for (const f of [pitotDx, o360Dx, o360Parts]) assert.equal(f.status, 'draft');
 });
 
@@ -65,7 +66,7 @@ test('release gating: drafts only on preview hosts; candidate labs never linked 
   const [pitot, o360] = registry.labs;
   assert.deepEqual(visibleModes(pitot, PROD), ['explore', 'learn', 'check']);
   assert.deepEqual(visibleModes(pitot, PREVIEW), ['explore', 'learn', 'check', 'diagnose']);
-  assert.ok(labIsLinked(pitot, PROD) && !labIsLinked(o360, PROD) && labIsLinked(o360, PREVIEW));
+  assert.ok(labIsLinked(pitot, PROD) && labIsLinked(o360, PROD) && !labIsLinked({ status: 'candidate' }, PROD) && labIsLinked(o360, PREVIEW));
   assert.ok(!labIsLinked({ status: 'planned' }, PREVIEW));
   assert.ok(!modeIsVisible(undefined, PREVIEW) && !modeIsVisible({ status: 'draft' }, PROD));
 });
@@ -294,11 +295,11 @@ test('every Systems Lab event is in the portal allowlist, and every lab page loa
 });
 
 // ------------------------------------------------------------------------------------------- hub
-test('hub model: real progress only, candidate labs unlinked in production, continue-learning from saved data', () => {
+test('hub model: real progress only, both labs linked in production, continue-learning from saved data', () => {
   const ids = { 'pitot-static': pitotDx.scenarios.map((s) => s.id), 'o360-four-stroke': o360Dx.scenarios.map((s) => s.id) };
   const empty = buildHubModel(registry, { lessonRows: [], attempts: [] }, PROD, ids);
-  assert.deepEqual(empty.labs.map((l) => l.lab.id), ['pitot-static']);
-  assert.deepEqual(empty.unlisted.map((l) => l.lab.id), ['o360-four-stroke']);
+  assert.deepEqual(empty.labs.map((l) => l.lab.id), ['pitot-static', 'o360-four-stroke']);
+  assert.deepEqual(empty.unlisted, []);
   assert.equal(empty.next, null, 'no invented "continue" when there is no activity');
   assert.equal(empty.challenges.length, 0, 'no draft challenges in production');
   assert.equal(lessonStatus(empty.labs[0]), 'Not started');

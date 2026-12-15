@@ -8,7 +8,7 @@ import { createCycle } from '../../site/systems-lab/lib/o360-cycle.js';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
 const fx = JSON.parse(readFileSync(path('./fixtures/o360-engine-0.1.1.reference.json'), 'utf8'));
-const manifest = JSON.parse(readFileSync(path('../../site/systems-lab/packages/o360-engine/0.1.1/manifest.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(path('../../site/systems-lab/packages/o360-engine/0.1.2/manifest.json'), 'utf8'));
 const cycle = createCycle(manifest.model);
 const TOL = 1e-6;
 
@@ -42,9 +42,9 @@ test(`every reference state matches APOS within ${TOL}`, () => {
   }
 });
 
-test('manifest carries the candidate label, pending items and approximations', () => {
-  assert.equal(manifest.review.asset_label, 'CANDIDATE: not instructor-approved');
-  // Operator's-manual facts verified 2026-11-30; the lab stays CANDIDATE while any release gate is open.
+test('manifest carries the educational label, pending items and approximations', () => {
+  assert.equal(manifest.review.asset_label, 'Educational model');
+  // Operator's-manual facts verified 2026-11-30.
   assert.deepEqual(manifest.review.pending_verification, []);
   assert.ok(manifest.review.open_gates.length > 0, 'a release-ready manifest needs a deliberate status change');
   assert.ok(manifest.review.open_gates.includes('instructor_technical_review'));
