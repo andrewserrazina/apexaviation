@@ -10,7 +10,7 @@ Desktop Training menus and mobile navigation link here from home, programs, Aust
 
 ## Reserved editorial paths
 
-The private pilot guide is included in R2. Instrument and commercial paths remain reserved until their articles are approved.
+R2 covers private pilot costs and R3 covers instrument rating costs. The commercial path remains reserved.
 
 | Reserved article | Calculator destination |
 |---|---|

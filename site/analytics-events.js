@@ -81,6 +81,7 @@
     // authoritative persistence path, see that function's own header
     // comment) actually succeeds, not merely once the form was submitted.
     'waitlist_form_started', 'flight_training_lead_created',
+    'instrument_cost_article_cta_click',
     'private_cost_article_cta_click',
     'training_estimator_viewed', 'training_estimator_program_selected',
     'training_estimator_preset_selected', 'training_estimator_interaction',

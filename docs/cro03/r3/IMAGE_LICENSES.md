@@ -1,0 +1,2 @@
+# Asset rights
+All included graphics are original cost visualizations created for this package, offered under CC0 1.0 to the extent rights exist (https://creativecommons.org/publicdomain/zero/1.0/). No third-party photographs, logos, or aircraft ownership claims. Credit Apex Aviation; retain accessible HTML tables. PNG is a raster version of the breakdown. Use graphics as hero and supporting illustration; no photo download required. No third-party fonts distributed.
