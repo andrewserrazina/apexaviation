@@ -48,3 +48,39 @@ jobs:
       - run: npm test -- --ci
       - run: npx --no-install expo export --platform ios --max-workers 2
       - run: node systems-lab/verify-export.mjs
+
+  # Connected release checks for this remediation only. No cloud credentials.
+  release-preflight:
+    if: github.event.pull_request.number == 385
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Observe public production package
+        run: |
+          git fetch --depth=1 origin 8f952ec027047ab52b82ccb2be72846b5bf13c97
+          git archive FETCH_HEAD site scripts/systems-lab | tar -x -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          node scripts/systems-lab/package-site.mjs --src site --out dist --channel production
+          for host in apexaviationtx.com www.apexaviationtx.com apexaviation.pages.dev; do
+            for path in index.html pitot-static.html content/labs.json $(jq -r '.labs[]|select(.id=="o360-four-stroke")|.assets[]' site/systems-lab/content/labs.json) content/pitot-static-diagnose.json content/o360-four-stroke-diagnose.json content/o360-four-stroke-components.json packages/o360-engine/0.1.1/manifest.json; do
+              url=${path%.html}
+              if [[ "$path" == index.html ]]; then url=''; fi
+              result=$(curl -sS --max-time 15 -L --proto '=https' -o response -w '%{http_code} %{num_redirects} %{url_effective}' "https://$host/systems-lab/$url" || true)
+              state=other
+              if cmp -s response "dist/systems-lab/$path"; then state=packaged; elif cmp -s response "site/systems-lab/$path"; then state=raw; fi
+              echo "::notice::$host $path $result $state"
+            done
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Expo Doctor online
+        working-directory: mobile-expo
+        run: |
+          npm ci
+          set -o pipefail
+          npx --yes expo-doctor@1.21.9 --verbose 2>&1 | tee "$RUNNER_TEMP/doctor" || {
+            grep -E '✖|checks passed|unexpected|failed|Warning:|Unknown packages' "$RUNNER_TEMP/doctor" | sed 's/^/::warning::/'
+            exit 1
+          }
+          grep -E 'checks passed|React Native Directory|Expo config .*schema' "$RUNNER_TEMP/doctor" | sed 's/^/::notice::/'
