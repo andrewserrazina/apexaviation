@@ -6,14 +6,15 @@ const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' 
 const money = cents => usd.format((cents === 0 ? 0 : cents) / 100);
 const hours = value => Number(value.toFixed(2));
 const panel = document.querySelector('#training-cost');
+const standalone = panel.hasAttribute('data-calculator');
 const find = selector => panel.querySelector(selector);
 const ranges = { private: [80, 30, 60], instrument: [65, 50, 45], commercial: [80, 200, 50] };
 const services = { private: 'Private Pilot Training', instrument: 'Instrument Rating', commercial: 'Commercial Pilot' };
 const expenseLimits = [500, 2000, 500, 2000, 1000, 1500, 6000];
 
 // Templates contain only internal labels, presets and numeric values.
-panel.innerHTML = `
-  <h2 id="estimate-heading">Estimate your flight training cost</h2>
+const settings = `
+  <h2 id="estimate-heading">${standalone ? 'Plan your training' : 'Estimate your flight training cost'}</h2>
   <p>Proposed Austin rates · $${rental}/hr wet rental + $${instruction}/hr instruction.
     Rates are pending confirmation. No registration required.</p>
   <div class="tc-fields">
@@ -25,18 +26,35 @@ panel.innerHTML = `
       <option value="personal">Personalized remaining training</option>
     </select></label>
   </div>
-  <p>Changing program or scenario resets the plan. Editing hours customizes it.</p>
-  <div class="tc-plan"></div>
-  <div class="tc-live" role="status" aria-atomic="true"></div>
+`;
+const resetNote = '<p>Changing program or scenario resets the plan. Editing hours customizes it.</p>';
+const assumptions = '<div class="tc-plan"></div>';
+const amount = '<div class="tc-live" role="status" aria-atomic="true"></div>';
+const inputs = `
   <div class="tc-controls"></div>
   <button type="button" id="tc-reset">Reset to Apex syllabus</button>
+`;
+const request = `<a class="btn btn--primary" href="/#waitlist">${standalone
+  ? 'Request a personalized estimate' : 'Request My Personalized Training Plan'}</a>`;
+const handoff = '<p>The waitlist receives your selected program only. Copy your estimate to share it during follow-up.</p>';
+
+panel.innerHTML = (standalone ? `
+  <div class="tc-settings">${settings}${resetNote}</div>
+  <div class="tc-quote">${amount}${request}${handoff}</div>
+  <div>
+    <details class="tc-assumptions">
+      <summary>FAA minimums &amp; syllabus assumptions</summary>
+      ${assumptions}
+    </details>
+    ${inputs}
+  </div>` : settings + resetNote + assumptions + amount + inputs) + `
   <div class="tc-summary"></div>
   <div class="tc-actions">
     <button type="button" id="tc-copy">Copy estimate</button>
     <button type="button" id="tc-print">Print estimate</button>
-    <a class="btn btn--primary" href="/#waitlist">Request My Personalized Training Plan</a>
+    ${standalone ? '' : request}
   </div>
-  <p>The waitlist receives your selected program only. Copy your estimate to share it during follow-up.</p>
+  ${standalone ? '' : handoff}
   <div id="tc-feedback" role="status"></div>
   <textarea aria-label="Estimate to copy" readonly hidden></textarea>`;
 
@@ -207,7 +225,12 @@ function update() {
     <h3>Unpriced items and experience review</h3>
     <ul>${review(program.value, result)}</ul>
     <p>Confirm briefing charges and aircraft rates with Apex. Applicable taxes may affect actual costs. This estimate cannot establish checkride eligibility. Review your logbook and plan with an instructor.</p>`;
-  live.textContent = 'Estimated investment for priced items ' + money(total);
+  if (standalone) {
+    live.innerHTML = `Estimated cost · priced items<strong>${money(total)}</strong>` +
+      (plan.specialHours && !plan.expenses.specialFee ? `<span>${plan.specialHours} specialty hours need a separate quote.</span>` : '');
+  } else {
+    live.textContent = 'Estimated investment for priced items ' + money(total);
+  }
 }
 
 controls.addEventListener('input', event => {
@@ -238,6 +261,10 @@ controls.addEventListener('input', event => {
 });
 
 program.value = panel.dataset.course;
+if (standalone) {
+  const requested = new URLSearchParams(location.search).get('program');
+  if (requested && Object.hasOwn(courses, requested)) program.value = requested;
+}
 program.onchange = () => {
   scenario.value = 'apex';
   render();
@@ -269,9 +296,13 @@ print.onclick = () => {
   track('printed');
   window.print();
 };
-find('.tc-actions a').onclick = () => {
+find('a[href="/#waitlist"]').onclick = () => {
   track('plan_clicked');
-  try { sessionStorage.setItem('apex_training_interest', services[program.value]); } catch {}
+  try {
+    sessionStorage.setItem('apex_training_interest', services[program.value]);
+    if (standalone) sessionStorage.setItem('apex_calculator_referral', '1');
+    else sessionStorage.removeItem('apex_calculator_referral');
+  } catch {}
 };
 render();
 const observer = new IntersectionObserver(entries => {
