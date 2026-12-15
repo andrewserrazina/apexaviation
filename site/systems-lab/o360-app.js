@@ -1,4 +1,4 @@
-// Systems Lab 002: Inside the Engine (Lycoming O-360-A4M), four-stroke candidate (v0.2).
+// Systems Lab 002: Inside the Engine (Lycoming O-360-A4M), four-stroke cycle (v0.2).
 // Modes (docs/systems-lab-v0.2/LEARNING_FRAMEWORK.md): Explore (engine + transport), Learn (shared guided lesson),
 // Check (knowledge check), Diagnose (draft scenarios, preview builds only), plus Sources & limits.
 import { createCycle, norm720 } from './lib/o360-cycle.js';
@@ -8,13 +8,9 @@ import { recordLabAttempt, recordLabView, recordScenarioAttempt, lessonSession, 
   loadAllProgress, learningLevels } from './lib/progress.js';
 import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, webglAvailable, prefersReducedMotion, revealTab } from './lib/shell.js';
 import { labTracker } from './lib/track.js';
-import { currentContext } from './lib/release.js';
 
-const PKG = '/systems-lab/packages/o360-engine/0.1.1';
+const PKG = '/systems-lab/packages/o360-engine/0.1.2';
 const LESSON_URL = '/systems-lab/content/o360-four-stroke-lesson.json';
-const COMPONENTS_URL = '/systems-lab/content/o360-four-stroke-components.json';
-// "Why it matters" callouts (LAB002-R3): draft, pending instructor acceptance, so shown on preview hosts only and
-// not in the release packager's allowlist (content/labs.json). Kept out of the approved lesson file on purpose.
 const CALLOUTS_URL = '/systems-lab/content/o360-four-stroke-callouts.json';
 const LAB_ID = 'o360-four-stroke';
 const LESSON_ID = 'guided';
@@ -188,7 +184,7 @@ function wire() {
 }
 
 // Part details: the draft component file (function, relationships, source) on preview builds; otherwise the
-// one-line notes from the candidate lesson.
+// one-line notes from the approved lesson.
 function partInfo(kind) {
   const d = parts?.components?.[kind];
   if (d) return d;
@@ -262,18 +258,21 @@ function fillText() {
   $('lab-disclaimer').textContent = lesson.disclaimer;
   $('candidate').textContent = `${manifest.review.asset_label} · ${manifest.review.status}`;
   $('approx-list').replaceChildren(...manifest.approximations.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
-  const conf = Object.entries(manifest.spec).filter(([, v]) => v.status === 'confirmed');
+  const conf = Object.entries(manifest.spec).filter(([, v]) => v.status === 'confirmed' || v.status === 'representative');
   const pend = Object.entries(manifest.spec).filter(([, v]) => v.status === 'pending');
   const SPEC_LABELS = { type: 'Type', bore_in: 'Bore (in)', stroke_in: 'Stroke (in)', displacement_cuin: 'Displacement (cu in)',
     compression_ratio: 'Compression ratio (:1)', rated_power: 'Rated power', spark_timing_btc_deg: 'Spark timing (degrees before top centre)',
-    ignition: 'Ignition', carburetor: 'Carburetor', dry_weight_lb: 'Dry weight (lb)', a4m_variant: 'The -A4M variant',
+    ignition: 'Ignition', carburetor: 'Fuel metering system', dry_weight_lb: 'Dry weight (lb)', a4m_variant: 'The -A4M variant',
     rotation: 'Crankshaft rotation', firing_order: 'Firing order', cylinder_numbering: 'Cylinder numbering' };
   const row = ([k, v]) => { const li = document.createElement('li'); li.innerHTML = `<strong></strong> <span></span> <em></em>`;
     li.querySelector('strong').textContent = (SPEC_LABELS[k] || k.replaceAll('_', ' ')) + ':'; li.querySelector('span').textContent = Array.isArray(v.value) ? v.value.join('-') : String(v.value);
     li.querySelector('em').textContent = `(${v.source})`; return li; };
   $('spec-confirmed').replaceChildren(...conf.map(row));
   // When every engine fact is verified, show the release steps still open instead of an empty list.
-  const GATE_TEXT = { tcds_latest_compared: 'Comparison with the latest FAA type certificate data sheet (E-286 Revision 21).',
+  const GATE_TEXT = { tcds_latest_compared: 'Finalize the comparison against the authenticated FAA revision.',
+    faa_authentication: 'Authenticate E-286 Revision 21 with the FAA.',
+    carburetor_review: 'Instructor review of representative carburetor models.',
+    physical_devices: 'Physical device performance checks.',
     instructor_technical_review: 'Instructor technical review of the whole lab.' };
   const gates = (manifest.review.open_gates || []).map((g) => { const li = document.createElement('li'); li.textContent = GATE_TEXT[g] || g; return li; });
   $('spec-pending').replaceChildren(...(pend.length ? pend.map(row) : gates));
@@ -314,8 +313,8 @@ async function boot() {
     fetch(`${PKG}/manifest.json`).then((r) => r.json()),
     fetch(LESSON_URL).then((r) => r.json()),
     // Draft part details follow the same gate as the other draft content.
-    (showDraft.includes('diagnose') ? fetch(COMPONENTS_URL).then((r) => r.json()).catch(() => null) : Promise.resolve(null)),
-    (currentContext().preview ? fetch(CALLOUTS_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null)),
+    (showDraft.includes('diagnose') ? fetch(lab.modes.diagnose.components).then((r) => r.json()).catch(() => null) : Promise.resolve(null)),
+    fetch(CALLOUTS_URL).then((r) => r.json()),
   ]);
   cycle = createCycle(manifest.model);
   $('lab-gate').hidden = true; $('main').hidden = false;

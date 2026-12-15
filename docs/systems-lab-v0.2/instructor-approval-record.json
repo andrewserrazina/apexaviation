@@ -1,5 +1,6 @@
 {
   "schema": "apex.systems-lab-approval-record/1",
+  "subsequent_release_records": ["LAB002_R5_RELEASE.json"],
   "recorded": "2026-12-06",
   "approver": {
     "name": "Andrew Serrazina",

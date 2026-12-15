@@ -1,4 +1,4 @@
-// LAB002-R3: opening state, draft "Why it matters" callouts and the representative engine model (no browser).
+// LAB002-R3: opening state, approved "Why it matters" callouts and the representative engine model (no browser).
 // Run: node --test test/systems-lab/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createCycle } from '../../site/systems-lab/lib/o360-cycle.js';
 
 const read = (p) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-const manifest = JSON.parse(read('../../site/systems-lab/packages/o360-engine/0.1.1/manifest.json'));
+const manifest = JSON.parse(read('../../site/systems-lab/packages/o360-engine/0.1.2/manifest.json'));
 const registry = JSON.parse(read('../../site/systems-lab/content/labs.json'));
 const callouts = JSON.parse(read('../../site/systems-lab/content/o360-four-stroke-callouts.json'));
 const app = read('../../site/systems-lab/o360-app.js');
@@ -33,9 +33,9 @@ test('the full 720-degree cycle, including overlap, is still reachable', () => {
   assert.match(read('../../site/systems-lab/o360-engine.html'), /id="crank" min="0" max="719"/);
 });
 
-test('callouts carry the owner-supplied wording verbatim and are a separate draft pending instructor acceptance', () => {
-  assert.equal(callouts.status, 'draft');
-  assert.match(callouts.review.status, /pending instructor acceptance/);
+test('callouts carry the owner-supplied wording verbatim and have owner release approval', () => {
+  assert.equal(callouts.status, 'released');
+  assert.match(callouts.review.status, /owner-approved/);
   assert.deepEqual(callouts.phases, {
     intake: 'The cylinder draws in a fuel-air mixture. Restrictions in the induction system can reduce airflow and available engine power.',
     compression: 'The piston compresses the fuel-air mixture before ignition. Poor cylinder compression can reduce engine power and efficiency.',
@@ -48,11 +48,10 @@ test('callouts carry the owner-supplied wording verbatim and are a separate draf
   assert.equal(callouts.version, '0.2.0');
 });
 
-test('callouts stay out of production: preview-host gate in the page and not in the release packager allowlist', () => {
-  assert.match(app, /currentContext\(\)\.preview \? fetch\(CALLOUTS_URL\)/);
+test('approved callouts are fetched and included in the production allowlist', () => {
   const lab = registry.labs.find((l) => l.id === 'o360-four-stroke');
   const listed = [...registry.packaging.framework, ...(lab.assets || []), ...Object.values(lab.modes).flatMap((m) => m.assets || [])];
-  assert.ok(!listed.some((p) => p.includes('callouts')), 'not packaged for production');
+  assert.ok(listed.some((p) => p.includes('callouts')), 'packaged for production');
 });
 
 test('the engine model is procedural, uses only vendored three.js modules and labels its illustration geometry', () => {
