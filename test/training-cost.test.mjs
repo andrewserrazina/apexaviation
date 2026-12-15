@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { courses, estimate, preset, budget, experienceGaps, illustrations } from '../site/training-cost.mjs';
+import { rental, courses, estimate, preset, budget, experienceGaps, illustrations } from '../site/training-cost.mjs';
 
 test('lesson budgets in cents, including ground briefings', () => {
   assert.equal(estimate(courses.private).total, 1762500);
@@ -117,5 +117,52 @@ test('Austin instrument guide prices independent scenarios with optional outside
     const scenario = { ...plan, dual: plan.dual + extraDual, rentalOnly };
     assert.equal(budget('instrument', scenario).total, subtotal * 100);
     assert.equal(budget('instrument', { ...scenario, expenses }).total, withFees * 100);
+  }
+});
+
+test('commercial guide separates outside specialty training from Apex time building', () => {
+  const plan = preset('commercial', 'apex');
+  const base = budget('commercial', plan);
+  assert.deepEqual([plan.dual, plan.specialHours, plan.rentalOnly, plan.ground, base.hours],
+    [55, 10, 12.5, 33.5, 67.5]);
+  assert.deepEqual(base.apex,
+    { aircraft: 1063750, flightInstruction: 315000, groundInstruction: 234500, total: 1613250 });
+  assert.equal(base.external, 0);
+  const expenses = { ...plan.expenses, specialFee: 3200, knowledge: 200, examiner: 900, checkride: 300, materials: 100 };
+  for (const [extraDual, extraRental, subtotal, total] of [
+    [0, 0, 1613250, 2083250], [5, 0, 1740750, 2210750], [10, 0, 1868250, 2338250],
+    [0, 20, 1983250, 2453250], [0, 50, 2538250, 3008250],
+  ]) {
+    const scenario = { ...plan, dual: plan.dual + extraDual, rentalOnly: plan.rentalOnly + extraRental };
+    assert.equal(budget('commercial', scenario).total, subtotal);
+    assert.equal(budget('commercial', { ...scenario, expenses }).total, total);
+  }
+  const supervised = { ...plan, dual: plan.dual + plan.rentalOnly, rentalOnly: 0 };
+  assert.equal(budget('commercial', supervised).total - base.total, 87500);
+  for (const [weekly, weeks] of [[3, 23], [5, 14]]) {
+    assert.equal(budget('commercial', { ...plan, weekly }).weeks, weeks);
+  }
+});
+
+test('commercial prior-hour gaps do not add automatic rental charges', () => {
+  const faa = preset('commercial', 'faa');
+  assert.deepEqual(faa.prior, { total: 220, pic: 90, xc: 40, instrument: 0, specialty: 0 });
+  assert.equal(budget('commercial', faa).total, 440000);
+  assert.equal(budget('commercial', { ...faa, expenses: { ...faa.expenses, specialFee: 3200 } }).total, 760000);
+  for (const [total, gap] of [[150, 100], [200, 50], [240, 10]]) {
+    const result = budget('commercial', { ...faa, prior: { ...faa.prior, total } });
+    assert.equal(result.gaps.total, gap);
+    assert.equal(result.total, 440000);
+  }
+});
+
+test('rental expense sharing illustrates a split without discounting either calculator preset', () => {
+  assert.equal(rental / 2, 92.50);
+  for (const program of ['instrument', 'commercial']) {
+    const plan = preset(program, 'apex');
+    const extra = budget(program, { ...plan, rentalOnly: plan.rentalOnly + 20 });
+    const rentalCents = extra.total - budget(program, plan).total;
+    assert.equal(rentalCents, 370000);
+    assert.equal(rentalCents / 2, 185000);
   }
 });

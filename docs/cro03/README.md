@@ -8,11 +8,11 @@ Canonical URL is https://apexaviationtx.com/flight-training-cost-calculator for 
 
 Desktop Training menus and mobile navigation link here from home, programs, Austin flight training, pricing and all three program pages. The four estimator embeds retain their defaults. Links beside the embeds open the standalone version.
 
-## Reserved editorial paths
+## Training cost guides
 
-R2 covers private pilot costs and R3 covers instrument rating costs. The commercial path remains reserved.
+R2, R3 and R4 link each guide to the matching calculator program.
 
-| Reserved article | Calculator destination |
+| Article | Calculator destination |
 |---|---|
 | `/blog-private-pilot-cost-austin` | `/flight-training-cost-calculator?program=private` |
 | `/blog-instrument-rating-cost-austin` | `/flight-training-cost-calculator?program=instrument` |

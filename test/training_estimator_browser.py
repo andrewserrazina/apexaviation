@@ -249,13 +249,50 @@ class Estimator(unittest.TestCase):
         self.assertTrue(self.summary.is_visible())
         self.assertFalse(self.field("dual").is_visible())
 
+    def test_time_building_links_and_attribution(self):
+        self.open_page(CALCULATOR)
+        page = self.page
+        slug = "flight-time-building-austin"
+        url = "https://apexaviationtx.com/" + slug
+        self.assertEqual([e.text for e in ET.parse("site/sitemap.xml").iterfind(".//{*}loc")].count(url), 1)
+        for course in ["instrument-rating", "commercial-pilot"]:
+            card = page.locator(".cost-programs article").filter(has=page.locator(f'a[href="/blog-{course}-cost-austin"]'))
+            self.assertEqual(card.locator(f'a[href="/{slug}"]').count(), 1)
+        page.route(BASE + "/" + slug, lambda r: r.fulfill(path=f"site/{slug}.html", content_type="text/html"))
+        for course in ["instrument-rating", "commercial-pilot"]:
+            page.goto(f"{BASE}/blog-{course}-cost-austin.html")
+            article = page.locator("article")
+            for phrase in ["$92.50", "$1,850", "not yet bookable", "§61.113(c)"]:
+                self.assertIn(phrase, article.inner_text())
+            page.evaluate("""document.addEventListener('click', () => {
+                sessionStorage.eventsBeforeNavigation = JSON.stringify(
+                    Array.from(dataLayer).filter(e => e[0] === 'event').map(e => e[1]));
+            }, {once:true})""")
+            article.locator(f'a[href="/{slug}"]').focus()
+            page.keyboard.press("Enter")
+            page.wait_for_url(BASE + "/" + slug)
+            self.assertEqual(page.evaluate("JSON.parse(sessionStorage.eventsBeforeNavigation)"), ["landing_page_viewed"])
+            self.assertEqual(page.locator('link[rel="canonical"]').get_attribute("href"), url)
+            section = page.locator("#shared-rental")
+            for dest in [CALCULATOR, "blog-commercial-pilot-cost-austin", "blog-instrument-rating-cost-austin"]:
+                self.assertEqual(section.locator(f'a[href="/{dest}"]').count(), 1)
+            self.assertIn("$92.50", section.inner_text())
+            self.assertIn("Not yet bookable", section.inner_text())
+            self.assertTrue(page.locator('main a[href="/#waitlist"]').first.is_visible())
+            for width in [320, 375, 768, 1440]:
+                page.set_viewport_size({"width": width, "height": 812})
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+
     def test_private_cost_guide(self):
-        self.check_cost_guide("private-pilot", "instrument-rating")
+        self.check_cost_guide("private-pilot")
 
     def test_instrument_cost_guide(self):
-        self.check_cost_guide("instrument-rating", "private-pilot")
+        self.check_cost_guide("instrument-rating")
 
-    def check_cost_guide(self, course, other):
+    def test_commercial_cost_guide(self):
+        self.check_cost_guide("commercial-pilot")
+
+    def check_cost_guide(self, course):
         self.open_page()
         page = self.page
         slug = f"blog-{course}-cost-austin"
@@ -276,11 +313,13 @@ class Estimator(unittest.TestCase):
             self.assertEqual(page.locator(f'meta[{selector}]').get_attribute("content"), article["image"])
         self.assertTrue(Path("site", article["image"].split(".com/")[1]).is_file())
         self.assertEqual([e.text for e in ET.parse("site/sitemap.xml").iterfind(".//{*}loc")].count(url), 1)
-        for source in ["blog", CALCULATOR, course + "-training", f"blog-{other}-cost-austin"]:
+        for source in ["blog", CALCULATOR, course + "-training"]:
             self.assertIn(slug + '"', Path(f"site/{source}.html").read_text())
         self.assertEqual(page.locator("article img").count(), 2)
         self.assertNotIn("[FIGURE:", page.locator("article").inner_text())
-        self.assertEqual(page.locator(f'article a[href="/blog-{other}-cost-austin"]').count(), 1)
+        for other in {"private-pilot", "instrument-rating", "commercial-pilot"} - {course}:
+            self.assertEqual(page.locator(f'article a[href="/blog-{other}-cost-austin"]').count(), 1)
+            self.assertIn(slug + '"', Path(f"site/blog-{other}-cost-austin.html").read_text())
         for width in [320, 375, 768, 1440]:
             page.set_viewport_size({"width": width, "height": 812})
             for image in page.locator("article img").all():
