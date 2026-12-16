@@ -30,7 +30,17 @@ export async function requireSession(loginDest) {
   try {
     const { data } = await window.apexSupabase.auth.getSession();
     const id = data?.session?.user?.id;
-    if (id) { labTracker.setContext({ profile_id: id }); return id; }
+    if (id) {
+      // Discard the old document (including the active guide and tracker)
+      // on sign-out or account replacement, including changes in other tabs.
+      window.apexSupabase.auth.onAuthStateChange?.((_event, session) => {
+        if (session?.user?.id === id) return;
+        document.documentElement.hidden = true;
+        location.reload();
+      });
+      labTracker.setContext({ profile_id: id });
+      return id;
+    }
   } catch { /* fall through to login */ }
   location.replace(`/portal-login.html?dest=${encodeURIComponent(loginDest)}`);
   return null;

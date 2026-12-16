@@ -7,6 +7,7 @@
 // analytics events written through that stub, WebGL fallback, reduced motion, landscape/tablet/zoom layouts,
 // keyboard operation, tap targets, overflow, console errors, load/transfer/heap baselines and WebGL cleanup
 // between labs. Writes screenshots and results.json to <outDir>. No real Supabase project is contacted.
+import { stubClient } from './session-stub.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,24 +46,6 @@ const DEVICES = {
   phone_landscape: { viewport: { width: 844, height: 390 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, userAgent: UA_IPHONE },
   zoom_200: { viewport: { width: 720, height: 450 }, deviceScaleFactor: 2 },   // a 1440x900 window at 200% browser zoom
 };
-
-// Signed-in Supabase stub for non-local hostnames: records every write so the test can check row shapes.
-const stubClient = (signedIn) => `
-window.__writes = [];
-window.__signedIn = ${signedIn};
-(function () {
-  function q(table) {
-    const b = { _t: table, _op: 'select' };
-    const done = () => Promise.resolve({ data: b._op === 'select' ? (b._single ? null : []) : null, error: null });
-    ['select', 'eq', 'like', 'order', 'limit'].forEach((m) => { b[m] = () => b; });
-    b.maybeSingle = () => { b._single = true; return done(); };
-    b.insert = (row) => { window.__writes.push({ table, op: 'insert', row }); b._op = 'insert'; return done(); };
-    b.upsert = (row, o) => { window.__writes.push({ table, op: 'upsert', row, o }); b._op = 'upsert'; return done(); };
-    b.then = (ok, bad) => done().then(ok, bad);
-    return b;
-  }
-  window.apexSupabase = { from: q, auth: { getSession: async () => ({ data: { session: window.__signedIn ? { user: { id: '11111111-1111-4111-8111-111111111111' } } : null } }) } };
-})();`;
 
 async function newPage(browser, opts, { stub = false, noWebGL = false, reducedMotion = false } = {}) {
   const ctx = await browser.newContext({ ...opts, reducedMotion: reducedMotion ? 'reduce' : 'no-preference' });
@@ -184,12 +167,15 @@ for (const dev of ['desktop', 'iphone_15', 'android_small']) {
   check(dev, 'diagnose: tap targets at least 36 px', (await smallTargets(page)).length === 0, await smallTargets(page));
   check(dev, 'diagnose: no horizontal overflow', (await overflow(page)) <= 1);
 
-  // Learn: go to step 4, reload, expect resume (local fallback: the stub returns no server row)
+  // Localhost is anonymous. Use the signed-in host for profile-bound, revision-checked writes.
+  await page.goto(PROD_LIKE + '/systems-lab/pitot-static');
+  await page.waitForFunction(() => document.body.dataset.ready === 'true');
   await page.click('#t-guided');
   await page.waitForSelector('.guide__title:not(:empty)');
   for (let i = 0; i < 3; i++) await page.click('.guide__nav .lab-btn--primary');
   const lessonWrite = (await page.evaluate(() => window.__writes)).filter((x) => x.row?.lesson_id === 'lab-pitot-static/guided').pop();
-  check(dev, 'lesson position saved with step index and content version', lessonWrite && lessonWrite.row.step_index === 3 && lessonWrite.row.content_version && lessonWrite.o?.onConflict === 'profile_id,lesson_id', lessonWrite?.row);
+  check(dev, 'lesson position saved with step index and content version', lessonWrite && lessonWrite.row.step_index === 3 && lessonWrite.row.content_version && lessonWrite.op === 'update' && lessonWrite.revision && lessonWrite.row.profile_id === '11111111-1111-4111-8111-111111111111', lessonWrite?.row);
+  await page.evaluate(() => localStorage.clear()); // Force server resume in this isolated browser context.
   await page.reload();
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 20000 });
   await page.click('#t-guided');

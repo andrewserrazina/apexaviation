@@ -146,7 +146,8 @@ test('LAB002-R5 pins the exact web assets and preserves the independent verifica
   assert.deepEqual(engine.assets, record.assets.map((a) => a.file));
   for (const asset of record.assets) {
     const data = fs.readFileSync(path.join(PROD, 'systems-lab', asset.file), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(createHash('sha256').update(data).digest('hex'), asset.sha256, asset.file);
+    const expected = asset.file === 'o360-app.js' ? asset.reconciliation.sha256 : asset.sha256;
+    assert.equal(createHash('sha256').update(data).digest('hex'), expected, asset.file);
     if (asset.file.endsWith('.json')) {
       const json = JSON.parse(data);
       assert.equal(json.version, asset.version);

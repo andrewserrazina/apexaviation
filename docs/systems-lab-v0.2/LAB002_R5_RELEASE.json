@@ -18,6 +18,10 @@
     },
     {
       "file": "o360-app.js",
+      "reconciliation": {
+        "scope": "MOB03C account-scoped guided progress only. Original R5 digest retained below.",
+        "sha256": "07ae0e52de52b82ea2a21cd0266abfc8de9832eb896498bf3a8d3bf4ded1f476"
+      },
       "sha256": "9560d2a8499c422a2247404508e49d71bc56211e3d15f45873c011f3f7b15a55"
     },
     {

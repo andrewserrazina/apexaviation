@@ -8,7 +8,7 @@ import { createAsi, createAltimeter, createVsi } from './lib/instruments.js';
 import { createDiagram, createPressureBars } from './lib/diagram.js';
 import { createGuide, createQuiz } from './lib/lesson.js';
 import { createDiagnose } from './lib/diagnose.js';
-import { recordLabAttempt, recordLabView, recordScenarioAttempt, loadLesson, saveLesson, nextLessonState, resumePoint,
+import { recordLabAttempt, recordLabView, recordScenarioAttempt, lessonSession, nextLessonState, resumePoint,
   loadAllProgress, learningLevels } from './lib/progress.js';
 import { requireSession, loadRegistry, labEntry, applyModeGates, animationLoop, revealTab } from './lib/shell.js';
 import { labTracker } from './lib/track.js';
@@ -178,7 +178,8 @@ function showViewerFallback(reason) {
 
 // ------------------------------------------------------------------------------------------- Learn: resume
 async function startGuide() {
-  const saved = await loadLesson(LAB_ID, LESSON_ID);
+  const saved = await ui.progress.load();
+  if (saved === undefined) return; // The account changed while loading.
   const r = resumePoint(saved, { stepCount: ui.guide.count, contentVersion: lesson.version });
   ui.lessonState = saved && saved.content_version === lesson.version ? saved : (saved ? { completed: saved.completed } : null);
   if (r.resumed) {
@@ -188,8 +189,8 @@ async function startGuide() {
   } else {
     labTracker.once('systems_lab_lesson_started', { lab: LAB_ID, lesson: LESSON_ID });
   }
-  ui.guideReady = true;
   ui.guide.show(r.stepIndex);
+  ui.guideReady = true;
 }
 
 function onGuideStep(i) {
@@ -197,7 +198,7 @@ function onGuideStep(i) {
   const state = nextLessonState(ui.lessonState, { stepIndex: i, stepCount: ui.guide.count, contentVersion: lesson.version });
   if (state.completed && !ui.lessonState?.completed) labTracker.once('systems_lab_lesson_completed', { lab: LAB_ID, lesson: LESSON_ID });
   ui.lessonState = state;
-  saveLesson(LAB_ID, LESSON_ID, state);
+  ui.progress.save(state);
 }
 
 // ------------------------------------------------------------------------------------------- Diagnose
@@ -229,7 +230,10 @@ const TAB_OF_HASH = { aircraft: 't-aircraft', explore: 't-lab', lab: 't-lab', le
 
 // ------------------------------------------------------------------------------------------- boot
 async function boot() {
-  if (!(await requireSession('systems-lab-pitot-static'))) return;
+  const owner = await requireSession('systems-lab-pitot-static');
+  if (!owner) return;
+  ui.progress = lessonSession(LAB_ID, LESSON_ID, owner);
+  window.addEventListener('online', () => ui.progress.retry());
   const [lessonRes, manifestRes, registry] = await Promise.all([fetch(LESSON_URL), fetch(`${PKG}/manifest.json`), loadRegistry()]);
   lesson = await lessonRes.json();
   const manifest = await manifestRes.json();

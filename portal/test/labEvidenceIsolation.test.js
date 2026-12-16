@@ -32,10 +32,13 @@ const functionFiles = walk(path.join(REPO, 'portal/supabase/functions'), ['.ts',
 
 const LAB_MIGRATIONS = ['supabase-portal-schema-v168-systems-lab-attempts.sql', 'supabase-portal-schema-v172-systems-lab-progress.sql']
 
+const tracked = '20261214191000_v186_systems_lab_guided_progress.sql'
+const mirror = 'supabase-portal-schema-v186-systems-lab-guided-progress.sql'
+
 describe('lab data never reaches readiness', () => {
-  it('only the v168 and v172 migrations mention Systems Lab tables in SQL', () => {
+  it('only the registered lab migrations mention Systems Lab tables in SQL', () => {
     const hits = sqlFiles.filter((f) => LAB_MARKERS.test(read(f))).map((f) => path.basename(f)).sort()
-    expect(hits).toEqual(LAB_MIGRATIONS)
+    expect(hits).toEqual([...LAB_MIGRATIONS, mirror, tracked].sort())
   })
 
   it('no SQL that writes evidence or computes readiness references lab data', () => {
@@ -48,6 +51,17 @@ describe('lab data never reaches readiness', () => {
   it('no edge function references lab data (incl. mobile-readiness)', () => {
     expect(functionFiles.length).toBeGreaterThan(10)
     for (const f of functionFiles) expect(read(f), path.relative(REPO, f)).not.toMatch(LAB_MARKERS)
+  })
+
+  it('v186 adds only the guided progress trigger and no readiness or attempt privileges', () => {
+    const sql = read(path.join(REPO, 'supabase/migrations', tracked))
+    expect(sql).toEqual(read(path.join(REPO, 'portal', mirror)))
+    expect(sql.match(/create (?:or replace )?(?:trigger|function) [^\s(]+/gi)).toEqual([
+      'create or replace function public.guard_systems_lab_guided_progress',
+      'create trigger guard_systems_lab_guided_progress',
+    ])
+    expect(sql).toContain("when (new.lesson_id in ('lab-pitot-static/guided','lab-o360-four-stroke/guided'))")
+    expect(sql).not.toMatch(/task_evidence|compute_readiness_snapshot|create policy|grant |security definer/i)
   })
 
   it.each(LAB_MIGRATIONS)('%s adds no trigger, no function, no evidence write and no member update/delete', (file) => {
