@@ -116,6 +116,14 @@ This also directly satisfies the Postgres-version-compatibility caveat in Supaba
 
 ## 5. Migration rollback runbook (v186-specific)
 
+> **⚠️ CORRECTED BY GATE 2 — read this before using the SQL below.** The rollback SQL in this section (written during Gate 1B, a read-only planning exercise with no empirical rehearsal) has two real defects, both found and fixed by actually executing the rollback against a restored database in [MOB03C_GATE2_BACKUP_RESTORE_REHEARSAL.md](./MOB03C_GATE2_BACKUP_RESTORE_REHEARSAL.md) Section 4:
+> 1. **Step 2 restores the `attempt_type` CHECK to the wrong predicate.** It re-adds `check (attempt_type in ('knowledge_check', 'diagnostic_scenario'))` — the same *widened* predicate v186 itself introduces — instead of the true pre-v186 predicate, `check (attempt_type = 'knowledge_check')`, confirmed by reading production's live constraint definition. Following this section verbatim leaves the constraint silently unreverted.
+> 2. **Restoring the narrow constraint additionally requires deleting any `diagnostic_scenario` rows first** (their validity depends on v186's own schema), a step this section does not include. The `_rollback_v186_systems_lab_attempts` snapshot in Step 1 already preserves that data, so the deletion is safe — it was just missing from the runbook.
+>
+> There is also a minor inaccuracy at Step 1's snapshot query below: it selects a `created_at` column from `systems_lab_attempts`, which does not exist on that table (the real column is `completed_at`). And the bullet above describing the `attempt_type` CHECK change as "an identical predicate" is itself incorrect — it is a genuine widening (one allowed value to two), confirmed against production.
+>
+> Use the corrected, empirically-verified SQL in the Gate 2 report instead, or the ready-to-run `docs/mob03b/scripts/gate2-03-v186-rollback-rehearsal.ps1` script. The runbook below is left as originally written, for the record of what Gate 1B actually said before it was tested.
+
 v186 (`supabase/migrations/20261214191000_v186_systems_lab_guided_progress.sql`, PR #385, not yet merged or applied — confirmed still unapplied, since production's `max(version)` is `20261214160754`, which is v185) is purely additive:
 
 - Adds `public.portal_lesson_progress.step_index` (integer) and `.content_version` (text), plus two CHECK constraints on them.
