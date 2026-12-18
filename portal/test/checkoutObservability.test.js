@@ -67,14 +67,16 @@ describe('portal-stable.js: unlockModalCta click handler (the actual "Unlock Now
     return portalStableSource.slice(braceOpen + 1, braceClose)
   }
 
-  it('fires checkout_started BEFORE invoking create-checkout-session -- previously fired nothing at all until Stripe redirected back', () => {
+  it('fires checkout_started after session creation succeeds and before redirect', () => {
     const body = ctaHandlerBody()
     const startedIdx = body.indexOf("apexTrack('checkout_started'")
     const invokeIdx = body.indexOf("functions.invoke('create-checkout-session'")
     expect(startedIdx).toBeGreaterThan(-1)
     expect(invokeIdx).toBeGreaterThan(-1)
-    expect(startedIdx).toBeLessThan(invokeIdx)
-    expect(body.slice(startedIdx, invokeIdx)).toContain("product: 'checkride_prep'")
+    expect(startedIdx).toBeGreaterThan(invokeIdx)
+    expect(startedIdx).toBeGreaterThan(body.indexOf("apexTrack('checkout_session_create_failed'"))
+    expect(startedIdx).toBeLessThan(body.indexOf('window.location.href'))
+    expect(body.slice(startedIdx)).toContain("product: 'checkride_prep'")
   })
 
   it('fires checkout_session_create_failed on a create-checkout-session error response', () => {

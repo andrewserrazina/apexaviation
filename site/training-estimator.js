@@ -15,8 +15,8 @@ const expenseLimits = [500, 2000, 500, 2000, 1000, 1500, 6000];
 // Templates contain only internal labels, presets and numeric values.
 const settings = `
   <h2 id="estimate-heading">${standalone ? 'Plan your training' : 'Estimate your flight training cost'}</h2>
-  <p>Proposed Austin rates · $${rental}/hr wet rental + $${instruction}/hr instruction.
-    Rates are pending confirmation. No registration required.</p>
+  <p>Proposed Austin rates · $${rental}/hr wet rental + $${instruction}/hr instruction = $${rental + instruction}/hr dual.
+    Rates are pending confirmation. Flight training is targeted for March 2027, subject to operational readiness. No registration required.</p>
   <div class="tc-fields">
     <label>Training program<select id="tc-program">${Object.entries(courses).map(([id, course]) =>
       `<option value="${id}">${course.name}</option>`).join('')}</select></label>
@@ -279,7 +279,7 @@ find('#tc-reset').onclick = () => {
   render();
 };
 copy.onclick = async () => {
-  const text = 'Apex Aviation · Proposed rates $185 wet / $70 instruction\n' + summary.innerText;
+  const text = `Apex Aviation · Proposed rates $${rental} wet / $${instruction} instruction\n` + summary.innerText;
   try {
     await navigator.clipboard.writeText(text);
     feedback.textContent = 'Estimate copied.';

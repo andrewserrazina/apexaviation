@@ -10,10 +10,10 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get("ESTIMATOR_URL", "http://127.0.0.1:3012")
 CALCULATOR = "flight-training-cost-calculator"
 PAGES = {
-    "pricing": ("private", "$17,625.00", "Private Pilot Training"),
-    "private-pilot-training": ("private", "$17,625.00", "Private Pilot Training"),
-    "instrument-rating-training": ("instrument", "$14,455.00", "Instrument Rating"),
-    "commercial-pilot-training": ("commercial", "$16,132.50", "Commercial Pilot"),
+    "pricing": ("private", "$18,071.25", "Private Pilot Training"),
+    "private-pilot-training": ("private", "$18,071.25", "Private Pilot Training"),
+    "instrument-rating-training": ("instrument", "$14,840.00", "Instrument Rating"),
+    "commercial-pilot-training": ("commercial", "$16,525.00", "Commercial Pilot"),
 }
 
 
@@ -95,7 +95,7 @@ class Estimator(unittest.TestCase):
         self.field("reserve").fill("10")
         self.panel.locator("summary").click()
         self.field("examiner").fill("500.25")
-        self.assertIn("$19,887.75", self.summary.inner_text())
+        self.assertIn("$20,378.63", self.summary.inner_text())
         self.assertIn("21 flying week", self.summary.inner_text())
         self.assertTrue(self.panel.evaluate("p => p.scrollWidth <= p.clientWidth"))
         self.field("reset").click()
@@ -103,19 +103,19 @@ class Estimator(unittest.TestCase):
 
     def test_program_scenarios(self):
         self.open_page()
-        for course, price in [("private", "$9,500.00"), ("instrument", "$10,200.00"), ("commercial", "$4,400.00")]:
+        for course, price in [("private", "$9,650.00"), ("instrument", "$10,400.00"), ("commercial", "$4,450.00")]:
             self.field("program").select_option(course)
             self.field("scenario").select_option("faa")
             self.assertIn(price, self.summary.inner_text())
         self.assertIn("10 specialty hours await", self.summary.inner_text())
         self.panel.locator("summary").click()
         self.field("specialFee").fill("3200")
-        self.assertIn("$7,600.00", self.summary.inner_text())
+        self.assertIn("$7,650.00", self.summary.inner_text())
         self.field("program").select_option("instrument")
         self.field("plannedXC").fill("20")
         self.field("plannedInstrument").fill("40")
         self.assertIn("30 h cross-country PIC", self.summary.inner_text())
-        self.assertIn("$14,455.00", self.summary.inner_text())
+        self.assertIn("$14,840.00", self.summary.inner_text())
 
     def test_release_polish(self):
         self.open_page()
@@ -126,7 +126,7 @@ class Estimator(unittest.TestCase):
         self.field("program").select_option("private")
         self.field("weekly").fill("0.01")
         self.assertIn("more than two years", self.summary.inner_text())
-        self.assertIn("$17,625.00", self.summary.inner_text())
+        self.assertIn("$18,071.25", self.summary.inner_text())
         self.field("dual").fill("-0")
         self.field("rentalOnly").fill("-0")
         self.field("ground").fill("-0")
@@ -215,7 +215,7 @@ class Estimator(unittest.TestCase):
         self.assertIn("10 specialty hours", self.panel.locator(".tc-live").inner_text())
         self.panel.locator(".tc-controls summary").click()
         self.field("specialFee").fill("3200")
-        self.assertIn("$19,332.50", self.summary.inner_text())
+        self.assertIn("$19,725.00", self.summary.inner_text())
         self.assertNotIn("separate quote", self.panel.locator(".tc-live").inner_text())
         self.field("specialHours").fill("56")
         self.assertTrue(self.field("copy").is_disabled())

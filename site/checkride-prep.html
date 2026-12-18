@@ -1644,17 +1644,12 @@
       });
     })();
 
-    // ── CTA click tracking + checkout-start (this page only ever
-    // links out to portal-login.html, which performs the actual
-    // Stripe invoke — so a click here IS the start of checkout from
-    // this page's perspective) ───────────────────────────────────
+    // This click opens signup. Only session creation starts checkout.
     document.querySelectorAll('[data-cp-cta]').forEach(function (el) {
       el.addEventListener('click', function () {
         if (window.gtag) {
           gtag('event', 'checkride_prep_cta_click', { location: el.dataset.cpLocation || 'unknown' });
-          gtag('event', 'checkride_prep_checkout_start', { location: el.dataset.cpLocation || 'unknown' });
         }
-        if (window.apexTrack) apexTrack('checkout_started', { product: 'checkride_prep', checkout_step: 'cta_click', location: el.dataset.cpLocation || 'unknown' });
       });
     });
 
@@ -1669,7 +1664,7 @@
 
     // ── Mock Oral cross-sell click (navigates away to a different
     // product's page, not a checkride-prep checkout start — must not
-    // use data-cp-cta, which fires checkout_started for this product) ──
+    // use data-cp-cta, which tracks purchase intent) ──
     document.querySelectorAll('[data-cp-mock-oral-crosssell]').forEach(function (el) {
       el.addEventListener('click', function () {
         if (!window.gtag) return;

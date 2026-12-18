@@ -756,13 +756,13 @@
       if (!piSelectedSlotId) return;
       var name = document.getElementById('piGuestName').value.trim();
       var email = document.getElementById('piGuestEmail').value.trim();
-      if (!name || !email) return;
+      if (!this.reportValidity() || !name || !email) return;
       var submitBtn = document.getElementById('piBookingSubmit');
+      if (submitBtn.disabled) return;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Redirecting to secure checkout…';
       if (window.apexTrack) {
         apexTrack('private_instruction_booking_started', { price: 55, checkout_step: 'guest_booking' });
-        apexTrack('registration_completed', { product: 'private_instruction', checkout_step: 'instant_access' });
       }
       apexSupabase.functions.invoke('create-checkout-session', {
         body: {
@@ -792,6 +792,11 @@
             // selection in place.
             openPiBookingFlow();
           });
+        }
+        // This guest-only purpose rejects existing profiles (409) and requires
+        // admin.createUser to succeed before Stripe can return a session.
+        if (window.apexTrack) {
+          apexTrack('registration_completed', { product: 'private_instruction', checkout_step: 'instant_access' });
         }
         if (window.apexTrack) apexTrack('checkout_started', { product: 'private_instruction', checkout_step: 'redirect_to_stripe', price: 55 });
         if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: 'Apex Advantage Private Instruction', value: 55, currency: 'USD' });

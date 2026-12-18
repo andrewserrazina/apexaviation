@@ -57,6 +57,11 @@ def check(page, slug):
         page.locator('[data-apx-cta-location="hero_primary"]').click()
         assert page.evaluate("dataLayer.filter(e => e[1] === 'registration_started').length") == 1
     if slug == "checkride-prep":
+        page.evaluate("dataLayer.length = 0")
+        page.locator('[data-cp-cta][data-cp-location="hero"]').click()
+        assert page.evaluate("dataLayer.filter(e => e[0] === 'event').map(e => e[1])") == [
+            "checkride_prep_cta_click"
+        ]
         assert page.locator("#product-preview").count() == 1
         page.locator('[data-cp-secondary-cta][data-cp-location="hero"]').click()
         assert page.evaluate("dataLayer.filter(e => e[1] === 'checkride_prep_secondary_cta_click').length") == 1
