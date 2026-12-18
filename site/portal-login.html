@@ -474,56 +474,20 @@
       if (history.replaceState) history.replaceState(null, '', window.location.pathname + (cleanedSearch ? '?' + cleanedSearch : '') + window.location.hash);
     })();
 
-    // Landing here as ?view=signup-success&paid=1 means the visitor came
-    // back from a completed "Get Instant Access" Stripe Checkout (see
-    // instantAccessSubmit below) -- the account + unlock both already
-    // happened server-side (create-checkout-session +
-    // stripe-webhook), so this is purely a confirmation message, not a
-    // form result to compute client-side like the free-signup path below.
+    // A return URL is only a hint. Only Checkride Prep has a public
+    // purchase lookup. Other purchases wait for a member-scoped invoice.
     if (requestedView === 'signup-success') {
       showView('signup-success');
       var successParams = new URLSearchParams(window.location.search);
-      var successProduct = successParams.get('product') === 'ground_school_pack' ? 'ground_school_pack' : successParams.get('product') === 'mock_oral_v2' ? 'mock_oral_v2' : 'checkride_prep';
       if (successParams.get('paid') === '1') {
-        if (successProduct === 'ground_school_pack') {
-          document.getElementById('signupSuccessHeading').textContent = "You're in — Ground School unlocked!";
-          document.getElementById('signupSuccessSub').textContent = 'Your payment went through — every Private Pilot ground school class is already unlocked on your account, no per-session charge. Check your email for a link to set your password, then sign in to register for a class.';
-        } else if (successProduct === 'mock_oral_v2') {
-          document.getElementById('signupSuccessHeading').textContent = "You're booked — Mock Oral confirmed!";
-          document.getElementById('signupSuccessSub').textContent = 'Your payment went through and your Mock Oral time slot is reserved. Check your email for a link to set your password, then sign in to complete your intake form before your session.';
-        } else {
-          document.getElementById('signupSuccessHeading').textContent = "You're in — Checkride Prep unlocked!";
-          document.getElementById('signupSuccessSub').textContent = 'Your payment went through and the full Checkride Prep System is already unlocked on your account. Check your email for a link to set your password, then sign in to start studying.';
-        }
-
-        // Meta Pixel Purchase event -- fires once per completed checkout.
-        // session_id comes from create-checkout-session's success_url;
-        // the localStorage guard keyed on it stops a page refresh or
-        // back-button visit from double-counting the same sale.
-        //
-        // amount_cents (also on that URL) is the price *quoted* when
-        // checkout started. For Checkride Prep that's no longer
-        // guaranteed to be what was actually charged since Stripe
-        // Promotion Codes were added, so it's only a last-resort
-        // fallback there -- the real, post-discount amount is fetched
-        // via get_checkout_session_amount() (see
-        // supabase-portal-schema-v55.sql), a public RPC rather than a
-        // direct table select, since this brand-new account has never
-        // signed in client-side yet at this point (it was created
-        // server-side by create-checkout-session), so there's no
-        // authenticated session to query portal_access_purchases under
-        // its normal "members view their own" RLS policy. The Ground
-        // School pack has no discount path (no allow_promotion_codes)
-        // and get_checkout_session_amount() only covers
-        // portal_access_purchases anyway, so it skips that lookup and
-        // uses the quoted amount directly.
+        var successProduct = successParams.get('product') || 'checkride_prep';
         var sessionId = successParams.get('session_id');
-        var quotedAmountCents = parseInt(successParams.get('amount_cents'), 10);
-        var contentName = successProduct === 'ground_school_pack' ? 'Private Pilot Ground School — Full Course' : successProduct === 'mock_oral_v2' ? 'Apex Advantage Mock Oral' : 'Checkride Prep Pack';
-        var fallbackAmount = successProduct === 'ground_school_pack' ? 400 : successProduct === 'mock_oral_v2' ? 129 : 29;
+        document.getElementById('signupSuccessHeading').textContent = 'Check your email.';
+        document.getElementById('signupSuccessSub').textContent = 'Look for your password setup link and payment confirmation. Sign in to Apex Advantage to check your purchase or booking status.';
 
+        var contentName = 'Checkride Prep Pack';
         var fireSignupPurchasePixel = function (amountCents) {
-          var value = isNaN(amountCents) ? fallbackAmount : amountCents / 100;
+          var value = amountCents / 100;
           var dedupeKey = sessionId ? 'apex_fbq_purchase_' + sessionId : null;
           if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
             fbq('track', 'Purchase', {
@@ -547,25 +511,25 @@
           var funnelDedupeKey = sessionId ? 'apex_funnel_purchase_' + sessionId : null;
           if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
             apexTrack('purchase_completed', { product: successProduct, price: value, session_id: sessionId || undefined, checkout_step: 'instant_access' });
-            // Same two extra events portal.html's already-signed-in
-            // ?mockoralv2=1 landing fires, so a guest booking shows up
-            // identically in the Mock Oral funnel/revenue reports.
-            if (successProduct === 'mock_oral_v2') {
-              apexTrack('mock_oral_purchase_completed', { price: value, session_id: sessionId || undefined });
-              apexTrack('mock_oral_booking_completed', { certificate_type: 'private_pilot' });
-            }
             if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
           }
         };
 
-        if (successProduct === 'ground_school_pack' || successProduct === 'mock_oral_v2') {
-          fireSignupPurchasePixel(quotedAmountCents);
-        } else if (sessionId) {
-          apexSupabase.rpc('get_checkout_session_amount', { p_stripe_session_id: sessionId }).then(function (res) {
-            fireSignupPurchasePixel(res && !res.error && typeof res.data === 'number' ? res.data : quotedAmountCents);
-          }).catch(function () { fireSignupPurchasePixel(quotedAmountCents); });
-        } else {
-          fireSignupPurchasePixel(quotedAmountCents);
+        if (sessionId && successProduct === 'checkride_prep') {
+          function verifyPrepPayment(retries) {
+            apexSupabase.rpc('get_checkout_session_amount', { p_stripe_session_id: sessionId }).then(function (res) {
+              if (!res.error && Number.isSafeInteger(res.data) && res.data >= 0) {
+                fireSignupPurchasePixel(res.data);
+              } else if (retries) {
+                setTimeout(function () { verifyPrepPayment(retries - 1); }, 2000);
+              }
+            }).catch(function () { /* No verified payment. */ });
+          }
+          verifyPrepPayment(3);
+        } else if (sessionId && ['ground_school_pack', 'mock_oral_v2', 'private_instruction'].includes(successProduct)) {
+          try {
+            localStorage.setItem('apex_pending_' + successProduct, JSON.stringify({ session: sessionId, time: Date.now() }));
+          } catch (e) { /* Storage may be disabled. */ }
         }
       }
     }

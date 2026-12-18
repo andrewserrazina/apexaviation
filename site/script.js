@@ -552,3 +552,16 @@ document.querySelectorAll('.faq-item__question').forEach(btn => {
     }
   }, { passive: true });
 })();
+
+// Only tagged editorial links participate. Registration, payment and lead
+// completion stay with their existing success handlers.
+document.querySelectorAll('a[data-study-link]').forEach(link => {
+  link.addEventListener('click', () => {
+    if (typeof window.gtag !== 'function') return;
+    const destination = link.dataset.studyLink;
+    const event = destination === 'app_store' ? 'app_store_click'
+      : destination === 'systems_lab' ? 'systems_lab_cta_click'
+      : 'study_resource_click';
+    window.gtag('event', event, { destination });
+  });
+});

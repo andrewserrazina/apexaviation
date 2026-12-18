@@ -10,10 +10,7 @@
      treatment arm, 50/50. See openUnlockModal() further down for where
      this is applied, and CHECKRIDE_PREP_PITCH_EXPERIMENT_REPORT.md for
      the full design. Declared here, at the very top of the file, rather
-     than alongside openUnlockModal(), because the ?unlocked=1 purchase-
-     tracking IIFE immediately below needs it and can run (synchronously,
-     in the no-session_id fallback path) before the rest of the file's
-     top-level `var` assignments have executed. */
+     than alongside openUnlockModal(), for purchase attribution. */
   var CHECKRIDE_PREP_PITCH_EXPERIMENT = 'checkride_prep_personalized_pitch_v1';
 
   // Deterministic 50/50 bucketing -- a pure function of (experiment key,
@@ -69,139 +66,6 @@
       return Promise.resolve(null);
     }
   }
-
-  /* ── Meta Pixel Purchase event — Checkride Prep Pack unlock ─────
-     Fires when an already-registered member completes the dashboard
-     "Unlock Now" checkout (create-checkout-session's success_url for
-     purpose 'unlock-checkride-prep' redirects here as ?unlocked=1).
-     session_id comes from that same success_url; the localStorage guard
-     keyed on it stops a page refresh from double-counting the same sale.
-     Independent of the auth guard below since it only needs the URL, not
-     the signed-in member.
-
-     amount_cents (also on that URL) is the price *quoted* when checkout
-     started -- since Stripe Promotion Codes were added, that's no longer
-     guaranteed to be what was actually charged, so it's only used as a
-     last-resort fallback if the real amount can't be fetched. The real,
-     post-discount amount lives in portal_access_purchases (written by
-     stripe-webhook from session.amount_total), fetched here via
-     get_checkout_session_amount() -- a public RPC (see
-     supabase-portal-schema-v55.sql) rather than a direct table select,
-     since this IIFE intentionally doesn't wait for a signed-in session. */
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('unlocked') !== '1') return;
-    var sessionId = params.get('session_id');
-    var quotedAmountCents = parseInt(params.get('amount_cents'), 10);
-
-    function fireTracking(amountCents) {
-      var value = isNaN(amountCents) ? 29 : amountCents / 100;
-      var dedupeKey = sessionId ? 'apex_fbq_purchase_' + sessionId : null;
-      if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-        fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Checkride Prep Pack' });
-        if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-      }
-      // purchase_completed funnel event -- same dedupe guard as the fbq
-      // call above (a page refresh on ?unlocked=1 must not double-log).
-      var funnelDedupeKey = sessionId ? 'apex_funnel_purchase_' + sessionId : null;
-      if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-        // Dedupe is claimed synchronously, before the best-effort, async
-        // Checkride Prep Personalized Pitch A/B test lookup below -- a
-        // slow or failed lookup must never risk a double-fire.
-        if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-        resolveCheckridePrepPitchExperimentTag().then(function (expTag) {
-          apexTrack('purchase_completed', Object.assign({ product: 'checkride_prep', price: value, session_id: sessionId || undefined }, expTag || {}));
-        });
-      }
-    }
-
-    if (sessionId) {
-      apexSupabase.rpc('get_checkout_session_amount', { p_stripe_session_id: sessionId }).then(function (res) {
-        fireTracking(res && !res.error && typeof res.data === 'number' ? res.data : quotedAmountCents);
-      }).catch(function () { fireTracking(quotedAmountCents); });
-    } else {
-      fireTracking(quotedAmountCents);
-    }
-  })();
-
-  /* ── Meta Pixel Purchase event — Apex Advantage Membership ───────
-     Same dedupe-by-session_id pattern as the Checkride Prep block
-     above, for the separate ?membership=1 success_url (join-membership
-     purpose, create-checkout-session). */
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('membership') !== '1') return;
-    var sessionId = params.get('session_id');
-    var tier = params.get('tier') || 'monthly';
-    var amountCents = parseInt(params.get('amount_cents'), 10);
-    var dedupeKey = sessionId ? 'apex_fbq_membership_' + sessionId : null;
-    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-      fbq('track', 'Purchase', {
-        value: isNaN(amountCents) ? 19 : amountCents / 100,
-        currency: 'USD',
-        content_name: 'Apex Advantage Membership (' + tier + ')',
-      });
-      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-    }
-    var funnelDedupeKey = sessionId ? 'apex_funnel_membership_' + sessionId : null;
-    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'membership', tier: tier, price: isNaN(amountCents) ? 19 : amountCents / 100, session_id: sessionId || undefined });
-      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-    }
-  })();
-
-  /* ── Meta Pixel Purchase event — Private Pilot Ground School pack ─
-     Same dedupe-by-session_id pattern as the blocks above, for the
-     separate ?groundschoolpack=1 success_url (unlock-ground-school-pack
-     purpose, create-checkout-session). Flat $400 with no discount path
-     (no allow_promotion_codes on this product), so unlike Checkride
-     Prep's tracking the quoted amount_cents on the URL is always the
-     real charged amount -- no need for get_checkout_session_amount()'s
-     lookup, which only covers portal_access_purchases (Checkride Prep)
-     anyway and would never resolve this product's session id. */
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('groundschoolpack') !== '1') return;
-    var sessionId = params.get('session_id');
-    var amountCents = parseInt(params.get('amount_cents'), 10);
-    var value = isNaN(amountCents) ? 400 : amountCents / 100;
-    var dedupeKey = sessionId ? 'apex_fbq_groundschoolpack_' + sessionId : null;
-    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Private Pilot Ground School — Full Course' });
-      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-    }
-    var funnelDedupeKey = sessionId ? 'apex_funnel_groundschoolpack_' + sessionId : null;
-    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'ground_school_pack', price: value, session_id: sessionId || undefined });
-      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-    }
-  })();
-
-  /* ── Meta Pixel Purchase event — Study Packs ──────────────────────
-     Same dedupe-by-session_id pattern as the blocks above, for the
-     ?studypackunlocked=1&pack=<id> success_url (unlock-study-pack
-     purpose, create-checkout-session). pack id rides along so the
-     funnel-coherence purchase_completed event can be attributed to the
-     specific pack even once more than one exists. */
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('studypackunlocked') !== '1') return;
-    var sessionId = params.get('session_id');
-    var packId = params.get('pack') || 'unknown_pack';
-    var amountCents = parseInt(params.get('amount_cents'), 10);
-    var value = isNaN(amountCents) ? 19 : amountCents / 100;
-    var dedupeKey = sessionId ? 'apex_fbq_studypack_' + sessionId : null;
-    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Apex Advantage Study Pack: ' + packId });
-      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-    }
-    var funnelDedupeKey = sessionId ? 'apex_funnel_studypack_' + sessionId : null;
-    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'study_pack', pack_id: packId, price: value, session_id: sessionId || undefined });
-      apexTrack('study_pack_purchase_completed', { pack_id: packId, price: value, session_id: sessionId || undefined });
-      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-    }
-  })();
 
   /* ── Checkout cancelled — Checkride Prep ───────────────────────
      Revenue Funnel + Attribution Integrity sprint (Section 4). Stripe's
@@ -958,16 +822,6 @@
     unlockModalCta.disabled = true;
     unlockModalCta.textContent = 'Redirecting to secure checkout…';
 
-    // Revenue Funnel + Attribution Integrity sprint (Section 4) -- this
-    // click is the real gap between "saw the pitch" and "purchase
-    // completed": every other purchase flow in this file
-    // (mock_oral_checkout_started, study_pack_checkout_started) fires a
-    // checkout_started event the instant its own equivalent button is
-    // clicked; this one, the highest-revenue product, fired nothing at
-    // all until Stripe redirected back successfully. Reuses the existing
-    // generic checkout_started name (already in EVENT_ALLOWLIST, already
-    // read by get_channel_performance()/get_marketing_executive_funnel())
-    // rather than a new product-specific name.
     // Checkride Prep Personalized Pitch A/B test -- tags this click with
     // the same experiment/variant the member's currently-open modal is
     // actually showing (activeUnlockModalVariant, set by openUnlockModal()
@@ -976,7 +830,6 @@
     // nothing extra, same as every event below.
     var expTag = activeUnlockModalVariant ? { experiment: CHECKRIDE_PREP_PITCH_EXPERIMENT, variant: activeUnlockModalVariant } : {};
 
-    if (window.apexTrack) apexTrack('checkout_started', Object.assign({ product: 'checkride_prep', checkout_step: 'unlock_modal', profile_id: member ? member.id : null }, expTag));
 
     apexSupabase.functions.invoke('create-checkout-session', {
       body: { purpose: 'unlock-checkride-prep', origin: window.location.origin, utm: window.apexGetUtm ? apexGetUtm() : undefined },
@@ -991,6 +844,7 @@
           if (window.apexTrack) apexTrack('checkout_session_create_failed', Object.assign({ product: 'checkride_prep', profile_id: member ? member.id : null, reason: msg }, expTag));
         });
       }
+      if (window.apexTrack) apexTrack('checkout_started', Object.assign({ product: 'checkride_prep', checkout_step: 'unlock_modal', profile_id: member ? member.id : null }, expTag));
       if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: 'Checkride Prep Pack' });
       window.location.href = res.data.url;
     }).catch(function () {
@@ -1101,7 +955,6 @@
     errorEl.textContent = ''; errorEl.classList.remove('show');
     slotsEl.querySelectorAll('.mo-slot').forEach(function (b) { b.disabled = true; });
     var product = moProducts.find(function (p) { return p.id === productId; });
-    if (window.apexTrack) apexTrack('mock_oral_checkout_started', { product: productId, price: product ? product.price_cents / 100 : undefined, certificate_type: 'private_pilot' });
     apexSupabase.functions.invoke('create-checkout-session', {
       body: { purpose: 'book-mock-oral-v2', productId: productId, availabilityId: slotId, origin: window.location.origin, utm: window.apexGetUtm ? apexGetUtm() : undefined },
       headers: { Authorization: 'Bearer ' + accessToken }
@@ -1113,6 +966,7 @@
           selectMockOralProduct(productId);
         });
       }
+      if (window.apexTrack) apexTrack('mock_oral_checkout_started', { product: productId, price: product ? product.price_cents / 100 : undefined, certificate_type: 'private_pilot' });
       if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: product ? product.name : 'Mock Oral', value: product ? product.price_cents / 100 : undefined, currency: 'USD' });
       window.location.href = res.data.url;
     }).catch(function () {
@@ -2360,8 +2214,192 @@
     if (dedupeKey) localStorage.setItem(dedupeKey, '1');
   }
 
+  // A redirect can be replayed or precede Stripe's webhook. Match a paid
+  // record to the signed-in member, product and session before tracking.
+  function onPaidReturn(flag, product, track) {
+    var pendingKey = 'apex_pending_' + product;
+    function verify(sessionId, pending) {
+      if (!sessionId) return;
+      authReady.then(async function () {
+        var uid = member.id;
+        for (var attempt = 0; attempt < 4; attempt++) {
+          if (attempt) await new Promise(function (resolve) { setTimeout(resolve, 2000); });
+          var query = product === 'ground_school_class'
+            ? apexSupabase.from('ground_registrations').select('amount_cents').eq('profile_id', uid).eq('payment_status', 'paid')
+            : apexSupabase.from('invoices').select('amount_cents').eq('student_id', uid).eq('product', product).eq('status', 'paid');
+          var result = await query.eq('stripe_session_id', sessionId).maybeSingle();
+          if (!member || member.id !== uid || result.error) return;
+          if (!result.data) continue;
+          var cents = result.data.amount_cents;
+          if (!Number.isSafeInteger(cents) || cents < 0) return;
+          // Older guest returns used the generic session keys.
+          if (pending && localStorage.getItem('apex_funnel_purchase_' + sessionId)) return;
+          track(sessionId, cents, !!pending);
+          if (pending && localStorage.getItem(pendingKey) === pending) localStorage.removeItem(pendingKey);
+          return;
+        }
+      }).catch(function () { /* Never fall back to a URL amount. */ });
+    }
+    if (urlParams.get(flag) === '1') verify(urlParams.get('session_id'));
+    try {
+      var pending = localStorage.getItem(pendingKey);
+      if (!pending) return;
+      var receipt = JSON.parse(pending);
+      if (Date.now() - receipt.time < 86400000) verify(receipt.session, pending);
+      else localStorage.removeItem(pendingKey);
+    } catch (e) { /* Storage may be disabled. */ }
+  }
+
+  onPaidReturn('unlocked', 'checkride_prep', function (sessionId, amountCents) {
+    var value = amountCents / 100;
+    var dedupeKey = sessionId ? 'apex_fbq_purchase_' + sessionId : null;
+    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Checkride Prep Pack' });
+      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
+    }
+    // purchase_completed funnel event -- same dedupe guard as the fbq
+    // call above (a page refresh on ?unlocked=1 must not double-log).
+    var funnelDedupeKey = sessionId ? 'apex_funnel_purchase_' + sessionId : null;
+    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
+      // Dedupe is claimed synchronously, before the best-effort, async
+      // Checkride Prep Personalized Pitch A/B test lookup below -- a
+      // slow or failed lookup must never risk a double-fire.
+      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
+      resolveCheckridePrepPitchExperimentTag().then(function (expTag) {
+        apexTrack('purchase_completed', Object.assign({ product: 'checkride_prep', price: value, session_id: sessionId || undefined }, expTag || {}));
+      });
+    }
+    fireGa4Purchase(sessionId, 'apex_ga4_purchase_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Checkride Prep Unlock', price: value, quantity: 1 }]
+    });
+  });
+  onPaidReturn('membership', 'membership', function (sessionId, amountCents) {
+    var tier = urlParams.get('tier') || 'monthly';
+    var dedupeKey = sessionId ? 'apex_fbq_membership_' + sessionId : null;
+    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
+      fbq('track', 'Purchase', {
+        value: amountCents / 100,
+        currency: 'USD',
+        content_name: 'Apex Advantage Membership (' + tier + ')',
+      });
+      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
+    }
+    var funnelDedupeKey = sessionId ? 'apex_funnel_membership_' + sessionId : null;
+    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'membership', tier: tier, price: amountCents / 100, session_id: sessionId || undefined });
+      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('groundschoolpack', 'ground_school_pack', function (sessionId, amountCents) {
+    var value = amountCents / 100;
+    var dedupeKey = sessionId ? 'apex_fbq_groundschoolpack_' + sessionId : null;
+    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Private Pilot Ground School — Full Course' });
+      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
+    }
+    var funnelDedupeKey = sessionId ? 'apex_funnel_groundschoolpack_' + sessionId : null;
+    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'ground_school_pack', price: value, session_id: sessionId || undefined });
+      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
+    }
+    fireGa4Purchase(sessionId, 'apex_ga4_purchase_gsp_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Private Pilot Ground School — Full Course', price: value, quantity: 1 }]
+    });
+  });
+  onPaidReturn('studypackunlocked', 'study_pack', function (sessionId, amountCents) {
+    var packId = urlParams.get('pack') || 'unknown_pack';
+    var value = amountCents / 100;
+    var dedupeKey = sessionId ? 'apex_fbq_studypack_' + sessionId : null;
+    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Apex Advantage Study Pack: ' + packId });
+      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
+    }
+    var funnelDedupeKey = sessionId ? 'apex_funnel_studypack_' + sessionId : null;
+    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'study_pack', pack_id: packId, price: value, session_id: sessionId || undefined });
+      apexTrack('study_pack_purchase_completed', { pack_id: packId, price: value, session_id: sessionId || undefined });
+      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('registered', 'ground_school_class', function (gsSessionId, cents, pending) {
+    var value = cents / 100;
+    if (!pending) toast('You\'re registered for ground school!');
+    fireGa4Purchase(gsSessionId, 'apex_ga4_purchase_gs_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Ground School Session', price: value, quantity: 1 }]
+    });
+    var gsDedupeKey = gsSessionId ? 'apex_fbq_purchase_gs_' + gsSessionId : null;
+    if (window.fbq && (!gsDedupeKey || !localStorage.getItem(gsDedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Ground School Session' });
+      if (gsDedupeKey) localStorage.setItem(gsDedupeKey, '1');
+    }
+    var gsFunnelDedupeKey = gsSessionId ? 'apex_funnel_purchase_gs_' + gsSessionId : null;
+    if (window.apexTrack && (!gsFunnelDedupeKey || !localStorage.getItem(gsFunnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'ground_school_class', price: value, session_id: gsSessionId || undefined });
+      apexTrack('ground_school_class_purchased', { price: value });
+      if (gsFunnelDedupeKey) localStorage.setItem(gsFunnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('mockoral', 'mock_oral', function (moSessionId, cents, pending) {
+    var value = cents / 100;
+    if (!pending) toast('Payment received! Andrew will email you to schedule your Mock Oral.');
+    fireGa4Purchase(moSessionId, 'apex_ga4_purchase_mo_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: '60-Minute Mock Oral', price: value, quantity: 1 }]
+    });
+    var moFbqDedupeKey = moSessionId ? 'apex_fbq_purchase_mo_' + moSessionId : null;
+    if (window.fbq && (!moFbqDedupeKey || !localStorage.getItem(moFbqDedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: '60-Minute Mock Oral' });
+      if (moFbqDedupeKey) localStorage.setItem(moFbqDedupeKey, '1');
+    }
+    var moFunnelDedupeKey = moSessionId ? 'apex_funnel_purchase_mo_' + moSessionId : null;
+    if (window.apexTrack && (!moFunnelDedupeKey || !localStorage.getItem(moFunnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'mock_oral', price: value, session_id: moSessionId || undefined });
+      if (moFunnelDedupeKey) localStorage.setItem(moFunnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('mockoralv2', 'mock_oral_v2', function (mo2SessionId, cents, pending) {
+    var value = cents / 100;
+    if (!pending) toast('Payment received! Your Mock Oral is booked.');
+    fireGa4Purchase(mo2SessionId, 'apex_ga4_purchase_mo2_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Private Pilot Mock Oral', price: value, quantity: 1 }]
+    });
+    var mo2FbqDedupeKey = mo2SessionId ? 'apex_fbq_purchase_mo2_' + mo2SessionId : null;
+    if (window.fbq && (!mo2FbqDedupeKey || !localStorage.getItem(mo2FbqDedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Private Pilot Mock Oral' });
+      if (mo2FbqDedupeKey) localStorage.setItem(mo2FbqDedupeKey, '1');
+    }
+    var mo2FunnelDedupeKey = mo2SessionId ? 'apex_funnel_purchase_mo2_' + mo2SessionId : null;
+    if (window.apexTrack && (!mo2FunnelDedupeKey || !localStorage.getItem(mo2FunnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'mock_oral_v2', checkout_step: pending ? 'instant_access' : 'portal', price: value, session_id: mo2SessionId || undefined });
+      apexTrack('mock_oral_purchase_completed', { price: value, session_id: mo2SessionId || undefined });
+      apexTrack('mock_oral_booking_completed', { certificate_type: 'private_pilot' });
+      if (mo2FunnelDedupeKey) localStorage.setItem(mo2FunnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('privateinstruction', 'private_instruction', function (piSessionId, cents, pending) {
+    var value = cents / 100;
+    if (!pending) toast('Payment received! Your Private Instruction session is booked.');
+    fireGa4Purchase(piSessionId, 'apex_ga4_purchase_pi_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Apex Advantage Private Instruction', price: value, quantity: 1 }]
+    });
+    var piFbqDedupeKey = piSessionId ? 'apex_fbq_purchase_pi_' + piSessionId : null;
+    if (window.fbq && (!piFbqDedupeKey || !localStorage.getItem(piFbqDedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Apex Advantage Private Instruction' });
+      if (piFbqDedupeKey) localStorage.setItem(piFbqDedupeKey, '1');
+    }
+    var piFunnelDedupeKey = piSessionId ? 'apex_funnel_purchase_pi_' + piSessionId : null;
+    if (window.apexTrack && (!piFunnelDedupeKey || !localStorage.getItem(piFunnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'private_instruction', checkout_step: pending ? 'instant_access' : 'portal', price: value, session_id: piSessionId || undefined });
+      apexTrack('private_instruction_booking_purchased', { price: value, session_id: piSessionId || undefined });
+      if (piFunnelDedupeKey) localStorage.setItem(piFunnelDedupeKey, '1');
+    }
+  });
   if (urlParams.get('unlocked') === '1') {
-    var cpSessionId = urlParams.get('session_id');
     authReady.then(function () {
       apexSupabase.from('profiles').select('checkride_prep_unlocked').eq('id', member.id).single().then(function (res) {
         if (res.data && res.data.checkride_prep_unlocked) {
@@ -2373,123 +2411,11 @@
           // most engaged moment -- the Dashboard banner above covers
           // everyone else, but a purchase is the single best-timed nudge.
           setTimeout(function () { toast('Tip: refer a friend for a free Ground School class — see your Dashboard.'); }, 3200);
-          // Founding ($29) vs standard ($49) isn't known client-side --
-          // pull the real charged amount from the purchase record itself
-          // so GA4 revenue reporting reflects what was actually paid,
-          // not a guessed/static value.
-          apexSupabase.from('portal_access_purchases').select('amount_cents, tier')
-            .eq('profile_id', member.id).order('created_at', { ascending: false }).limit(1)
-            .then(function (purchaseRes) {
-              var purchase = purchaseRes.data && purchaseRes.data[0];
-              var value = purchase ? purchase.amount_cents / 100 : 49;
-              fireGa4Purchase(cpSessionId, 'apex_ga4_purchase_', {
-                currency: 'USD', value: value,
-                items: [{ item_name: 'Checkride Prep Unlock', item_variant: purchase ? purchase.tier : undefined, price: value, quantity: 1 }]
-              });
-            });
         }
       });
     });
   }
-  if (urlParams.get('registered') === '1') {
-    toast('You\'re registered for ground school!');
-    var gsAmountCents = parseInt(urlParams.get('amount_cents'), 10);
-    var gsValue = isNaN(gsAmountCents) ? 25 : gsAmountCents / 100;
-    // Meta Pixel Purchase -- this $25 purchase had no tracking at all
-    // before (only the GA4 event above existed). Same session_id dedup
-    // pattern as the Checkride Prep/Membership/Ground-School-Pack blocks
-    // at the top of this file; no discount path on this product (flat
-    // $25, no allow_promotion_codes), so the quoted amount is always
-    // what was actually charged.
-    var gsSessionId = urlParams.get('session_id');
-    fireGa4Purchase(gsSessionId, 'apex_ga4_purchase_gs_', {
-      currency: 'USD', value: gsValue,
-      items: [{ item_name: 'Ground School Session', price: gsValue, quantity: 1 }]
-    });
-    var gsDedupeKey = gsSessionId ? 'apex_fbq_purchase_gs_' + gsSessionId : null;
-    if (window.fbq && (!gsDedupeKey || !localStorage.getItem(gsDedupeKey))) {
-      fbq('track', 'Purchase', { value: gsValue, currency: 'USD', content_name: 'Ground School Session' });
-      if (gsDedupeKey) localStorage.setItem(gsDedupeKey, '1');
-    }
-    var gsFunnelDedupeKey = gsSessionId ? 'apex_funnel_purchase_gs_' + gsSessionId : null;
-    if (window.apexTrack && (!gsFunnelDedupeKey || !localStorage.getItem(gsFunnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'ground_school_class', price: gsValue, session_id: gsSessionId || undefined });
-      apexTrack('ground_school_class_purchased', { price: gsValue });
-      if (gsFunnelDedupeKey) localStorage.setItem(gsFunnelDedupeKey, '1');
-    }
-  }
-  if (urlParams.get('mockoral') === '1') {
-    toast('Payment received! Andrew will email you to schedule your Mock Oral.');
-    // Previously untracked beyond this one ungated GA4 call -- no
-    // session_id was even in the success_url (see create-checkout-
-    // session's book-mock-oral purpose, now fixed to include one), so
-    // there was no way to dedupe OR to attribute this $99 in the internal
-    // purchase_completed funnel/revenue dashboard. Same three-way
-    // Meta/apexTrack/GA4 pattern as the other three products now.
-    var moSessionId = urlParams.get('session_id');
-    fireGa4Purchase(moSessionId, 'apex_ga4_purchase_mo_', {
-      currency: 'USD', value: 99,
-      items: [{ item_name: '60-Minute Mock Oral', price: 99, quantity: 1 }]
-    });
-    var moFbqDedupeKey = moSessionId ? 'apex_fbq_purchase_mo_' + moSessionId : null;
-    if (window.fbq && (!moFbqDedupeKey || !localStorage.getItem(moFbqDedupeKey))) {
-      fbq('track', 'Purchase', { value: 99, currency: 'USD', content_name: '60-Minute Mock Oral' });
-      if (moFbqDedupeKey) localStorage.setItem(moFbqDedupeKey, '1');
-    }
-    var moFunnelDedupeKey = moSessionId ? 'apex_funnel_purchase_mo_' + moSessionId : null;
-    if (window.apexTrack && (!moFunnelDedupeKey || !localStorage.getItem(moFunnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'mock_oral', price: 99, session_id: moSessionId || undefined });
-      if (moFunnelDedupeKey) localStorage.setItem(moFunnelDedupeKey, '1');
-    }
-  }
-  // Apex Advantage Mock Orals ($129/2-hour) -- distinct product key
-  // ('mock_oral_v2') from the legacy $99 flow above so the revenue
-  // dashboard can tell them apart. Same three-way GA4/Meta/apexTrack
-  // dedup-by-session_id pattern as every other product on this page.
-  if (urlParams.get('mockoralv2') === '1') {
-    toast('Payment received! Your Mock Oral is booked.');
-    var mo2SessionId = urlParams.get('session_id');
-    fireGa4Purchase(mo2SessionId, 'apex_ga4_purchase_mo2_', {
-      currency: 'USD', value: 129,
-      items: [{ item_name: 'Private Pilot Mock Oral', price: 129, quantity: 1 }]
-    });
-    var mo2FbqDedupeKey = mo2SessionId ? 'apex_fbq_purchase_mo2_' + mo2SessionId : null;
-    if (window.fbq && (!mo2FbqDedupeKey || !localStorage.getItem(mo2FbqDedupeKey))) {
-      fbq('track', 'Purchase', { value: 129, currency: 'USD', content_name: 'Private Pilot Mock Oral' });
-      if (mo2FbqDedupeKey) localStorage.setItem(mo2FbqDedupeKey, '1');
-    }
-    var mo2FunnelDedupeKey = mo2SessionId ? 'apex_funnel_purchase_mo2_' + mo2SessionId : null;
-    if (window.apexTrack && (!mo2FunnelDedupeKey || !localStorage.getItem(mo2FunnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'mock_oral_v2', price: 129, session_id: mo2SessionId || undefined });
-      apexTrack('mock_oral_purchase_completed', { price: 129, session_id: mo2SessionId || undefined });
-      apexTrack('mock_oral_booking_completed', { certificate_type: 'private_pilot' });
-      if (mo2FunnelDedupeKey) localStorage.setItem(mo2FunnelDedupeKey, '1');
-    }
-  }
-  // Apex Advantage Private Instruction ($55/hour flat rate) -- same
-  // three-way GA4/Meta/apexTrack dedup-by-session_id pattern as every
-  // other product on this page.
-  if (urlParams.get('privateinstruction') === '1') {
-    toast('Payment received! Your Private Instruction session is booked.');
-    var piSessionId = urlParams.get('session_id');
-    fireGa4Purchase(piSessionId, 'apex_ga4_purchase_pi_', {
-      currency: 'USD', value: 55,
-      items: [{ item_name: 'Apex Advantage Private Instruction', price: 55, quantity: 1 }]
-    });
-    var piFbqDedupeKey = piSessionId ? 'apex_fbq_purchase_pi_' + piSessionId : null;
-    if (window.fbq && (!piFbqDedupeKey || !localStorage.getItem(piFbqDedupeKey))) {
-      fbq('track', 'Purchase', { value: 55, currency: 'USD', content_name: 'Apex Advantage Private Instruction' });
-      if (piFbqDedupeKey) localStorage.setItem(piFbqDedupeKey, '1');
-    }
-    var piFunnelDedupeKey = piSessionId ? 'apex_funnel_purchase_pi_' + piSessionId : null;
-    if (window.apexTrack && (!piFunnelDedupeKey || !localStorage.getItem(piFunnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'private_instruction', price: 55, session_id: piSessionId || undefined });
-      apexTrack('private_instruction_booking_purchased', { price: 55, session_id: piSessionId || undefined });
-      if (piFunnelDedupeKey) localStorage.setItem(piFunnelDedupeKey, '1');
-    }
-  }
   if (urlParams.get('groundschoolpack') === '1') {
-    var gspSessionId = urlParams.get('session_id');
     authReady.then(function () {
       apexSupabase.from('profiles').select('private_pilot_ground_school_pack_unlocked').eq('id', member.id).single().then(function (res) {
         if (res.data && res.data.private_pilot_ground_school_pack_unlocked) {
@@ -2497,10 +2423,6 @@
           toast('Unlocked! Every Private Pilot ground school class is now included.');
           groundSchoolLoaded = false;
           loadGroundSchool();
-          fireGa4Purchase(gspSessionId, 'apex_ga4_purchase_gsp_', {
-            currency: 'USD', value: 400,
-            items: [{ item_name: 'Private Pilot Ground School — Full Course', price: 400, quantity: 1 }]
-          });
         }
       });
     });
@@ -10307,7 +10229,6 @@
     var errorEl = document.querySelector('[data-sp-error="' + packId + '"]');
     if (errorEl) { errorEl.textContent = ''; errorEl.classList.remove('show'); }
     if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Redirecting to secure checkout…'; }
-    if (window.apexTrack) apexTrack('study_pack_checkout_started', { profile_id: member.id, pack_id: packId });
     apexSupabase.functions.invoke('create-checkout-session', {
       body: { purpose: 'unlock-study-pack', packId: packId, origin: window.location.origin, utm: window.apexGetUtm ? apexGetUtm() : undefined },
       headers: { Authorization: 'Bearer ' + accessToken }
@@ -10318,6 +10239,7 @@
           if (errorEl) { errorEl.textContent = msg; errorEl.classList.add('show'); }
         });
       }
+      if (window.apexTrack) apexTrack('study_pack_checkout_started', { profile_id: member.id, pack_id: packId });
       if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: 'Apex Advantage Study Pack' });
       window.location.href = res.data.url;
     }).catch(function () {

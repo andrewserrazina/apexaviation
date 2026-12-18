@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Private Pilot Checkride Prep System | Apex Advantage</title>
-  <meta name="description" content="Prepare for your Private Pilot oral with DPE-style questions, AI practice, realistic scenarios, and ACS-aligned study tools inside Apex Advantage." />
-  <meta property="og:title" content="Private Pilot Checkride Prep System | Apex Advantage" />
-  <meta property="og:description" content="An interactive training system inside Apex Advantage — DPE-style questions, AI oral exam practice, realistic scenarios, a digital Checkride Binder Builder, and readiness tracking, built to help you understand the checkride, not just memorize it." />
+  <title>Private Pilot Checkride Prep | DPE Practice and Scenarios</title>
+  <meta name="description" content="Preview 300+ ACS-aligned oral questions, AI practice, pilot scenarios and the Checkride Binder Builder. See what paid access includes before you enroll." />
+  <meta property="og:title" content="Private Pilot Checkride Prep | DPE Practice and Scenarios" />
+  <meta property="og:description" content="Preview 300+ ACS-aligned oral questions, AI practice, pilot scenarios and the Checkride Binder Builder. See what paid access includes before you enroll." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://apexaviationtx.com/checkride-prep" />
   <meta property="og:image" content="https://apexaviationtx.com/ApexPrivate.png" />
   <meta property="og:site_name" content="Apex Aviation" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Private Pilot Checkride Prep System | Apex Advantage" />
-  <meta name="twitter:description" content="An interactive training system inside Apex Advantage — DPE-style questions, AI oral exam practice, realistic scenarios, a digital Checkride Binder Builder, and readiness tracking, built to help you understand the checkride, not just memorize it." />
+  <meta name="twitter:title" content="Private Pilot Checkride Prep | DPE Practice and Scenarios" />
+  <meta name="twitter:description" content="Preview 300+ ACS-aligned oral questions, AI practice, pilot scenarios and the Checkride Binder Builder. See what paid access includes before you enroll." />
   <meta name="twitter:image" content="https://apexaviationtx.com/ApexPrivate.png" />
   <link rel="canonical" href="https://apexaviationtx.com/checkride-prep" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -962,7 +962,7 @@
     <div class="cp-hero__bg" aria-hidden="true"></div>
     <div class="cp-hero__inner">
       <div class="cp-hero__eyebrow">Private Pilot Checkride Preparation</div>
-      <h1>WALK INTO YOUR<br>CHECKRIDE <span class="cp-gold">READY.</span></h1>
+      <h1>PRIVATE PILOT<br>CHECKRIDE <span class="cp-gold">PREP</span></h1>
       <p class="cp-hero__sub">Prepare for the Private Pilot oral with 300+ in-depth DPE-style questions, AI DPE Practice, realistic scenarios, a digital Checkride Binder Builder, and readiness tracking &mdash; so you know exactly what to work on before checkride day.</p>
 
       <div class="cp-hero__showcase">
@@ -1014,7 +1014,7 @@
       <div class="cp-hero__cta-col">
         <div class="cp-hero__cta-row">
           <a href="portal-login.html?view=signup&amp;dest=checkride-prep" class="btn--cta-primary" data-cp-cta data-cp-cta-label data-cp-location="hero">UNLOCK CHECKRIDE PREP &mdash; $29</a>
-          <a href="#included" class="btn--outline-gold" data-cp-secondary-cta data-cp-location="hero">SEE WHAT&rsquo;S INCLUDED</a>
+          <a href="#product-preview" class="btn--outline-gold" data-cp-secondary-cta data-cp-location="hero">PREVIEW THE STUDY TOOLS</a>
         </div>
       </div>
     </div>
@@ -1644,17 +1644,12 @@
       });
     })();
 
-    // ── CTA click tracking + checkout-start (this page only ever
-    // links out to portal-login.html, which performs the actual
-    // Stripe invoke — so a click here IS the start of checkout from
-    // this page's perspective) ───────────────────────────────────
+    // This click opens signup. Only session creation starts checkout.
     document.querySelectorAll('[data-cp-cta]').forEach(function (el) {
       el.addEventListener('click', function () {
         if (window.gtag) {
           gtag('event', 'checkride_prep_cta_click', { location: el.dataset.cpLocation || 'unknown' });
-          gtag('event', 'checkride_prep_checkout_start', { location: el.dataset.cpLocation || 'unknown' });
         }
-        if (window.apexTrack) apexTrack('checkout_started', { product: 'checkride_prep', checkout_step: 'cta_click', location: el.dataset.cpLocation || 'unknown' });
       });
     });
 
@@ -1669,7 +1664,7 @@
 
     // ── Mock Oral cross-sell click (navigates away to a different
     // product's page, not a checkride-prep checkout start — must not
-    // use data-cp-cta, which fires checkout_started for this product) ──
+    // use data-cp-cta, which tracks purchase intent) ──
     document.querySelectorAll('[data-cp-mock-oral-crosssell]').forEach(function (el) {
       el.addEventListener('click', function () {
         if (!window.gtag) return;

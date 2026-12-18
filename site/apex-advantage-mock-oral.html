@@ -805,19 +805,20 @@
       if (!moSelectedProduct || !moSelectedSlotId) return;
       var name = document.getElementById('moGuestName').value.trim();
       var email = document.getElementById('moGuestEmail').value.trim();
-      if (!name || !email) return;
+      if (!this.reportValidity() || !name || !email) return;
       var submitBtn = document.getElementById('moBookingSubmit');
+      if (submitBtn.disabled) return;
+      var product = moSelectedProduct;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Redirecting to secure checkout…';
       if (window.apexTrack) {
-        apexTrack('mock_oral_checkout_started', { product: moSelectedProduct.id, price: moSelectedProduct.price_cents / 100, certificate_type: 'private_pilot', checkout_step: 'guest_booking' });
-        apexTrack('registration_completed', { product: 'mock_oral_v2', checkout_step: 'instant_access' });
+        apexTrack('mock_oral_booking_started', { product: product.id, price: product.price_cents / 100, certificate_type: 'private_pilot', checkout_step: 'guest_booking' });
       }
       apexSupabase.functions.invoke('create-checkout-session', {
         body: {
           purpose: 'signup-and-book-mock-oral-v2',
           name: name, email: email,
-          productId: moSelectedProduct.id, availabilityId: moSelectedSlotId,
+          productId: product.id, availabilityId: moSelectedSlotId,
           origin: window.location.origin,
           utm: window.apexGetUtm ? apexGetUtm() : undefined,
           utm_first: window.apexGetFirstTouchUtm ? apexGetFirstTouchUtm() : undefined,
@@ -839,11 +840,17 @@
             // The chosen slot may have just been taken by someone else --
             // refresh the slot list rather than leave a stale, now-invalid
             // selection in place.
-            openMoBookingFlow(moSelectedProduct.id, [moSelectedProduct]);
+            openMoBookingFlow(product.id, [product]);
           });
         }
-        if (window.apexTrack) apexTrack('checkout_started', { product: 'mock_oral_v2', checkout_step: 'redirect_to_stripe', price: moSelectedProduct.price_cents / 100 });
-        if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: moSelectedProduct.name, value: moSelectedProduct.price_cents / 100, currency: 'USD' });
+        // This guest-only purpose rejects existing profiles (409) and requires
+        // admin.createUser to succeed before Stripe can return a session.
+        if (window.apexTrack) {
+          apexTrack('registration_completed', { product: 'mock_oral_v2', checkout_step: 'instant_access' });
+          apexTrack('mock_oral_checkout_started', { product: product.id, price: product.price_cents / 100, certificate_type: 'private_pilot', checkout_step: 'guest_booking' });
+        }
+        if (window.apexTrack) apexTrack('checkout_started', { product: 'mock_oral_v2', checkout_step: 'redirect_to_stripe', price: product.price_cents / 100 });
+        if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: product.name, value: product.price_cents / 100, currency: 'USD' });
         window.location.href = res.data.url;
       }).catch(function () {
         submitBtn.disabled = false;

@@ -23,7 +23,7 @@ KEDC is the heartbeat of Austin general aviation. It hosts multiple flight schoo
 
 The Runway 18/36 orientation means crosswinds are common during spring frontal passages — which is good for training if you're trying to build crosswind experience, and something to plan around if you're not.
 
-One note: KEDC sits under the KAUS Class C outer area. Southbound departures will enter the Class C within a few miles. Know your clearance plan before you go.
+Before departing KEDC to the south, check your altitude and route against the current [Austin Class C shelves](/blog-flying-austin-class-c-airspace-guide). Establish two-way communication before entering Class C.
 
 ## Georgetown Municipal Airport (KGTU)
 

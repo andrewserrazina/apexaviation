@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import { courses, estimate, preset, budget, experienceGaps, illustrations } from '../site/training-cost.mjs';
 
 test('lesson budgets in cents, including ground briefings', () => {
-  assert.equal(estimate(courses.private).total, 1762500);
-  assert.equal(estimate(courses.instrument).total, 1445500);
-  assert.equal(estimate(courses.commercial).total, 1868250);
+  assert.equal(estimate(courses.private).total, 1807125);
+  assert.equal(estimate(courses.instrument).total, 1484000);
+  assert.equal(estimate(courses.commercial).total, 1912500);
 });
 
 test('rental billed once per flight hour and never for ground', () => {
   assert.deepEqual(estimate({ dual: 1, rentalOnly: 2, ground: 0.25 }),
-    { aircraft: 55500, flightInstruction: 7000, groundInstruction: 1750, total: 64250 });
+    { aircraft: 55500, flightInstruction: 7500, groundInstruction: 1875, total: 64875 });
   assert.equal(estimate({ dual: 0, rentalOnly: 0, ground: 0 }).total, 0);
-  assert.equal(estimate({ dual: 0.01, rentalOnly: 0, ground: 0 }).total, 255);
+  assert.equal(estimate({ dual: 0.01, rentalOnly: 0, ground: 0 }).total, 260);
 });
 
 test('invalid hours never generate a quote', () => {
@@ -25,7 +25,7 @@ test('invalid hours never generate a quote', () => {
 test('private illustration explicitly assigns the extra ten hours to dual', () => {
   const plan = preset('private', 'faa');
   assert.deepEqual([plan.dual, plan.rentalOnly, plan.ground], [30, 10, 0]);
-  assert.equal(budget('private', plan).total, 950000);
+  assert.equal(budget('private', plan).total, 965000);
 });
 
 test('instrument scenario assumes cross-country already satisfied and CFII nested', () => {
@@ -45,16 +45,16 @@ test('commercial example overlaps PIC and XC without summing deficits', () => {
   const result = budget('commercial', plan);
   assert.deepEqual(result.gaps, {total: 30, pic: 10, xc: 10, instrument: 10, specialty: 10});
   assert.equal(result.hours, 30);
-  assert.equal(result.total, 440000);
+  assert.equal(result.total, 445000);
 });
 
 test('specialty dual replaced by full outside allowance exactly once', () => {
   const plan = preset('commercial', 'apex');
   plan.expenses.specialFee = 3000;
   const result = budget('commercial', plan);
-  assert.equal(result.apex.total, 1613250);
+  assert.equal(result.apex.total, 1652500);
   assert.equal(result.hours, 67.5);
-  assert.equal(result.total, 1913250);
+  assert.equal(result.total, 1952500);
   plan.specialHours = 56;
   assert.equal(budget('commercial', plan), null);
 });
@@ -66,18 +66,18 @@ test('round reserve once, excluding external dollars and cents', () => {
   plan.expenses.medical = 12.36;
   plan.weekly = 3;
   const result = budget('private', plan);
-  assert.equal(result.contingency, 127781);
+  assert.equal(result.contingency, 131017);
   assert.equal(result.external, 100001);
-  assert.equal(result.total, 1990282);
+  assert.equal(result.total, 2038143);
   assert.equal(result.weeks, 21);
-  assert.equal(result.average, 94775);
+  assert.equal(result.average, 97054);
 });
 
 test('logbook deficits are independent from billed hours', () => {
   const plan = preset('private', 'personal');
   plan.prior = {total: 50, priorDual: 19.25, solo: 16};
   assert.deepEqual(budget('private', plan).gaps, {total: 0, priorDual: 0.75, solo: 0});
-  assert.equal(budget('private', plan).total, 1762500);
+  assert.equal(budget('private', plan).total, 1807125);
   plan.prior.total = 25;
   assert.equal(budget('private', plan), null);
   assert.equal(experienceGaps('instrument', {instrument: 5, cfii: 6, xc: 0}), null);
@@ -97,8 +97,8 @@ test('Austin guide scenarios keep illustrative external expenses separate', () =
   const { dual, rentalOnly, ground } = courses.private;
   assert.deepEqual([dual, rentalOnly, ground], [51, 10.5, 38.25]);
   assert.deepEqual(estimate(courses.private),
-    { aircraft: 1137750, flightInstruction: 357000, groundInstruction: 267750, total: 1762500 });
-  for (const [extra, subtotal] of [[0, 17625], [5, 18900], [10, 20175], [20, 22725]]) {
+    { aircraft: 1137750, flightInstruction: 382500, groundInstruction: 286875, total: 1807125 });
+  for (const [extra, subtotal] of [[0, 18071.25], [5, 19371.25], [10, 20671.25], [20, 23271.25]]) {
     assert.equal(budget('private', { ...preset('private', 'apex'), dual: dual + extra }).total, subtotal * 100);
   }
 });
@@ -107,12 +107,12 @@ test('Austin instrument guide prices independent scenarios with optional outside
   const plan = preset('instrument', 'apex');
   assert.deepEqual([plan.dual, plan.ground, plan.rentalOnly], [49, 28, 0]);
   assert.deepEqual(estimate(plan),
-    { aircraft: 906500, flightInstruction: 343000, groundInstruction: 196000, total: 1445500 });
-  assert.equal(budget('instrument', preset('instrument', 'faa')).total, 1020000);
+    { aircraft: 906500, flightInstruction: 367500, groundInstruction: 210000, total: 1484000 });
+  assert.equal(budget('instrument', preset('instrument', 'faa')).total, 1040000);
   const expenses = { ...plan.expenses, knowledge: 200, examiner: 900, checkride: 300, materials: 100 };
   for (const [extraDual, rentalOnly, subtotal, withFees] of [
-    [0, 0, 14455, 15955], [5, 0, 15730, 17230], [10, 0, 17005, 18505],
-    [0, 20, 18155, 19655], [20, 0, 19555, 21055],
+    [0, 0, 14840, 16340], [5, 0, 16140, 17640], [10, 0, 17440, 18940],
+    [0, 20, 18540, 20040], [20, 0, 20040, 21540],
   ]) {
     const scenario = { ...plan, dual: plan.dual + extraDual, rentalOnly };
     assert.equal(budget('instrument', scenario).total, subtotal * 100);

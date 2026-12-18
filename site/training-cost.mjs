@@ -1,6 +1,6 @@
 // Proposed Austin wet rental and in-person instruction, in USD per hour.
 export const rental = 185;
-export const instruction = 70;
+export const instruction = 75;
 
 // Hours from supabase/migrations/*_syllabus_structure.sql, including briefings.
 export const courses = {

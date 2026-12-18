@@ -116,7 +116,7 @@
     // apexTrack(), so they exist in the data but not in this JS
     // allowlist. Documented together with these in
     // ANALYTICS_EVENT_DICTIONARY.md.
-    'mock_oral_page_view', 'mock_oral_checkout_started', 'mock_oral_purchase_completed',
+    'mock_oral_page_view', 'mock_oral_booking_started', 'mock_oral_checkout_started', 'mock_oral_purchase_completed',
     'mock_oral_booking_completed', 'mock_oral_intake_completed', 'mock_oral_report_viewed',
     'mock_oral_recheck_clicked', 'mock_oral_recheck_purchased',
     // Instructor-credibility + conversion pass -- the guest booking panel
