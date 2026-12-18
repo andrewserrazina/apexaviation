@@ -1,6 +1,16 @@
 # SEO-01B release review
 
-**Conditional GO.** Local release checks passed against main 3d1dc87. Merge requires green CI on the exact head. [PR 392 checks](https://github.com/andrewserrazina/apexaviation/pull/392/checks) and the [release record](https://github.com/andrewserrazina/apexaviation/pull/392) track the final SHA, Cloudflare deployments, read-only smoke results and release verdict. At commit time CI and production verification remain pending. The [original baseline](README.md) is preserved.
+## Final release record — CONDITIONAL GO
+
+Merged [1948ce832d3733a01ba664ea94450a5ee93b02ab](https://github.com/andrewserrazina/apexaviation/commit/1948ce832d3733a01ba664ea94450a5ee93b02ab) on December 18, 2026 at 03:18 UTC. The deployed tree matches PR head 4aef81f26268fe2ead0894d300c0a090b3685c2a. Six active PR checks passed before merge. Supabase Preview was skipped on the PR. The [portal](https://github.com/andrewserrazina/apexaviation/actions/runs/50216080518), [estimator](https://github.com/andrewserrazina/apexaviation/actions/runs/50216080443) and [Systems Lab](https://github.com/andrewserrazina/apexaviation/actions/runs/50216080459) checks passed again on main.
+
+Cloudflare reported success on the merge commit for [Apex Aviation Pages](https://github.com/andrewserrazina/apexaviation/runs/154872087074) (15c862f0), [Apex Advantage Pages](https://github.com/andrewserrazina/apexaviation/runs/154872223350) (86dfc88d) and [Apex Aviation Group Worker](https://github.com/andrewserrazina/apexaviation/runs/154872056974) (2ffb7964-c548-4743-a9e6-0be1d6473ea1).
+
+[Supabase Preview on main](https://github.com/andrewserrazina/apexaviation/runs/154872241875) failed with “Remote migration versions not found in local migrations directory.” The previous main commit 3d1dc87 reported the same failure. No migration or Supabase function changes were in this release. Reconcile separately with the database owner. No repair was attempted.
+
+Both read-only attempts against 32 destinations failed at proxy CONNECT (403) before reaching the origins. Coverage included all 12 priority URLs, variants, sitemap, robots, lab routes, booking and registration pages, checkout entry, calculator, scripts, both Pages deployments and Apple. Live response codes, canonical behavior, assets, console, analytics delivery and conversion journeys remain unverified. Repeat smoke checks on an unrestricted network without submitting forms. Deployment success and isolated tests support release with this limitation.
+
+Use December 25, January 1 and January 15 as the Day 7, 14 and 28 checkpoints in UTC. Allow for Search Console reporting lag.
 
 ## Conversion integrity
 
