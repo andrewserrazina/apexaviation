@@ -129,10 +129,15 @@ describe('v1.2: homepage Services section no longer duplicates the Flight Traini
     const services = html.slice(html.indexOf('id="services"'), html.indexOf('id="approach"'))
     expect(services).not.toMatch(/<h3>Flight Training<\/h3>/)
   })
-  it('the Services section still keeps exactly one primary and one secondary CTA', () => {
-    const services = html.slice(html.indexOf('id="services"'), html.indexOf('id="approach"'))
-    expect((services.match(/btn--primary/g) || []).length).toBe(1)
-    expect((services.match(/btn--ghost|btn--outline/g) || []).length).toBeGreaterThanOrEqual(1)
+  // PR #351 folded the remaining "Two more ways to train" Services section
+  // into the Flight Training Paths section as a single line linking to the
+  // currency & proficiency programs, so the homepage has no separate
+  // Services section left to duplicate anything.
+  it('the Services section is folded into Flight Training Paths, which links to the currency & proficiency programs', () => {
+    expect(html).not.toContain('id="services"')
+    const training = html.slice(html.indexOf('id="training"'), html.indexOf('id="approach"'))
+    expect(training).toContain('href="programs#recurrent"')
+    expect((training.match(/btn--primary/g) || []).length).toBe(3)
   })
 })
 

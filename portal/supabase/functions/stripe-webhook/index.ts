@@ -62,6 +62,21 @@
 //     capabilities() checking status, not a separate access cutoff.
 //   'invoice.payment_failed' — marks the subscription 'past_due'.
 //
+// PAY01-R2 #3 (architecture review): the Apex Ops flight-school payment
+// events (setup_intent.succeeded, payment_intent.succeeded, payment_
+// intent.payment_failed) used to be routed through this same endpoint,
+// per PAY01-A discovery's original "simpler operationally" reasoning.
+// On review, that endpoint-sharing traded away a sharper isolation
+// boundary for a payment path that moves real money through a
+// completely separate product (a physical flight school, not Apex
+// Advantage's digital course platform) -- those three events now go
+// through a dedicated pay01-stripe-webhook endpoint instead, with its
+// own signing secret (PAY01_STRIPE_WEBHOOK_SECRET) and its own
+// idempotency ledger (pay01_webhook_events, v182), never this file's
+// STRIPE_WEBHOOK_SECRET or stripe_webhook_events. See that function's
+// own header comment for the full rationale. This file no longer
+// handles any PAY01 event type.
+//
 // Idempotency: every event is recorded in stripe_webhook_events first;
 // a unique-constraint failure there means Stripe is retrying an event
 // we already processed, so we skip straight to returning 200.
@@ -73,6 +88,8 @@
 // listening for `checkout.session.completed`, `customer.subscription.
 // updated`, `customer.subscription.deleted`, and `invoice.payment_failed`
 // -- then copy its signing secret into STRIPE_WEBHOOK_SECRET above.
+// (PAY01 events go to the separate pay01-stripe-webhook endpoint --
+// see that function's own SETUP comment.)
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
@@ -109,6 +126,7 @@ function template(content: string): string {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
       <tr><td style="padding:20px 24px 28px;border-top:1px solid #E5E7EB;margin-top:12px;">
         <p style="font-size:12px;color:#4B5563;margin:16px 0 4px;text-align:center;font-family:Arial,Helvetica,sans-serif;">Apex Aviation &middot; Austin, TX</p>
+        <p style="font-size:11px;color:#4B5563;margin:0 0 8px;text-align:center;font-family:Arial,Helvetica,sans-serif;">(512) 273-7510</p>
         <p style="font-size:11px;margin:0 0 8px;text-align:center;font-family:Arial,Helvetica,sans-serif;">
           <a href="https://apexaviationtx.com" style="color:#4B5563;text-decoration:underline;">apexaviationtx.com</a>
         </p>

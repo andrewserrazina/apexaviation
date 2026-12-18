@@ -30,7 +30,11 @@
     "react-native-get-random-values": "~1.11.0",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
-    "react-native-url-polyfill": "^4.0.0"
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-webview": "13.16.1"
+  },
+  "overrides": {
+    "decode-uri-component": "file:../../vendor/decode-uri-component-cjs"
   },
   "devDependencies": {
     "@react-native/jest-preset": "^0.86.3",
@@ -39,6 +43,7 @@
     "@types/jest": "29.5.14",
     "@types/node": "^26.4.1",
     "@types/react": "~19.2.2",
+    "esbuild": "0.25.12",
     "eslint": "^9.0.0",
     "eslint-config-expo": "^57.0.2",
     "jest": "~29.7.0",
@@ -47,6 +52,8 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "lab:verify": "node systems-lab/release.mjs",
+    "lab:generate": "node systems-lab/release.mjs --write",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",

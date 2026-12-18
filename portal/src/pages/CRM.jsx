@@ -5,6 +5,7 @@ import Layout from '../components/Layout'
 import Modal from '../components/Modal'
 import {
   PIPELINE_STAGE_OPTIONS, PIPELINE_STAGE_LABELS, ORIGIN_PLATFORM_OPTIONS, ORIGIN_PLATFORM_LABELS,
+  GEOGRAPHIC_QUALIFICATION_OPTIONS, GEOGRAPHIC_QUALIFICATION_LABELS,
   CAPTURE_METHOD_OPTIONS, CAPTURE_METHOD_LABELS, TRAINING_INTEREST_OPTIONS,
   CONTACT_METHOD_OPTIONS, OUTCOME_OPTIONS, LEGACY_STAGE_LABELS,
   hasNameOrHandle, buildLeadInsertPayload, buildNoteInsertPayload,
@@ -28,7 +29,7 @@ const BLANK_LEAD_FORM = {
   next_follow_up_at: '', pipeline_stage: 'new', notes: '', referral_source: '',
 }
 
-const BLANK_FILTERS = { stage: '', source: '', trainingInterest: '', assignedTo: '', followUp: '', search: '', segment: 'all' }
+const BLANK_FILTERS = { stage: '', source: '', trainingInterest: '', assignedTo: '', followUp: '', search: '', segment: 'all', geo: 'all' }
 
 function formatDateTime(iso) {
   if (!iso) return null
@@ -95,7 +96,16 @@ export default function CRM() {
     return directoryRecords.filter(r => r.raw?.location_segment === filters.segment)
   }, [directoryRecords, filters.segment])
 
-  const visibleRecords = useMemo(() => filterDirectoryRecords(segmentFiltered, filters), [segmentFiltered, filters])
+  // Project Takeoff Phase B, B4.2: surfaces geographic_qualification
+  // (B4.1) as a list-level filter, same local-filter pattern as
+  // location_segment above -- readiness-assessment records have no
+  // geographic_qualification, so they fall out of every value except 'all'.
+  const geoFiltered = useMemo(() => {
+    if (filters.geo === 'all') return segmentFiltered
+    return segmentFiltered.filter(r => (r.raw?.geographic_qualification ?? 'unclassified') === filters.geo)
+  }, [segmentFiltered, filters.geo])
+
+  const visibleRecords = useMemo(() => filterDirectoryRecords(geoFiltered, filters), [geoFiltered, filters])
   const boardRecords = useMemo(() => visibleRecords.filter(r => r.recordType === 'lead'), [visibleRecords])
   const byStage = (key) => boardRecords.filter(r => r.pipelineStage === key)
 
@@ -265,7 +275,11 @@ export default function CRM() {
           <option value="virtual">Virtual</option>
           <option value="both">Austin + Virtual</option>
         </select>
-        {(filters.stage || filters.source || filters.trainingInterest || filters.assignedTo || filters.followUp || filters.search || filters.segment !== 'all') && (
+        <select value={filters.geo} onChange={e => setFilter('geo', e.target.value)} aria-label="Filter by geographic qualification">
+          <option value="all">All geographic qualification</option>
+          {GEOGRAPHIC_QUALIFICATION_OPTIONS.map(g => <option key={g.value} value={g.value}>{g.label}</option>)}
+        </select>
+        {(filters.stage || filters.source || filters.trainingInterest || filters.assignedTo || filters.followUp || filters.search || filters.segment !== 'all' || filters.geo !== 'all') && (
           <button className="btn-link" onClick={() => setFilters(BLANK_FILTERS)}>Clear filters</button>
         )}
       </div>
@@ -290,6 +304,9 @@ export default function CRM() {
                         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
                           {r.originPlatform && <span className="crm-card__source">{ORIGIN_PLATFORM_LABELS[r.originPlatform]}</span>}
                           {r.raw.location_segment && <span className="crm-card__source">{LOCATION_SEGMENT_LABELS[r.raw.location_segment] ?? r.raw.location_segment}</span>}
+                          {r.raw.geographic_qualification && r.raw.geographic_qualification !== 'unclassified' && (
+                            <span className="crm-card__source">{GEOGRAPHIC_QUALIFICATION_LABELS[r.raw.geographic_qualification] ?? r.raw.geographic_qualification}</span>
+                          )}
                         </div>
                         {r.nextFollowUpAt && (
                           <p className={`crm-card__followup crm-card__followup--${followUpBucket(r.nextFollowUpAt)}`}>
@@ -528,6 +545,13 @@ export default function CRM() {
               {activeLead.stage && (
                 <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6 }}>Legacy status: {LEGACY_STAGE_LABELS[activeLead.stage] ?? activeLead.stage}</p>
               )}
+
+              <div className="form-group" style={{ marginTop: 12 }}>
+                <label style={{ fontSize: 11, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: 1 }}>Geographic Qualification</label>
+                <select value={activeLead.geographic_qualification ?? 'unclassified'} onChange={e => handleUpdateField(activeLead.id, { geographic_qualification: e.target.value })} style={{ marginTop: 6 }}>
+                  {GEOGRAPHIC_QUALIFICATION_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+                </select>
+              </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>
                 {activeLead.email && <div className="crm-detail-row"><span>✉</span><span>{activeLead.email}</span></div>}

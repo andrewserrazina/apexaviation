@@ -32,7 +32,12 @@ const NOINDEX_FILES = new Set([
 ])
 
 const allHtmlFiles = readdirSync(SITE_DIR).filter((f) => f.endsWith('.html'))
-const publicFiles = allHtmlFiles.filter((f) => !NOINDEX_FILES.has(f)).sort()
+// PR #351: city pages noindexed temporarily pending a unique-content rewrite.
+// Kept separate from NOINDEX_FILES because, unlike those utility pages, they
+// keep their own self-referencing canonical so lifting noindex is a one-line
+// change (docs/CITY_PAGES_CONTENT_FOLLOWUP.md).
+const TEMPORARILY_NOINDEXED_CITY_FILES = new Set(['flight-training-elgin.html'])
+const publicFiles = allHtmlFiles.filter((f) => !NOINDEX_FILES.has(f) && !TEMPORARILY_NOINDEXED_CITY_FILES.has(f)).sort()
 const publicSlugs = new Set(publicFiles.map((f) => f.replace(/\.html$/, '')))
 
 function slugOf(file) {
@@ -231,16 +236,20 @@ describe('Phase 4: no regression to analytics, lead capture, or noindex directiv
   })
 
   it('the Taylor lead form is still wired to Formspree + CRM capture (untouched by the href rewrite)', () => {
+    // Project Takeoff Phase B, B1.3: submitWaitlistForm() replaced the
+    // Formspree-gated submitToFormspree(...captureWaitlistLead(...))
+    // pattern sitewide -- see script.js's header comment on
+    // submitWaitlistForm(). Formspree is still submitted to in parallel
+    // inside that shared helper.
     const html = read('flight-training-taylor.html')
     expect(html).toContain('id="taylorForm"')
-    expect(html).toContain('submitToFormspree(taylorForm')
-    expect(html).toContain('captureWaitlistLead(taylorForm)')
+    expect(html).toContain('submitWaitlistForm(taylorForm')
   })
 
   it('the noindex set is exactly unchanged from Phase 3', () => {
     const actual = allHtmlFiles
       .filter((f) => /name="robots"\s+content="noindex/.test(read(f)))
       .sort()
-    expect(actual).toEqual([...NOINDEX_FILES].sort())
+    expect(actual).toEqual([...NOINDEX_FILES, ...TEMPORARILY_NOINDEXED_CITY_FILES].sort())
   })
 })

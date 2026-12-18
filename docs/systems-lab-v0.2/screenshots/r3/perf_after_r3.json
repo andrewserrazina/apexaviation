@@ -1,0 +1,42 @@
+{
+  "desktop": {
+    "ready_ms": 2089,
+    "idle": {
+      "draw_calls_per_s": 0,
+      "triangles_per_s": 0,
+      "median_frame_ms": 16.7,
+      "p95_frame_ms": 16.7
+    },
+    "playing": {
+      "draw_calls_per_s": 689,
+      "triangles_per_s": 360077,
+      "median_frame_ms": 116.7,
+      "p95_frame_ms": 133.4
+    },
+    "one_update": {
+      "draws": 162,
+      "tris": 84724
+    },
+    "js_heap_mb": 18.6
+  },
+  "phone": {
+    "ready_ms": 828,
+    "idle": {
+      "draw_calls_per_s": 0,
+      "triangles_per_s": 0,
+      "median_frame_ms": 16.7,
+      "p95_frame_ms": 16.7
+    },
+    "playing": {
+      "draw_calls_per_s": 1013,
+      "triangles_per_s": 529525,
+      "median_frame_ms": 83.3,
+      "p95_frame_ms": 100
+    },
+    "one_update": {
+      "draws": 162,
+      "tris": 84724
+    },
+    "js_heap_mb": 10.1
+  }
+}

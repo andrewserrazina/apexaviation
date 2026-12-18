@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#0B1F3A"/>
+<rect x="56" y="48" width="70" height="5" fill="#F2C230"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="56" y="91" font-size="22" font-weight="bold" fill="#F2C230">APEX AVIATION / 2027 PLANNING GUIDE</text>
+<text x="56" y="150" font-size="38" font-weight="bold" fill="white">Instrument rating: $14,840</text>
+<text x="56" y="190" font-size="23" fill="#CBD5E1">49 dual flight hours + 28 ground hours</text>
+<text x="56" y="245" font-size="23" fill="white">Aircraft rental</text>
+<text x="1144" y="245" text-anchor="end" font-size="27" font-weight="bold" fill="#F2C230">$9,065</text>
+<rect x="56" y="259" width="1088" height="13" rx="6" fill="#33465E"/>
+<rect x="56" y="259" width="1088.0" height="13" rx="6" fill="#F2C230"/>
+<text x="56" y="323" font-size="23" fill="white">Flight instruction</text>
+<text x="1144" y="323" text-anchor="end" font-size="27" font-weight="bold" fill="#F2C230">$3,675</text>
+<rect x="56" y="337" width="1088" height="13" rx="6" fill="#33465E"/>
+<rect x="56" y="337" width="441.1" height="13" rx="6" fill="#F2C230"/>
+<text x="56" y="401" font-size="23" fill="white">Ground instruction</text>
+<text x="1144" y="401" text-anchor="end" font-size="27" font-weight="bold" fill="#F2C230">$2,100</text>
+<rect x="56" y="415" width="1088" height="13" rx="6" fill="#33465E"/>
+<rect x="56" y="415" width="252.0" height="13" rx="6" fill="#F2C230"/>
+<text x="56" y="595" font-size="19" fill="#CBD5E1">Proposed rates · External expenses, taxes and extra training excluded.</text>
+</g></svg>

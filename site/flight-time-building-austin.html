@@ -9,12 +9,12 @@
   <meta property="og:description" content="Planned independent or paired flight time building for instrument and commercial students in the Austin/Taylor, TX area -- not yet available." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://apexaviationtx.com/flight-time-building-austin" />
-  <meta property="og:image" content="https://apexaviationtx.com/apexwhite.png" />
+  <meta property="og:image" content="https://apexaviationtx.com/images/og-apex-aviation.jpg" />
   <meta property="og:site_name" content="Apex Aviation" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Flight Time Building in Austin, TX | Apex Aviation" />
   <meta name="twitter:description" content="Planned independent or paired flight time building for instrument and commercial students in Austin/Taylor, TX -- not yet available." />
-  <meta name="twitter:image" content="https://apexaviationtx.com/apexwhite.png" />
+  <meta name="twitter:image" content="https://apexaviationtx.com/images/og-apex-aviation.jpg" />
   <link rel="canonical" href="https://apexaviationtx.com/flight-time-building-austin" />
   <script type="application/ld+json">
   {
@@ -104,9 +104,10 @@
         <a href="about">About</a>
         <a href="instructors">Team</a>
         <a href="pricing">Pricing</a>
+        <a href="blog">Resources</a>
         <a href="apex-advantage" class="btn btn--nav-outline">Apex Advantage</a>
         <a href="portal-login.html" class="btn btn--nav-ghost">Login</a>
-        <a href="contact" class="btn btn--nav">Book a Session</a>
+        <a href="apex-advantage-private-instruction#book" class="btn btn--nav">Book a Session</a>
       </nav>
       <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
@@ -122,8 +123,9 @@
       <a href="about">About</a>
       <a href="instructors">Team</a>
       <a href="pricing">Pricing</a>
+      <a href="blog">Resources</a>
       <a href="portal-login.html">Login</a>
-      <a href="contact">Book a Session</a>
+      <a href="apex-advantage-private-instruction#book">Book a Session</a>
     </div>
   </header>
 
@@ -271,7 +273,7 @@
         <a href="/" class="nav__logo">
         <img src="apex-logo-nav.png" alt="Apex Aviation" width="60" height="40" style="display:block;width:auto" />
         </a>
-        <p>Train Beyond the Checkride. Real aircraft training planned for the Austin area — targeting March 2027, subject to approvals.</p>
+        <p>Train Beyond the Checkride. Real aircraft training planned for the Austin area — targeting March 2027, subject to approvals and operational readiness.</p>
         <div class="footer__social">
           <a href="https://www.facebook.com/profile.php?id=61590455400224" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
           <a href="https://www.instagram.com/apexaviationtx" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
@@ -282,26 +284,28 @@
       </div>
       <div class="footer__links">
         <div>
-          <h4>Training</h4>
+          <h3>Training</h3>
           <a href="apex-advantage-private-instruction">Private Instruction</a>
-          <a href="programs#learning">Checkride Prep</a>
+          <a href="programs#available-now">Checkride Prep</a>
           <a href="apex-advantage-private-instruction">Private Instruction Near You</a>
           <a href="programs#recurrent">IPC &amp; Instrument</a>
           <a href="programs#recurrent">Flight Reviews</a>
         </div>
         <div>
-          <h4>Company</h4>
+          <h3>Company</h3>
           <a href="about">About Apex</a>
           <a href="instructors">Our Instructors</a>
           <a href="fleet">Our Aircraft</a>
           <a href="service-areas">Service Areas</a>
+          <a href="flight-training-austin">Austin Flight Training</a>
           <a href="about#founder">Andrew Serrazina</a>
           <a href="/#waitlist">Founding Members</a>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <a href="mailto:info@apexaviationtx.com">info@apexaviationtx.com</a>
-          <a href="contact">Book a Session</a>
+          <a href="tel:+15122737510">(512) 273-7510</a>
+          <a href="apex-advantage-private-instruction#book">Book a Session</a>
           <span style="color:var(--gray-2);font-size:14px">Austin, Texas</span>
         </div>
       </div>
@@ -315,5 +319,11 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="portal-supabase.js"></script>
+  <script src="analytics-events.js"></script>
+  <script>
+    if (window.apexTrack) apexTrack('landing_page_viewed', { landing_page: 'flight_time_building_austin' });
+  </script>
 </body>
 </html>

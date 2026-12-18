@@ -1,0 +1,58 @@
+{
+  "source": "LAB002-R5 owner instruction, 2026-12-14",
+  "base": "5032a6182869664be8ed569b6639d92244a582ca",
+  "owner_release_approval": "2026-12-14",
+  "lab": "o360-four-stroke",
+  "package": "o360-engine/0.1.2",
+  "modes": [
+    "explore",
+    "learn",
+    "check"
+  ],
+  "scope": "Web only. Owner-supplied callouts unchanged. R5 asset hashes identify the prepared artifact. The 0.1.2 terminology amendment awaits instructor verification.",
+  "merge_blocked": true,
+  "assets": [
+    {
+      "file": "o360-engine.html",
+      "sha256": "e5d5730ae6aee1cfdd0136ab72bbe5864f967c5807771ce042163aa15d126f78"
+    },
+    {
+      "file": "o360-app.js",
+      "reconciliation": {
+        "scope": "MOB03C account-scoped guided progress only. Original R5 digest retained below.",
+        "sha256": "07ae0e52de52b82ea2a21cd0266abfc8de9832eb896498bf3a8d3bf4ded1f476"
+      },
+      "sha256": "9560d2a8499c422a2247404508e49d71bc56211e3d15f45873c011f3f7b15a55"
+    },
+    {
+      "file": "o360.css",
+      "sha256": "f4a8736adaa75d8e7d0219509a673652b07d36bf1e85cf5caec5c60c282c6820"
+    },
+    {
+      "file": "lib/o360-cycle.js",
+      "sha256": "758acb20f72a6b7b6ad6ea16c533203303c57b0fa21f4330efab0a311ca1afd6"
+    },
+    {
+      "file": "lib/engine3d.js",
+      "sha256": "65c27568c7fa0883ce07437a7420af1939ad8fbab3c662d7a621d9e2c18201b8"
+    },
+    {
+      "file": "packages/o360-engine/0.1.2/manifest.json",
+      "sha256": "7581dcc7e30e865842ca77972a973233bb88f5ccb558bcfd7db7f094c5162ac7",
+      "version": "0.1.2",
+      "content_sha256": "d9dfd8b954673ae0d6611a917f3cc7d5f9e98316a1b262e70df646c981a198a6"
+    },
+    {
+      "file": "content/o360-four-stroke-lesson.json",
+      "sha256": "a4bcd0fce6aff458223067163fd242ca9671c87e833d8e6254ba1417379f88d3",
+      "version": "0.1.0",
+      "content_sha256": "958457306abf2a2319405f7b2794ec68b8aa43a630b99c2339fff26558b44b53"
+    },
+    {
+      "file": "content/o360-four-stroke-callouts.json",
+      "sha256": "b91647f2c561ef06d946bbd2b2348576bea6e0510bd11bb25deb9ff750d7daf6",
+      "version": "0.2.0",
+      "content_sha256": "5796e0a5c2b1aaa7a5881e306cb374d14a9d7d81ed5e0d32addcc5411fbc3440"
+    }
+  ]
+}

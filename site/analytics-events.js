@@ -73,6 +73,19 @@
     // Taylor flight-training landing page (flight-training-taylor.html) --
     // fired once per successful interest-list-form submission on that page.
     'landing_page_lead_submitted',
+    // Project Takeoff Phase B, B2.1 local flight-training funnel taxonomy.
+    // waitlist_form_started fires once per form on first field interaction
+    // (script.js's wireWaitlistFormStarted()). flight_training_lead_created
+    // is the backend-confirmed counterpart to landing_page_lead_submitted
+    // above -- it only fires once capture-waitlist-lead's CRM write (the
+    // authoritative persistence path, see that function's own header
+    // comment) actually succeeds, not merely once the form was submitted.
+    'waitlist_form_started', 'flight_training_lead_created',
+    'instrument_cost_article_cta_click',
+    'private_cost_article_cta_click',
+    'training_estimator_viewed', 'training_estimator_program_selected',
+    'training_estimator_preset_selected', 'training_estimator_interaction',
+    'training_estimator_copied', 'training_estimator_printed', 'training_estimator_plan_clicked',
     // Abandoned Checkout Recovery Repair (v152) -- the _clicked half of the
     // checkout_recovery_N_sent/_clicked/checkout_recovered funnel (see the
     // header comment above for the full event list and which half of each
@@ -103,7 +116,7 @@
     // apexTrack(), so they exist in the data but not in this JS
     // allowlist. Documented together with these in
     // ANALYTICS_EVENT_DICTIONARY.md.
-    'mock_oral_page_view', 'mock_oral_checkout_started', 'mock_oral_purchase_completed',
+    'mock_oral_page_view', 'mock_oral_booking_started', 'mock_oral_checkout_started', 'mock_oral_purchase_completed',
     'mock_oral_booking_completed', 'mock_oral_intake_completed', 'mock_oral_report_viewed',
     'mock_oral_recheck_clicked', 'mock_oral_recheck_purchased',
     // Instructor-credibility + conversion pass -- the guest booking panel
@@ -130,7 +143,7 @@
     // are kept as-is for historical data continuity, not repurposed.
     'private_instruction_page_viewed', 'private_instruction_availability_viewed',
     'private_instruction_slot_selected', 'private_instruction_booking_started',
-    'private_instruction_booking_purchased', 'private_instruction_cta_click',
+    'private_instruction_booking_purchased', 'private_instruction_cta_click', 'private_instruction_time_requested', 'home_cta_click', 'austin_cta_click',
     // Checkride Binder Builder landing page (site/apex-advantage-
     // checkride-binder.html) -- a feature spotlight for the digital
     // binder bundled into Checkride Prep, not a separate product. Its
@@ -312,7 +325,16 @@
     // opened fires once per visit to the feature; _section_viewed once per
     // workbook section opened; _all_complete once, the first time every
     // one of the 20 master-checklist sections reads 100% complete.
-    'checkride_binder_opened', 'checkride_binder_section_viewed', 'checkride_binder_all_complete'
+    'checkride_binder_opened', 'checkride_binder_section_viewed', 'checkride_binder_all_complete',
+    // Systems Lab (site/systems-lab/lib/track.js, docs/systems-lab-v0.2/
+    // ANALYTICS_EVENT_REGISTER.md). Learning milestones only, each deduped
+    // per page load: never per animation frame, slider move or hover.
+    // _opened and _quiz_completed already fired from the labs but were
+    // never listed, and before v0.2 the lab pages did not load this file,
+    // so window.apexTrack was undefined there and no lab event was sent.
+    'systems_lab_hub_viewed', 'systems_lab_opened', 'systems_lab_mode_entered',
+    'systems_lab_lesson_started', 'systems_lab_lesson_resumed', 'systems_lab_lesson_completed',
+    'systems_lab_quiz_completed', 'systems_lab_scenario_started', 'systems_lab_scenario_completed'
   ];
 
   // Checkride Prep Personalized Pitch A/B test (site/portal-stable.js) --

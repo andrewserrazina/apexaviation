@@ -1,0 +1,26 @@
+name: Systems Lab CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'supabase/migrations/*v186_systems_lab_guided_progress.sql', 'portal/supabase-portal-schema-v186-systems-lab-guided-progress.sql', 'scripts/systems-lab/**', 'docs/systems-lab-v0.2/instructor-approval-record.json', 'site/_redirects', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
+  pull_request:
+    branches: [main]
+    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'supabase/migrations/*v186_systems_lab_guided_progress.sql', 'portal/supabase-portal-schema-v186-systems-lab-guided-progress.sql', 'scripts/systems-lab/**', 'docs/systems-lab-v0.2/instructor-approval-record.json', 'site/_redirects', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
+
+jobs:
+  physics-parity-and-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Browser physics vs the APOS reference fixtures, lesson content, portal wiring. No dependencies to install.
+      - run: node --test "test/systems-lab/*.test.mjs"
+      - name: Verify v186 in isolated Postgres
+        run: |
+          scratch=$(mktemp -d)
+          npm install --prefix "$scratch" --no-audit --no-fund --ignore-scripts @electric-sql/pglite@0.3.16
+          cp test/systems-lab/db/v172.pglite.mjs "$scratch/check.mjs"
+          node "$scratch/check.mjs" "$PWD" "$scratch/results.json" --v186

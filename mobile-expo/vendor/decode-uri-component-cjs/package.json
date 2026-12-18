@@ -1,0 +1,10 @@
+{
+  "name": "decode-uri-component-cjs",
+  "version": "0.5.1",
+  "description": "CommonJS-format repackaging of decode-uri-component@0.5.1's decoder, for query-string@7.1.3's CJS require() chain. See index.js header for provenance.",
+  "license": "MIT",
+  "main": "index.js",
+  "engines": {
+    "node": ">=14.16"
+  }
+}

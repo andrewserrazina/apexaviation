@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Flight Training Pricing | Apex Aviation — Austin, TX</title>
-  <meta name="description" content="Apex Advantage Private Instruction: $55/hour, 1-on-1, live now. Austin aircraft rates will be announced when finalized, targeting a March 2027 launch." />
+  <meta name="description" content="Apex Advantage Private Instruction: $55/hour, 1-on-1, live now. Proposed Austin aircraft rates: $185/hour aircraft (wet) + $75/hour instruction, $260/hour combined -- not finalized, targeting a conditional March 2027 launch." />
   <meta property="og:title" content="Pricing | Apex Aviation Austin" />
-  <meta property="og:description" content="Apex Advantage Private Instruction is live now — $55/hour, 1-on-1. Austin aircraft rates will be announced when finalized, targeting March 2027." />
+  <meta property="og:description" content="Apex Advantage Private Instruction is live now — $55/hour, 1-on-1. Proposed Austin rates: $185/hour aircraft + $75/hour instruction ($260/hour combined), not finalized, targeting a conditional March 2027 launch." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://apexaviationtx.com/pricing" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=1200&q=85" />
   <meta property="og:site_name" content="Apex Aviation" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pricing | Apex Aviation Austin" />
-  <meta name="twitter:description" content="Apex Advantage Private Instruction is live now, $55/hour. Austin aircraft rates TBA — founding members get priority access and locked-in rates." />
+  <meta name="twitter:description" content="Apex Advantage Private Instruction is live now, $55/hour. Proposed Austin rates: $185/hour aircraft + $75/hour instruction ($260/hour combined), not finalized — founding members are planned to get priority access and rate protection once training opens." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=1200&q=85" />
   <link rel="canonical" href="https://apexaviationtx.com/pricing" />
   <script type="application/ld+json">
@@ -59,9 +59,9 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "How do I book a virtual session?", "acceptedAnswer": { "@type": "Answer", "text": "Pick Mock Oral or Private Instruction and use the live calendar on its page to choose an open time with Andrew -- checkout confirms your spot immediately, no email back-and-forth required. Have a question first, or need something that doesn't fit a listed slot? Email info@apexaviationtx.com and Andrew will work it out with you directly." } },
-      { "@type": "Question", "name": "What happens after I join the waitlist?", "acceptedAnswer": { "@type": "Answer", "text": "Once you join, you'll hear from Andrew before Austin training opens with full rate information, your place in the scheduling priority queue, and details on any pre-launch events. Founding Member rates are locked in for your first year of training -- no surprises when pricing is updated after launch." } },
+      { "@type": "Question", "name": "What happens after I join the waitlist?", "acceptedAnswer": { "@type": "Answer", "text": "Once you join, you'll hear from Andrew as Austin training firms up. Current proposed rates are $185/hour aircraft (wet) + $75/hour instruction, $260/hour combined -- not yet finalized. You'll also get your place in the scheduling priority queue and details on any pre-launch events. Founding Member rates are locked in for your first year of training -- no surprises when final pricing is confirmed." } },
       { "@type": "Question", "name": "Can I do virtual prep now and aircraft training later?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely -- and it's the ideal setup. Use Private Instruction or checkride prep now to sharpen your knowledge and oral exam skills. When our planned Austin aircraft training begins, targeting March 2027, you'll walk in with strong systems knowledge and your oral exam prep done, and your flight time can focus entirely on the maneuvers and scenarios that matter." } },
-      { "@type": "Question", "name": "Why isn't there a flight simulator?", "acceptedAnswer": { "@type": "Answer", "text": "We're launching lean: one dedicated aircraft, no AATD. Our expected aircraft is a Piper PA-28, currently under lease negotiation. One real aircraft keeps every hour focused on the controls and the sky instead of a simulator bay. We may add one later as the program grows." } }
+      { "@type": "Question", "name": "Why isn't there a flight simulator?", "acceptedAnswer": { "@type": "Answer", "text": "We're launching lean: one dedicated aircraft, no AATD. Our expected aircraft is a Piper PA-28, with lease terms negotiated in principle, pending final execution. One real aircraft keeps every hour focused on the controls and the sky instead of a simulator bay. We may add one later as the program grows." } }
     ]
   }
   </script>
@@ -120,6 +120,8 @@
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window,document,'clarity','script','x95g0qe0g6');
   </script>
+  <link rel="stylesheet" href="training-estimator.css">
+  <script type="module" src="training-estimator.js"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -140,6 +142,7 @@
             <a href="private-pilot-training">Private Pilot</a>
             <a href="instrument-rating-training">Instrument Rating</a>
             <a href="commercial-pilot-training">Commercial Pilot</a>
+            <a href="/flight-training-cost-calculator">Cost Calculator</a>
             <a href="apex-advantage">Apex Advantage</a>
             <a href="apex-advantage-private-instruction">Private Instruction</a>
           </div>
@@ -148,9 +151,10 @@
         <a href="about">About</a>
         <a href="instructors">Team</a>
         <a href="pricing" class="active">Pricing</a>
+        <a href="blog">Resources</a>
         <a href="apex-advantage" class="btn btn--nav-outline">Apex Advantage</a>
         <a href="portal-login.html" class="btn btn--nav-ghost">Login</a>
-        <a href="contact" class="btn btn--nav">Book a Session</a>
+        <a href="apex-advantage-private-instruction#book" class="btn btn--nav">Book a Session</a>
       </nav>
       <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
@@ -161,13 +165,15 @@
       <a href="private-pilot-training">Private Pilot Training</a>
       <a href="instrument-rating-training">Instrument Rating</a>
       <a href="commercial-pilot-training">Commercial Pilot</a>
+      <a href="/flight-training-cost-calculator">Cost Calculator</a>
       <a href="apex-advantage">Apex Advantage</a>
       <a href="fleet">Our Aircraft</a>
       <a href="about">About</a>
       <a href="instructors">Team</a>
       <a href="pricing">Pricing</a>
+      <a href="blog">Resources</a>
       <a href="portal-login.html">Login</a>
-      <a href="contact">Book a Session</a>
+      <a href="apex-advantage-private-instruction#book">Book a Session</a>
     </div>
   </header>
 
@@ -179,7 +185,7 @@
     <div class="container page-hero__inner">
       <div class="section__eyebrow">Transparent Pricing</div>
       <h1 class="page-hero__title">Simple rates.<br /><span>No surprises.</span></h1>
-      <p class="page-hero__sub">Private Instruction is $55/hour, live now. Austin aircraft rates will be announced before launch — founding members lock in launch-day pricing.</p>
+      <p class="page-hero__sub">Private Instruction is $55/hour, live now. Austin aircraft rates will be announced before launch — our plan is for founding members to lock in launch-day pricing for their first year, once training actually opens.</p>
     </div>
   </section>
 
@@ -199,7 +205,7 @@
           <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Private Instruction</div>
           <h3 style="font-size:22px;font-weight:800;margin-bottom:12px">Apex Advantage Private Instruction</h3>
           <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:16px;margin-bottom:20px">
-            <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px">Certificate Levels</div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.62);margin-bottom:10px">Certificate Levels</div>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text)">
               <div><strong>Private</strong>, <strong>Instrument</strong>, and <strong>Commercial</strong></div>
             </div>
@@ -213,7 +219,7 @@
           <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Checkride Prep</div>
           <h3 style="font-size:22px;font-weight:800;margin-bottom:12px">Checkride Prep System</h3>
           <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:16px;margin-bottom:20px">
-            <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px">Access Format</div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.62);margin-bottom:10px">Access Format</div>
             <div style="font-size:14px;color:var(--text);line-height:1.6">Self-paced, inside your Apex Advantage member portal. Unlocks instantly after checkout — no waiting on emails or scheduling.</div>
           </div>
           <p style="font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:24px">300+ DPE-style oral questions with model answers, AI DPE Practice (a simulated oral exam you can run anytime), realistic scenarios, and readiness tracking. Private Pilot, one-time unlock.</p>
@@ -225,7 +231,7 @@
           <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Mock Oral</div>
           <h3 style="font-size:22px;font-weight:800;margin-bottom:12px">Private Pilot Mock Oral</h3>
           <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:16px;margin-bottom:20px">
-            <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px">Session Format</div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.62);margin-bottom:10px">Session Format</div>
             <div style="font-size:14px;color:var(--text);line-height:1.6">120 min, 1-on-1 with Andrew. Add a post-checkride recheck session for $50 more.</div>
           </div>
           <p style="font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:24px">A full-length, DPE-realistic mock oral exam before your checkride — Private Pilot only, for now.</p>
@@ -243,17 +249,24 @@
     <div class="container">
       <div class="section__header">
         <div class="section__eyebrow">Austin · Targeting March 2027</div>
-        <h2 class="section__title">Aircraft rates announced<br/><em class="accent">before we open.</em></h2>
-        <p class="section__desc">Our expected aircraft is a Piper PA-28, currently under lease negotiation, and rates haven't been finalized yet. Join the waitlist to get rate information as soon as it's set, before public enrollment opens.</p>
+        <h2 class="section__title">Proposed aircraft rates,<br/><em class="accent">pending final confirmation.</em></h2>
+        <p class="section__desc">Our expected aircraft is a Piper PA-28, with lease terms negotiated in principle, pending final execution and airport authorization. The rates below are planning estimates, not a locked-in price list — they'll be confirmed once the lease is executed and airport arrangements are final. Join the waitlist to get the confirmed numbers as soon as they're set, before public enrollment opens.</p>
       </div>
 
+      <!-- Project Takeoff Phase B, B3.3: these figures (and the $260/hr
+           combined total) must match flight-training-austin.html,
+           flight-training-hutto.html, and flight-training-taylor.html
+           exactly -- all four independently state the same proposed
+           rates (no shared config file exists on this hand-authored
+           static site to enforce it automatically; update all four
+           together if these numbers ever change). -->
       <div class="pricing-austin-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-bottom:48px">
 
         <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:32px;text-align:center">
           <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Aircraft &amp; Instruction</div>
-          <div style="font-size:24px;font-weight:800;color:var(--white);margin-bottom:4px">Announced Soon</div>
-          <div style="font-size:13px;color:var(--gray-2)">Hourly aircraft + instruction rate</div>
-          <p style="font-size:14px;color:var(--gray-2);line-height:1.6;margin-top:16px">Real aircraft time with a dedicated instructor, from your first lesson to your checkride.</p>
+          <div style="font-size:24px;font-weight:800;color:var(--white);margin-bottom:4px">$185/hr + $75/hr</div>
+          <div style="font-size:13px;color:var(--gray-2)">Aircraft (fuel included) + instruction — $260/hr combined</div>
+          <p style="font-size:14px;color:var(--gray-2);line-height:1.6;margin-top:16px">Proposed rates for planning purposes, not finalized — real aircraft time with a dedicated instructor, from your first lesson to your checkride.</p>
         </div>
 
         <div style="background:rgba(244,180,0,0.1);border:1px solid rgba(244,180,0,0.3);border-radius:var(--radius-lg);padding:32px;text-align:center">
@@ -275,18 +288,24 @@
       <div style="background:rgba(244,180,0,0.08);border:1px solid rgba(244,180,0,0.2);border-radius:var(--radius-lg);padding:40px;display:flex;gap:48px;align-items:center;flex-wrap:wrap">
         <div style="flex:1;min-width:280px">
           <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Founding Member Benefit</div>
-          <h3 style="font-size:22px;font-weight:800;color:var(--white);margin-bottom:12px">Lock in launch-day rates for your first year.</h3>
-          <p style="font-size:15px;color:var(--gray-2);line-height:1.7">Founding Members who join the waitlist now will receive priority scheduling when Austin training opens, and their first year of training is billed at launch-day rates — even if pricing increases after the initial rollout.</p>
+          <h3 style="font-size:22px;font-weight:800;color:var(--white);margin-bottom:12px">Plan to lock in launch-day rates for your first year.</h3>
+          <p style="font-size:15px;color:var(--gray-2);line-height:1.7">Our intention for Founding Members who join the waitlist now is priority scheduling, subject to availability, once Austin training actually opens, and a first year billed at launch-day rates even if pricing increases after the initial rollout — contingent on Apex's Austin program launching as planned. This is a stated intention, not a binding contractual guarantee, until the aircraft, airport, and insurance pieces are all confirmed.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0">
           <a href="/#waitlist" class="btn btn--primary">Join the Waitlist</a>
-          <p style="font-size:12px;color:var(--gray-2);text-align:center;margin:0">Limited founding member slots available</p>
+          <p style="font-size:12px;color:var(--gray-2);text-align:center;margin:0">Training capacity will be limited by our one planned aircraft, not a fixed slot count we can promise today</p>
         </div>
       </div>
 
       <p style="font-size:14px;color:var(--gray-2);text-align:center;margin-top:24px">Training near Hutto or Taylor? See the <a href="flight-training-taylor" style="color:var(--gold)">proposed rates for our Taylor Municipal Airport (T74) location</a>.</p>
     </div>
   </section>
+
+  <div class="container"><section id="training-cost" data-course="private" aria-labelledby="estimate-heading">
+          <h2 id="estimate-heading">Flight training costs</h2>
+          <p>Proposed wet aircraft rental is $185/hr plus $75/hr for instruction. Enable JavaScript to customize your estimate.</p>
+        </section>
+        <p class="tc-link"><a href="/flight-training-cost-calculator">Open the full flight training cost calculator →</a></p></div>
 
   <!-- FAQ -->
   <section class="faq-section">
@@ -322,7 +341,7 @@
             Why isn't there a flight simulator?
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="#F4B400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="faq-item__answer" id="faq-answer-4"><p>We're launching lean: one dedicated aircraft, no AATD. Our expected aircraft is a Piper PA-28, currently under lease negotiation. One real aircraft keeps every hour focused on the controls and the sky instead of a simulator bay. We may add one later as the program grows.</p></div>
+          <div class="faq-item__answer" id="faq-answer-4"><p>We're launching lean: one dedicated aircraft, no AATD. Our expected aircraft is a Piper PA-28, with lease terms negotiated in principle, pending final execution. One real aircraft keeps every hour focused on the controls and the sky instead of a simulator bay. We may add one later as the program grows.</p></div>
         </div>
       </div>
     </div>
@@ -350,7 +369,7 @@
         <a href="/" class="nav__logo">
         <img src="apex-logo-nav.png" alt="Apex Aviation" width="60" height="40" style="display:block;width:auto" />
         </a>
-        <p>Train Beyond the Checkride. Real aircraft training planned for the Austin area — targeting March 2027, subject to approvals.</p>
+        <p>Train Beyond the Checkride. Real aircraft training planned for the Austin area — targeting March 2027, subject to approvals and operational readiness.</p>
         <div class="footer__social">
           <a href="https://www.facebook.com/profile.php?id=61590455400224" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
           <a href="https://www.instagram.com/apexaviationtx" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
@@ -361,25 +380,27 @@
       </div>
       <div class="footer__links">
         <div>
-          <h4>Training</h4>
+          <h3>Training</h3>
           <a href="apex-advantage-private-instruction">Private Instruction</a>
-          <a href="programs#learning">Checkride Prep</a>
+          <a href="programs#available-now">Checkride Prep</a>
           <a href="programs#recurrent">IPC &amp; Instrument</a>
           <a href="programs#recurrent">Flight Reviews</a>
         </div>
         <div>
-          <h4>Company</h4>
+          <h3>Company</h3>
           <a href="about">About Apex</a>
           <a href="instructors">Our Instructors</a>
           <a href="fleet">Our Aircraft</a>
           <a href="service-areas">Service Areas</a>
+          <a href="flight-training-austin">Austin Flight Training</a>
           <a href="about#founder">Andrew Serrazina</a>
           <a href="/#waitlist">Founding Members</a>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <a href="mailto:info@apexaviationtx.com">info@apexaviationtx.com</a>
-          <a href="contact">Book a Session</a>
+          <a href="tel:+15122737510">(512) 273-7510</a>
+          <a href="apex-advantage-private-instruction#book">Book a Session</a>
           <span style="color:var(--gray-2);font-size:14px">Austin, Texas</span>
         </div>
       </div>

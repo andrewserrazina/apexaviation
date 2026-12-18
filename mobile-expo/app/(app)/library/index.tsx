@@ -89,6 +89,15 @@ function PackCard({ pack }: { pack: MobileStudyPackSummary }) {
   )
 }
 
+function SystemsLabCard() {
+  return (
+    <Card accent="gold">
+      <SectionHeader title="Systems Lab" subtitle="Explore a PA-28 in 3D and see how its instruments respond to a blockage." />
+      <Button label="Open Systems Lab" onPress={() => router.push('/(app)/library/systems-lab')} />
+    </Card>
+  )
+}
+
 export default function LibraryTabScreen() {
   const bootstrap = useBootstrapContext()
   // Sprint 1C Phase 2: Library is browsable without checkride_prep, so
@@ -106,7 +115,8 @@ export default function LibraryTabScreen() {
 
   if (error) {
     return (
-      <Screen scroll={false}>
+      <Screen>
+        <SystemsLabCard />
         <ErrorState message={error.userMessage} onRetry={refresh} />
       </Screen>
     )
@@ -117,6 +127,8 @@ export default function LibraryTabScreen() {
   return (
     <Screen refreshing={refreshing} onRefresh={refresh}>
       <SectionHeader title="Library" subtitle="Study Packs for focused, self-paced review" />
+
+      <SystemsLabCard />
 
       {/* Phase 3 (Ground School mobile): entry point card, mirroring
           Review Queue's own card-on-a-related-tab pattern rather than a

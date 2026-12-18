@@ -10,10 +10,7 @@
      treatment arm, 50/50. See openUnlockModal() further down for where
      this is applied, and CHECKRIDE_PREP_PITCH_EXPERIMENT_REPORT.md for
      the full design. Declared here, at the very top of the file, rather
-     than alongside openUnlockModal(), because the ?unlocked=1 purchase-
-     tracking IIFE immediately below needs it and can run (synchronously,
-     in the no-session_id fallback path) before the rest of the file's
-     top-level `var` assignments have executed. */
+     than alongside openUnlockModal(), for purchase attribution. */
   var CHECKRIDE_PREP_PITCH_EXPERIMENT = 'checkride_prep_personalized_pitch_v1';
 
   // Deterministic 50/50 bucketing -- a pure function of (experiment key,
@@ -69,139 +66,6 @@
       return Promise.resolve(null);
     }
   }
-
-  /* ── Meta Pixel Purchase event — Checkride Prep Pack unlock ─────
-     Fires when an already-registered member completes the dashboard
-     "Unlock Now" checkout (create-checkout-session's success_url for
-     purpose 'unlock-checkride-prep' redirects here as ?unlocked=1).
-     session_id comes from that same success_url; the localStorage guard
-     keyed on it stops a page refresh from double-counting the same sale.
-     Independent of the auth guard below since it only needs the URL, not
-     the signed-in member.
-
-     amount_cents (also on that URL) is the price *quoted* when checkout
-     started -- since Stripe Promotion Codes were added, that's no longer
-     guaranteed to be what was actually charged, so it's only used as a
-     last-resort fallback if the real amount can't be fetched. The real,
-     post-discount amount lives in portal_access_purchases (written by
-     stripe-webhook from session.amount_total), fetched here via
-     get_checkout_session_amount() -- a public RPC (see
-     supabase-portal-schema-v55.sql) rather than a direct table select,
-     since this IIFE intentionally doesn't wait for a signed-in session. */
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('unlocked') !== '1') return;
-    var sessionId = params.get('session_id');
-    var quotedAmountCents = parseInt(params.get('amount_cents'), 10);
-
-    function fireTracking(amountCents) {
-      var value = isNaN(amountCents) ? 29 : amountCents / 100;
-      var dedupeKey = sessionId ? 'apex_fbq_purchase_' + sessionId : null;
-      if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-        fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Checkride Prep Pack' });
-        if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-      }
-      // purchase_completed funnel event -- same dedupe guard as the fbq
-      // call above (a page refresh on ?unlocked=1 must not double-log).
-      var funnelDedupeKey = sessionId ? 'apex_funnel_purchase_' + sessionId : null;
-      if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-        // Dedupe is claimed synchronously, before the best-effort, async
-        // Checkride Prep Personalized Pitch A/B test lookup below -- a
-        // slow or failed lookup must never risk a double-fire.
-        if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-        resolveCheckridePrepPitchExperimentTag().then(function (expTag) {
-          apexTrack('purchase_completed', Object.assign({ product: 'checkride_prep', price: value, session_id: sessionId || undefined }, expTag || {}));
-        });
-      }
-    }
-
-    if (sessionId) {
-      apexSupabase.rpc('get_checkout_session_amount', { p_stripe_session_id: sessionId }).then(function (res) {
-        fireTracking(res && !res.error && typeof res.data === 'number' ? res.data : quotedAmountCents);
-      }).catch(function () { fireTracking(quotedAmountCents); });
-    } else {
-      fireTracking(quotedAmountCents);
-    }
-  })();
-
-  /* ── Meta Pixel Purchase event — Apex Advantage Membership ───────
-     Same dedupe-by-session_id pattern as the Checkride Prep block
-     above, for the separate ?membership=1 success_url (join-membership
-     purpose, create-checkout-session). */
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('membership') !== '1') return;
-    var sessionId = params.get('session_id');
-    var tier = params.get('tier') || 'monthly';
-    var amountCents = parseInt(params.get('amount_cents'), 10);
-    var dedupeKey = sessionId ? 'apex_fbq_membership_' + sessionId : null;
-    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-      fbq('track', 'Purchase', {
-        value: isNaN(amountCents) ? 19 : amountCents / 100,
-        currency: 'USD',
-        content_name: 'Apex Advantage Membership (' + tier + ')',
-      });
-      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-    }
-    var funnelDedupeKey = sessionId ? 'apex_funnel_membership_' + sessionId : null;
-    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'membership', tier: tier, price: isNaN(amountCents) ? 19 : amountCents / 100, session_id: sessionId || undefined });
-      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-    }
-  })();
-
-  /* ── Meta Pixel Purchase event — Private Pilot Ground School pack ─
-     Same dedupe-by-session_id pattern as the blocks above, for the
-     separate ?groundschoolpack=1 success_url (unlock-ground-school-pack
-     purpose, create-checkout-session). Flat $400 with no discount path
-     (no allow_promotion_codes on this product), so unlike Checkride
-     Prep's tracking the quoted amount_cents on the URL is always the
-     real charged amount -- no need for get_checkout_session_amount()'s
-     lookup, which only covers portal_access_purchases (Checkride Prep)
-     anyway and would never resolve this product's session id. */
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('groundschoolpack') !== '1') return;
-    var sessionId = params.get('session_id');
-    var amountCents = parseInt(params.get('amount_cents'), 10);
-    var value = isNaN(amountCents) ? 400 : amountCents / 100;
-    var dedupeKey = sessionId ? 'apex_fbq_groundschoolpack_' + sessionId : null;
-    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Private Pilot Ground School — Full Course' });
-      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-    }
-    var funnelDedupeKey = sessionId ? 'apex_funnel_groundschoolpack_' + sessionId : null;
-    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'ground_school_pack', price: value, session_id: sessionId || undefined });
-      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-    }
-  })();
-
-  /* ── Meta Pixel Purchase event — Study Packs ──────────────────────
-     Same dedupe-by-session_id pattern as the blocks above, for the
-     ?studypackunlocked=1&pack=<id> success_url (unlock-study-pack
-     purpose, create-checkout-session). pack id rides along so the
-     funnel-coherence purchase_completed event can be attributed to the
-     specific pack even once more than one exists. */
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('studypackunlocked') !== '1') return;
-    var sessionId = params.get('session_id');
-    var packId = params.get('pack') || 'unknown_pack';
-    var amountCents = parseInt(params.get('amount_cents'), 10);
-    var value = isNaN(amountCents) ? 19 : amountCents / 100;
-    var dedupeKey = sessionId ? 'apex_fbq_studypack_' + sessionId : null;
-    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Apex Advantage Study Pack: ' + packId });
-      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-    }
-    var funnelDedupeKey = sessionId ? 'apex_funnel_studypack_' + sessionId : null;
-    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'study_pack', pack_id: packId, price: value, session_id: sessionId || undefined });
-      apexTrack('study_pack_purchase_completed', { pack_id: packId, price: value, session_id: sessionId || undefined });
-      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-    }
-  })();
 
   /* ── Checkout cancelled — Checkride Prep ───────────────────────
      Revenue Funnel + Attribution Integrity sprint (Section 4). Stripe's
@@ -958,16 +822,6 @@
     unlockModalCta.disabled = true;
     unlockModalCta.textContent = 'Redirecting to secure checkout…';
 
-    // Revenue Funnel + Attribution Integrity sprint (Section 4) -- this
-    // click is the real gap between "saw the pitch" and "purchase
-    // completed": every other purchase flow in this file
-    // (mock_oral_checkout_started, study_pack_checkout_started) fires a
-    // checkout_started event the instant its own equivalent button is
-    // clicked; this one, the highest-revenue product, fired nothing at
-    // all until Stripe redirected back successfully. Reuses the existing
-    // generic checkout_started name (already in EVENT_ALLOWLIST, already
-    // read by get_channel_performance()/get_marketing_executive_funnel())
-    // rather than a new product-specific name.
     // Checkride Prep Personalized Pitch A/B test -- tags this click with
     // the same experiment/variant the member's currently-open modal is
     // actually showing (activeUnlockModalVariant, set by openUnlockModal()
@@ -976,7 +830,6 @@
     // nothing extra, same as every event below.
     var expTag = activeUnlockModalVariant ? { experiment: CHECKRIDE_PREP_PITCH_EXPERIMENT, variant: activeUnlockModalVariant } : {};
 
-    if (window.apexTrack) apexTrack('checkout_started', Object.assign({ product: 'checkride_prep', checkout_step: 'unlock_modal', profile_id: member ? member.id : null }, expTag));
 
     apexSupabase.functions.invoke('create-checkout-session', {
       body: { purpose: 'unlock-checkride-prep', origin: window.location.origin, utm: window.apexGetUtm ? apexGetUtm() : undefined },
@@ -991,6 +844,7 @@
           if (window.apexTrack) apexTrack('checkout_session_create_failed', Object.assign({ product: 'checkride_prep', profile_id: member ? member.id : null, reason: msg }, expTag));
         });
       }
+      if (window.apexTrack) apexTrack('checkout_started', Object.assign({ product: 'checkride_prep', checkout_step: 'unlock_modal', profile_id: member ? member.id : null }, expTag));
       if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: 'Checkride Prep Pack' });
       window.location.href = res.data.url;
     }).catch(function () {
@@ -1101,7 +955,6 @@
     errorEl.textContent = ''; errorEl.classList.remove('show');
     slotsEl.querySelectorAll('.mo-slot').forEach(function (b) { b.disabled = true; });
     var product = moProducts.find(function (p) { return p.id === productId; });
-    if (window.apexTrack) apexTrack('mock_oral_checkout_started', { product: productId, price: product ? product.price_cents / 100 : undefined, certificate_type: 'private_pilot' });
     apexSupabase.functions.invoke('create-checkout-session', {
       body: { purpose: 'book-mock-oral-v2', productId: productId, availabilityId: slotId, origin: window.location.origin, utm: window.apexGetUtm ? apexGetUtm() : undefined },
       headers: { Authorization: 'Bearer ' + accessToken }
@@ -1113,6 +966,7 @@
           selectMockOralProduct(productId);
         });
       }
+      if (window.apexTrack) apexTrack('mock_oral_checkout_started', { product: productId, price: product ? product.price_cents / 100 : undefined, certificate_type: 'private_pilot' });
       if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: product ? product.name : 'Mock Oral', value: product ? product.price_cents / 100 : undefined, currency: 'USD' });
       window.location.href = res.data.url;
     }).catch(function () {
@@ -2360,8 +2214,192 @@
     if (dedupeKey) localStorage.setItem(dedupeKey, '1');
   }
 
+  // A redirect can be replayed or precede Stripe's webhook. Match a paid
+  // record to the signed-in member, product and session before tracking.
+  function onPaidReturn(flag, product, track) {
+    var pendingKey = 'apex_pending_' + product;
+    function verify(sessionId, pending) {
+      if (!sessionId) return;
+      authReady.then(async function () {
+        var uid = member.id;
+        for (var attempt = 0; attempt < 4; attempt++) {
+          if (attempt) await new Promise(function (resolve) { setTimeout(resolve, 2000); });
+          var query = product === 'ground_school_class'
+            ? apexSupabase.from('ground_registrations').select('amount_cents').eq('profile_id', uid).eq('payment_status', 'paid')
+            : apexSupabase.from('invoices').select('amount_cents').eq('student_id', uid).eq('product', product).eq('status', 'paid');
+          var result = await query.eq('stripe_session_id', sessionId).maybeSingle();
+          if (!member || member.id !== uid || result.error) return;
+          if (!result.data) continue;
+          var cents = result.data.amount_cents;
+          if (!Number.isSafeInteger(cents) || cents < 0) return;
+          // Older guest returns used the generic session keys.
+          if (pending && localStorage.getItem('apex_funnel_purchase_' + sessionId)) return;
+          track(sessionId, cents, !!pending);
+          if (pending && localStorage.getItem(pendingKey) === pending) localStorage.removeItem(pendingKey);
+          return;
+        }
+      }).catch(function () { /* Never fall back to a URL amount. */ });
+    }
+    if (urlParams.get(flag) === '1') verify(urlParams.get('session_id'));
+    try {
+      var pending = localStorage.getItem(pendingKey);
+      if (!pending) return;
+      var receipt = JSON.parse(pending);
+      if (Date.now() - receipt.time < 86400000) verify(receipt.session, pending);
+      else localStorage.removeItem(pendingKey);
+    } catch (e) { /* Storage may be disabled. */ }
+  }
+
+  onPaidReturn('unlocked', 'checkride_prep', function (sessionId, amountCents) {
+    var value = amountCents / 100;
+    var dedupeKey = sessionId ? 'apex_fbq_purchase_' + sessionId : null;
+    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Checkride Prep Pack' });
+      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
+    }
+    // purchase_completed funnel event -- same dedupe guard as the fbq
+    // call above (a page refresh on ?unlocked=1 must not double-log).
+    var funnelDedupeKey = sessionId ? 'apex_funnel_purchase_' + sessionId : null;
+    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
+      // Dedupe is claimed synchronously, before the best-effort, async
+      // Checkride Prep Personalized Pitch A/B test lookup below -- a
+      // slow or failed lookup must never risk a double-fire.
+      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
+      resolveCheckridePrepPitchExperimentTag().then(function (expTag) {
+        apexTrack('purchase_completed', Object.assign({ product: 'checkride_prep', price: value, session_id: sessionId || undefined }, expTag || {}));
+      });
+    }
+    fireGa4Purchase(sessionId, 'apex_ga4_purchase_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Checkride Prep Unlock', price: value, quantity: 1 }]
+    });
+  });
+  onPaidReturn('membership', 'membership', function (sessionId, amountCents) {
+    var tier = urlParams.get('tier') || 'monthly';
+    var dedupeKey = sessionId ? 'apex_fbq_membership_' + sessionId : null;
+    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
+      fbq('track', 'Purchase', {
+        value: amountCents / 100,
+        currency: 'USD',
+        content_name: 'Apex Advantage Membership (' + tier + ')',
+      });
+      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
+    }
+    var funnelDedupeKey = sessionId ? 'apex_funnel_membership_' + sessionId : null;
+    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'membership', tier: tier, price: amountCents / 100, session_id: sessionId || undefined });
+      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('groundschoolpack', 'ground_school_pack', function (sessionId, amountCents) {
+    var value = amountCents / 100;
+    var dedupeKey = sessionId ? 'apex_fbq_groundschoolpack_' + sessionId : null;
+    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Private Pilot Ground School — Full Course' });
+      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
+    }
+    var funnelDedupeKey = sessionId ? 'apex_funnel_groundschoolpack_' + sessionId : null;
+    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'ground_school_pack', price: value, session_id: sessionId || undefined });
+      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
+    }
+    fireGa4Purchase(sessionId, 'apex_ga4_purchase_gsp_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Private Pilot Ground School — Full Course', price: value, quantity: 1 }]
+    });
+  });
+  onPaidReturn('studypackunlocked', 'study_pack', function (sessionId, amountCents) {
+    var packId = urlParams.get('pack') || 'unknown_pack';
+    var value = amountCents / 100;
+    var dedupeKey = sessionId ? 'apex_fbq_studypack_' + sessionId : null;
+    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Apex Advantage Study Pack: ' + packId });
+      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
+    }
+    var funnelDedupeKey = sessionId ? 'apex_funnel_studypack_' + sessionId : null;
+    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'study_pack', pack_id: packId, price: value, session_id: sessionId || undefined });
+      apexTrack('study_pack_purchase_completed', { pack_id: packId, price: value, session_id: sessionId || undefined });
+      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('registered', 'ground_school_class', function (gsSessionId, cents, pending) {
+    var value = cents / 100;
+    if (!pending) toast('You\'re registered for ground school!');
+    fireGa4Purchase(gsSessionId, 'apex_ga4_purchase_gs_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Ground School Session', price: value, quantity: 1 }]
+    });
+    var gsDedupeKey = gsSessionId ? 'apex_fbq_purchase_gs_' + gsSessionId : null;
+    if (window.fbq && (!gsDedupeKey || !localStorage.getItem(gsDedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Ground School Session' });
+      if (gsDedupeKey) localStorage.setItem(gsDedupeKey, '1');
+    }
+    var gsFunnelDedupeKey = gsSessionId ? 'apex_funnel_purchase_gs_' + gsSessionId : null;
+    if (window.apexTrack && (!gsFunnelDedupeKey || !localStorage.getItem(gsFunnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'ground_school_class', price: value, session_id: gsSessionId || undefined });
+      apexTrack('ground_school_class_purchased', { price: value });
+      if (gsFunnelDedupeKey) localStorage.setItem(gsFunnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('mockoral', 'mock_oral', function (moSessionId, cents, pending) {
+    var value = cents / 100;
+    if (!pending) toast('Payment received! Andrew will email you to schedule your Mock Oral.');
+    fireGa4Purchase(moSessionId, 'apex_ga4_purchase_mo_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: '60-Minute Mock Oral', price: value, quantity: 1 }]
+    });
+    var moFbqDedupeKey = moSessionId ? 'apex_fbq_purchase_mo_' + moSessionId : null;
+    if (window.fbq && (!moFbqDedupeKey || !localStorage.getItem(moFbqDedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: '60-Minute Mock Oral' });
+      if (moFbqDedupeKey) localStorage.setItem(moFbqDedupeKey, '1');
+    }
+    var moFunnelDedupeKey = moSessionId ? 'apex_funnel_purchase_mo_' + moSessionId : null;
+    if (window.apexTrack && (!moFunnelDedupeKey || !localStorage.getItem(moFunnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'mock_oral', price: value, session_id: moSessionId || undefined });
+      if (moFunnelDedupeKey) localStorage.setItem(moFunnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('mockoralv2', 'mock_oral_v2', function (mo2SessionId, cents, pending) {
+    var value = cents / 100;
+    if (!pending) toast('Payment received! Your Mock Oral is booked.');
+    fireGa4Purchase(mo2SessionId, 'apex_ga4_purchase_mo2_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Private Pilot Mock Oral', price: value, quantity: 1 }]
+    });
+    var mo2FbqDedupeKey = mo2SessionId ? 'apex_fbq_purchase_mo2_' + mo2SessionId : null;
+    if (window.fbq && (!mo2FbqDedupeKey || !localStorage.getItem(mo2FbqDedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Private Pilot Mock Oral' });
+      if (mo2FbqDedupeKey) localStorage.setItem(mo2FbqDedupeKey, '1');
+    }
+    var mo2FunnelDedupeKey = mo2SessionId ? 'apex_funnel_purchase_mo2_' + mo2SessionId : null;
+    if (window.apexTrack && (!mo2FunnelDedupeKey || !localStorage.getItem(mo2FunnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'mock_oral_v2', checkout_step: pending ? 'instant_access' : 'portal', price: value, session_id: mo2SessionId || undefined });
+      apexTrack('mock_oral_purchase_completed', { price: value, session_id: mo2SessionId || undefined });
+      apexTrack('mock_oral_booking_completed', { certificate_type: 'private_pilot' });
+      if (mo2FunnelDedupeKey) localStorage.setItem(mo2FunnelDedupeKey, '1');
+    }
+  });
+  onPaidReturn('privateinstruction', 'private_instruction', function (piSessionId, cents, pending) {
+    var value = cents / 100;
+    if (!pending) toast('Payment received! Your Private Instruction session is booked.');
+    fireGa4Purchase(piSessionId, 'apex_ga4_purchase_pi_', {
+      currency: 'USD', value: value,
+      items: [{ item_name: 'Apex Advantage Private Instruction', price: value, quantity: 1 }]
+    });
+    var piFbqDedupeKey = piSessionId ? 'apex_fbq_purchase_pi_' + piSessionId : null;
+    if (window.fbq && (!piFbqDedupeKey || !localStorage.getItem(piFbqDedupeKey))) {
+      fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: 'Apex Advantage Private Instruction' });
+      if (piFbqDedupeKey) localStorage.setItem(piFbqDedupeKey, '1');
+    }
+    var piFunnelDedupeKey = piSessionId ? 'apex_funnel_purchase_pi_' + piSessionId : null;
+    if (window.apexTrack && (!piFunnelDedupeKey || !localStorage.getItem(piFunnelDedupeKey))) {
+      apexTrack('purchase_completed', { product: 'private_instruction', checkout_step: pending ? 'instant_access' : 'portal', price: value, session_id: piSessionId || undefined });
+      apexTrack('private_instruction_booking_purchased', { price: value, session_id: piSessionId || undefined });
+      if (piFunnelDedupeKey) localStorage.setItem(piFunnelDedupeKey, '1');
+    }
+  });
   if (urlParams.get('unlocked') === '1') {
-    var cpSessionId = urlParams.get('session_id');
     authReady.then(function () {
       apexSupabase.from('profiles').select('checkride_prep_unlocked').eq('id', member.id).single().then(function (res) {
         if (res.data && res.data.checkride_prep_unlocked) {
@@ -2373,123 +2411,11 @@
           // most engaged moment -- the Dashboard banner above covers
           // everyone else, but a purchase is the single best-timed nudge.
           setTimeout(function () { toast('Tip: refer a friend for a free Ground School class — see your Dashboard.'); }, 3200);
-          // Founding ($29) vs standard ($49) isn't known client-side --
-          // pull the real charged amount from the purchase record itself
-          // so GA4 revenue reporting reflects what was actually paid,
-          // not a guessed/static value.
-          apexSupabase.from('portal_access_purchases').select('amount_cents, tier')
-            .eq('profile_id', member.id).order('created_at', { ascending: false }).limit(1)
-            .then(function (purchaseRes) {
-              var purchase = purchaseRes.data && purchaseRes.data[0];
-              var value = purchase ? purchase.amount_cents / 100 : 49;
-              fireGa4Purchase(cpSessionId, 'apex_ga4_purchase_', {
-                currency: 'USD', value: value,
-                items: [{ item_name: 'Checkride Prep Unlock', item_variant: purchase ? purchase.tier : undefined, price: value, quantity: 1 }]
-              });
-            });
         }
       });
     });
   }
-  if (urlParams.get('registered') === '1') {
-    toast('You\'re registered for ground school!');
-    var gsAmountCents = parseInt(urlParams.get('amount_cents'), 10);
-    var gsValue = isNaN(gsAmountCents) ? 25 : gsAmountCents / 100;
-    // Meta Pixel Purchase -- this $25 purchase had no tracking at all
-    // before (only the GA4 event above existed). Same session_id dedup
-    // pattern as the Checkride Prep/Membership/Ground-School-Pack blocks
-    // at the top of this file; no discount path on this product (flat
-    // $25, no allow_promotion_codes), so the quoted amount is always
-    // what was actually charged.
-    var gsSessionId = urlParams.get('session_id');
-    fireGa4Purchase(gsSessionId, 'apex_ga4_purchase_gs_', {
-      currency: 'USD', value: gsValue,
-      items: [{ item_name: 'Ground School Session', price: gsValue, quantity: 1 }]
-    });
-    var gsDedupeKey = gsSessionId ? 'apex_fbq_purchase_gs_' + gsSessionId : null;
-    if (window.fbq && (!gsDedupeKey || !localStorage.getItem(gsDedupeKey))) {
-      fbq('track', 'Purchase', { value: gsValue, currency: 'USD', content_name: 'Ground School Session' });
-      if (gsDedupeKey) localStorage.setItem(gsDedupeKey, '1');
-    }
-    var gsFunnelDedupeKey = gsSessionId ? 'apex_funnel_purchase_gs_' + gsSessionId : null;
-    if (window.apexTrack && (!gsFunnelDedupeKey || !localStorage.getItem(gsFunnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'ground_school_class', price: gsValue, session_id: gsSessionId || undefined });
-      apexTrack('ground_school_class_purchased', { price: gsValue });
-      if (gsFunnelDedupeKey) localStorage.setItem(gsFunnelDedupeKey, '1');
-    }
-  }
-  if (urlParams.get('mockoral') === '1') {
-    toast('Payment received! Andrew will email you to schedule your Mock Oral.');
-    // Previously untracked beyond this one ungated GA4 call -- no
-    // session_id was even in the success_url (see create-checkout-
-    // session's book-mock-oral purpose, now fixed to include one), so
-    // there was no way to dedupe OR to attribute this $99 in the internal
-    // purchase_completed funnel/revenue dashboard. Same three-way
-    // Meta/apexTrack/GA4 pattern as the other three products now.
-    var moSessionId = urlParams.get('session_id');
-    fireGa4Purchase(moSessionId, 'apex_ga4_purchase_mo_', {
-      currency: 'USD', value: 99,
-      items: [{ item_name: '60-Minute Mock Oral', price: 99, quantity: 1 }]
-    });
-    var moFbqDedupeKey = moSessionId ? 'apex_fbq_purchase_mo_' + moSessionId : null;
-    if (window.fbq && (!moFbqDedupeKey || !localStorage.getItem(moFbqDedupeKey))) {
-      fbq('track', 'Purchase', { value: 99, currency: 'USD', content_name: '60-Minute Mock Oral' });
-      if (moFbqDedupeKey) localStorage.setItem(moFbqDedupeKey, '1');
-    }
-    var moFunnelDedupeKey = moSessionId ? 'apex_funnel_purchase_mo_' + moSessionId : null;
-    if (window.apexTrack && (!moFunnelDedupeKey || !localStorage.getItem(moFunnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'mock_oral', price: 99, session_id: moSessionId || undefined });
-      if (moFunnelDedupeKey) localStorage.setItem(moFunnelDedupeKey, '1');
-    }
-  }
-  // Apex Advantage Mock Orals ($129/2-hour) -- distinct product key
-  // ('mock_oral_v2') from the legacy $99 flow above so the revenue
-  // dashboard can tell them apart. Same three-way GA4/Meta/apexTrack
-  // dedup-by-session_id pattern as every other product on this page.
-  if (urlParams.get('mockoralv2') === '1') {
-    toast('Payment received! Your Mock Oral is booked.');
-    var mo2SessionId = urlParams.get('session_id');
-    fireGa4Purchase(mo2SessionId, 'apex_ga4_purchase_mo2_', {
-      currency: 'USD', value: 129,
-      items: [{ item_name: 'Private Pilot Mock Oral', price: 129, quantity: 1 }]
-    });
-    var mo2FbqDedupeKey = mo2SessionId ? 'apex_fbq_purchase_mo2_' + mo2SessionId : null;
-    if (window.fbq && (!mo2FbqDedupeKey || !localStorage.getItem(mo2FbqDedupeKey))) {
-      fbq('track', 'Purchase', { value: 129, currency: 'USD', content_name: 'Private Pilot Mock Oral' });
-      if (mo2FbqDedupeKey) localStorage.setItem(mo2FbqDedupeKey, '1');
-    }
-    var mo2FunnelDedupeKey = mo2SessionId ? 'apex_funnel_purchase_mo2_' + mo2SessionId : null;
-    if (window.apexTrack && (!mo2FunnelDedupeKey || !localStorage.getItem(mo2FunnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'mock_oral_v2', price: 129, session_id: mo2SessionId || undefined });
-      apexTrack('mock_oral_purchase_completed', { price: 129, session_id: mo2SessionId || undefined });
-      apexTrack('mock_oral_booking_completed', { certificate_type: 'private_pilot' });
-      if (mo2FunnelDedupeKey) localStorage.setItem(mo2FunnelDedupeKey, '1');
-    }
-  }
-  // Apex Advantage Private Instruction ($55/hour flat rate) -- same
-  // three-way GA4/Meta/apexTrack dedup-by-session_id pattern as every
-  // other product on this page.
-  if (urlParams.get('privateinstruction') === '1') {
-    toast('Payment received! Your Private Instruction session is booked.');
-    var piSessionId = urlParams.get('session_id');
-    fireGa4Purchase(piSessionId, 'apex_ga4_purchase_pi_', {
-      currency: 'USD', value: 55,
-      items: [{ item_name: 'Apex Advantage Private Instruction', price: 55, quantity: 1 }]
-    });
-    var piFbqDedupeKey = piSessionId ? 'apex_fbq_purchase_pi_' + piSessionId : null;
-    if (window.fbq && (!piFbqDedupeKey || !localStorage.getItem(piFbqDedupeKey))) {
-      fbq('track', 'Purchase', { value: 55, currency: 'USD', content_name: 'Apex Advantage Private Instruction' });
-      if (piFbqDedupeKey) localStorage.setItem(piFbqDedupeKey, '1');
-    }
-    var piFunnelDedupeKey = piSessionId ? 'apex_funnel_purchase_pi_' + piSessionId : null;
-    if (window.apexTrack && (!piFunnelDedupeKey || !localStorage.getItem(piFunnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'private_instruction', price: 55, session_id: piSessionId || undefined });
-      apexTrack('private_instruction_booking_purchased', { price: 55, session_id: piSessionId || undefined });
-      if (piFunnelDedupeKey) localStorage.setItem(piFunnelDedupeKey, '1');
-    }
-  }
   if (urlParams.get('groundschoolpack') === '1') {
-    var gspSessionId = urlParams.get('session_id');
     authReady.then(function () {
       apexSupabase.from('profiles').select('private_pilot_ground_school_pack_unlocked').eq('id', member.id).single().then(function (res) {
         if (res.data && res.data.private_pilot_ground_school_pack_unlocked) {
@@ -2497,10 +2423,6 @@
           toast('Unlocked! Every Private Pilot ground school class is now included.');
           groundSchoolLoaded = false;
           loadGroundSchool();
-          fireGa4Purchase(gspSessionId, 'apex_ga4_purchase_gsp_', {
-            currency: 'USD', value: 400,
-            items: [{ item_name: 'Private Pilot Ground School — Full Course', price: 400, quantity: 1 }]
-          });
         }
       });
     });
@@ -2613,7 +2535,10 @@
     if (conf.table !== 'portal_lesson_progress') {
       viewCounts[id] = (viewCounts[id] || 0) + 1;
       patch.viewed_count = viewCounts[id];
-      if (!firstViewed[id]) { firstViewed[id] = now; patch.first_viewed_at = new Date(now).toISOString(); }
+      // Only portal_question_progress has first_viewed_at. portal_scenario_progress does not (checked
+      // against the production schema 2026-12-01); sending it made PostgREST reject the whole write, so
+      // scenario reveals were not being saved.
+      if (conf.table === 'portal_question_progress' && !firstViewed[id]) { firstViewed[id] = now; patch.first_viewed_at = new Date(now).toISOString(); }
     }
     upsertRow(conf.table, conf.idField, id, patch);
     bumpStudyDay(0);
@@ -3004,33 +2929,33 @@
 
     function recalc() {
       var bewW = num('wb-bew-weight'), bewM = num('wb-bew-moment');
-      var bewA = bewW ? bewM / bewW : 0;
+      var bewA = WBCalcCore.arm(bewM, bewW);
 
-      var frontW = num('wb-front-weight'), frontA = num('wb-front-arm'), frontM = frontW * frontA;
-      var rearW = num('wb-rear-weight'), rearA = num('wb-rear-arm'), rearM = rearW * rearA;
-      var bagW = num('wb-bag-weight'), bagA = num('wb-bag-arm'), bagM = bagW * bagA;
+      var frontW = num('wb-front-weight'), frontA = num('wb-front-arm'), frontM = WBCalcCore.moment(frontW, frontA);
+      var rearW = num('wb-rear-weight'), rearA = num('wb-rear-arm'), rearM = WBCalcCore.moment(rearW, rearA);
+      var bagW = num('wb-bag-weight'), bagA = num('wb-bag-arm'), bagM = WBCalcCore.moment(bagW, bagA);
 
       var zfwW = bewW + frontW + rearW + bagW;
       var zfwM = bewM + frontM + rearM + bagM;
-      var zfwA = zfwW ? zfwM / zfwW : 0;
+      var zfwA = WBCalcCore.arm(zfwM, zfwW);
 
-      var fuelW = num('wb-fuel-weight'), fuelA = num('wb-fuel-arm'), fuelM = fuelW * fuelA;
+      var fuelW = num('wb-fuel-weight'), fuelA = num('wb-fuel-arm'), fuelM = WBCalcCore.moment(fuelW, fuelA);
 
       var rampW = zfwW + fuelW;
       var rampM = zfwM + fuelM;
-      var rampA = rampW ? rampM / rampW : 0;
+      var rampA = WBCalcCore.arm(rampM, rampW);
 
-      var taxiW = num('wb-taxi-weight'), taxiA = num('wb-taxi-arm'), taxiM = taxiW * taxiA;
+      var taxiW = num('wb-taxi-weight'), taxiA = num('wb-taxi-arm'), taxiM = WBCalcCore.moment(taxiW, taxiA);
 
       var toW = rampW - taxiW;
       var toM = rampM - taxiM;
-      var toA = toW ? toM / toW : 0;
+      var toA = WBCalcCore.arm(toM, toW);
 
-      var burnW = num('wb-burn-weight'), burnA = num('wb-burn-arm'), burnM = burnW * burnA;
+      var burnW = num('wb-burn-weight'), burnA = num('wb-burn-arm'), burnM = WBCalcCore.moment(burnW, burnA);
 
       var ldgW = toW - burnW;
       var ldgM = toM - burnM;
-      var ldgA = ldgW ? ldgM / ldgW : 0;
+      var ldgA = WBCalcCore.arm(ldgM, ldgW);
 
       var mgw = num('wb-mgw');
 
@@ -3068,17 +2993,19 @@
       ldgStatusEl.className = ldgPass ? 'wb-status-pass' : 'wb-status-check';
 
       var altimeter = num('wb-altimeter'), fieldElev = num('wb-field-elev'), oat = num('wb-oat');
-      var pa = 1000 * (29.92 - altimeter) + fieldElev;
-      var da = 120 * (oat - 15) + pa;
+      var pa = WBCalcCore.pressureAltitude(altimeter, fieldElev);
+      var isaTemp = WBCalcCore.isaTempAtPressureAltitude(pa);
+      var da = WBCalcCore.densityAltitude(pa, oat);
       setText('wb-pa', fmt0(pa));
+      setText('wb-isa-temp', fmt1(isaTemp));
       setText('wb-da', fmt0(da));
 
       var vaMax = num('wb-va-max');
       setText('wb-va-to-weight', fmt0(toW));
       setText('wb-va-ldg-weight', fmt0(ldgW));
       setText('wb-va-mgw', fmt0(mgw));
-      var vaTo = mgw > 0 && toW > 0 ? vaMax * Math.sqrt(toW / mgw) : 0;
-      var vaLdg = mgw > 0 && ldgW > 0 ? vaMax * Math.sqrt(ldgW / mgw) : 0;
+      var vaTo = WBCalcCore.vaAtWeight(vaMax, toW, mgw);
+      var vaLdg = WBCalcCore.vaAtWeight(vaMax, ldgW, mgw);
       setText('wb-va-to', fmt1(vaTo));
       setText('wb-va-ldg', fmt1(vaLdg));
     }
@@ -3178,11 +3105,15 @@
   function renderDpeSuggestedStrip() {
     var el = document.getElementById('dpeSuggestedStrip');
     if (!el) return;
-    var weakest = weakestCategory();
+    var evidenceWeakest = snapshotWeakestCategory();
+    var weakest = evidenceWeakest || weakestCategory();
     if (!weakest) { el.hidden = true; return; }
     el.hidden = false;
+    var why = evidenceWeakest
+      ? ' has the least evidence of readiness so far — practicing it moves your readiness score most.'
+      : ' is ' + Math.round(weakest.pct * 100) + '% complete — the fastest way to move your readiness score.';
     el.innerHTML =
-      '<span class="portal-suggested-strip__text">Suggested for you: <strong>' + weakest.label + '</strong> is ' + Math.round(weakest.pct * 100) + '% complete — the fastest way to move your readiness score.</span>' +
+      '<span class="portal-suggested-strip__text">Suggested for you: <strong>' + weakest.label + '</strong>' + why + '</span>' +
       '<span class="portal-suggested-strip__cta">Jump In →</span>';
     el.onclick = function () { goToCategory(weakest.cat); };
   }
@@ -3328,16 +3259,27 @@
     return Math.max(2, Math.round(words / 200));
   }
 
+  // A scenario's model answer has been revealed at least once. For scenarios, viewed_count is written
+  // ONLY by the "Reveal model answer" toggle (touchLastViewed(s.id) in renderScenarios() below; no other
+  // web, mobile or server code writes portal_scenario_progress.viewed_count), so viewed_count > 0 means
+  // "revealed". Keep it that way: anything else that wants to count scenario views needs its own column.
+  function scenarioRevealed(id) {
+    return (viewCounts[id] || 0) > 0;
+  }
+
   function renderScenarios() {
     scenarioGrid.innerHTML = '';
     SCENARIOS.forEach(function (s) {
       var isFav = !!favorites[s.id];
       var isStudied = !!studied[s.id];
+      var revealed = scenarioRevealed(s.id);
+      var canMark = isStudied || revealed;
       var mins = estimatedReviewMinutes(s);
       var lessonId = 'lesson-' + s.category;
       var lessonLabel = CATEGORY_META[s.category] ? CATEGORY_META[s.category].label : s.tag;
       var card = document.createElement('div');
       card.className = 'portal-card portal-scenario-card';
+      card.dataset.scenarioCat = s.category;
       card.innerHTML =
         '<div class="portal-scenario-card__header">' +
           '<div class="portal-scenario-card__header-left">' +
@@ -3364,12 +3306,19 @@
             '<h4>ACS Connection</h4><p>' + s.acs + '</p>' +
             '<div class="portal-scenario-detail__related" data-related-lesson>Review the related lesson: ' + lessonLabel + ' →</div>' +
           '</div>' +
-          '<label class="portal-studied-label"><input type="checkbox" data-studied="' + s.id + '" ' + (isStudied ? 'checked' : '') + ' /> Mark as reviewed</label>' +
+          '<label class="portal-studied-label' + (canMark ? '' : ' portal-studied-label--locked') + '"><input type="checkbox" data-studied="' + s.id + '" ' + (isStudied ? 'checked' : '') + (canMark ? '' : ' disabled') + ' /> Mark as reviewed</label>' +
+          '<p class="portal-scenario-card__reveal-hint" data-reveal-hint' + (canMark ? ' hidden' : '') + '>Reveal and compare with the model answer first.</p>' +
         '</div>';
       card.querySelector('.portal-scenario-card__toggle').addEventListener('click', function (e) {
         var expanded = card.classList.toggle('expanded');
         e.currentTarget.firstChild.textContent = expanded ? 'Hide model answer ' : 'Reveal model answer ';
-        if (expanded) touchLastViewed(s.id);
+        if (expanded) {
+          touchLastViewed(s.id);
+          var box = card.querySelector('[data-studied]');
+          box.disabled = false;
+          box.parentNode.classList.remove('portal-studied-label--locked');
+          card.querySelector('[data-reveal-hint]').hidden = true;
+        }
       });
       card.querySelector('[data-star]').addEventListener('click', function () {
         toggleFavorite(s.id);
@@ -3391,14 +3340,74 @@
   /* ══════════════════════════════════════════════════════════════
      PROGRESS TRACKING
      ══════════════════════════════════════════════════════════════ */
+  // Systems Labs (docs/SYSTEMS_LAB.md). Free for every signed-in member. `listed` labs always appear on
+  // the Progress page; an unlisted (candidate) lab appears only once the member has used it. Results are
+  // browser-scored SELF-CHECKS (systems_lab_attempts, v168): shown here, never fed to readiness.
+  var SYSTEMS_LABS = [
+    { id: 'pitot-static', title: 'Pitot-Static System', href: '/systems-lab/pitot-static', category: 'aircraft-systems', listed: true },
+    { id: 'o360-four-stroke', title: 'Inside the Engine (prototype)', href: '/systems-lab/o360-engine', category: 'aircraft-systems', listed: false }
+  ];
+  var labAttempts = [];   // rows from systems_lab_attempts, newest first
+
+  // Pure: one display row per lab from the registry, attempts (newest first) and last-viewed times.
+  function summarizeSystemsLabs(labs, attempts, viewedAt) {
+    return labs.map(function (lab) {
+      var mine = attempts.filter(function (a) { return a.lab_id === lab.id; });
+      var latest = mine[0] || null;
+      return {
+        id: lab.id, title: lab.title, href: lab.href, listed: lab.listed,
+        viewedAt: viewedAt['lab-' + lab.id] || null,
+        attempts: mine.length,
+        everPassed: mine.some(function (a) { return a.passed; }),
+        latest: latest ? { score: latest.score, total: latest.total, passed: latest.passed, at: new Date(latest.completed_at).getTime() } : null
+      };
+    }).filter(function (row) { return row.listed || row.viewedAt || row.attempts; });
+  }
+
+  // Separate from loadProgress() on purpose: a missing table or failed read only hides lab results.
+  function loadSystemsLabAttempts() {
+    if (!member) return Promise.resolve();
+    return apexSupabase.from('systems_lab_attempts')
+      .select('lab_id, lab_version, score, total, passed, completed_at')
+      .eq('profile_id', member.id)
+      .order('completed_at', { ascending: false })
+      .limit(100)
+      .then(function (res) {
+        if (res.error) { console.warn('Systems Lab results not loaded', res.error.message); return; }
+        labAttempts = res.data || [];
+      }, function () { /* offline: keep whatever we had */ });
+  }
+
   var LESSON_LIST = [FRAMEWORK_LESSON.id]
     .concat(['eligibility', 'airworthiness', 'privileges', 'airspace', 'weather', 'performance', 'aeromedical', 'crosscountry', 'emergency'].map(function (c) { return 'lesson-' + c; }))
     .concat([CHECKRIDE_DAY_LESSON.id]);
 
   var progressTracksEl = document.getElementById('progressTracks');
 
+  // Learning states (docs/PROGRESS_INTEGRATION_PLAN.md section 2). Studied / Reviewed / Complete are
+  // self-marked; only answers recorded as task_evidence are "demonstrated" and feed readiness.
+  var LEARNING_STATE_COPY = {
+    marked: 'Marked by you: Studied, Reviewed and Complete show what you have checked off.',
+    demonstrated: 'Shown by your answers: practice answers are the evidence behind your readiness score.'
+  };
+
+  function demonstratedLine() {
+    var s = latestReadinessSnapshot;
+    if (!s || s.strong_task_count == null || !s.assessable_task_count) return '';
+    return 'Demonstrated so far: strong evidence on ' + s.strong_task_count + ' of ' + s.assessable_task_count + ' ACS tasks.';
+  }
+
   function renderProgress() {
     progressTracksEl.innerHTML = '';
+    var legend = document.createElement('div');
+    legend.className = 'portal-card portal-progress-legend';
+    var demo = demonstratedLine();
+    legend.innerHTML =
+      '<h3>How progress is counted</h3>' +
+      '<p>' + LEARNING_STATE_COPY.marked + '</p>' +
+      '<p>' + LEARNING_STATE_COPY.demonstrated + '</p>' +
+      (demo ? '<p class="portal-progress-legend__demo">' + demo + '</p>' : '');
+    progressTracksEl.appendChild(legend);
 
     var lessonsDone = LESSON_LIST.filter(function (id) { return lessonComplete[id]; }).length;
     var lessonPct = Math.round((lessonsDone / LESSON_LIST.length) * 100);
@@ -3410,7 +3419,7 @@
     var lessonCard = document.createElement('div');
     lessonCard.className = 'portal-card portal-track';
     lessonCard.innerHTML =
-      '<div class="portal-track__head"><h3>Private Pilot Checkride Prep — Lessons</h3><span class="portal-track__pct">' + lessonPct + '% complete</span></div>' +
+      '<div class="portal-track__head"><h3>Private Pilot Checkride Prep — Lessons</h3><span class="portal-track__pct">' + lessonPct + '% marked complete</span></div>' +
       '<div class="portal-progress-bar"><div class="portal-progress-bar__fill" style="width:' + lessonPct + '%"></div></div>' +
       '<div class="portal-checklist">' + LESSON_LIST.map(function (id) {
         var checked = !!lessonComplete[id];
@@ -3435,7 +3444,7 @@
     var qCard = document.createElement('div');
     qCard.className = 'portal-card portal-track';
     qCard.innerHTML =
-      '<div class="portal-track__head"><h3>DPE Question Bank</h3><span class="portal-track__pct">' + qStudied + ' / ' + DPE_DATA.length + ' studied</span></div>' +
+      '<div class="portal-track__head"><h3>DPE Question Bank</h3><span class="portal-track__pct">' + qStudied + ' / ' + DPE_DATA.length + ' marked studied</span></div>' +
       '<div class="portal-progress-bar"><div class="portal-progress-bar__fill" style="width:' + qPct + '%"></div></div>';
     progressTracksEl.appendChild(qCard);
 
@@ -3444,9 +3453,28 @@
     var sCard = document.createElement('div');
     sCard.className = 'portal-card portal-track';
     sCard.innerHTML =
-      '<div class="portal-track__head"><h3>Scenario Training Center</h3><span class="portal-track__pct">' + sReviewed + ' / ' + SCENARIOS.length + ' reviewed</span></div>' +
+      '<div class="portal-track__head"><h3>Scenario Training Center</h3><span class="portal-track__pct">' + sReviewed + ' / ' + SCENARIOS.length + ' marked reviewed</span></div>' +
       '<div class="portal-progress-bar"><div class="portal-progress-bar__fill" style="width:' + sPct + '%"></div></div>';
     progressTracksEl.appendChild(sCard);
+
+    var labRows = summarizeSystemsLabs(SYSTEMS_LABS, labAttempts, lastViewed);
+    if (labRows.length) {
+      var labCard = document.createElement('div');
+      labCard.className = 'portal-card portal-track portal-labs';
+      labCard.innerHTML =
+        '<div class="portal-track__head"><h3>Systems Labs</h3><span class="portal-track__pct">Self-checks</span></div>' +
+        '<p class="portal-labs__note">Lab knowledge checks are self-checks for your own review. They are not counted toward your readiness score.</p>' +
+        labRows.map(function (row) {
+          var status = row.latest
+            ? 'Last self-check: ' + row.latest.score + ' / ' + row.latest.total + (row.latest.passed ? ' (passed)' : '') + ' · ' + timeAgo(row.latest.at) +
+              (row.attempts > 1 ? ' · ' + row.attempts + ' attempts' : '') + (!row.latest.passed && row.everPassed ? ' · passed before' : '')
+            : (row.viewedAt ? 'Opened ' + timeAgo(row.viewedAt) + ' · no self-check yet' : 'Not opened yet');
+          return '<a class="portal-labs__row" href="' + row.href + '"><span class="portal-labs__title">' + row.title + '</span>' +
+            '<span class="portal-labs__status' + (row.latest && row.latest.passed ? ' portal-labs__status--passed' : '') + '">' + status + '</span>' +
+            '<span class="portal-labs__go" aria-hidden="true">Open →</span></a>';
+        }).join('');
+      progressTracksEl.appendChild(labCard);
+    }
 
     var futureCard = document.createElement('div');
     futureCard.className = 'portal-card';
@@ -3706,6 +3734,12 @@
       evidenceEl.hidden = false;
       evidenceEl.textContent = GAUGE_EVIDENCE_LABELS[snapshot.evidence_level] || '';
     }
+    // Weak-area surfaces switch from the coverage fallback to evidence as
+    // soon as the authoritative snapshot is known.
+    renderWeakAreas();
+    renderDpeSuggestedStrip();
+    renderWeeklyProgress();
+    if (progressTracksEl) renderProgress();
   }
 
   // Called once per dashboard load (initPortalData()) for unlocked
@@ -3987,21 +4021,61 @@
     setDpeCategory(cat);
   }
 
+  function goToScenarios(cat) {
+    showSection('scenarios');
+    setTimeout(function () {
+      var card = document.querySelector('.portal-scenario-card[data-scenario-cat="' + cat + '"]');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
   function renderWeakAreas() {
     var el = document.getElementById('weakAreasList');
-    var cats = Object.keys(CATEGORY_META).map(function (cat) {
-      return { cat: cat, label: CATEGORY_META[cat].label, pct: Math.round(categoryPct(cat) * 100) };
-    }).filter(function (c) { return c.pct < 100; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, 3);
+    if (!el) return;
+    var ranking = rankWeakAreas(latestReadinessSnapshot, coverageWeakAreaRows(), 3);
+    var byEvidence = ranking.basis === 'evidence';
 
-    if (!cats.length) {
-      el.innerHTML = '<p style="color:rgba(255,255,255,0.5);font-size:13px">All ACS areas complete. Outstanding work.</p>';
+    if (!ranking.areas.length) {
+      el.innerHTML = '<p style="color:rgba(255,255,255,0.5);font-size:13px">' +
+        (byEvidence ? 'Strong evidence in every assessed ACS area. Keep it fresh with review.' : 'All ACS areas complete. Outstanding work.') + '</p>';
       return;
     }
-    el.innerHTML = cats.map(function (c) {
-      return '<div class="portal-weakarea-item" data-cat="' + c.cat + '"><span class="name">' + c.label + '</span><span class="pct">' + c.pct + '%</span></div>';
-    }).join('');
+    var muted = 'color:rgba(255,255,255,0.45);font-size:11px';
+    el.innerHTML =
+      '<p style="' + muted + ';margin:0 0 8px">' + (byEvidence
+        ? 'Ranked by your answers — the same evidence as your readiness score.'
+        : 'Ranked by questions marked studied. Answer practice questions to rank by evidence.') + '</p>' +
+      ranking.areas.map(function (c) {
+        var value = byEvidence
+          ? (c.pct === null ? 'No evidence yet' : Math.round(c.pct * 100) + '%')
+          : Math.round(c.pct * 100) + '% studied';
+        var detail = byEvidence ? [c.pct === null ? '' : (EVIDENCE_SUFFICIENCY_LABELS[c.evidence] || ''), c.aiFlagged ? 'flagged in your last AI DPE session' : ''].filter(Boolean).join(' · ') : '';
+        var scenarioCount = SCENARIOS.filter(function (s) { return s.category === c.cat; }).length;
+        var links = [];
+        if (LESSON_LIST.indexOf('lesson-' + c.cat) !== -1) links.push('<button type="button" class="portal-weakarea-link" data-weak-lesson="' + c.cat + '">Lesson</button>');
+        if (scenarioCount) links.push('<button type="button" class="portal-weakarea-link" data-weak-scenarios="' + c.cat + '">Scenarios (' + scenarioCount + ')</button>');
+        SYSTEMS_LABS.filter(function (lab) { return lab.listed && lab.category === c.cat; }).forEach(function (lab) {
+          links.push('<a class="portal-weakarea-link" href="' + lab.href + '">Systems Lab</a>');
+        });
+        links.push('<button type="button" class="portal-weakarea-link" data-weak-questions="' + c.cat + '">Questions</button>');
+        return '<div class="portal-weakarea-item portal-weakarea-item--linked" data-cat="' + c.cat + '"><span class="name">' + c.label + '</span><span class="pct">' + value + '</span>' +
+          (detail ? '<span class="portal-weakarea-detail">' + detail + '</span>' : '') +
+          '<span class="portal-weakarea-links">' + links.join('') + '</span></div>';
+      }).join('');
     el.querySelectorAll('[data-cat]').forEach(function (row) {
       row.addEventListener('click', function () { goToCategory(row.dataset.cat); });
+    });
+    el.querySelectorAll('[data-weak-lesson]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); goToLesson('lesson-' + b.dataset.weakLesson); });
+    });
+    el.querySelectorAll('[data-weak-scenarios]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); goToScenarios(b.dataset.weakScenarios); });
+    });
+    el.querySelectorAll('a.portal-weakarea-link').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.stopPropagation(); });
+    });
+    el.querySelectorAll('[data-weak-questions]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); goToCategory(b.dataset.weakQuestions); });
     });
 
     // Supplementary, not blended: the ACS categories above are 100%
@@ -8965,15 +9039,46 @@
   // is already "strong" (nothing evidence-based left to flag).
   var READINESS_SUFFICIENCY_RANK = { none: 0, limited: 1, developing: 2, strong: 3 };
   function snapshotWeakestCategory() {
-    if (!latestReadinessSnapshot) return null;
-    var cats = latestReadinessSnapshot.category_breakdown || [];
-    if (!cats.length) return null;
-    var weakest = cats.slice().sort(function (a, b) {
-      var rankDiff = (READINESS_SUFFICIENCY_RANK[a.evidence_level] || 0) - (READINESS_SUFFICIENCY_RANK[b.evidence_level] || 0);
-      return rankDiff !== 0 ? rankDiff : (a.score === null ? 0 : a.score) - (b.score === null ? 0 : b.score);
-    })[0];
-    if (weakest.evidence_level === 'strong') return null;
-    return { cat: weakest.category, label: weakest.label, pct: weakest.score === null ? 0 : weakest.score / 100 };
+    var ranking = rankWeakAreas(latestReadinessSnapshot, [], 1);
+    if (ranking.basis !== 'evidence' || !ranking.areas.length) return null;
+    var weakest = ranking.areas[0];
+    return { cat: weakest.cat, label: weakest.label, pct: weakest.pct === null ? 0 : weakest.pct };
+  }
+
+  // The ONE weak-area ranking every surface uses (dashboard Weak Areas,
+  // question bank "Suggested for you", Your Week, Training Plan via
+  // snapshotWeakestCategory()). Pure: no DOM, no globals except the
+  // READINESS_SUFFICIENCY_RANK constant. When the authoritative readiness
+  // snapshot has a category breakdown, areas are ranked by evidence
+  // (least-evidenced first, score as same-tier tiebreak -- the Sprint 3
+  // Part F rule) and "strong" categories are never called weak. Otherwise
+  // it falls back to coverage rows ({cat, label, pct} with pct = share
+  // marked studied), flagged as basis 'coverage' so the UI can say which
+  // signal it is showing.
+  function rankWeakAreas(snapshot, coverageRows, limit) {
+    var breakdown = snapshot && snapshot.category_breakdown;
+    if (breakdown && breakdown.length) {
+      var areas = breakdown.filter(function (c) { return c.evidence_level !== 'strong'; }).sort(function (a, b) {
+        var rankDiff = (READINESS_SUFFICIENCY_RANK[a.evidence_level] || 0) - (READINESS_SUFFICIENCY_RANK[b.evidence_level] || 0);
+        return rankDiff !== 0 ? rankDiff : (a.score == null ? 0 : a.score) - (b.score == null ? 0 : b.score);
+      }).slice(0, limit).map(function (c) {
+        return {
+          cat: c.category, label: c.label,
+          pct: c.score == null ? null : c.score / 100,
+          evidence: c.evidence_level || 'none',
+          aiFlagged: c.ai_dpe_reason_code === 'recent_ai_dpe_weak'
+        };
+      });
+      return { basis: 'evidence', areas: areas };
+    }
+    var rows = (coverageRows || []).filter(function (c) { return c.pct < 1; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, limit);
+    return { basis: 'coverage', areas: rows.map(function (c) { return { cat: c.cat, label: c.label, pct: c.pct, evidence: null, aiFlagged: false }; }) };
+  }
+
+  function coverageWeakAreaRows() {
+    return Object.keys(CATEGORY_META).map(function (cat) {
+      return { cat: cat, label: CATEGORY_META[cat].label, pct: categoryPct(cat) };
+    });
   }
 
   function truncate(text, max) {
@@ -9913,7 +10018,11 @@
     } else {
       var strongest = cats.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
       var weakest = cats.slice().sort(function (a, b) { return a.pct - b.pct; })[0];
-      topicLine.textContent = 'Strongest: ' + strongest.label + (weakest.pct < 1 ? ' · Focus next: ' + weakest.label : '');
+      // "Focus next" follows the same evidence ranking as Weak Areas when a
+      // readiness snapshot exists, so the two never name different areas.
+      var evidenceWeakest = snapshotWeakestCategory();
+      var focus = evidenceWeakest ? evidenceWeakest.label : (weakest.pct < 1 ? weakest.label : null);
+      topicLine.textContent = 'Most studied: ' + strongest.label + (focus ? ' · Focus next: ' + focus : '');
     }
   }
   var weeklyProgressStartBtn = document.getElementById('weeklyProgressStartBtn');
@@ -9949,6 +10058,7 @@
       // itself renders from rather than a second parallel fetch.
       loadGroundSchool().then(renderMyTraining);
       loadReviewQueue().then(function () { renderMyTraining(); renderReviewQueueWidget(); });
+      loadSystemsLabAttempts().then(function () { if (labAttempts.length) renderProgress(); });
       renderWeeklyProgress();
       renderChallenge();
       renderAiDpeHistory();
@@ -10119,7 +10229,6 @@
     var errorEl = document.querySelector('[data-sp-error="' + packId + '"]');
     if (errorEl) { errorEl.textContent = ''; errorEl.classList.remove('show'); }
     if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Redirecting to secure checkout…'; }
-    if (window.apexTrack) apexTrack('study_pack_checkout_started', { profile_id: member.id, pack_id: packId });
     apexSupabase.functions.invoke('create-checkout-session', {
       body: { purpose: 'unlock-study-pack', packId: packId, origin: window.location.origin, utm: window.apexGetUtm ? apexGetUtm() : undefined },
       headers: { Authorization: 'Bearer ' + accessToken }
@@ -10130,6 +10239,7 @@
           if (errorEl) { errorEl.textContent = msg; errorEl.classList.add('show'); }
         });
       }
+      if (window.apexTrack) apexTrack('study_pack_checkout_started', { profile_id: member.id, pack_id: packId });
       if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: 'Apex Advantage Study Pack' });
       window.location.href = res.data.url;
     }).catch(function () {

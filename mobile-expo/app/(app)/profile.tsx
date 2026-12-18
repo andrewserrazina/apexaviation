@@ -9,6 +9,7 @@ import { Card } from '../../components/Card'
 import { NotificationsSection } from '../../components/notifications/NotificationsSection'
 import { DevNotificationTest } from '../../components/notifications/DevNotificationTest'
 import { colors, spacing } from '../../constants/theme'
+import { BUSINESS_EMAIL, BUSINESS_EMAIL_MAILTO, BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL } from '../../lib/businessContact'
 
 const PRIVACY_POLICY_URL = 'https://apexaviationtx.com/privacy.html'
 
@@ -48,6 +49,17 @@ export default function ProfileScreen() {
               A record of your training evidence, ready to share with your instructor.
             </AppText>
             <Button label="Open Training Report" onPress={() => router.push('/(app)/training-report')} />
+          </Card>
+
+          <Card>
+            <AppText variant="subtitle" weight="semibold">
+              Contact Support
+            </AppText>
+            <AppText variant="caption" color={colors.mutedText}>
+              Questions about your training or account? Reach Apex Aviation at {BUSINESS_EMAIL} or {BUSINESS_PHONE_DISPLAY}.
+            </AppText>
+            <Button label={`Email ${BUSINESS_EMAIL}`} onPress={() => Linking.openURL(BUSINESS_EMAIL_MAILTO)} variant="ghost" />
+            <Button label={`Call ${BUSINESS_PHONE_DISPLAY}`} onPress={() => Linking.openURL(BUSINESS_PHONE_TEL)} variant="ghost" />
           </Card>
 
           <NotificationsSection />

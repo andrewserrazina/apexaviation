@@ -89,10 +89,15 @@ describe('create-checkout-session/index.ts: server-side checkout-failure observa
     // consumer-product drop-offs -- see that branch's own comment in
     // create-checkout-session/index.ts. The gap is exactly one, not a
     // sign this repair's pairing invariant broke.
+    //
+    // PR #351 (Nov 2026) dropped the count again, 10/9 -> 9/8, by retiring
+    // the legacy $99 'book-mock-oral' branch (now a 410, like the closed
+    // ground-school purposes). Both halves of that pair went together, so
+    // the 1:1 invariant below is unaffected.
     const stripeCallCount = (checkoutSource.match(/stripe\.checkout\.sessions\.create\(/g) || []).length
     const logAttemptCount = (checkoutSource.match(/await logCheckoutAttempt\(/g) || []).length
     expect(stripeCallCount).toBeGreaterThanOrEqual(9)
-    expect(logAttemptCount).toBeGreaterThanOrEqual(9)
+    expect(logAttemptCount).toBeGreaterThanOrEqual(8)
     expect(stripeCallCount).toBe(logAttemptCount + 1)
   })
 })

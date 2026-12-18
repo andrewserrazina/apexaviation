@@ -93,6 +93,7 @@ export function normalizePrivateInstruction(row) {
   if (!availability) return null
   return {
     id: `private_instruction:${row.id}`,
+    recordId: row.id,
     type: EVENT_TYPES.PRIVATE_INSTRUCTION,
     date: combineDateTime(availability.class_date, availability.start_time),
     title: 'Private Instruction',

@@ -1,0 +1,199 @@
+#training-cost {
+  background: var(--navy);
+  border: 1px solid rgba(244,180,0,.35);
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 36px);
+  margin: 32px auto;
+  max-width: 820px;
+  color: var(--white);
+  font-size: 16px;
+  line-height: 1.6;
+  scroll-margin-top: 100px;
+}
+#training-cost h2 { font-size: clamp(24px, 4vw, 32px); line-height: 1.2; color: inherit; }
+#training-cost h3 { color: inherit; }
+#training-cost p { margin: 12px 0 20px; color: rgba(255,255,255,.8); }
+#training-cost .tc-plan, #training-cost .tc-summary {
+  background: #162C4F;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+#training-cost .tc-budget { margin: 4px 0 10px; font-weight: 700; color: var(--gold); }
+#training-cost .tc-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+  align-items: end;
+}
+#training-cost label { display: block; font-size: 15px; font-weight: 600; }
+#training-cost :is(input[type=number], select) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  min-height: 48px;
+}
+#training-cost input[aria-invalid=true] { border-color: var(--gold); }
+#training-cost button { background: transparent; border: none; font: inherit; cursor: pointer; padding: 12px 0; }
+#training-cost :is(button, .tc-rule) { color: var(--gold); text-decoration: underline; }
+#training-cost :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+#training-cost .tc-summary div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+#training-cost .tc-summary .tc-bar + div {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.3);
+  font-size: 21px;
+  color: var(--gold);
+}
+#training-cost .tc-fields { margin: 16px 0; }
+#training-cost .tc-fields > * { min-width: 0; }
+#training-cost p:empty { display: none; }
+#training-cost .tc-plan p:last-child { margin-bottom: 0; }
+#training-cost input[type=range] {
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+#training-cost details { border-block: 1px solid rgba(255,255,255,.3); }
+#training-cost details summary { padding: 14px 0; cursor: pointer; font-weight: 700; }
+#training-cost .tc-summary div { margin-top: 6px; }
+#training-cost .tc-summary ul { padding-left: 20px; list-style: disc; }
+#training-cost .tc-summary li { margin-top: 8px; }
+#training-cost .tc-summary .tc-bar { gap: 0; margin: 20px 0; }
+#training-cost .tc-bar i { height: 8px; background: var(--gold); }
+#training-cost .tc-bar i:nth-child(2) { background: var(--white); }
+#training-cost .tc-bar i:last-child { background: var(--gray-2); }
+#training-cost .tc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#training-cost .tc-actions a { white-space: normal; text-align: center; }
+#training-cost button:disabled { color: var(--gray-2); cursor: default; }
+#training-cost textarea { width: 100%; min-height: 160px; }
+#training-cost .tc-live { font-weight: 600; }
+@media print {
+  body:has(#training-cost) *:not(:has(#training-cost), #training-cost, #training-cost *) { display: none !important; }
+  body:has(#training-cost), body *:has(#training-cost), #training-cost, #training-cost .tc-summary {
+    display: block !important;
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    border: none !important;
+  }
+  #training-cost > :not(.tc-summary, h2, h2 + p), #training-cost .tc-bar { display: none !important; }
+  #training-cost * { color: black !important; font-size: 10pt !important; line-height: 1.3; }
+  #training-cost h2, #training-cost h3 { font-size: 14pt !important; }
+}
+#training-cost .tc-live {
+  position: sticky;
+  top: 86px;
+  z-index: 2;
+  background: var(--navy);
+  color: var(--gold);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(244,180,0,.4);
+}
+#training-cost :is(input, button, summary, select) { scroll-margin-block: 180px 80px; }
+#training-cost .tc-summary .tc-key { justify-content: flex-start; gap: 12px; font-size: 14px; }
+#training-cost .tc-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  background: var(--gold);
+}
+#training-cost .tc-key span:nth-child(2)::before { background: var(--white); }
+#training-cost .tc-key span:last-child::before { background: var(--gray-2); }
+@media print {
+  #training-cost .tc-key { display: none !important; }
+}
+
+.tc-link { text-align: center; margin: 0 auto 32px; }
+.tc-link a, .cost-page main a:not(.btn) { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+@media screen {
+  .cost-page .nav { background: var(--navy); }
+  .cost-page .nav__mobile { max-height: calc(100dvh - 72px); overflow: auto; }
+  .cost-intro {
+    margin-top: 72px;
+    padding: 26px 0 58px;
+    background: linear-gradient(90deg, #080f1e 5%, rgba(8,15,30,.88) 45%, rgba(8,15,30,.2)),
+      url('images/flight-training-aircraft-ramp-sunset.webp') center 54% / cover;
+  }
+  .cost-intro nav { font-size: 14px; word-spacing: 4px; }
+  .cost-intro nav span { word-spacing: normal; }
+  .cost-intro h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.12; margin: 18px 0 12px; color: white; }
+  .cost-intro em { font-family: 'Playfair Display', Georgia, serif; color: var(--gold); }
+  .cost-intro p { max-width: 570px; color: white; }
+  .cost-page #training-cost {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 26px 34px;
+    max-width: none;
+    margin: -32px auto 0;
+    padding: clamp(20px, 3vw, 34px);
+    box-shadow: var(--shadow);
+  }
+  .cost-page #training-cost > * { min-width: 0; }
+  .cost-page #training-cost h2 { font-size: 25px; }
+  .cost-page #training-cost h3 { font-size: 19px; }
+  .cost-page #training-cost p { margin: 8px 0 12px; font-size: 15px; }
+  .cost-page #training-cost .tc-settings .tc-fields { grid-template-columns: 1fr 1.2fr; }
+  .cost-page #training-cost .tc-quote {
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--navy-2);
+    align-self: start;
+  }
+  .cost-page #training-cost .tc-live { background: none; position: static; padding: 0; border: 0; }
+  .cost-page #training-cost .tc-live strong { display: block; font-size: clamp(28px, 3vw, 42px); line-height: 1.4; color: white; overflow-wrap: anywhere; }
+  .cost-page #training-cost .tc-live span { display: block; font-size: 14px; }
+  .cost-page #training-cost .tc-quote a { display: flex; white-space: normal; text-align: center; margin-top: 16px; padding: 12px; }
+  .cost-page #training-cost .tc-quote p { margin-bottom: 0; font-size: 14px; }
+  .cost-page #training-cost .tc-summary { margin: 0; align-self: start; }
+  .cost-page #training-cost .tc-controls > .tc-fields:first-of-type { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .cost-page #training-cost .tc-actions { grid-column: -2 / -1; }
+  .cost-page #training-cost #tc-feedback:empty { display: none; }
+  .cost-page #training-cost :is(#tc-feedback, textarea) { grid-column: -2 / -1; }
+  .cost-guide { margin: 48px auto 68px; line-height: 1.75; }
+  .cost-guide h2 { font-size: clamp(24px, 3vw, 32px); margin: 28px 0 12px; line-height: 1.25; color: white; }
+  .cost-guide p { margin-bottom: 16px; max-width: 82ch; }
+  .cost-programs { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 28px; }
+  .cost-programs article { border-top: 2px solid var(--gold); padding-top: 14px; }
+  .cost-programs h3 { margin-bottom: 8px; color: white; }
+}
+@media screen and (max-width: 900px) {
+  .cost-page #training-cost, .cost-programs { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .cost-intro { background-position: 62% center; background-color: rgba(8,15,30,.55); background-blend-mode: normal, multiply; }
+}
+@media screen and (max-width: 600px) {
+  .cost-page main .container { padding-inline: 14px; }
+  .cost-intro { padding-block: 16px 48px; }
+  .cost-intro h1 { margin-block: 10px; }
+  .cost-intro p { font-size: 14px; }
+  .cost-page #training-cost { padding: 16px; }
+  .cost-page #training-cost .tc-settings h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .cost-page #training-cost .tc-settings p { margin: 0; font-size: 14px; }
+  .cost-page #training-cost .tc-settings .tc-fields { margin: 10px 0; gap: 8px; }
+  .cost-page #training-cost .tc-settings .tc-fields, .cost-page #training-cost .tc-controls > .tc-fields:first-of-type { grid-template-columns: minmax(0,1fr); }
+  .cost-page #training-cost .tc-quote { padding: 15px; }
+}
+@media print {
+  .cost-page #training-cost > .tc-settings { display: block !important; }
+  .cost-page .tc-settings > :not(h2, h2 + p) { display: none !important; }
+}

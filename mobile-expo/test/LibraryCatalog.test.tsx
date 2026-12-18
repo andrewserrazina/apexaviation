@@ -182,3 +182,11 @@ it('does not call useLibraryCatalog with enabled=true while bootstrap has not re
 
   expect(mockUseLibraryCatalog).toHaveBeenCalledWith({ enabled: false })
 })
+
+it('opens the released lab independently of study pack availability', async () => {
+  mockUseBootstrapContext.mockReturnValue(bootstrapContext())
+  mockUseLibraryCatalog.mockReturnValue({ loading: false, error: { userMessage: 'Offline' }, refresh: jest.fn() })
+  await render(<LibraryTabScreen />)
+  await fireEvent.press(screen.getByRole('button', { name: 'Open Systems Lab' }))
+  expect(mockPush).toHaveBeenCalledWith('/(app)/library/systems-lab')
+})

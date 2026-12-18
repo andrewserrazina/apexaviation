@@ -152,9 +152,15 @@ describe('city pages: Taylor is the primary resource and carries the rich lead f
   const html = read('flight-training-taylor.html')
 
   it('has the interest-list form wired to the shared Formspree + CRM capture helpers', () => {
+    // Project Takeoff Phase B, B1.3: the Formspree-gated submitToFormspree(
+    // ... captureWaitlistLead(...)) pattern was replaced site-wide by
+    // submitWaitlistForm(), which makes the CRM write (captureWaitlistLead)
+    // authoritative instead of Formspree -- see script.js's own header
+    // comment on submitWaitlistForm(). Formspree is still submitted to in
+    // parallel inside that shared helper, just no longer referenced by name
+    // on this page directly.
     expect(html).toContain('id="taylorForm"')
-    expect(html).toContain('submitToFormspree(taylorForm')
-    expect(html).toContain('captureWaitlistLead(taylorForm)')
+    expect(html).toContain('submitWaitlistForm(taylorForm')
   })
 
   it('does not stand up a second, parallel lead-capture system', () => {
@@ -176,11 +182,21 @@ describe('sitemap.xml: entries for touched city pages resolve to real files', ()
   const locSlugs = [...sitemap.matchAll(/<loc>https:\/\/apexaviationtx\.com\/(flight-training-[^<]+)<\/loc>/g)]
     .map((m) => m[1])
 
-  it('lists at least the known city pages', () => {
-    expect(locSlugs.length).toBeGreaterThanOrEqual(cityPageFiles.length)
+  // A city page may be temporarily noindexed while it awaits a unique-content
+  // rewrite (PR #351: Elgin); noindexed pages must stay OUT of the sitemap.
+  const isNoindexed = (f) => /name="robots"\s+content="noindex/.test(read(f))
+  const indexableCityFiles = cityPageFiles.filter((f) => !isNoindexed(f))
+
+  it('lists at least the indexable city pages', () => {
+    expect(locSlugs.length).toBeGreaterThanOrEqual(indexableCityFiles.length)
   })
 
-  for (const file of cityPageFiles) {
+  it('lists no noindexed city page', () => {
+    const listed = cityPageFiles.filter(isNoindexed).map((f) => f.replace(/\.html$/, '')).filter((slug) => locSlugs.includes(slug))
+    expect(listed).toEqual([])
+  })
+
+  for (const file of indexableCityFiles) {
     const slug = file.replace(/\.html$/, '')
     it(`sitemap.xml includes ${slug} (extensionless) exactly once`, () => {
       expect(locSlugs.filter((l) => l === slug).length).toBe(1)
