@@ -47,7 +47,7 @@ Test coverage before SL-001:
 Release blockers for Diagnose v1:
 
 1. Instructor (CFI/CFII) technical review of o3-dx-05 to 07 (section 7), plus owner sign-off for each scenario and for the conceptual illustrations.
-2. Source decision (section 4): Lycoming L192B now verified for fouling; no Lycoming document was read for preignition or detonation. Owner/reviewer to accept FAA-only sourcing for o3-dx-05/06 or supply 60297-12.
+2. ~~Source decision~~: owner approved the content as cited on 2026-12-18 (FAA sources for o3-dx-05/06; L192B plus FAA for o3-dx-07).
 3. R7 edition and section, for the carried-over o3-dx-03 and 04.
 4. Owner decision on carrying the four approved scenarios into the 0.3.0 file (section 2, conflict C-1).
 5. Physical-device checks and a real screen reader (only emulated Chrome was tested).
@@ -89,7 +89,7 @@ Every scenario requires an answer to every step before any feedback appears; thi
 | R8 | FAA-S-ACS-6C | November 2023 | Task titles PA.I.G, PA.II.F and PA.IX.C confirmed from the local copy `APOS/references/faa/ACS/private_airplane_acs_6.pdf` | Task level **verified**; element codes are not shown to students (see 7.4) |
 | R9 | Aircraft POH/AFM | Per aircraft | Referenced generically; no values shown | — |
 | R11 | Lycoming Service Letter L192B, Spark Plug Fouling | 1988-01-19 | Whole letter (2 pages): lead fouling from low operating temperature with a rich mixture, causing misfiring; operator recommendations | **Verified 2026-12-18** from lycoming.com; listed current and applicable to O-360 series engines in Lycoming index SSP-112-15 (July 2025). Cited in o3-dx-07 |
-| R12 | Lycoming Operator's Manual 60297-12 (O-360 series) | Edition not confirmed | — | **Identified, not read** (over the fetch tool's size limit; downloading needs owner permission). Not cited |
+| R6 | Lycoming Operator's Manual 60297-12 (O-360 series) | 8th Ed. 2007 (rev. 2009) | Already verified 2026-11-30 for rotation, numbering and firing order (Lab 002). Its detonation/preignition sections were **not read** for SL-001 and are not cited | Owner accepted the content as cited (2026-12-18) |
 
 ## 5. Technical limitations
 
