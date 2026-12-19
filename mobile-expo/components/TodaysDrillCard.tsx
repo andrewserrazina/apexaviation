@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { View, StyleSheet } from 'react-native'
 import type { DrillStatus, MobileAcsTaskRef } from '../../shared/mobile-dto'
 import { colors, spacing } from '../constants/theme'
 import { AppText } from './AppText'
 import { Button } from './Button'
 import { Card } from './Card'
+import { trackEngagement } from '../lib/engagement'
 import { SectionHeader } from './SectionHeader'
 
 interface TodaysDrillCardProps {
@@ -11,6 +13,10 @@ interface TodaysDrillCardProps {
   estimatedMinutes: number
   targetAcsTasks: MobileAcsTaskRef[]
   onPress: () => void
+  // AA-UX-003: when given, an unfinished drill records one daily_drill_shown
+  // impression per drill per device (inert while the kill switch is off).
+  drillId?: string
+  surface?: 'native_home' | 'native_practice'
 }
 
 // Physical-device fix: "View Summary" promised a completion summary the
@@ -27,9 +33,15 @@ const STATUS_COPY: Record<DrillStatus, { title: string; cta: string }> = {
   completed: { title: "Today's Drill — Done", cta: 'Completed' },
 }
 
-export function TodaysDrillCard({ status, estimatedMinutes, targetAcsTasks, onPress }: TodaysDrillCardProps) {
+export function TodaysDrillCard({ status, estimatedMinutes, targetAcsTasks, onPress, drillId, surface }: TodaysDrillCardProps) {
   const copy = STATUS_COPY[status]
   const isCompleted = status === 'completed'
+
+  useEffect(() => {
+    if (drillId && surface && status !== 'completed') {
+      void trackEngagement('daily_drill_shown', { drill_id: drillId, surface, status })
+    }
+  }, [drillId, surface, status])
 
   return (
     <Card accent="navy">

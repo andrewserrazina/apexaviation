@@ -35,7 +35,8 @@ Dedupe scopes: **session** = once per session per key; **consecutive** = skip an
 | `learning_content_completed` | web, native | Module quiz attempt row **saved** | **`content_type`**, **`content_id`**, **`completion_basis`** (`module_quiz_saved`) | session |
 | `practice_session_started` | web, native | Web: Checkride/Rapid Fire launched. Native: `mobile-practice` start returned a session | **`mode`** (client kind), `question_count`, `attempt_id` (native) | none |
 | `practice_session_completed` | web, native | `complete_mobile_practice_session()` succeeded and `already_completed` is false | **`mode`** (server attempt mode), **`attempt_id`**, `question_count` | persistent: attempt_id |
-| `daily_drill_started` | native | `start_daily_drill_practice_session()` returned a linked, unfinished session | **`drill_id`** | session: drill_id |
+| `daily_drill_shown` | native | Today's Drill card rendered for a pending or in-progress drill (impression, not a start). Added in AA-UX-003 | **`drill_id`**, **`surface`** (native_home, native_practice), **`status`** (pending, in_progress) | persistent: drill_id |
+| `daily_drill_started` | native | `start_daily_drill_practice_session()` returned a linked, unfinished session. First start only: a later resume is not a new start (AA-UX-003) | **`drill_id`** | persistent: drill_id |
 | `daily_drill_completed` | native | The drill's session completed for the first time | **`drill_id`**, `attempt_id` | persistent: drill_id |
 | `paywall_viewed` | web, native | Unlock modal opened / native paywall mounted (Home teaser or locked screen) | **`surface`** (`web_unlock_modal`, `native_home_paywall`, `native_locked_state`), `section` | session: surface+section |
 | `app_screen_viewed` | native | Expo route focused; value is the file pattern (`practice/session/[sessionId]`), never the id | **`route`** (20 patterns) | consecutive: route |

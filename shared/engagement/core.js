@@ -157,10 +157,23 @@
       });
     }
 
+    // Server answers that retrying cannot change (AA-UX-003, v187):
+    //   23505 unique_violation: this client_event_id is already stored, so
+    //         the event was delivered (e.g. a reply lost on a flaky network).
+    //   42501 insufficient_privilege / RLS, 23514 check, 22P02 bad input:
+    //         the server refuses this row; keeping it queued would retry it
+    //         for a week for nothing.
+    function insertOutcome(err) {
+      var code = err && err.code;
+      if (code === '23505') return 'delivered';
+      if (code === '42501' || code === '23514' || code === '22P02') return 'rejected';
+      return 'retry';
+    }
+
     // Replays queued rows for the signed-in profile only. A row leaves the
-    // queue only after its insert succeeds; expired rows are dropped. A
-    // delivery that succeeded but looked failed can arrive twice, which
-    // is why every row carries client_event_id for query-side dedupe.
+    // queue when its insert succeeds, when the server says it is already
+    // stored (unique client_event_id, v187), or when the server permanently
+    // refuses it; expired rows are dropped.
     function flush() {
       if (resolveMode(options.getMode()) !== 'on' || !options.queueEnabled) return Promise.resolve(0);
       var maxAge = limits.offline_queue_max_age_hours * 3600000;
@@ -175,7 +188,11 @@
             if (item.row.profile_id !== profileId) { keep.push(item); return; }
             chain = chain.then(function () {
               return safeResolve(function () { return options.insert(item.row); })
-                .then(function () { sent++; }, function () { keep.push(item); });
+                .then(function () { sent++; }, function (err) {
+                  var outcome = insertOutcome(err);
+                  if (outcome === 'delivered') sent++;
+                  else if (outcome === 'retry') keep.push(item);
+                });
             });
           });
           return chain.then(function () { return writeList(queueKey, keep); }).then(function () { return sent; });
@@ -212,7 +229,10 @@
               return safeResolve(function () { return options.insert(row); }).then(function () {
                 flush();
                 return 'sent';
-              }, function () {
+              }, function (err) {
+                var outcome = insertOutcome(err);
+                if (outcome === 'delivered') return 'sent';
+                if (outcome === 'rejected') { log('engagement: server rejected ' + name, err && err.code); return 'skipped:rejected'; }
                 return enqueue(row).then(function () { return options.queueEnabled ? 'queued' : 'skipped:insert_failed'; });
               });
             });
