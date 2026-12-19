@@ -13,6 +13,7 @@ import { visibleModes } from '../../site/systems-lab/lib/release.js';
 import { scenarioAttemptRow, learningLevels } from '../../site/systems-lab/lib/progress.js';
 import { packageSite, productionRegistry } from '../../scripts/systems-lab/package-site.mjs';
 import { approvalDigest } from './tools/approval-digest.mjs';
+import { approvalProblems, APPROVED_DECISIONS } from './tools/approval-record.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LAB = path.join(ROOT, 'site/systems-lab');
@@ -329,18 +330,31 @@ test('release gate: O-360 Diagnose can be released only with a completed SL-001 
   const json = JSON.parse(fs.readFileSync(file, 'utf8'));
   assert.equal(record.content.file, path.relative(ROOT, file).replace(/\\/g, '/'));
   assert.match(record.prepared_by, /did not perform.*human technical review/);
-  if (record.decision === 'approve') {
-    // Approval must name the exact content, and every gate must carry a human decision.
-    assert.equal(approvalDigest(record.content.file, json), record.content.content_sha256, 'content changed after approval');
-    assert.equal(record.owner_signoff.content_sha256, record.content.content_sha256);
-    assert.ok(record.owner_signoff.decision === 'approve' && record.owner_signoff.date);
-    for (const [name, g] of Object.entries(record.gates)) assert.equal(g.status, 'done', `gate ${name} not done`);
-    const tr = record.gates.technical_instructor_review;
-    assert.ok(tr.reviewer && tr.credentials && tr.date && Object.values(tr.scenarios).every((v) => v === 'approve'), 'instructor review incomplete');
-    assert.ok(record.gates.physical_device_accessibility.results && record.gates.physical_device_accessibility.tester, 'device results missing');
+  if (APPROVED_DECISIONS.has(record.decision)) {
+    // Approval must name the exact content, and every gate must carry a human decision or an eligible,
+    // fully documented owner exception (test/systems-lab/tools/approval-record.mjs).
+    assert.deepEqual(approvalProblems(record, approvalDigest(record.content.file, json)), []);
   } else {
     assert.equal(record.decision, 'pending');
     assert.notEqual(mode.status, 'released', 'Diagnose cannot be released while the SL-001 approval record is pending');
     assert.notEqual(json.status, 'released');
   }
+});
+
+test('release gate: an owner exception cannot cover instructor review, claim passes, or go unacknowledged', () => {
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_APPROVAL_RECORD.json'), 'utf8'));
+  if (record.decision !== 'approve_with_owner_exception') return; // only meaningful once an exception is recorded
+  const digest = record.content.content_sha256;
+  const mutate = (fn) => { const r = structuredClone(record); fn(r); return approvalProblems(r, digest); };
+  assert.deepEqual(mutate(() => {}), []);
+  const has = (problems, re) => assert.ok(problems.some((x) => re.test(x)), problems.join('; '));
+  has(mutate((r) => { r.gates.technical_instructor_review.status = 'owner_exception'; }), /technical_instructor_review cannot be excepted/);
+  has(mutate((r) => { r.gates.grading_correction.status = 'owner_exception'; }), /grading_correction cannot be excepted/);
+  has(mutate((r) => { r.gates.physical_device_accessibility.results = { D1: 'pass' }; }), /must not carry test results/);
+  has(mutate((r) => { r.owner_signoff.exceptions_accepted = []; }), /name exactly the excepted gates/);
+  has(mutate((r) => { r.gates.physical_device_accessibility.exception.coverage.TalkBack = 'verified'; r.gates.physical_device_accessibility.exception.coverage['physical Android in Chrome'] = 'verified'; r.gates.physical_device_accessibility.exception.unverified = []; }), /nothing unverified|unverified missing/);
+  has(mutate((r) => { delete r.gates.physical_device_accessibility.exception.coverage.TalkBack; }), /"TalkBack" not classified/);
+  has(mutate((r) => { r.gates.physical_device_accessibility.exception.not_a_pass = ''; }), /not a pass/);
+  has(mutate((r) => { r.decision = 'approve'; }), /decision does not match/);
+  has(mutate((r) => { r.content.content_sha256 = '0'.repeat(64); }), /content changed/);
 });

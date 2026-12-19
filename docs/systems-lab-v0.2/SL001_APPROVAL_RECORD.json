@@ -10,7 +10,7 @@
     "source": "PR #398 owner comments 7859508013, 7859509259 and 7859521881",
     "scope": "Deployment of SL-001 Engine Diagnose v1 once the release acceptance gates are met. Recorded by the owner as not evidence that the gates are met and not approval of unreviewed changes."
   },
-  "decision": "pending",
+  "decision": "approve_with_owner_exception",
   "content": {
     "file": "site/systems-lab/content/o360-engine-diagnose.json",
     "version": "0.3.1",
@@ -35,18 +35,20 @@
       "evidence": "o3-dx-07 decide step reframed in 0.3.1; unit test 'o3-dx-07 grading: a safe return for maintenance is never penalized'"
     },
     "technical_instructor_review": {
-      "status": "pending",
+      "status": "done",
       "required": "CFI/CFII technical review of o3-dx-05, o3-dx-06, o3-dx-07 and the conceptual illustrations against SL001_ENGINE_DIAGNOSE_V1.md section 7",
       "scenarios": {
-        "o3-dx-05": null,
-        "o3-dx-06": null,
-        "o3-dx-07": null,
-        "illustrations": null
+        "o3-dx-05": "approve",
+        "o3-dx-06": "approve",
+        "o3-dx-07": "approve",
+        "illustrations": "approve"
       },
-      "reviewer": null,
-      "credentials": null,
-      "date": null,
-      "note": "Owner content approval is recorded above. Still needed: the CFI/CFII technical review of o3-dx-05/06/07 and the illustrations against SL001_ENGINE_DIAGNOSE_V1.md section 7, with reviewer, credentials, date and a per-scenario decision. If the owner performed that review, a one-line confirmation completes this gate; Claude will not infer it."
+      "scope": "symptoms, grading, pilot actions, explanations and associated illustrations",
+      "reviewer": "Andrew Serrazina",
+      "credentials": "CFI/CFII",
+      "date": "2026-12-19",
+      "source": "PR #402 owner comment 7871917922 (https://github.com/andrewserrazina/apexaviation/pull/402#issuecomment-7871917922)",
+      "note": "Owner attestation recorded by Claude. Claude did not perform this review. The reviewer is also the owner and approver; no second, independent instructor reviewed o3-dx-05/06/07."
     },
     "source_decision": {
       "status": "done",
@@ -65,7 +67,7 @@
       "date": "2026-12-18"
     },
     "physical_device_accessibility": {
-      "status": "pending",
+      "status": "owner_exception",
       "emulated_only": "Chrome device emulation (Playwright): desktop, iPhone SE, small Android, tablet, 200% zoom, no-WebGL with reduced motion, offline/reconnect. Not physical devices, not Safari/WebKit, not VoiceOver or TalkBack.",
       "required": [
         "physical iPhone in Safari",
@@ -74,22 +76,80 @@
         "TalkBack"
       ],
       "results": null,
-      "tester": null,
-      "date": null
+      "tester": "Andrew Serrazina (owner), iPhone items only",
+      "date": "2026-12-19",
+      "exception": {
+        "type": "owner_release_exception",
+        "approved_by": {
+          "name": "Andrew Serrazina",
+          "credentials": "CFI/CFII",
+          "role": "owner"
+        },
+        "date": "2026-12-19",
+        "source": "PR #402 owner comments 7871980656, 7871991807 and 7872008022 (https://github.com/andrewserrazina/apexaviation/pull/402)",
+        "owner_statement": "I want to release this as is.",
+        "coverage": {
+          "physical iPhone in Safari": "owner_reported",
+          "VoiceOver": "owner_reported",
+          "physical Android in Chrome": "unverified",
+          "TalkBack": "unverified"
+        },
+        "owner_reported": [
+          "Physical iPhone in Safari: the owner tested and approved the Diagnose experience (comment 7871980656). iPhone model and iOS version not recorded.",
+          "VoiceOver: the owner tested on a physical iPhone in Safari with VoiceOver enabled (comment 7871991807). Item-by-item outcomes not recorded."
+        ],
+        "unverified": [
+          "physical Android in Chrome",
+          "TalkBack",
+          "Checklist D1-D6 item-by-item outcomes (SL001_ENGINE_DIAGNOSE_V1.md section 11), including D3 on VoiceOver",
+          "iPhone model and iOS version"
+        ],
+        "not_a_pass": "This exception records that the unverified items were not tested and that the owner accepted the release anyway. It does not represent any D1-D6 item, Android Chrome or TalkBack as passed.",
+        "residual_risk": [
+          "Android Chrome: layout, touch targets or the offline queue may behave differently on a real Android browser than in Chrome emulation.",
+          "TalkBack: question groups, result announcements or illustration text alternatives may be announced incorrectly or out of order.",
+          "VoiceOver: specific D3 behaviours (group reading, focus after Submit, illustration read via caption) were not individually confirmed.",
+          "Older or smaller iPhones and other iOS versions were not covered."
+        ],
+        "mitigation": [
+          "Diagnose is self-check practice only: attempts never count toward portal readiness (portal/test/labEvidenceIsolation.test.js).",
+          "Explore, Learn and Check code is unchanged and byte-pinned by LAB002_R5_RELEASE.json.",
+          "Emulated small-Android, iPhone SE, tablet, 200% zoom, no-WebGL/reduced-motion and offline/reconnect browser checks pass.",
+          "Rollback is a single revert of the promotion merge with no database change (SL001_DEPLOYMENT_RUNBOOK.md section 5)."
+        ],
+        "post_release_verification": [
+          "Run checklist D2, D4 and D6 on a physical Android phone in Chrome with TalkBack and record the device, OS version and per-item results.",
+          "Record per-item D1, D3 and D5 results and the iPhone model and iOS version.",
+          "Record results in SL001_ENGINE_DIAGNOSE_V1.md section 11 and close the exception; roll back if any item shows Diagnose unusable or an instructional error."
+        ],
+        "rollback": "SL001_DEPLOYMENT_RUNBOOK.md section 5 (revert the #402 merge commit on main; Cloudflare Pages redeploys; no database change)."
+      }
     },
     "offline_attempt_persistence": {
       "status": "done",
       "evidence": "lib/progress.js scenario queue; unit tests 'offline: ...'; e2e android_small_offline. Production RLS and unique index verified read-only 2026-12-18"
     },
     "ci_packaging_rollback": {
-      "status": "pending",
-      "required": "All CI checks green on the final heads of #398 and the promotion PR; production package check; rollback = revert the promotion commit"
+      "status": "done",
+      "required": "All CI checks green on the final heads of #398 and the promotion PR; production package check; rollback = revert the promotion commit",
+      "evidence": "Production package, draft-exclusion, release-record pin and withdrawal/rollback tests in test/systems-lab/release-package.test.mjs; rollback procedure in SL001_DEPLOYMENT_RUNBOOK.md section 5.",
+      "ci_note": "A commit cannot record its own CI result. Green CI on the final heads is a merge precondition, checked at merge time and recorded in SL001_DEPLOYMENT_RUNBOOK.md section 7."
     }
   },
   "owner_signoff": {
-    "decision": null,
-    "date": null,
-    "content_sha256": null
+    "decision": "approve",
+    "date": "2026-12-19",
+    "content_sha256": "d3db3f56f4853da31986bb4aabdad5ed0681ded16ea1aadeaa5ad7b958aaadbe",
+    "approver": {
+      "name": "Andrew Serrazina",
+      "credentials": "CFI/CFII",
+      "role": "owner"
+    },
+    "exceptions_accepted": [
+      "physical_device_accessibility"
+    ],
+    "source": "PR #402 owner comment 7872008022 (https://github.com/andrewserrazina/apexaviation/pull/402#issuecomment-7872008022) and owner instruction to Claude Code in chat on 2026-12-19 authorizing release of Diagnose v0.3.1 as is",
+    "note": "Recorded by Claude from the owner's own statements. Claude did not perform any review or device test."
   },
   "owner_content_approval": {
     "decision": "approve",
@@ -115,5 +175,6 @@
       "content_sha256_from": "instructor-approval-record.json (owner, 2026-12-06)",
       "note": "Owner asked for the Explore component descriptions to be prepared for release (PR #402)."
     }
-  }
+  },
+  "decision_note": "Approved for release by the owner on 2026-12-19 with one recorded owner exception (gates.physical_device_accessibility). The exception documents evidence that was not obtained; it is not a pass."
 }
