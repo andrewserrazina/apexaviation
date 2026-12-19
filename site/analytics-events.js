@@ -690,7 +690,8 @@
   // AA-UX-003 (#404), owner decision 2026-12-19: Google and Meta receive
   // only what ad attribution and conversion reporting need, never account
   // ids, browser ids, ad click ids, referrers, checkout session ids,
-  // learning data (scores, topics, answers) or free text. The first-party
+  // learning data (scores, readiness bands, categories, module/lesson ids,
+  // checkride timing, answers) or free text. The first-party
   // analytics_events row below still gets every property (v187 controls
   // which profile it may claim). Everything not listed here is dropped,
   // and a listed string that looks like an id, email, URL or query string
@@ -698,7 +699,9 @@
   var AD_PLATFORM_KEYS = [
     'traffic_source', 'traffic_medium', 'campaign', 'traffic_content', 'traffic_term', 'device_type',
     'product', 'tier', 'price', 'checkout_step', 'pack_id', 'certificate_type',
-    'location', 'source', 'source_context', 'landing_page',
+    'location', 'source', 'source_context', 'landing_page', 'destination', 'program',
+    'content', 'mode', 'surface', 'feature', 'widget', 'trigger', 'experiment', 'variant', 'cta_variant',
+    'view_mode', 'has_availability', 'slots_count',
   ];
   var ID_LIKE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|@|:\/\/|[?&][^=\s]*=|^cs_/i;
   function adPlatformProps(props) {

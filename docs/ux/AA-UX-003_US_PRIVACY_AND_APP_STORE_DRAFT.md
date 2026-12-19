@@ -32,7 +32,7 @@ The draft is written to be true **once these are in place**:
 
 > **Product analytics.** When you use the website, portal or app, we record events such as pages and screens viewed, features opened, and practice or study steps started and completed. They are stored in our own database (hosted by Supabase), linked to your account when you are signed in. We use them to understand which features help students prepare, to fix problems, and to improve the product. Events never contain your answers' text, your AI conversations, your notes, your email address or your name.
 >
-> **Advertising and site analytics partners.** We send Google Analytics and Meta only limited event details: the event name (for example "checkout started"), the product, plan and price, the page area, your device type, and the campaign that brought you to us. We never send your account ID, email, name, study data, scores or payment details. Google, Meta and Microsoft Clarity also collect device and cookie identifiers through their own scripts, under their own privacy policies.
+> **Advertising and site analytics partners.** We send Google Analytics and Meta only limited event details: the event name (for example "checkout started"), the product, plan and price, the page area or button used, which version of a page you saw, your device type, and the campaign that brought you to us. We never send your account ID, email, name, study data, scores or payment details. Google, Meta and Microsoft Clarity also collect device and cookie identifiers through their own scripts, under their own privacy policies.
 
 ### 2.2 In "Third-party services": add and correct
 

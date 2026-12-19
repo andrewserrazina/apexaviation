@@ -91,6 +91,20 @@ describe('apexTrack: what Google and Meta receive', () => {
   })
 })
 
+describe('apexTrack: marketing funnel parameters that reports rely on still reach GA4', () => {
+  it('keeps CTA destination/program (cost guides), experiment/variant and booking view fields', () => {
+    load('https://apexaviationtx.com/blog-instrument-rating-cost-austin.html')
+    window.apexTrack('instrument_cost_article_cta_click', { destination: 'calculator', program: 'instrument' })
+    window.apexTrack('readiness_checkride_prep_offer_viewed', { experiment: 'cp_pitch', variant: 'b', readiness_band: 'not_ready', weakest_category: 'Airspace' })
+    window.apexTrack('mock_oral_availability_viewed', { has_availability: true, slots_count: 3, view_mode: 'week', certificate_type: 'private_pilot' })
+    expect(sent.gtag[0][2]).toMatchObject({ destination: 'calculator', program: 'instrument' })
+    expect(sent.gtag[1][2]).toMatchObject({ experiment: 'cp_pitch', variant: 'b' })
+    expect(sent.gtag[1][2]).not.toHaveProperty('readiness_band')
+    expect(sent.gtag[1][2]).not.toHaveProperty('weakest_category')
+    expect(sent.gtag[2][2]).toMatchObject({ has_availability: true, slots_count: 3, view_mode: 'week', certificate_type: 'private_pilot' })
+  })
+})
+
 describe('apexTrackStandard: Meta standard events', () => {
   it('passes content_name, value and currency only', () => {
     load('https://apexaviationtx.com/checkride-prep.html')
