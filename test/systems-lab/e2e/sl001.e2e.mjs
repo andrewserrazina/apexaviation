@@ -125,12 +125,16 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
       animated: [...f.querySelectorAll('*')].some((e) => getComputedStyle(e).animationName !== 'none' || parseFloat(getComputedStyle(e).transitionDuration) > 0) }));
     check(dev, `${id}: illustration labelled Conceptual / not simulated, with text equivalent`, /Conceptual/.test(ill.cap) && /not physically simulated/.test(ill.cap) && ill.alt.length > 60 && ill.hiddenVisual && ill.legend >= 3, ill);
     check(dev, `${id}: illustration is static (no animation or transition)`, !ill.animated);
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.dx-illus')).borderTopStyle === 'dashed', null, { timeout: 5000 }).catch(() => {});
+    const styled = await page.evaluate(() => ({ dashed: getComputedStyle(document.querySelector('.dx-illus')).borderTopStyle === 'dashed',
+      links: [...document.querySelectorAll('link[data-dx-illus]')].map((l) => l.getAttribute('href')) }));
+    check(dev, `${id}: illustration stylesheet loaded once, versioned (systems-lab.css untouched)`, styled.dashed && styled.links.length === 1 && /diagnose-illustration\.css\?v=/.test(styled.links[0]), styled);
     check(dev, `${id}: focus moves to the result`, await page.evaluate(() => document.activeElement?.classList.contains('dx-result')));
     check(dev, `${id}: no stray "null"/"undefined" text`, !/(null|undefined)/.test(await page.innerText('.dx-run')));
     check(dev, `${id}: no horizontal overflow after feedback`, (await overflow(page)) <= 1, await overflow(page));
     if (dev === 'desktop' || dev === 'iphone_se') await page.screenshot({ path: path.join(outDir, `sl001_${id}_debrief_${dev}.png`), fullPage: true });
     const w = await page.evaluate((sid) => window.__writes.filter((x) => x.table === 'systems_lab_attempts' && x.row.item_id === sid).pop(), id);
-    check(dev, `${id}: attempt row is a self-check with an idempotency key`, w && w.row.attempt_type === 'diagnostic_scenario' && w.row.lab_version === '0.3.0' && w.row.passed === true
+    check(dev, `${id}: attempt row is a self-check with an idempotency key`, w && w.row.attempt_type === 'diagnostic_scenario' && w.row.lab_version === file.version && w.row.passed === true
       && /^[0-9a-f-]{36}$/.test(w.row.client_attempt_id) && !Object.keys(w.row).some((k) => /readiness|evidence/.test(k)), w?.row);
     // Retry gives a fresh, unanswered form with nothing revealed.
     await page.click('.dx-form .quiz__actions .lab-btn--ghost');
@@ -157,6 +161,38 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   check(dev, 'fouling scenario and its table work without WebGL', (await page.$$eval('.dx-illus tbody tr', (r) => r.length)) === 3);
   check(dev, 'engine not playing under reduced motion', await page.evaluate(() => { const a = APEX_O360.state().crank_deg; return new Promise((r) => setTimeout(() => r(APEX_O360.state().crank_deg === a), 400)); }));
   await page.screenshot({ path: path.join(outDir, 'sl001_o3-dx-07_nowebgl_iphone_se.png'), fullPage: true });
+  check(dev, 'no console errors', errs.length === 0, errs.slice(0, 3));
+  await ctx.close();
+}
+
+// ------------------------------------------------------------------------------------------- 2b. offline, then reconnect
+{
+  const dev = 'android_small_offline';
+  const { ctx, page, errs } = await newPage(browser, DEVICES.android_small, { stub: true });
+  await page.goto(`${LOCAL}/systems-lab/o360-engine`);
+  await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 30000 });
+  // Network failure for attempt inserts only, as a dropped connection would give.
+  await page.evaluate(() => {
+    window.__offline = true;
+    const from = window.apexSupabase.from;
+    window.apexSupabase.from = (t) => { const b = from(t); const ins = b.insert;
+      b.insert = (row) => (window.__offline && t === 'systems_lab_attempts' ? Promise.resolve({ data: null, error: { message: 'TypeError: Failed to fetch' } }) : ins(row)); return b; };
+  });
+  const s = scenario('o3-dx-06');
+  await openScenario(page, s.id);
+  for (const st of s.steps) await page.click(`input[name="${s.id}-${st.id}"][value="${bestOf(st)}"] + span`);
+  await page.click('.dx-form button[type=submit]');
+  await page.waitForSelector('.dx-illus');
+  const qKey = 'apex.systemsLab.scenarioQueue.v1.profile.11111111-1111-4111-8111-111111111111';
+  await page.waitForFunction((k) => localStorage.getItem(k), qKey, { timeout: 10000 }).catch(() => {});
+  const queued = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '[]'), qKey);
+  check(dev, 'offline: feedback still shown and the attempt is queued on this device under the member', queued.length === 1 && queued[0].row.item_id === 'o3-dx-06'
+    && queued[0].row.profile_id === '11111111-1111-4111-8111-111111111111' && (await page.evaluate(() => window.__writes.filter((w) => w.table === 'systems_lab_attempts').length)) === 0, queued);
+  await page.evaluate(() => { window.__offline = false; window.dispatchEvent(new Event('online')); });
+  await page.waitForFunction(() => window.__writes.some((w) => w.table === 'systems_lab_attempts'), null, { timeout: 10000 }).catch(() => {});
+  const sent = await page.evaluate(() => window.__writes.filter((w) => w.table === 'systems_lab_attempts').map((w) => w.row.client_attempt_id));
+  check(dev, 'reconnect: queued attempt sent once with its original idempotency key; queue cleared', sent.length === 1 && sent[0] === queued[0]?.row.client_attempt_id
+    && (await page.evaluate((k) => localStorage.getItem(k), qKey)) === null, sent);
   check(dev, 'no console errors', errs.length === 0, errs.slice(0, 3));
   await ctx.close();
 }

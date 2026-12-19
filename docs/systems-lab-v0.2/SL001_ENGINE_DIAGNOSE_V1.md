@@ -1,6 +1,6 @@
 # SL-001: Engine Diagnose v1 (GitHub issue #397)
 
-**Status:** Draft on branch `claude/sl001-engine-diagnose`. **Not released.** No merge, deploy, content promotion, entitlement change, production write or customer communication has been made. Promotion of any part needs instructor review and explicit owner approval.
+**Status:** Draft on branch `claude/sl001-engine-diagnose` (content 0.3.1 after release hardening, section 10). **Not released.** No merge, deploy, content promotion, entitlement change, production write or customer communication has been made. Promotion of any part needs instructor review and explicit owner approval.
 
 **Agents:** Claude Code (analysis, implementation, tests). Codex was not used. No agent has reviewed or approved the instructional accuracy of this content.
 
@@ -37,7 +37,7 @@ Test coverage before SL-001:
 | Production package (`scripts/systems-lab/package-site.mjs`) | Draft content files are excluded from the artifact | — |
 | Native (`mobile-expo/systems-lab`) | **Not implemented:** only Pitot-Static is bundled (`release.json`) | — |
 
-**Persistence gap (existing, not changed here):** scenario attempts made while offline are not queued. After the 3 tries the attempt is dropped and the result is lost. Lesson position, by contrast, has a local fallback and resyncs. The issue's "offline/reconnect" requirement is therefore **not met** for scenario attempts; see R-6.
+**Persistence gap (found in the audit; fixed in hardening, section 10):** scenario attempts made while offline were not queued; after 3 tries the result was lost. They are now queued on the device under the member's own key and resent on reconnect or the next submit, idempotently.
 
 ### 1.3 Registry, allowlist and review gates
 
@@ -47,12 +47,12 @@ Test coverage before SL-001:
 Release blockers for Diagnose v1:
 
 1. Instructor (CFI/CFII) technical review of o3-dx-05 to 07 (section 7), plus owner sign-off for each scenario and for the conceptual illustrations.
-2. Lycoming sources (section 4): not obtained. The issue asks for FAA **and** Lycoming references.
+2. Source decision (section 4): Lycoming L192B now verified for fouling; no Lycoming document was read for preignition or detonation. Owner/reviewer to accept FAA-only sourcing for o3-dx-05/06 or supply 60297-12.
 3. R7 edition and section, for the carried-over o3-dx-03 and 04.
 4. Owner decision on carrying the four approved scenarios into the 0.3.0 file (section 2, conflict C-1).
 5. Physical-device checks and a real screen reader (only emulated Chrome was tested).
-6. Offline queueing for scenario attempts (R-6), if required for release.
-7. A new owner approval record pinning the 0.3.0 content hash, and a registry promotion commit. **Not done; owner only.**
+6. ~~Offline queueing for scenario attempts (R-6)~~: done in hardening.
+7. Owner sign-off in `SL001_APPROVAL_RECORD.json` (prepared, pins the 0.3.1 content hash, all human decisions pending) and the separate promotion PR. **Owner only.**
 
 ## 2. Conflicts with the issue and how they were handled
 
@@ -88,7 +88,8 @@ Every scenario requires an answer to every step before any feedback appears; thi
 | R5 | FAA TCDS E-286 | Rev 20 (2009-08-10) | Ignition timing 25° BTC (already used by o3-dx-01) | Verified (Lab 002) |
 | R8 | FAA-S-ACS-6C | November 2023 | Task titles PA.I.G, PA.II.F and PA.IX.C confirmed from the local copy `APOS/references/faa/ACS/private_airplane_acs_6.pdf` | Task level **verified**; element codes are not shown to students (see 7.4) |
 | R9 | Aircraft POH/AFM | Per aircraft | Referenced generically; no values shown | — |
-| R11 | Lycoming operator documentation on detonation, preignition and plug fouling | — | — | **Not obtained: release blocker** |
+| R11 | Lycoming Service Letter L192B, Spark Plug Fouling | 1988-01-19 | Whole letter (2 pages): lead fouling from low operating temperature with a rich mixture, causing misfiring; operator recommendations | **Verified 2026-12-18** from lycoming.com; listed current and applicable to O-360 series engines in Lycoming index SSP-112-15 (July 2025). Cited in o3-dx-07 |
+| R12 | Lycoming Operator's Manual 60297-12 (O-360 series) | Edition not confirmed | — | **Identified, not read** (over the fetch tool's size limit; downloading needs owner permission). Not cited |
 
 ## 5. Technical limitations
 
@@ -99,7 +100,7 @@ Every scenario requires an answer to every step before any feedback appears; thi
 5. **No repair.** Maintenance troubleshooting and repair are not taught. The fouling scenario ends in a no-go decision, with diagnosis and repair left to maintenance.
 6. **Phones:** while scrolling the debrief on a phone, the released lab's pinned engine viewer covers the top of the screen. That is existing R2 behaviour in pinned files.
 7. **Preview hub:** on preview hosts, the hub fetches the 47 KB 0.3.0 file to count scenarios. Production does not fetch it.
-8. **Cache-busting:** `o360-engine.html` (pinned) references `systems-lab.css?v=0.2.0`. A future release of the new styles needs a cache-busting change through a release record.
+8. **Cache-busting:** resolved in hardening. The illustration styles moved from `systems-lab.css` (now byte-identical to `main`) to `lib/diagnose-illustration.css?v=0.3.0`, loaded on demand by the runner, so no pinned file or cache key changes.
 
 ## 6. Tests (run 2026-12-18, Node v26.13.1, Chrome with Playwright device emulation)
 
@@ -139,7 +140,8 @@ Open a branch preview with `?review` (no sign-in, no writes), then Inside the En
 - [ ] The magneto-check reasoning matches PHAK pp. 7-15 to 7-16: exceeding the limit, or stopping on one magneto, means do not fly; no drop at all is not normal; the causes include fouled plugs, wires and timing.
 - [ ] The high-elevation rich-mixture context matches PHAK p. 7-9.
 - [ ] "Do only what this airplane's POH/AFM provides, then repeat the check" is the right framing, and no clearing procedure is implied as universal.
-- [ ] The conservative choice ("taxi back for maintenance without further checks") as `plausible` rather than `best` is acceptable, or should be changed to `best`.
+- [ ] The 0.3.1 decision step (owner correction): returning for maintenance is always graded safe, and a POH/AFM procedure plus recheck is also acceptable; only take-off choices are incorrect. Confirm wording.
+- [ ] Lycoming L192B citation is appropriate as background for fouling (it is an owner/operator letter; no procedure from it is taught).
 - [ ] The table illustration is accurate as a concept. It does not say which magneto feeds which (upper or lower) plug, because that varies.
 
 ### 7.4 Cross-cutting
@@ -173,10 +175,36 @@ Open a branch preview with `?review` (no sign-in, no writes), then Inside the En
 | R-3 | Content taught as a procedure, or as pilot-performed repair | Low | High | POH/AFM deferral, no values, no repair wording (tested) |
 | R-4 | Draft shown in production | Low | High | Mode `draft`; file excluded from the production artifact and registry (unit and e2e tests) |
 | R-5 | Approved content drift | Low | Medium | Approved 0.2.0 file untouched; 0.3.0 carries scenarios 1 to 4 byte-identical (tested) |
-| R-6 | Scenario attempt lost offline | Medium | Low | Existing gap; self-check only, no readiness effect. Fix: queue attempts locally keyed by `client_attempt_id` (follow-up) |
-| R-7 | Missing Lycoming sources | Certain | Medium | Release blocker; FAA sources verified |
+| R-6 | Scenario attempt lost offline | Low | Low | Fixed: per-member local queue, idempotent by `client_attempt_id` (unit + e2e) |
+| R-7 | Lycoming sources incomplete for preignition/detonation | Certain | Medium | L192B verified for fouling; FAA-only for 05/06 pending owner/reviewer source decision |
 
 ## 9. Go / no-go
 
 - **Go** for instructor review on a branch preview.
 - **No-go** for release, pending blockers 1 to 7 in section 1.3.
+
+## 10. Release hardening (PR #398 owner brief, 2026-12-18)
+
+| Brief item | Result | Evidence |
+|---|---|---|
+| 1. Fouling grading | **Done.** o3-dx-07 `decide` step reframed: "Returning for maintenance is always an acceptable choice"; POH/AFM procedure + recheck also acceptable; only take-off choices incorrect. Content 0.3.1. | Unit test `o3-dx-07 grading: a safe return for maintenance is never penalized` |
+| 2. Sources | FAA citations re-checked. **Lycoming L192B verified and cited** (fouling). 60297-12 identified, not read. Source-sufficiency proposal for 05/06 recorded for owner/reviewer decision. | Section 4; `SL001_APPROVAL_RECORD.json` `source_decision` |
+| 3. Approval record | **Prepared, pending.** Pins 0.3.1 content digest; every human decision null. Gate test blocks release unless completed and matching. | `SL001_APPROVAL_RECORD.json`; test `release gate: ...` |
+| 4. Devices / screen readers | **Not performed** (no physical device or screen reader available to Claude). Emulated results only. Manual checklist in section 11. | — |
+| 5. Offline attempts | **Done.** Per-member queue (max 50, 30 days), resend on `online` and next submit, oldest first, duplicate = saved, foreign/expired rows never sent, permanent errors dropped. Production verified read-only: RLS on; insert/select own only; unique `(profile_id, client_attempt_id)`; no function or view reads the table. Portal readiness excludes lab data (`portal/test/labEvidenceIsolation.test.js`, CI). | 4 unit tests; e2e `android_small_offline` |
+| 6. Package / cache / CI | No draft leak (unit + e2e). `systems-lab.css` restored byte-identical to `main`: this fixes the **Mobile CI `typecheck-and-test` failure** on 5f131d3, caused by the native Pitot bundle inlining that file (native `lab:verify` re-verified locally: hash 3cc7085e…, unchanged). No Explore/Learn/Check pinned file modified. | CI on new head; section 6 |
+| 7. Promotion PR | Prepared separately (`claude/sl001-promote-diagnose`); its CI fails the release gate by design until item 3/4 human evidence is recorded. | Promotion PR body |
+
+## 11. Manual acceptance checklist (owner or delegated tester; record results in `SL001_APPROVAL_RECORD.json`)
+
+Use the branch preview `https://claude-sl001-engine-diagnose.apexaviation.pages.dev/systems-lab/o360-engine?review#diagnose`.
+
+| # | Device / AT | Check | Pass criteria |
+|---|---|---|---|
+| D1 | iPhone, Safari (note iOS version) | Scenarios 5–7 start to finish | Readable without zoom; no horizontal scroll; choices tappable; feedback only after Submit; illustration and "In words" text visible |
+| D2 | Android phone, Chrome (note version) | Same as D1 | Same |
+| D3 | iPhone + VoiceOver | Navigate a scenario by swipe | Each question read as a group with its choices; result announced/focused after Submit; illustration read via caption and "In words" text, not the visual strip |
+| D4 | Android + TalkBack | Same as D3 | Same |
+| D5 | Either phone, reduced motion on | Open Diagnose | Nothing animates in the debrief |
+| D6 | Either phone, signed in, airplane mode | Submit scenario 6 offline, then reconnect and reload | Feedback shown offline; attempt appears once in progress after reconnect |
+| D7 | Production URL after deploy | `apexaviationtx.com/systems-lab/o360-engine#diagnose` | Diagnose visible with 7 scenarios; Explore/Learn/Check unchanged |

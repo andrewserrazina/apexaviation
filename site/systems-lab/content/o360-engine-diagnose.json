@@ -1,11 +1,11 @@
 {
   "schema": "apex.systems-lab-diagnose/1",
   "lab": "o360-four-stroke",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "draft",
   "package": "o360-engine/0.1.2",
   "review": {
-    "status": "Draft for instructor review. Scenarios 1 to 4 are unchanged from version 0.2.0 (covered by the owner approval record of 2026-12-06); scenarios 5 to 7 are new and not yet reviewed. Shown only on preview builds.",
+    "status": "Draft for instructor review. Scenarios 1 to 4 are unchanged from version 0.2.0 (covered by the owner approval record of 2026-12-06); scenarios 5 to 7 are new and not yet reviewed (0.3.1: o3-dx-07 decision step reframed so a return for maintenance is graded as safe, owner request on PR #398). Shown only on preview builds.",
     "checklist": "docs/systems-lab-v0.2/SL001_ENGINE_DIAGNOSE_V1.md section 7",
     "carried_over": {
       "file": "content/o360-four-stroke-diagnose.json",
@@ -944,24 +944,24 @@
         },
         {
           "id": "decide",
-          "prompt": "What do you do?",
+          "prompt": "The magneto check is outside the POH/AFM limits. Which decision is safe?",
           "choices": [
             {
               "id": "a",
-              "text": "Do only what this airplane's POH/AFM provides for this situation, then repeat the check. If it is still outside limits, the airplane does not fly until the problem is corrected",
               "verdict": "best",
-              "feedback": "The PHAK is direct: if the rpm drop exceeds the allowable limit, or the engine stops on one magneto, do not fly the aircraft until the problem is corrected. Any procedure before a recheck must come from the POH/AFM for your airplane."
+              "text": "Do not take off as things stand. Returning for maintenance is always an acceptable choice; if this airplane's POH/AFM provides a procedure for this situation, using it and repeating the check is also acceptable. Either way, the airplane does not fly until the problem is corrected",
+              "feedback": "Both paths are safe: taxiing back for maintenance without further checks is never wrong, and a POH/AFM-provided procedure followed by a recheck within limits is also acceptable. The PHAK is direct: if the rpm drop exceeds the allowable limit, or the engine stops on one magneto, do not fly the aircraft until the problem is corrected."
             },
             {
               "id": "b",
-              "text": "Taxi back and have maintenance look at it, without any further checks",
-              "verdict": "plausible",
-              "feedback": "A sound, conservative decision: not flying and asking maintenance is always acceptable. The best answer adds that the POH/AFM may provide a procedure and a recheck. Either way, if the check is not within limits, the airplane does not fly."
+              "verdict": "incorrect",
+              "text": "Repeat the magneto check until one attempt is within limits, then take off",
+              "feedback": "A single in-limits result after repeated out-of-limits checks does not show the problem is corrected. Use only a procedure the POH/AFM provides, and if the check is still not clearly within limits, the airplane does not fly; returning for maintenance is always acceptable."
             },
             {
               "id": "c",
-              "text": "Take off: it runs smoothly on BOTH, so it will clear in the climb",
               "verdict": "incorrect",
+              "text": "Take off: it runs smoothly on BOTH, so it will clear in the climb",
               "feedback": "Running smoothly on BOTH can hide a problem in one ignition path, because the other plug in each cylinder still fires. An out-of-limits magneto check is a no-go until the problem is corrected."
             }
           ]
@@ -1028,6 +1028,7 @@
         "FAA-H-8083-25C (2023), ch. 7, pp. 7-15 to 7-16 (Ignition System; magneto check)",
         "FAA-H-8083-25C (2023), ch. 7, p. 7-9 (Mixture Control: spark plug fouling from an overly rich mixture)",
         "FAA-H-8083-3C Airplane Flying Handbook (2021), ch. 2, p. 2-21 (Before-Takeoff Check)",
+        "Lycoming Service Letter L192B, Spark Plug Fouling (1988-01-19; listed as current for O-360 series engines in Lycoming index SSP-112-15, July 2025): low operating temperature with a rich mixture can leave lead deposits that cause misfiring",
         "Aircraft POH/AFM (aircraft-specific; no values are shown)"
       ],
       "limitations": [

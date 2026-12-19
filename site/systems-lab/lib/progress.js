@@ -188,14 +188,74 @@ export async function recordLabAttempt(labId, labVersion, result) {
   return { saved: !res.error };
 }
 
-export async function recordScenarioAttempt(labId, contentVersion, scenarioId, result, clientAttemptId = crypto.randomUUID()) {
+export async function recordScenarioAttempt(labId, contentVersion, scenarioId, result, clientAttemptId = crypto.randomUUID(),
+  { store = localStore(), sleep } = {}) {
   const c = await client();
   if (!c) return { saved: false };
   const row = scenarioAttemptRow(c.id, labId, contentVersion, scenarioId, result, clientAttemptId);
-  const res = await withRetry(() => c.sb.from('systems_lab_attempts').insert(row));
+  await flushScenarioQueue({ store, c });                       // older offline attempts first, oldest first
+  const res = await withRetry(() => c.sb.from('systems_lab_attempts').insert(row), sleep ? { sleep } : undefined);
   const saved = !res.error || isDuplicate(res.error);
-  if (!saved) console.warn('Systems Lab: scenario result not saved (v172 applied?)', res.error.message);
+  if (saved) return { saved };
+  if (TRANSIENT(res.error)) { enqueueScenarioAttempt(row, store); return { saved: false, queued: true }; }
+  console.warn('Systems Lab: scenario result not saved (v172 applied?)', res.error.message);
   return { saved };
+}
+
+// ------------------------------------------------------------------------------------------- offline queue
+// Diagnose scenario attempts only (self-checks; never ACS evidence or readiness). An attempt whose save failed for a
+// transient reason (offline, network, 5xx) is kept on this device under the signed-in member's own key and sent
+// again later. The row keeps its client_attempt_id, so a resend that the server already stored is a duplicate
+// (unique index, v172) and counts as saved: no double counting. Rows are only ever sent for the member they belong
+// to (RLS "members insert own" enforces the same on the server). Permanent errors (RLS, constraint) drop the row.
+export const SCENARIO_QUEUE_MAX = 50;
+export const SCENARIO_QUEUE_MAX_AGE_DAYS = 30;
+const queueKey = (profileId) => 'apex.systemsLab.scenarioQueue.v1.profile.' + profileId;
+
+export function readScenarioQueue(profileId, store = localStore()) {
+  try { const q = JSON.parse(store?.getItem(queueKey(profileId)) || '[]'); return Array.isArray(q) ? q : []; } catch { return []; }
+}
+function writeScenarioQueue(profileId, queue, store) {
+  try {
+    if (queue.length) store?.setItem(queueKey(profileId), JSON.stringify(queue));
+    else store?.removeItem(queueKey(profileId));
+  } catch { /* private mode or full: the attempt is lost, as before */ }
+}
+
+/** Pure-ish: add a validated scenario row to its owner's queue (deduplicated by client_attempt_id, capped). */
+export function enqueueScenarioAttempt(row, store = localStore(), now = new Date()) {
+  if (row?.attempt_type !== 'diagnostic_scenario' || !row.profile_id || !row.client_attempt_id) throw new Error('not a scenario attempt row');
+  const queue = readScenarioQueue(row.profile_id, store).filter((e) => e.row?.client_attempt_id !== row.client_attempt_id);
+  queue.push({ row, queued_at: now.toISOString() });
+  writeScenarioQueue(row.profile_id, queue.slice(-SCENARIO_QUEUE_MAX), store);
+}
+
+/** Send this member's queued attempts, oldest first. Stops at the first transient failure (still offline). */
+export async function flushScenarioQueue({ store = localStore(), c = null, now = new Date() } = {}) {
+  c = c || await client();
+  if (!c) return { sent: 0, left: 0 };
+  const maxAge = SCENARIO_QUEUE_MAX_AGE_DAYS * 864e5;
+  let queue = readScenarioQueue(c.id, store)
+    .filter((e) => e?.row?.profile_id === c.id && now - new Date(e.queued_at) <= maxAge);
+  let sent = 0;
+  while (queue.length) {
+    const { error } = await c.sb.from('systems_lab_attempts').insert(queue[0].row).then((r) => r, (e) => ({ error: e }));
+    if (error && TRANSIENT(error)) break;
+    if (error && !isDuplicate(error)) console.warn('Systems Lab: queued scenario result dropped', error.message);
+    else sent++;
+    queue = queue.slice(1);
+  }
+  writeScenarioQueue(c.id, queue, store);
+  return { sent, left: queue.length };
+}
+
+// Resend when the browser reports it is back online. Reads only this device's storage until a queue exists.
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('online', () => {
+    const store = localStore();
+    try { if (!store || !Object.keys(store).some((k) => k.startsWith('apex.systemsLab.scenarioQueue.v1.'))) return; } catch { return; }
+    flushScenarioQueue({ store }).catch(() => {});
+  });
 }
 
 // One handle per open guide. Never infer ownership from the session at save

@@ -1,0 +1,58 @@
+{
+  "schema": "apex.systems-lab-approval-record/1",
+  "title": "SL-001 Engine Diagnose v1: release approval record",
+  "issue": 397,
+  "pull_request": 398,
+  "prepared": "2026-12-18",
+  "prepared_by": "Claude Code. Claude prepared this record and the evidence it points to; Claude did not perform, and this record does not represent, any human technical review, instructor review or physical-device test.",
+  "owner_authorization": {
+    "date": "2026-12-18",
+    "source": "PR #398 owner comments 7859508013, 7859509259 and 7859521881",
+    "scope": "Deployment of SL-001 Engine Diagnose v1 once the release acceptance gates are met. Recorded by the owner as not evidence that the gates are met and not approval of unreviewed changes."
+  },
+  "decision": "pending",
+  "content": {
+    "file": "site/systems-lab/content/o360-engine-diagnose.json",
+    "version": "0.3.1",
+    "content_sha256": "d3db3f56f4853da31986bb4aabdad5ed0681ded16ea1aadeaa5ad7b958aaadbe",
+    "digest_method": "test/systems-lab/tools/approval-digest.mjs (top-level status and review excluded)",
+    "carried_over": {
+      "file": "site/systems-lab/content/o360-four-stroke-diagnose.json",
+      "version": "0.2.0",
+      "content_sha256": "50a3110d7e752aa75442b3ce68c3cc83fc44a203803392a4a081d0137d78c062",
+      "approval": "instructor-approval-record.json (owner, 2026-12-06)",
+      "scenarios": ["o3-dx-01", "o3-dx-02", "o3-dx-03", "o3-dx-04"]
+    }
+  },
+  "gates": {
+    "grading_correction": { "status": "done", "evidence": "o3-dx-07 decide step reframed in 0.3.1; unit test 'o3-dx-07 grading: a safe return for maintenance is never penalized'" },
+    "technical_instructor_review": {
+      "status": "pending",
+      "required": "CFI/CFII technical review of o3-dx-05, o3-dx-06, o3-dx-07 and the conceptual illustrations against SL001_ENGINE_DIAGNOSE_V1.md section 7",
+      "scenarios": { "o3-dx-05": null, "o3-dx-06": null, "o3-dx-07": null, "illustrations": null },
+      "reviewer": null, "credentials": null, "date": null
+    },
+    "source_decision": {
+      "status": "pending",
+      "verified": [
+        "FAA-H-8083-25C (2023) pp. 7-9, 7-15/7-16, 7-19/7-20, Glossary",
+        "FAA-H-8083-3C (2021) p. 2-21",
+        "FAA-S-ACS-6C (November 2023) tasks PA.I.G, PA.II.F, PA.IX.C",
+        "TCDS E-286 Rev 20 (2009-08-10)",
+        "Lycoming Service Letter L192B Spark Plug Fouling (1988-01-19); current and applicable to O-360 series per Lycoming index SSP-112-15 (July 2025)"
+      ],
+      "not_read": ["Lycoming Operator's Manual 60297-12 (O-360 series): identified on lycoming.com but not read (file over the fetch tool's size limit; a download needs owner permission)"],
+      "proposal": "Accept FAA sources for preignition and detonation (o3-dx-05/06) and L192B plus FAA sources for fouling (o3-dx-07); or supply the 60297-12 sections for review",
+      "decided_by": null, "date": null
+    },
+    "physical_device_accessibility": {
+      "status": "pending",
+      "emulated_only": "Chrome device emulation (Playwright): desktop, iPhone SE, small Android, tablet, 200% zoom, no-WebGL with reduced motion, offline/reconnect. Not physical devices, not Safari/WebKit, not VoiceOver or TalkBack.",
+      "required": ["physical iPhone in Safari", "physical Android in Chrome", "VoiceOver", "TalkBack"],
+      "results": null, "tester": null, "date": null
+    },
+    "offline_attempt_persistence": { "status": "done", "evidence": "lib/progress.js scenario queue; unit tests 'offline: ...'; e2e android_small_offline. Production RLS and unique index verified read-only 2026-12-18" },
+    "ci_packaging_rollback": { "status": "pending", "required": "All CI checks green on the final heads of #398 and the promotion PR; production package check; rollback = revert the promotion commit" }
+  },
+  "owner_signoff": { "decision": null, "date": null, "content_sha256": null }
+}

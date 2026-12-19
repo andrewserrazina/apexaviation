@@ -140,7 +140,17 @@ const fill = (el, ...kids) => el.replaceChildren(...kids.flat().filter((k) => k 
 /** A debrief illustration as plain HTML (no canvas or WebGL, no animation). Positions in a crank strip are qualitative
  *  (0 = early in the compression stroke, 0.5 = top centre, 1 = later in the power stroke); the visual part is
  *  decorative and the same content is always given as text. */
+// Own stylesheet, versioned for cache busting; not systems-lab.css, which released pages and the native bundle pin.
+export const ILLUSTRATION_CSS = '/systems-lab/lib/diagnose-illustration.css?v=0.3.0';
+function ensureIllustrationStyles() {
+  if (typeof document === 'undefined' || document.querySelector('link[data-dx-illus]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet'; link.href = ILLUSTRATION_CSS; link.dataset.dxIllus = '';
+  document.head.append(link);
+}
+
 export function renderIllustration(ill) {
+  ensureIllustrationStyles();
   const capId = `dx-ill-${Math.random().toString(36).slice(2, 9)}`;
   const fig = h('figure', { class: `dx-illus dx-illus--${ill.kind}`, role: 'group', 'aria-labelledby': capId });
   fig.append(h('figcaption', { id: capId, class: 'dx-illus__cap' },

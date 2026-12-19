@@ -9,7 +9,7 @@
   },
   "packaging": {
     "note": "Release packager allowlist (scripts/systems-lab/package-site.mjs), paths relative to site/systems-lab/. The production artifact contains only these framework files plus the assets of released labs and released modes; every other file under site/systems-lab/ is left out. Previews get the full tree.",
-    "framework": ["index.html", "hub.js", "systems-lab.css", "content/labs.json", "lib/release.js", "lib/shell.js", "lib/track.js", "lib/progress.js", "lib/lesson.js", "lib/diagnose.js", "lib/dispose.js", "vendor/"]
+    "framework": ["index.html", "hub.js", "systems-lab.css", "content/labs.json", "lib/release.js", "lib/shell.js", "lib/track.js", "lib/progress.js", "lib/lesson.js", "lib/diagnose.js", "lib/diagnose-illustration.css", "lib/dispose.js", "vendor/"]
   },
   "labs": [
     {

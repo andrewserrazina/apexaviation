@@ -28,7 +28,7 @@ const fresh = v3.scenarios.filter((s) => NEW.includes(s.id));
 const textOf = (s) => JSON.stringify(s);
 
 // ------------------------------------------------------------------------------------------- registry and gating
-test('registry: Diagnose points at the 0.3.0 draft and stays draft; Explore, Learn and Check stay released', () => {
+test('registry: Diagnose points at the SL-001 draft and stays draft; Explore, Learn and Check stay released', () => {
   assert.equal(engine.modes.diagnose.content, '/systems-lab/content/o360-engine-diagnose.json');
   assert.equal(engine.modes.diagnose.status, 'draft');
   for (const m of ['explore', 'learn', 'check']) assert.equal(engine.modes[m].status, 'released', m);
@@ -132,8 +132,23 @@ test('responses defer to the POH/AFM and never teach pilot-performed repair', ()
   }
   const fouling = fresh.find((s) => s.id === 'o3-dx-07');
   const decide = fouling.steps.find((st) => st.id === 'decide');
-  assert.match(decide.choices.find((c) => c.verdict === 'best').text, /does not fly until the problem is corrected/);
+  const best = decide.choices.find((c) => c.verdict === 'best');
+  assert.match(best.text, /does not fly until the problem is corrected/);
   assert.equal(decide.choices.find((c) => /Take off/.test(c.text)).verdict, 'incorrect');
+});
+
+test('o3-dx-07 grading: a safe return for maintenance is never penalized (owner correction, PR #398)', () => {
+  const fouling = fresh.find((s) => s.id === 'o3-dx-07');
+  const decide = fouling.steps.find((st) => st.id === 'decide');
+  const best = decide.choices.find((c) => c.verdict === 'best');
+  assert.match(best.text, /Returning for maintenance is always an acceptable choice/);
+  assert.match(best.feedback, /never wrong/);
+  // No choice that proposes a no-go / return for maintenance is graded below best, in any step of the scenario.
+  for (const st of fouling.steps) for (const c of st.choices) {
+    if (/(taxi back|return(ing)? for maintenance|have maintenance)/i.test(c.text)) assert.equal(c.verdict, 'best', `${st.id}/${c.id}: ${c.text}`);
+  }
+  // Every non-best choice in the decision step is a decision to fly with the check unresolved.
+  for (const c of decide.choices.filter((x) => x.verdict !== 'best')) assert.match(c.text, /take off/i, c.id);
 });
 
 test('preignition and detonation are distinguished by timing and mechanism', () => {
@@ -153,19 +168,21 @@ test('no rpm, power, temperature, pressure or POH limit values are invented', ()
   for (const s of fresh) {
     const t = textOf(s);
     assert.ok(!/\b\d{2,5}\s*(rpm|hp|psi|°|degrees? ?[CF]|inHg|"Hg|percent|%)/i.test(t.replace(/25 degrees BTC/g, '')), s.id);
-    assert.ok(!/\b\d{3,5}\b/.test(t.replace(/E-286|8083-\d+C|2009-08-10|\b20\d\d\b|\b3[0-9]0\b|336|370/g, '')), `${s.id}: stray number`);
+    assert.ok(!/\b\d{3,5}\b/.test(t.replace(/E-286|8083-\d+C|2009-08-10|1988-01-19|SSP-112-15|\b20\d\d\b|\b3[0-9]0\b|336|370/g, '')), `${s.id}: stray number`);
   }
 });
 
 test('sources carry editions or revision dates; ACS mapped at task level to real FAA-S-ACS-6C tasks', () => {
   const ACS_TASKS = { 'PA.I.G': 'Operation of Systems', 'PA.II.F': 'Before Takeoff Check', 'PA.IX.C': 'Systems and Equipment Malfunctions' };
   for (const s of fresh) {
-    for (const src of s.sources.filter((x) => !/POH\/AFM/.test(x))) assert.match(src, /\((19|20)\d\d(-\d\d-\d\d)?\)|Rev \d+ \(\d{4}-\d\d-\d\d\)/, `${s.id}: ${src}`);
+    for (const src of s.sources.filter((x) => !/POH\/AFM/.test(x))) assert.match(src, /\((19|20)\d\d(-\d\d-\d\d)?[);]|Rev \d+ \(\d{4}-\d\d-\d\d\)/, `${s.id}: ${src}`);
     assert.ok(s.sources.some((x) => /FAA-H-8083-25C/.test(x)), `${s.id}: PHAK`);
     for (const code of s.acs) assert.ok(code in ACS_TASKS, `${s.id}: ${code} is a verified task`);
     assert.ok(!s.acs.some((c) => /\.K\d|\.R\d|\.S\d/.test(c)), `${s.id}: no element-level codes shown to students`);
   }
   assert.deepEqual(fresh.find((s) => s.id === 'o3-dx-07').acs, ['PA.II.F', 'PA.I.G']);
+  // Lycoming primary source read and verified 2026-12-18 (see SL001 doc section 4).
+  assert.ok(fresh.find((s) => s.id === 'o3-dx-07').sources.some((x) => /Lycoming Service Letter L192B/.test(x)));
 });
 
 // ------------------------------------------------------------------------------------------- model agreement
@@ -204,7 +221,7 @@ test('progress: attempts are self-checks keyed by scenario id, idempotent by cli
     '22222222-2222-4222-8222-222222222222');
   assert.equal(row.attempt_type, 'diagnostic_scenario');
   assert.equal(row.item_id, 'o3-dx-05');
-  assert.equal(row.lab_version, '0.3.0');
+  assert.equal(row.lab_version, v3.version);
   assert.equal(row.client_attempt_id, '22222222-2222-4222-8222-222222222222');
   assert.ok(!Object.keys(row).some((k) => /readiness|evidence|acs/i.test(k)), 'no ACS evidence or readiness fields');
   const ids = v3.scenarios.map((x) => x.id);
@@ -220,4 +237,115 @@ test('progress: attempts are self-checks keyed by scenario id, idempotent by cli
   assert.equal(l.scenarioStatus['o3-dx-05'], 'attempted', 'repeated failed attempts count once');
   assert.equal(l.scenarioStatus['o3-dx-06'], null, 'another lab\'s attempt is not counted here');
   assert.deepEqual(l.knowledge, { attempts: 0, passed: false }, 'diagnose attempts never count as the knowledge check');
+});
+
+// ------------------------------------------------------------------------------------------- offline queue (gate 5)
+import { recordScenarioAttempt, flushScenarioQueue, readScenarioQueue, enqueueScenarioAttempt, SCENARIO_QUEUE_MAX }
+  from '../../site/systems-lab/lib/progress.js';
+
+const PROFILE_A = '00000000-0000-4000-8000-00000000000a';   // synthetic
+const PROFILE_B = '00000000-0000-4000-8000-00000000000b';
+function memStore() {
+  const m = new Map();
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), _m: m };
+}
+// Fake Supabase with a server-side unique index on client_attempt_id and RLS "members insert own".
+function fakeServer(profileId) {
+  const server = { rows: [], online: false, session: profileId };
+  const sb = {
+    auth: { getSession: async () => ({ data: { session: server.session ? { user: { id: server.session } } : null } }) },
+    from: () => ({ insert: async (row) => {
+      if (!server.online) return { error: { message: 'TypeError: Failed to fetch' } };
+      if (row.profile_id !== server.session) return { error: { code: '42501', message: 'new row violates row-level security policy' } };
+      if (server.rows.some((r) => r.client_attempt_id === row.client_attempt_id)) return { error: { code: '23505', message: 'duplicate key' } };
+      server.rows.push(row); return { data: null };
+    } }),
+  };
+  return { server, sb };
+}
+const passResult = { score: 3, total: 3, passed: true, results: [{ id: 'a', correct: true, answered: true, verdict: 'best' }] };
+const noSleep = { sleep: async () => {} };
+
+test('offline: a scenario attempt is queued under its owner and sent once on reconnect (idempotent)', async () => {
+  const { server, sb } = fakeServer(PROFILE_A); globalThis.window = { apexSupabase: sb };
+  const store = memStore();
+  const id = '11111111-1111-4111-8111-111111111111';
+  const r1 = await recordScenarioAttempt('o360-four-stroke', v3.version, 'o3-dx-07', passResult, id, { store, ...noSleep });
+  assert.deepEqual(r1, { saved: false, queued: true });
+  assert.equal(readScenarioQueue(PROFILE_A, store).length, 1);
+  assert.equal(readScenarioQueue(PROFILE_B, store).length, 0, 'never stored under another profile');
+  // Same attempt retried while still offline does not duplicate the queue entry.
+  await recordScenarioAttempt('o360-four-stroke', v3.version, 'o3-dx-07', passResult, id, { store, ...noSleep });
+  assert.equal(readScenarioQueue(PROFILE_A, store).length, 1);
+  server.online = true;
+  assert.deepEqual(await flushScenarioQueue({ store }), { sent: 1, left: 0 });
+  assert.equal(server.rows.length, 1); assert.equal(server.rows[0].client_attempt_id, id);
+  assert.equal(server.rows[0].attempt_type, 'diagnostic_scenario');
+  // A resend of a row the server already has is a duplicate and counts as saved: no second row.
+  enqueueScenarioAttempt(server.rows[0], store);
+  assert.deepEqual(await flushScenarioQueue({ store }), { sent: 1, left: 0 });
+  assert.equal(server.rows.length, 1);
+  assert.equal(store._m.size, 0, 'queue key removed when empty');
+});
+
+test('offline: the next submit sends older queued attempts first; a different signed-in member never sends them', async () => {
+  const { server, sb } = fakeServer(PROFILE_A); globalThis.window = { apexSupabase: sb };
+  const store = memStore();
+  await recordScenarioAttempt('o360-four-stroke', v3.version, 'o3-dx-05', passResult, '22222222-2222-4222-8222-222222222222', { store, ...noSleep });
+  // Member B signs in on the same device while online: A's queue is not touched or sent.
+  server.online = true; server.session = PROFILE_B;
+  await recordScenarioAttempt('o360-four-stroke', v3.version, 'o3-dx-06', passResult, '33333333-3333-4333-8333-333333333333', { store, ...noSleep });
+  assert.deepEqual(server.rows.map((r) => [r.profile_id, r.item_id]), [[PROFILE_B, 'o3-dx-06']]);
+  assert.equal(readScenarioQueue(PROFILE_A, store).length, 1);
+  // A signs back in: the queued attempt goes first, then the new one.
+  server.session = PROFILE_A;
+  await recordScenarioAttempt('o360-four-stroke', v3.version, 'o3-dx-07', passResult, '44444444-4444-4444-8444-444444444444', { store, ...noSleep });
+  assert.deepEqual(server.rows.slice(1).map((r) => r.item_id), ['o3-dx-05', 'o3-dx-07']);
+  assert.equal(readScenarioQueue(PROFILE_A, store).length, 0);
+});
+
+test('offline: tampered or foreign rows in a queue are never sent; permanent errors drop the row; queue is capped', async () => {
+  const { server, sb } = fakeServer(PROFILE_A); globalThis.window = { apexSupabase: sb };
+  const store = memStore();
+  const row = (n, profile = PROFILE_A) => ({ profile_id: profile, lab_id: 'o360-four-stroke', lab_version: v3.version, attempt_type: 'diagnostic_scenario',
+    item_id: 'o3-dx-07', client_attempt_id: `55555555-5555-4555-8555-${String(n).padStart(12, '0')}`, results: [], score: 1, total: 1, passed: true });
+  store.setItem('apex.systemsLab.scenarioQueue.v1.profile.' + PROFILE_A, JSON.stringify([{ row: row(1, PROFILE_B), queued_at: new Date().toISOString() },
+    { row: row(2), queued_at: '2000-01-01T00:00:00Z' }, { row: row(3), queued_at: new Date().toISOString() }]));
+  server.online = true;
+  assert.deepEqual(await flushScenarioQueue({ store }), { sent: 1, left: 0 });
+  assert.deepEqual(server.rows.map((r) => r.client_attempt_id.slice(-1)), ['3'], 'foreign-owner row and expired row skipped');
+  for (let i = 0; i < SCENARIO_QUEUE_MAX + 5; i++) enqueueScenarioAttempt(row(100 + i), store);
+  assert.equal(readScenarioQueue(PROFILE_A, store).length, SCENARIO_QUEUE_MAX);
+  assert.throws(() => enqueueScenarioAttempt({ ...row(9), attempt_type: 'knowledge_check' }, store), /not a scenario/);
+});
+
+test('offline queue never touches readiness or ACS evidence tables', () => {
+  const src = fs.readFileSync(new URL('../../site/systems-lab/lib/progress.js', import.meta.url), 'utf8');
+  for (const t of ['task_evidence', 'readiness', 'acs_']) assert.ok(!new RegExp(`from\\(['"][^'"]*${t}`).test(src), t);
+  assert.ok(!/from\(['"](?!systems_lab_attempts|portal_lesson_progress)/.test(src), 'only the two Systems Lab tables are written');
+});
+
+// ------------------------------------------------------------------------------------------- release gate (approval evidence)
+test('release gate: O-360 Diagnose can be released only with a completed SL-001 approval record matching the exact content', () => {
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_APPROVAL_RECORD.json'), 'utf8'));
+  const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/systems-lab/content/labs.json'), 'utf8'));
+  const mode = reg.labs.find((l) => l.id === 'o360-four-stroke').modes.diagnose;
+  const file = path.join(ROOT, 'site', mode.content.replace(/^\//, ''));
+  const json = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.equal(record.content.file, path.relative(ROOT, file).replace(/\\/g, '/'));
+  assert.match(record.prepared_by, /did not perform.*human technical review/);
+  if (record.decision === 'approve') {
+    // Approval must name the exact content, and every gate must carry a human decision.
+    assert.equal(approvalDigest(record.content.file, json), record.content.content_sha256, 'content changed after approval');
+    assert.equal(record.owner_signoff.content_sha256, record.content.content_sha256);
+    assert.ok(record.owner_signoff.decision === 'approve' && record.owner_signoff.date);
+    for (const [name, g] of Object.entries(record.gates)) assert.equal(g.status, 'done', `gate ${name} not done`);
+    const tr = record.gates.technical_instructor_review;
+    assert.ok(tr.reviewer && tr.credentials && tr.date && Object.values(tr.scenarios).every((v) => v === 'approve'), 'instructor review incomplete');
+    assert.ok(record.gates.physical_device_accessibility.results && record.gates.physical_device_accessibility.tester, 'device results missing');
+  } else {
+    assert.equal(record.decision, 'pending');
+    assert.notEqual(mode.status, 'released', 'Diagnose cannot be released while the SL-001 approval record is pending');
+    assert.notEqual(json.status, 'released');
+  }
 });
