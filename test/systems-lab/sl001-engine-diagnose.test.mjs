@@ -357,4 +357,9 @@ test('release gate: an owner exception cannot cover instructor review, claim pas
   has(mutate((r) => { r.gates.physical_device_accessibility.exception.not_a_pass = ''; }), /not a pass/);
   has(mutate((r) => { r.decision = 'approve'; }), /decision does not match/);
   has(mutate((r) => { r.content.content_sha256 = '0'.repeat(64); }), /content changed/);
+  if (record.gates.production_draft_exclusion?.status === 'owner_exception') {
+    has(mutate((r) => { r.gates.production_draft_exclusion.exception.not_met = []; }), /missing from not_met/);
+    has(mutate((r) => { r.owner_signoff.exceptions_accepted = ['physical_device_accessibility']; }), /name exactly the excepted gates/);
+    has(mutate((r) => { r.gates.ci_packaging_rollback.status = 'owner_exception'; }), /ci_packaging_rollback cannot be excepted/);
+  }
 });

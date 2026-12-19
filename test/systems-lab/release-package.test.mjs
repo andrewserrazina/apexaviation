@@ -194,6 +194,22 @@ test('SL001 release record pins the exact Diagnose files and requires the comple
   }
 });
 
+test('raw-site exposure owner exception: covers exactly the files the raw site serves beyond the package, nothing more', () => {
+  const approval = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2', SL001.approval_record), 'utf8'));
+  const gate = approval.gates.production_draft_exclusion;
+  const rawOnly = srcFiles.filter((f) => !prodFiles.includes(f)).sort();
+  const differs = srcFiles.filter((f) => prodFiles.includes(f) && !fs.readFileSync(path.join(SITE, f)).equals(fs.readFileSync(path.join(PROD, f))));
+  assert.deepEqual(differs, ['systems-lab/content/labs.json'], 'only the registry may differ between raw and packaged copies');
+  if (gate?.status === 'owner_exception') {
+    // Pinned: a new unreleased file reaching the raw site is not covered and fails here.
+    assert.deepEqual(rawOnly, [...gate.exception.scope.files].sort(), 'raw-site exposure differs from the owner exception scope');
+    // The packaged artifact still excludes every one of them: the exception is for live hosting only.
+    for (const f of gate.exception.scope.files) assert.ok(!prodFiles.includes(f), `${f} must stay out of the package`);
+  } else {
+    assert.equal(gate?.status ?? 'done', 'done');
+  }
+});
+
 test('withdrawing the engine restores both redirects before the catch-all and excludes its assets', () => {
   const fixture = path.join(tmp, 'withdrawn');
   const output = path.join(tmp, 'rollback');
