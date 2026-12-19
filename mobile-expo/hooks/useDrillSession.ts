@@ -3,6 +3,7 @@ import type { MobilePracticeRevealResponse, SelfRating } from '../../shared/mobi
 import { startDailyDrill } from '../lib/api/dailyDrill'
 import { completePractice, revealQuestion } from '../lib/api/practice'
 import { ApiError, logDevError } from '../lib/api/errors'
+import { trackEngagement } from '../lib/engagement'
 import { clearDrillProgress, loadDrillProgress, saveDrillProgress } from '../lib/drillProgressStorage'
 import {
   allQuestionsRated,
@@ -52,6 +53,11 @@ export function useDrillSession(drillId: string) {
       const result = await startDailyDrill(drillId)
       setSessionId(result.session_id)
       setDrillStatus(result.drill.status)
+      // AA-UX-002: a drill counts as started only once a linked session
+      // exists. A daily_drills row alone means it was offered on Home.
+      if (result.session_id && result.drill.status !== 'completed') {
+        void trackEngagement('daily_drill_started', { drill_id: drillId })
+      }
 
       // Restore saved ratings only -- never restore `revealed`. The
       // debrief content behind a revealed question isn't itself
@@ -132,6 +138,7 @@ export function useDrillSession(drillId: string) {
       const responses = buildCompleteResponses(state)
       const result = await completePractice(sessionId, responses)
       setCompleteResult({ score: result.score, total: result.total, alreadyCompleted: result.already_completed })
+      if (!result.already_completed) void trackEngagement('daily_drill_completed', { drill_id: drillId, attempt_id: sessionId })
       await clearDrillProgress(sessionId)
     } catch (err) {
       logDevError('useDrillSession.complete', err)

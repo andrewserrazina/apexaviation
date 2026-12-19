@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import type { MobileAcsTaskRef, MobilePracticeRevealResponse, SelfRating } from '../../shared/mobile-dto'
 import { completePractice, resumePractice, revealQuestion } from '../lib/api/practice'
+import { trackEngagement } from '../lib/engagement'
 import { ApiError, logDevError } from '../lib/api/errors'
 import { clearActivePracticeSessionIfMatches } from '../lib/activePracticeStorage'
 import { clearDrillProgress, loadDrillProgress, saveDrillProgress } from '../lib/drillProgressStorage'
@@ -218,6 +219,10 @@ export function useAdHocPracticeSession(sessionId: string, options: UseAdHocPrac
       await clearDrillProgress(sessionId)
       if (options.userId) await clearActivePracticeSessionIfMatches(options.userId, sessionId)
       setCompleteResult({ score: result.score, total: result.total, alreadyCompleted: result.already_completed })
+      // AA-UX-002: mode is the server attempt mode, as on web.
+      if (!result.already_completed) {
+        void trackEngagement('practice_session_completed', { mode: 'dpe_questions', question_count: result.total, attempt_id: sessionId })
+      }
     } catch (err) {
       logDevError('useAdHocPracticeSession.complete', err)
       setCompleteError(

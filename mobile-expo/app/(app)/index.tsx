@@ -293,7 +293,7 @@ function FreeCheckridePrepTeaser() {
   return (
     <Card accent="gold">
       <SectionHeader title="Ready for the full Checkride Prep System?" icon="ribbon-outline" accent="gold" />
-      <CheckridePrepPaywall showHeading={false} />
+      <CheckridePrepPaywall showHeading={false} surface="native_home_paywall" />
     </Card>
   )
 }

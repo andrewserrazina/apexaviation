@@ -3,6 +3,7 @@ import type { MobileModuleQuizQuestion } from '../../shared/mobile-dto'
 import { recordGroundSchoolEvidence, submitModuleQuizAttempt } from '../lib/api/groundSchoolDirect'
 import { refreshReadiness } from '../lib/api/readiness'
 import { ApiError, logDevError } from '../lib/api/errors'
+import { trackEngagement } from '../lib/engagement'
 
 // Self-study, not a proctored exam -- correct answers/model answers
 // arrive with the questions (mirrors dpe_questions' own model_answer
@@ -46,6 +47,8 @@ export function useModuleQuiz(profileId: string | null, courseId: string, module
       setScore(newScore)
       setTotal(newTotal)
       setSubmitted(true)
+      // AA-UX-002: only after the attempt row was saved (same rule as web).
+      void trackEngagement('learning_content_completed', { content_type: 'ground_school_module', content_id: moduleId, completion_basis: 'module_quiz_saved' })
 
       // Sprint 3/4 evidence pipeline, ported verbatim: only questions with
       // a real content_acs_mappings row ever produce evidence (the RPC is
