@@ -1,0 +1,45 @@
+{
+  "schema": "apex.systems-lab-release-record/1",
+  "title": "SL-001: release of O-360 Diagnose v1 (adds to LAB002-R5)",
+  "lab": "o360-four-stroke",
+  "extends": "LAB002_R5_RELEASE.json",
+  "modes": [
+    "diagnose"
+  ],
+  "prepared": "2026-12-18",
+  "prepared_by": "Claude Code. Claude prepared this record; it is not an approval.",
+  "approval_record": "SL001_APPROVAL_RECORD.json",
+  "owner_release_approval": "2026-12-19",
+  "owner_release_approval_note": "Owner release decision 2026-12-19 (PR #402 comment 7872008022; owner instruction in chat the same day): release Diagnose v0.3.1 as is. SL001_APPROVAL_RECORD.json decision is approve_with_owner_exception: the physical-device/accessibility gate is an owner exception, not a pass (Android Chrome, TalkBack and D1-D6 per-item results unverified). See SL001_DEPLOYMENT_RUNBOOK.md section 6.",
+  "owner_exceptions": [
+    "physical_device_accessibility"
+  ],
+  "assets": [
+    {
+      "file": "content/o360-engine-diagnose.json",
+      "sha256": "2807ae9f15b6869344b7c919ce3c23d2512c2f61772216ffa360d3e7b00a68af",
+      "version": "0.3.1",
+      "content_sha256": "d3db3f56f4853da31986bb4aabdad5ed0681ded16ea1aadeaa5ad7b958aaadbe"
+    },
+    {
+      "file": "content/o360-four-stroke-components.json",
+      "sha256": "cf0b75f40f7ab7bf4b5b387d9282e35311bcddaff713693b781323f912a15294",
+      "version": "0.2.0",
+      "content_sha256": "e6b2e3f8f5e82c09544bbce25ed3852d1ad51fb67064ee374ba69009310c31b5"
+    },
+    {
+      "file": "lib/diagnose.js",
+      "sha256": "40bf2d4c81394929e4ffd11fd6bd6726606d54900edf66da8282d57a7fda1639"
+    },
+    {
+      "file": "lib/diagnose-illustration.css",
+      "sha256": "2771415ab65b0d81761715a00643835415af2821c1e3e7b5f22ac973275ed594"
+    },
+    {
+      "file": "lib/progress.js",
+      "sha256": "503aec81df35de444555c7d64491bede413f4e7b62fa5952168b1afd78a29b2c"
+    }
+  ],
+  "explore_effect": "When Diagnose is released, the pinned o360-app.js loads content/o360-four-stroke-components.json and shows its part descriptions in Explore in place of the one-line lesson notes. No pinned file changes.",
+  "rollback": "Revert the promotion merge commit on main (registry status and these two content statuses only); Cloudflare Pages redeploys main. No database change. Queued offline attempts remain valid rows."
+}

@@ -2,8 +2,10 @@
   "schema": "apex.systems-lab-components/1",
   "lab": "o360-four-stroke",
   "version": "0.2.0",
-  "status": "draft",
-  "review": { "status": "Draft for instructor review (checklist section D2). Replaces the one-line part notes when shown." },
+  "status": "released",
+  "review": {
+    "status": "Released with O-360 Diagnose under SL001_RELEASE.json. Text unchanged from the owner approval of 2026-12-06 (instructor-approval-record.json). Replaces the one-line part notes when shown."
+  },
   "note": "Keys match the part kinds the engine view reports on selection (lib/engine3d.js). Relationships describe the educational model; geometry is representative.",
   "components": {
     "piston": {

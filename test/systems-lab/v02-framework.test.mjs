@@ -51,9 +51,13 @@ test('registry statuses match the real approval state (no mode marked released a
   assert.equal(o360.status, 'released');
   assert.equal(o360Lesson.status, 'released');
   assert.ok(o360Manifest.review.open_gates.includes('instructor_technical_review'));
-  assert.deepEqual(visibleModes(o360, PROD), ['explore', 'learn', 'check']);
-  assert.equal(o360.modes.diagnose.status, 'draft');
-  for (const f of [pitotDx, o360Dx, o360Parts]) assert.equal(f.status, 'draft');
+  // Released O-360 modes are exactly those listed by the owner release records (LAB002-R5 plus SL-001).
+  const sl001 = json(`../../docs/systems-lab-v0.2/SL001_RELEASE.json`);
+  const r5 = json(`../../docs/systems-lab-v0.2/LAB002_R5_RELEASE.json`);
+  assert.deepEqual(visibleModes(o360, PROD), [...r5.modes, ...sl001.modes]);
+  // The component text ships only with Diagnose; the superseded 0.2.0 Diagnose file and the Pitot draft stay draft.
+  assert.equal(o360Parts.status, o360.modes.diagnose.status);
+  for (const f of [pitotDx, o360Dx]) assert.equal(f.status, 'draft');
 });
 
 // ------------------------------------------------------------------------------------------- release gating
@@ -301,7 +305,7 @@ test('hub model: real progress only, both labs linked in production, continue-le
   assert.deepEqual(empty.labs.map((l) => l.lab.id), ['pitot-static', 'o360-four-stroke']);
   assert.deepEqual(empty.unlisted, []);
   assert.equal(empty.next, null, 'no invented "continue" when there is no activity');
-  assert.equal(empty.challenges.length, 0, 'no draft challenges in production');
+  assert.deepEqual(empty.challenges.map((l) => l.lab.id), ['o360-four-stroke'], 'production challenges: only the released O-360 Diagnose');
   assert.equal(lessonStatus(empty.labs[0]), 'Not started');
   assert.equal(checkStatus(empty.labs[0].levels.knowledge), 'Not taken');
   const progress = { lessonRows: [{ lesson_id: 'lab-pitot-static/guided', step_index: 2, completed: false, updated_at: '2026-12-04T00:00:00Z' }], attempts: [] };

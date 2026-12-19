@@ -64,7 +64,7 @@ const check = (scope, name, ok, detail) => { results.checks.push({ scope, name, 
 
 // ---------------------------------------------------------------------------------------- 1. direct URLs (no browser)
 const EXCLUDED_URLS = [
-  '/systems-lab/content/pitot-static-diagnose.json', '/systems-lab/content/o360-four-stroke-components.json',
+  '/systems-lab/content/pitot-static-diagnose.json',
   '/systems-lab/content/o360-four-stroke-diagnose.json',
   '/systems-lab/packages/o360-engine/0.1.1/manifest.json', '/systems-lab/packages/o360-engine/0.1.1/', '/systems-lab/packages/o360-engine/',
   '/systems-lab/content/', '/systems-lab/content/pitot-static-diagnose', '/systems-lab/content/PITOT-STATIC-DIAGNOSE.json',
@@ -112,6 +112,16 @@ for (const redirectsFirst of [false, true]) {
   srv.close();
 }
 
+// SL-001 promotion: the released Diagnose content, its component text and illustration stylesheet are served.
+{
+  const scope = 'production artifact (SL-001 released files)';
+  const srv = cfServer(ART.production);
+  const base = await listen(srv);
+  for (const u of ['/systems-lab/content/o360-engine-diagnose.json', '/systems-lab/content/o360-four-stroke-components.json', '/systems-lab/lib/diagnose-illustration.css'])
+    check(scope, `${u} served`, (await probe(base, u)).status === 200);
+  srv.close();
+}
+
 // ---------------------------------------------------------------------------------------- 2. browser, production artifact
 const { chromium } = await import(pathToFileURL(path.join(pwDir, 'index.mjs')).href);
 const srv = cfServer(ART.production);
@@ -132,13 +142,15 @@ for (const [scope, origin, opts] of [
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('pageerror', (e) => errs.push(e.message));
   page.on('response', (r) => { if (r.status() >= 400 && r.url().includes('/systems-lab/')) bad.push(`${r.status()} ${r.url()}`); });
-  page.on('request', (r) => { if (!r.isNavigationRequest() && /diagnose\.json|components\.json/.test(r.url())) bad.push(`requested ${r.url()}`); });
+  // Only released Diagnose files may be requested (SL-001): never the Pitot draft or the superseded 0.2.0 file.
+  page.on('request', (r) => { if (!r.isNavigationRequest() && /(pitot-static-diagnose|o360-four-stroke-diagnose)\.json/.test(r.url())) bad.push(`requested ${r.url()}`); });
 
   await page.goto(`${origin}/systems-lab/`);
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 20000 });
   const links = await page.$$eval('.hub-lab__title a', (a) => a.map((x) => x.getAttribute('href')));
   check(scope, 'hub links both labs', JSON.stringify(links) === '["/systems-lab/pitot-static","/systems-lab/o360-engine"]', links);
-  check(scope, 'hub shows no Diagnose links or challenges', (await page.$eval('#challenges', (e) => e.hidden)) && !(await page.$$eval('a.hub-mode', (a) => a.map((x) => x.href).join())).includes('#diagnose'));
+  const dxLinks = await page.$$eval('a.hub-mode', (a) => a.map((x) => x.getAttribute('href')).filter((h) => h.includes('#diagnose')));
+  check(scope, 'hub: only the released O-360 Diagnose is linked; Pitot Diagnose stays hidden', !(await page.$eval('#challenges', (e) => e.hidden)) && dxLinks.length > 0 && dxLinks.every((h) => h.startsWith('/systems-lab/o360-engine')), dxLinks);
   await page.screenshot({ path: path.join(outDir, `package_hub_${scope.split(',')[0].replace(/\W+/g, '_')}.png`), fullPage: true });
 
   await page.goto(`${origin}/systems-lab/pitot-static#diagnose`);
@@ -153,8 +165,9 @@ for (const [scope, origin, opts] of [
 
   await page.goto(`${origin}/systems-lab/o360-engine#diagnose`);
   await page.waitForFunction(() => document.body.dataset.ready === 'true');
-  check(scope, 'engine excludes Diagnose', await page.isHidden('#t-diagnose'));
-  check(scope, 'engine defaults to Explore', await page.getAttribute('#t-engine', 'aria-selected') === 'true');
+  check(scope, 'engine shows the released Diagnose', await page.isVisible('#t-diagnose'));
+  await page.click('#t-engine');
+  check(scope, 'engine Explore available', await page.getAttribute('#t-engine', 'aria-selected') === 'true');
   check(scope, 'approved callouts', await page.isVisible('#phase-why') && await page.isVisible('#timeline-why'));
   await page.screenshot({ path: path.join(outDir, origin === base ? 'engine-desktop.png' : 'engine-phone.png'), fullPage: true });
   await page.click('#t-about');

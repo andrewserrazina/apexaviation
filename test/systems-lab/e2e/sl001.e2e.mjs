@@ -88,7 +88,7 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   await page.waitForSelector('.dx-open');
   const ids = await page.$$eval('.dx-open', (b) => b.map((x) => x.getAttribute('aria-describedby').replace('dx-obj-', '')));
   check(dev, 'lists all seven scenarios in order (four existing first)', JSON.stringify(ids) === JSON.stringify(file.scenarios.map((s) => s.id)), ids);
-  check(dev, 'review chip says Draft', /Draft/.test(await page.textContent('.dx-review')));
+  check(dev, 'review chip matches release status', (file.status === 'released' ? /Reviewed/ : /Draft/).test(await page.textContent('.dx-review')));
 
   for (const id of ['o3-dx-05', 'o3-dx-06', 'o3-dx-07']) {
     const s = scenario(id);
@@ -203,8 +203,11 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   const { ctx, page, errs, requests } = await newPage(browser, DEVICES.desktop, { stub: true });
   await page.goto(`${PROD_LIKE}/systems-lab/o360-engine#diagnose`);
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 30000 });
-  check(dev, 'production host: Diagnose tab hidden', await page.$eval('#t-diagnose', (e) => e.hidden));
-  check(dev, 'production host: new draft content never fetched', !requests.some((u) => /o360-engine-diagnose\.json|o360-four-stroke-diagnose\.json/.test(u)), requests.filter((u) => /diagnose/.test(u)));
+  check(dev, 'production host: released Diagnose tab visible', !(await page.$eval('#t-diagnose', (e) => e.hidden)));
+  check(dev, 'production host: only the released Diagnose file is fetched', requests.some((u) => /o360-engine-diagnose\.json/.test(u)) && !requests.some((u) => /o360-four-stroke-diagnose\.json|pitot-static-diagnose\.json/.test(u)), requests.filter((u) => /diagnose/.test(u)));
+  await page.click('#t-diagnose');
+  await page.waitForSelector('.dx-open', { timeout: 10000 }).catch(() => {});
+  check(dev, 'production host: Diagnose lists all 7 scenarios', (await page.$$eval('.dx-open', (e) => e.length)) === 7);
   check(dev, 'production host: Explore, Learn and Check still available', !(await page.$eval('#t-engine', (e) => e.hidden)) && !(await page.$eval('#t-guided', (e) => e.hidden)) && !(await page.$eval('#t-check', (e) => e.hidden)));
   check(dev, 'no console errors', errs.length === 0, errs.slice(0, 3));
   await ctx.close();
