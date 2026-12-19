@@ -6,46 +6,47 @@ Issue #404, deliverable 5. **Both switches stay OFF.**
 
 Nothing below is authorized yet. Each gate needs a separate, explicit owner approval, and each lists its own rollback.
 
-| PR | What | State |
+| PR | What | State (2026-12-19) |
 |---|---|---|
-| #403 | AA-UX-002 instrumentation (switched off), dictionary, cohort queries | draft |
-| #405 | v187 `analytics_events` ingestion hardening (not applied) | draft |
-| #406 | v188 QA/staff exclusion registry (not applied) | draft |
-| stacked on #403 (this PR) | duplicate handling, Daily Drill semantics, privacy/App Store draft, this checklist | draft |
-| separate | mobile npm 11 `decode-uri-component` override fix (unrelated to analytics) | draft |
+| #403 | AA-UX-002 instrumentation (switched off), dictionary, cohort queries; **#408 merged in** (duplicate handling, Daily Drill semantics, this checklist, dry run) | draft |
+| #405 | v187 `analytics_events` ingestion hardening, verify script, deployment plan | draft, **not applied** |
+| #406 | v188 QA/staff exclusion registry (applies empty) | draft, **not applied** |
+| #407 | mobile npm 11 `decode-uri-component` override fix | **merged** |
+| #409 | stop forwarding identifiers to Google/Meta; Clarity masking on account pages; U.S. disclosure drafts | draft |
+| #410 | v189 automated 14-month analytics retention | draft, **not applied** |
 
-## Gate 0: decisions (owner)
+## Gate 0: decisions (owner, issue #404 comment 7873578121)
 
-| # | Decision | Recommendation | Doc |
-|---|---|---|---|
-| D1 | Apply v187 (impression-proof ingestion) | Yes, before any enablement | `docs/analytics/AA-UX-003_ANALYTICS_RLS.md` |
-| D2 | Keep the 15-min anonymous `registration_completed` claim, or move that event server-side | Keep for now; revisit with SEO-01 | same |
-| D3 | Office managers may log mock oral events? | No (instructors and admins only) | same |
-| Q1/Q2 | Apply v188; privately supply student-role test accounts (or confirm none) | Yes | `docs/analytics/AA-UX-003_QA_EXCLUSIONS.md` |
-| Q3/Q4 | Exclude office managers; testers sign in once per test browser | Yes / Yes | same |
-| D-P1 | Stop forwarding `profile_id` (and click ids/referrer) to GA4 and Meta, or disclose it | Stop forwarding `profile_id` | `AA-UX-003_PRIVACY_AND_APP_STORE.md` |
-| D-P2 | Approve the privacy-policy wording (counsel?) | Owner review | same |
-| D-P3 | Analytics retention (25 months proposed) and the retention job | Approve a period before enablement | same |
-| D-P4 | EU/UK users? Add opt-out if yes | Confirm | same |
-| D-P5 | Clarity masking on portal pages, or remove Clarity from the portal | Confirm masking | same |
-| D-P6 | Update the App Store privacy label | Yes: "Product Interaction → Analytics" is already true via Systems Lab | same |
+| # | Decision | Status |
+|---|---|---|
+| Scope | U.S. only (EU/UK not served or marketed) | **decided**; reassess if scope changes |
+| D1 | Apply v187 first | approved in principle; owner applies it per `docs/analytics/AA-UX-003_V187_DEPLOYMENT_PLAN.md` (#405) |
+| D2 | 15-min anonymous `registration_completed` window | **approved temporarily**; follow-up: server-side attribution |
+| D3 | Office managers and mock oral | not decided; v187 allows instructors and admins only |
+| Q1/Q2 | v188, accounts to exclude | **none known**: registry starts empty; don't assume history is all genuine students |
+| D-P1 | Stop forwarding account ids and unneeded properties to Google/Meta | **decided**: done in #409 |
+| D-P2 | Privacy wording | open: draft in #409 for owner and counsel (sale/sharing, minors) |
+| D-P3 | Retention | **14 months**: automated job in #410; the policy promise depends on it being applied |
+| D-P5 | Clarity | owner reports masking configured; verified as Balanced, so #409 masks account pages; post-deploy recording check by owner |
+| D-P6 | App Store label | table in #409; owner updates App Store Connect |
+| Activation | Engagement tracking | **stays OFF**: separate approval after Gates 1–3 |
 
-## Gate 1: database (after D1, Q1)
+## Gate 1: database (v187, then v188, then v189)
 
-1. Re-run the read-only pre-checks (RLS doc §7). Confirm the policy and grants are unchanged since 2026-12-19.
-2. Merge #403 together with this PR, so clients treat `23505` as delivered. This has no runtime effect while the switches are off.
-3. Apply v187, then v188 (either order), in the SQL editor. Add the tracked copies to `supabase/migrations/` in the same approved change.
-4. **Post-checks:**
-   - signed-out page view lands;
-   - student event lands with its profile;
-   - forged `profile_id` lands as `null` with `profile_claim_dropped`;
-   - server-only names are refused;
-   - F4 coverage counts recorded (aggregates only).
-5. **Monitor for 7 days:**
-   - dropped claims per day (expect about 0);
-   - `apexTrack: analytics_events insert failed` in the browser console during QA;
-   - `registration_completed` rows with a profile, compared with free signups.
-6. **Rollback:** the v187 / v188 rollback files.
+Apply each migration by hand, never by moving files into `supabase/migrations/`; the Supabase GitHub integration watches that path.
+
+1. **v187:** follow `docs/analytics/AA-UX-003_V187_DEPLOYMENT_PLAN.md` (#405):
+   - read-only pre-checks;
+   - apply;
+   - `…v187…verify.sql` (rolled back, writes nothing; expect "all 8 checks passed");
+   - browser smoke test;
+   - 7-day watch;
+   - rollback if needed.
+2. **v188:** `docs/analytics/AA-UX-003_QA_EXCLUSIONS.md` "Apply plan" (#406). It applies empty; read-only post-check.
+3. **v189:** `docs/analytics/AA-UX-003_RETENTION.md` (#410). Check the cron job exists, and that a run-log row appears the next day.
+4. After each one, add its tracked copy under the version production recorded (deployment plan §4).
+5. **Not a prerequisite:** merging #403 (with `23505` handling). The switches are off and no client sends `client_event_id`.
+6. **Rollback:** each migration's `.rollback.sql`. The v189 rollback can't restore rows already purged.
 
 ## Gate 2: disclosures (after D-P1 … D-P6)
 
@@ -56,7 +57,8 @@ Nothing below is authorized yet. Each gate needs a separate, explicit owner appr
 
 ## Gate 3: preview dry run (no production writes)
 
-1. Open the Cloudflare preview of #403 with `?apx_engagement=dry_run`.
+0. **Done 2026-12-19 (automated):** `node scripts/engagement-dry-run.mjs` passed every check with 0 writes; results are in `AA-UX-003_DRY_RUN_RESULTS.md`, and CI re-runs it. The steps below are the signed-in browser part.
+1. Open the Cloudflare preview of #403 with `?apx_engagement=dry_run`. Block `*/rest/v1/analytics_events*` in DevTools first: the existing `apexTrack` funnel events still write from previews.
    - It writes nothing; the URL cannot turn sending on.
    - The preview shares the production database, which is why `off` is the default and why no `on` override exists.
 2. QA script, checked in the console log (`engagement dry_run: …`):

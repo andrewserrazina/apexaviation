@@ -1,5 +1,7 @@
 # AA-UX-003: Privacy disclosure and App Store privacy label (draft for owner review)
 
+> **Superseded on 2026-12-19 by the owner decisions** (#404 comment 7873578121): U.S. only, 14-month retention (not 25), stop forwarding identifiers. The current drafts are in #409: `docs/ux/AA-UX-003_US_PRIVACY_AND_APP_STORE_DRAFT.md`. This file is kept as the original analysis.
+
 Issue #404, deliverable 2. **Draft only.**
 - `site/privacy.html` is not edited, and nothing is published.
 - The App Store Connect label is not changed.
