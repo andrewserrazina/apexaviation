@@ -2140,6 +2140,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="portal-supabase.js?v=restore-8eca623"></script>
   <script src="analytics-events.js"></script>
+  <!-- AA-UX-002 first-party engagement events. Kill switch: ENGAGEMENT_MODE
+       in engagement-events.js, 'off' by default (no storage, no network). -->
+  <script src="engagement-core.js?v=aaux002"></script>
+  <script src="engagement-events.js?v=aaux002"></script>
   <script src="wb-calc-core.js?v=20261205-wb-public-demo"></script>
   <script src="portal-stable.js?v=seo01b"></script>
 </body>

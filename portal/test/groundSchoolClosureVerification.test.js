@@ -63,7 +63,7 @@ describe('hasGroundSchoolHistory() (real shipped source, executed)', () => {
 
 describe('showSection(): ground-school is gated the same way as guided-notes/ask-andrew', () => {
   function gateBranchSource() {
-    const start = portalStableSource.indexOf('function showSection(id) {')
+    const start = portalStableSource.indexOf('function showSection(id')
     expect(start, 'showSection() not found').toBeGreaterThan(-1)
     const end = portalStableSource.indexOf('window.apexShowSection = showSection;', start)
     expect(end, 'end of showSection() not found').toBeGreaterThan(-1)
