@@ -231,6 +231,131 @@ describe('core: offline replay', () => {
   })
 })
 
+describe('core: server answers (AA-UX-003, v187)', () => {
+  const pgError = (code) => Object.assign(new Error('pg ' + code), { code })
+
+  it('treats a unique client_event_id violation as already delivered, live and on replay', async () => {
+    const storage = memoryStorage()
+    let answer = pgError('08006') // connection failure: retryable
+    const { tracker } = makeTracker({ platform: 'ios', storage, queueEnabled: true, insert: () => Promise.reject(answer) })
+    await expect(tracker.track('app_screen_viewed', { route: 'oral' })).resolves.toBe('queued')
+    answer = pgError('23505') // the first attempt had actually been stored
+    expect(await tracker.flush()).toBe(1)
+    expect(JSON.parse(storage.map.get('apx_eng_queue_v1'))).toEqual([])
+    await expect(tracker.track('app_screen_viewed', { route: 'acs' })).resolves.toBe('sent')
+  })
+
+  it('drops rows the server permanently refuses instead of retrying them for a week', async () => {
+    const storage = memoryStorage()
+    let answer = pgError('08006')
+    const { tracker } = makeTracker({ platform: 'ios', storage, queueEnabled: true, insert: () => Promise.reject(answer) })
+    await tracker.track('app_screen_viewed', { route: 'oral' })
+    answer = pgError('42501') // RLS refusal
+    expect(await tracker.flush()).toBe(0)
+    expect(JSON.parse(storage.map.get('apx_eng_queue_v1'))).toEqual([])
+    for (const code of ['42501', '23514', '22P02']) {
+      answer = pgError(code)
+      await expect(tracker.track('app_screen_viewed', { route: code === '42501' ? 'acs' : code === '23514' ? 'library' : 'index' })).resolves.toBe('skipped:rejected')
+    }
+    expect(JSON.parse(storage.map.get('apx_eng_queue_v1'))).toEqual([])
+  })
+
+  it('keeps retrying ordinary failures (no code, network, 5xx)', async () => {
+    const storage = memoryStorage()
+    const { tracker } = makeTracker({ platform: 'ios', storage, queueEnabled: true, insert: () => Promise.reject(new Error('offline')) })
+    await tracker.track('app_screen_viewed', { route: 'oral' })
+    expect(await tracker.flush()).toBe(0)
+    expect(JSON.parse(storage.map.get('apx_eng_queue_v1'))).toHaveLength(1)
+  })
+})
+
+describe('core: Daily Drill semantics (AA-UX-003)', () => {
+  const DRILL = '55555555-5555-4555-8555-555555555555'
+
+  it('separates impression, start and completion, each once per drill per device', async () => {
+    const storage = memoryStorage()
+    const first = makeTracker({ platform: 'ios', storage })
+    await expect(first.tracker.track('daily_drill_shown', { drill_id: DRILL, surface: 'native_home', status: 'pending' })).resolves.toBe('sent')
+    await expect(first.tracker.track('daily_drill_shown', { drill_id: DRILL, surface: 'native_practice', status: 'pending' })).resolves.toBe('skipped:duplicate')
+    await expect(first.tracker.track('daily_drill_started', { drill_id: DRILL })).resolves.toBe('sent')
+    // A later app session resuming the same drill is not a new start or impression.
+    const later = makeTracker({ platform: 'ios', storage })
+    await expect(later.tracker.track('daily_drill_shown', { drill_id: DRILL, surface: 'native_home', status: 'in_progress' })).resolves.toBe('skipped:duplicate')
+    await expect(later.tracker.track('daily_drill_started', { drill_id: DRILL })).resolves.toBe('skipped:duplicate')
+    await expect(later.tracker.track('daily_drill_completed', { drill_id: DRILL })).resolves.toBe('sent')
+    await expect(later.tracker.track('daily_drill_completed', { drill_id: DRILL })).resolves.toBe('skipped:duplicate')
+  })
+
+  it('never records an impression for a completed drill, and only from native', async () => {
+    const { tracker } = makeTracker({ platform: 'ios' })
+    await expect(tracker.track('daily_drill_shown', { drill_id: DRILL, surface: 'native_home', status: 'completed' })).resolves.toBe('skipped:invalid_property:status')
+    const web = makeTracker({ platform: 'web' })
+    await expect(web.tracker.track('daily_drill_shown', { drill_id: DRILL, surface: 'native_home', status: 'pending' })).resolves.toBe('skipped:platform')
+  })
+})
+
+describe('proof of no PII in client events (AA-UX-003)', () => {
+  const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
+  const COMMON = ['schema_version', 'platform', 'client_event_id', 'session_id', 'app_version']
+
+  function sample(def) {
+    const props = {}
+    for (const [k, spec] of Object.entries(def.properties)) {
+      if (spec.type === 'enum') props[k] = spec.values[0]
+      else if (spec.type === 'boolean') props[k] = true
+      else if (spec.type === 'integer') props[k] = spec.min ?? 1
+      else if (spec.type === 'uuid') props[k] = ATTEMPT
+      else props[k] = 'module-1'
+    }
+    return props
+  }
+
+  it('every client event, sent with hostile extras, stores only declared keys of safe types', async () => {
+    const clientEvents = Object.entries(dictionary.events).filter(([, d]) => d.source === 'client')
+    expect(clientEvents.length).toBeGreaterThanOrEqual(12)
+    for (const [name, def] of clientEvents) {
+      const { tracker, inserts } = makeTracker({ platform: def.platforms[0] })
+      const hostile = { ...sample(def), email: 'student@example.com', answer: 'I think the answer is B', full_name: 'Jane Pilot', notes: 'free text', score: 9 }
+      await expect(tracker.track(name, hostile), name).resolves.toBe('sent')
+      const row = inserts[0]
+      expect(Object.keys(row).sort(), name).toEqual(['event_name', 'profile_id', 'properties'])
+      expect(row.profile_id).toBe(USER)
+      for (const [k, v] of Object.entries(row.properties)) {
+        expect([...Object.keys(def.properties), ...COMMON], `${name}.${k}`).toContain(k)
+        expect(typeof v === 'string' ? EMAIL.test(v) : false, `${name}.${k}`).toBe(false)
+      }
+      expect(JSON.stringify(row), name).not.toMatch(/Jane|answer is|free text|example\.com/)
+    }
+  })
+})
+
+describe('cohort queries: QA/staff exclusion coverage (AA-UX-003)', () => {
+  const sql = read('docs/ux/AA-UX-002_COHORT_QUERIES.sql')
+  // Q0 is the reusable template, not a query.
+  const queries = sql.split(/\n(?=-- Q\d+\. )/).filter((q) => /^-- Q[1-9]\d*\. /.test(q))
+
+  it('every query declares a scope', () => {
+    expect(queries.length).toBeGreaterThanOrEqual(12)
+    for (const q of queries) expect(q, q.slice(0, 40)).toMatch(/--\s+scope: (raw|students) /)
+  })
+
+  it("every 'students' query restricts to students and applies the owner exclusion list", () => {
+    const students = queries.filter((q) => /scope: students/.test(q))
+    expect(students.length).toBeGreaterThanOrEqual(4)
+    for (const q of students) {
+      const head = q.slice(0, 40)
+      expect(q, head).toMatch(/role = 'student'|analytics_is_excluded/)
+      expect(q, head).toMatch(/excluded_profiles|analytics_is_excluded/)
+    }
+  })
+
+  it('commits no real profile id or email address', () => {
+    const ids = sql.match(/[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/gi) || []
+    expect(ids).toEqual([])
+    expect(sql).not.toMatch(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)
+  })
+})
+
 describe('web files', () => {
   it('site/engagement-core.js is the generated copy of shared/engagement', () => {
     expect(read('site/engagement-core.js')).toBe(buildWebCore())
