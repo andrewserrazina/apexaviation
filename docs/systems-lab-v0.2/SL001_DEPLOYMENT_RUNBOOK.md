@@ -96,3 +96,7 @@ Claude performed no device or screen-reader test. Emulated Chrome results (secti
 
 | Step | Result |
 |---|---|
+| 2026-12-19: CI on #398 head `3cf20dd` and #402 head `5ff3446` | All checks green; Supabase Preview skipped |
+| 2026-12-19: merge #398 to `main` | `04699be06bb99c1b0615f1e420ffe19ae79a5c47`; GitHub shows #398 merged. Pages deploy successful. Supabase Preview failed with "Remote migration versions not found in local migrations directory", the same failure as on the previous `main` commits `1948ce8`, `3d1dc87` and `91ef7d3`; no `supabase/` file changed |
+| 2026-12-19: step 4, draft exclusion after #398 | **Failed.** `apexaviationtx.com` and `apexaviation.pages.dev` return 200 for `content/o360-engine-diagnose.json` (draft) and, as before this merge, for `pitot-static-diagnose.json` and `o360-four-stroke-diagnose.json`. Production Pages serves the raw `site/` tree, not the packaged artifact. This is the existing blocker recorded in `docs/mob03b/MOB03C.md` (2026-12-15), which needs separate owner authorization to change the Pages build settings. The Diagnose UI stays hidden because the registry marks it draft |
+| 2026-12-19: merge #402 | **Not performed.** Stopped at step 4: the live draft-exclusion check cannot pass until Pages builds with `node scripts/systems-lab/package-site.mjs --src site --out dist` (output `dist`, production channel on `main`) |
