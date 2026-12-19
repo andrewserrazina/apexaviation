@@ -15,6 +15,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 const read = (rel) => readFileSync(path.join(REPO_ROOT, rel), 'utf8')
 const V187 = read('portal/supabase-portal-schema-v187-analytics-events-ingestion-hardening.sql')
 const V187_ROLLBACK = read('portal/supabase-portal-schema-v187-analytics-events-ingestion-hardening.rollback.sql')
+const V187_VERIFY = read('portal/supabase-portal-schema-v187-analytics-events-ingestion-hardening.verify.sql')
 
 const PRE_V187 = `
   create extension if not exists pgcrypto;
@@ -24,8 +25,11 @@ const PRE_V187 = `
     if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
   end $$;
   create schema if not exists auth;
+  -- Same body as Supabase's auth.uid(), so the verify script's PostgREST-style
+  -- impersonation (SET ROLE + request.jwt.claims) works here unchanged.
   create or replace function auth.uid() returns uuid language sql stable as $$
-    select nullif(current_setting('aaux003_test.uid', true), '')::uuid
+    select coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''),
+                    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'))::uuid
   $$;
 
   create table public.profiles (
@@ -64,7 +68,7 @@ let db
 
 async function as(role, uid = null) {
   await db.exec('reset role')
-  await db.query(`select set_config('aaux003_test.uid', $1, false)`, [uid ?? ''])
+  await db.query(`select set_config('request.jwt.claims', $1, false)`, [uid ? JSON.stringify({ sub: uid, role }) : ''])
   if (role !== 'owner') await db.exec(`set role ${role}`)
 }
 async function profile(role = 'student', ageMinutes = 0) {
@@ -333,5 +337,54 @@ describe('v187 rollback', () => {
     await as('anon')
     expect(await insert({ event_name: 'practice_completed', profile_id: victim })).toBeNull()
     expect((await rows())[0].profile_id).toBe(victim)
+  })
+})
+
+// The owner runs the verify script in production right after applying v187.
+// It must pass on v187, fail before v187 and after the rollback, and never
+// leave a row behind (it ends in ROLLBACK, and an error aborts it).
+describe('v187 production verification script', () => {
+  useDatabase({ v187: false })
+
+  async function runVerify() {
+    await as('owner')
+    await profile('student', 60 * 24 * 30)
+    await profile('student', 60 * 24 * 20)
+    await profile('instructor', 60 * 24 * 90)
+    await as('owner')
+    try {
+      await db.exec(V187_VERIFY)
+      return null
+    } catch (e) {
+      await db.exec('rollback')
+      return e
+    } finally {
+      await as('owner')
+      const { rows: left } = await db.query('select count(*)::int n from public.analytics_events')
+      expect(left[0].n).toBe(0) // writes nothing, pass or fail
+    }
+  }
+
+  it('fails at check 1 before v187, passes on v187 and fails again after rollback', async () => {
+    expect((await runVerify())?.message).toMatch(/v187 verify FAIL 1/)
+    await as('owner')
+    await db.exec(V187)
+    await db.exec('truncate public.analytics_events, public.profiles cascade')
+    expect(await runVerify()).toBeNull()
+    await db.exec(V187_ROLLBACK)
+    await db.exec('truncate public.analytics_events, public.profiles cascade')
+    expect((await runVerify())?.message).toMatch(/v187 verify FAIL 1/)
+  })
+
+  it('still passes when there is no instructor (check 6 is skipped, not failed)', async () => {
+    await as('owner')
+    await db.exec(V187)
+    await profile('student', 600)
+    await profile('student', 600)
+    await as('owner')
+    await db.exec(V187_VERIFY)
+    const { rows: left } = await db.query('select count(*)::int n from public.analytics_events')
+    expect(left[0].n).toBe(0)
+    await db.exec(V187_ROLLBACK)
   })
 })

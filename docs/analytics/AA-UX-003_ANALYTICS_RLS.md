@@ -73,26 +73,17 @@ No metric of record depends on these rows: revenue comes from payment tables (v1
 - re-running is idempotent;
 - the rollback restores the exact pre-v187 policies, grants, indexes and triggers.
 
-## 5. Apply runbook (owner approval required; not authorized yet)
+## 5. Apply runbook
 
-1. Confirm the pre-state still matches §1 by running the read-only queries in §7.
-2. Merge PR #403's `23505` handling first (follow-up PR), so engagement replays treat a duplicate as delivered.
-3. Apply `portal/supabase-portal-schema-v187-analytics-events-ingestion-hardening.sql` in the SQL editor, or add the tracked copy and push it.
-4. Post-checks (§7):
-   - the policy name and roles are correct;
-   - the anon grants are only INSERT;
-   - test inserts from a signed-out browser and a student account land, and a forged `profile_id` lands as `null` with `profile_claim_dropped`.
-5. Monitor for 7 days:
-   - daily `profile_claim_dropped` counts per event (expect about 0 apart from attacks; any steady source is a writer this audit missed);
-   - `registration_completed` rows that still carry a `profile_id`, compared with free signups;
-   - the client console for `apexTrack: analytics_events insert failed`.
-6. **Rollback:** `...v187...rollback.sql` restores the exact current policy and grants. Rows written meanwhile are kept.
+See **`AA-UX-003_V187_DEPLOYMENT_PLAN.md`**: pre-checks with their 2026-12-19 results, hand apply (not through the GitHub integration), the rolled-back verify script, watch queries, rollback and the tracked-copy follow-up.
 
-## 6. Owner decisions
+The engagement client's `23505` handling (#408, now part of #403) is **not** a prerequisite. While the switches are off, no client sends `client_event_id`, and production has 0 rows carrying it.
 
-- **D1:** approve applying v187 (and when).
-- **D2:** is the 15-minute signup window for `registration_completed` acceptable? The alternative is to log it server-side from `create-free-account` and drop the client claim. That is cleaner but changes the SEO-01 event timing, so it's out of scope here.
-- **D3:** should office managers also log mock oral events? The rule currently allows instructors and admins only, matching `is_staff()`.
+## 6. Owner decisions (issue #404, comment 7873578121)
+
+- **D1, apply v187:** recommended first, ahead of v188. Not applied: it needs the owner to run the plan.
+- **D2, 15-minute signup window:** **approved temporarily**. Follow-up: log `registration_completed` server-side from `create-free-account`, then remove the window.
+- **D3, office managers and mock oral:** not addressed in the decisions. v187 keeps instructors and admins only (`is_staff()`). Production has had 0 mock oral events in the last 60 days, so nothing current is affected.
 
 ## 7. Read-only verification queries
 
