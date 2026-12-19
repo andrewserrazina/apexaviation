@@ -80,6 +80,44 @@ export function validateDiagnoseFile(file, { componentIds = [] } = {}) {
       }
     }
     for (const cid of s.highlight || []) need(!componentIds.length || componentIds.includes(cid), `${at}: unknown component ${cid}`);
+    if (s.debrief?.illustration) for (const p of validateIllustration(s.debrief.illustration)) errs.push(`${at}: illustration ${p}`);
+  }
+  return errs;
+}
+
+// A conceptual illustration is an educational picture of something the lab does NOT simulate (for example abnormal
+// combustion). It is shown only in the debrief, after the student has committed to every answer, and must say so.
+export const ILLUSTRATION_KINDS = Object.freeze(['crank-strip', 'table']);
+export const ILLUSTRATION_TONES = Object.freeze(['spark', 'normal', 'abnormal', 'hotspot']);
+
+/** Pure: structural validation of a debrief illustration. Returns a list of problems (empty = valid). */
+export function validateIllustration(ill) {
+  const errs = [];
+  const need = (cond, msg) => { if (!cond) errs.push(msg); };
+  need(ILLUSTRATION_KINDS.includes(ill?.kind), `kind must be ${ILLUSTRATION_KINDS.join('|')}`);
+  need(typeof ill?.title === 'string' && ill.title.length > 5, 'title required');
+  need(typeof ill?.label === 'string' && /conceptual/i.test(ill.label) && /not (physically )?simulated/i.test(ill.label),
+    'label must say it is conceptual and not simulated');
+  need(typeof ill?.alt === 'string' && ill.alt.length > 40, 'alt (text description) required');
+  if (ill?.kind === 'crank-strip') {
+    need(ill.axis && ['before', 'after'].every((k) => typeof ill.axis[k] === 'string'), 'axis.before and axis.after required');
+    need(Array.isArray(ill.rows) && ill.rows.length > 0, 'rows required');
+    for (const r of ill.rows || []) {
+      need(typeof r.label === 'string' && r.label, 'row label required');
+      const pos = (v) => typeof v === 'number' && v >= 0 && v <= 1;
+      need(Array.isArray(r.events) && r.events.length > 0, `${r.label}: events required`);
+      for (const ev of r.events || []) {
+        need(pos(ev.at) && typeof ev.text === 'string' && ev.text, `${r.label}: event needs at (0..1) and text`);
+        need(ILLUSTRATION_TONES.includes(ev.tone), `${r.label}: event tone must be ${ILLUSTRATION_TONES.join('|')}`);
+      }
+      if (r.band) need(pos(r.band.from) && pos(r.band.to) && r.band.to > r.band.from && ILLUSTRATION_TONES.includes(r.band.tone)
+        && typeof r.band.text === 'string', `${r.label}: band needs from < to (0..1), tone and text`);
+    }
+  }
+  if (ill?.kind === 'table') {
+    need(Array.isArray(ill.columns) && ill.columns.length >= 2, 'columns required');
+    need(Array.isArray(ill.rows) && ill.rows.length > 0 && ill.rows.every((r) => Array.isArray(r) && r.length === ill.columns?.length),
+      'every row needs one cell per column');
   }
   return errs;
 }
@@ -98,6 +136,54 @@ function h(tag, attrs = {}, ...children) {
 
 // replaceChildren() turns null into the text "null": always drop empty slots first.
 const fill = (el, ...kids) => el.replaceChildren(...kids.flat().filter((k) => k != null && k !== false));
+
+/** A debrief illustration as plain HTML (no canvas or WebGL, no animation). Positions in a crank strip are qualitative
+ *  (0 = early in the compression stroke, 0.5 = top centre, 1 = later in the power stroke); the visual part is
+ *  decorative and the same content is always given as text. */
+// Own stylesheet, versioned for cache busting; not systems-lab.css, which released pages and the native bundle pin.
+export const ILLUSTRATION_CSS = '/systems-lab/lib/diagnose-illustration.css?v=0.3.0';
+function ensureIllustrationStyles() {
+  if (typeof document === 'undefined' || document.querySelector('link[data-dx-illus]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet'; link.href = ILLUSTRATION_CSS; link.dataset.dxIllus = '';
+  document.head.append(link);
+}
+
+export function renderIllustration(ill) {
+  ensureIllustrationStyles();
+  const capId = `dx-ill-${Math.random().toString(36).slice(2, 9)}`;
+  const fig = h('figure', { class: `dx-illus dx-illus--${ill.kind}`, role: 'group', 'aria-labelledby': capId });
+  fig.append(h('figcaption', { id: capId, class: 'dx-illus__cap' },
+    h('span', { class: 'dx-chip dx-chip--concept' }, 'Conceptual'), ' ', h('strong', {}, ill.title), ' ', h('span', { class: 'dx-illus__label' }, ill.label)));
+  if (ill.kind === 'crank-strip') {
+    const pct = (v) => `${(v * 100).toFixed(1)}%`;
+    const visual = h('div', { class: 'dx-strip', 'aria-hidden': 'true' },
+      h('div', { class: 'dx-strip__axis' }, h('span', {}, ill.axis.before), h('span', { class: 'dx-strip__tdc-label' }, 'Top centre'), h('span', {}, ill.axis.after)));
+    const legend = h('ul', { class: 'dx-strip__legend' });
+    let n = 0;
+    for (const r of ill.rows) {
+      const track = h('div', { class: 'dx-strip__track' }, h('span', { class: 'dx-strip__tdc' }));
+      if (r.band) { const b = h('span', { class: `dx-strip__band dx-tone--${r.band.tone}` }); b.style.left = pct(r.band.from); b.style.width = pct(r.band.to - r.band.from); track.append(b); }
+      const items = [];
+      for (const ev of r.events) {
+        n += 1;
+        const m = h('span', { class: `dx-strip__mark dx-tone--${ev.tone}` }, String(n));
+        m.style.left = pct(ev.at);
+        track.append(m);
+        items.push(`(${n}) ${ev.text}`);
+      }
+      visual.append(h('div', { class: 'dx-strip__row' }, h('span', { class: 'dx-strip__label' }, r.label), track));
+      legend.append(h('li', {}, h('strong', {}, `${r.label}: `), items.join('; ') + (r.band ? `; ${r.band.text}` : '') + '.'));
+    }
+    fig.append(visual, legend);
+  } else {
+    fig.append(h('div', { class: 'dx-illus__scroll' }, h('table', { class: 'dx-illus__table' },
+      h('thead', {}, h('tr', {}, ...ill.columns.map((c) => h('th', { scope: 'col' }, c)))),
+      h('tbody', {}, ...ill.rows.map((r) => h('tr', {}, ...r.map((c, i) => (i === 0 ? h('th', { scope: 'row' }, c) : h('td', {}, c)))))))));
+  }
+  fig.append(h('p', { class: 'dx-illus__alt' }, h('strong', {}, 'In words: '), ill.alt));
+  return fig;
+}
 
 const VERDICT_TEXT = { best: 'Best answer.', plausible: 'Reasonable, but not the best answer from this evidence.', incorrect: 'Not supported by the evidence.' };
 
@@ -185,6 +271,7 @@ export function createDiagnose(root, file, { setup, onStart, onComplete, status 
         h('p', {}, h('strong', {}, 'Telling the possibilities apart: '), s.debrief.distinguish),
         h('p', {}, h('strong', {}, 'Safety: '), s.debrief.safety),
         s.debrief.procedures ? h('p', {}, h('strong', {}, 'Procedures: '), s.debrief.procedures) : null,
+        s.debrief.illustration ? renderIllustration(s.debrief.illustration) : null,
         h('p', { class: 'dx-sources' }, h('strong', {}, 'Sources: '), s.sources.join('; ')),
         h('p', { class: 'dx-limits' }, h('strong', {}, 'Model limits: '), s.limitations.join(' ')));
       submit.hidden = true;

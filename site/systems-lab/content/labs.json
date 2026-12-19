@@ -9,7 +9,7 @@
   },
   "packaging": {
     "note": "Release packager allowlist (scripts/systems-lab/package-site.mjs), paths relative to site/systems-lab/. The production artifact contains only these framework files plus the assets of released labs and released modes; every other file under site/systems-lab/ is left out. Previews get the full tree.",
-    "framework": ["index.html", "hub.js", "systems-lab.css", "content/labs.json", "lib/release.js", "lib/shell.js", "lib/track.js", "lib/progress.js", "lib/lesson.js", "lib/diagnose.js", "lib/dispose.js", "vendor/"]
+    "framework": ["index.html", "hub.js", "systems-lab.css", "content/labs.json", "lib/release.js", "lib/shell.js", "lib/track.js", "lib/progress.js", "lib/lesson.js", "lib/diagnose.js", "lib/diagnose-illustration.css", "lib/dispose.js", "vendor/"]
   },
   "labs": [
     {
@@ -67,7 +67,7 @@
           "completion": "Reach the last guided step."
         },
         "check": { "status": "released", "label": "Check", "detail": "7-question knowledge check", "completion": "Score at or above the pass mark." },
-        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-four-stroke-diagnose.json", "components": "/systems-lab/content/o360-four-stroke-components.json", "assets": ["content/o360-four-stroke-components.json"], "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
+        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-engine-diagnose.json", "components": "/systems-lab/content/o360-four-stroke-components.json", "assets": ["content/o360-four-stroke-components.json"], "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
       },
       "review": { "status": "Owner release approval 2026-12-14 for Explore, Learn and Check. Technical and device verification tracked separately." }
     }

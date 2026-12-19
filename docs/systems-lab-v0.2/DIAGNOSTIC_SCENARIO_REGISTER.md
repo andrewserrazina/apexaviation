@@ -32,6 +32,18 @@ indications (05), altitude changes (02, 04, 05), alternate static (06, described
 
 Only scenarios the cycle model supports are simulated (directive: "only what the model supports").
 
+### SL-001 Diagnose v1 draft (`content/o360-engine-diagnose.json` 0.3.0; registry `content` points here)
+
+Carries o3-dx-01 … 04 unchanged from the approved 0.2.0 file above (which is kept as the approval record), plus:
+
+| ID | Title | Setup | Simulated | Teaches | Sources |
+|---|---|---|---|---|---|
+| o3-dx-05 | Ignition before the spark: preignition | Crank 330° (reference) | **Described** | Preignition cause and timing, engine risk, not separable from detonation by indications | R4 (pp. 7-19/7-20, glossary), R5, R9 |
+| o3-dx-06 | When part of the mixture explodes: detonation | Crank 370° (reference) | **Described** | Detonation vs normal combustion and preignition, contributing factors, POH/AFM response | R4 (pp. 7-9, 7-19/7-20, glossary), R9 |
+| o3-dx-07 | A rough magneto check: could it be a fouled plug? | Crank 336° (reference) | **Described** | Magneto check interpretation, fouling as a possibility, no-go decision | R4 (pp. 7-9, 7-15/7-16), R3a, R9 |
+
+Details, conflicts and review checklist: `SL001_ENGINE_DIAGNOSE_V1.md`.
+
 ## Scoring
 
 Each step has one `best`, zero or more `plausible` and the rest `incorrect` choices. Score = steps answered
