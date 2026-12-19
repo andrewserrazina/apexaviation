@@ -185,6 +185,8 @@ export default function HomeScreen() {
           status={drill.drill.status}
           estimatedMinutes={drill.drill.estimated_minutes}
           targetAcsTasks={drill.drill.target_acs_tasks}
+          drillId={drill.drill.id}
+          surface="native_home"
           onPress={() => router.push({ pathname: '/(app)/practice/[drillId]', params: { drillId: drill.drill!.id } })}
         />
       ) : null}

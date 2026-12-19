@@ -383,7 +383,7 @@ never GA4 or Meta. Every row carries `properties.schema_version`, `platform`, `c
 | `next_action_shown` / `next_action_clicked` | web (native after the Home resolver) |
 | `learning_content_started` / `learning_content_completed` | web, native |
 | `practice_session_started` / `practice_session_completed` | web, native |
-| `daily_drill_started` / `daily_drill_completed` | native |
+| `daily_drill_shown` / `daily_drill_started` / `daily_drill_completed` | native |
 | `paywall_viewed` | web, native |
 | `app_screen_viewed` | native |
 

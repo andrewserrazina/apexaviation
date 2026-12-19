@@ -102,11 +102,23 @@
         "attempt_id": { "type": "uuid" }
       }
     },
+    "daily_drill_shown": {
+      "source": "client",
+      "platforms": ["ios", "android"],
+      "meaning": "Today's Drill card was rendered for an unfinished drill (pending or in progress) on Home or the Practice tab. An impression, not a start; once per drill per device. A daily_drills row alone only means the server offered (created) the drill.",
+      "dedupe": { "scope": "persistent", "keys": ["drill_id"] },
+      "required": ["drill_id", "surface", "status"],
+      "properties": {
+        "drill_id": { "type": "uuid" },
+        "surface": { "type": "enum", "values": ["native_home", "native_practice"] },
+        "status": { "type": "enum", "values": ["pending", "in_progress"] }
+      }
+    },
     "daily_drill_started": {
       "source": "client",
       "platforms": ["ios", "android"],
-      "meaning": "start_daily_drill_practice_session() returned a linked, unfinished session (once per app session per drill). A daily_drills row alone means the drill was offered, not started.",
-      "dedupe": { "scope": "session", "keys": ["drill_id"] },
+      "meaning": "The student opened today's drill and start_daily_drill_practice_session() returned a linked, unfinished session. Once per drill per device: reopening or resuming the same drill later is not a new start. Server truth for started is daily_drills.status in (in_progress, completed) with a linked attempt.",
+      "dedupe": { "scope": "persistent", "keys": ["drill_id"] },
       "required": ["drill_id"],
       "properties": {
         "drill_id": { "type": "uuid" }

@@ -283,6 +283,8 @@ export default function PracticeTabScreen() {
           status={drillData.drill.status}
           estimatedMinutes={drillData.drill.estimated_minutes}
           targetAcsTasks={drillData.drill.target_acs_tasks}
+          drillId={drillData.drill.id}
+          surface="native_practice"
           onPress={() => router.push({ pathname: '/(app)/practice/[drillId]', params: { drillId: drillData.drill.id } })}
         />
       )}
