@@ -31,10 +31,11 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-url-polyfill": "^4.0.0",
-    "react-native-webview": "13.16.1"
+    "react-native-webview": "13.16.1",
+    "decode-uri-component": "file:vendor/decode-uri-component-cjs"
   },
   "overrides": {
-    "decode-uri-component": "file:../../vendor/decode-uri-component-cjs"
+    "decode-uri-component": "$decode-uri-component"
   },
   "devDependencies": {
     "@react-native/jest-preset": "^0.86.3",
