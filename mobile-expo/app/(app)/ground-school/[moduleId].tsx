@@ -18,6 +18,7 @@ import { useOfflineContentCache } from '../../../hooks/useOfflineContentCache'
 import { isOfflineContentStale } from '../../../lib/offlineContent'
 import { isValidGroundSchoolOfflinePayload } from '../../../lib/api/validate'
 import { groundSchoolModuleDef } from '../../../constants/groundSchool'
+import { trackEngagement } from '../../../lib/engagement'
 import { colors, spacing } from '../../../constants/theme'
 
 // Rev2-pattern (matches Library's own [packId].tsx exactly): moduleId is
@@ -72,6 +73,11 @@ export default function ModuleDetailScreen() {
 
   const guidedNotes = useGuidedNotes(profileId, 'PPL', moduleId, unlocked)
   const moduleQuiz = useModuleQuiz(profileId, 'PPL', moduleId, quiz)
+
+  // AA-UX-002: entitled module opened (Viewed state, never evidence).
+  useEffect(() => {
+    if (unlocked && moduleId) void trackEngagement('learning_content_started', { content_type: 'ground_school_module', content_id: moduleId })
+  }, [unlocked, moduleId])
 
   function retry() {
     catalog.refresh()

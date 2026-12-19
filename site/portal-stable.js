@@ -411,9 +411,19 @@
 
   var GATED_SECTIONS = ['checkride-prep', 'dpe-library', 'ai-dpe-practice', 'scenarios', 'progress', 'vault', 'missions', 'pilot-journey', 'checkride-binder'];
 
-  function showSection(id) {
+  // AA-UX-002: first-party engagement events (site/engagement-events.js).
+  // Fire-and-forget; a no-op while its kill switch is off.
+  function engage(name, props) {
+    if (window.apexEngagement) window.apexEngagement.track(name, props);
+  }
+
+  // entry: 'nav' (sidebar click), 'initial' (page load / hash replay) or
+  // 'in_app' (every other caller). Only used for portal_section_viewed.
+  function showSection(id, entry) {
+    var lockedRedirect = false;
     if (!document.getElementById('section-' + id)) id = 'dashboard';
     if (member && !member.checkridePrepUnlocked && GATED_SECTIONS.indexOf(id) !== -1) {
+      lockedRedirect = true;
       // Deny access, but don't leave the (empty) gated section active behind
       // the modal -- fall through to dashboard just like the guided-notes/
       // ask-andrew guards below, instead of returning with the gate check's
@@ -444,6 +454,7 @@
     if (history.replaceState) history.replaceState(null, '', '#' + id);
     closeSidebar();
     if (!member) return;
+    engage('portal_section_viewed', { section: id, entry: entry || 'in_app', locked_redirect: lockedRedirect });
     runSectionEnterEffects(id);
   }
   window.apexShowSection = showSection;
@@ -485,7 +496,7 @@
   function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
 
   navItems.forEach(function (btn) {
-    btn.addEventListener('click', function () { showSection(btn.dataset.section); });
+    btn.addEventListener('click', function () { showSection(btn.dataset.section, 'nav'); });
   });
   document.querySelectorAll('[data-goto]').forEach(function (el) {
     el.addEventListener('click', function (e) {
@@ -498,7 +509,7 @@
   overlay.addEventListener('click', closeSidebar);
 
   var initial = (window.location.hash || '#dashboard').replace('#', '');
-  showSection(initial);
+  showSection(initial, 'initial');
 
   /* ── Sign out ───────────────────────────────────────────────── */
   function signOut() {
@@ -725,6 +736,7 @@
   // member's own stored assessment result, never invented, and the block
   // is fully hidden when there's no real data.
   function openUnlockModal(readinessContext) {
+    engage('paywall_viewed', { surface: 'web_unlock_modal' });
     unlockModalError.classList.remove('show');
     var ctxEl = document.getElementById('unlockModalReadinessContext');
     var headingEl = document.getElementById('unlockModalHeading');
@@ -4428,6 +4440,7 @@
 
   function startPractice(mode) {
     if (window.apexTrack) apexTrack('practice_started', { profile_id: member ? member.id : null, practice_mode: mode });
+    engage('practice_session_started', { mode: mode });
     var queue = shuffle(DPE_DATA);
     practiceState = {
       mode: mode,
@@ -4562,6 +4575,10 @@
           if (mode === 'checkride') { checkrideModeDone = true; checkAchievements(); }
           if (!rpcRes.error && window.apexTrack) {
             apexTrack('practice_completed', { profile_id: member.id, practice_mode: mode, score: finalScore, total: finalTotal });
+          }
+          // Only a NEW completion: already_completed replays never count.
+          if (!rpcRes.error && row && !row.already_completed) {
+            engage('practice_session_completed', { mode: mode, question_count: finalTotal, attempt_id: insertRes.data.id });
           }
           // Sprint 4 Part 6 -- only after complete_mobile_practice_session()
           // (the evidence writer) has actually succeeded, never while it's
@@ -6345,6 +6362,7 @@
       if (modules[i].moduleId === moduleId) {
         guidedNotesActiveModuleIndex = i;
         showSection('guided-notes');
+        engage('learning_content_started', { content_type: 'module_workbook', content_id: moduleId });
         return;
       }
     }
@@ -6832,6 +6850,7 @@
         }
         summary.innerHTML = '<p style="color:#fff;font-size:15px;font-weight:700">Scored ' + score + ' / ' + total + ' on the multiple-choice questions.</p>';
         if (window.apexTrack) apexTrack('module_quiz_completed', { module_id: moduleDef.moduleId, score: score, total: total });
+        engage('learning_content_completed', { content_type: 'module_workbook', content_id: moduleDef.moduleId, completion_basis: 'module_quiz_saved' });
 
         // Sprint 3 -- unified ACS evidence. Only questions with a real
         // content_acs_mappings row (verified content-by-content against
@@ -9386,7 +9405,7 @@
     var tasks = [];
     if (classImminent) {
       tasks.push({
-        type: 'ground_school_class',
+        type: 'ground_school_class', ruleId: 'class_imminent', actionType: 'class',
         label: 'Join ' + next.title + ' — ' + next.when.toLocaleString('en-US', { hour: 'numeric', minute: '2-digit' }),
         done: false,
         go: function () { showSection('ground-school'); }
@@ -9404,6 +9423,7 @@
     // of Tier 3, since the new onboarding flow surfaces this task first).
     if (qotdQuestion) {
       tasks.push({
+        ruleId: 'daily_question', actionType: 'daily_question',
         label: "Answer today's oral exam question",
         done: !!studied[qotdQuestion.id],
         go: function () {
@@ -9426,11 +9446,11 @@
       // ($25/session); that product is fully discontinued, so this now
       // points at Private Instruction, its direct replacement.
       var earlyStage = member && (member.trainingStage === 'just_starting' || member.trainingStage === 'pre_solo');
-      tasks.push({ label: 'Unlock the Checkride Prep System', done: false, go: function () { openUnlockModal(); } });
+      tasks.push({ ruleId: 'free_unlock_checkride_prep', actionType: 'upgrade', label: 'Unlock the Checkride Prep System', done: false, go: function () { openUnlockModal(); } });
       if (earlyStage) {
-        tasks.push({ label: 'Explore 1-on-1 Private Instruction', done: false, go: function () { window.location.href = 'apex-advantage-private-instruction.html'; } });
+        tasks.push({ ruleId: 'free_early_stage_private_instruction', actionType: 'booking', label: 'Explore 1-on-1 Private Instruction', done: false, go: function () { window.location.href = 'apex-advantage-private-instruction.html'; } });
       } else {
-        tasks.push({ label: 'Try your first training scenario', done: false, go: function () { openUnlockModal(); } });
+        tasks.push({ ruleId: 'free_first_scenario_unlock', actionType: 'upgrade', label: 'Try your first training scenario', done: false, go: function () { openUnlockModal(); } });
       }
       return {
         unlocked: false, checkrideDays: checkrideDays, readinessPct: 0, primaryFocus: null,
@@ -9460,13 +9480,14 @@
     if (weakest) {
       if (matchingReview.length) {
         tasks.push({
-          type: 'review_queue',
+          type: 'review_queue', ruleId: 'weak_category_review_due', actionType: 'review',
           label: 'Review ' + matchingReview.length + ' overdue ' + weakest.label + ' item' + (matchingReview.length === 1 ? '' : 's'),
           done: false,
           go: function () { openReviewSession(matchingReview); }
         });
       } else {
         tasks.push({
+          ruleId: 'weak_category_practice', actionType: 'practice',
           label: 'Review ' + weakest.label + ' (' + Math.round(weakest.pct * 100) + '% complete)',
           done: false,
           go: function () { goToCategory(weakest.cat); }
@@ -9474,12 +9495,12 @@
       }
       var weakScenario = SCENARIOS.filter(function (s) { return s.category === weakest.cat && !studied[s.id]; })[0];
       if (weakScenario) {
-        tasks.push({ label: 'Complete the ' + truncate(weakScenario.title, 60) + ' scenario', done: false, go: function () { showSection('scenarios'); } });
+        tasks.push({ ruleId: 'weak_category_scenario', actionType: 'scenario', label: 'Complete the ' + truncate(weakScenario.title, 60) + ' scenario', done: false, go: function () { showSection('scenarios'); } });
       }
     } else {
       var allScenariosDone = SCENARIOS.length > 0 && SCENARIOS.every(function (s) { return studied[s.id]; });
-      tasks.push({ label: 'All ACS areas complete', done: true, go: function () { showSection('dpe-library'); } });
-      tasks.push({ label: allScenariosDone ? 'Scenario Training complete' : 'Complete Scenario Training', done: allScenariosDone, go: function () { showSection('scenarios'); } });
+      tasks.push({ ruleId: 'all_areas_complete', actionType: 'browse', label: 'All ACS areas complete', done: true, go: function () { showSection('dpe-library'); } });
+      tasks.push({ ruleId: 'scenario_training', actionType: 'scenario', label: allScenariosDone ? 'Scenario Training complete' : 'Complete Scenario Training', done: allScenariosDone, go: function () { showSection('scenarios'); } });
     }
 
     // Other due Review Queue work NOT already represented by the block
@@ -9494,7 +9515,7 @@
       });
       if (nonOverlapping.length) {
         tasks.push({
-          type: 'review_queue',
+          type: 'review_queue', ruleId: 'other_reviews_due', actionType: 'review',
           label: 'Review ' + nonOverlapping.length + ' other item' + (nonOverlapping.length === 1 ? '' : 's') + ' due',
           done: false,
           go: function () { openReviewSession(nonOverlapping); }
@@ -9509,9 +9530,10 @@
       var lastAiDpe = myAiDpeSessions[0];
       var daysSinceAiDpe = lastAiDpe ? Math.floor((Date.now() - new Date(lastAiDpe.started_at).getTime()) / 86400000) : null;
       if (daysSinceAiDpe === null || daysSinceAiDpe >= 7) {
-        tasks.push({ label: 'Run an AI DPE Practice round', done: false, go: function () { showSection('ai-dpe-practice'); } });
+        tasks.push({ ruleId: 'ai_oral_weekly', actionType: 'oral', label: 'Run an AI DPE Practice round', done: false, go: function () { showSection('ai-dpe-practice'); } });
       } else {
         tasks.push({
+          ruleId: 'rapid_fire', actionType: 'practice',
           label: 'Complete a 5-minute DPE Rapid Fire', done: false,
           go: function () {
             showSection('dpe-library');
@@ -9703,9 +9725,16 @@
     var primaryTask = firstIncomplete || plan.tasks[0];
     var primaryLabelEl = document.getElementById('todayAtApexPrimaryLabel');
     if (primaryLabelEl) primaryLabelEl.textContent = primaryTask ? primaryTask.label : 'Explore your dashboard';
+    var nextActionProps = {
+      rule_id: (primaryTask && primaryTask.ruleId) || 'fallback_explore',
+      action_type: (primaryTask && primaryTask.actionType) || 'browse',
+      surface: 'web_home_primary'
+    };
+    engage('next_action_shown', nextActionProps);
     if (continueBtn) {
       continueBtn.onclick = function (e) {
         e.preventDefault();
+        engage('next_action_clicked', nextActionProps);
         if (window.apexTrack) {
           apexTrack('resume_training_clicked', {
             profile_id: member ? member.id : null,
@@ -10106,7 +10135,7 @@
       // no retry. member and myGroundRegistrations/myScheduledEnrollments
       // (set just above by loadProgress()) are both guaranteed ready by
       // this point, so this is the real first execution, not a duplicate.
-      showSection((window.location.hash || '#dashboard').replace('#', ''));
+      showSection((window.location.hash || '#dashboard').replace('#', ''), 'initial');
     });
   }
 

@@ -12,6 +12,8 @@ jest.mock('expo-router', () => {
   return {
     Redirect: ({ href }: { href: string }) => <Text testID="redirect">{href}</Text>,
     Tabs: Object.assign(({ children }: { children: React.ReactNode }) => <>{children}</>, { Screen: () => null }),
+    // AA-UX-002 screen-view tracking reads the focused route (inert while the kill switch is off).
+    useSegments: () => ['(app)'],
   }
 })
 
