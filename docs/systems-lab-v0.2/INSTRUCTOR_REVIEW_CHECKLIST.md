@@ -26,6 +26,7 @@ For each scenario: observations match what the instruments show; the "best" answ
 - [ ] Component panel text (`content/o360-four-stroke-components.json`, DRAFT): 8 parts
 - [ ] Diagnose o3-dx-01 … o3-dx-04 (DRAFT; 03 and 04 described, not simulated)
 - [ ] Reference R7 (AMT Powerplant handbook) edition and section confirmed or replaced
+- [ ] SL-001 Diagnose v1 draft (o3-dx-05 preignition, o3-dx-06 detonation, o3-dx-07 spark plug fouling, conceptual illustrations): checklist in `SL001_ENGINE_DIAGNOSE_V1.md` section 7
 
 ## Cross-cutting
 

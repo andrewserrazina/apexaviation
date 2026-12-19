@@ -1,0 +1,1040 @@
+{
+  "schema": "apex.systems-lab-diagnose/1",
+  "lab": "o360-four-stroke",
+  "version": "0.3.0",
+  "status": "draft",
+  "package": "o360-engine/0.1.2",
+  "review": {
+    "status": "Draft for instructor review. Scenarios 1 to 4 are unchanged from version 0.2.0 (covered by the owner approval record of 2026-12-06); scenarios 5 to 7 are new and not yet reviewed. Shown only on preview builds.",
+    "checklist": "docs/systems-lab-v0.2/SL001_ENGINE_DIAGNOSE_V1.md section 7",
+    "carried_over": {
+      "file": "content/o360-four-stroke-diagnose.json",
+      "version": "0.2.0",
+      "scenarios": [
+        "o3-dx-01",
+        "o3-dx-02",
+        "o3-dx-03",
+        "o3-dx-04"
+      ]
+    }
+  },
+  "intro": "These exercises use the engine model to practise reading the four-stroke cycle and to reason about abnormal combustion and ignition problems. The model shows normal operation only: where a scenario describes a fault, the fault is described, not simulated, and the engine shows the normal state for comparison. No rpm, power, pressure or temperature is modelled, and no cockpit indication in these scenarios identifies a fault on its own.",
+  "scenarios": [
+    {
+      "id": "o3-dx-01",
+      "title": "Which stroke is cylinder 1 in?",
+      "objective": "Identify a stroke from the valve positions and the piston's direction, not from a label.",
+      "simulated": true,
+      "acs": [
+        "PA.I.G"
+      ],
+      "configuration": "Lab model: Lycoming O-360-A4M educational cutaway, normal operation, simplified strokes view.",
+      "initial_conditions": "The crankshaft is stopped at 330 degrees. You are following cylinder 1.",
+      "setup": [
+        {
+          "pause": true
+        },
+        {
+          "view": "cutaway"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "timing": "simplified"
+        },
+        {
+          "crank": 330
+        }
+      ],
+      "observations": [
+        {
+          "text": "Both valves of cylinder 1 are closed.",
+          "check": {
+            "metric": "cyl.1.intake_lift",
+            "op": "~",
+            "value": 0,
+            "margin": 0
+          }
+        },
+        {
+          "text": "The piston is moving toward the cylinder head.",
+          "check": {
+            "metric": "cyl.1.moving_in",
+            "eq": false
+          }
+        },
+        {
+          "text": "The spark has not fired yet.",
+          "check": {
+            "metric": "cyl.1.burning",
+            "eq": false
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "stroke",
+          "prompt": "Which stroke is cylinder 1 in?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Compression",
+              "verdict": "best",
+              "feedback": "Valves closed and the piston moving toward the head: the mixture is being squeezed before the spark.",
+              "check": {
+                "metric": "cyl.1.phase",
+                "eq": "compression"
+              }
+            },
+            {
+              "id": "b",
+              "text": "Power",
+              "verdict": "incorrect",
+              "feedback": "In the power stroke the valves are also closed, but the piston moves away from the head, pushed by the burning gas."
+            },
+            {
+              "id": "c",
+              "text": "Exhaust",
+              "verdict": "incorrect",
+              "feedback": "The piston moves toward the head in the exhaust stroke too, but the exhaust valve is open."
+            },
+            {
+              "id": "d",
+              "text": "Intake",
+              "verdict": "incorrect",
+              "feedback": "In the intake stroke the intake valve is open and the piston moves away from the head."
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "prompt": "What happens next in cylinder 1, shortly before top centre?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "The spark plugs fire, 25 degrees before top centre",
+              "verdict": "best",
+              "feedback": "The O-360 type certificate gives ignition timing of 25 degrees before top centre, so the mixture is already burning when the piston starts the power stroke."
+            },
+            {
+              "id": "b",
+              "text": "The exhaust valve opens",
+              "verdict": "incorrect",
+              "feedback": "The exhaust valve opens near the end of the power stroke, about one crankshaft turn later."
+            },
+            {
+              "id": "c",
+              "text": "The spark fires exactly at top centre",
+              "verdict": "plausible",
+              "feedback": "That is the simplified picture, but the real timing is 25 degrees before top centre, because the mixture needs time to burn."
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Compression and power both have closed valves; the piston's direction separates them. Compression and exhaust both move the piston toward the head; the exhaust valve separates them.",
+        "safety": "Understanding the cycle is the foundation for later lessons on ignition, carburetion and engine indications. It is not a troubleshooting procedure."
+      },
+      "sources": [
+        "FAA-H-8083-25C (PHAK) ch. 7, Reciprocating Engines",
+        "FAA TCDS E-286 Rev 20 (ignition timing 25 degrees BTC)"
+      ],
+      "limitations": [
+        "Stroke boundaries are the simplified 180-degree teaching version.",
+        "Valve timing in the model is representative, not Lycoming cam data."
+      ]
+    },
+    {
+      "id": "o3-dx-02",
+      "title": "Which cylinder fires next?",
+      "objective": "Relate crankshaft position to cylinder events using the firing order 1-3-2-4.",
+      "simulated": true,
+      "acs": [
+        "PA.I.G"
+      ],
+      "configuration": "Lab model: O-360-A4M educational cutaway, all cylinders shown.",
+      "initial_conditions": "The crankshaft is stopped at 370 degrees, just after cylinder 1 fired.",
+      "setup": [
+        {
+          "pause": true
+        },
+        {
+          "view": "cutaway"
+        },
+        {
+          "focus": "all"
+        },
+        {
+          "crank": 370
+        }
+      ],
+      "observations": [
+        {
+          "text": "Cylinder 1 has just started its power stroke.",
+          "check": {
+            "metric": "cyl.1.phase",
+            "eq": "power"
+          }
+        },
+        {
+          "text": "Cylinder 3 is in its compression stroke.",
+          "check": {
+            "metric": "cyl.3.phase",
+            "eq": "compression"
+          }
+        },
+        {
+          "text": "Cylinder 2 is starting its intake stroke and cylinder 4 is in its exhaust stroke.",
+          "check": {
+            "metric": "cyl.4.phase",
+            "eq": "exhaust"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "next",
+          "prompt": "Which cylinder fires next?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Cylinder 3",
+              "verdict": "best",
+              "feedback": "The O-360's firing order is 1-3-2-4, and cylinder 3 is the one now compressing its charge."
+            },
+            {
+              "id": "b",
+              "text": "Cylinder 2",
+              "verdict": "plausible",
+              "feedback": "Numerical order would say 2, but cylinders do not fire in number order. Cylinder 2 has only just begun its intake stroke."
+            },
+            {
+              "id": "c",
+              "text": "Cylinder 4",
+              "verdict": "incorrect",
+              "feedback": "Cylinder 4 is pushing out exhaust; it fired one crankshaft turn ago and will not fire again until last in the sequence."
+            }
+          ]
+        },
+        {
+          "id": "interval",
+          "prompt": "How far does the crankshaft turn between one firing and the next?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "180 degrees",
+              "verdict": "best",
+              "feedback": "Four firings share a 720-degree cycle, one every 180 degrees, so a power stroke is always under way somewhere."
+            },
+            {
+              "id": "b",
+              "text": "360 degrees",
+              "verdict": "incorrect",
+              "feedback": "That would give only two firings per cycle. Each cylinder fires once per 720 degrees, and there are four cylinders."
+            },
+            {
+              "id": "c",
+              "text": "720 degrees",
+              "verdict": "incorrect",
+              "feedback": "720 degrees is the time between two firings of the same cylinder."
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Find the cylinder that is compressing: it fires next. Then follow the firing order around.",
+        "safety": "Firing order matters to maintenance work such as ignition lead routing; it is a fact to understand, not something a pilot adjusts."
+      },
+      "sources": [
+        "Lycoming Operator's Manual 60297-12, Section 2 (firing order 1-3-2-4)",
+        "FAA-H-8083-25C (PHAK) ch. 7"
+      ],
+      "limitations": [
+        "The 180-degree spacing is shown by the model's crank geometry, which an instructor still has to confirm (technical review §3 item 4)."
+      ]
+    },
+    {
+      "id": "o3-dx-03",
+      "title": "A valve open at the wrong time",
+      "objective": "Explain why each valve must be closed during the power stroke, using the correct sequence as the reference.",
+      "simulated": false,
+      "acs": [
+        "PA.I.G"
+      ],
+      "configuration": "Described, not simulated: a sketch shows cylinder 1's intake valve open during its power stroke. The lab model shows the correct sequence for comparison.",
+      "initial_conditions": "The lab is stopped at 450 degrees with cylinder 1 halfway through its power stroke.",
+      "setup": [
+        {
+          "pause": true
+        },
+        {
+          "view": "cutaway"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "timing": "valves"
+        },
+        {
+          "crank": 450
+        }
+      ],
+      "observations": [
+        {
+          "text": "In the lab model, both of cylinder 1's valves are closed at this point.",
+          "check": {
+            "metric": "cyl.1.exhaust_lift",
+            "op": "~",
+            "value": 0,
+            "margin": 0
+          }
+        },
+        {
+          "text": "The sketch you are given shows the intake valve open at the same point."
+        }
+      ],
+      "steps": [
+        {
+          "id": "effect",
+          "prompt": "If the intake valve really were open during the power stroke, what would happen?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Burning gas would escape into the induction system instead of pushing the piston, so that cylinder would make little or no power",
+              "verdict": "best",
+              "feedback": "The power stroke depends on a sealed cylinder. An open valve lets the pressure out instead of using it on the piston."
+            },
+            {
+              "id": "b",
+              "text": "More power, because extra mixture could enter",
+              "verdict": "incorrect",
+              "feedback": "During the power stroke the cylinder pressure is far higher than in the intake, so gas flows out, not in."
+            },
+            {
+              "id": "c",
+              "text": "Nothing noticeable, because the other cylinders make up for it",
+              "verdict": "plausible",
+              "feedback": "The other cylinders keep the engine turning, but the affected cylinder's contribution would be lost and the engine would run rough. That is not 'nothing'."
+            }
+          ]
+        },
+        {
+          "id": "reference",
+          "prompt": "During which stroke are both valves closed in the simplified cycle?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Compression and power",
+              "verdict": "best",
+              "feedback": "Both strokes need a sealed cylinder: to squeeze the mixture, then to use the burning gas."
+            },
+            {
+              "id": "b",
+              "text": "Intake and exhaust",
+              "verdict": "incorrect",
+              "feedback": "Those are exactly the strokes in which one valve is open."
+            },
+            {
+              "id": "c",
+              "text": "Only the power stroke",
+              "verdict": "incorrect",
+              "feedback": "Compression needs closed valves too, or the mixture would be pushed back out."
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Use the correct sequence as the reference: intake valve open for intake, both closed for compression and power, exhaust open for exhaust. Real engines add lead, lag and overlap around those boundaries.",
+        "safety": "Valve and timing faults are diagnosed by maintenance personnel. A pilot notices their effects, such as roughness, and follows the POH/AFM."
+      },
+      "sources": [
+        "FAA-H-8083-25C (PHAK) ch. 7, Reciprocating Engines",
+        "FAA-H-8083-32B (AMT Powerplant) ch. 1, valve timing"
+      ],
+      "limitations": [
+        "Not simulated: the model cannot show a valve fault.",
+        "No roughness, rpm or power change is modelled."
+      ]
+    },
+    {
+      "id": "o3-dx-04",
+      "title": "A cylinder that will not hold compression",
+      "objective": "Connect a leaking valve to lost compression and reduced power, and recognise what would confirm it.",
+      "simulated": false,
+      "acs": [
+        "PA.I.G"
+      ],
+      "configuration": "Described, not simulated: cylinder 2's exhaust valve does not seat fully. The lab model shows normal compression for comparison.",
+      "initial_conditions": "The lab is stopped at crankshaft 560 degrees, with cylinder 2 early in its compression stroke.",
+      "setup": [
+        {
+          "pause": true
+        },
+        {
+          "view": "cutaway"
+        },
+        {
+          "focus": 2
+        },
+        {
+          "timing": "simplified"
+        },
+        {
+          "crank": 560
+        }
+      ],
+      "observations": [
+        {
+          "text": "In the normal model, cylinder 2 is in its compression stroke.",
+          "check": {
+            "metric": "cyl.2.phase",
+            "eq": "compression"
+          }
+        },
+        {
+          "text": "Described: in the faulty cylinder, some of the charge leaks past the exhaust valve as the piston rises."
+        }
+      ],
+      "steps": [
+        {
+          "id": "effect",
+          "prompt": "What is the most likely effect on that cylinder?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Lower compression, so a weaker power stroke from that cylinder",
+              "verdict": "best",
+              "feedback": "Charge that leaks out is not compressed or burned in the cylinder, so less pressure is available to push the piston."
+            },
+            {
+              "id": "b",
+              "text": "Higher compression",
+              "verdict": "incorrect",
+              "feedback": "A leak can only reduce the pressure the cylinder builds."
+            },
+            {
+              "id": "c",
+              "text": "No effect, because both spark plugs still fire",
+              "verdict": "incorrect",
+              "feedback": "Dual ignition makes the spark more reliable; it cannot replace a charge that has leaked away."
+            }
+          ]
+        },
+        {
+          "id": "confirm",
+          "prompt": "What would confirm a leak like this?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "A compression test by a qualified maintenance technician",
+              "verdict": "best",
+              "feedback": "Compression testing, such as the differential pressure test described in the AMT Powerplant handbook, measures how well each cylinder seals."
+            },
+            {
+              "id": "b",
+              "text": "Watching the cylinder in this lab",
+              "verdict": "incorrect",
+              "feedback": "The lab shows a normal engine only. It cannot diagnose a real engine."
+            },
+            {
+              "id": "c",
+              "text": "Roughness during the engine run-up",
+              "verdict": "plausible",
+              "feedback": "Roughness is a reason to suspect a problem, but many faults cause roughness. It points to a check; it does not confirm the cause."
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Several faults reduce a cylinder's power, including ignition and induction problems. A compression test isolates the sealing of the cylinder from those causes.",
+        "safety": "If an engine runs rough, follow the POH/AFM and have it inspected; do not fly to diagnose it."
+      },
+      "sources": [
+        "FAA-H-8083-25C (PHAK) ch. 7",
+        "FAA-H-8083-32B (AMT Powerplant) ch. 1, compression testing"
+      ],
+      "limitations": [
+        "Not simulated: no leak, pressure, rpm or power change is modelled."
+      ]
+    },
+    {
+      "id": "o3-dx-05",
+      "title": "Ignition before the spark: preignition",
+      "objective": "Name preignition from its cause and timing, explain why it endangers the engine, and tell it apart from detonation.",
+      "simulated": false,
+      "acs": [
+        "PA.I.G",
+        "PA.IX.C"
+      ],
+      "configuration": "Lab model: Lycoming O-360-A4M educational cutaway, normal operation only. Preignition is described, not simulated.",
+      "initial_conditions": "The crankshaft is stopped at 330 degrees, with cylinder 1 on its compression stroke just before the scheduled spark. The engine view shows normal operation for reference.",
+      "setup": [
+        {
+          "pause": true
+        },
+        {
+          "view": "cutaway"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "timing": "simplified"
+        },
+        {
+          "crank": 330
+        }
+      ],
+      "observations": [
+        {
+          "text": "In the lab model, cylinder 1 is on its compression stroke and the scheduled spark has not fired yet (normal operation, shown for reference).",
+          "check": {
+            "metric": "cyl.1.burning",
+            "eq": false
+          }
+        },
+        {
+          "text": "Described, not simulated: a small, glowing carbon deposit on a spark plug ignites the mixture at this point, before the scheduled spark."
+        }
+      ],
+      "steps": [
+        {
+          "id": "name",
+          "prompt": "What is this abnormal event called?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Preignition",
+              "verdict": "best",
+              "feedback": "Preignition is ignition of the fuel-air mixture before the engine's normal ignition event. The PHAK says it is usually caused by a residual hot spot in the combustion chamber, such as a small carbon deposit on a spark plug or a cracked spark plug insulator."
+            },
+            {
+              "id": "b",
+              "text": "Detonation",
+              "verdict": "incorrect",
+              "feedback": "Detonation is the uncontrolled, explosive ignition of the mixture instead of a smooth burn. Here the mixture is lit early by a hot spot, which is preignition. The PHAK notes the two often occur together and one may cause the other."
+            },
+            {
+              "id": "c",
+              "text": "Abnormal combustion, but it cannot be named without more information",
+              "verdict": "plausible",
+              "feedback": "From the cockpit that would be a fair answer. Here, though, the scenario tells you the cause and timing: a hot spot lit the mixture before the spark. That defines preignition."
+            },
+            {
+              "id": "d",
+              "text": "Normal combustion: the spark plug has fired",
+              "verdict": "incorrect",
+              "feedback": "The scheduled spark has not fired yet. A glowing deposit lit the mixture early, so this is not normal combustion."
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "prompt": "Why is preignition a serious risk to the engine?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "The expanding gases push hard on the piston while it is still on its compression stroke, with high temperature, and can severely damage the engine",
+              "verdict": "best",
+              "feedback": "This matches the PHAK: preignition causes power loss and high operating temperature, and may cause severe engine damage because the expanding gases exert excessive pressure on the piston while it is still compressing."
+            },
+            {
+              "id": "b",
+              "text": "It wastes fuel and costs some power, but the engine is not at risk",
+              "verdict": "plausible",
+              "feedback": "Power loss is real, but this understates the danger. The PHAK warns that preignition may cause severe engine damage."
+            },
+            {
+              "id": "c",
+              "text": "It is harmless, because the mixture would have burned anyway",
+              "verdict": "incorrect",
+              "feedback": "When the mixture burns matters. Burning during the compression stroke works against the rising piston and produces excessive pressure and temperature."
+            }
+          ]
+        },
+        {
+          "id": "indications",
+          "prompt": "In flight you see a rising engine temperature and a loss of power. What can you conclude from these indications alone?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Something is wrong with the engine, but these indications do not tell preignition, detonation or another problem apart. Treat it as a serious abnormality and follow the POH/AFM",
+              "verdict": "best",
+              "feedback": "The PHAK says either condition causes high engine temperature with a decrease in engine performance, so it is often difficult to tell them apart. Act on the abnormality using the procedures for your airplane, not on a guessed diagnosis."
+            },
+            {
+              "id": "b",
+              "text": "It is detonation, because high temperature is its classic sign",
+              "verdict": "plausible",
+              "feedback": "The PHAK does link detonation with high cylinder head temperatures. But preignition also produces high temperature and power loss, and the two often occur together, so this evidence cannot single out detonation."
+            },
+            {
+              "id": "c",
+              "text": "If the engine keeps running, nothing serious is happening and the flight can continue as planned",
+              "verdict": "incorrect",
+              "feedback": "Both preignition and detonation can damage an engine. Abnormal temperature and power loss call for the POH/AFM procedures, not for continuing as if nothing had happened."
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Preignition is ignition before the scheduled spark, from a hot spot (for example a carbon deposit or a cracked spark plug insulator). In detonation, the mixture is ignited normally, then part of it explodes instead of burning smoothly. Both raise engine temperature and reduce performance, and they often occur together, so cockpit indications alone do not tell them apart.",
+        "safety": "Either condition can cause severe engine damage. The PHAK's prevention advice is to use the recommended fuel grade and operate the engine within its proper temperature, pressure and rpm ranges. This lab does not teach engine troubleshooting.",
+        "procedures": "Abnormal engine indications in flight are handled with the POH/AFM procedures for your airplane. This lab gives no generic procedure.",
+        "illustration": {
+          "kind": "crank-strip",
+          "title": "Normal combustion, preignition and detonation compared",
+          "label": "Conceptual illustration: described, not physically simulated. Positions are qualitative and not to scale; this is not O-360 combustion data.",
+          "axis": {
+            "before": "Compression stroke",
+            "after": "Power stroke"
+          },
+          "rows": [
+            {
+              "label": "Normal",
+              "events": [
+                {
+                  "at": 0.36,
+                  "text": "the scheduled spark ignites the mixture before top centre",
+                  "tone": "spark"
+                }
+              ],
+              "band": {
+                "from": 0.36,
+                "to": 0.8,
+                "tone": "normal",
+                "text": "the flame front burns smoothly away from the plugs"
+              }
+            },
+            {
+              "label": "Preignition",
+              "events": [
+                {
+                  "at": 0.18,
+                  "text": "a hot spot ignites the mixture before the scheduled spark",
+                  "tone": "hotspot"
+                },
+                {
+                  "at": 0.36,
+                  "text": "the scheduled spark fires into mixture that is already burning",
+                  "tone": "spark"
+                }
+              ],
+              "band": {
+                "from": 0.18,
+                "to": 0.72,
+                "tone": "abnormal",
+                "text": "burning while the piston is still on its compression stroke, so the gases push against the rising piston"
+              }
+            },
+            {
+              "label": "Detonation",
+              "events": [
+                {
+                  "at": 0.36,
+                  "text": "the scheduled spark ignites the mixture normally",
+                  "tone": "spark"
+                },
+                {
+                  "at": 0.6,
+                  "text": "the remaining unburned mixture explodes instead of burning smoothly",
+                  "tone": "abnormal"
+                }
+              ],
+              "band": {
+                "from": 0.36,
+                "to": 0.6,
+                "tone": "normal",
+                "text": "between the two, the flame front burns normally"
+              }
+            }
+          ],
+          "alt": "Three rows share one timeline from the compression stroke, through top centre, into the power stroke. Normal: the spark fires before top centre and the mixture burns smoothly. Preignition: a hot spot ignites the mixture earlier than the scheduled spark, while the piston is still compressing. Detonation: ignition starts normally at the spark, then the remaining unburned mixture explodes. The positions only show order and are not measurements."
+        }
+      },
+      "sources": [
+        "FAA-H-8083-25C Pilot's Handbook of Aeronautical Knowledge (2023), ch. 7, pp. 7-19 to 7-20 (Detonation; Preignition)",
+        "FAA-H-8083-25C (2023), Glossary: Detonation; Preignition",
+        "FAA TCDS E-286 Rev 20 (2009-08-10) (ignition timing 25 degrees BTC)",
+        "Aircraft POH/AFM (aircraft-specific; no values are shown)"
+      ],
+      "limitations": [
+        "Preignition is described, not simulated: the lab engine shows normal operation only.",
+        "The illustration shows only the order of events. It is not to scale and is not O-360 combustion data.",
+        "No temperature, pressure, rpm or power is modelled, and no cockpit indication shown here identifies a fault on its own."
+      ]
+    },
+    {
+      "id": "o3-dx-06",
+      "title": "When part of the mixture explodes: detonation",
+      "objective": "Tell detonation apart from normal flame propagation and from preignition, name operating factors that contribute to it, and reason about the response without claiming a sure in-flight diagnosis.",
+      "simulated": false,
+      "acs": [
+        "PA.I.G",
+        "PA.IX.C"
+      ],
+      "configuration": "Lab model: Lycoming O-360-A4M educational cutaway, normal operation only. Detonation is described, not simulated.",
+      "initial_conditions": "The crankshaft is stopped at 370 degrees: cylinder 1 has fired normally and is starting its power stroke. The scenario describes a long climb at high power, with the mixture leaned more than the POH/AFM allows for that phase of flight.",
+      "setup": [
+        {
+          "pause": true
+        },
+        {
+          "view": "cutaway"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "timing": "simplified"
+        },
+        {
+          "crank": 370
+        }
+      ],
+      "observations": [
+        {
+          "text": "In the lab model, cylinder 1 has been ignited by the spark and is starting its power stroke (normal combustion, shown for reference).",
+          "check": {
+            "metric": "cyl.1.phase",
+            "eq": "power"
+          }
+        },
+        {
+          "text": "In the lab model, the mixture in cylinder 1 is burning.",
+          "check": {
+            "metric": "cyl.1.burning",
+            "eq": true
+          }
+        },
+        {
+          "text": "Described, not simulated: during the climb, engine temperature rises, the engine runs rough and power falls off."
+        }
+      ],
+      "steps": [
+        {
+          "id": "define",
+          "prompt": "What separates detonation from normal combustion?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "In normal combustion the mixture burns smoothly away from the plugs; in detonation part of the mixture explodes instead of burning, with excessive pressure and temperature",
+              "verdict": "best",
+              "feedback": "The PHAK describes normal combustion as a smooth build-up of temperature and pressure, and detonation as an uncontrolled, explosive ignition of the mixture that causes excessive temperatures and pressures."
+            },
+            {
+              "id": "b",
+              "text": "In detonation the mixture ignites before the spark plug fires",
+              "verdict": "incorrect",
+              "feedback": "That describes preignition, which starts from a hot spot before the scheduled spark. Detonation is about how the mixture burns, not ignition before the spark."
+            },
+            {
+              "id": "c",
+              "text": "Detonation just means the mixture burns faster than usual",
+              "verdict": "plausible",
+              "feedback": "It is faster, but that misses the point: detonation is an explosion rather than a smooth burn, and it produces the excessive pressures and temperatures that damage engines."
+            }
+          ]
+        },
+        {
+          "id": "factors",
+          "prompt": "Which conditions in this scenario can contribute to detonation?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "High power with an excessively lean mixture, during a long climb in which cylinder cooling is reduced",
+              "verdict": "best",
+              "feedback": "The PHAK lists high power with an excessively lean mixture, and extended ground operation or steep climbs that reduce cylinder cooling, among the common operational causes. Using a lower fuel grade than specified and high manifold pressure at low rpm are others."
+            },
+            {
+              "id": "b",
+              "text": "Only the fuel grade matters; mixture and climb profile do not",
+              "verdict": "plausible",
+              "feedback": "Using a lower fuel grade than specified is a common cause, but not the only one. Mixture, power setting and cooling matter too."
+            },
+            {
+              "id": "c",
+              "text": "The mixture is too rich",
+              "verdict": "incorrect",
+              "feedback": "An enriched mixture helps cool the cylinders. The PHAK recommends it, with a shallow climb, during takeoff and initial climb. A mixture leaned too far is the contributor here."
+            }
+          ]
+        },
+        {
+          "id": "respond",
+          "prompt": "What is the best way to reason about these indications in flight?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Detonation is a possibility, not a confirmed diagnosis. Follow the POH/AFM for this airplane, which addresses mixture, power and cooling, and treat abnormal indications that persist as a serious engine problem",
+              "verdict": "best",
+              "feedback": "The indications fit detonation, but preignition gives similar ones and the two often occur together. The POH/AFM gives the response for your airplane; the PHAK's general advice is the right fuel grade, mixture and cooling, and avoiding extended high-power steep climbs."
+            },
+            {
+              "id": "b",
+              "text": "Detonation is confirmed: the indications prove it",
+              "verdict": "plausible",
+              "feedback": "It is a reasonable suspicion given the lean, high-power climb, but these indications do not prove it. Preignition and other faults can look similar."
+            },
+            {
+              "id": "c",
+              "text": "Lean the mixture further to recover the lost power, and continue the climb",
+              "verdict": "incorrect",
+              "feedback": "Leaning further at high power adds to one of the conditions that contribute to detonation. Use the POH/AFM procedures."
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Normal combustion: the spark ignites the mixture and the flame burns smoothly. Detonation: ignition starts normally, then part of the mixture explodes. Preignition: the mixture ignites before the scheduled spark, from a hot spot. In the cockpit both detonation and preignition can show as high temperature, roughness and power loss, so the indications point to an abnormality, not to one cause.",
+        "safety": "The PHAK warns that detonation can quickly lead to failure of the piston, cylinder or valves. Prevention: the specified fuel grade, mixture and cooling as the manufacturer directs, and avoiding extended high-power steep climbs.",
+        "procedures": "The response to abnormal engine indications comes from the POH/AFM for your airplane. This lab gives no generic procedure and no mixture or temperature values.",
+        "illustration": {
+          "kind": "crank-strip",
+          "title": "Normal combustion, preignition and detonation compared",
+          "label": "Conceptual illustration: described, not physically simulated. Positions are qualitative and not to scale; this is not O-360 combustion data.",
+          "axis": {
+            "before": "Compression stroke",
+            "after": "Power stroke"
+          },
+          "rows": [
+            {
+              "label": "Normal",
+              "events": [
+                {
+                  "at": 0.36,
+                  "text": "the scheduled spark ignites the mixture before top centre",
+                  "tone": "spark"
+                }
+              ],
+              "band": {
+                "from": 0.36,
+                "to": 0.8,
+                "tone": "normal",
+                "text": "the flame front burns smoothly away from the plugs"
+              }
+            },
+            {
+              "label": "Preignition",
+              "events": [
+                {
+                  "at": 0.18,
+                  "text": "a hot spot ignites the mixture before the scheduled spark",
+                  "tone": "hotspot"
+                },
+                {
+                  "at": 0.36,
+                  "text": "the scheduled spark fires into mixture that is already burning",
+                  "tone": "spark"
+                }
+              ],
+              "band": {
+                "from": 0.18,
+                "to": 0.72,
+                "tone": "abnormal",
+                "text": "burning while the piston is still on its compression stroke, so the gases push against the rising piston"
+              }
+            },
+            {
+              "label": "Detonation",
+              "events": [
+                {
+                  "at": 0.36,
+                  "text": "the scheduled spark ignites the mixture normally",
+                  "tone": "spark"
+                },
+                {
+                  "at": 0.6,
+                  "text": "the remaining unburned mixture explodes instead of burning smoothly",
+                  "tone": "abnormal"
+                }
+              ],
+              "band": {
+                "from": 0.36,
+                "to": 0.6,
+                "tone": "normal",
+                "text": "between the two, the flame front burns normally"
+              }
+            }
+          ],
+          "alt": "Three rows share one timeline from the compression stroke, through top centre, into the power stroke. Normal: the spark fires before top centre and the mixture burns smoothly. Preignition: a hot spot ignites the mixture earlier than the scheduled spark, while the piston is still compressing. Detonation: ignition starts normally at the spark, then the remaining unburned mixture explodes. The positions only show order and are not measurements."
+        }
+      },
+      "sources": [
+        "FAA-H-8083-25C Pilot's Handbook of Aeronautical Knowledge (2023), ch. 7, pp. 7-19 to 7-20 (Detonation; Preignition)",
+        "FAA-H-8083-25C (2023), Glossary: Detonation; Preignition",
+        "FAA-H-8083-25C (2023), ch. 7, p. 7-9 (Mixture Control: spark plug fouling from an overly rich mixture)",
+        "Aircraft POH/AFM (aircraft-specific; no values are shown)"
+      ],
+      "limitations": [
+        "Detonation is described, not simulated: the lab engine shows normal combustion only.",
+        "The illustration shows only the order of events. It is not to scale and is not O-360 combustion data.",
+        "No temperature, pressure, rpm, power or mixture is modelled, and no cockpit indication shown here identifies detonation on its own."
+      ]
+    },
+    {
+      "id": "o3-dx-07",
+      "title": "A rough magneto check: could it be a fouled plug?",
+      "objective": "Interpret a rough run and an excessive rpm drop on one magneto during the before-takeoff check, treat spark plug fouling as one possibility rather than a diagnosis, and make the go/no-go decision.",
+      "simulated": false,
+      "acs": [
+        "PA.II.F",
+        "PA.I.G"
+      ],
+      "configuration": "Lab model: Lycoming O-360-A4M educational cutaway, normal operation only. The ignition system and rpm are not modelled; the magneto check is described, not simulated.",
+      "initial_conditions": "Before-takeoff check at a high-elevation airport, after a long taxi with the mixture full rich. The engine view shows cylinder 1 just after its normal ignition, for reference.",
+      "setup": [
+        {
+          "pause": true
+        },
+        {
+          "view": "cutaway"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "timing": "simplified"
+        },
+        {
+          "crank": 336
+        }
+      ],
+      "observations": [
+        {
+          "text": "In the lab model, the scheduled spark has just ignited the mixture in cylinder 1 (normal operation, shown for reference).",
+          "check": {
+            "metric": "cyl.1.burning",
+            "eq": true
+          }
+        },
+        {
+          "text": "Described, not simulated: on BOTH the engine runs smoothly."
+        },
+        {
+          "text": "Described, not simulated: on one magneto the engine runs rough, and the rpm drop is larger than the POH/AFM allows. On the other magneto the drop is within limits."
+        }
+      ],
+      "steps": [
+        {
+          "id": "meaning",
+          "prompt": "What does the rough run and excessive drop on one magneto tell you?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Something in that magneto's ignition path is not working properly. A fouled plug is one possibility; others include broken or shorted wires and improperly timed firing",
+              "verdict": "best",
+              "feedback": "The PHAK lists fouled plugs, broken or shorted wires between the magneto and the plugs, or improperly timed firing as possible causes. The check shows that a problem exists, not which one."
+            },
+            {
+              "id": "b",
+              "text": "A spark plug is fouled",
+              "verdict": "plausible",
+              "feedback": "Fouling is a real possibility here: a rich mixture at a high-elevation airport can foul plugs with carbon. But the same result can come from other ignition faults, so it is a possibility, not a diagnosis."
+            },
+            {
+              "id": "c",
+              "text": "This is normal: some rpm drop is expected on each magneto",
+              "verdict": "incorrect",
+              "feedback": "A small drop is normal, but only within the limit in the POH/AFM. A drop beyond that limit, with roughness, is not normal."
+            }
+          ]
+        },
+        {
+          "id": "decide",
+          "prompt": "What do you do?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Do only what this airplane's POH/AFM provides for this situation, then repeat the check. If it is still outside limits, the airplane does not fly until the problem is corrected",
+              "verdict": "best",
+              "feedback": "The PHAK is direct: if the rpm drop exceeds the allowable limit, or the engine stops on one magneto, do not fly the aircraft until the problem is corrected. Any procedure before a recheck must come from the POH/AFM for your airplane."
+            },
+            {
+              "id": "b",
+              "text": "Taxi back and have maintenance look at it, without any further checks",
+              "verdict": "plausible",
+              "feedback": "A sound, conservative decision: not flying and asking maintenance is always acceptable. The best answer adds that the POH/AFM may provide a procedure and a recheck. Either way, if the check is not within limits, the airplane does not fly."
+            },
+            {
+              "id": "c",
+              "text": "Take off: it runs smoothly on BOTH, so it will clear in the climb",
+              "verdict": "incorrect",
+              "feedback": "Running smoothly on BOTH can hide a problem in one ignition path, because the other plug in each cylinder still fires. An out-of-limits magneto check is a no-go until the problem is corrected."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "prompt": "Which statement about this evidence is most accurate?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "The check shows that one ignition path has a problem, not exactly what it is. Finding and fixing the cause is maintenance work",
+              "verdict": "best",
+              "feedback": "The magneto check is a pilot's test of whether the ignition system is within limits. It separates go from no-go; it does not pinpoint a cause."
+            },
+            {
+              "id": "b",
+              "text": "The rich mixture at a high-elevation airport makes fouling the only likely cause",
+              "verdict": "plausible",
+              "feedback": "The context makes fouling more likely: the PHAK describes plug fouling from an overly rich mixture during the run-up at high-elevation airports. More likely is not certain, though, and other ignition faults produce the same check result."
+            },
+            {
+              "id": "c",
+              "text": "No rpm drop at all on a magneto would have been the best result",
+              "verdict": "incorrect",
+              "feedback": "The PHAK notes that no drop in rpm is not normal either, and in that case the aircraft should not be flown."
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Each magneto fires one of the two plugs in every cylinder. On one magneto, a cylinder whose plug on that side is not firing properly contributes little, so the engine can run rough with a larger drop. A fouled plug, a wiring fault and a timing problem can all produce that result. Context (a rich mixture at a high-elevation airport) can make fouling more likely, but does not prove it.",
+        "safety": "A magneto check outside the POH/AFM limits, an engine that stops on one magneto, or no drop at all is a no-go until the problem is corrected. This lab does not teach maintenance troubleshooting or repair.",
+        "procedures": "Use the before-takeoff checklist and limits in the POH/AFM for your airplane. Any procedure for a suspected fouled plug, and the limits for the recheck, come from the POH/AFM only.",
+        "illustration": {
+          "kind": "table",
+          "title": "Which plugs fire during the magneto check",
+          "label": "Conceptual illustration: described, not physically simulated. The lab does not model the ignition system or rpm, and no instrument values are shown.",
+          "columns": [
+            "Ignition switch",
+            "Plugs firing in each cylinder",
+            "If one plug in a cylinder is fouled (conceptual)"
+          ],
+          "rows": [
+            [
+              "BOTH",
+              "Two: one fed by each magneto",
+              "The other plug in that cylinder still fires, so the engine can still run smoothly and hide the problem"
+            ],
+            [
+              "The magneto feeding the fouled plug",
+              "One: the plug that magneto feeds",
+              "That cylinder has no effective spark: roughness and a larger drop are possible"
+            ],
+            [
+              "The other magneto",
+              "One: the other plug",
+              "That cylinder still fires, so this side can check within limits"
+            ]
+          ],
+          "alt": "On BOTH, each cylinder has two firing plugs, one from each magneto, so a single fouled plug can go unnoticed. On the magneto that feeds the fouled plug, that cylinder has no effective spark, so the engine can run rough with a larger drop. On the other magneto, the cylinder still fires, so that side can look normal. A wiring or timing fault on one side can produce the same pattern."
+        }
+      },
+      "sources": [
+        "FAA-H-8083-25C (2023), ch. 7, pp. 7-15 to 7-16 (Ignition System; magneto check)",
+        "FAA-H-8083-25C (2023), ch. 7, p. 7-9 (Mixture Control: spark plug fouling from an overly rich mixture)",
+        "FAA-H-8083-3C Airplane Flying Handbook (2021), ch. 2, p. 2-21 (Before-Takeoff Check)",
+        "Aircraft POH/AFM (aircraft-specific; no values are shown)"
+      ],
+      "limitations": [
+        "The magneto check is described, not simulated: the lab does not model the ignition system, the spark plugs or rpm.",
+        "No rpm values or limits are shown; the allowable drop comes from the POH/AFM for each airplane.",
+        "The table is a conceptual explanation, not data from an engine, and the check result does not identify a cause on its own."
+      ]
+    }
+  ]
+}

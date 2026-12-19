@@ -33,6 +33,7 @@ const UNRELEASED = [
   'systems-lab/content/pitot-static-diagnose.json',
   'systems-lab/content/o360-four-stroke-components.json',
   'systems-lab/content/o360-four-stroke-diagnose.json',
+  'systems-lab/content/o360-engine-diagnose.json',          // SL-001 Diagnose v1 draft (0.3.0)
   'systems-lab/packages/o360-engine/0.1.1/manifest.json',
 ];
 

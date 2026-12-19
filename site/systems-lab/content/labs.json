@@ -67,7 +67,7 @@
           "completion": "Reach the last guided step."
         },
         "check": { "status": "released", "label": "Check", "detail": "7-question knowledge check", "completion": "Score at or above the pass mark." },
-        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-four-stroke-diagnose.json", "components": "/systems-lab/content/o360-four-stroke-components.json", "assets": ["content/o360-four-stroke-components.json"], "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
+        "diagnose": { "status": "draft", "label": "Diagnose", "content": "/systems-lab/content/o360-engine-diagnose.json", "components": "/systems-lab/content/o360-four-stroke-components.json", "assets": ["content/o360-four-stroke-components.json"], "detail": "Reason about the cycle", "completion": "Choose the best answer at every step of a scenario." }
       },
       "review": { "status": "Owner release approval 2026-12-14 for Explore, Learn and Check. Technical and device verification tracked separately." }
     }
