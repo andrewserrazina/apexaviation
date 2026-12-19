@@ -96,6 +96,33 @@ describe('v188 registry access', () => {
     expect((await db.query('select count(*)::int n from public.analytics_excluded_profiles')).rows[0].n).toBe(1)
   })
 
+  it('applies empty: v188 adds no exclusions (owner: no known QA-only student accounts)', async () => {
+    await as('owner')
+    await db.exec(V188) // re-apply on a populated profiles table must not backfill anything
+    await profile()
+    await profile('instructor')
+    expect((await db.query('select count(*)::int n from public.analytics_excluded_profiles')).rows[0].n).toBe(0)
+  })
+
+  it('no one can edit an exclusion in place, and instructors and office managers cannot manage the list', async () => {
+    const admin = await profile('admin')
+    const qa = await profile()
+    const me = await profile()
+    await as('authenticated', admin)
+    await db.query(`insert into public.analytics_excluded_profiles (profile_id, reason) values ($1, 'qa_test')`, [qa])
+    for (const [role, uid] of [['student', me], ['instructor', await profile('instructor')], ['office_manager', await profile('office_manager')]]) {
+      await as('authenticated', uid)
+      await expect(db.query(`update public.analytics_excluded_profiles set reason = 'other'`), role).rejects.toThrow(/permission denied/)
+      await expect(db.query(`insert into public.analytics_excluded_profiles (profile_id, reason) values ($1, 'qa_test')`, [uid]), role).rejects.toThrow(/row-level security/)
+      expect((await db.query('select count(*)::int n from public.analytics_excluded_profiles')).rows[0].n, role).toBe(0)
+      await db.query('delete from public.analytics_excluded_profiles')
+    }
+    await as('authenticated', admin)
+    await expect(db.query(`update public.analytics_excluded_profiles set reason = 'other'`)).rejects.toThrow(/permission denied/) // admins remove and re-add
+    await as('owner')
+    expect((await db.query('select reason from public.analytics_excluded_profiles')).rows).toEqual([{ reason: 'qa_test' }])
+  })
+
   it('an admin can list, add (attributed to themselves) and remove exclusions', async () => {
     const admin = await profile('admin')
     const qa = await profile()

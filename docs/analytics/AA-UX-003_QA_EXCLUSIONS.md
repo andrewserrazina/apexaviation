@@ -58,16 +58,39 @@ Every statement is exercised against real Postgres in `portal/test/analyticsExcl
 - **re-run and rollback:** idempotent re-run; full rollback.
 - **no leaks:** no client references; no uuid or email literal in any committed exclusion file.
 
-## Apply (owner approval required; not authorized)
+## Apply plan (owner action; not applied)
 
-1. Apply `portal/supabase-portal-schema-v188-analytics-excluded-profiles.sql`. It's independent of v187.
-2. Run the private backfill.
-3. Run F4 and record the aggregate counts in the issue.
-4. **Rollback:** `...v188...rollback.sql`. Export the list first if you want to keep it.
+v188 is independent of v187. Apply it **after** v187, the same way: by hand, not through the GitHub integration (see `AA-UX-003_V187_DEPLOYMENT_PLAN.md` §0 and §4 in #405).
 
-## Owner decisions
+1. **Pre-check (read-only):** `select to_regclass('public.analytics_excluded_profiles')` returns `null`, and `public.is_admin()` is still admin-only.
+2. Run `portal/supabase-portal-schema-v188-analytics-excluded-profiles.sql` in the SQL editor. It is one transaction and **adds no rows**.
+3. **Post-check (read-only):**
 
-- **Q1:** approve applying v188.
-- **Q2:** provide, privately, the student-role accounts to exclude, or confirm there are none.
-- **Q3:** should office managers be excluded? The default is yes, since every non-student role is excluded.
-- **Q4:** should testers sign in once on each test device/browser so their anonymous browsing is linked? The alternative is the `?apx_engagement=dry_run` preview flow, which writes nothing.
+   ```sql
+   select
+     (select count(*) from public.analytics_excluded_profiles) as rows_expected_0,
+     (select relrowsecurity from pg_class where oid = 'public.analytics_excluded_profiles'::regclass) as rls_on,
+     (select json_agg(polname order by polname) from pg_policy where polrelid = 'public.analytics_excluded_profiles'::regclass) as policies,
+     has_table_privilege('anon', 'public.analytics_excluded_profiles', 'SELECT') as anon_select_expected_false,
+     has_table_privilege('authenticated', 'public.analytics_excluded_profiles', 'UPDATE') as update_expected_false,
+     has_function_privilege('authenticated', 'public.analytics_is_excluded(uuid)', 'EXECUTE') as probe_expected_false;
+   ```
+
+4. **Do not run the backfill template:** the owner confirmed there are no known QA-only student accounts. Staff roles (admin, instructor, office manager) are excluded automatically by role.
+5. **Rollback:** `…v188…rollback.sql`. Nothing else depends on the table yet.
+
+## Owner decisions (issue #404, comment 7873578121)
+
+- **Q1, apply v188:** recommended after v187. Not applied.
+- **Q2, accounts to exclude:** **none known.** The registry starts empty and nothing is guessed. The owner also asked that historical events **not** be assumed to be genuine students:
+  - report early cohorts with that caveat;
+  - add an account to the registry, via an admin insert, the moment a test account is identified.
+- **Q3, office managers:** excluded by role (the default). Not separately decided.
+- **Q4, tester sign-in:** not decided. The non-writing `?apx_engagement=dry_run` flow avoids the question for QA of the new instrumentation.
+
+## Tests
+
+`portal/test/analyticsExclusions.pglite.test.js`, 13 tests. Among them:
+- v188 applies empty;
+- students, instructors and office managers can't read, add, update or remove exclusions, and no one can edit a row in place;
+- anon can't probe the helpers.
