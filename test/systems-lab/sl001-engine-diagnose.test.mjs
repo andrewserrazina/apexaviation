@@ -29,27 +29,22 @@ const fresh = v3.scenarios.filter((s) => NEW.includes(s.id));
 const textOf = (s) => JSON.stringify(s);
 
 // ------------------------------------------------------------------------------------------- registry and gating
-test('registry: Diagnose points at the SL-001 draft and stays draft; Explore, Learn and Check stay released', () => {
+test('promotion: Diagnose released with the SL-001 content; Explore, Learn and Check unchanged', () => {
   assert.equal(engine.modes.diagnose.content, '/systems-lab/content/o360-engine-diagnose.json');
-  assert.equal(engine.modes.diagnose.status, 'draft');
+  assert.equal(engine.modes.diagnose.status, 'released');
   for (const m of ['explore', 'learn', 'check']) assert.equal(engine.modes[m].status, 'released', m);
-  assert.equal(engine.status, 'released');
-  assert.equal(v3.status, 'draft');
-  assert.match(v3.review.status, /not yet reviewed/);
-  assert.deepEqual(visibleModes(engine, { preview: false }), ['explore', 'learn', 'check'], 'production never shows Diagnose');
-  assert.ok(visibleModes(engine, { preview: true }).includes('diagnose'), 'preview builds show the draft for review');
+  assert.equal(v3.status, 'released');
+  assert.deepEqual(visibleModes(engine, { preview: false }), ['explore', 'learn', 'check', 'diagnose']);
 });
 
-test('production package excludes the new draft; the production registry has no Diagnose mode; previews keep it', () => {
+test('promotion: production package ships the SL-001 content and illustration stylesheet, not the superseded 0.2.0 file', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'apex-sl001-'));
   const report = packageSite({ src: path.join(ROOT, 'site'), out: path.join(tmp, 'prod'), channel: 'production' });
-  assert.ok(report.excluded.includes('systems-lab/content/o360-engine-diagnose.json'));
-  assert.ok(!fs.existsSync(path.join(tmp, 'prod/systems-lab/content/o360-engine-diagnose.json')));
+  assert.ok(fs.existsSync(path.join(tmp, 'prod/systems-lab/content/o360-engine-diagnose.json')));
+  assert.ok(fs.existsSync(path.join(tmp, 'prod/systems-lab/lib/diagnose-illustration.css')));
+  assert.ok(report.excluded.includes('systems-lab/content/o360-four-stroke-diagnose.json'));
   const prodEngine = productionRegistry(registry).labs.find((l) => l.id === engine.id);
-  assert.ok(!('diagnose' in prodEngine.modes));
-  assert.ok(!JSON.stringify(productionRegistry(registry)).includes('o360-engine-diagnose'));
-  packageSite({ src: path.join(ROOT, 'site'), out: path.join(tmp, 'preview'), channel: 'preview' });
-  assert.ok(fs.existsSync(path.join(tmp, 'preview/systems-lab/content/o360-engine-diagnose.json')));
+  assert.equal(prodEngine.modes.diagnose.status, 'released');
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
@@ -362,4 +357,9 @@ test('release gate: an owner exception cannot cover instructor review, claim pas
   has(mutate((r) => { r.gates.physical_device_accessibility.exception.not_a_pass = ''; }), /not a pass/);
   has(mutate((r) => { r.decision = 'approve'; }), /decision does not match/);
   has(mutate((r) => { r.content.content_sha256 = '0'.repeat(64); }), /content changed/);
+  if (record.gates.production_draft_exclusion?.status === 'owner_exception') {
+    has(mutate((r) => { r.gates.production_draft_exclusion.exception.not_met = []; }), /missing from not_met/);
+    has(mutate((r) => { r.owner_signoff.exceptions_accepted = ['physical_device_accessibility']; }), /name exactly the excepted gates/);
+    has(mutate((r) => { r.gates.ci_packaging_rollback.status = 'owner_exception'; }), /ci_packaging_rollback cannot be excepted/);
+  }
 });

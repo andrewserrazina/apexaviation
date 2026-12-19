@@ -2,15 +2,17 @@
 // Returns a list of problems; an empty list means the record may authorize a release.
 //
 // Owner release exceptions: the owner may accept a release with a gate that is NOT met, but only for gates listed
-// in EXCEPTION_ELIGIBLE (physical-device/accessibility evidence). Instructor review, grading, sources, offline
-// persistence and packaging can never be excepted. An exception never counts as a pass: every required item must be
-// classified as 'verified', 'owner_reported' or 'unverified', every unverified item must be listed, results must stay
-// null, and the owner sign-off must name each excepted gate.
+// in EXCEPTION_ELIGIBLE: physical-device/accessibility evidence, and the live production draft-file exclusion (an
+// infrastructure condition; the packaged artifact's exclusion stays enforced by release-package.test.mjs).
+// Instructor review, grading, sources, offline persistence and the package/rollback gate can never be excepted.
+// An exception never counts as a pass: every required item must be classified as 'verified', 'owner_reported',
+// 'unverified' or 'not_met'; every unverified or not-met item must be listed; results must stay null; and the owner
+// sign-off must name each excepted gate.
 
-export const EXCEPTION_ELIGIBLE = new Set(['physical_device_accessibility']);
+export const EXCEPTION_ELIGIBLE = new Set(['physical_device_accessibility', 'production_draft_exclusion']);
 export const APPROVED_DECISIONS = new Set(['approve', 'approve_with_owner_exception']);
 const DATE = /^\d{4}-\d\d-\d\d$/;
-const COVERAGE = new Set(['verified', 'owner_reported', 'unverified']);
+const COVERAGE = new Set(['verified', 'owner_reported', 'unverified', 'not_met']);
 const nonEmpty = (a) => Array.isArray(a) && a.length > 0 && a.every((x) => typeof x === 'string' && x.trim());
 
 export function approvalProblems(record, contentDigest) {
@@ -35,10 +37,11 @@ export function approvalProblems(record, contentDigest) {
     const cov = e.coverage || {};
     for (const item of g.required || []) {
       if (!COVERAGE.has(cov[item])) p.push(`${name}: required item "${item}" not classified`);
-      if (cov[item] === 'unverified' && !(e.unverified || []).includes(item)) p.push(`${name}: "${item}" missing from unverified`);
+      for (const k of ['unverified', 'not_met']) if (cov[item] === k && !(e[k] || []).includes(item)) p.push(`${name}: "${item}" missing from ${k}`);
     }
-    if (!Object.values(cov).includes('unverified') && !nonEmpty(e.unverified)) p.push(`${name}: an exception with nothing unverified should be 'done'`);
-    for (const k of ['unverified', 'residual_risk', 'mitigation', 'post_release_verification']) if (!nonEmpty(e[k])) p.push(`${name}: exception.${k} missing`);
+    if (!(g.required || []).some((item) => ['unverified', 'not_met'].includes(cov[item]))) p.push(`${name}: an exception with nothing unverified or unmet should be 'done'`);
+    for (const k of ['residual_risk', 'mitigation', 'post_release_verification']) if (!nonEmpty(e[k])) p.push(`${name}: exception.${k} missing`);
+    if (!nonEmpty(e.unverified) && !nonEmpty(e.not_met)) p.push(`${name}: exception must list what is unverified or not met`);
     if (!e.rollback) p.push(`${name}: exception.rollback missing`);
     if (!/not .*pass/i.test(e.not_a_pass || '')) p.push(`${name}: exception must state it is not a pass`);
   }

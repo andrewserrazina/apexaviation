@@ -2,10 +2,10 @@
   "schema": "apex.systems-lab-diagnose/1",
   "lab": "o360-four-stroke",
   "version": "0.3.1",
-  "status": "draft",
+  "status": "released",
   "package": "o360-engine/0.1.2",
   "review": {
-    "status": "Draft for instructor review. Scenarios 1 to 4 are unchanged from version 0.2.0 (covered by the owner approval record of 2026-12-06); scenarios 5 to 7 are new and not yet reviewed (0.3.1: o3-dx-07 decision step reframed so a return for maintenance is graded as safe, owner request on PR #398). Shown only on preview builds.",
+    "status": "Released under SL001_APPROVAL_RECORD.json (owner sign-off and instructor review recorded there). Scenarios 1 to 4 unchanged from 0.2.0 (owner approval 2026-12-06).",
     "checklist": "docs/systems-lab-v0.2/SL001_ENGINE_DIAGNOSE_V1.md section 7",
     "carried_over": {
       "file": "content/o360-four-stroke-diagnose.json",

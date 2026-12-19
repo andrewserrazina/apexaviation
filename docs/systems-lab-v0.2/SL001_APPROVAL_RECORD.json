@@ -134,6 +134,74 @@
       "required": "All CI checks green on the final heads of #398 and the promotion PR; production package check; rollback = revert the promotion commit",
       "evidence": "Production package, draft-exclusion, release-record pin and withdrawal/rollback tests in test/systems-lab/release-package.test.mjs; rollback procedure in SL001_DEPLOYMENT_RUNBOOK.md section 5.",
       "ci_note": "A commit cannot record its own CI result. Green CI on the final heads is a merge precondition, checked at merge time and recorded in SL001_DEPLOYMENT_RUNBOOK.md section 7."
+    },
+    "production_draft_exclusion": {
+      "status": "owner_exception",
+      "required": [
+        "content/o360-four-stroke-diagnose.json returns 404 in production",
+        "content/pitot-static-diagnose.json returns 404 in production",
+        "packages/o360-engine/0.1.1/manifest.json returns 404 in production",
+        "production serves the filtered registry (productionRegistry) instead of the raw content/labs.json",
+        "production navigation hides draft modes",
+        "packaged production artifact excludes every unreleased file"
+      ],
+      "results": null,
+      "date": "2026-12-19",
+      "exception": {
+        "type": "owner_release_exception",
+        "approved_by": {
+          "name": "Andrew Serrazina",
+          "credentials": "CFI/CFII",
+          "role": "owner"
+        },
+        "date": "2026-12-19",
+        "source": "PR #402 owner comment 7872473892 (https://github.com/andrewserrazina/apexaviation/pull/402#issuecomment-7872473892) and owner instruction to Claude Code in chat on 2026-12-19: keep #398 merged, accept the existing raw-site draft-file exposure, do not make the Cloudflare configuration change a prerequisite",
+        "coverage": {
+          "content/o360-four-stroke-diagnose.json returns 404 in production": "not_met",
+          "content/pitot-static-diagnose.json returns 404 in production": "not_met",
+          "packages/o360-engine/0.1.1/manifest.json returns 404 in production": "not_met",
+          "production serves the filtered registry (productionRegistry) instead of the raw content/labs.json": "not_met",
+          "production navigation hides draft modes": "verified",
+          "packaged production artifact excludes every unreleased file": "verified"
+        },
+        "not_met": [
+          "content/o360-four-stroke-diagnose.json returns 404 in production",
+          "content/pitot-static-diagnose.json returns 404 in production",
+          "packages/o360-engine/0.1.1/manifest.json returns 404 in production",
+          "production serves the filtered registry (productionRegistry) instead of the raw content/labs.json"
+        ],
+        "verified": [
+          "Navigation: lib/release.js hides draft modes on production hosts; v02-framework.test.mjs hub test on the raw registry lists only the O-360 Diagnose challenge and hides Pitot Diagnose; checked live after merge (runbook section 7).",
+          "Package: release-package.test.mjs proves the packaged production artifact excludes all three files and filters the registry."
+        ],
+        "scope": {
+          "files": [
+            "systems-lab/content/o360-four-stroke-diagnose.json",
+            "systems-lab/content/pitot-static-diagnose.json",
+            "systems-lab/packages/o360-engine/0.1.1/manifest.json"
+          ],
+          "registry": "systems-lab/content/labs.json served unfiltered (draft mode metadata visible; draft modes not linked)",
+          "basis": "Cloudflare Pages project apexaviation builds the raw site/ tree instead of scripts/systems-lab/package-site.mjs (docs/mob03b/MOB03C.md, 2026-12-15). Exposure observed live 2026-12-19 (HTTP 200 for all three files).",
+          "enforced_by": "release-package.test.mjs fails if the raw site and the packaged artifact differ in any file not listed here, so a new unreleased file cannot ship under this exception."
+        },
+        "accepted_risk": "Owner statement: not concerned about the publicly accessible draft JSON files. They are reachable only by direct URL. They contain no student, customer or credential data.",
+        "not_a_pass": "This exception records that live production does not exclude the listed files. It does not represent the production draft-exclusion check as passed.",
+        "residual_risk": [
+          "Anyone with the URL can read the unreleased Pitot Diagnose draft (not instructor-approved) and the superseded O-360 Diagnose 0.2.0 file.",
+          "Search engines could index the files if linked from elsewhere; nothing on the site links to them.",
+          "A future unreleased file would also be public on the raw site; the scope test blocks a release that adds one without a new exception."
+        ],
+        "mitigation": [
+          "Navigation gating (lib/release.js) keeps draft modes out of every production page.",
+          "Scope pinned by test; any new raw-only file fails CI.",
+          "Navigation gating, not access control, is the documented model: lib/release.js states every file under site/ is static and public."
+        ],
+        "post_release_verification": [
+          "Owner changes Pages project apexaviation to build `node scripts/systems-lab/package-site.mjs --src site --out dist`, output `dist`, root = repository root (MOB03C.md), then redeploys main.",
+          "After that change, confirm 404 for the three files and a filtered registry, then mark this gate done and remove the exception in a follow-up PR."
+        ],
+        "rollback": "SL001_DEPLOYMENT_RUNBOOK.md section 5. A Diagnose rollback does not change this exposure, which predates SL-001."
+      }
     }
   },
   "owner_signoff": {
@@ -146,9 +214,10 @@
       "role": "owner"
     },
     "exceptions_accepted": [
-      "physical_device_accessibility"
+      "physical_device_accessibility",
+      "production_draft_exclusion"
     ],
-    "source": "PR #402 owner comment 7872008022 (https://github.com/andrewserrazina/apexaviation/pull/402#issuecomment-7872008022) and owner instruction to Claude Code in chat on 2026-12-19 authorizing release of Diagnose v0.3.1 as is",
+    "source": "PR #402 owner comment 7872008022 (https://github.com/andrewserrazina/apexaviation/pull/402#issuecomment-7872008022) and owner instruction to Claude Code in chat on 2026-12-19 authorizing release of Diagnose v0.3.1 as is; PR #402 owner comment 7872473892 (acceptance of raw-site draft-file exposure)",
     "note": "Recorded by Claude from the owner's own statements. Claude did not perform any review or device test."
   },
   "owner_content_approval": {

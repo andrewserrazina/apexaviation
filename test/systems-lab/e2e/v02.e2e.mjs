@@ -99,8 +99,9 @@ for (const [dev, opts] of Object.entries(DEVICES)) {
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 20000 });
   const labs = await page.$$eval('.hub-lab__title a', (a) => a.map((x) => x.getAttribute('href')));
   check(dev, 'production host: both released labs are linked', JSON.stringify(labs) === '["/systems-lab/pitot-static","/systems-lab/o360-engine"]', labs);
-  check(dev, 'production host: draft challenges hidden', await page.$eval('#challenges', (e) => e.hidden));
-  check(dev, 'production host: no Diagnose mode link', !(await page.$$eval('a.hub-mode', (a) => a.map((x) => x.href).join())).includes('#diagnose'));
+  const dx = await page.$$eval('a.hub-mode', (a) => a.map((x) => x.getAttribute('href')).filter((h) => h.includes('#diagnose')));
+  check(dev, 'production host: released O-360 Diagnose challenge shown', !(await page.$eval('#challenges', (e) => e.hidden)));
+  check(dev, 'production host: only O-360 Diagnose linked (Pitot Diagnose still draft)', dx.length > 0 && dx.every((h) => h.startsWith('/systems-lab/o360-engine')), dx);
   await page.screenshot({ path: path.join(outDir, 'hub_desktop_production_gating.png'), fullPage: true });
   await page.goto(`${PROD_LIKE}/systems-lab/pitot-static#diagnose`);
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 20000 });
