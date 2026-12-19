@@ -687,6 +687,31 @@
   // the actual redirect/success-view code that runs after the tracking
   // call. Tracking must never be able to take the product down with it,
   // so every bit of work below is wrapped defensively.
+  // AA-UX-003 (#404), owner decision 2026-12-19: Google and Meta receive
+  // only what ad attribution and conversion reporting need, never account
+  // ids, browser ids, ad click ids, referrers, checkout session ids,
+  // learning data (scores, topics, answers) or free text. The first-party
+  // analytics_events row below still gets every property (v187 controls
+  // which profile it may claim). Everything not listed here is dropped,
+  // and a listed string that looks like an id, email, URL or query string
+  // is dropped too, so a careless call site can't leak one.
+  var AD_PLATFORM_KEYS = [
+    'traffic_source', 'traffic_medium', 'campaign', 'traffic_content', 'traffic_term', 'device_type',
+    'product', 'tier', 'price', 'checkout_step', 'pack_id', 'certificate_type',
+    'location', 'source', 'source_context', 'landing_page',
+  ];
+  var ID_LIKE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|@|:\/\/|[?&][^=\s]*=|^cs_/i;
+  function adPlatformProps(props) {
+    var out = {};
+    for (var i = 0; i < AD_PLATFORM_KEYS.length; i++) {
+      var key = AD_PLATFORM_KEYS[i];
+      var value = props[key];
+      if ((typeof value === 'number' && isFinite(value)) || typeof value === 'boolean') out[key] = value;
+      else if (typeof value === 'string' && value.length > 0 && value.length <= 100 && !ID_LIKE.test(value)) out[key] = value;
+    }
+    return out;
+  }
+
   function track(eventName, properties) {
     try {
       if (EVENT_ALLOWLIST.indexOf(eventName) === -1) {
@@ -699,8 +724,9 @@
         for (var k in properties) if (properties.hasOwnProperty(k)) props[k] = properties[k];
       }
 
-      if (window.gtag) gtag('event', eventName, props);
-      if (window.fbq) fbq('trackCustom', eventName, props);
+      var adProps = adPlatformProps(props);
+      if (window.gtag) gtag('event', eventName, adProps);
+      if (window.fbq) fbq('trackCustom', eventName, adProps);
 
       if (window.apexSupabase && typeof window.apexSupabase.from === 'function') {
         window.apexSupabase.from('analytics_events').insert({
@@ -733,7 +759,13 @@
   // revenue.
   function trackStandard(eventName, properties) {
     try {
-      if (window.fbq) fbq('track', eventName, properties || {});
+      // Meta standard events carry content_name/value/currency only.
+      var standard = {};
+      var src = properties || {};
+      if (typeof src.content_name === 'string' && src.content_name.length <= 100 && !ID_LIKE.test(src.content_name)) standard.content_name = src.content_name;
+      if (typeof src.value === 'number' && isFinite(src.value)) standard.value = src.value;
+      if (typeof src.currency === 'string' && /^[A-Z]{3}$/.test(src.currency)) standard.currency = src.currency;
+      if (window.fbq) fbq('track', eventName, standard);
     } catch (e) {
       console.error('apexTrackStandard: tracking "' + eventName + '" failed, continuing anyway', e);
     }
@@ -741,6 +773,7 @@
 
   window.apexTrack = track;
   window.apexTrackStandard = trackStandard;
+  window.apexAdPlatformProps = adPlatformProps; // exposed for tests and QA
   window.apexGetUtm = getUtm;
   window.apexGetFirstTouchUtm = getFirstTouchUtm;
   window.apexGetFirstTouchRef = getFirstTouchRef;
