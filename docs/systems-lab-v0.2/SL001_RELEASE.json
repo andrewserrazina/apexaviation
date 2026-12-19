@@ -9,8 +9,11 @@
   "prepared": "2026-12-18",
   "prepared_by": "Claude Code. Claude prepared this record; it is not an approval.",
   "approval_record": "SL001_APPROVAL_RECORD.json",
-  "owner_release_approval": null,
-  "owner_release_approval_note": "Owner deployment authorization (2026-12-18, PR #398) is conditional on the gates in SL001_APPROVAL_RECORD.json. Set this to the sign-off date only when that record's decision is 'approve'.",
+  "owner_release_approval": "2026-12-19",
+  "owner_release_approval_note": "Owner release decision 2026-12-19 (PR #402 comment 7872008022; owner instruction in chat the same day): release Diagnose v0.3.1 as is. SL001_APPROVAL_RECORD.json decision is approve_with_owner_exception: the physical-device/accessibility gate is an owner exception, not a pass (Android Chrome, TalkBack and D1-D6 per-item results unverified). See SL001_DEPLOYMENT_RUNBOOK.md section 6.",
+  "owner_exceptions": [
+    "physical_device_accessibility"
+  ],
   "assets": [
     {
       "file": "content/o360-engine-diagnose.json",

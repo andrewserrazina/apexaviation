@@ -1,6 +1,6 @@
 # SL-001 deployment and rollback runbook (O-360 Diagnose v1)
 
-Prepared 2026-12-18 by Claude Code. **Nothing in this runbook has been executed.** The owner has authorized deployment (PR #398, 2026-12-18) conditional on the gates below; that authorization is not evidence that the gates are met.
+Prepared 2026-12-18 by Claude Code; updated 2026-12-19 with the owner's release decision and device-evidence exception (section 6). Execution is logged in section 7.
 
 ## 1. What deploys
 
@@ -19,22 +19,22 @@ Prepared 2026-12-18 by Claude Code. **Nothing in this runbook has been executed.
 
 ## 2. Gates: all must be true before merging
 
-| # | Gate | Evidence location | Status 2026-12-18 |
+| # | Gate | Evidence location | Status 2026-12-19 |
 |---|---|---|---|
 | G1 | Grading correction | `SL001_APPROVAL_RECORD.json` `gates.grading_correction` | Done |
 | G2 | Owner content approval | `owner_content_approval` | Done (owner, 2026-12-18, stated in chat) |
-| G3 | CFI/CFII technical review of o3-dx-05/06/07 and illustrations, per scenario | `gates.technical_instructor_review` | **Pending** |
+| G3 | CFI/CFII technical review of o3-dx-05/06/07 and illustrations, per scenario | `gates.technical_instructor_review` | Done: owner Andrew Serrazina, CFI/CFII, approved 05/06/07 and illustrations (PR #402 comment 7871917922; owner attestation, Claude did not review) |
 | G4 | Source decision | `gates.source_decision` | Done (owner approved content as cited) |
-| G5 | Physical iPhone Safari, Android Chrome, VoiceOver, TalkBack (checklist D1–D6 in `SL001_ENGINE_DIAGNOSE_V1.md` §11) | `gates.physical_device_accessibility` | **Pending** |
+| G5 | Physical iPhone Safari, Android Chrome, VoiceOver, TalkBack (checklist D1–D6 in `SL001_ENGINE_DIAGNOSE_V1.md` §11) | `gates.physical_device_accessibility` | **Owner exception, not a pass** (section 6) |
 | G6 | Offline attempt persistence | `gates.offline_attempt_persistence` | Done |
-| G7 | CI green on the final heads of #398 and #402 | GitHub checks | #398 green; #402 green except the two evidence gates (G3, G5, owner sign-off) |
-| G8 | Owner sign-off: `owner_signoff` (decision, date, content digest) **and** `SL001_RELEASE.json` `owner_release_approval` set to the same date; `decision: approve` | both records | **Pending** |
+| G7 | CI green on the final heads of #398 and #402 | GitHub checks | Checked at merge time; logged in section 7 |
+| G8 | Owner sign-off: `owner_signoff` (decision, date, content digest) **and** `SL001_RELEASE.json` `owner_release_approval` set to the same date; `decision: approve` | both records | Done: 2026-12-19, `decision: approve_with_owner_exception`, sign-off names the G5 exception (PR #402 comment 7872008022) |
 
-The release tests enforce G3, G5 and G8: CI on #402 stays red until they are recorded. A simulation with placeholder evidence (not committed) showed all 115 unit tests pass once they are recorded, so no other failure is hidden behind these gates.
+The release tests enforce G3, G5 and G8 through `test/systems-lab/tools/approval-record.mjs`. Only G5 may be satisfied by an owner exception; the validator rejects an exception on any other gate, any recorded results on an excepted gate, any unclassified required item, and a sign-off that does not name the exception.
 
 ## 3. Procedure (once G1–G8 are true)
 
-1. Record the G3 and G5 evidence and the G8 sign-off in a commit on #398, then merge #398 into #402.
+1. Record the G3 and G5 evidence (or the G5 owner exception) and the G8 sign-off in a commit on #398, then merge #398 into #402.
 2. Confirm CI is green on both heads: `physics-parity-and-content`, `lint-test-build`, `typecheck-and-test` and `estimator`.
 3. Merge #398 into `main`. Nothing visible changes in production, because Diagnose is still draft.
 4. Check that production still returns 404 for `/systems-lab/content/o360-engine-diagnose.json`.
@@ -65,3 +65,34 @@ The release tests enforce G3, G5 and G8: CI on #402 stays red until they are rec
 | A defect in the #398 code itself | Revert the #398 merge after the #402 revert | Restores the earlier runner and progress code. Queued offline attempts on devices are then not resent, and are harmless |
 
 No database migration is involved, so there is no data rollback.
+
+## 6. Owner release exception (G5), 2026-12-19
+
+**Decision.** The owner, Andrew Serrazina (CFI/CFII), stated "I want to release this as is." (PR #402 comment 7872008022) and authorized release of Diagnose v0.3.1 in chat on 2026-12-19. The project precedent is the LAB002-R5 release (merge `8f952ec`), which also went ahead on the owner's explicit direction with partial device coverage, recorded as not evidence that the device gate passed.
+
+| Item | Status | Source |
+|---|---|---|
+| Physical iPhone, Safari | Owner-reported: tested and approved. Model and iOS version not recorded | comment 7871980656 |
+| VoiceOver | Owner-reported: testing performed on a physical iPhone in Safari. Item outcomes not recorded | comment 7871991807 |
+| Physical Android, Chrome | **Unverified** | — |
+| TalkBack | **Unverified** | — |
+| Checklist D1–D6, item by item | **Unverified** | — |
+
+Claude performed no device or screen-reader test. Emulated Chrome results (section 4 of `SL001_ENGINE_DIAGNOSE_V1.md`) are not physical-device evidence.
+
+**Residual risk.** Android Chrome layout, touch or offline-queue differences; TalkBack and VoiceOver announcement order, grouping and focus after Submit; older or smaller iPhones.
+
+**Why the risk is bounded.** Diagnose is self-check practice and never counts toward portal readiness. Explore, Learn and Check files are unchanged and byte-pinned. Emulated small-Android, iPhone SE, tablet, 200% zoom, no-WebGL and offline checks pass. Rollback is one revert with no database change.
+
+**Monitoring after release (owner or nominated tester).**
+1. Run D2, D4 and D6 on a physical Android phone in Chrome with TalkBack. Record device, OS version and per-item results in `SL001_ENGINE_DIAGNOSE_V1.md` §11.
+2. Record per-item D1, D3 and D5 results and the iPhone model and iOS version.
+3. Watch for student reports about Diagnose on Android or with screen readers.
+4. When all items are recorded, change `gates.physical_device_accessibility` to `done` with results and remove the exception in a follow-up PR.
+
+**Rollback triggers.** Any item showing Diagnose unusable on a supported platform, a screen reader unable to complete a scenario, or an instructional error: follow section 5.
+
+## 7. Execution log
+
+| Step | Result |
+|---|---|

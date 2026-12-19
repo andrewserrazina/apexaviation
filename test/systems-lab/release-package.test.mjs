@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { packageSite, resolveChannel, productionAllowlist, productionRegistry } from '../../scripts/systems-lab/package-site.mjs';
 import { buildHubModel } from '../../site/systems-lab/hub.js';
 import { approvalDigest } from './tools/approval-digest.mjs';
+import { approvalProblems } from './tools/approval-record.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SITE = path.join(ROOT, 'site');
@@ -184,9 +185,12 @@ test('SL001 release record pins the exact Diagnose files and requires the comple
   const content = SL001.assets.find((a) => a.file === engine.modes.diagnose.content.replace('/systems-lab/', ''));
   assert.equal(content.content_sha256, approval.content.content_sha256);
   if (SL001.modes.every((m) => engine.modes[m].status === 'released')) {
-    assert.equal(approval.decision, 'approve', 'SL001_APPROVAL_RECORD.json is not approved');
+    const digest = approvalDigest(approval.content.file, JSON.parse(fs.readFileSync(path.join(ROOT, approval.content.file), 'utf8')));
+    assert.deepEqual(approvalProblems(approval, digest), [], 'SL001_APPROVAL_RECORD.json does not authorize release');
     assert.match(SL001.owner_release_approval || '', /^\d{4}-\d\d-\d\d$/, 'owner release approval date missing');
     assert.equal(SL001.owner_release_approval, approval.owner_signoff.date);
+    // Any owner exception must be named identically in the release record and the owner sign-off.
+    assert.deepEqual([...(SL001.owner_exceptions || [])].sort(), [...(approval.owner_signoff.exceptions_accepted || [])].sort());
   }
 });
 
