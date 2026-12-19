@@ -28,10 +28,13 @@ const walk = (dir, base = dir) => fs.readdirSync(dir, { withFileTypes: true }).f
 const srcFiles = walk(SITE);
 const prodFiles = walk(PROD);
 
+const R5 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/LAB002_R5_RELEASE.json'), 'utf8'));
+const SL001 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE.json'), 'utf8'));
+const ENGINE_MODES = [...R5.modes, ...SL001.modes];
+
 // What is unreleased today. If a lab or mode is promoted, this list shrinks in the same commit.
 const UNRELEASED = [
   'systems-lab/content/pitot-static-diagnose.json',
-  'systems-lab/content/o360-four-stroke-components.json',
   'systems-lab/content/o360-four-stroke-diagnose.json',
   'systems-lab/packages/o360-engine/0.1.1/manifest.json',
 ];
@@ -78,7 +81,14 @@ test('no unique draft instructional text appears in the production artifact', ()
   for (const f of UNRELEASED.filter((x) => x.includes('/content/'))) collect(JSON.parse(fs.readFileSync(path.join(SITE, f), 'utf8')));
   // The released lesson and the draft components cite the same FAA chapter.
   strings.delete('FAA-H-8083-25C (PHAK) ch. 7, Reciprocating Engines');
-  assert.ok(strings.size > 100, 'expected a substantial sample of draft text');
+  // o3-dx-01..04 are carried byte-identical from the excluded 0.2.0 file into the released SL-001 file (tested in
+  // sl001-engine-diagnose.test.mjs), so only text absent from every released content file counts as draft text.
+  const released = new Set(); const keepReleased = (v) => {
+    if (typeof v === 'string') released.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(keepReleased);
+  };
+  for (const a of SL001.assets.filter((x) => x.file.endsWith('.json'))) keepReleased(JSON.parse(fs.readFileSync(path.join(LAB, a.file), 'utf8')));
+  for (const r of released) strings.delete(r);
+  assert.ok(strings.size > 50, 'expected a substantial sample of draft text');
   const texts = prodFiles.filter((f) => /\.(html|js|json|css|txt|xml|md)$/.test(f)).map((f) => [f, fs.readFileSync(path.join(PROD, f), 'utf8')]);
   for (const s of strings) for (const [f, t] of texts) assert.ok(!t.includes(s), `${f} contains excluded text: ${s.slice(0, 60)}`);
 });
@@ -91,16 +101,17 @@ test('production registry: only released labs and modes; both labs linked', () =
   const [pitot, engine] = prodRegistry.labs;
   assert.deepEqual(Object.keys(pitot.modes), ['explore', 'learn', 'check']);
   assert.equal(engine.status, 'released');
-  assert.deepEqual(Object.keys(engine.modes), ['explore', 'learn', 'check']);
+  assert.deepEqual(Object.keys(engine.modes), ENGINE_MODES);
   assert.equal(engine.href, '/systems-lab/o360-engine');
-  assert.ok(!JSON.stringify(prodRegistry).includes('diagnose.json'));
+  // Only the released SL-001 Diagnose file may be referenced; never the superseded 0.2.0 or the Pitot draft.
+  assert.deepEqual(JSON.stringify(prodRegistry).match(/[a-z0-9-]+-diagnose\.json/g) || [], ['o360-engine-diagnose.json']);
   // On any host, including *.pages.dev where drafts would otherwise show, the hub links both released labs.
   for (const ctx of [{ preview: false }, { preview: true }]) {
     const model = buildHubModel(prodRegistry, { lessonRows: [], attempts: [] }, ctx, {});
     assert.deepEqual(model.labs.map((l) => l.lab.id), ['pitot-static', 'o360-four-stroke']);
     assert.deepEqual(model.labs[0].modes, ['explore', 'learn', 'check']);
     assert.deepEqual(model.unlisted, []);
-    assert.equal(model.challenges.length, 0);
+    assert.deepEqual(model.challenges.map((l) => l.lab.id), ['o360-four-stroke'], 'only the released O-360 Diagnose');
   }
 });
 
@@ -118,8 +129,8 @@ test('packager fails closed on an allowlisted file that does not exist or an imp
   fs.writeFileSync(path.join(fixture, 'systems-lab/content/labs.json'), JSON.stringify(broken));
   assert.throws(() => packageSite({ src: fixture, out: path.join(tmp, 'x'), channel: 'production' }), /allowlisted asset not found: lib\/missing\.js/);
   fs.writeFileSync(path.join(fixture, 'systems-lab/content/labs.json'), JSON.stringify(registry));
-  fs.appendFileSync(path.join(fixture, 'systems-lab/hub.js'), "\nimport('./content/o360-four-stroke-components.json');\n");
-  assert.throws(() => packageSite({ src: fixture, out: path.join(tmp, 'y'), channel: 'production' }), /hub\.js refers to content\/o360-four-stroke-components\.json/);
+  fs.appendFileSync(path.join(fixture, 'systems-lab/hub.js'), "\nimport('./content/o360-four-stroke-diagnose.json');\n");
+  assert.throws(() => packageSite({ src: fixture, out: path.join(tmp, 'y'), channel: 'production' }), /hub\.js refers to content\/o360-four-stroke-diagnose\.json/);
   assert.throws(() => packageSite({ src: SITE, out: path.join(SITE, 'dist'), channel: 'production' }), /outside --src/);
 });
 
@@ -142,7 +153,7 @@ test('LAB002-R5 pins the exact web assets and preserves the independent verifica
   const engine = registry.labs.find((l) => l.id === record.lab);
   assert.equal(record.owner_release_approval, '2026-12-14');
   assert.equal(engine.package, record.package);
-  assert.deepEqual(record.modes, Object.keys(engine.modes).filter((k) => engine.modes[k].status === 'released'));
+  assert.deepEqual([...record.modes, ...SL001.modes], Object.keys(engine.modes).filter((k) => engine.modes[k].status === 'released'));
   assert.deepEqual(engine.assets, record.assets.map((a) => a.file));
   for (const asset of record.assets) {
     const data = fs.readFileSync(path.join(PROD, 'systems-lab', asset.file), 'utf8').replace(/\r\n/g, '\n');
@@ -158,6 +169,24 @@ test('LAB002-R5 pins the exact web assets and preserves the independent verifica
   for (const gate of ['tcds_latest_compared', 'instructor_technical_review', 'faa_authentication', 'carburetor_review', 'physical_devices']) {
     assert.equal(review.release_gates[gate], false);
     assert.ok(review.open_gates.includes(gate));
+  }
+});
+
+test('SL001 release record pins the exact Diagnose files and requires the completed approval record and owner release date', () => {
+  const approval = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2', SL001.approval_record), 'utf8'));
+  const engine = registry.labs.find((l) => l.id === SL001.lab);
+  assert.equal(SL001.extends, 'LAB002_R5_RELEASE.json');
+  for (const asset of SL001.assets) {
+    const data = fs.readFileSync(path.join(PROD, 'systems-lab', asset.file), 'utf8').replace(/\r\n/g, '\n');
+    assert.equal(createHash('sha256').update(data).digest('hex'), asset.sha256, `${asset.file} changed after the release record`);
+    if (asset.file.endsWith('.json')) assert.equal(approvalDigest(asset.file, JSON.parse(data)), asset.content_sha256, asset.file);
+  }
+  const content = SL001.assets.find((a) => a.file === engine.modes.diagnose.content.replace('/systems-lab/', ''));
+  assert.equal(content.content_sha256, approval.content.content_sha256);
+  if (SL001.modes.every((m) => engine.modes[m].status === 'released')) {
+    assert.equal(approval.decision, 'approve', 'SL001_APPROVAL_RECORD.json is not approved');
+    assert.match(SL001.owner_release_approval || '', /^\d{4}-\d\d-\d\d$/, 'owner release approval date missing');
+    assert.equal(SL001.owner_release_approval, approval.owner_signoff.date);
   }
 });
 
