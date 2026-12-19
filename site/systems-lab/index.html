@@ -23,6 +23,8 @@
       <span class="portal-topbar__badge">Systems Lab</span>
     </div>
     <div class="portal-topbar__right">
+      <!-- AA-UX-004 F14: shown only with ux_quick_wins_v1 on (ux-quick-wins.js). -->
+      <a href="/portal.html#learn" class="portal-topbar__exit" data-ux-back-to-learn hidden>Back to Learn</a>
       <a href="/portal.html" class="portal-topbar__exit">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Back to portal
@@ -73,5 +75,7 @@
   <script src="/portal-supabase.js?v=restore-8eca623"></script>
   <script src="/analytics-events.js"></script>
   <script type="module" src="/systems-lab/hub.js?v=0.2.0"></script>
+  <script src="/ux-quick-wins.js?v=20261219"></script>
+  <script>if (window.ApexUxQuickWins && window.ApexUxQuickWins.isEnabled()) window.ApexUxQuickWins.showLabBackLink(document);</script>
 </body>
 </html>
