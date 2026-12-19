@@ -49,7 +49,9 @@ Every statement is exercised against real Postgres in `portal/test/analyticsExcl
 
 `portal/test/analyticsExclusions.pglite.test.js` checks:
 - **anon:** no read, write or probe.
-- **student:** sees nothing and can't add or remove rows; probing the helper is denied.
+- **student, instructor, office manager:** see nothing and can't add, update or remove rows; probing the helper is denied.
+- **empty apply:** v188 adds no rows, even when re-applied.
+- **no in-place edits:** no one, admins included, can update a row.
 - **admin:** can list, add (rows are attributed to the admin) and remove.
 - **constraints:** reason, note length, foreign key and cascade.
 - **helpers:** registry, every staff role, and linked browsers excluded; an unlinked browser counts.
@@ -87,10 +89,3 @@ v188 is independent of v187. Apply it **after** v187, the same way: by hand, not
   - add an account to the registry, via an admin insert, the moment a test account is identified.
 - **Q3, office managers:** excluded by role (the default). Not separately decided.
 - **Q4, tester sign-in:** not decided. The non-writing `?apx_engagement=dry_run` flow avoids the question for QA of the new instrumentation.
-
-## Tests
-
-`portal/test/analyticsExclusions.pglite.test.js`, 13 tests. Among them:
-- v188 applies empty;
-- students, instructors and office managers can't read, add, update or remove exclusions, and no one can edit a row in place;
-- anon can't probe the helpers.
