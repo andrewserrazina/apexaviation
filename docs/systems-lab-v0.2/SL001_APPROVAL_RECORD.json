@@ -21,19 +21,35 @@
       "version": "0.2.0",
       "content_sha256": "50a3110d7e752aa75442b3ce68c3cc83fc44a203803392a4a081d0137d78c062",
       "approval": "instructor-approval-record.json (owner, 2026-12-06)",
-      "scenarios": ["o3-dx-01", "o3-dx-02", "o3-dx-03", "o3-dx-04"]
+      "scenarios": [
+        "o3-dx-01",
+        "o3-dx-02",
+        "o3-dx-03",
+        "o3-dx-04"
+      ]
     }
   },
   "gates": {
-    "grading_correction": { "status": "done", "evidence": "o3-dx-07 decide step reframed in 0.3.1; unit test 'o3-dx-07 grading: a safe return for maintenance is never penalized'" },
+    "grading_correction": {
+      "status": "done",
+      "evidence": "o3-dx-07 decide step reframed in 0.3.1; unit test 'o3-dx-07 grading: a safe return for maintenance is never penalized'"
+    },
     "technical_instructor_review": {
       "status": "pending",
       "required": "CFI/CFII technical review of o3-dx-05, o3-dx-06, o3-dx-07 and the conceptual illustrations against SL001_ENGINE_DIAGNOSE_V1.md section 7",
-      "scenarios": { "o3-dx-05": null, "o3-dx-06": null, "o3-dx-07": null, "illustrations": null },
-      "reviewer": null, "credentials": null, "date": null
+      "scenarios": {
+        "o3-dx-05": null,
+        "o3-dx-06": null,
+        "o3-dx-07": null,
+        "illustrations": null
+      },
+      "reviewer": null,
+      "credentials": null,
+      "date": null,
+      "note": "Owner content approval is recorded above. Still needed: the CFI/CFII technical review of o3-dx-05/06/07 and the illustrations against SL001_ENGINE_DIAGNOSE_V1.md section 7, with reviewer, credentials, date and a per-scenario decision. If the owner performed that review, a one-line confirmation completes this gate; Claude will not infer it."
     },
     "source_decision": {
-      "status": "pending",
+      "status": "done",
       "verified": [
         "FAA-H-8083-25C (2023) pp. 7-9, 7-15/7-16, 7-19/7-20, Glossary",
         "FAA-H-8083-3C (2021) p. 2-21",
@@ -41,18 +57,63 @@
         "TCDS E-286 Rev 20 (2009-08-10)",
         "Lycoming Service Letter L192B Spark Plug Fouling (1988-01-19); current and applicable to O-360 series per Lycoming index SSP-112-15 (July 2025)"
       ],
-      "not_read": ["Lycoming Operator's Manual 60297-12 (O-360 series): identified on lycoming.com but not read (file over the fetch tool's size limit; a download needs owner permission)"],
+      "not_read": [
+        "Lycoming Operator's Manual 60297-12: registered as R6 (verified 2026-11-30 for rotation, numbering, firing order); its detonation/preignition sections were not read for SL-001 and are not cited"
+      ],
       "proposal": "Accept FAA sources for preignition and detonation (o3-dx-05/06) and L192B plus FAA sources for fouling (o3-dx-07); or supply the 60297-12 sections for review",
-      "decided_by": null, "date": null
+      "decided_by": "owner (content approval 2026-12-18, which approves the content with the sources it cites)",
+      "date": "2026-12-18"
     },
     "physical_device_accessibility": {
       "status": "pending",
       "emulated_only": "Chrome device emulation (Playwright): desktop, iPhone SE, small Android, tablet, 200% zoom, no-WebGL with reduced motion, offline/reconnect. Not physical devices, not Safari/WebKit, not VoiceOver or TalkBack.",
-      "required": ["physical iPhone in Safari", "physical Android in Chrome", "VoiceOver", "TalkBack"],
-      "results": null, "tester": null, "date": null
+      "required": [
+        "physical iPhone in Safari",
+        "physical Android in Chrome",
+        "VoiceOver",
+        "TalkBack"
+      ],
+      "results": null,
+      "tester": null,
+      "date": null
     },
-    "offline_attempt_persistence": { "status": "done", "evidence": "lib/progress.js scenario queue; unit tests 'offline: ...'; e2e android_small_offline. Production RLS and unique index verified read-only 2026-12-18" },
-    "ci_packaging_rollback": { "status": "pending", "required": "All CI checks green on the final heads of #398 and the promotion PR; production package check; rollback = revert the promotion commit" }
+    "offline_attempt_persistence": {
+      "status": "done",
+      "evidence": "lib/progress.js scenario queue; unit tests 'offline: ...'; e2e android_small_offline. Production RLS and unique index verified read-only 2026-12-18"
+    },
+    "ci_packaging_rollback": {
+      "status": "pending",
+      "required": "All CI checks green on the final heads of #398 and the promotion PR; production package check; rollback = revert the promotion commit"
+    }
   },
-  "owner_signoff": { "decision": null, "date": null, "content_sha256": null }
+  "owner_signoff": {
+    "decision": null,
+    "date": null,
+    "content_sha256": null
+  },
+  "owner_content_approval": {
+    "decision": "approve",
+    "date": "2026-12-18",
+    "approver": {
+      "name": "Andrew Serrazina",
+      "credentials": "CFI/CFII (per instructor-approval-record.json)",
+      "role": "owner"
+    },
+    "source": "Owner instruction given to Claude Code in chat on 2026-12-18: the owner has approved the SL-001 instructional content and authorized production deployment once the remaining release gates pass. Claude recorded it; Claude did not perform, and this record does not represent, an independent technical review.",
+    "content_sha256": "d3db3f56f4853da31986bb4aabdad5ed0681ded16ea1aadeaa5ad7b958aaadbe",
+    "covers": [
+      "o3-dx-05",
+      "o3-dx-06",
+      "o3-dx-07",
+      "illustrations",
+      "cited sources as shown in the content",
+      "carried-over o3-dx-01..04"
+    ],
+    "also_covers_components": {
+      "file": "site/systems-lab/content/o360-four-stroke-components.json",
+      "version": "0.2.0",
+      "content_sha256_from": "instructor-approval-record.json (owner, 2026-12-06)",
+      "note": "Owner asked for the Explore component descriptions to be prepared for release (PR #402)."
+    }
+  }
 }
