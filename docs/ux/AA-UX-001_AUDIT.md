@@ -118,8 +118,10 @@ cards: `profile`, `review`, `ground-school`, `training-report`, `delete-account`
 | Auth | `app/(auth)/*` | — | Sign in/up, check email, forgot/reset password |
 
 Purchase on iOS is Apple IAP (`components/CheckridePrepPaywall.tsx`, `hooks/useCheckridePrepPurchase.ts`,
-`mobile-iap-verify-purchase`), shown only on the free Home screen [E]. Locked tabs show a generic
-`LockedState` with no purchase path [E] (deliberate "no purchase steering" rule, `library/index.tsx:29-34`).
+`mobile-iap-verify-purchase`). It appears on the free Home screen and on every locked screen: `LockedState`
+renders the same `CheckridePrepPaywall` (`components/StateViews.tsx:70-76`) [E]. *(Corrected 2026-12-18 in
+AA-UX-002: an earlier draft said locked tabs had no purchase path.)* The Library tab follows a separate
+"no purchase steering" rule for Study Packs (`library/index.tsx:29-34`).
 
 ### 2.4 Web vs native feature matrix
 
