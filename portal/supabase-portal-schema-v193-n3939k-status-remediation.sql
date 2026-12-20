@@ -50,6 +50,24 @@
 --     the same correction, so it appears in the general operational audit
 --     trail as well as the aircraft-specific history table.
 --
+-- AR-03 (AO-OPS-003-R1) reassessment: v190 revoked EXECUTE on
+-- record_audit_event() from PUBLIC and `authenticated`, so no ordinary
+-- application-facing caller can invoke it directly any more -- only the
+-- other SECURITY DEFINER protected-operation functions (which run as the
+-- function's owner) and the new owner-gated
+-- record_administrative_remediation_event() wrapper can. This script does
+-- NOT need that wrapper: it is run directly in the Supabase SQL editor with
+-- the database superuser/connection-owner role, which always retains an
+-- implicit, ungrantable EXECUTE on every function regardless of any REVOKE
+-- -- ordinary Postgres privilege semantics, not a gap or a workaround. Its
+-- audit attribution is therefore exactly v_authorized_by (the real operator
+-- who replaced the placeholder, not a generic service identity), and its
+-- preconditions -- the FOR UPDATE row lock, the "must currently be
+-- 'available'" guard, and the refusal to run with the placeholder UUID
+-- left in place -- are unchanged and still independently enforced by this
+-- script itself, not by record_audit_event()'s own (now-revoked-from-PUBLIC)
+-- access path.
+--
 -- Before running, the operator (running this via the Supabase SQL editor
 -- with direct database access -- never from within the application) MUST
 -- replace the placeholder UUID below with their own auth.users.id. The

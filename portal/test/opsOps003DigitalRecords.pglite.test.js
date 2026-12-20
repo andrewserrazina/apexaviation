@@ -188,10 +188,10 @@ async function insertProfile(role) {
   return id
 }
 
-async function insertAircraft({ status = 'available', current_tach = null, tail_number = 'N3939K' } = {}) {
+async function insertAircraft({ status = 'available', current_tach = null, tail_number = 'N3939K', maintenanceDueHours = null, maintenanceDueBasis = null } = {}) {
   const { rows } = await db.query(
-    `insert into public.aircraft (tail_number, status, current_tach) values ($1, $2, $3) returning id`,
-    [tail_number, status, current_tach]
+    `insert into public.aircraft (tail_number, status, current_tach, maintenance_due_hours, maintenance_due_basis) values ($1, $2, $3, $4, $5) returning id`,
+    [tail_number, status, current_tach, maintenanceDueHours, maintenanceDueBasis]
   )
   return rows[0].id
 }
@@ -1030,6 +1030,37 @@ describe('Dispatch Integration: existing PAY01 workflows are preserved unchanged
     await db.query(`select return_flight_dispatch($1, 1246.8, 8822.4, 1.5, 0, null, null, null)`, [id])
     const { rows } = await db.query(`select * from public.billing_outbox where source_id = $1`, [id])
     expect(rows).toHaveLength(1)
+  })
+})
+
+describe('AR-05: the restored hours-based maintenance hold actually rejects dispatch, not just the column existing', () => {
+  it('rejects dispatch when the starting Hobbs reading is at or past maintenance_due_hours (default/hobbs basis)', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    const aircraft = await insertAircraft({ maintenanceDueHours: 1245.3 })
+    await asUser(admin)
+    await expect(
+      dispatch({ aircraftId: aircraft, studentId: student, startingHobbs: 1245.3 })
+    ).rejects.toThrow(/is due for maintenance/)
+  })
+
+  it('rejects dispatch when the starting tach reading is at or past maintenance_due_hours and basis is explicitly \'tach\'', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    const aircraft = await insertAircraft({ maintenanceDueHours: 8800, maintenanceDueBasis: 'tach' })
+    await asUser(admin)
+    await expect(
+      dispatch({ aircraftId: aircraft, studentId: student, startingTach: 8821.2 })
+    ).rejects.toThrow(/is due for maintenance/)
+  })
+
+  it('positive control: dispatch succeeds when the aircraft has a maintenance_due_hours threshold set but the current reading has not reached it', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    const aircraft = await insertAircraft({ maintenanceDueHours: 2000, maintenanceDueBasis: 'hobbs' })
+    await asUser(admin)
+    const id = await dispatch({ aircraftId: aircraft, studentId: student, startingHobbs: 1245.3 })
+    expect(id).toBeTruthy()
   })
 })
 

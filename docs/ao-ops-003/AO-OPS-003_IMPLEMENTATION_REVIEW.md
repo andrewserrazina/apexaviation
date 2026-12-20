@@ -471,6 +471,19 @@ No test was skipped, mocked around, or reported without being executed.
 
 ### Migration and recovery plan
 
+- **AO-OPS-003-R1 update:** the AR-02–AR-07 remediation hardening (see
+  `AO-OPS-003-R1_ACCEPTANCE_REMEDIATION_REPORT.md`) was implemented entirely inside the same four
+  files (`v190`–`v193`) — no new migration file was added, and the ordering, additive/non-additive
+  shape, and rollback approach described below are unchanged. The one exception is `v192`, which
+  dropped the old blanket `"Staff can manage dispatch releases"` policy (AR-05) and the old
+  unconditional `approve_policy_revision(p_revision_id, p_effective_at)` two-argument signature was
+  replaced by a one-argument `approve_policy_revision(p_revision_id)` in `v191` (AR-06) — both are
+  still part of the same unapplied file and roll back the same way (re-running the prior version of
+  that file's policy/function definitions), not a separate migration step.
+- **Backup coverage:** unchanged from the assessment below — no new backup mechanism is introduced
+  by AR-02–AR-07, and the actual available backup/restore capability for this project remains
+  exactly what the existing MOB03C Gate 1B/Gate 2 readiness work established (see those documents
+  for the concrete procedure); this review does not claim any additional capability exists.
 - **Ordering:** `v190` → `v191` → `v192`, in that order (each references objects created by the
   prior file: `v191`'s guard trigger references `audit_events`'/`is_owner()` from `v190`; `v192`'s
   link references `v191`'s audit function). `v193` is independently gated and must **not** be run
