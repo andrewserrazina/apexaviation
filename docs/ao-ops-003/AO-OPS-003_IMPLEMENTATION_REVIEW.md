@@ -532,6 +532,9 @@ PR2 work will begin without explicit owner authorization.
 
 ## 12. Draft Pull Request
 
-Branch `claude/apex-member-portal-w3yoej` pushed; draft PR opened against `main`. Link: see the
-PR opened immediately following this report (Task #197) — this document will be updated with the
-PR number/URL once it exists.
+Branch `claude/apex-member-portal-w3yoej` pushed; draft PR opened against `main`:
+
+**https://github.com/andrewserrazina/apexaviation/pull/413**
+
+Confirmed `draft: true`, `merged: false`. **This PR has not been merged and will not be merged
+without explicit owner authorization**, per Section 12/13 of the AO-OPS-003 ticket.
