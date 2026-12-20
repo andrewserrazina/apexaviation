@@ -735,7 +735,7 @@ describe('Record Integrity: form_submissions / form_answers immutability once fi
 // consistency table constraint applied). A caller could insert their own
 // draft row with a fabricated reviewer identity and timestamp already set,
 // bypassing the entire authorized review-transition mechanism below.
-describe('AO-OPS-003-R2: form_submissions.reviewed_by/reviewed_at cannot be set at INSERT, only via an authorized review transition', () => {
+describe('AO-OPS-003-R2: form_submissions.reviewed_by/reviewed_at cannot be set at INSERT or through an ordinary UPDATE, only via an authorized review transition', () => {
   it('an ordinary insert with no reviewer fields still succeeds, with reviewed_by/reviewed_at left null', async () => {
     const student = await insertProfile('student')
     const { rows: defRows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
@@ -774,6 +774,48 @@ describe('AO-OPS-003-R2: form_submissions.reviewed_by/reviewed_at cannot be set 
     const { rows } = await db.query(`select reviewed_by, reviewed_at from public.form_submissions where id = $1`, [id])
     expect(rows[0].reviewed_by).toBe(reviewer)
     expect(rows[0].reviewed_at).not.toBeNull()
+  })
+
+  it('rejects a submitter setting reviewed_by/reviewed_at on their own still-draft row via an ordinary UPDATE -- the INSERT-time guard alone did not cover this', async () => {
+    const student = await insertProfile('student')
+    const { rows: defRows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
+    const { rows: subRows } = await db.query(
+      `insert into public.form_submissions (form_definition_id, submitted_by) values ($1, $2) returning id`,
+      [defRows[0].id, student]
+    )
+    const id = subRows[0].id
+    await expect(db.query(
+      `update public.form_submissions set reviewed_by = $1, reviewed_at = now() where id = $2`,
+      [student, id]
+    )).rejects.toThrow(/can only be set by the authorized submitted -> reviewed transition/)
+  })
+
+  it('rejects a draft -> submitted transition that smuggles in a reviewed_by on the same UPDATE statement', async () => {
+    const student = await insertProfile('student')
+    const impersonated = await insertProfile('instructor')
+    const { rows: defRows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
+    const { rows: subRows } = await db.query(
+      `insert into public.form_submissions (form_definition_id, submitted_by) values ($1, $2) returning id`,
+      [defRows[0].id, student]
+    )
+    const id = subRows[0].id
+    await expect(db.query(
+      `update public.form_submissions set status = 'submitted', submitted_at = now(), reviewed_by = $1 where id = $2`,
+      [impersonated, id]
+    )).rejects.toThrow(/can only be set by the authorized submitted -> reviewed transition/)
+  })
+
+  it('an ordinary draft edit that never touches reviewed_by/reviewed_at still succeeds (the fix does not regress normal editing)', async () => {
+    const student = await insertProfile('student')
+    const { rows: defRows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
+    const { rows: subRows } = await db.query(
+      `insert into public.form_submissions (form_definition_id, submitted_by) values ($1, $2) returning id`,
+      [defRows[0].id, student]
+    )
+    await expect(db.query(
+      `update public.form_submissions set aircraft_id = null where id = $1`,
+      [subRows[0].id]
+    )).resolves.not.toThrow()
   })
 })
 

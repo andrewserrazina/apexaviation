@@ -483,6 +483,23 @@ begin
     end if;
   end if;
 
+  -- AO-OPS-003-R2 (reviewer authenticity, UPDATE path): the INSERT-time fix
+  -- above only closed the bypass at row creation. As long as old.reviewed_by
+  -- was still null, nothing stopped a direct UPDATE -- a submitter editing
+  -- their own still-draft row, or any status transition other than the one
+  -- authorized submitted -> reviewed step -- from setting reviewed_by/
+  -- reviewed_at to an arbitrary caller-supplied value, since the
+  -- "already recorded" lock further below only fires once old.reviewed_by is
+  -- non-null. reviewed_by/reviewed_at may now change on an UPDATE only as
+  -- part of the one authorized submitted -> reviewed transition (which
+  -- derives them server-side immediately below, discarding whatever the
+  -- caller supplied); every other attempt to touch either column is rejected
+  -- outright, before that transition's own server-side assignment runs.
+  if (new.reviewed_by is distinct from old.reviewed_by or new.reviewed_at is distinct from old.reviewed_at)
+     and not (old.status = 'submitted' and new.status = 'reviewed') then
+    raise exception 'form_submissions.reviewed_by/reviewed_at can only be set by the authorized submitted -> reviewed transition, never by an ordinary update';
+  end if;
+
   if new.status is distinct from old.status then
     if not (
       (old.status = 'draft' and new.status = 'submitted')
