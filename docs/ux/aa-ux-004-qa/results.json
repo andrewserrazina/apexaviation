@@ -1,0 +1,735 @@
+{
+  "blocked": [
+    "www.googletagmanager.com",
+    "connect.facebook.net",
+    "www.clarity.ms"
+  ],
+  "scenarios": {
+    "free-none-off": {
+      "flagOn": false,
+      "activeSection": "dashboard",
+      "unlockModalShown": false,
+      "planRows": [
+        "Answer today's oral exam question",
+        "Unlock the Checkride Prep System",
+        "Explore 1-on-1 Private Instruction"
+      ],
+      "planRowRoles": [
+        "null/null",
+        "null/null",
+        "null/null"
+      ],
+      "why": "You're early in training — Private Instruction and free daily questions are the best use of Apex Advantage right now.",
+      "upgradeCard": null,
+      "focusPanel": "PRIMARY FOCUS Unlock to see",
+      "weakAreasFirst": "All ACS areas complete. Outstanding work.",
+      "navLabels": [
+        "dashboard=Home",
+        "ground-school=Ground School",
+        "checkride-prep=ACS Lessons",
+        "guided-notes=Module Workbook",
+        "ask-andrew=Ask Andrew TEST",
+        "dpe-library=DPE Question Bank",
+        "ai-dpe-practice=AI Oral Exam Practice",
+        "scenarios=Scenario Center",
+        "checkride-binder=Checkride Binder Builder",
+        "mock-oral=Book a Mock Oral",
+        "private-instruction=Private Instruction",
+        "study-packs=Study Packs",
+        "progress=Readiness & Analytics",
+        "missions=Missions",
+        "pilot-journey=Pilot Journey",
+        "free-resources=Free Resources",
+        "vault=Download Vault",
+        "success-wall=Success Wall",
+        "account=Account Management",
+        "admin=Admin Analytics"
+      ],
+      "screenshot": "plan-free-none-off.png",
+      "errors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "writes": [
+        {
+          "table": "portal_referral_codes",
+          "op": "upsert"
+        },
+        {
+          "table": "analytics_events",
+          "op": "insert"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [
+            ".portal-nav__section-label:nth-child(2)",
+            ".portal-nav__section-label:nth-child(7)",
+            ".portal-nav__section-label:nth-child(16)",
+            ".portal-nav__section-label:nth-child(20)"
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": 1,
+          "targets": [
+            "#checkrideDateInput"
+          ]
+        }
+      ]
+    },
+    "free-none-on": {
+      "flagOn": true,
+      "activeSection": "dashboard",
+      "unlockModalShown": false,
+      "planRows": [
+        "Answer today's oral exam question",
+        "Start the free 7-Day Checkride Challenge: Day 1, Documents & Eligibility",
+        "Explore the Systems Lab: Pitot-Static System",
+        "Browse the free study resources"
+      ],
+      "planRowRoles": [
+        "button/0",
+        "button/0",
+        "button/0",
+        "button/0"
+      ],
+      "why": "You're early in training. Everything in this plan is free with your account.",
+      "upgradeCard": "OPTIONAL UPGRADE Unlock Checkride Prep You don't need it to finish today's plan: everything above is free. Checkride Prep adds the DPE Question Bank, Scenarios, AI Oral Practice and Readiness tracking. See what's included",
+      "focusPanel": "PRIMARY FOCUS Unlock to see",
+      "weakAreasFirst": "All ACS areas complete. Outstanding work.",
+      "navLabels": [
+        "dashboard=Home",
+        "ground-school=Ground School",
+        "checkride-prep=ACS Lessons (locked: part of Checkride Prep)",
+        "guided-notes=Module Workbook",
+        "ask-andrew=Ask Andrew TEST",
+        "dpe-library=DPE Question Bank (locked: part of Checkride Prep)",
+        "ai-dpe-practice=AI Oral Practice (locked: part of Checkride Prep)",
+        "scenarios=Scenarios (locked: part of Checkride Prep)",
+        "checkride-binder=Checkride Binder Builder (locked: part of Checkride Prep)",
+        "mock-oral=Book a Mock Oral",
+        "private-instruction=Private Instruction",
+        "study-packs=Study Packs",
+        "progress=Readiness (locked: part of Checkride Prep)",
+        "missions=Missions (locked: part of Checkride Prep)",
+        "pilot-journey=Pilot Journey (locked: part of Checkride Prep)",
+        "free-resources=Free Resources",
+        "vault=Download Vault (locked: part of Checkride Prep)",
+        "success-wall=Success Wall",
+        "account=Account Management",
+        "admin=Admin Analytics"
+      ],
+      "screenshot": "plan-free-none-on.png",
+      "upgradeShot": "upgrade-card-free-none-on.png",
+      "errors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "writes": [
+        {
+          "table": "portal_referral_codes",
+          "op": "upsert"
+        },
+        {
+          "table": "analytics_events",
+          "op": "insert"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [
+            ".portal-nav__section-label:nth-child(2)",
+            ".portal-nav__section-label:nth-child(7)",
+            ".portal-nav__section-label:nth-child(16)",
+            ".portal-nav__section-label:nth-child(20)"
+          ]
+        }
+      ]
+    },
+    "paid-evidence-off": {
+      "flagOn": false,
+      "activeSection": "dashboard",
+      "unlockModalShown": false,
+      "planRows": [
+        "✓ Answer today's oral exam question",
+        "Review Performance (40% complete)",
+        "Complete the Fixture Performance question 1 scenario",
+        "Run an AI DPE Practice round"
+      ],
+      "planRowRoles": [
+        "null/null",
+        "null/null",
+        "null/null",
+        "null/null"
+      ],
+      "why": "Performance is currently your lowest-performing ACS category.",
+      "upgradeCard": null,
+      "focusPanel": "PRIMARY FOCUS Performance",
+      "weakAreasFirst": "Ranked by your answers — the same evidence as your readiness score.",
+      "navLabels": [
+        "dashboard=Home",
+        "ground-school=Ground School",
+        "checkride-prep=ACS Lessons",
+        "guided-notes=Module Workbook",
+        "ask-andrew=Ask Andrew TEST",
+        "dpe-library=DPE Question Bank",
+        "ai-dpe-practice=AI Oral Exam Practice",
+        "scenarios=Scenario Center",
+        "checkride-binder=Checkride Binder Builder",
+        "mock-oral=Book a Mock Oral",
+        "private-instruction=Private Instruction",
+        "study-packs=Study Packs",
+        "progress=Readiness & Analytics",
+        "missions=Missions",
+        "pilot-journey=Pilot Journey",
+        "free-resources=Free Resources",
+        "vault=Download Vault",
+        "success-wall=Success Wall",
+        "account=Account Management",
+        "admin=Admin Analytics"
+      ],
+      "screenshot": "plan-paid-evidence-off.png",
+      "errors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "writes": [
+        {
+          "table": "portal_referral_codes",
+          "op": "upsert"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 13,
+          "targets": [
+            ".portal-nav__section-label:nth-child(2)",
+            ".portal-nav__section-label:nth-child(7)",
+            ".portal-nav__section-label:nth-child(16)",
+            ".portal-nav__section-label:nth-child(20)"
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": 1,
+          "targets": [
+            "#checkrideDateInput"
+          ]
+        }
+      ]
+    },
+    "paid-evidence-on": {
+      "flagOn": true,
+      "activeSection": "dashboard",
+      "unlockModalShown": false,
+      "planRows": [
+        "✓ Answer today's oral exam question",
+        "Practice Performance (least evidence of readiness so far)",
+        "Complete the Fixture Performance question 1 scenario",
+        "Run an AI DPE Practice round"
+      ],
+      "planRowRoles": [
+        "button/0",
+        "button/0",
+        "button/0",
+        "button/0"
+      ],
+      "why": "Performance has the least evidence of readiness in your answers.",
+      "upgradeCard": null,
+      "focusPanel": "PRIMARY FOCUS · BASED ON YOUR ANSWERS Performance",
+      "weakAreasFirst": "Ranked by your answers — the same evidence as your readiness score.",
+      "navLabels": [
+        "dashboard=Home",
+        "ground-school=Ground School",
+        "checkride-prep=ACS Lessons",
+        "guided-notes=Module Workbook",
+        "ask-andrew=Ask Andrew TEST",
+        "dpe-library=DPE Question Bank",
+        "ai-dpe-practice=AI Oral Practice",
+        "scenarios=Scenarios",
+        "checkride-binder=Checkride Binder Builder",
+        "mock-oral=Book a Mock Oral",
+        "private-instruction=Private Instruction",
+        "study-packs=Study Packs",
+        "progress=Readiness",
+        "missions=Missions",
+        "pilot-journey=Pilot Journey",
+        "free-resources=Free Resources",
+        "vault=Download Vault",
+        "success-wall=Success Wall",
+        "account=Account Management",
+        "admin=Admin Analytics"
+      ],
+      "screenshot": "plan-paid-evidence-on.png",
+      "errors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "writes": [
+        {
+          "table": "portal_referral_codes",
+          "op": "upsert"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 13,
+          "targets": [
+            ".portal-nav__section-label:nth-child(2)",
+            ".portal-nav__section-label:nth-child(7)",
+            ".portal-nav__section-label:nth-child(16)",
+            ".portal-nav__section-label:nth-child(20)"
+          ]
+        }
+      ]
+    },
+    "paid-none-off": {
+      "flagOn": false,
+      "activeSection": "dashboard",
+      "unlockModalShown": false,
+      "planRows": [
+        "✓ Answer today's oral exam question",
+        "Review Weather (20% complete)",
+        "Complete the Fixture Weather question 1 scenario",
+        "Run an AI DPE Practice round"
+      ],
+      "planRowRoles": [
+        "null/null",
+        "null/null",
+        "null/null",
+        "null/null"
+      ],
+      "why": "Weather is currently your lowest-performing ACS category.",
+      "upgradeCard": null,
+      "focusPanel": "PRIMARY FOCUS Weather",
+      "weakAreasFirst": "Ranked by questions marked studied. Answer practice questions to rank by evidence.",
+      "navLabels": [
+        "dashboard=Home",
+        "ground-school=Ground School",
+        "checkride-prep=ACS Lessons",
+        "guided-notes=Module Workbook",
+        "ask-andrew=Ask Andrew TEST",
+        "dpe-library=DPE Question Bank",
+        "ai-dpe-practice=AI Oral Exam Practice",
+        "scenarios=Scenario Center",
+        "checkride-binder=Checkride Binder Builder",
+        "mock-oral=Book a Mock Oral",
+        "private-instruction=Private Instruction",
+        "study-packs=Study Packs",
+        "progress=Readiness & Analytics",
+        "missions=Missions",
+        "pilot-journey=Pilot Journey",
+        "free-resources=Free Resources",
+        "vault=Download Vault",
+        "success-wall=Success Wall",
+        "account=Account Management",
+        "admin=Admin Analytics"
+      ],
+      "screenshot": "plan-paid-none-off.png",
+      "errors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "writes": [
+        {
+          "table": "portal_referral_codes",
+          "op": "upsert"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 11,
+          "targets": [
+            ".portal-nav__section-label:nth-child(2)",
+            ".portal-nav__section-label:nth-child(7)",
+            ".portal-nav__section-label:nth-child(16)",
+            ".portal-nav__section-label:nth-child(20)"
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": 1,
+          "targets": [
+            "#checkrideDateInput"
+          ]
+        }
+      ]
+    },
+    "paid-none-on": {
+      "flagOn": true,
+      "activeSection": "dashboard",
+      "unlockModalShown": false,
+      "planRows": [
+        "✓ Answer today's oral exam question",
+        "Review Weather (20% of questions studied)",
+        "Complete the Fixture Weather question 1 scenario",
+        "Run an AI DPE Practice round"
+      ],
+      "planRowRoles": [
+        "button/0",
+        "button/0",
+        "button/0",
+        "button/0"
+      ],
+      "why": "Weather is your least-studied ACS area (based on questions marked studied, not answers).",
+      "upgradeCard": null,
+      "focusPanel": "PRIMARY FOCUS · BASED ON QUESTIONS MARKED STUDIED Weather",
+      "weakAreasFirst": "Ranked by questions marked studied. Answer practice questions to rank by evidence.",
+      "navLabels": [
+        "dashboard=Home",
+        "ground-school=Ground School",
+        "checkride-prep=ACS Lessons",
+        "guided-notes=Module Workbook",
+        "ask-andrew=Ask Andrew TEST",
+        "dpe-library=DPE Question Bank",
+        "ai-dpe-practice=AI Oral Practice",
+        "scenarios=Scenarios",
+        "checkride-binder=Checkride Binder Builder",
+        "mock-oral=Book a Mock Oral",
+        "private-instruction=Private Instruction",
+        "study-packs=Study Packs",
+        "progress=Readiness",
+        "missions=Missions",
+        "pilot-journey=Pilot Journey",
+        "free-resources=Free Resources",
+        "vault=Download Vault",
+        "success-wall=Success Wall",
+        "account=Account Management",
+        "admin=Admin Analytics"
+      ],
+      "screenshot": "plan-paid-none-on.png",
+      "errors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "writes": [
+        {
+          "table": "portal_referral_codes",
+          "op": "upsert"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 11,
+          "targets": [
+            ".portal-nav__section-label:nth-child(2)",
+            ".portal-nav__section-label:nth-child(7)",
+            ".portal-nav__section-label:nth-child(16)",
+            ".portal-nav__section-label:nth-child(20)"
+          ]
+        }
+      ]
+    },
+    "paid-allstrong-off": {
+      "flagOn": false,
+      "activeSection": "dashboard",
+      "unlockModalShown": false,
+      "planRows": [
+        "✓ Answer today's oral exam question",
+        "Review Weather (20% complete)",
+        "Complete the Fixture Weather question 1 scenario",
+        "Run an AI DPE Practice round"
+      ],
+      "planRowRoles": [
+        "null/null",
+        "null/null",
+        "null/null",
+        "null/null"
+      ],
+      "why": "Weather is currently your lowest-performing ACS category.",
+      "upgradeCard": null,
+      "focusPanel": "PRIMARY FOCUS Weather",
+      "weakAreasFirst": "Strong evidence in every assessed ACS area. Keep it fresh with review.",
+      "navLabels": [
+        "dashboard=Home",
+        "ground-school=Ground School",
+        "checkride-prep=ACS Lessons",
+        "guided-notes=Module Workbook",
+        "ask-andrew=Ask Andrew TEST",
+        "dpe-library=DPE Question Bank",
+        "ai-dpe-practice=AI Oral Exam Practice",
+        "scenarios=Scenario Center",
+        "checkride-binder=Checkride Binder Builder",
+        "mock-oral=Book a Mock Oral",
+        "private-instruction=Private Instruction",
+        "study-packs=Study Packs",
+        "progress=Readiness & Analytics",
+        "missions=Missions",
+        "pilot-journey=Pilot Journey",
+        "free-resources=Free Resources",
+        "vault=Download Vault",
+        "success-wall=Success Wall",
+        "account=Account Management",
+        "admin=Admin Analytics"
+      ],
+      "screenshot": "plan-paid-allstrong-off.png",
+      "errors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "writes": [
+        {
+          "table": "portal_referral_codes",
+          "op": "upsert"
+        }
+      ]
+    },
+    "paid-allstrong-on": {
+      "flagOn": true,
+      "activeSection": "dashboard",
+      "unlockModalShown": false,
+      "planRows": [
+        "✓ Answer today's oral exam question",
+        "✓ Strong evidence in every assessed ACS area",
+        "Complete Scenario Training",
+        "Run an AI DPE Practice round"
+      ],
+      "planRowRoles": [
+        "button/0",
+        "button/0",
+        "button/0",
+        "button/0"
+      ],
+      "why": "Strong evidence in every assessed ACS area. Keep it fresh with review.",
+      "upgradeCard": null,
+      "focusPanel": "PRIMARY FOCUS Strong in every assessed area",
+      "weakAreasFirst": "Strong evidence in every assessed ACS area. Keep it fresh with review.",
+      "navLabels": [
+        "dashboard=Home",
+        "ground-school=Ground School",
+        "checkride-prep=ACS Lessons",
+        "guided-notes=Module Workbook",
+        "ask-andrew=Ask Andrew TEST",
+        "dpe-library=DPE Question Bank",
+        "ai-dpe-practice=AI Oral Practice",
+        "scenarios=Scenarios",
+        "checkride-binder=Checkride Binder Builder",
+        "mock-oral=Book a Mock Oral",
+        "private-instruction=Private Instruction",
+        "study-packs=Study Packs",
+        "progress=Readiness",
+        "missions=Missions",
+        "pilot-journey=Pilot Journey",
+        "free-resources=Free Resources",
+        "vault=Download Vault",
+        "success-wall=Success Wall",
+        "account=Account Management",
+        "admin=Admin Analytics"
+      ],
+      "screenshot": "plan-paid-allstrong-on.png",
+      "errors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "writes": [
+        {
+          "table": "portal_referral_codes",
+          "op": "upsert"
+        }
+      ]
+    },
+    "parity-free": {
+      "dashboardTextIdentical": true,
+      "planRowsIdentical": true,
+      "navIdentical": true,
+      "mainPlanRows": [
+        "Answer today's oral exam question",
+        "Unlock the Checkride Prep System",
+        "Explore 1-on-1 Private Instruction"
+      ]
+    },
+    "parity-paid": {
+      "dashboardTextIdentical": true,
+      "planRowsIdentical": true,
+      "navIdentical": true,
+      "mainPlanRows": [
+        "✓ Answer today's oral exam question",
+        "Review Performance (40% complete)",
+        "Complete the Fixture Performance question 1 scenario",
+        "Run an AI DPE Practice round"
+      ]
+    },
+    "free-actions": [
+      {
+        "label": "Answer today's oral exam question",
+        "url": "/portal.html?ux_quick_wins_v1=1#dashboard",
+        "activeSection": "dashboard",
+        "paywall": false
+      },
+      {
+        "label": "Start the free 7-Day Checkride Challenge: Day 1, Documents & Eligibility",
+        "url": "/portal.html?ux_quick_wins_v1=1#dashboard",
+        "activeSection": "dashboard",
+        "paywall": false
+      },
+      {
+        "label": "Explore the Systems Lab: Pitot-Static System",
+        "url": "/systems-lab/pitot-static#aircraft",
+        "activeSection": null,
+        "paywall": false
+      },
+      {
+        "label": "Browse the free study resources",
+        "url": "/portal.html?ux_quick_wins_v1=1#free-resources",
+        "activeSection": "free-resources",
+        "paywall": false
+      }
+    ],
+    "free-upgrade-button": {
+      "paywall": true
+    },
+    "keyboard-off": {
+      "focusAfterNavActivation": "BUTTON Free Resources",
+      "planOrPanelStopsReachedByTab": 0,
+      "focusOutlineStyles": []
+    },
+    "keyboard-on": {
+      "focusAfterNavActivation": "H1 Free Resources",
+      "planOrPanelStopsReachedByTab": 14,
+      "focusOutlineStyles": [
+        "solid"
+      ]
+    },
+    "375-free": {
+      "horizontalOverflowPx": 0,
+      "trainingCardOverflowPx": 0,
+      "screenshot": "375-free-on.png"
+    },
+    "375-paid": {
+      "horizontalOverflowPx": 0,
+      "trainingCardOverflowPx": 0,
+      "screenshot": "375-paid-on.png"
+    },
+    "zoom200-free": {
+      "horizontalOverflowPx": 0,
+      "trainingCardOverflowPx": 0,
+      "screenshot": "zoom200-free-on.png"
+    },
+    "zoom200-paid": {
+      "horizontalOverflowPx": 0,
+      "trainingCardOverflowPx": 0,
+      "screenshot": "zoom200-paid-on.png"
+    },
+    "hashes": {
+      "free #learn": {
+        "off": "dashboard",
+        "on": "dashboard"
+      },
+      "free #free-resources": {
+        "off": "free-resources",
+        "on": "free-resources"
+      },
+      "free #scenarios": {
+        "off": "dashboard +unlock modal",
+        "on": "dashboard +unlock modal"
+      },
+      "free #checkride-prep": {
+        "off": "dashboard +unlock modal",
+        "on": "dashboard +unlock modal"
+      },
+      "free #progress": {
+        "off": "dashboard +unlock modal",
+        "on": "dashboard +unlock modal"
+      },
+      "free #study-packs": {
+        "off": "study-packs",
+        "on": "study-packs"
+      },
+      "free #private-instruction": {
+        "off": "private-instruction",
+        "on": "private-instruction"
+      },
+      "free #no-such-section": {
+        "off": "dashboard",
+        "on": "dashboard"
+      },
+      "paid #learn": {
+        "off": "dashboard",
+        "on": "checkride-prep"
+      },
+      "paid #free-resources": {
+        "off": "free-resources",
+        "on": "free-resources"
+      },
+      "paid #scenarios": {
+        "off": "scenarios",
+        "on": "scenarios"
+      },
+      "paid #checkride-prep": {
+        "off": "checkride-prep",
+        "on": "checkride-prep"
+      },
+      "paid #progress": {
+        "off": "progress",
+        "on": "progress"
+      },
+      "paid #study-packs": {
+        "off": "study-packs",
+        "on": "study-packs"
+      },
+      "paid #private-instruction": {
+        "off": "private-instruction",
+        "on": "private-instruction"
+      },
+      "paid #no-such-section": {
+        "off": "dashboard",
+        "on": "dashboard"
+      }
+    },
+    "lab-free-off": {
+      "backToLearnVisible": false,
+      "backToPortalPresent": true,
+      "axe": []
+    },
+    "lab-free-on": {
+      "backToLearnVisible": true,
+      "backToPortalPresent": true,
+      "axe": [],
+      "screenshot": "lab-hub-on.png",
+      "afterBackToLearn": {
+        "url": "/portal.html#dashboard",
+        "activeSection": "dashboard",
+        "paywall": false,
+        "flagStillOn": true
+      }
+    },
+    "lab-paid-off": {
+      "backToLearnVisible": false,
+      "backToPortalPresent": true
+    },
+    "lab-paid-on": {
+      "backToLearnVisible": true,
+      "backToPortalPresent": true,
+      "afterBackToLearn": {
+        "url": "/portal.html#checkride-prep",
+        "activeSection": "checkride-prep",
+        "paywall": false,
+        "flagStillOn": true
+      }
+    },
+    "hostGate": {
+      "apexaviationtx.com": {
+        "flagOnWithParam": false,
+        "upgradeCardShown": false
+      },
+      "claude-aa-ux-004-quick-wins.apexadvantage.pages.dev": {
+        "flagOnWithParam": true,
+        "upgradeCardShown": true
+      },
+      "localhost": {
+        "flagOnWithParam": true,
+        "upgradeCardShown": true
+      }
+    }
+  }
+}
