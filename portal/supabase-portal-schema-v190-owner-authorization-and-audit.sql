@@ -109,6 +109,14 @@ comment on function public.is_owner(uuid) is
   'True iff p_uid currently holds an unrevoked company_owner_grants row. Distinct from is_admin(): company '
   'ownership is never conflated with operational/instructor/admin role (AO-OPS-003 Decision C).';
 
+-- AR-03: every SECURITY DEFINER function in this migration explicitly
+-- revokes the PUBLIC execute privilege Postgres grants implicitly at
+-- CREATE FUNCTION time, then grants only to the specific roles that are
+-- meant to call it directly. is_owner() is a pure read-only boolean check
+-- with no side effects, so it is safe to leave callable by any
+-- authenticated user (e.g. for UI conditionals), but anon/PUBLIC access is
+-- still removed for consistency with the rest of this review.
+revoke execute on function public.is_owner(uuid) from public;
 grant execute on function public.is_owner(uuid) to authenticated;
 
 create or replace function public.is_owner()
@@ -121,6 +129,7 @@ as $$
   select public.is_owner(auth.uid());
 $$;
 
+revoke execute on function public.is_owner() from public;
 grant execute on function public.is_owner() to authenticated;
 
 -- ─────────────────────────────────────────────────────────────────
@@ -191,6 +200,32 @@ create trigger audit_events_guard_immutability_trigger
 -- caller's own RLS visibility, but it pins actor_id to auth.uid() itself --
 -- a caller cannot pass an arbitrary p_actor_id to forge someone else's
 -- audit trail entry.
+--
+-- AR-03 (AO-OPS-003-R1): pinning actor_id to auth.uid() is NOT, by itself,
+-- enough to guarantee an audit_events row corresponds to a real protected
+-- operation. Two gaps existed in the original version of this function,
+-- both fixed here:
+--   1. auth.uid() being null (an unauthenticated/anon caller, or a
+--      superuser/service-role session with no JWT claim) was never
+--      rejected, so a row with actor_id = null could be inserted.
+--   2. This function was directly callable by ANY `authenticated` caller
+--      via PostgREST RPC -- there was no requirement that the call
+--      originate from inside one of the actual protected-operation
+--      functions (approve_policy_revision, void_dispatch_release,
+--      create_flight_dispatch, etc). An ordinary authenticated user could
+--      invoke record_audit_event() directly and manufacture an
+--      audit_events row describing an operation that never happened.
+--
+-- The fix: reject a null auth.uid(), and revoke EXECUTE from PUBLIC and
+-- from `authenticated` entirely (see below) -- this function is no longer
+-- callable by any application-facing role. It remains callable from
+-- within the other SECURITY DEFINER functions in this schema because a
+-- SECURITY DEFINER function executes as its OWNER, and a function's owner
+-- always has an implicit, ungrantable EXECUTE privilege on that function
+-- (and, transitively, on functions it calls) regardless of REVOKE -- this
+-- is ordinary Postgres privilege semantics, not a workaround. See
+-- record_administrative_remediation_event() below for the one sanctioned
+-- direct entry point left for genuinely separate administrative acts.
 create or replace function public.record_audit_event(
   p_event_type text,
   p_affected_table text,
@@ -207,6 +242,9 @@ as $$
 declare
   v_id uuid;
 begin
+  if auth.uid() is null then
+    raise exception 'record_audit_event requires an authenticated actor (auth.uid() is null)';
+  end if;
   if p_event_type is null or length(trim(p_event_type)) = 0 then
     raise exception 'event_type is required';
   end if;
@@ -229,8 +267,69 @@ $$;
 
 comment on function public.record_audit_event(text, text, uuid, text, uuid, jsonb) is
   'Sole write path into audit_events. actor_id is always auth.uid() -- never a caller-supplied value -- so audit '
-  'rows cannot be forged to misattribute an action to a different user. Intended to be called from within the '
-  'same transaction as the protected operation it documents (AO-OPS-003 Section 5.5: "audit writes must be '
-  'transactionally associated with the protected operation wherever appropriate").';
+  'rows cannot be forged to misattribute an action to a different user, and a null auth.uid() is rejected '
+  'outright. NOT directly callable by any application-facing role (see the revoke below) -- only by the other '
+  'SECURITY DEFINER protected-operation functions in this schema (which call it as their shared owner) and by '
+  'record_administrative_remediation_event() for separately authorized administrative acts. Intended to be '
+  'called from within the same transaction as the protected operation it documents (AO-OPS-003 Section 5.5: '
+  '"audit writes must be transactionally associated with the protected operation wherever appropriate").';
 
-grant execute on function public.record_audit_event(text, text, uuid, text, uuid, jsonb) to authenticated;
+-- AR-03: no application-facing role -- not PUBLIC, not even `authenticated`
+-- -- may call this directly. Only this function's owner (and anything
+-- executing as that owner, i.e. the other SECURITY DEFINER functions in
+-- this schema) can invoke it.
+revoke all on function public.record_audit_event(text, text, uuid, text, uuid, jsonb) from public;
+revoke all on function public.record_audit_event(text, text, uuid, text, uuid, jsonb) from authenticated;
+
+-- AR-03: the one sanctioned direct entry point for a genuinely separate,
+-- owner-authorized "administrative remediation" audit event -- e.g. a
+-- manually reviewed data correction that is not itself the output of one
+-- of the normal protected-operation functions (the N3939K status
+-- correction in v193 is the motivating example, though that script runs
+-- with full database privileges in the SQL editor and so does not
+-- actually need this wrapper -- see v193's own updated header note).
+-- Distinguished from ordinary audit rows by tagging metadata with
+-- administrative_remediation = true, and gated on is_owner() exactly like
+-- approve_policy_revision() above, so it cannot be used to quietly
+-- fabricate an ordinary operational audit event either.
+create or replace function public.record_administrative_remediation_event(
+  p_event_type text,
+  p_affected_table text,
+  p_affected_id uuid,
+  p_state_transition text default null,
+  p_metadata jsonb default null
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_id uuid;
+begin
+  if not public.is_owner(auth.uid()) then
+    raise exception 'Only a company owner may record an administrative remediation event';
+  end if;
+
+  v_id := public.record_audit_event(
+    p_event_type,
+    p_affected_table,
+    p_affected_id,
+    p_state_transition,
+    null,
+    coalesce(p_metadata, '{}'::jsonb) || jsonb_build_object('administrative_remediation', true)
+  );
+
+  return v_id;
+end;
+$$;
+
+comment on function public.record_administrative_remediation_event(text, text, uuid, text, jsonb) is
+  'Owner-gated direct entry point into audit_events for administrative remediation actions that are not '
+  'performed by one of the normal protected-operation functions. The only application-facing path that remains '
+  'able to write an audit_events row directly -- gated on is_owner(), and every row it writes is tagged '
+  '{"administrative_remediation": true} in metadata so it stays distinguishable from audit rows a real protected '
+  'operation produced (AO-OPS-003-R1 AR-03).';
+
+revoke all on function public.record_administrative_remediation_event(text, text, uuid, text, jsonb) from public;
+grant execute on function public.record_administrative_remediation_event(text, text, uuid, text, jsonb) to authenticated;

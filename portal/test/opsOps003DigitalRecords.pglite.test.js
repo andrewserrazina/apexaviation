@@ -34,7 +34,7 @@
 //      suite instead inspects the created pg_policies catalog rows to
 //      confirm the intended policy shape exists, since that is real,
 //      queryable server state independent of which role is connected.
-import { describe, it, expect, beforeEach, afterAll } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, afterAll } from 'vitest'
 import { PGlite } from '@electric-sql/pglite'
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'
 import { readFileSync } from 'node:fs'
@@ -43,6 +43,23 @@ import path from 'node:path'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const V176_SQL = readFileSync(path.join(REPO_ROOT, 'portal/supabase-portal-schema-v176-flight-dispatch.sql'), 'utf8')
+// AR-05 (AO-OPS-003-R1): v192's create_flight_dispatch() restores the v181
+// "hours-based maintenance hold" check, which reads
+// aircraft.maintenance_due_hours/maintenance_due_basis -- columns v181
+// itself adds via ALTER TABLE (v181 lines ~203-209). Without those columns,
+// every dispatch test fails with "record \"v_aircraft\" has no field
+// \"maintenance_due_hours\"" the moment that check runs. v181 as a whole
+// cannot be executed verbatim here: it also creates
+// instructor_compensation_events, which FKs to ground_instruction_sessions
+// (line 35), a table from an intermediate migration not present in this
+// minimal bootstrap -- so only the two ALTER TABLE columns v181 itself adds
+// to aircraft are reproduced here, matching v181's text exactly.
+const V181_AIRCRAFT_MAINTENANCE_COLUMNS_SQL = `
+  alter table public.aircraft
+    add column if not exists maintenance_due_hours numeric,
+    add column if not exists maintenance_due_basis text
+      check (maintenance_due_basis is null or maintenance_due_basis in ('hobbs', 'tach'));
+`
 const V190_SQL = readFileSync(path.join(REPO_ROOT, 'portal/supabase-portal-schema-v190-owner-authorization-and-audit.sql'), 'utf8')
 const V191_SQL = readFileSync(path.join(REPO_ROOT, 'portal/supabase-portal-schema-v191-digital-records-foundation.sql'), 'utf8')
 const V192_SQL = readFileSync(path.join(REPO_ROOT, 'portal/supabase-portal-schema-v192-dispatch-release-reconciliation.sql'), 'utf8')
@@ -58,6 +75,9 @@ const BOOTSTRAP_SQL = `
   do $$ begin
     if not exists (select 1 from pg_roles where rolname = 'authenticated') then
       create role authenticated;
+    end if;
+    if not exists (select 1 from pg_roles where rolname = 'anon') then
+      create role anon;
     end if;
   end $$;
   create schema if not exists auth;
@@ -99,6 +119,13 @@ const BOOTSTRAP_SQL = `
     checklist jsonb,
     created_at timestamptz not null default now()
   );
+  -- AR-07: the real production table already has RLS enabled, from a
+  -- migration that predates this repo's local snapshot history (same gap
+  -- already noted above for the table's existence at all) -- no file in
+  -- this repo ever issues "enable row level security" for it, so the
+  -- stand-in must turn it on itself or every policy V192 drops/creates
+  -- below would be inert decoration under this harness.
+  alter table public.dispatch_releases enable row level security;
 
   create or replace function public.is_admin(p_user_id uuid) returns boolean language sql stable as $$
     select exists (select 1 from public.profiles where id = p_user_id and role = 'admin')
@@ -107,12 +134,51 @@ const BOOTSTRAP_SQL = `
   create or replace function public.is_staff() returns boolean language sql stable as $$
     select exists (select 1 from public.profiles where id = auth.uid() and role in ('admin', 'instructor'))
   $$;
+
+  -- AR-07 (AO-OPS-003-R1): in real Supabase, anon/authenticated/service_role
+  -- get broad table-level grants at the schema level once, at project
+  -- creation (via ALTER DEFAULT PRIVILEGES) -- RLS, not the table grant, is
+  -- the actual security boundary. None of the migration files in this repo
+  -- set that up (it predates the local snapshot history), so the test
+  -- harness has to replicate it itself: grant the tables already created
+  -- above, and set a default so every table V190/V191/V192 go on to create
+  -- inherits the same grant automatically, exactly as a real project's
+  -- tables do.
+  grant usage on schema public to anon, authenticated;
+  grant all on all tables in schema public to anon, authenticated;
+  alter default privileges in schema public grant all on tables to anon, authenticated;
+  -- is_staff()/is_owner()/the policy WITH CHECK clauses below all reference
+  -- auth.uid() directly; resolving a schema-qualified call requires USAGE on
+  -- schema auth, not merely EXECUTE on the function itself.
+  grant usage on schema auth to anon, authenticated;
+  grant execute on function auth.uid() to anon, authenticated;
 `
 
 let db
 
 async function asUser(userId) {
   await db.query(`select set_config('pay01_test.current_user', $1, false)`, [userId ?? ''])
+}
+
+// AR-07 (AO-OPS-003-R1): the harness's single PGlite connection is a
+// superuser, which -- like a table owner -- bypasses RLS entirely regardless
+// of anything asUser() sets, so every other test in this file exercises
+// authorization only via SECURITY DEFINER functions/triggers or by
+// inspecting pg_policies, never via RLS actually being enforced. A real
+// `set role` genuinely changes the privilege-checking identity
+// (current_user) without needing role membership when the session user is
+// superuser, and neither `anon` nor `authenticated` owns these tables or has
+// BYPASSRLS, so RLS genuinely applies once role-switched. Always pair
+// asRole(...) with asUser(...) for the auth.uid() GUC, and call resetRole()
+// in a finally/afterwards so later setup in the same test runs as superuser
+// again.
+async function asRole(role) {
+  await db.query('reset role')
+  await db.query(`set role ${role}`)
+}
+
+async function resetRole() {
+  await db.query('reset role')
 }
 
 async function insertProfile(role) {
@@ -175,6 +241,7 @@ beforeEach(async () => {
   db = new PGlite({ extensions: { pgcrypto } })
   await db.exec(BOOTSTRAP_SQL)
   await db.exec(V176_SQL)
+  await db.exec(V181_AIRCRAFT_MAINTENANCE_COLUMNS_SQL)
   await db.exec(V190_SQL)
   await db.exec(V191_SQL)
   await db.exec(V192_SQL)
@@ -266,6 +333,47 @@ describe('Authorization: approve_policy_revision() is owner-only and requires a 
     await db.query(`insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by, decided_at) values ($1, 'approved', $2, now() - interval '1 hour')`, [revisionId, owner])
     await db.query(`insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by, decided_at) values ($1, 'rejected', $2, now())`, [revisionId, owner])
     await expect(db.query(`select approve_policy_revision($1)`, [revisionId])).rejects.toThrow(/No current approved policy_approvals record/)
+  })
+
+  it('AR-06: a future-authorized effective_at blocks activation -- a future-effective revision cannot prematurely supersede the currently active one', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const { revisionId } = await insertControlledDocumentWithRevision(owner)
+    await asUser(owner)
+    await db.query(
+      `insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by, effective_at) values ($1, 'approved', $2, now() + interval '7 days')`,
+      [revisionId, owner]
+    )
+    await expect(db.query(`select approve_policy_revision($1)`, [revisionId])).rejects.toThrow(/not yet effective/)
+    const { rows } = await db.query(`select state from public.controlled_document_revisions where id = $1`, [revisionId])
+    expect(rows[0].state).toBe('draft')
+  })
+
+  it('AR-06: once the authorized effective_at has passed, activation succeeds and effective_date reflects the AUTHORIZED time, not merely the call time', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const { revisionId } = await insertControlledDocumentWithRevision(owner)
+    await asUser(owner)
+    await db.query(
+      `insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by, effective_at) values ($1, 'approved', $2, now() - interval '1 day')`,
+      [revisionId, owner]
+    )
+    await db.query(`select approve_policy_revision($1)`, [revisionId])
+    const { rows } = await db.query(`select state, effective_date from public.controlled_document_revisions where id = $1`, [revisionId])
+    expect(rows[0].state).toBe('active')
+    expect(new Date(rows[0].effective_date).toISOString().slice(0, 10))
+      .toBe(new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10))
+  })
+
+  it('AR-06: a null effective_at is treated as effective immediately upon approval (decided_at), not as "never effective"', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const { revisionId } = await insertControlledDocumentWithRevision(owner)
+    await asUser(owner)
+    await db.query(`insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by, effective_at) values ($1, 'approved', $2, null)`, [revisionId, owner])
+    await db.query(`select approve_policy_revision($1)`, [revisionId])
+    const { rows } = await db.query(`select state from public.controlled_document_revisions where id = $1`, [revisionId])
+    expect(rows[0].state).toBe('active')
   })
 })
 
@@ -383,6 +491,157 @@ describe('Document Integrity: form_definitions versioning', () => {
     await expect(db.query(
       `insert into public.form_definitions (form_code, version, title, schema) values ('CHK-001', 1, 'v1 dup', '{}'::jsonb)`
     )).rejects.toThrow()
+  })
+})
+
+describe('AR-04: historical version integrity -- controlled_document_revisions and form_definitions', () => {
+  it('a draft, unreferenced revision may still have its label/source/effective_date corrected', async () => {
+    const admin = await insertProfile('admin')
+    const { revisionId } = await insertControlledDocumentWithRevision(admin)
+    await db.query(
+      `update public.controlled_document_revisions set revision_label = 'Rev A (corrected)', source_drive_file_id = 'drive-1' where id = $1`,
+      [revisionId]
+    )
+    const { rows } = await db.query(`select revision_label, source_drive_file_id from public.controlled_document_revisions where id = $1`, [revisionId])
+    expect(rows[0].revision_label).toBe('Rev A (corrected)')
+    expect(rows[0].source_drive_file_id).toBe('drive-1')
+  })
+
+  it('rejects changing revision_label/source references/effective_date once the revision has left draft', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const { revisionId } = await insertControlledDocumentWithRevision(owner)
+    await asUser(owner)
+    await db.query(`insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by) values ($1, 'approved', $2)`, [revisionId, owner])
+    await db.query(`select approve_policy_revision($1)`, [revisionId])
+
+    await expect(db.query(`update public.controlled_document_revisions set revision_label = 'Renamed after activation' where id = $1`, [revisionId]))
+      .rejects.toThrow(/frozen once the revision is referenced or leaves draft/)
+    await expect(db.query(`update public.controlled_document_revisions set effective_date = effective_date + 1 where id = $1`, [revisionId]))
+      .rejects.toThrow(/frozen once the revision is referenced or leaves draft/)
+  })
+
+  it('rejects changing revision_label/source references on a still-draft revision once a form_definitions row already references it', async () => {
+    const admin = await insertProfile('admin')
+    const { revisionId } = await insertControlledDocumentWithRevision(admin)
+    await db.query(
+      `insert into public.form_definitions (form_code, title, schema, controlled_document_revision_id) values ('OPS-001', 'Test', '{}'::jsonb, $1)`,
+      [revisionId]
+    )
+    await expect(db.query(`update public.controlled_document_revisions set revision_label = 'Renamed after reference' where id = $1`, [revisionId]))
+      .rejects.toThrow(/frozen once the revision is referenced or leaves draft/)
+  })
+
+  it('rejects any state transition back to draft, or out of a terminal state', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const { revisionId } = await insertControlledDocumentWithRevision(owner)
+    await asUser(owner)
+    await db.query(`insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by) values ($1, 'approved', $2)`, [revisionId, owner])
+    await db.query(`select approve_policy_revision($1)`, [revisionId])
+
+    await expect(db.query(`update public.controlled_document_revisions set state = 'draft' where id = $1`, [revisionId]))
+      .rejects.toThrow(/invalid controlled_document_revisions state transition/)
+
+    await db.query(`update public.controlled_document_revisions set state = 'retired' where id = $1`, [revisionId])
+    // A direct UPDATE back to 'active' from 'retired' is caught earlier by
+    // controlled_document_revisions_guard_activation() (any UPDATE setting
+    // state = 'active' outside approve_policy_revision() is rejected
+    // regardless of the prior state); 'superseded' exercises this guard's
+    // own forward-only transition table instead.
+    await expect(db.query(`update public.controlled_document_revisions set state = 'superseded' where id = $1`, [revisionId]))
+      .rejects.toThrow(/invalid controlled_document_revisions state transition/)
+  })
+
+  it('rejects deleting a controlled_document_revisions row, even a draft one', async () => {
+    const admin = await insertProfile('admin')
+    const { revisionId } = await insertControlledDocumentWithRevision(admin)
+    await expect(db.query(`delete from public.controlled_document_revisions where id = $1`, [revisionId]))
+      .rejects.toThrow(/cannot be deleted/)
+  })
+
+  it('a draft, unreferenced form_definitions row may still have its schema corrected', async () => {
+    const { rows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{"sections": []}'::jsonb) returning id`)
+    await db.query(`update public.form_definitions set schema = '{"sections": [{"key": "s1"}]}'::jsonb where id = $1`, [rows[0].id])
+    const { rows: after } = await db.query(`select schema from public.form_definitions where id = $1`, [rows[0].id])
+    expect(after[0].schema).toEqual({ sections: [{ key: 's1' }] })
+  })
+
+  it('rejects changing schema/form_code/version once the version has left draft', async () => {
+    const { rows } = await db.query(`insert into public.form_definitions (form_code, title, schema, state) values ('CHK-001', 'Test', '{}'::jsonb, 'active') returning id`)
+    await expect(db.query(`update public.form_definitions set schema = '{"changed": true}'::jsonb where id = $1`, [rows[0].id]))
+      .rejects.toThrow(/frozen once the version is referenced or leaves draft/)
+    await expect(db.query(`update public.form_definitions set version = 2 where id = $1`, [rows[0].id]))
+      .rejects.toThrow(/frozen once the version is referenced or leaves draft/)
+  })
+
+  it('rejects changing schema on a still-draft form_definitions row once a form_submissions row already references it', async () => {
+    const student = await insertProfile('student')
+    const { rows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
+    await db.query(`insert into public.form_submissions (form_definition_id, submitted_by) values ($1, $2)`, [rows[0].id, student])
+    await expect(db.query(`update public.form_definitions set schema = '{"changed": true}'::jsonb where id = $1`, [rows[0].id]))
+      .rejects.toThrow(/frozen once the version is referenced or leaves draft/)
+  })
+
+  it('rejects any form_definitions state transition back to draft, or out of a terminal state', async () => {
+    const { rows } = await db.query(`insert into public.form_definitions (form_code, title, schema, state) values ('CHK-001', 'Test', '{}'::jsonb, 'active') returning id`)
+    await expect(db.query(`update public.form_definitions set state = 'draft' where id = $1`, [rows[0].id]))
+      .rejects.toThrow(/invalid form_definitions state transition/)
+    await db.query(`update public.form_definitions set state = 'retired' where id = $1`, [rows[0].id])
+    await expect(db.query(`update public.form_definitions set state = 'active' where id = $1`, [rows[0].id]))
+      .rejects.toThrow(/invalid form_definitions state transition/)
+  })
+
+  it('rejects deleting a form_definitions row, even a draft one', async () => {
+    const { rows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
+    await expect(db.query(`delete from public.form_definitions where id = $1`, [rows[0].id]))
+      .rejects.toThrow(/cannot be deleted/)
+  })
+
+  it('a previously completed submission remains interpretable and unchanged after a new revision/version is introduced', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const student = await insertProfile('student')
+    const { documentId, revisionId: rev1 } = await insertControlledDocumentWithRevision(owner)
+    await asUser(owner)
+    await db.query(`insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by) values ($1, 'approved', $2)`, [rev1, owner])
+    await db.query(`select approve_policy_revision($1)`, [rev1])
+
+    const { rows: defRows } = await db.query(
+      `insert into public.form_definitions (form_code, title, schema, controlled_document_revision_id, state) values ('OPS-001', 'v1', '{"sections": [{"key": "s1", "questions": []}]}'::jsonb, $1, 'active') returning id`,
+      [rev1]
+    )
+    const formDefId = defRows[0].id
+    const { rows: subRows } = await db.query(
+      `insert into public.form_submissions (form_definition_id, submitted_by, status, submitted_at) values ($1, $2, 'submitted', now()) returning id`,
+      [formDefId, student]
+    )
+    const submissionId = subRows[0].id
+
+    // A new revision supersedes rev1, and a new form version supersedes the
+    // original -- neither operation is allowed to touch the historical rows
+    // the completed submission actually references.
+    const { rows: rev2Rows } = await db.query(
+      `insert into public.controlled_document_revisions (controlled_document_id, revision_label, created_by) values ($1, 'Rev B', $2) returning id`,
+      [documentId, owner]
+    )
+    await db.query(`insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by) values ($1, 'approved', $2)`, [rev2Rows[0].id, owner])
+    await db.query(`select approve_policy_revision($1)`, [rev2Rows[0].id])
+    await db.query(
+      `insert into public.form_definitions (form_code, version, title, schema, controlled_document_revision_id) values ('OPS-001', 2, 'v2', '{"sections": [{"key": "s1", "questions": [{"key": "q_new", "required": true}]}]}'::jsonb, $1)`,
+      [rev2Rows[0].id]
+    )
+
+    const { rows: historicalDef } = await db.query(`select schema, controlled_document_revision_id, state from public.form_definitions where id = $1`, [formDefId])
+    expect(historicalDef[0].schema).toEqual({ sections: [{ key: 's1', questions: [] }] })
+    expect(historicalDef[0].controlled_document_revision_id).toBe(rev1)
+
+    const { rows: historicalRev } = await db.query(`select revision_label from public.controlled_document_revisions where id = $1`, [rev1])
+    expect(historicalRev[0].revision_label).toBe('Rev A')
+
+    const { rows: historicalSub } = await db.query(`select form_definition_id, status from public.form_submissions where id = $1`, [submissionId])
+    expect(historicalSub[0].form_definition_id).toBe(formDefId)
+    expect(historicalSub[0].status).toBe('submitted')
   })
 })
 
@@ -793,6 +1052,10 @@ describe('Audit and Evidence: record_audit_event() cannot be used to forge anoth
 
   it('rejects an empty event_type', async () => {
     const admin = await insertProfile('admin')
+    // AR-03 (AO-OPS-003-R1): record_audit_event() now rejects a null
+    // auth.uid() before it ever reaches the event_type check, so this test
+    // must authenticate first to actually exercise the event_type guard.
+    await asUser(admin)
     await expect(db.query(`select record_audit_event('', 'profiles', $1)`, [admin])).rejects.toThrow(/event_type is required/)
   })
 
@@ -803,6 +1066,46 @@ describe('Audit and Evidence: record_audit_event() cannot be used to forge anoth
       `select record_audit_event('manual_test', 'profiles', $1, null, null, jsonb_build_object('blob', $2::text))`,
       [admin, huge]
     )).rejects.toThrow()
+  })
+
+  it('AR-03: rejects a call with no authenticated actor at all (auth.uid() is null)', async () => {
+    const admin = await insertProfile('admin')
+    await asUser(null)
+    await expect(db.query(`select record_audit_event('manual_test', 'profiles', $1)`, [admin]))
+      .rejects.toThrow(/requires an authenticated actor/)
+  })
+
+  it('AR-03: EXECUTE on record_audit_event() is revoked from every application-facing role (defense in depth beyond the function\'s own auth.uid() check -- this suite\'s PGlite superuser connection bypasses privilege checks the same way it bypasses RLS, so this inspects the catalog grant directly rather than attempting the call)', async () => {
+    const { rows } = await db.query(
+      `select has_function_privilege('authenticated', 'public.record_audit_event(text,text,uuid,text,uuid,jsonb)', 'EXECUTE') as can_execute`
+    )
+    expect(rows[0].can_execute).toBe(false)
+  })
+})
+
+describe('Audit and Evidence: record_administrative_remediation_event() is the one sanctioned direct entry point, and it is owner-gated', () => {
+  it('EXECUTE is granted to authenticated (unlike record_audit_event() itself)', async () => {
+    const { rows } = await db.query(
+      `select has_function_privilege('authenticated', 'public.record_administrative_remediation_event(text,text,uuid,text,jsonb)', 'EXECUTE') as can_execute`
+    )
+    expect(rows[0].can_execute).toBe(true)
+  })
+
+  it('rejects a non-owner, including an admin', async () => {
+    const admin = await insertProfile('admin')
+    await asUser(admin)
+    await expect(db.query(`select record_administrative_remediation_event('manual_correction', 'profiles', $1)`, [admin]))
+      .rejects.toThrow(/Only a company owner may record an administrative remediation event/)
+  })
+
+  it('succeeds for a current owner, and tags the resulting audit row administrative_remediation: true', async () => {
+    const owner = await insertProfile('admin')
+    await db.query(`insert into public.company_owner_grants (user_id) values ($1)`, [owner])
+    await asUser(owner)
+    const { rows } = await db.query(`select record_administrative_remediation_event('manual_correction', 'profiles', $1) as id`, [owner])
+    const { rows: eventRows } = await db.query(`select actor_id, metadata from public.audit_events where id = $1`, [rows[0].id])
+    expect(eventRows[0].actor_id).toBe(owner)
+    expect(eventRows[0].metadata.administrative_remediation).toBe(true)
   })
 })
 
@@ -824,5 +1127,161 @@ describe('Audit and Evidence: audit events are genuinely append-only end to end'
     await db.query(`select approve_policy_revision($1)`, [revisionId])
     const { rows } = await db.query(`select * from public.audit_events where event_type = 'policy_revision_activated' and affected_id = $1`, [revisionId])
     expect(rows).toHaveLength(1)
+  })
+})
+
+// AR-07 (AO-OPS-003-R1): every test above this point runs on the harness's
+// single PGlite bootstrap connection, which is both the table owner and a
+// superuser -- either one alone is enough to bypass RLS entirely (unless
+// FORCE ROW LEVEL SECURITY is set, which it is not here), so none of those
+// tests actually exercise RLS as a real anon/authenticated caller would hit
+// it. They compensate by checking SECURITY DEFINER functions/triggers
+// directly, or by inspecting pg_policies -- documented at the top of this
+// file. A real `set role` genuinely changes the privilege-checking identity
+// without needing role membership when the session user is superuser, and
+// neither `anon` nor `authenticated` owns these tables or has BYPASSRLS, so
+// RLS genuinely applies once role-switched via asRole() (see its comment
+// above). This block is the first in this file to exercise RLS itself, not
+// a stand-in for it.
+describe('AR-07: genuine RLS enforcement via real anon/authenticated Postgres roles', () => {
+  afterEach(async () => {
+    await resetRole()
+  })
+
+  it('sanity check: anon and authenticated are real, unprivileged, non-superuser, non-bypassrls roles -- otherwise every test below would be meaningless', async () => {
+    const { rows } = await db.query(
+      `select rolname, rolsuper, rolbypassrls from pg_roles where rolname in ('anon', 'authenticated') order by rolname`
+    )
+    expect(rows).toHaveLength(2)
+    for (const row of rows) {
+      expect(row.rolsuper).toBe(false)
+      expect(row.rolbypassrls).toBe(false)
+    }
+  })
+
+  it('company_owner_grants: a real non-staff authenticated user genuinely sees 0 rows under RLS itself', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const student = await insertProfile('student')
+    await asUser(student)
+    await asRole('authenticated')
+    const { rows } = await db.query(`select * from public.company_owner_grants`)
+    expect(rows).toHaveLength(0)
+  })
+
+  it('company_owner_grants: a real anon caller genuinely sees 0 rows under RLS itself', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    await asUser(null)
+    await asRole('anon')
+    const { rows } = await db.query(`select * from public.company_owner_grants`)
+    expect(rows).toHaveLength(0)
+  })
+
+  it('company_owner_grants: a real staff (admin) authenticated user genuinely sees the row -- positive control, RLS is not just blanket-denying everyone', async () => {
+    const admin = await insertProfile('admin')
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    await asUser(admin)
+    await asRole('authenticated')
+    const { rows } = await db.query(`select * from public.company_owner_grants`)
+    expect(rows).toHaveLength(1)
+    expect(rows[0].user_id).toBe(owner)
+  })
+
+  it('is_owner(uuid): a real anon-role caller is rejected outright by its revoked EXECUTE grant, not merely answered false', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    await asRole('anon')
+    await expect(db.query(`select public.is_owner($1::uuid)`, [owner]))
+      .rejects.toThrow(/permission denied for function is_owner/)
+  })
+
+  it('is_owner(uuid): a real authenticated caller is permitted to call it (granted) and gets a correct answer', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    await asRole('authenticated')
+    const { rows } = await db.query(`select public.is_owner($1::uuid) as is_owner`, [owner])
+    expect(rows[0].is_owner).toBe(true)
+  })
+
+  it('policy_approvals: RLS itself blocks a non-owner staff member from inserting an approval attributed to a real owner -- the decided_by-is-an-owner trigger alone would not catch this impersonation, only the WITH CHECK decided_by = auth.uid() does', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const admin = await insertProfile('admin')
+    const { revisionId } = await insertControlledDocumentWithRevision(owner)
+    await asUser(admin)
+    await asRole('authenticated')
+    await expect(db.query(
+      `insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by) values ($1, 'approved', $2)`,
+      [revisionId, owner]
+    )).rejects.toThrow(/row-level security/)
+  })
+
+  it('policy_approvals: a real owner authenticated user genuinely succeeds under RLS -- positive control', async () => {
+    const owner = await insertProfile('admin')
+    await grantOwner(owner)
+    const { revisionId } = await insertControlledDocumentWithRevision(owner)
+    await asUser(owner)
+    await asRole('authenticated')
+    const { rows } = await db.query(
+      `insert into public.policy_approvals (controlled_document_revision_id, decision, decided_by) values ($1, 'approved', $2) returning id`,
+      [revisionId, owner]
+    )
+    expect(rows).toHaveLength(1)
+  })
+
+  it('dispatch_releases: a real staff authenticated user cannot directly UPDATE status -- AR-05 removed the UPDATE policy entirely, so RLS itself (not merely the trigger) silently excludes the row from the UPDATE', async () => {
+    const admin = await insertProfile('admin')
+    const releaseId = await insertDispatchRelease({ releasedBy: admin })
+    await asUser(admin)
+    await asRole('authenticated')
+    const { rows } = await db.query(
+      `update public.dispatch_releases set status = 'voided' where id = $1 returning id`,
+      [releaseId]
+    )
+    // No UPDATE policy exists for any role after AR-05, so RLS filters the
+    // row out of the UPDATE's candidate set before the row-level trigger
+    // ever runs: 0 rows affected, no exception. This is distinct from (and
+    // a stronger guarantee than) the existing superuser-bypassing
+    // dispatch_releases_guard_immutability() trigger test elsewhere in this
+    // file.
+    expect(rows).toHaveLength(0)
+    await resetRole()
+    const { rows: check } = await db.query(`select status from public.dispatch_releases where id = $1`, [releaseId])
+    expect(check[0].status).toBe('completed')
+  })
+
+  it('dispatch_releases: a real staff authenticated user can INSERT their own checklist row -- positive control for the narrowed policy pair', async () => {
+    const admin = await insertProfile('admin')
+    const lessonId = await insertLesson()
+    await asUser(admin)
+    await asRole('authenticated')
+    const { rows } = await db.query(
+      `insert into public.dispatch_releases (lesson_id, released_by, checklist) values ($1, $2, '{"ok": true}'::jsonb) returning id`,
+      [lessonId, admin]
+    )
+    expect(rows).toHaveLength(1)
+  })
+
+  it('dispatch_releases: RLS itself blocks a staff member from INSERTing a row attributed to someone else -- with check released_by = auth.uid(), and this trigger never runs on INSERT', async () => {
+    const admin = await insertProfile('admin')
+    const otherStaff = await insertProfile('instructor')
+    const lessonId = await insertLesson()
+    await asUser(admin)
+    await asRole('authenticated')
+    await expect(db.query(
+      `insert into public.dispatch_releases (lesson_id, released_by, checklist) values ($1, $2, '{"ok": true}'::jsonb)`,
+      [lessonId, otherStaff]
+    )).rejects.toThrow(/row-level security/)
+  })
+
+  it('dispatch_releases: a real anon caller cannot SELECT any row -- only staff may view', async () => {
+    const admin = await insertProfile('admin')
+    await insertDispatchRelease({ releasedBy: admin })
+    await asUser(null)
+    await asRole('anon')
+    const { rows } = await db.query(`select * from public.dispatch_releases`)
+    expect(rows).toHaveLength(0)
   })
 })

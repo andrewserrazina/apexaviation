@@ -120,6 +120,24 @@ create index if not exists dispatch_releases_flight_dispatch_idx
 -- v176: the original checklist content and who released it can never be
 -- rewritten after the fact, but the status/void/link fields legitimately
 -- change over the record's life.
+--
+-- AR-05 (AO-OPS-003-R1): this trigger originally only guarded
+-- lesson_id/released_by/checklist/created_at. It never restricted
+-- status/flight_dispatch_id/voided_at/voided_by/void_reason at all, and
+-- the production RLS policy on this table is a blanket
+-- "FOR ALL USING (is_staff())" grant (see the policy replacement below) --
+-- together those two facts meant ANY staff member could directly UPDATE a
+-- dispatch_releases row to bypass void_dispatch_release() and
+-- create_flight_dispatch() entirely: reverse a voided row back to
+-- completed, relink flight_dispatch_id to an unrelated dispatch, or
+-- fabricate void metadata without going through the audited RPC path.
+-- Defense in depth, same session-flag pattern as
+-- controlled_document_revisions_guard_activation() in v191: the two
+-- sanctioned functions set app.dispatch_release_transition_in_progress
+-- immediately before the one UPDATE each of them performs, and this
+-- trigger refuses any change to the lifecycle columns unless that flag is
+-- set -- so even a direct UPDATE that somehow got past RLS (e.g. a future
+-- policy regression) is still rejected at the table level.
 create or replace function public.dispatch_releases_guard_immutability()
 returns trigger
 language plpgsql
@@ -133,6 +151,14 @@ begin
      or new.checklist is distinct from old.checklist
      or new.created_at is distinct from old.created_at then
     raise exception 'dispatch_releases.lesson_id, released_by, checklist and created_at cannot be changed once recorded';
+  end if;
+  if (new.status is distinct from old.status
+      or new.flight_dispatch_id is distinct from old.flight_dispatch_id
+      or new.voided_at is distinct from old.voided_at
+      or new.voided_by is distinct from old.voided_by
+      or new.void_reason is distinct from old.void_reason)
+     and coalesce(current_setting('app.dispatch_release_transition_in_progress', true), 'off') <> 'on' then
+    raise exception 'dispatch_releases status/link/void fields can only change via void_dispatch_release() or create_flight_dispatch()';
   end if;
   return new;
 end;
@@ -178,6 +204,8 @@ begin
     raise exception 'This checklist is already linked to a flight dispatch and cannot be voided';
   end if;
 
+  perform set_config('app.dispatch_release_transition_in_progress', 'on', true);
+
   update public.dispatch_releases set
     status = 'voided',
     voided_at = now(),
@@ -193,6 +221,7 @@ begin
 end;
 $$;
 
+revoke execute on function public.void_dispatch_release(uuid, text) from public;
 grant execute on function public.void_dispatch_release(uuid, text) to authenticated;
 
 -- ─────────────────────────────────────────────────────────────────
@@ -244,6 +273,7 @@ declare
   v_new_id uuid;
   v_hobbs_mismatch boolean;
   v_tach_mismatch boolean;
+  v_current_maintenance_reading numeric;
   v_release record;
 begin
   if not (public.is_admin(auth.uid()) or exists (
@@ -288,6 +318,24 @@ begin
     raise exception 'Aircraft % is grounded until % (%)', v_aircraft.tail_number, v_aircraft.grounded_until, coalesce(v_aircraft.grounded_reason, 'no reason recorded');
   end if;
 
+  -- AR-05 (AO-OPS-003-R1): restores the "Hours-based maintenance hold
+  -- (v181)" block, which a prior draft of this 11-parameter replacement
+  -- function omitted entirely -- confirmed via direct read-only inspection
+  -- of the current production create_flight_dispatch() (pg_get_functiondef)
+  -- that this check exists and is live today. Dropping it here would have
+  -- been a genuine safety regression: an aircraft due for maintenance
+  -- would have been dispatchable again the moment this migration applied.
+  -- Checked against whichever meter the aircraft's own maintenance
+  -- schedule is tracked on, using the STARTING reading being entered now,
+  -- not a possibly-stale aircraft.current_* value -- same logic, same
+  -- place in the check order, as the live production function.
+  if v_aircraft.maintenance_due_hours is not null then
+    v_current_maintenance_reading := case v_aircraft.maintenance_due_basis when 'tach' then p_starting_tach else p_starting_hobbs end;
+    if v_current_maintenance_reading >= v_aircraft.maintenance_due_hours then
+      raise exception 'Aircraft % is due for maintenance at % % and cannot be dispatched until record_maintenance_event() clears it', v_aircraft.tail_number, v_aircraft.maintenance_due_hours, v_aircraft.maintenance_due_basis;
+    end if;
+  end if;
+
   v_hobbs_mismatch := v_aircraft.current_hobbs is not null and abs(v_aircraft.current_hobbs - p_starting_hobbs) > 0.05;
   v_tach_mismatch := v_aircraft.current_tach is not null and abs(v_aircraft.current_tach - p_starting_tach) > 0.05;
   if (v_hobbs_mismatch or v_tach_mismatch) and (p_starting_meter_discrepancy_explanation is null or btrim(p_starting_meter_discrepancy_explanation) = '') then
@@ -306,6 +354,8 @@ begin
   returning id into v_new_id;
 
   if p_dispatch_release_id is not null then
+    perform set_config('app.dispatch_release_transition_in_progress', 'on', true);
+
     update public.dispatch_releases
     set flight_dispatch_id = v_new_id
     where id = p_dispatch_release_id;
@@ -324,4 +374,44 @@ exception
 end;
 $$;
 
+revoke execute on function public.create_flight_dispatch(uuid, uuid, uuid, text, numeric, numeric, uuid, uuid, numeric, text, uuid) from public;
 grant execute on function public.create_flight_dispatch(uuid, uuid, uuid, text, numeric, numeric, uuid, uuid, numeric, text, uuid) to authenticated;
+
+-- ─────────────────────────────────────────────────────────────────
+-- 3. AR-05 (AO-OPS-003-R1): replace the blanket dispatch_releases policy
+-- ─────────────────────────────────────────────────────────────────
+--
+-- The pre-existing production RLS policy on this table -- confirmed via
+-- read-only inspection of pg_policies -- is:
+--   "Staff can manage dispatch releases" FOR ALL USING (is_staff())
+--   WITH CHECK (is_staff())
+-- A single blanket FOR ALL policy with no further restriction. Combined
+-- with the pre-v192 immutability trigger (which never restricted
+-- status/flight_dispatch_id), this let any staff member directly UPDATE a
+-- row to: reverse a voided release back to completed, relink
+-- flight_dispatch_id to an unrelated flight_dispatches row, rewrite void
+-- metadata without calling void_dispatch_release(), or INSERT a row with
+-- an arbitrary released_by not equal to their own auth.uid() --
+-- completely bypassing the authorized linking/voiding functions this
+-- migration introduces. Replacing it with a narrow SELECT/INSERT-only
+-- policy, with no general UPDATE/DELETE policy at all, forces every
+-- lifecycle transition through void_dispatch_release() and
+-- create_flight_dispatch() -- both SECURITY DEFINER, so they continue to
+-- work correctly as this table's owner even with no app-facing UPDATE
+-- policy present. The trigger hardening above is the second, independent
+-- layer of defense in depth for the same requirement.
+drop policy if exists "Staff can manage dispatch releases" on public.dispatch_releases;
+
+create policy "Staff can view dispatch releases"
+  on public.dispatch_releases for select
+  using (public.is_staff());
+
+create policy "Staff can record their own dispatch release checklist"
+  on public.dispatch_releases for insert
+  with check (public.is_staff() and released_by = auth.uid());
+
+comment on table public.dispatch_releases is
+  'Preflight safety-checklist sign-off log (v16x). INSERT is the only direct write any application-facing role '
+  'may perform (self-attributed via released_by = auth.uid()); every later lifecycle transition -- voiding, '
+  'linking to a flight_dispatches row -- goes exclusively through void_dispatch_release()/create_flight_dispatch '
+  '(AO-OPS-003-R1 AR-05). There is deliberately no UPDATE or DELETE policy for any role.';
