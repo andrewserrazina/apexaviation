@@ -459,6 +459,13 @@ as $$
 declare
   v_missing text[];
 begin
+  if tg_op = 'INSERT' then
+    if new.reviewed_by is not null or new.reviewed_at is not null then
+      raise exception 'form_submissions.reviewed_by/reviewed_at cannot be set at insert -- they are recorded only by an authorized review transition';
+    end if;
+    return new;
+  end if;
+
   if tg_op = 'DELETE' then
     raise exception 'form_submissions rows cannot be deleted';
   end if;
@@ -516,7 +523,7 @@ $$;
 
 drop trigger if exists form_submissions_guard_immutability_trigger on public.form_submissions;
 create trigger form_submissions_guard_immutability_trigger
-  before update or delete on public.form_submissions
+  before insert or update or delete on public.form_submissions
   for each row execute function public.form_submissions_guard_immutability();
 
 create or replace function public.form_answers_guard_immutability()

@@ -143,6 +143,16 @@ returns trigger
 language plpgsql
 as $$
 begin
+  if tg_op = 'INSERT' then
+    if new.status is distinct from 'completed'
+       or new.flight_dispatch_id is not null
+       or new.voided_at is not null
+       or new.voided_by is not null
+       or new.void_reason is not null then
+      raise exception 'dispatch_releases can only be inserted as a fresh completed checklist -- status, flight_dispatch_id and void fields can only be set afterward via void_dispatch_release() or create_flight_dispatch()';
+    end if;
+    return new;
+  end if;
   if tg_op = 'DELETE' then
     raise exception 'dispatch_releases rows are a permanent safety-checklist record and cannot be deleted';
   end if;
@@ -166,7 +176,7 @@ $$;
 
 drop trigger if exists dispatch_releases_guard_immutability_trigger on public.dispatch_releases;
 create trigger dispatch_releases_guard_immutability_trigger
-  before update or delete on public.dispatch_releases
+  before insert or update or delete on public.dispatch_releases
   for each row execute function public.dispatch_releases_guard_immutability();
 
 -- Explicit, audited voiding path -- mirrors void_flight_dispatch()'s shape.

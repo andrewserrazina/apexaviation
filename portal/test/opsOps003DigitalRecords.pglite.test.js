@@ -728,6 +728,55 @@ describe('Record Integrity: form_submissions / form_answers immutability once fi
   })
 })
 
+// AO-OPS-003-R2 defect v191: form_submissions_guard_immutability() previously
+// only fired `before update or delete`, never INSERT, and the INSERT policy's
+// WITH CHECK only restricted submitted_by/status -- leaving reviewed_by/
+// reviewed_at completely unconstrained at insert time (only the pairing
+// consistency table constraint applied). A caller could insert their own
+// draft row with a fabricated reviewer identity and timestamp already set,
+// bypassing the entire authorized review-transition mechanism below.
+describe('AO-OPS-003-R2: form_submissions.reviewed_by/reviewed_at cannot be set at INSERT, only via an authorized review transition', () => {
+  it('an ordinary insert with no reviewer fields still succeeds, with reviewed_by/reviewed_at left null', async () => {
+    const student = await insertProfile('student')
+    const { rows: defRows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
+    const { rows } = await db.query(
+      `insert into public.form_submissions (form_definition_id, submitted_by) values ($1, $2) returning reviewed_by, reviewed_at`,
+      [defRows[0].id, student]
+    )
+    expect(rows[0].reviewed_by).toBeNull()
+    expect(rows[0].reviewed_at).toBeNull()
+  })
+
+  it('rejects a direct INSERT that fabricates a reviewer identity and timestamp on a draft row, bypassing the authorized review transition entirely', async () => {
+    const student = await insertProfile('student')
+    const impersonatedReviewer = await insertProfile('instructor')
+    const { rows: defRows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
+    await expect(db.query(
+      `insert into public.form_submissions (form_definition_id, submitted_by, status, reviewed_by, reviewed_at) values ($1, $2, 'draft', $3, now())`,
+      [defRows[0].id, student, impersonatedReviewer]
+    )).rejects.toThrow(/reviewed_by\/reviewed_at cannot be set at insert/)
+  })
+
+  it('the authorized submitted -> reviewed transition still derives reviewed_by/reviewed_at server-side, ignoring a caller-supplied reviewed_by on the same statement', async () => {
+    const student = await insertProfile('student')
+    const reviewer = await insertProfile('instructor')
+    const impersonated = await insertProfile('instructor')
+    const { rows: defRows } = await db.query(`insert into public.form_definitions (form_code, title, schema) values ('CHK-001', 'Test', '{}'::jsonb) returning id`)
+    const { rows: subRows } = await db.query(
+      `insert into public.form_submissions (form_definition_id, submitted_by) values ($1, $2) returning id`,
+      [defRows[0].id, student]
+    )
+    const id = subRows[0].id
+    await asUser(student)
+    await db.query(`update public.form_submissions set status = 'submitted', submitted_at = now() where id = $1`, [id])
+    await asUser(reviewer)
+    await db.query(`update public.form_submissions set status = 'reviewed', reviewed_by = $1 where id = $2`, [impersonated, id])
+    const { rows } = await db.query(`select reviewed_by, reviewed_at from public.form_submissions where id = $1`, [id])
+    expect(rows[0].reviewed_by).toBe(reviewer)
+    expect(rows[0].reviewed_at).not.toBeNull()
+  })
+})
+
 describe('Record Integrity: policy_approvals and audit_events are fully immutable', () => {
   it('a policy_approvals row cannot be updated', async () => {
     const owner = await insertProfile('admin')
@@ -965,6 +1014,50 @@ describe('Dispatch Integration: create_flight_dispatch() links a completed check
     expect(rows).toHaveLength(1)
     expect(rows[0].correlation_id).toBe(dispatchId)
     expect(rows[0].metadata.dispatch_release_id).toBe(release)
+  })
+})
+
+// AO-OPS-003-R2 defect v192: dispatch_releases_guard_immutability() previously
+// only fired `before update or delete`, never INSERT, and the table's sole
+// INSERT policy only checked is_staff()/released_by = auth.uid() -- leaving
+// status/flight_dispatch_id/voided_at/voided_by/void_reason completely
+// unconstrained at insert time. A caller could insert a row already marked
+// voided (with fabricated void metadata) or already linked to an arbitrary
+// flight_dispatches row, bypassing void_dispatch_release()/
+// create_flight_dispatch() entirely.
+describe('AO-OPS-003-R2: dispatch_releases status/link/void metadata cannot be set at INSERT, only via void_dispatch_release()/create_flight_dispatch()', () => {
+  it('an ordinary insert (no lifecycle fields referenced) still defaults to completed with no link/void metadata', async () => {
+    const admin = await insertProfile('admin')
+    const { rows } = await db.query(
+      `insert into public.dispatch_releases (released_by, checklist) values ($1, '{"ok": true}'::jsonb) returning status, flight_dispatch_id, voided_at, voided_by, void_reason`,
+      [admin]
+    )
+    expect(rows[0].status).toBe('completed')
+    expect(rows[0].flight_dispatch_id).toBeNull()
+    expect(rows[0].voided_at).toBeNull()
+    expect(rows[0].voided_by).toBeNull()
+    expect(rows[0].void_reason).toBeNull()
+  })
+
+  it('rejects a direct INSERT that fabricates status=voided with void metadata already set, bypassing void_dispatch_release()', async () => {
+    const admin = await insertProfile('admin')
+    await expect(db.query(
+      `insert into public.dispatch_releases (released_by, checklist, status, voided_at, voided_by, void_reason)
+       values ($1, '{"ok": true}'::jsonb, 'voided', now(), $1, 'fabricated')`,
+      [admin]
+    )).rejects.toThrow(/can only be inserted as a fresh completed checklist/)
+  })
+
+  it('rejects a direct INSERT that pre-links flight_dispatch_id to an arbitrary existing flight dispatch, bypassing create_flight_dispatch()', async () => {
+    const admin = await insertProfile('admin')
+    const student = await insertProfile('student')
+    const aircraft = await insertAircraft()
+    await asUser(admin)
+    const dispatchId = await dispatch({ aircraftId: aircraft, studentId: student })
+    await expect(db.query(
+      `insert into public.dispatch_releases (released_by, checklist, flight_dispatch_id) values ($1, '{"ok": true}'::jsonb, $2)`,
+      [admin, dispatchId]
+    )).rejects.toThrow(/can only be inserted as a fresh completed checklist/)
   })
 })
 
@@ -1295,7 +1388,7 @@ describe('AR-07: genuine RLS enforcement via real anon/authenticated Postgres ro
     expect(rows).toHaveLength(1)
   })
 
-  it('dispatch_releases: RLS itself blocks a staff member from INSERTing a row attributed to someone else -- with check released_by = auth.uid(), and this trigger never runs on INSERT', async () => {
+  it('dispatch_releases: RLS itself blocks a staff member from INSERTing a row attributed to someone else -- with check released_by = auth.uid(); the guard trigger now also runs on INSERT, but it only constrains status/link/void metadata, not released_by, so this attribution check is RLS-only', async () => {
     const admin = await insertProfile('admin')
     const otherStaff = await insertProfile('instructor')
     const lessonId = await insertLesson()
