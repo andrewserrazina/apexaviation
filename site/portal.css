@@ -557,16 +557,14 @@
 }
 .portal-plan-item:focus-visible,
 .portal-my-training__panel:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* AA-UX-004: added by ux-quick-wins.js (flag on) to controls whose inline style sets outline:none */
+.portal-focus-ring:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px; }
 .portal-plan-upgrade {
   margin-top: 14px; padding: 14px 16px; border: 1px dashed var(--border); border-radius: 10px;
 }
 .portal-plan-upgrade__eyebrow { margin: 0 0 4px; }
 .portal-plan-upgrade__title { color: var(--white); font-size: 15px; font-weight: 700; margin: 0 0 4px; }
 .portal-plan-upgrade__detail { color: var(--gray); font-size: 13px; margin: 0 0 10px; }
-.portal-plan-upgrade__link {
-  background: none; border: none; padding: 0; margin-left: 8px; color: var(--gold-light);
-  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline;
-}
 
 /* ─── Weak areas ─────────────────────────────────────────────────── */
 .portal-weakarea-item {

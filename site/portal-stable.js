@@ -558,7 +558,10 @@
   // AA-UX-004 F17 (flag on): nav semantics follow the same unlock state.
   // Kept out of applyUnlockState() itself so that function is unchanged.
   function applyNavA11y() {
-    if (UX_QW) UXQW.enhanceNav(document, !!(member && member.checkridePrepUnlocked));
+    if (!UX_QW) return;
+    UXQW.applyGlossary(document);
+    UXQW.labelControls(document);
+    UXQW.enhanceNav(document, !!(member && member.checkridePrepUnlocked));
   }
   function applyUnlockState() {
     var unlocked = !!(member && member.checkridePrepUnlocked);
@@ -9519,7 +9522,11 @@
       }
     } else {
       var allScenariosDone = SCENARIOS.length > 0 && SCENARIOS.every(function (s) { return studied[s.id]; });
-      tasks.push({ label: 'All ACS areas complete', done: true, go: function () { showSection('dpe-library'); } });
+      // Flag on with answer evidence: say what Home's Weak Areas says
+      // (every assessed area is strong), not "complete", which is a
+      // coverage claim the evidence doesn't make.
+      var allStrongLabel = focus && focus.basis === 'evidence' ? 'Strong evidence in every assessed ACS area' : 'All ACS areas complete';
+      tasks.push({ label: allStrongLabel, done: true, go: function () { showSection('dpe-library'); } });
       tasks.push({ label: allScenariosDone ? 'Scenario Training complete' : 'Complete Scenario Training', done: allScenariosDone, go: function () { showSection('scenarios'); } });
     }
 
@@ -9621,7 +9628,6 @@
     });
     var upgrade = free.upgrade;
     upgrade.go = function () { openUnlockModal(); };
-    if (upgrade.secondary) upgrade.secondary.go = function () { window.location.href = 'apex-advantage-private-instruction.html'; };
     return {
       unlocked: false, checkrideDays: checkrideDays, readinessPct: 0, primaryFocus: null,
       nextClass: next, classImminent: classImminent, tasks: planTasks, upgrade: upgrade,
@@ -9884,8 +9890,15 @@
       UXQW.makeRowsOperable(document, '#trainingPlanCheckride, #trainingPlanReadiness, #trainingPlanFocus');
       renderPlanUpgradeCard(planEl, plan.upgrade);
       var focusLabel = focusEl.querySelector('.portal-my-training__label');
-      if (focusLabel && plan.focusBasis && plan.primaryFocus) {
-        focusLabel.textContent = 'Primary Focus · ' + UXQW.weakAreaBasisNote(plan.focusBasis);
+      // Reset on every render: the plan first renders before the readiness
+      // snapshot arrives (coverage basis) and re-renders once it does.
+      if (focusLabel) {
+        focusLabel.textContent = plan.focusBasis && plan.primaryFocus
+          ? 'Primary Focus · ' + UXQW.weakAreaBasisNote(plan.focusBasis)
+          : 'Primary Focus';
+      }
+      if (plan.unlocked && !plan.primaryFocus && plan.focusBasis === 'evidence') {
+        focusEl.querySelector('h3').textContent = 'Strong in every assessed area';
       }
     }
 
@@ -9909,11 +9922,8 @@
       '<p class="portal-header__eyebrow portal-plan-upgrade__eyebrow">' + escapeHtmlSafe(upgrade.eyebrow) + '</p>' +
       '<h3 id="trainingPlanUpgradeHeading" class="portal-plan-upgrade__title">' + escapeHtmlSafe(upgrade.label) + '</h3>' +
       '<p class="portal-plan-upgrade__detail">' + escapeHtmlSafe(upgrade.detail) + '</p>' +
-      '<button type="button" class="btn btn--ghost" data-plan-upgrade>See what\'s included</button>' +
-      (upgrade.secondary ? ' <button type="button" class="portal-plan-upgrade__link" data-plan-upgrade-secondary>' + escapeHtmlSafe(upgrade.secondary.label) + '</button>' : '');
+      '<button type="button" class="btn btn--ghost" data-plan-upgrade>See what\'s included</button>';
     card.querySelector('[data-plan-upgrade]').addEventListener('click', upgrade.go);
-    var secondary = card.querySelector('[data-plan-upgrade-secondary]');
-    if (secondary) secondary.addEventListener('click', upgrade.secondary.go);
   }
 
   /* ══════════════════════════════════════════════════════════════

@@ -106,26 +106,54 @@ function runEveryTask(p) {
   return p.calls
 }
 
+const PREVIEW = 'claude-aa-ux-004-quick-wins.apexadvantage.pages.dev'
+const flagAt = (search, storage, host = PREVIEW) => UXQW.resolveFlag(search, storage, undefined, host)
+
 describe('ux_quick_wins_v1 flag', () => {
   it('ships off', () => {
     expect(UXQW.SHIPPED_DEFAULT).toBe(false)
-    expect(UXQW.resolveFlag('', memoryStorage())).toBe(false)
-    expect(UXQW.resolveFlag('', null)).toBe(false)
+    expect(flagAt('', memoryStorage())).toBe(false)
+    expect(flagAt('', null)).toBe(false)
   })
 
   it('turns on only for an explicit per-tab preview, and =0 clears it', () => {
     const storage = memoryStorage()
-    expect(UXQW.resolveFlag('?ux_quick_wins_v1=1', storage)).toBe(true)
-    expect(UXQW.resolveFlag('', storage)).toBe(true) // same tab, next page
-    expect(UXQW.resolveFlag('?ux_quick_wins_v1=0', storage)).toBe(false)
-    expect(UXQW.resolveFlag('', storage)).toBe(false)
-    for (const v of ['true', 'on', 'yes', '']) expect(UXQW.resolveFlag(`?ux_quick_wins_v1=${v}`, memoryStorage())).toBe(false)
+    expect(flagAt('?ux_quick_wins_v1=1', storage)).toBe(true)
+    expect(flagAt('', storage)).toBe(true) // same tab, next page
+    expect(flagAt('?ux_quick_wins_v1=0', storage)).toBe(false)
+    expect(flagAt('', storage)).toBe(false)
+    for (const v of ['true', 'on', 'yes', '']) expect(flagAt(`?ux_quick_wins_v1=${v}`, memoryStorage())).toBe(false)
   })
 
   it('survives blocked storage', () => {
     const blocked = { getItem() { throw new Error('blocked') }, setItem() { throw new Error('blocked') }, removeItem() { throw new Error('blocked') } }
-    expect(UXQW.resolveFlag('?ux_quick_wins_v1=1', blocked)).toBe(true)
-    expect(UXQW.resolveFlag('', blocked)).toBe(false)
+    expect(flagAt('?ux_quick_wins_v1=1', blocked)).toBe(true)
+    expect(flagAt('', blocked)).toBe(false)
+  })
+
+  // Owner decision 1 (PR #412): the URL override is a QA convenience on
+  // preview hosts only; a query parameter never switches production.
+  it('honours the override only on preview and local hosts', () => {
+    for (const host of [PREVIEW, '4cf64c89.apexadvantage.pages.dev', 'localhost', '127.0.0.1', 'portal.localhost']) {
+      expect(flagAt('?ux_quick_wins_v1=1', memoryStorage(), host)).toBe(true)
+    }
+    for (const host of ['apexaviationtx.com', 'www.apexaviationtx.com', 'apexadvantage.pages.dev', 'evil-apexadvantage.pages.dev.example.com', 'xapexadvantage.pages.dev', '', undefined]) {
+      const storage = memoryStorage()
+      expect(UXQW.resolveFlag('?ux_quick_wins_v1=1', storage, undefined, host)).toBe(false)
+      expect(storage.getItem(UXQW.STORAGE_KEY)).toBeNull() // nothing remembered either
+    }
+  })
+
+  it('ignores a preview choice stored in the tab once on a production host', () => {
+    const storage = memoryStorage()
+    storage.setItem(UXQW.STORAGE_KEY, '1')
+    expect(flagAt('', storage, 'apexaviationtx.com')).toBe(false)
+    expect(flagAt('', storage, PREVIEW)).toBe(true)
+  })
+
+  it('production activation stays the SHIPPED_DEFAULT switch, independent of the URL', () => {
+    expect(UXQW.resolveFlag('', null, true, 'apexaviationtx.com')).toBe(true)
+    expect(UXQW.resolveFlag('?ux_quick_wins_v1=0', memoryStorage(), true, 'apexaviationtx.com')).toBe(true)
   })
 
   it('portal-stable.js reads the flag once and fails closed when the module is missing', () => {
@@ -182,6 +210,7 @@ describe('Training Plan, flag on: free member (F5)', () => {
       expect(runEveryTask(p)).not.toContain('PAYWALL')
       expect(p.result.tasks.every((t) => !/unlock|upgrade|checkride prep system/i.test(t.label))).toBe(true)
       expect(p.result.upgrade.eyebrow).toBe('Optional upgrade')
+      expect(p.result.upgrade.label).toBe('Unlock Checkride Prep')
       p.result.upgrade.go()
       expect(p.calls).toContain('PAYWALL')
     }
@@ -203,11 +232,22 @@ describe('Training Plan, flag on: free member (F5)', () => {
     expect(passed.result.tasks.find((t) => t.type === 'free_lab').done).toBe(true)
   })
 
-  it('early-stage members keep Private Instruction, inside the optional card only', () => {
-    const p = plan({ flag: true, unlocked: false, trainingStage: 'just_starting' })
-    expect(p.result.tasks.map((t) => t.label).join()).not.toMatch(/Private Instruction/)
-    expect(p.result.upgrade.secondary.label).toMatch(/Private Instruction/)
-    expect(plan({ flag: true, unlocked: false }).result.upgrade.secondary).toBeNull()
+  // Owner decisions 2 and 3 (PR #412).
+  it('upgrade card says it is optional, lists only what the entitlement unlocks, and holds nothing else', () => {
+    for (const trainingStage of ['just_starting', 'pre_solo', 'checkride_soon']) {
+      const p = plan({ flag: true, unlocked: false, trainingStage })
+      const u = p.result.upgrade
+      expect(u.detail).toMatch(/^You don't need it to finish today's plan: everything above is free\./)
+      expect(u.detail).toContain('DPE Question Bank, Scenarios, AI Oral Practice and Readiness')
+      expect(u.detail).not.toMatch(/Study Packs|Private Instruction|lifetime|\$/)
+      expect(Object.keys(u).sort()).toEqual(['detail', 'eyebrow', 'go', 'label'])
+      expect(JSON.stringify(p.result.tasks.map((t) => t.label))).not.toMatch(/Private Instruction/)
+    }
+  })
+
+  it('the card renderer has no secondary link, and Private Instruction stays its own nav item', () => {
+    expect(extractFunction('renderPlanUpgradeCard')).not.toMatch(/secondary|private-instruction/)
+    expect(portalHtml).toMatch(/<button class="portal-nav__item" data-section="private-instruction">/)
   })
 
   it('does not change a paid member’s access: unlocked members never get the free plan', () => {
@@ -240,6 +280,9 @@ describe('Training Plan, flag on: one weak area (F3)', () => {
     const p = plan({ flag: true, unlocked: true, snapshot: ALL_STRONG })
     expect(p.result.primaryFocus).toBeNull()
     expect(p.result.whyText).toBe('Strong evidence in every assessed ACS area. Keep it fresh with review.')
+    expect(p.result.focusBasis).toBe('evidence')
+    expect(p.result.tasks[1].label).toBe('Strong evidence in every assessed ACS area')
+    expect(plan({ flag: false, unlocked: true, snapshot: null }).result.tasks.map((t) => t.label)).not.toContain('Strong evidence in every assessed ACS area')
   })
 })
 
@@ -285,6 +328,16 @@ describe('navigation accessibility (F17)', () => {
     expect(UXQW.focusSectionHeading(doc, 'no-such-section')).toBeNull()
   })
 
+  it('names the unlabelled checkride date field and restores its focus ring (flag on only)', () => {
+    const doc = portalDom()
+    const input = doc.getElementById('checkrideDateInput')
+    expect(input.getAttribute('aria-label')).toBeNull() // flag off: as today
+    UXQW.labelControls(doc)
+    UXQW.labelControls(doc)
+    expect(input.getAttribute('aria-label')).toBe('Expected checkride date')
+    expect(input.classList.contains('portal-focus-ring')).toBe(true)
+  })
+
   it('makes clickable plan rows keyboard-operable', () => {
     const doc = new JSDOM('<div id="p"><div data-plan-idx="0">A</div></div>').window.document
     const row = doc.querySelector('[data-plan-idx]')
@@ -297,6 +350,43 @@ describe('navigation accessibility (F17)', () => {
     row.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     row.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown', { key: ' ', bubbles: true }))
     expect(click).toHaveBeenCalledTimes(2) // one listener, not two
+  })
+})
+
+describe('approved names (F7, owner decision 4)', () => {
+  const dom = () => new JSDOM(portalHtml.replace(/<script[\s\S]*?<\/script>/g, '')).window.document
+  const navText = (doc, id) => doc.querySelector(`.portal-nav__item[data-section="${id}"]`).textContent.replace(/\s+/g, ' ').trim()
+
+  it('flag off: existing labels unchanged', () => {
+    const doc = dom()
+    expect(navText(doc, 'ai-dpe-practice')).toBe('AI Oral Exam Practice')
+    expect(navText(doc, 'scenarios')).toBe('Scenario Center')
+    expect(navText(doc, 'progress')).toBe('Readiness & Analytics')
+  })
+
+  it('flag on: applies the five approved names to labels only, keeping ids, icons and badges', () => {
+    const doc = dom()
+    const before = [...doc.querySelectorAll('.portal-nav__item')].map((el) => [el.getAttribute('data-section'), el.querySelectorAll('svg,span').length])
+    UXQW.applyGlossary(doc)
+    UXQW.applyGlossary(doc) // idempotent
+    UXQW.enhanceNav(doc, false)
+    expect(navText(doc, 'dpe-library')).toBe('DPE Question Bank (locked: part of Checkride Prep)')
+    expect(navText(doc, 'ai-dpe-practice')).toBe('AI Oral Practice (locked: part of Checkride Prep)')
+    expect(navText(doc, 'scenarios')).toBe('Scenarios (locked: part of Checkride Prep)')
+    expect(navText(doc, 'progress')).toBe('Readiness (locked: part of Checkride Prep)')
+    expect(navText(doc, 'study-packs')).toBe('Study Packs')
+    expect(doc.querySelector('#section-dpe-library .portal-header__eyebrow').textContent.trim()).toBe('DPE Question Bank')
+    expect(doc.querySelector('#section-ai-dpe-practice h1').textContent.trim()).toBe('AI Oral Practice')
+    expect(doc.querySelector('#section-scenarios .portal-header__eyebrow').textContent.trim()).toBe('Scenarios')
+    expect(doc.querySelector('#section-progress .portal-header__eyebrow').textContent.trim()).toBe('Readiness')
+    const after = [...doc.querySelectorAll('.portal-nav__item')].map((el) => [el.getAttribute('data-section'), el.querySelectorAll('svg,span:not([data-locked-note])').length])
+    expect(after).toEqual(before)
+  })
+
+  it('touches no route ids, hashes, ?dest= values or event names', () => {
+    expect(UXQW.GLOSSARY.map((g) => g[0])).toEqual(['dpe-library', 'ai-dpe-practice', 'scenarios', 'progress', 'study-packs'])
+    const src = read('site/ux-quick-wins.js')
+    expect(src).not.toMatch(/setAttribute\('data-section'|location\.hash\s*=|['"]\??dest=|logEvent\(|apexTrack/)
   })
 })
 

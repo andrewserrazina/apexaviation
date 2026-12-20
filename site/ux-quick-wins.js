@@ -7,11 +7,16 @@
    decision (docs/ux/AA-UX-004_QUICK_WINS.md).
 
    Owner QA preview, one browser tab only: open any portal or Systems Lab
-   page with ?ux_quick_wins_v1=1. The choice is kept in sessionStorage for
-   that tab, so navigating between the portal and the lab keeps it;
-   ?ux_quick_wins_v1=0 or closing the tab clears it. The preview changes
-   presentation only: entitlements, prices, checkout and readiness scoring
-   are never read or written here.
+   page with ?ux_quick_wins_v1=1 on a preview host (a Cloudflare Pages
+   preview deployment *.apexadvantage.pages.dev, or localhost). The choice
+   is kept in sessionStorage for that tab, so navigating between the
+   portal and the lab keeps it; ?ux_quick_wins_v1=0 or closing the tab
+   clears it. On every other host, production included, the parameter and
+   any stored choice are ignored (owner decision 1, PR #412): only
+   SHIPPED_DEFAULT decides there. The host check is not authorization and
+   grants nothing; the preview changes presentation only, and
+   entitlements, prices, checkout and readiness scoring are never read or
+   written here.
 
    Everything else here is pure (no network, no globals beyond the DOM it
    is handed) so it can be unit-tested in jsdom. */
@@ -27,9 +32,23 @@
   var SHIPPED_DEFAULT = false;
   var STORAGE_KEY = 'apx_' + FLAG;
 
+  // Hosts where the ?ux_quick_wins_v1 override is honoured: local
+  // development and Cloudflare Pages preview deployments (branch aliases
+  // and per-commit URLs). The production alias apexadvantage.pages.dev
+  // itself and the public domain are deliberately not on the list.
+  var PREVIEW_HOST_SUFFIX = '.apexadvantage.pages.dev';
+  function isPreviewHost(hostname) {
+    var h = String(hostname || '').toLowerCase();
+    if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1') return true;
+    if (h.length > 10 && h.slice(-10) === '.localhost') return true;
+    return h.length > PREVIEW_HOST_SUFFIX.length && h.slice(-PREVIEW_HOST_SUFFIX.length) === PREVIEW_HOST_SUFFIX;
+  }
+
   // search: a location.search string. storage: sessionStorage-like or null.
-  function resolveFlag(search, storage, shippedDefault) {
+  // hostname: location.hostname; the override only applies on preview hosts.
+  function resolveFlag(search, storage, shippedDefault, hostname) {
     var base = typeof shippedDefault === 'boolean' ? shippedDefault : SHIPPED_DEFAULT;
+    if (!isPreviewHost(hostname)) return base;
     var param = null;
     try { param = new URLSearchParams(search || '').get(FLAG); } catch (e) { param = null; }
     try {
@@ -47,7 +66,8 @@
     if (cached !== null) return cached;
     var storage = null;
     try { storage = window.sessionStorage; } catch (e) { storage = null; }
-    cached = resolveFlag(typeof location !== 'undefined' ? location.search : '', storage);
+    var loc = typeof location !== 'undefined' ? location : { search: '', hostname: '' };
+    cached = resolveFlag(loc.search, storage, SHIPPED_DEFAULT, loc.hostname);
     return cached;
   }
 
@@ -71,18 +91,23 @@
         done: false
       });
     }
-    if (i.lab) tasks.push({ id: 'lab', label: 'Explore the ' + i.lab.title + ' Systems Lab', done: !!i.lab.done, href: i.lab.href });
+    if (i.lab) tasks.push({ id: 'lab', label: 'Explore the Systems Lab: ' + i.lab.title, done: !!i.lab.done, href: i.lab.href });
     tasks.push({ id: 'free-resources', label: 'Browse the free study resources', done: false });
     return {
       tasks: tasks,
       whyText: i.earlyStage
         ? "You're early in training. Everything in this plan is free with your account."
         : 'Everything in this plan is free with your account.',
+      // Owner decisions 2 and 3 (PR #412): one optional software upgrade,
+      // named for what it unlocks, and nothing else in the card. The detail
+      // lists only sections the checkride_prep_unlocked entitlement opens
+      // (GATED_SECTIONS in portal-stable.js); Study Packs and Private
+      // Instruction are sold separately and stay in their own nav items.
       upgrade: {
         eyebrow: 'Optional upgrade',
-        label: 'Unlock the Checkride Prep System',
-        detail: 'Full DPE Question Bank, Scenarios, AI Oral Practice and Readiness tracking.',
-        secondary: i.earlyStage ? { id: 'private-instruction', label: 'Or explore 1-on-1 Private Instruction' } : null
+        label: 'Unlock Checkride Prep',
+        detail: "You don't need it to finish today's plan: everything above is free. " +
+          'Checkride Prep adds the DPE Question Bank, Scenarios, AI Oral Practice and Readiness tracking.'
       }
     };
   }
@@ -125,6 +150,45 @@
     return basis === 'evidence' ? 'Based on your answers' : 'Based on questions marked studied';
   }
 
+  /* ── F7: approved user-facing names (owner decision 4, PR #412) ────
+     Labels only. Section ids, hash URLs, ?dest= values, native routes, DB
+     enums and analytics event names keep their current values. Applied
+     to the sidebar and to each section's product-name heading, and only
+     while the flag is on. Each entry: [section id, element selector inside
+     #section-<id> or null for the nav item only, approved name]. */
+  var GLOSSARY = [
+    ['dpe-library', '.portal-header__eyebrow', 'DPE Question Bank'],
+    ['ai-dpe-practice', 'h1', 'AI Oral Practice'],
+    ['scenarios', '.portal-header__eyebrow', 'Scenarios'],
+    ['progress', '.portal-header__eyebrow', 'Readiness'],
+    ['study-packs', null, 'Study Packs']
+  ];
+
+  // Replaces an element's own label text, keeping icons, badges and
+  // screen-reader notes (child elements) as they are.
+  function setOwnText(el, text) {
+    var done = false;
+    Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3 || !n.nodeValue.trim()) return;
+      if (done) { n.nodeValue = ''; return; }
+      var lead = n.nodeValue.match(/^\s*/)[0];
+      var trail = n.nodeValue.match(/\s*$/)[0];
+      n.nodeValue = lead + text + trail;
+      done = true;
+    });
+    if (!done) el.appendChild(el.ownerDocument.createTextNode(text));
+  }
+
+  function applyGlossary(doc) {
+    GLOSSARY.forEach(function (g) {
+      var navItem = doc.querySelector('.portal-nav__item[data-section="' + g[0] + '"]');
+      if (navItem) setOwnText(navItem, g[2]);
+      if (!g[1]) return;
+      var target = doc.querySelector('#section-' + g[0] + ' ' + g[1]);
+      if (target) setOwnText(target, g[2]);
+    });
+  }
+
   /* ── F17: navigation semantics ────────────────────────────────────
      Decorative icons hidden from screen readers, the nav named, the
      current section marked, and locked items announced as locked. Safe to
@@ -150,6 +214,21 @@
       }
     });
     markCurrent(doc);
+  }
+
+  /* Form controls the QA axe scan found without an accessible name, or
+     with an inline outline:none that hides keyboard focus. Names only:
+     nothing visible changes until the control has keyboard focus. */
+  var UNLABELLED_CONTROLS = [['checkrideDateInput', 'Expected checkride date']];
+  function labelControls(doc) {
+    UNLABELLED_CONTROLS.forEach(function (c) {
+      var el = doc.getElementById(c[0]);
+      if (!el) return;
+      var labelled = el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby') ||
+        (el.id && doc.querySelector('label[for="' + el.id + '"]'));
+      if (!labelled) el.setAttribute('aria-label', c[1]);
+      el.classList.add('portal-focus-ring');
+    });
   }
 
   function markCurrent(doc) {
@@ -208,6 +287,7 @@
     SHIPPED_DEFAULT: SHIPPED_DEFAULT,
     STORAGE_KEY: STORAGE_KEY,
     LEARN_HREF: LEARN_HREF,
+    isPreviewHost: isPreviewHost,
     resolveFlag: resolveFlag,
     isEnabled: isEnabled,
     freeTrainingPlan: freeTrainingPlan,
@@ -215,8 +295,11 @@
     weakAreaTaskLabel: weakAreaTaskLabel,
     weakAreaWhyText: weakAreaWhyText,
     weakAreaBasisNote: weakAreaBasisNote,
+    GLOSSARY: GLOSSARY,
+    applyGlossary: applyGlossary,
     enhanceNav: enhanceNav,
     markCurrent: markCurrent,
+    labelControls: labelControls,
     focusSectionHeading: focusSectionHeading,
     makeRowsOperable: makeRowsOperable,
     resolveLearnSection: resolveLearnSection,
