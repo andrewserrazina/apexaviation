@@ -155,3 +155,26 @@ describe('site/analytics-events.js EVENT_ALLOWLIST (cross-file consistency)', ()
     }
   })
 })
+
+describe('registration event semantic boundaries', () => {
+  it('does not classify guest booking checkout creation as registration_completed', () => {
+    const mock = readFileSync(path.join(REPO_ROOT, 'site/apex-advantage-mock-oral.html'), 'utf8')
+    const privateInstruction = readFileSync(path.join(REPO_ROOT, 'site/apex-advantage-private-instruction.html'), 'utf8')
+    expect(mock).not.toContain("apexTrack('registration_completed'")
+    expect(privateInstruction).not.toContain("apexTrack('registration_completed'")
+    expect(mock).toContain("apexTrack('checkout_started'")
+    expect(privateInstruction).toContain("apexTrack('checkout_started'")
+  })
+
+  it('keeps readiness-specific completion alongside generic registration only for signup', () => {
+    const readiness = readFileSync(path.join(REPO_ROOT, 'site/readiness-assessment.html'), 'utf8')
+    expect(readiness).toContain("apexTrack('readiness_signup_completed', { mode: 'signup' })")
+    expect(readiness).toContain("apexTrack('readiness_signup_completed', { mode: 'login' })")
+    expect(readiness).toContain("apexTrack('registration_completed', { product: 'checkride_prep', source: 'readiness_assessment' })")
+    const signupIdx = readiness.indexOf("apexTrack('readiness_signup_completed', { mode: 'signup' })")
+    const registrationIdx = readiness.indexOf("apexTrack('registration_completed', { product: 'checkride_prep', source: 'readiness_assessment' })")
+    expect(registrationIdx).toBeGreaterThan(signupIdx)
+    const loginIdx = readiness.indexOf("apexTrack('readiness_signup_completed', { mode: 'login' })")
+    expect(readiness.slice(loginIdx, signupIdx)).not.toContain("apexTrack('registration_completed'")
+  })
+})

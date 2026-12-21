@@ -973,14 +973,9 @@
         saveLead(res.data.id);
         if (window.apexTrack) {
           apexTrack('readiness_signup_completed', { mode: 'signup' });
-          // Funnel-coherence fix: readiness_signup_completed (mode:
-          // 'signup') IS a real new Apex account -- create-free-account
-          // just succeeded -- but this page never told the Executive
-          // funnel's registration_completed about it, which is why that
-          // funnel undercounted real signups relative to this one for
-          // the same date range. Only fired for mode:'signup' (a new
-          // account); mode:'login' is an existing member re-authenticating,
-          // not a registration.
+          // Preserve the generic registration contract for a real new
+          // account while keeping the readiness-specific event separate.
+          // Login remains readiness-only because it is not registration.
           apexTrack('registration_completed', { product: 'checkride_prep', source: 'readiness_assessment' });
         }
         renderSignupPending();
