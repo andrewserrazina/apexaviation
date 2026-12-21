@@ -166,10 +166,15 @@ describe('registration event semantic boundaries', () => {
     expect(privateInstruction).toContain("apexTrack('checkout_started'")
   })
 
-  it('keeps readiness signup completion separate from the generic registration funnel', () => {
+  it('keeps readiness-specific completion alongside generic registration only for signup', () => {
     const readiness = readFileSync(path.join(REPO_ROOT, 'site/readiness-assessment.html'), 'utf8')
     expect(readiness).toContain("apexTrack('readiness_signup_completed', { mode: 'signup' })")
     expect(readiness).toContain("apexTrack('readiness_signup_completed', { mode: 'login' })")
-    expect((readiness.match(/apexTrack\('registration_completed'/g) || [])).toHaveLength(0)
+    expect(readiness).toContain("apexTrack('registration_completed', { product: 'checkride_prep', source: 'readiness_assessment' })")
+    const signupIdx = readiness.indexOf("apexTrack('readiness_signup_completed', { mode: 'signup' })")
+    const registrationIdx = readiness.indexOf("apexTrack('registration_completed', { product: 'checkride_prep', source: 'readiness_assessment' })")
+    expect(registrationIdx).toBeGreaterThan(signupIdx)
+    const loginIdx = readiness.indexOf("apexTrack('readiness_signup_completed', { mode: 'login' })")
+    expect(readiness.slice(loginIdx, signupIdx)).not.toContain("apexTrack('registration_completed'")
   })
 })

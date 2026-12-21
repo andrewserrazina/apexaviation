@@ -973,10 +973,10 @@
         saveLead(res.data.id);
         if (window.apexTrack) {
           apexTrack('readiness_signup_completed', { mode: 'signup' });
-          // readiness_signup_completed is the readiness-specific account
-          // completion signal. Keep it distinct from registration_completed
-          // so the generic registration funnel is not inflated by the
-          // assessment gate's separate signup journey.
+          // Preserve the generic registration contract for a real new
+          // account while keeping the readiness-specific event separate.
+          // Login remains readiness-only because it is not registration.
+          apexTrack('registration_completed', { product: 'checkride_prep', source: 'readiness_assessment' });
         }
         renderSignupPending();
       });
