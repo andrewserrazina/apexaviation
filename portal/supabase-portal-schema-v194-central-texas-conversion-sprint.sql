@@ -1,5 +1,8 @@
 -- APEX-MKT Central Texas Conversion Sprint
+-- Migration identifier: v194
 -- Prepared for review only. Do not apply without owner approval.
+-- v190-v193 are reserved by AO-OPS-003 (PR #414); this marketing
+-- migration intentionally uses the next available nonconflicting version.
 -- Adds lead attribution compatibility and exactly-once local conversion identity.
 
 begin;
@@ -35,9 +38,13 @@ create unique index if not exists analytics_events_flight_training_lead_created_
 
 commit;
 
--- Rollback (review only):
+-- Rollback (review only; run only after dependency review):
+-- begin;
 -- drop index if exists public.analytics_events_flight_training_lead_created_unique;
 -- drop index if exists public.leads_normalized_email_unique;
 -- drop index if exists public.leads_conversion_touch_source_idx;
 -- drop index if exists public.leads_first_touch_source_idx;
--- alter table public.leads drop column if exists conversion_touch_attribution, drop column if exists first_touch_attribution;
+-- alter table public.leads
+--   drop column if exists conversion_touch_attribution,
+--   drop column if exists first_touch_attribution;
+-- commit;

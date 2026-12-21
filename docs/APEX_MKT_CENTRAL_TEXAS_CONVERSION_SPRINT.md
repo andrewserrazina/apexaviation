@@ -1,36 +1,83 @@
-# APEX-MKT Central Texas Conversion Sprint
+# APEX-MKT Central Texas Conversion Sprint — Release-Readiness Report
 
-## Scope
-- Added the branded Central Texas flight-training waitlist page for planned March 2027 launch planning, with Taylor Municipal Airport (T74) preferred but explicitly unconfirmed.
-- Kept the national Apex Advantage funnel and existing checkout/registration routes intact.
-- Routed local training CTAs to the Central Texas waitlist and added mobile full-width CTA treatment.
-- Reduced the Central Texas form to name, email, and preferred area.
-- Kept CRM persistence authoritative: the success state and conversion measurement follow a confirmed `capture-waitlist-lead` response. Existing email deduplication remains, with a normalized-email uniqueness migration guard for concurrent submissions.
-- Added first-touch and conversion-touch attribution JSON fields without PII and deterministic persisted-lead event identity.
-- Preserved the verified `/marketing-funnel` local reporting section and `get_flight_training_funnel_stats` path.
-- Removed unconfirmed aircraft rental pricing from the local pages; retained the qualified planned `$75/hour for instruction` language.
+## Scope and public-content review
+
+- Added the Central Texas flight-training waitlist page for **planned March 2027** launch planning.
+- States **Taylor Municipal Airport (T74) is preferred but unconfirmed** and keeps airport approval, aircraft arrangements, insurance, final rates, and operating readiness explicitly pending.
+- Uses Central Texas positioning, a **priority launch notification**, and a **complimentary introductory training consultation**.
+- Clearly states **no deposit, booking, or financial commitment** is required.
+- Removes unconfirmed aircraft-rental pricing from the local launch content. The only local rate shown is the qualified **planned `$75/hour for instruction`** figure, identified as a planning estimate and subject to confirmation with the operating plan.
+- Keeps the national Apex Advantage funnel and existing checkout/registration routes intact.
+
+## Migration numbering decision
+
+PR #414 / AO-OPS-003 reserves the existing `v190`–`v193` identifiers. Production read-only migration history currently ends at:
+
+- `20261221013803` — v190
+- `20261221014421` — v191
+- `20261221014803` — v192
+
+The AO-OPS-003 v193 identifier remains reserved by PR #414 even though its production application is separately gated. The marketing migration therefore uses the next nonconflicting identifier:
+
+- **`portal/supabase-portal-schema-v194-central-texas-conversion-sprint.sql`**
+
+The migration remains prepared only and was not executed.
+
+## Duplicate-email preflight (production, read-only)
+
+Executed an aggregate-only query against the production Supabase project. It grouped `public.leads` by `lower(trim(email))` and returned no email values.
+
+- `conflict_groups`: **0**
+- `excess_rows`: **0**
+- non-PII identifiers/hashes returned: **none**
+- records modified: **none**
+
+## Production schema compatibility evidence (read-only)
+
+Production catalog checks confirmed the v194 prerequisites:
+
+- `public.leads.email`: `text`
+- `public.leads.first_touch_attribution` / `conversion_touch_attribution`: absent, so the `if not exists` additions are nonconflicting
+- `public.analytics_events.properties`: `jsonb`
+- `leads_normalized_email_unique`: absent
+- `analytics_events_flight_training_lead_created_unique`: absent
+
+The duplicate preflight passed, so the proposed normalized-email unique index has no observed conflicting groups. No migration, index, column, or record was created or changed in production.
+
+## Tracked execution and recovery procedure
+
+### Before execution
+
+1. Confirm the target project and owner approval.
+2. Re-run the aggregate duplicate-email preflight and stop if `conflict_groups > 0` or `excess_rows > 0`.
+3. Capture a schema/row-count baseline for `public.leads` and `public.analytics_events` without exporting PII.
+4. Confirm the remote migration history still has AO-OPS-003 `v190`–`v193` reserved and that no other migration has claimed `v194`.
+5. Review the SQL and rollback statements; do not use a dashboard-generated or renamed copy.
+
+### Controlled execution (not performed here)
+
+Run the exact tracked SQL file once, in the production SQL editor or approved migration runner, inside its existing transaction:
+
+`portal/supabase-portal-schema-v194-central-texas-conversion-sprint.sql`
+
+After a successful commit, verify only schema metadata and aggregate row counts: both attribution columns exist, both source indexes exist, `leads_normalized_email_unique` exists, `analytics_events_flight_training_lead_created_unique` exists, and lead/event row counts are unchanged.
+
+### Recovery
+
+- If execution fails before commit, confirm transaction rollback and verify none of the four indexes or two attribution columns were left behind.
+- If a committed change must be reverted, stop new local waitlist traffic, review dependencies, then run the commented rollback block in the v194 file in a controlled transaction.
+- Verify the same schema metadata and aggregate counts afterward. Do not delete or rewrite lead/event records as part of rollback.
+- Restore the application commit only through the normal Git revert path; do not merge, deploy, or alter production data as part of this PR.
 
 ## Verification
-- Targeted and relevant tests: `11` files, `872` tests passed.
-- Full portal suite: `83` files, `2,099` tests passed.
-- Browser desktop check: page loaded at 764px viewport; exactly three visible form fields; CTA row rendered.
-- Browser 390px check: exactly three visible form fields, 51px submit button, and no horizontal overflow.
-- Browser mocked success check: CRM response returned `lead-test-1`; success state displayed; `flight_training_lead_created` emitted after persistence with `client_event_id`; analytics properties contained no email/name.
-- Failure behavior is covered by the existing waitlist submission tests; browser live backend calls were not made.
 
-## Artifacts
-- `docs/screenshots/central-texas-mobile-390.png` — captured 390px mobile layout.
-- Desktop layout was inspected in the browser; a durable desktop screenshot was not available after the browser harness session timed out during recapture.
+- Existing PR test report: targeted/relevant suite `11` files / `872` tests passed; full portal suite `83` files / `2,099` tests passed.
+- Browser checks recorded in the original PR report: desktop page loaded with three visible fields; 390px mobile check had three fields, a 51px submit button, and no horizontal overflow.
+- Mocked success verification recorded CRM persistence before `flight_training_lead_created`; analytics properties contained no email/name.
+- Public-content inspection confirms the launch claims and pricing qualification listed above.
 
-## Migration status
-- `portal/supabase-portal-schema-v190-central-texas-conversion-sprint.sql` is prepared for review only and was not applied.
-- It adds attribution columns, analytics event identity uniqueness, and normalized lead-email uniqueness. Before applying, an owner must preflight existing duplicate email values; no production database was changed.
+## Scope limits and release gate
 
-## Scope limitations
-- Taylor location, aircraft, insurance, final rates, and March 2027 launch remain planning items and are not represented as confirmed operations.
-- No production deployment, external publication, notification, merge, or financial action was performed.
-- The migration has not been applied, so production schema changes remain pending owner approval.
+No production migration, deployment, merge, external publication, communication, spending, or financial action was performed. The draft PR remains subject to current GitHub CI and owner approval for the prepared migration and planned launch claims.
 
-## Rollback notes
-- Revert the sprint commit to restore the local CTA/page/script/function changes.
-- If the prepared migration is later applied, use its documented rollback statements only after confirming dependent data and indexes.
+Rollback of the code-only change is the pushed commit identified in the PR description. If v194 is later applied, use the tracked recovery procedure above and the migration's rollback block only after dependency review.
