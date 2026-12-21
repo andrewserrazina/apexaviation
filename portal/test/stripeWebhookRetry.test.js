@@ -26,7 +26,7 @@ import path from 'node:path'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const WEBHOOK_PATH = path.join(REPO_ROOT, 'portal/supabase/functions/stripe-webhook/index.ts')
-const webhookSource = readFileSync(WEBHOOK_PATH, 'utf8')
+const webhookSource = readFileSync(WEBHOOK_PATH, 'utf8').replace(/\r\n/g, '\n')
 
 function findMatchingBrace(source, openIdx) {
   let depth = 0

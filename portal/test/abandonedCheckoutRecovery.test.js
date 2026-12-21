@@ -19,9 +19,9 @@ const LIFECYCLE_PATH = path.join(REPO_ROOT, 'portal/supabase/functions/send-life
 const STRIPE_WEBHOOK_PATH = path.join(REPO_ROOT, 'portal/supabase/functions/stripe-webhook/index.ts')
 const PORTAL_STABLE_PATH = path.join(REPO_ROOT, 'site/portal-stable.js')
 
-const lifecycleSource = readFileSync(LIFECYCLE_PATH, 'utf8')
-const stripeWebhookSource = readFileSync(STRIPE_WEBHOOK_PATH, 'utf8')
-const portalStableSource = readFileSync(PORTAL_STABLE_PATH, 'utf8')
+const lifecycleSource = readFileSync(LIFECYCLE_PATH, 'utf8').replace(/\r\n/g, '\n')
+const stripeWebhookSource = readFileSync(STRIPE_WEBHOOK_PATH, 'utf8').replace(/\r\n/g, '\n')
+const portalStableSource = readFileSync(PORTAL_STABLE_PATH, 'utf8').replace(/\r\n/g, '\n')
 
 function findMatchingBrace(source, openIdx) {
   let depth = 0

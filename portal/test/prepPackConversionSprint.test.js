@@ -26,11 +26,11 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const readinessAssessmentSource = readFileSync(path.join(REPO_ROOT, 'site/readiness-assessment.html'), 'utf8')
-const lifecycleSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/send-lifecycle-emails/index.ts'), 'utf8')
-const v162Source = readFileSync(path.join(REPO_ROOT, 'portal/supabase-portal-schema-v162-abandoned-checkout-backlog-reconciliation.sql'), 'utf8')
-const v163Source = readFileSync(path.join(REPO_ROOT, 'portal/supabase-portal-schema-v163-readiness-funnel-recovery-assisted.sql'), 'utf8')
-const marketingFunnelSource = readFileSync(path.join(REPO_ROOT, 'portal/src/pages/MarketingFunnel.jsx'), 'utf8')
+const readinessAssessmentSource = readFileSync(path.join(REPO_ROOT, 'site/readiness-assessment.html'), 'utf8').replace(/\r\n/g, '\n')
+const lifecycleSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/send-lifecycle-emails/index.ts'), 'utf8').replace(/\r\n/g, '\n')
+const v162Source = readFileSync(path.join(REPO_ROOT, 'portal/supabase-portal-schema-v162-abandoned-checkout-backlog-reconciliation.sql'), 'utf8').replace(/\r\n/g, '\n')
+const v163Source = readFileSync(path.join(REPO_ROOT, 'portal/supabase-portal-schema-v163-readiness-funnel-recovery-assisted.sql'), 'utf8').replace(/\r\n/g, '\n')
+const marketingFunnelSource = readFileSync(path.join(REPO_ROOT, 'portal/src/pages/MarketingFunnel.jsx'), 'utf8').replace(/\r\n/g, '\n')
 
 function findMatchingBrace(source, openIdx) {
   let depth = 0

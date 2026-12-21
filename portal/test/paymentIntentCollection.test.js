@@ -11,9 +11,9 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const piSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/create-payment-intent/index.ts'), 'utf8')
-const webhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/pay01-stripe-webhook/index.ts'), 'utf8')
-const legacyWebhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/stripe-webhook/index.ts'), 'utf8')
+const piSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/create-payment-intent/index.ts'), 'utf8').replace(/\r\n/g, '\n')
+const webhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/pay01-stripe-webhook/index.ts'), 'utf8').replace(/\r\n/g, '\n')
+const legacyWebhookSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/stripe-webhook/index.ts'), 'utf8').replace(/\r\n/g, '\n')
 
 describe('create-payment-intent: custom Apex-owned invoicing, never Stripe Invoicing', () => {
   it('never calls the Stripe Invoicing API', () => {
