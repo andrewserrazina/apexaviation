@@ -27,9 +27,9 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 const CORE_PATH = path.join(REPO_ROOT, 'portal/supabase/functions/_shared/dpeChatCore.ts')
 const DPE_CHAT_PATH = path.join(REPO_ROOT, 'portal/supabase/functions/dpe-chat/index.ts')
 const MOBILE_DPE_PATH = path.join(REPO_ROOT, 'portal/supabase/functions/mobile-dpe/index.ts')
-const coreSource = readFileSync(CORE_PATH, 'utf8')
-const dpeChatSource = readFileSync(DPE_CHAT_PATH, 'utf8')
-const mobileDpeSource = readFileSync(MOBILE_DPE_PATH, 'utf8')
+const coreSource = readFileSync(CORE_PATH, 'utf8').replace(/\r\n/g, '\n')
+const dpeChatSource = readFileSync(DPE_CHAT_PATH, 'utf8').replace(/\r\n/g, '\n')
+const mobileDpeSource = readFileSync(MOBILE_DPE_PATH, 'utf8').replace(/\r\n/g, '\n')
 
 function findMatchingBrace(src, openIdx) {
   let depth = 0

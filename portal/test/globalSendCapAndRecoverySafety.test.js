@@ -16,7 +16,7 @@ import path from 'node:path'
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const LIFECYCLE_PATH = path.join(REPO_ROOT, 'portal/supabase/functions/send-lifecycle-emails/index.ts')
 const DRY_RUN_SQL_PATH = path.join(REPO_ROOT, 'portal/supabase/functions/send-lifecycle-emails/dry_run_preview.sql')
-const lifecycleSource = readFileSync(LIFECYCLE_PATH, 'utf8')
+const lifecycleSource = readFileSync(LIFECYCLE_PATH, 'utf8').replace(/\r\n/g, '\n')
 
 function findMatchingBrace(source, openIdx) {
   let depth = 0

@@ -15,8 +15,8 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const checkoutSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/create-checkout-session/index.ts'), 'utf8')
-const lifecycleSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/send-lifecycle-emails/index.ts'), 'utf8')
+const checkoutSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/create-checkout-session/index.ts'), 'utf8').replace(/\r\n/g, '\n')
+const lifecycleSource = readFileSync(path.join(REPO_ROOT, 'portal/supabase/functions/send-lifecycle-emails/index.ts'), 'utf8').replace(/\r\n/g, '\n')
 
 describe('create-checkout-session/index.ts: server-side checkout-failure observability', () => {
   it('creates the Supabase client before the try block, so the catch block below can still use it', () => {
