@@ -135,9 +135,26 @@ if (cfiForm) {
 // fields (added for the Hutto/Taylor landing page's more detailed
 // waitlist ask); capture-waitlist-lead appends whichever of those are
 // present to the lead's notes, same pattern as zip/services already did.
+function leadAttributionSnapshot() {
+  const first = window.apexGetFirstTouchUtm ? window.apexGetFirstTouchUtm() : {};
+  const firstLanding = window.apexGetFirstTouchLanding ? window.apexGetFirstTouchLanding() : {};
+  const firstReferrer = window.apexGetFirstTouchReferrer ? window.apexGetFirstTouchReferrer() : null;
+  const firstClickIds = window.apexGetFirstTouchClickIds ? window.apexGetFirstTouchClickIds() : null;
+  const current = window.apexGetUtm ? window.apexGetUtm() : {};
+  const currentReferrer = window.apexGetReferrer ? window.apexGetReferrer() : null;
+  const currentClickIds = window.apexGetClickIds ? window.apexGetClickIds() : null;
+  return {
+    first_touch_attribution: { ...first, landing_page: firstLanding.landing_page || null, at: firstLanding.at || null, referrer: firstReferrer, click_ids: firstClickIds },
+    conversion_touch_attribution: { ...current, landing_page: window.location.href, at: new Date().toISOString(), referrer: currentReferrer, click_ids: currentClickIds },
+  };
+}
+
 function captureWaitlistLead(form, attempt = 1) {
   const MAX_ATTEMPTS = 3;
   const data = new FormData(form);
+  const attribution = typeof leadAttributionSnapshot === 'function'
+    ? leadAttributionSnapshot()
+    : { first_touch_attribution: {}, conversion_touch_attribution: {} };
   return fetch('https://wqzfhcjsfzwrimvsudxy.supabase.co/functions/v1/capture-waitlist-lead', {
     method: 'POST',
     headers: {
@@ -148,7 +165,9 @@ function captureWaitlistLead(form, attempt = 1) {
     body: JSON.stringify({
       firstName: data.get('firstName') || '',
       lastName: data.get('lastName') || '',
+      fullName: data.get('fullName') || '',
       email: data.get('email') || '',
+      preferredArea: data.get('preferredArea') || '',
       zip: data.get('zip') || '',
       services: data.getAll('services'),
       source: data.get('sourceLabel') || 'Website Waitlist (homepage)',
@@ -157,6 +176,8 @@ function captureWaitlistLead(form, attempt = 1) {
       ratesWork: data.get('ratesWork') || '',
       lessonWindow1: data.get('lessonWindow1') || '',
       lessonWindow2: data.get('lessonWindow2') || '',
+      first_touch_attribution: attribution.first_touch_attribution,
+      conversion_touch_attribution: attribution.conversion_touch_attribution,
     }),
   }).then(async (response) => {
     if (!response.ok) throw new Error('capture-waitlist-lead returned ' + response.status);
@@ -184,7 +205,7 @@ function captureWaitlistLead(form, attempt = 1) {
     try { body = await response.json(); } catch { /* leave body null -- unparseable */ }
     const bodyConfirmsOk = !!(body && typeof body === 'object' && body.ok === true);
     const duplicate = bodyConfirmsOk ? (body.duplicate === true) : null;
-    return { ok: true, duplicate };
+    return { ok: true, duplicate, ...(bodyConfirmsOk && body.lead_id ? { lead_id: body.lead_id } : {}) };
   }).catch((err) => {
     if (attempt < MAX_ATTEMPTS) {
       const delayMs = attempt * 600;
@@ -243,7 +264,12 @@ function submitWaitlistForm(form, successEl, landingPage) {
       // neither a repeat/duplicate submission nor an unconfirmed
       // (malformed-response) outcome can ever inflate a unique lead
       // conversion count (FT01 Conversion Integrity Remediation).
-      if (window.apexTrack) window.apexTrack('flight_training_lead_created', { landing_page: landingPage, duplicate: result.duplicate });
+      const eventProps = {
+        landing_page: landingPage,
+        duplicate: result.duplicate,
+        ...(result.lead_id ? { client_event_id: `flight-training-lead:${result.lead_id}` } : {}),
+      };
+      if (window.apexTrack) window.apexTrack('flight_training_lead_created', eventProps);
       if (result.duplicate === false) {
         apexTrackLead(form.id || 'form');
         if (typeof window.gtag === 'function') {
@@ -302,7 +328,12 @@ function submitExitPopupForm(form, successEl, dismissFn) {
       // See submitWaitlistForm()'s identical comment: duplicate is
       // true/false/null, and only a strict `false` may fire an
       // advertising conversion.
-      if (window.apexTrack) window.apexTrack('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: result.duplicate });
+      const eventProps = {
+        landing_page: 'exit_popup',
+        duplicate: result.duplicate,
+        ...(result.lead_id ? { client_event_id: `flight-training-lead:${result.lead_id}` } : {}),
+      };
+      if (window.apexTrack) window.apexTrack('flight_training_lead_created', eventProps);
       if (result.duplicate === false) {
         apexTrackLead('exitPopupForm');
         if (typeof window.gtag === 'function') {
