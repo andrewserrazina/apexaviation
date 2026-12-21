@@ -846,7 +846,6 @@
         // This guest-only purpose rejects existing profiles (409) and requires
         // admin.createUser to succeed before Stripe can return a session.
         if (window.apexTrack) {
-          apexTrack('registration_completed', { product: 'mock_oral_v2', checkout_step: 'instant_access' });
           apexTrack('mock_oral_checkout_started', { product: product.id, price: product.price_cents / 100, certificate_type: 'private_pilot', checkout_step: 'guest_booking' });
         }
         if (window.apexTrack) apexTrack('checkout_started', { product: 'mock_oral_v2', checkout_step: 'redirect_to_stripe', price: product.price_cents / 100 });
