@@ -1,0 +1,590 @@
+[
+  {
+    "id": "CAS-R-01",
+    "acs": [
+      "CA.I.A.K1",
+      "CA.I.A.K2",
+      "CA.I.A.K3",
+      "CA.I.A.K4"
+    ],
+    "title": "Commercial privileges, limitations and currency",
+    "rows": [
+      {
+        "item": "Privilege",
+        "detail": "PIC carrying persons or property for compensation or hire, and be paid, when qualified and the operation complies with its own rules.",
+        "source": "14 CFR 61.133"
+      },
+      {
+        "item": "No instrument rating",
+        "detail": "No passengers for hire in airplanes on cross-country flights over 50 NM, or at night.",
+        "source": "14 CFR 61.133"
+      },
+      {
+        "item": "Medical",
+        "detail": "At least second class. For commercial privileges it lasts through the end of the 12th month after the examination month, at any age.",
+        "source": "14 CFR 61.23"
+      },
+      {
+        "item": "Flight review",
+        "detail": "Required within the preceding 24 calendar months unless an exception in 61.56 applies.",
+        "source": "14 CFR 61.56"
+      },
+      {
+        "item": "Passenger currency",
+        "detail": "3 takeoffs and landings in 90 days, same category and class (type if required); tailwheel to a full stop.",
+        "source": "14 CFR 61.57"
+      },
+      {
+        "item": "Night passenger currency",
+        "detail": "3 takeoffs and 3 full-stop landings in 90 days, between 1 hour after sunset and 1 hour before sunrise.",
+        "source": "14 CFR 61.57"
+      },
+      {
+        "item": "Carry",
+        "detail": "Pilot certificate and acceptable photo ID, in possession or readily accessible; medical as applicable.",
+        "source": "14 CFR 61.3"
+      },
+      {
+        "item": "Commercial operator",
+        "detail": "Carries persons or property by air for compensation or hire (not as an air carrier); where doubtful, the test is whether flying is incidental to other business or a major enterprise for profit.",
+        "source": "14 CFR 1.1"
+      },
+      {
+        "item": "Local sightseeing for hire",
+        "detail": "Nonstop flights within 25 SM of the departure airport fall under 91.147, including an FAA Letter of Authorization and drug and alcohol testing.",
+        "source": "14 CFR 91.147"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 61.23"
+      },
+      {
+        "ref": "14 CFR 61.56"
+      },
+      {
+        "ref": "14 CFR 61.57"
+      },
+      {
+        "ref": "14 CFR 61.3"
+      },
+      {
+        "ref": "14 CFR 1.1"
+      },
+      {
+        "ref": "14 CFR 91.147"
+      }
+    ]
+  },
+  {
+    "id": "CAS-R-02",
+    "acs": [
+      "CA.I.B.K1a",
+      "CA.I.B.K1b",
+      "CA.I.B.K3a",
+      "CA.I.B.K3d",
+      "CA.I.B.R1"
+    ],
+    "title": "Airworthiness, inspections and inoperative equipment",
+    "rows": [
+      {
+        "item": "Airworthiness",
+        "detail": "No operation unless airworthy; PIC determines safe condition and discontinues when unairworthy conditions occur.",
+        "source": "14 CFR 91.7"
+      },
+      {
+        "item": "Documents aboard",
+        "detail": "Airworthiness certificate and registration as required, plus operating limitations (AFM/POH, markings, placards).",
+        "source": "14 CFR 91.203"
+      },
+      {
+        "item": "Annual",
+        "detail": "Within the preceding 12 calendar months.",
+        "source": "14 CFR 91.409"
+      },
+      {
+        "item": "100-hour",
+        "detail": "Required for carrying a non-crew person for hire, or flight instruction for hire in an aircraft the instructor provides. May exceed by up to 10 hours only en route to the inspection.",
+        "source": "14 CFR 91.409"
+      },
+      {
+        "item": "Transponder",
+        "detail": "Tested and inspected within the preceding 24 calendar months to be used.",
+        "source": "14 CFR 91.413"
+      },
+      {
+        "item": "Altimeter and static",
+        "detail": "24 calendar months for IFR in controlled airspace.",
+        "source": "14 CFR 91.411"
+      },
+      {
+        "item": "ELT",
+        "detail": "Inspected within 12 calendar months; battery replaced or recharged after 1 cumulative hour of use or 50 percent of useful life.",
+        "source": "14 CFR 91.207"
+      },
+      {
+        "item": "Inoperative item, no MEL",
+        "detail": "Not required by type day-VFR set, equipment list or KOEL, 91.205 or other rule, or AD; removed or deactivated and placarded; determined not a hazard.",
+        "source": "14 CFR 91.213"
+      },
+      {
+        "item": "Night VFR additions",
+        "detail": "Position and anticollision lights, electrical energy source, spare fuses; electric landing light if operated for hire.",
+        "source": "14 CFR 91.205"
+      },
+      {
+        "item": "Overwater for hire",
+        "detail": "Beyond power-off gliding distance from shore: flotation gear for each occupant and a pyrotechnic signaling device.",
+        "source": "14 CFR 91.205"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.7"
+      },
+      {
+        "ref": "14 CFR 91.203"
+      },
+      {
+        "ref": "14 CFR 91.409"
+      },
+      {
+        "ref": "14 CFR 91.413"
+      },
+      {
+        "ref": "14 CFR 91.411"
+      },
+      {
+        "ref": "14 CFR 91.207"
+      },
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.205"
+      }
+    ]
+  },
+  {
+    "id": "CAS-R-03",
+    "acs": [
+      "CA.V.A.K1",
+      "CA.V.C.K1",
+      "CA.V.D.K1",
+      "CA.VII.A.K1"
+    ],
+    "title": "Performance maneuver and slow flight and stall standards",
+    "rows": [
+      {
+        "item": "Steep turns",
+        "detail": "360 each direction, about 50 degrees bank; altitude ±100 ft, airspeed ±10 kt, bank ±5, rollout heading ±10. Entry at recommended speed or not above VA.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Steep spiral",
+        "detail": "At least three turns, bank not over 60, airspeed ±10 kt, rollout ±10 degrees, finish no lower than 1,500 ft AGL.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Chandelle",
+        "detail": "About 30 degrees bank; 180 point ±10 just above stall; no lower than 1,500 ft AGL.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Lazy eight",
+        "detail": "About 30 degrees at steepest; at 180: altitude ±100 ft, airspeed ±10 kt, heading ±10; no lower than 1,500 ft AGL.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Eights on pylons",
+        "detail": "Bank not over 40; hold pylon with pivotal altitude, no slips or skids.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Slow flight",
+        "detail": "No stall warning; altitude ±50 ft, heading ±10, airspeed +5/-0 kt, bank ±5; no lower than 1,500 ft AGL (ASEL).",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Power-off stall",
+        "detail": "Heading ±10; turning bank not over 20, ±5; no lower than 1,500 ft AGL (ASEL).",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Power-on stall",
+        "detail": "At least 65 percent power; heading ±10; turning bank not over 20, ±10; no lower than 1,500 ft AGL (ASEL).",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Accelerated stall",
+        "detail": "45 degrees bank, impending stall, not above VA; no lower than 3,000 ft AGL.",
+        "source": "FAA-S-ACS-7B"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-R-04",
+    "acs": [
+      "CA.IV.B.K1",
+      "CA.IV.E.K2",
+      "CA.IV.F.K1",
+      "CA.IV.M.K4",
+      "CA.IV.N.K4"
+    ],
+    "title": "Takeoff, landing and go-around standards",
+    "rows": [
+      {
+        "item": "Normal climb",
+        "detail": "Recommended speed or VY ±5 kt to a safe maneuvering altitude.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Soft-field takeoff",
+        "detail": "Lift off at the lowest possible speed, stay in ground effect to VX or VY, then ±5 kt.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Short-field takeoff",
+        "detail": "VX or obstacle speed ±5 kt until clear or 50 ft, then VY ±5 kt.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Approach speed",
+        "detail": "Published, or not more than 1.3 VSO, ±5 kt with gust factor (normal, soft, short).",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Normal touchdown",
+        "detail": "Within 200 ft beyond or on the specified point, no side drift.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Short-field touchdown",
+        "detail": "Within 100 ft beyond or on the point, minimum float.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Power-off 180 touchdown",
+        "detail": "Within 200 ft beyond or on the point.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Soft-field touchdown",
+        "detail": "Minimum sink, no side drift, aligned; hold nosewheel off (tricycle gear).",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Go-around",
+        "detail": "Timely decision; takeoff power, then pitch for VX or VY ±5 kt; configure after positive rate or per manufacturer; VY ±5 kt.",
+        "source": "FAA-S-ACS-7B"
+      },
+      {
+        "item": "Gust additive",
+        "detail": "Handbook rule of thumb: add half the gust factor to approach speed; POH governs.",
+        "source": "FAA-H-8083-3C ch. 9"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-R-05",
+    "acs": [
+      "CA.V.A.K2c",
+      "CA.V.A.K2d",
+      "CA.V.A.K2e",
+      "CA.V.E.K3"
+    ],
+    "title": "Turning flight numbers",
+    "rows": [
+      {
+        "item": "Load factor, level turn",
+        "detail": "1 / cos(bank): 45 deg 1.41 G, 50 deg about 1.56 G, 60 deg 2 G.",
+        "source": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "item": "Stall speed",
+        "detail": "VS in the turn = level VS x square root of load factor (60 deg: about 1.41 x).",
+        "source": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "item": "Limit load, clean",
+        "detail": "Normal category +3.8 / -1.52; utility +4.4 / -1.76; lower figures can apply with flaps; see POH.",
+        "source": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "item": "VA and weight",
+        "detail": "Decreases as weight decreases, about with the square root of the weight ratio; not protection against combined or repeated full inputs.",
+        "source": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "item": "Radius of turn (ft)",
+        "detail": "V^2 / (11.26 x tan bank), V = true airspeed in knots. Double the speed, four times the radius.",
+        "source": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "item": "Rate of turn (deg/s)",
+        "detail": "1,091 x tan bank / V (knots true).",
+        "source": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "item": "Pivotal altitude (ft AGL)",
+        "detail": "GS^2 / 11.3 (knots) or GS^2 / 15 (mph). Add ground elevation for MSL.",
+        "source": "FAA-H-8083-3C ch. 7"
+      },
+      {
+        "item": "Steep turn rollout lead",
+        "detail": "About half the bank angle (rule of thumb).",
+        "source": "FAA-H-8083-3C ch. 10"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "CAS-R-06",
+    "acs": [
+      "CA.VII.B.K4",
+      "CA.VII.C.K4",
+      "CA.VII.D.K4",
+      "CA.VII.E.K3"
+    ],
+    "title": "Stall and spin recovery (POH/AFM takes precedence)",
+    "rows": [
+      {
+        "item": "Stall 1",
+        "detail": "Disconnect autopilot or wing leveler.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Stall 2",
+        "detail": "Reduce angle of attack until warning stops; trim if needed.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Stall 3",
+        "detail": "Roll wings level; rudder to cancel yaw.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Stall 4",
+        "detail": "Add power smoothly as needed.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Stall 5",
+        "detail": "Retract speedbrakes if fitted; return to desired path without a secondary stall.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Spin 1",
+        "detail": "Throttle idle.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Spin 2",
+        "detail": "Ailerons neutral.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Spin 3",
+        "detail": "Full opposite rudder, hold.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Spin 4",
+        "detail": "Brisk forward elevator; hold until rotation stops.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Spin 5",
+        "detail": "Neutralize rudder.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Spin 6",
+        "detail": "Ease out of the dive within load and speed limits.",
+        "source": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "item": "Intentional spins",
+        "detail": "Only in airplanes approved for them, within the approved loading.",
+        "source": "POH/AFM"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-R-07",
+    "acs": [
+      "CA.I.C.R1a",
+      "CA.I.D.K3c",
+      "CA.VIII.A.K1",
+      "CA.I.E.K1"
+    ],
+    "title": "VFR weather, fuel and oxygen minimums",
+    "rows": [
+      {
+        "item": "Fuel, day VFR airplane",
+        "detail": "To first intended landing plus 30 minutes at normal cruise.",
+        "source": "14 CFR 91.151"
+      },
+      {
+        "item": "Fuel, night VFR airplane",
+        "detail": "Plus 45 minutes.",
+        "source": "14 CFR 91.151"
+      },
+      {
+        "item": "Class C, D; Class E below 10,000 MSL",
+        "detail": "3 SM; 500 below, 1,000 above, 2,000 horizontal.",
+        "source": "14 CFR 91.155"
+      },
+      {
+        "item": "Class B",
+        "detail": "3 SM, clear of clouds.",
+        "source": "14 CFR 91.155"
+      },
+      {
+        "item": "Class E at or above 10,000 MSL",
+        "detail": "5 SM; 1,000 below, 1,000 above, 1 SM horizontal.",
+        "source": "14 CFR 91.155"
+      },
+      {
+        "item": "Class G, 1,200 AGL or below, day (airplane)",
+        "detail": "1 SM, clear of clouds. Night: 3 SM and 500/1,000/2,000, with a traffic-pattern exception.",
+        "source": "14 CFR 91.155"
+      },
+      {
+        "item": "Oxygen, crew",
+        "detail": "Above 12,500 up to 14,000 ft cabin pressure altitude for time over 30 minutes; above 14,000 ft at all times.",
+        "source": "14 CFR 91.211"
+      },
+      {
+        "item": "Oxygen, occupants",
+        "detail": "Above 15,000 ft each occupant is provided with oxygen.",
+        "source": "14 CFR 91.211"
+      },
+      {
+        "item": "Preflight information",
+        "detail": "All available information, including runway lengths and takeoff and landing distances.",
+        "source": "14 CFR 91.103"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.151"
+      },
+      {
+        "ref": "14 CFR 91.155"
+      },
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      }
+    ]
+  },
+  {
+    "id": "CAS-R-08",
+    "acs": [
+      "CA.IV.A.R2d",
+      "CA.IV.A.R2b",
+      "CA.IV.B.R3b",
+      "CA.IV.A.R7"
+    ],
+    "title": "Runway environment: wake, shear, LAHSO, incursions",
+    "rows": [
+      {
+        "item": "Wake strongest",
+        "detail": "Generating aircraft heavy, clean and slow.",
+        "source": "AIM 7-4-3"
+      },
+      {
+        "item": "Vortex behavior",
+        "detail": "Starts at rotation, ends at touchdown; sinks; near the ground moves outward; light quartering tailwind is worst.",
+        "source": "AIM 7-4-4"
+      },
+      {
+        "item": "Behind a larger arrival",
+        "detail": "Stay at or above its path; land beyond its touchdown point.",
+        "source": "AIM 7-4-6"
+      },
+      {
+        "item": "Behind a larger departure",
+        "detail": "Rotate before its rotation point and climb above its path until turning clear.",
+        "source": "AIM 7-4-6"
+      },
+      {
+        "item": "Microburst",
+        "detail": "Headwind, then downdraft, then tailwind; recognize early and escape.",
+        "source": "AIM 7-1-24"
+      },
+      {
+        "item": "LAHSO",
+        "detail": "PIC may decline; know available landing distance; read back \"hold short\"; rejected landing still permitted, then keep separation and notify ATC.",
+        "source": "AIM 4-3-11"
+      },
+      {
+        "item": "LAHSO weather",
+        "detail": "AIM: clearance should be received only with at least 1,000 ft ceiling and 3 SM.",
+        "source": "AIM 4-3-11"
+      },
+      {
+        "item": "Surface movement",
+        "detail": "Read back hold-short and runway assignments; stop and ask if unsure.",
+        "source": "AIM 4-3-18"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-4-3"
+      },
+      {
+        "ref": "AIM 7-4-4"
+      },
+      {
+        "ref": "AIM 7-4-6"
+      },
+      {
+        "ref": "AIM 7-1-24"
+      },
+      {
+        "ref": "AIM 4-3-11"
+      },
+      {
+        "ref": "AIM 4-3-18"
+      }
+    ]
+  }
+]

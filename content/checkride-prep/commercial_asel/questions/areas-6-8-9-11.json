@@ -1,0 +1,2022 @@
+[
+  {
+    "id": "CAS-Q-VI-A-001",
+    "acs": [
+      "CA.VI.A.K1",
+      "CA.VI.A.K7"
+    ],
+    "category": "navigation",
+    "difficulty": 1,
+    "question": "You are using pilotage and dead reckoning together. What does each one give you, and what do you do when they disagree?",
+    "model_answer": "Dead reckoning predicts where I should be from heading, airspeed, wind, and time. Pilotage confirms where I am from landmarks. At each checkpoint I compare actual time and position against the log. If I am early, late, or off to one side, I work out whether the wind or my heading is the cause, apply a heading correction, recompute groundspeed, and revise my estimates and fuel. If the two disagree badly, I hold heading, keep the clock running, and verify with a second feature before turning.",
+    "explanation": "Dead reckoning is a forecast and pilotage is the measurement that corrects it. Updating the plan early keeps small wind errors from becoming fuel or position problems. Waiting for the destination to notice leaves far less room to fix it.",
+    "common_mistakes": [
+      "Flying the planned heading without updating it from actual checkpoints",
+      "Turning toward a feature that only partly matches the chart"
+    ],
+    "dpe_evaluating": "Whether the applicant treats the flight log as a live tool and corrects the plan from actual results.",
+    "real_world": "Forecast winds are often wrong; the first two checkpoints tell you by how much.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Your groundspeed is 15 knots lower than planned at the second checkpoint. What changes, and when?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-A-002",
+    "acs": [
+      "CA.VI.A.K2"
+    ],
+    "category": "navigation",
+    "difficulty": 1,
+    "question": "Walk me through the magnetic compass errors you have to manage and when you trust the compass.",
+    "model_answer": "The compass has variation, the difference between true and magnetic north, and deviation from the aircraft's own magnetic fields, shown on the correction card. Magnetic dip causes turning errors: in the Northern Hemisphere it leads on turns through north and lags on turns through south. It causes acceleration errors on east and west headings: accelerate and it shows a turn toward north, decelerate and toward south. I read it in straight, level, unaccelerated flight, and use that to set the heading indicator.",
+    "explanation": "A pivoted magnet tries to align with a field that dips toward the pole, so banking or changing speed tilts the card and produces false indications. Knowing the direction of each error lets you anticipate it.",
+    "common_mistakes": [
+      "Reading the compass during a turn or speed change and taking the value literally",
+      "Applying variation and deviation in the wrong order or direction"
+    ],
+    "dpe_evaluating": "Understanding of when compass indications are reliable and how to turn to a heading with it.",
+    "real_world": "If the gyro or electronic heading fails, the compass is your heading reference.",
+    "requirement_level": "recommended",
+    "caveats": "Lead and lag rules of thumb depend on latitude. Timed turns are an alternative.",
+    "follow_ups": [
+      "Heading indicator failed, you need to turn from east to north by compass. How do you do it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-A-003",
+    "acs": [
+      "CA.VI.A.K3",
+      "CA.VI.A.K4a",
+      "CA.VI.A.K4c"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "How does topography influence the route and checkpoints you choose for a cross-country in a single-engine airplane?",
+    "model_answer": "I look at terrain height, water, forest, populated areas, and where I could land if the engine quit. I may bend the route to follow lower ground, stay near airports or open fields, or cross a ridge at a better place. For checkpoints I pick prominent, unambiguous features such as lakes, major highway junctions, rivers, and towns, spaced so I catch drift early, with a bracket feature on either side or beyond the destination. I avoid features that look like several others or vanish in haze, snow, or darkness.",
+    "explanation": "Route choice is both a navigation and an emergency-landing decision. Terrain also affects wind, turbulence, and radio reception. A route that looks efficient on paper can leave no landing option where it matters.",
+    "common_mistakes": [
+      "Drawing a straight line without considering forced-landing options",
+      "Choosing checkpoints that are hard to identify from the planned altitude"
+    ],
+    "dpe_evaluating": "Judgment in selecting a route and checkpoints that fit terrain, airplane, and conditions.",
+    "real_world": "A slightly longer route over usable terrain is often a cheap risk control.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Show me a leg on your route where you would move the course and why."
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-A-004",
+    "acs": [
+      "CA.VI.A.K4b"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "How did you choose your cruise altitude today?",
+    "model_answer": "I start with terrain and obstacle clearance and the minimum safe altitude rules, then cloud clearance, airspace, and glide distance to landing options. I compare winds aloft for groundspeed, engine performance for power and leaning, turbulence, radio and navigation reception, and whether oxygen would be needed. Above 3,000 feet AGL in VFR level cruise I use the hemispheric rule: magnetic course 0 through 179, odd thousands plus 500; 180 through 359, even thousands plus 500. The legal altitude is only a filter; I then pick the best of the remaining choices.",
+    "explanation": "The cruising altitude rule is regulatory and exists for traffic separation. The rest is risk and performance trade-off. A strong applicant can say which factor actually drove the choice on this particular flight.",
+    "common_mistakes": [
+      "Using true course or heading instead of magnetic course for the hemispheric rule",
+      "Choosing only for tailwind without considering glide or oxygen"
+    ],
+    "dpe_evaluating": "Whether altitude selection is reasoned from several factors, not just the rule.",
+    "real_world": "Altitude is one of the few variables that buys time when something fails.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "The best tailwind is at 13,500. What does that add to your planning?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.159"
+      },
+      {
+        "ref": "14 CFR 91.119"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-A-005",
+    "acs": [
+      "CA.VI.A.K5a",
+      "CA.VI.A.K5b"
+    ],
+    "category": "navigation",
+    "difficulty": 1,
+    "question": "Take me from a line on the chart to the heading you will actually fly.",
+    "model_answer": "I measure true course with the plotter and distance with the scale. Using forecast wind and true airspeed, I solve the wind triangle to get the wind correction angle and groundspeed, giving true heading. Then I apply magnetic variation for magnetic heading, and compass deviation from the aircraft card for compass heading. In flight I check the result against ground track and adjust the correction angle, because the forecast wind is only an estimate.",
+    "explanation": "Course is where you want to go over the ground; heading is where the nose points to get there through moving air. Each correction has its own reference, and mixing them produces a steady drift.",
+    "common_mistakes": [
+      "Mixing magnetic wind reports with true course",
+      "Adding the wind correction angle on the wrong side"
+    ],
+    "dpe_evaluating": "Correct understanding of course, heading, variation, deviation, and wind correction.",
+    "real_world": "Being able to sanity-check an app's heading catches a mistyped wind or wrong waypoint.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Winds aloft are referenced to true north and tower winds to magnetic. Why does it matter here?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-A-006",
+    "acs": [
+      "CA.VI.A.K5c",
+      "CA.VI.A.K5d",
+      "CA.VI.A.K6"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "How do true airspeed, density altitude, and power setting tie into your time and fuel estimates?",
+    "model_answer": "I choose a cruise power setting from the POH for the pressure altitude and temperature I expect. That table gives true airspeed and fuel flow. As density altitude increases, a given indicated airspeed corresponds to a higher true airspeed, and available power from a normally aspirated engine falls. Groundspeed from true airspeed and wind gives time en route; time multiplied by fuel flow, plus start, taxi, climb and reserve, gives fuel required. I lean as the POH directs, since the book figures assume it.",
+    "explanation": "Performance numbers come as a set: the true airspeed and fuel flow are only valid for that power, leaning, weight, and atmosphere. Using figures from mismatched conditions gives an estimate that looks precise but is wrong.",
+    "common_mistakes": [
+      "Planning book fuel flow but flying full rich",
+      "Using indicated airspeed as true airspeed"
+    ],
+    "dpe_evaluating": "Ability to derive planning numbers from aircraft data and explain what changes them.",
+    "real_world": "A range or endurance setting can be the difference between a comfortable reserve and a fuel stop.",
+    "requirement_level": "mixed",
+    "caveats": "Power settings, fuel flows, and leaning procedure are airplane-specific.",
+    "follow_ups": [
+      "What would you change if fuel became tight en route?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-A-007",
+    "acs": [
+      "CA.VI.A.R3",
+      "CA.VI.A.K7"
+    ],
+    "category": "navigation",
+    "difficulty": 3,
+    "question": "Halfway to destination the fuel is burning faster than planned and you have a stronger headwind. What do you do?",
+    "model_answer": "I confirm it with the clock, groundspeed, fuel flow, and gauges, and look for causes: leaning, power setting, a leak, a loose cap. Then I recompute time and fuel to destination and to closer airports. If landing at the destination would eat into the reserve I planned, I land short and refuel. I decide early while several airports are still in range, and tell ATC if the situation is becoming urgent. The 30-minute day and 45-minute night VFR figures are a requirement for beginning a flight, not my target.",
+    "explanation": "Fuel exhaustion risk grows quietly. Time and measured consumption are more trustworthy than gauges alone, and options shrink as fuel does. Deciding while alternatives remain is what turns a surprise into a routine stop.",
+    "common_mistakes": [
+      "Treating legal reserve as usable planning fuel",
+      "Reducing power and pressing on without recalculating"
+    ],
+    "dpe_evaluating": "Recognition of unplanned fuel use and a timely, conservative correction.",
+    "real_world": "A fuel stop costs minutes; running out costs the airplane.",
+    "requirement_level": "mixed",
+    "caveats": "91.151 governs beginning a VFR flight; personal or company minimums should be higher.",
+    "follow_ups": [
+      "How would a suspected fuel leak change your actions?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.151"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-A-008",
+    "acs": [
+      "CA.VI.A.R1",
+      "CA.VI.A.R2"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "Navigation work pulls your eyes inside. How do you keep from hitting something or losing the big picture?",
+    "model_answer": "Aviate first: hold attitude and heading with trim, then scan outside in sectors before looking down. I break head-down tasks into short pieces, do heavy work such as folding charts and setting frequencies early, and use flight following as another set of eyes without giving up see-and-avoid. Near airports, VORs, and visual waypoints I expect traffic. If I feel behind or unsure where I am, I stop adding tasks, hold a known heading, and re-establish position from time and landmarks.",
+    "explanation": "Attention is limited, so priorities and task timing are the defense against both collision and disorientation. A known heading held steadily is also a usable position reference while you recover the plan.",
+    "common_mistakes": [
+      "Long head-down periods programming a device",
+      "Assuming flight following ensures separation"
+    ],
+    "dpe_evaluating": "Task prioritization and collision avoidance while navigating.",
+    "real_world": "Single-pilot commercial flying adds passengers and schedule to the same attention budget.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "A passenger keeps asking questions as you approach busy airspace. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-8"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 8"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-B-001",
+    "acs": [
+      "CA.VI.B.K1"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "Before you navigate off that VOR, how do you know the signal and your receiver can be trusted?",
+    "model_answer": "I identify the station by Morse code or recorded voice identification, watch for flags, and cross-check the indication against GPS or landmarks. Warning signs include erratic or fluctuating needles, flag alarms, or a missing or garbled ident; I check NOTAMs and report anomalies. The formal operational check under 91.171, within 30 days, is an IFR requirement: VOT or ground checkpoint within 4 degrees, airborne within 6, or dual receivers within 4 of each other. For VFR it is a good practice to know when it was last checked. Orientation comes from the selected radial and TO or FROM flag, not from heading.",
+    "explanation": "A needle can look normal while tuned to the wrong station or a station under maintenance. Identification and cross-check protect you. The regulatory check applies to IFR, but the habit of verifying applies to every flight.",
+    "common_mistakes": [
+      "Skipping identification because the frequency is correct",
+      "Saying the 30-day VOR check is required for VFR flight"
+    ],
+    "dpe_evaluating": "Knowledge of ground-based navigation integrity, checks, and which parts are regulatory.",
+    "real_world": "Ground-based navigation is the common backup during GPS outages.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "How do you intercept the 270 radial inbound from your present position?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 1-1-3"
+      },
+      {
+        "ref": "AIM 1-1-4"
+      },
+      {
+        "ref": "AIM 1-1-13"
+      },
+      {
+        "ref": "14 CFR 91.171"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-B-002",
+    "acs": [
+      "CA.VI.B.K2",
+      "CA.VI.B.R3"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "What is RAIM, and what should a VFR pilot understand about the limits of the GPS in this airplane?",
+    "model_answer": "Receiver Autonomous Integrity Monitoring is the receiver checking that satellite signals are good enough. It needs at least five satellites, or four with barometric aiding, to detect a bad one, and more to exclude it. Many VFR panel and handheld units have no RAIM alerting, so a wrong position may give no warning. I check database currency, know the antenna and installation limits, and cross-check with pilotage, dead reckoning, or VOR. IFR use requires approved equipment, current data, and compliance with the flight manual supplement.",
+    "explanation": "GPS failures can be silent. The level of integrity monitoring depends on the certification of the particular installation. That is why an independent cross-check matters even when the display looks normal.",
+    "common_mistakes": [
+      "Assuming a moving map is always right",
+      "Believing a handheld is acceptable for IFR navigation"
+    ],
+    "dpe_evaluating": "Understanding of satellite navigation integrity, database use, and equipment limits.",
+    "real_world": "If the map disagrees with the window or the VOR, be suspicious of the map.",
+    "requirement_level": "mixed",
+    "caveats": "Database updates are not required by regulation for VFR navigation according to the AIM; installed equipment limitations come from the AFM supplement.",
+    "follow_ups": [
+      "Is a current database required for VFR? What do you do if it is out of date?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-B-003",
+    "acs": [
+      "CA.VI.B.K3"
+    ],
+    "category": "navigation",
+    "difficulty": 1,
+    "question": "What can ATC radar do for you on a VFR flight, and what can it not do?",
+    "model_answer": "With radio contact and radar identification, facilities can give traffic advisories, safety alerts, and vectors, usually on a workload-permitting basis. I ask for flight following, keep monitoring the frequency, and tell the controller before leaving. It does not relieve me of see-and-avoid, cloud clearance, terrain clearance, or airspace responsibility. Traffic may not be seen by radar, and a vector could point me toward weather or terrain, so I report conditions and say unable when I need to.",
+    "explanation": "VFR radar service is advisory. The controller has discretion to provide it and does not see everything the pilot sees. Knowing the service is optional keeps you from building a plan that depends on it.",
+    "common_mistakes": [
+      "Assuming all traffic will be called",
+      "Flying a vector into cloud without speaking up"
+    ],
+    "dpe_evaluating": "Knowledge of available radar services and pilot responsibility within them.",
+    "real_world": "Flight following also puts someone in position to start help quickly if you go missing.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "The controller terminates service near a ridge. What now?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-1-15"
+      },
+      {
+        "ref": "AIM 4-1-17"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-B-004",
+    "acs": [
+      "CA.VI.B.K4"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "Explain Mode A, C, and S and ADS-B, and where the equipment rules bite for you.",
+    "model_answer": "Mode A replies with the four-digit code; Mode C adds pressure altitude; Mode S allows selective interrogation and data. ADS-B Out broadcasts GPS-derived position and other data; ADS-B In, which is optional, displays received traffic and weather. A transponder with altitude reporting is required in Class A, B and C, within the 30-mile veil of listed airports, above B and C up to 10,000, and at or above 10,000 MSL except at and below 2,500 AGL. ADS-B Out has a similar list, plus Class E at and above 3,000 MSL over the Gulf within 12 miles. If equipped, I leave it on.",
+    "explanation": "These systems are how ATC and other aircraft see you. ADS-B In traffic does not show every aircraft. Equipment requirements follow the airspace, so route planning has to account for what actually works today.",
+    "common_mistakes": [
+      "Confusing ADS-B In with ADS-B Out requirements",
+      "Turning the transponder off outside required airspace"
+    ],
+    "dpe_evaluating": "Knowledge of surveillance equipment capability and requirements.",
+    "real_world": "A failed transponder can change your route; ATC deviation requests exist.",
+    "requirement_level": "regulatory",
+    "caveats": "Both rules have exceptions, notably for aircraft without engine-driven electrical systems.",
+    "follow_ups": [
+      "Your transponder fails before departure into Class C airspace. What are your options?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.215"
+      },
+      {
+        "ref": "14 CFR 91.225"
+      },
+      {
+        "ref": "AIM 4-1-20"
+      },
+      {
+        "ref": "AIM 4-5-7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-B-005",
+    "acs": [
+      "CA.VI.B.R1",
+      "CA.VI.B.R2"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "You are flying with a GPS navigator and autopilot. What keeps the automation from getting ahead of you?",
+    "model_answer": "I know which mode is active and armed, and I verify what it is doing after every change. I load and check the route on the ground, make small changes in flight, and if programming takes too long I use heading mode or ask for a delay. I keep monitoring position, altitude, fuel and traffic as though I were hand flying. If the airplane does something I did not expect, I disconnect, fly manually, stabilize, and then troubleshoot. I also know how to disable the autopilot every way the airplane offers.",
+    "explanation": "Automation reduces workload only when the pilot understands its modes. Confusion shifts attention from flying to the box. Reverting to a simpler level of automation early is usually faster than diagnosing it.",
+    "common_mistakes": [
+      "Troubleshooting the automation while the airplane deviates",
+      "Not knowing the disconnect and circuit breaker options"
+    ],
+    "dpe_evaluating": "Management of automation and recognition of mode confusion.",
+    "real_world": "Most surprises are a mode the pilot did not notice.",
+    "requirement_level": "recommended",
+    "caveats": "Modes, annunciations, and disconnect methods are specific to the installation; see the AFM supplement.",
+    "follow_ups": [
+      "The autopilot begins an unexpected climb. What are your first actions?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-B-006",
+    "acs": [
+      "CA.VI.B.R4",
+      "CA.VI.B.R3"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "Your GPS shows loss of integrity and then loses position entirely. Talk me through it.",
+    "model_answer": "I fly the airplane and note time and last known position. I continue on a known heading using dead reckoning and the chart, identify ground features, and tune and identify VORs for a cross-fix. I check whether there is a GPS NOTAM or interference, and check the antenna and power for a portable unit. I ask ATC for position or vectors if needed, remembering ADS-B may also be affected. Afterwards I report the anomaly, and write up installed equipment if it appears to be a fault.",
+    "explanation": "Keeping a running dead-reckoning picture means a lost signal is an inconvenience rather than a lost-position event. The skill being protected is position awareness that does not depend on any one source.",
+    "common_mistakes": [
+      "Head-down rebooting while heading wanders",
+      "Having no backup chart or navaid plan"
+    ],
+    "dpe_evaluating": "Recognition of signal loss and a prompt, prioritized reversion to other methods.",
+    "real_world": "Interference events can affect wide areas, including several of your backups at once.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would your actions differ if you were in marginal VFR near a restricted area?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "AIM 1-1-13"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-B-007",
+    "acs": [
+      "CA.VI.B.R5"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "You plan and navigate with a tablet. What risks come with that, and what is your backup?",
+    "model_answer": "Risks are battery drain, overheating, loss of GPS, outdated charts, a mount that blocks controls or view, and fixation on the screen. Before flight I update data, charge the device, confirm downloaded coverage, and secure it. I carry a second source, such as another device or paper charts, and write key frequencies and runway information down. In flight I treat it as an aid and keep looking outside. Under part 91, portable electronics restrictions apply to certificate holder operations and IFR flight, where the operator must determine no interference.",
+    "explanation": "An EFB can satisfy the need for information, but a single point of failure does not become safe because it is convenient. Preflight charging, updates and a backup are what make the device dependable in flight.",
+    "common_mistakes": [
+      "No plan for a shutdown from heat",
+      "Assuming the internet will be available in flight"
+    ],
+    "dpe_evaluating": "Sound use and limitations of an electronic flight bag.",
+    "real_world": "Commercial operators may impose specific EFB approval and backup rules.",
+    "requirement_level": "mixed",
+    "caveats": "Operator rules under other parts can be stricter.",
+    "follow_ups": [
+      "Your tablet shuts down on a hot afternoon on downwind. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 91.21"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-C-001",
+    "acs": [
+      "CA.VI.C.K1",
+      "CA.VI.C.R4"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "How do you pick a divert airport, not just the nearest one?",
+    "model_answer": "I consider weather and wind, runway length and surface against my performance, lighting at night, fuel, maintenance and medical services, airspace and NOTAMs, terrain on the way, and distance with my fuel. The problem sets the priority: for fire or rough engine, nearest suitable surface wins; for a scheduling or weather change I can take the one with fuel, services and passenger transport. I check the Chart Supplement or an equivalent current source and listen to the automated weather.",
+    "explanation": "Suitable depends on the failure, the airplane, and the pilot. Nearest and best are different questions, and urgency decides which applies. Current information matters because a familiar field may be closed or short of services today.",
+    "common_mistakes": [
+      "Picking the familiar airport far away",
+      "Ignoring runway length or NOTAMs in a hurry"
+    ],
+    "dpe_evaluating": "Ability to choose an appropriate alternate from several criteria.",
+    "real_world": "Thinking about alternates in preflight makes the in-flight choice fast.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "It is night and the nearer field has no lighting. Which do you choose and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-C-002",
+    "acs": [
+      "CA.VI.C.K2",
+      "CA.VI.C.R3"
+    ],
+    "category": "navigation",
+    "difficulty": 3,
+    "question": "When should you divert, and when may you depart from an ATC clearance or instruction?",
+    "model_answer": "I divert when continuing adds risk that landing elsewhere removes: deteriorating weather, fuel margin, abnormal engine indications, electrical failure, illness, or daylight running out. With a clearance or instruction, if I cannot comply without violating a rule or endangering the flight, I say unable and request an alternative, for example a vector that would put me in cloud as a VFR pilot. In an emergency I may deviate as needed under 91.3(b) and notify ATC as soon as possible. If ATC gives priority, they may ask for a report within 48 hours.",
+    "explanation": "Authority to deviate is real but tied to emergencies; early requests usually avoid needing it. A VFR vector never authorizes entering IMC. A professional pilot explains the need early, while the controller still has room to help.",
+    "common_mistakes": [
+      "Accepting an instruction that cannot be flown safely",
+      "Waiting to declare until options are gone"
+    ],
+    "dpe_evaluating": "Judgment on diversion and correct understanding of PIC authority.",
+    "real_world": "Saying unable early is ordinary, professional radio work.",
+    "requirement_level": "regulatory",
+    "caveats": "91.3(c) requires a written report only if the Administrator requests it; 91.123(d) covers priority handling.",
+    "follow_ups": [
+      "What report, if any, must you file after using 91.3(b)?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.123"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "14 CFR 91.155"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-C-003",
+    "acs": [
+      "CA.VI.C.R5",
+      "CA.VI.C.R2"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "You have decided to divert. Give me your sequence and the resources you use.",
+    "model_answer": "I fly the airplane, turn promptly toward the alternate using GPS direct or an estimated heading, and note the time. Then I refine: heading, distance, groundspeed, ETA and fuel, altitude against terrain and clouds. I get weather and runway information, and use ATC or Flight Service, the autopilot if it lowers workload, and passengers for simple tasks such as holding a chart or watching for traffic. I amend the flight plan and tell anyone waiting once the airplane is under control.",
+    "explanation": "Turning first saves fuel and time; precise calculation can follow. Using resources frees attention for flying. The order also protects against spending the whole diversion head-down. Delay usually narrows the choices.",
+    "common_mistakes": [
+      "Computing everything before turning",
+      "Forgetting to update the flight plan"
+    ],
+    "dpe_evaluating": "Prompt diversion with organized use of available help.",
+    "real_world": "Automation and ATC can cut your workload roughly to flying and monitoring.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Give me an estimate of fuel to that airport using a rule of thumb."
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-C-004",
+    "acs": [
+      "CA.VI.C.R1",
+      "CA.VI.C.R2"
+    ],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "A diversion often brings you into unfamiliar, busy airspace. How do you manage collision risk?",
+    "model_answer": "I get the airport frequencies and pattern information early, listen before transmitting, request advisories, turn lights on, and finish chart and frequency work before getting close. I check airspace I will cross so I do not penetrate it while head down. I announce position at nontowered fields, look for no-radio traffic, and enter the pattern predictably. If I am not ready, I stay clear and take an extra minute rather than arriving rushed.",
+    "explanation": "Diversions concentrate workload exactly where traffic is densest, so preparation before the pattern matters. An arrival planned a few minutes ahead is far less likely to produce an airspace or traffic error.",
+    "common_mistakes": [
+      "Arriving high, fast and unbriefed",
+      "Relying only on the traffic display"
+    ],
+    "dpe_evaluating": "Collision avoidance and task management during an unplanned arrival.",
+    "real_world": "Orbiting briefly in a clear area is often the cheapest way to catch up.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "The field is nontowered and you hear three aircraft. How do you join?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-8"
+      },
+      {
+        "ref": "AIM 4-1-15"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-D-001",
+    "acs": [
+      "CA.VI.D.K1",
+      "CA.VI.D.R2"
+    ],
+    "category": "navigation",
+    "difficulty": 1,
+    "question": "You realize you are not sure where you are. What methods determine your position?",
+    "model_answer": "I stay calm, hold heading, and note time and fuel. From the last known point, heading, groundspeed and elapsed time give a circle of probable position. I look for large features such as rivers, highways, railroads, lakes or a town name, and match several together. I plot bearings from two navaids or use GPS. I can climb for better reception and a wider view, within cloud and airspace limits, and call ATC or Flight Service for help.",
+    "explanation": "Working from a known point outward is faster than scanning the whole chart, and one feature alone often misleads. Matching several features at once also guards against seeing only what you expect.",
+    "common_mistakes": [
+      "Wandering with random turns",
+      "Forcing the ground to fit the expected chart"
+    ],
+    "dpe_evaluating": "Systematic position determination without loss of aircraft control.",
+    "real_world": "Being uncertain for five minutes is common; acting early keeps it minor.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which way do you move your eyes first, chart to ground or ground to chart, and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-D-002",
+    "acs": [
+      "CA.VI.D.K2",
+      "CA.VI.D.R4"
+    ],
+    "category": "navigation",
+    "difficulty": 3,
+    "question": "Still lost, fuel getting lower, visibility dropping. What help exists and when do you ask?",
+    "model_answer": "Now. Doubt about position, fuel or weather is already an urgency condition. The AIM sequence is climb if possible, communicate, and describe the problem. I call the facility I am with or use 121.5, say PAN-PAN, or MAYDAY if it is distress, and give identification, position or last known position and heading, fuel in minutes, persons on board, and my request. I squawk 7700 if I cannot establish contact. Radar facilities can identify and vector me; I tell them I need to stay VFR and report conditions.",
+    "explanation": "Help is most useful while there is still fuel, daylight and altitude. Waiting turns urgency into distress. Climbing can improve radio and radar coverage, provided it does not put a VFR pilot in cloud.",
+    "common_mistakes": [
+      "Delaying out of embarrassment",
+      "Accepting vectors into cloud without advising VFR-only limits"
+    ],
+    "dpe_evaluating": "Willingness to seek assistance early and knowledge of how.",
+    "real_world": "A controller can often fix your position in moments.",
+    "requirement_level": "mixed",
+    "caveats": "If already in contact and assigned a code, keep it unless told otherwise.",
+    "follow_ups": [
+      "You have radar contact but the vector leads toward cloud. What do you say?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 6-1-2"
+      },
+      {
+        "ref": "AIM 6-3-2"
+      },
+      {
+        "ref": "AIM 6-2-1"
+      },
+      {
+        "ref": "AIM 6-2-2"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VI-D-003",
+    "acs": [
+      "CA.VI.D.R3",
+      "CA.VI.D.R1"
+    ],
+    "category": "navigation",
+    "difficulty": 1,
+    "question": "Why record times over waypoints, and what else must not stop while you sort out your position?",
+    "model_answer": "A recorded time at a known fix gives me an anchor: with groundspeed and heading I can estimate how far I have travelled and which features to expect. It also reveals wind error and tracks fuel. While sorting it out I keep flying precisely and keep scanning, because circling while staring at the chart near towers, terrain or an airport is a collision and obstacle risk. I also stay aware of nearby restricted or controlled airspace.",
+    "explanation": "Without a time, the last known position quickly loses value. It costs seconds to write and lets you rebuild your position by calculation at any later moment, including after an electronic failure.",
+    "common_mistakes": [
+      "Not writing times until something goes wrong",
+      "Stopping the outside scan while searching the chart"
+    ],
+    "dpe_evaluating": "Use of time records and continued hazard awareness when position is uncertain.",
+    "real_world": "The flight log is your cheapest backup navigation system.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Your last fix was 14 minutes ago at 110 knots groundspeed. How far could you be?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "AIM 8-1-8"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-A-001",
+    "acs": [
+      "CA.VIII.A.K1"
+    ],
+    "category": "high_altitude",
+    "difficulty": 1,
+    "question": "Give me the supplemental oxygen rules for an unpressurized airplane under part 91.",
+    "model_answer": "These are cabin pressure altitudes, which in my unpressurized airplane means the airplane's pressure altitude. Above 12,500 up to and including 14,000 feet, the required minimum flight crew must be provided with and use oxygen for the time at those altitudes beyond 30 minutes. Above 14,000, the required crew must use it the entire time at those altitudes. Above 15,000, each occupant must be provided with oxygen. Those are minimums; the FAA encourages oxygen above 10,000 by day and 5,000 at night.",
+    "explanation": "The regulation is a floor. Impairment can begin lower, especially at night or with fatigue, illness or smoking. Knowing which band applies, and to whom, lets you plan quantity and brief passengers correctly before departure.",
+    "common_mistakes": [
+      "Saying passengers must use oxygen above 15,000 (the rule says be provided with)",
+      "Forgetting that the 30 minutes applies only to the 12,500 to 14,000 band"
+    ],
+    "dpe_evaluating": "Accurate knowledge of the rule and awareness that it is a minimum.",
+    "real_world": "Plan oxygen quantity for the whole time at altitude, including holding and climbs.",
+    "requirement_level": "regulatory",
+    "caveats": "Operations under other parts have their own oxygen rules.",
+    "follow_ups": [
+      "You will be at 13,500 for 50 minutes. Who needs what, and when?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "AIM 8-1-2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-A-002",
+    "acs": [
+      "CA.VIII.A.K2a",
+      "CA.VIII.A.K2b",
+      "CA.VIII.A.R1"
+    ],
+    "category": "high_altitude",
+    "difficulty": 2,
+    "question": "What does hypoxia feel like, and why is it so hard to catch in yourself?",
+    "model_answer": "Judgment, memory, coordination and calculation degrade, and it may come with headache, drowsiness, dizziness, euphoria or irritability, then tunnel vision and blue lips or fingernails. Symptoms differ between people. It is hard to catch because the organ that would notice it is the one impaired, and it comes on gradually and can feel pleasant. I learn my own signs through altitude chamber training, use a pulse oximeter, set oxygen triggers lower than the rule, and descend at the first suspicion.",
+    "explanation": "Alcohol, certain medications, carbon monoxide, anemia, cold, heat and anxiety all lower the altitude at which effects appear. This is why the trigger to act should be a preset altitude or reading, not a feeling.",
+    "common_mistakes": [
+      "Waiting for a clear symptom before acting",
+      "Assuming fitness prevents hypoxia"
+    ],
+    "dpe_evaluating": "Recognition of impairment and a preventive mindset at altitude.",
+    "real_world": "Errors such as missed radio calls or a wrong altitude can be the first sign.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Your passenger is giggling and confused at 13,000. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-2"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-A-003",
+    "acs": [
+      "CA.VIII.A.K2c",
+      "CA.VIII.A.R1"
+    ],
+    "category": "high_altitude",
+    "difficulty": 2,
+    "question": "What is time of useful consciousness, and why should a piston pilot care?",
+    "model_answer": "It is the time you have to recognize the problem and do something useful without supplemental oxygen, not the time until you pass out. It shrinks quickly with altitude: the PHAK table shows 30 minutes or more at 20,000, 3 to 5 minutes at 25,000, and 1 to 2 minutes at 30,000. Workload, health and fitness change it, and sudden decompression shortens it further. Below 20,000 it seems long, but judgment is already degrading, so I treat symptoms as immediate: oxygen on and descend.",
+    "explanation": "Useful consciousness is about capability to act, so planning must assume much less than the table figure. Any extra task, stress or poor health consumes part of that margin, so act at the first cue.",
+    "common_mistakes": [
+      "Treating the table as safe working time",
+      "Confusing it with time to unconsciousness"
+    ],
+    "dpe_evaluating": "Understanding that decision capability is lost before consciousness.",
+    "real_world": "A turbocharged single can climb into regions where minutes matter.",
+    "requirement_level": "recommended",
+    "caveats": "Sources differ: the PHAK table gives 30 minutes or more at 20,000 feet, while AIM 8-1-2 says corrective ability is lost in 5 to 12 minutes at 20,000 feet. Plan on the shorter figure.",
+    "follow_ups": [
+      "Why might the number be shorter after a rapid decompression?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      },
+      {
+        "ref": "AIM 8-1-2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-A-004",
+    "acs": [
+      "CA.VIII.A.K3a",
+      "CA.VIII.A.R2"
+    ],
+    "category": "high_altitude",
+    "difficulty": 2,
+    "question": "Compare continuous-flow, diluter-demand and pressure-demand oxygen systems.",
+    "model_answer": "Continuous flow delivers a steady stream to a cannula or mask with a reservoir bag; it is simple and typical for passengers and light airplanes, but wasteful and limited in altitude. Diluter demand delivers oxygen when you inhale and mixes it with cabin air according to altitude, with a 100 percent selection; its tight mask is used to 40,000 feet. Pressure demand adds positive pressure at high cabin altitudes for use above that. Pulse-demand portables conserve oxygen by delivering at the start of inhalation. I use only the altitudes the equipment is rated for.",
+    "explanation": "Higher altitude needs a greater share of oxygen and eventually positive pressure; the equipment sets the ceiling. Choosing and checking equipment for the planned altitude and every occupant is the pilot in command's job.",
+    "common_mistakes": [
+      "Using a cannula above its rated altitude",
+      "Mismatched mask and regulator"
+    ],
+    "dpe_evaluating": "Knowledge of system types and their limits.",
+    "real_world": "Check the flow indicator and each occupant's mask during cruise.",
+    "requirement_level": "mixed",
+    "caveats": "Altitude limits depend on the specific equipment; read the manufacturer's placard and manual.",
+    "follow_ups": [
+      "How does a beard affect a demand mask?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-A-005",
+    "acs": [
+      "CA.VIII.A.K3b",
+      "CA.VIII.A.R3"
+    ],
+    "category": "high_altitude",
+    "difficulty": 2,
+    "question": "Your oxygen bottle is low. What may go into it, and how do you handle the cylinder?",
+    "model_answer": "Only aviation breathing oxygen meeting the SAE AS8010 standard, from a qualified servicer; I do not substitute welding, industrial or other grades. I confirm by the cylinder and service documentation. The cylinder holds high pressure, commonly 1,800 to 2,200 psi, so I secure it against becoming a projectile, protect the valve and regulator, keep within its marked pressure and inspection dates, and service it outside a hangar. A lower gauge reading in a cold airplane can be temperature rather than a leak, but I verify before relying on it.",
+    "explanation": "Purity affects what you breathe, and stored pressure makes a loose or damaged cylinder dangerous. A wrong gas or a damaged cylinder is a hazard that preflight handling discipline prevents.",
+    "common_mistakes": [
+      "Treating any green bottle or medical supply as equivalent",
+      "Leaving a portable cylinder unsecured"
+    ],
+    "dpe_evaluating": "Identification of correct oxygen and safe handling of compressed gas.",
+    "real_world": "Quantity must cover all occupants plus a margin for leaks and delays.",
+    "requirement_level": "mixed",
+    "caveats": "Instructor to confirm the usual explanation for not using medical oxygen (moisture content); it was not verified in the sources used. Cylinder requalification rules are outside these sources.",
+    "follow_ups": [
+      "The gauge read higher in the warm hangar than in cruise. Why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-A-006",
+    "acs": [
+      "CA.VIII.A.K3c",
+      "CA.VIII.A.R4"
+    ],
+    "category": "high_altitude",
+    "difficulty": 2,
+    "question": "What fire precautions apply when oxygen is in use?",
+    "model_answer": "Oxygen makes materials burn far more readily, including some that are nearly fireproof in air. No smoking or open flame. Keep oil and grease away from fittings, masks and valves, including from my hands, lip products and hair products. Use no unapproved sealants. Inspect tubing, masks and regulator before flight, avoid servicing during fueling or with other ignition sources or passengers on board, and shut everything off after use. In a fire, the oxygen supply is a major factor in what I do, following the checklist.",
+    "explanation": "Combustion intensity depends on oxygen concentration, and petroleum products can ignite with oxygen under pressure. A small ignition source that would be minor in normal air can become a serious fire.",
+    "common_mistakes": [
+      "Applying petroleum lip balm with a mask",
+      "Leaving flow on after landing"
+    ],
+    "dpe_evaluating": "Awareness of combustion hazards and a disciplined preflight.",
+    "real_world": "Brief passengers on these before anyone puts on a cannula.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "A passenger wants to use a vaping device during cruise on oxygen. What do you say?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-B-001",
+    "acs": [
+      "CA.VIII.B.K1",
+      "CA.VIII.B.R2"
+    ],
+    "category": "high_altitude",
+    "difficulty": 2,
+    "question": "Explain how a pressurization system works and how it can fail.",
+    "model_answer": "Air from a turbocharger or engine bleed pressurizes the cabin, and an outflow valve regulates how much escapes to hold the selected cabin altitude. The structure is limited to a maximum differential pressure, so above a certain altitude the cabin climbs with the airplane. A safety valve gives pressure relief, vacuum relief and dump. Failures include a malfunctioning controller or valve, loss of the air source, door or seal leak, or structural damage. It may be gradual or rapid. I monitor cabin altitude, differential and cabin rate.",
+    "explanation": "A slow leak is dangerous because nothing dramatic happens; the gauges and warnings are the clue while hypoxia builds. Monitoring the trend of cabin altitude gives warning before symptoms appear.",
+    "common_mistakes": [
+      "Thinking the cabin stays at sea level at any altitude",
+      "Not scanning cabin instruments after climb"
+    ],
+    "dpe_evaluating": "Understanding of the system concept and failure recognition.",
+    "real_world": "Even if your airplane is unpressurized, a commercial pilot may transition to one.",
+    "requirement_level": "mixed",
+    "caveats": "Sources of pressurized air, controls and checklists are airplane-specific. If the airplane has no pressurization, discuss conceptually.",
+    "follow_ups": [
+      "The cabin altitude is slowly climbing and no warning has sounded. What now?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-B-002",
+    "acs": [
+      "CA.VIII.B.K2d",
+      "CA.VIII.B.K2c",
+      "CA.VIII.B.R1"
+    ],
+    "category": "high_altitude",
+    "difficulty": 3,
+    "question": "Describe a rapid decompression at altitude and your response.",
+    "model_answer": "There may be a loud noise, fog or flying debris, a sudden temperature drop, and air leaving the lungs. Loosely held items and anyone unbelted near an opening are at risk. Useful consciousness is substantially shortened. I put on my oxygen mask first and confirm flow, then begin the emergency descent per the checklist, help passengers with oxygen, tell ATC, and squawk 7700 as appropriate. After structural damage I consider a slower descent airspeed. Evolved gas sickness is also possible, so we seek medical evaluation if symptomatic.",
+    "explanation": "Oxygen first protects the only person who can fly the descent. Belts matter because an opening can pull occupants toward it. The descent is only possible if the pilot stays capable, so the sequence matters as much as the speed.",
+    "common_mistakes": [
+      "Helping passengers before masking",
+      "Diving at high speed with possible structural damage"
+    ],
+    "dpe_evaluating": "Effects of decompression and correct priorities.",
+    "real_world": "Keeping belts fastened in pressurized flight is inexpensive protection.",
+    "requirement_level": "recommended",
+    "caveats": "Terrain and structural condition can limit the descent.",
+    "follow_ups": [
+      "When would you not descend immediately to the lowest altitude?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "AIM 8-1-2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VIII-B-003",
+    "acs": [
+      "CA.VIII.B.K2a",
+      "CA.VIII.B.K2b"
+    ],
+    "category": "high_altitude",
+    "difficulty": 2,
+    "question": "In a pressurized airplane, when does oxygen matter and what impairment are you watching for?",
+    "model_answer": "The 91.211 cabin altitude rules still apply. In addition, above FL250 at least a 10-minute supply for each occupant must be available for a descent after loss of pressurization. Above FL350 one pilot at the controls must wear a secured, sealed mask, with a limited exception for two pilots with quick-donning masks up to FL410. I watch for the insidious hypoxia signs: slowed thinking, poor judgment, headache, euphoria, tunnel vision. With a slow leak those may be the first cue.",
+    "explanation": "Pressurization only moves the problem: once it fails, the cabin approaches flight altitude and reserve oxygen buys descent time. Regulation sets reserve supply and mask use; recognition is still the pilot's task.",
+    "common_mistakes": [
+      "Believing no oxygen is needed in a pressurized airplane",
+      "Quoting the FL250 supply as for crew only"
+    ],
+    "dpe_evaluating": "Regulatory and physiological knowledge for pressurized flight.",
+    "real_world": "Test masks before flight, not during a failure.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What must happen if the other pilot leaves the seat above FL350?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      },
+      {
+        "ref": "AIM 8-1-2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-A-001",
+    "acs": [
+      "CA.IX.A.K1",
+      "CA.IX.A.K2"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "What situations call for an emergency descent, and what do you do first?",
+    "model_answer": "Loss of pressurization or oxygen, smoke or cabin fire, engine fire, a medical emergency, or anything else demanding the ground or lower altitude now. First I fly the airplane and follow the POH immediate items, which commonly include power to idle, propeller to high RPM if permitted, the specified gear and flap configuration, and the target airspeed. I clear the area with a turn, announce on frequency, squawk 7700 as appropriate, and pick where the descent ends. Then I back up with the checklist.",
+    "explanation": "The goal is the fastest safe descent without exceeding structural limits. The reason for descending shapes speed and destination. Naming the reason for descending also tells ATC and yourself what has to happen at the bottom.",
+    "common_mistakes": [
+      "Using one generic procedure that the POH prohibits",
+      "Descending with no plan for level-off or landing"
+    ],
+    "dpe_evaluating": "Recognition of the need and correct immediate actions.",
+    "real_world": "For fire, the descent usually ends in a landing, not a level-off.",
+    "requirement_level": "mixed",
+    "caveats": "Immediate items and configuration are airplane-specific; memorize those in your POH/AFM.",
+    "follow_ups": [
+      "How does an engine fire change your procedure compared with depressurization?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-A-002",
+    "acs": [
+      "CA.IX.A.K3",
+      "CA.IX.A.K4",
+      "CA.IX.A.R3"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "What limits how fast you can come down, and how do you choose configuration and speed?",
+    "model_answer": "I use the POH speed and configuration. I never exceed VNE, or the gear or flap extended speeds when those are out, and in turbulence I respect VA. Idle power with high propeller RPM, where allowed, adds drag; gear and flaps go out as the manufacturer recommends and at or below their operating speeds. With suspected structural damage I descend more slowly to reduce loads. An engine fire may call for a higher speed to blow it out, weighed against structure. I also begin recovery early enough to level smoothly.",
+    "explanation": "Drag and allowable airspeed set descent rate; configuration choices trade one against the other. Exceeding a limit during an emergency adds a structural problem to the original one. Know these numbers before you need them.",
+    "common_mistakes": [
+      "Extending flaps above the limit speed",
+      "Forgetting weight affects VA"
+    ],
+    "dpe_evaluating": "Knowledge of airspeed limitations and performance in the descent.",
+    "real_world": "Know the gear extension speed versus gear extended speed for your airplane.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Some airplanes prohibit flaps or a windmilling-propeller technique; the POH/AFM governs.",
+    "follow_ups": [
+      "Why is VA lower at light weight?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-A-003",
+    "acs": [
+      "CA.IX.A.R1",
+      "CA.IX.A.R2"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Why turn during an emergency descent, and what are you looking at outside?",
+    "model_answer": "A bank of about 30 to 45 degrees keeps positive load on the airplane, lets me see beneath for traffic, and lets me stay over a chosen landing area. I consider terrain and obstacles, altitude available, wind direction and drift, gliding distance if power is lost, and whether the runway or field is long enough. I announce my intentions. If terrain is high, the level-off altitude or direction of descent comes first.",
+    "explanation": "A rapid descent without looking can solve one emergency by creating a collision or terrain problem. The turn also keeps a landing area in view if the descent has to end on the ground.",
+    "common_mistakes": [
+      "Staring at the airspeed indicator",
+      "Ending the descent far from any landing site"
+    ],
+    "dpe_evaluating": "Situational awareness and site planning during the maneuver.",
+    "real_world": "Over mountains, the escape direction should be briefed before the emergency.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "You are IMC over rising terrain with smoke. What changes?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-A-004",
+    "acs": [
+      "CA.IX.A.R4"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Smoke appears in the cockpit. How do you keep from being overwhelmed?",
+    "model_answer": "I prioritize: aircraft control, then the memory items, then navigation to a landing, then communication. I use a short flow and then the checklist, and give passengers one clear task or instruction. I expect startle, so I take a breath and say the first action aloud. I do not let troubleshooting delay the descent. If conditions or altitude make it necessary, I keep attention on attitude and terrain, not on finding the source.",
+    "explanation": "Under stress, attention narrows. A rehearsed order of priorities keeps flying the airplane from being dropped. A briefed order also tells you what can safely wait. Rehearsal makes that order automatic.",
+    "common_mistakes": [
+      "Fixating on the smoke source and losing control",
+      "Long radio explanations before flying"
+    ],
+    "dpe_evaluating": "Task prioritization and self-management in an emergency.",
+    "real_world": "Chair-flying memory items is what makes them available under startle.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What can your passengers usefully do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-001",
+    "acs": [
+      "CA.IX.B.K1"
+    ],
+    "category": "emergency",
+    "difficulty": 1,
+    "question": "The engine quits at 3,500 feet AGL. What are your first actions?",
+    "model_answer": "Pitch for best glide and trim. Choose a landing area and turn toward it. Then, altitude permitting, the POH restart flow: fuel selector, fuel pump, mixture, carburetor heat or alternate air, ignition, primer secured. If no restart, declare on the current frequency or 121.5, squawk 7700, secure fuel and ignition per the checklist, brief passengers, tighten belts, unlatch doors if the POH says to, and turn off the master once electrical power is no longer needed.",
+    "explanation": "Speed and a chosen site come first because they cannot be recovered later; restart and radio depend on the time that remains. Having a site early turns every later step into a refinement rather than a search.",
+    "common_mistakes": [
+      "Troubleshooting before establishing glide",
+      "Turning off the master while electric flaps are still needed"
+    ],
+    "dpe_evaluating": "Correct immediate actions in a sensible order.",
+    "real_world": "Many engine stoppages are fuel related and may recover with a selector or pump.",
+    "requirement_level": "mixed",
+    "caveats": "Exact memory items come from the POH/AFM for the airplane.",
+    "follow_ups": [
+      "At 500 feet AGL after takeoff, which of these do you skip?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-002",
+    "acs": [
+      "CA.IX.B.K2a",
+      "CA.IX.B.K2b"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "What is the difference between best glide and minimum sink, and when would you use each?",
+    "model_answer": "Best glide gives the most distance for the altitude lost in still air; it is at maximum lift-to-drag ratio. Minimum sink is slower, gives the lowest rate of descent and therefore the most time, but covers less distance. I use best glide to reach a landing site, and minimum sink when time matters more than distance, such as when I am already over the site or preparing to ditch near it. Heavier weight calls for a higher speed to achieve the same glide ratio. Stretching a glide by slowing does not work.",
+    "explanation": "Away from the best lift-to-drag speed, total drag increases, so both faster and slower reduce distance. Knowing which one the situation needs is more useful than reciting both numbers. The choice depends on the goal.",
+    "common_mistakes": [
+      "Saying minimum sink goes farther",
+      "Raising the nose to stretch the glide"
+    ],
+    "dpe_evaluating": "Aerodynamic understanding of glide speeds and their purpose.",
+    "real_world": "Minimum sink is often unpublished; best glide is the number to know cold.",
+    "requirement_level": "recommended",
+    "caveats": "Published glide speed is airplane-specific and often quoted at maximum weight.",
+    "follow_ups": [
+      "How does gross weight change glide distance?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-003",
+    "acs": [
+      "CA.IX.B.K2c",
+      "CA.IX.B.R1"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "How does wind change which field you pick?",
+    "model_answer": "A headwind shortens my glide over the ground and a tailwind lengthens it, so the reachable area is an oval shifted downwind, not a circle. An upwind field that looks close may be out of reach. At touchdown a headwind lowers groundspeed, which lowers impact energy. So I favor a reachable site, ideally landing into wind, but I weigh length, slope, surface and obstacles; an unobstructed approach may be worth more than perfect wind alignment.",
+    "explanation": "Glide range is measured over the ground, while the airplane glides through the moving air mass. Reassess reach as the wind changes with altitude, since surface wind may differ from winds aloft.",
+    "common_mistakes": [
+      "Planning glide distance as if there were no wind",
+      "Insisting on landing into wind at a field that cannot be reached"
+    ],
+    "dpe_evaluating": "Judgment integrating wind, terrain and distance.",
+    "real_world": "Know the surface wind from your briefing before you ever need it.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How could you estimate surface wind from the air?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-004",
+    "acs": [
+      "CA.IX.B.K3"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "How do atmospheric conditions affect an emergency approach beyond wind direction?",
+    "model_answer": "Density altitude raises true airspeed and groundspeed for the same indicated speed, lengthens the landing distance and rounds out differently. Gusts and turbulence argue for careful speed control. Ceiling and visibility limit how much time I have to choose a site. Rain, snow or glare can hide wires and surface condition, and featureless snow or smooth water destroys depth perception. Temperature also matters for survival after landing.",
+    "explanation": "The same indicated approach can involve more energy and distance on a hot, high day. Planning for those differences avoids running out of usable surface or losing sight of it.",
+    "common_mistakes": [
+      "Adding speed freely without considering stopping distance",
+      "Ignoring visibility when choosing how early to commit"
+    ],
+    "dpe_evaluating": "Effect of conditions on planning and execution.",
+    "real_world": "Low ceilings can cut your site-selection time to seconds.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you approach a landing on snow or glassy water?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-005",
+    "acs": [
+      "CA.IX.B.K4",
+      "CA.IX.B.R4"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "What does a stabilized, energy-managed forced landing look like, and when do flaps and gear go out?",
+    "model_answer": "I aim to arrive at a key position near the site with a margin of height, at glide speed, and adjust the pattern, width and slip to control the energy rather than changing speed wildly. Flaps lower stall speed and help on final, but add drag, so I extend them when the site is assured. Gear position depends on surface and the POH. I touch down at the lowest controllable airspeed under control. Slightly high and fixable beats low with no options.",
+    "explanation": "Kinetic energy rises with the square of speed, and drag added too early cannot be taken back. A consistent key position gives a repeatable reference even over unfamiliar terrain. Height is easier to lose than gain.",
+    "common_mistakes": [
+      "Full flaps far out and landing short",
+      "Holding excess speed and floating past the usable area"
+    ],
+    "dpe_evaluating": "Energy management and timing of configuration.",
+    "real_world": "Power-off accuracy practice builds exactly this judgment.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "You are clearly high on base. What are your tools?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-006",
+    "acs": [
+      "CA.IX.B.K5"
+    ],
+    "category": "emergency",
+    "difficulty": 1,
+    "question": "Tell me about ELTs and other locating devices after a forced landing.",
+    "model_answer": "An ELT is designed to activate from crash forces and can also be switched on manually; I know where the remote switch is and activate it if it may not have triggered. A 406 MHz unit is monitored by satellite and, when registered, identifies the owner; its alert gets a much faster response than 121.5 MHz analog units, which satellites no longer monitor. I keep it on until told otherwise, and use the radio, phone, a personal locator beacon, signal mirror and a filed flight plan.",
+    "explanation": "Search speed depends on whether someone receives an alert and knows where to look. Registration and a filed flight plan tell rescuers who to look for and where to begin.",
+    "common_mistakes": [
+      "Believing satellites still monitor 121.5 MHz",
+      "Assuming the ELT always activates and survives"
+    ],
+    "dpe_evaluating": "Knowledge of locating equipment capability and limits.",
+    "real_world": "Carrying a personal locator beacon is a cheap supplement in remote terrain.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "How do you check after landing that your ELT is transmitting?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 6-2-4"
+      },
+      {
+        "ref": "14 CFR 91.207"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-007",
+    "acs": [
+      "CA.IX.B.K6"
+    ],
+    "category": "emergency",
+    "difficulty": 1,
+    "question": "What can ATC do for you in distress, and what do they need from you?",
+    "model_answer": "They can give priority, vectors to the nearest suitable airport or clear area if I am in radar coverage, relay airport information, clear the frequency, and start search and rescue. I transmit MAYDAY with identification and type, nature of the problem, intentions, position and heading, altitude, fuel, and people on board, squawking 7700 if not already in contact. I give what time allows and keep flying. Their guidance is advisory; I remain responsible for the airplane.",
+    "explanation": "Early, concise information lets others prepare help while you concentrate on landing. You do not need a perfect format; identification, position and the problem are the most useful first items.",
+    "common_mistakes": [
+      "Changing frequencies unnecessarily",
+      "Waiting until very low, out of radio and radar coverage"
+    ],
+    "dpe_evaluating": "Knowledge of distress services and communication.",
+    "real_world": "If a controller has your position before touchdown, rescue starts much sooner.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why is climbing sometimes the first step, and when is it impossible?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 6-2-1"
+      },
+      {
+        "ref": "AIM 6-3-2"
+      },
+      {
+        "ref": "AIM 4-1-17"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-008",
+    "acs": [
+      "CA.IX.B.R2",
+      "CA.IX.B.R6"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "On base to your chosen field you see power lines and notice a better field nearby. Do you change?",
+    "model_answer": "I change only if the new site is clearly better and still comfortably reachable from where I am. From high up, discarding a poor plan is right; low down, a late change invites steep, slow turns. The handbook guidance is generally not to change my mind more than once. Meanwhile I stay ahead of distraction: the airplane first, the path second, checklist and radio only as time allows. A controlled landing in poor terrain beats losing control reaching for a good one.",
+    "explanation": "Indecision and last-second maneuvering cost altitude and invite stall. The priority is a controlled touchdown; a modestly worse surface reached with margin usually protects occupants better than a stretched approach.",
+    "common_mistakes": [
+      "Chasing the perfect field",
+      "Steep low turns to salvage a plan"
+    ],
+    "dpe_evaluating": "Flexible but disciplined flightpath decisions under stress.",
+    "real_world": "Accepting airplane damage frees you to protect the people.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "The only field has wires at the near end. How do you plan it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-B-009",
+    "acs": [
+      "CA.IX.B.R5",
+      "CA.IX.B.R3"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "Engine fails at 400 feet after takeoff. A passenger says turn back. What governs your decision?",
+    "model_answer": "Lower the nose first. At that height the lowest-risk choice is normally ahead or slightly to either side, landing under control and as slowly as possible. Turning back needs more than 180 degrees of turn, a steeper bank that raises stall speed, and usually ends downwind; uncoordinated, slow and low is how stall-spin happens. I would only consider it above a height I have established and trained for in this airplane and conditions, briefed before takeoff. I also keep watching for traffic and obstacles.",
+    "explanation": "The decision should be made on the ground, because reaction time and startle consume much of the margin. Pre-deciding removes a high-pressure calculation from the few seconds available. Include it in every departure briefing.",
+    "common_mistakes": [
+      "Using rudder to hurry the nose around",
+      "Having no briefed minimum turn-back height"
+    ],
+    "dpe_evaluating": "Low-altitude maneuvering risk and pre-planned decision making.",
+    "real_world": "Brief wind, turn direction and height before every departure.",
+    "requirement_level": "recommended",
+    "caveats": "Altitude loss and feasibility vary by airplane, weight, wind and pilot proficiency.",
+    "follow_ups": [
+      "Why does a standard-rate turn not work for a turn back?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-001",
+    "acs": [
+      "CA.IX.C.K1"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "The engine runs rough and loses power. What causes do you consider, and how do you work through them?",
+    "model_answer": "Fuel: exhaustion, wrong tank, contamination, pump failure, mixture. Air: carburetor or induction ice and blocked filter. Spark: magneto or plug problem. Then oil or mechanical failure, shown by pressure and temperature. I follow the POH: switch tanks, pump on, adjust mixture, apply full carburetor heat or alternate air, check each magneto if recommended, and watch indications. I head for a landing site while troubleshooting, and reduce power if damage is suspected.",
+    "explanation": "A systematic fuel, air, spark check covers the fixable causes quickly; carburetor heat may briefly worsen roughness while ice melts. Indications narrow the cause and tell you whether continued use of the engine is risking further damage.",
+    "common_mistakes": [
+      "Removing carburetor heat because roughness increased",
+      "Continuing to destination after it clears up without investigating"
+    ],
+    "dpe_evaluating": "Knowledge of power loss causes for this powerplant and a logical response.",
+    "real_world": "A problem that goes away still needs a landing and a mechanic.",
+    "requirement_level": "mixed",
+    "caveats": "Procedures differ between carbureted and fuel-injected engines; CA.IX.C.K1 sub-elements are shown as archived in the ACS.",
+    "follow_ups": [
+      "What indications suggest carburetor ice with a fixed-pitch versus constant-speed propeller?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-002",
+    "acs": [
+      "CA.IX.C.K2a",
+      "CA.IX.C.R1"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "The low-voltage light comes on in day VFR. What do you do and why does it matter?",
+    "model_answer": "I confirm with the ammeter or voltmeter and run the POH checklist, which may include cycling the alternator switch or checking the breaker once if permitted. If the alternator stays offline, I am on battery, so I shed nonessential loads immediately, tell ATC while I still have a radio, and plan to land at the nearest suitable airport. If flaps or gear are electric, I plan for no flaps and manual gear extension. I do not keep resetting breakers.",
+    "explanation": "Battery endurance depends on load and battery condition and may be far shorter than assumed; motors draw heavily. Electrical loss can also remove radios, transponder and powered flaps, so the order of use matters.",
+    "common_mistakes": [
+      "Continuing to a distant destination because it is VFR",
+      "Lowering electric gear late on a weak battery"
+    ],
+    "dpe_evaluating": "Correct checklist use and load management.",
+    "real_world": "A handheld radio and backup navigation turn this into a routine diversion.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "Which equipment do you turn off first on your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-003",
+    "acs": [
+      "CA.IX.C.K2b",
+      "CA.IX.C.R2"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "How would you know your vacuum system failed, and what is affected?",
+    "model_answer": "Look at the suction gauge or annunciator, and notice instruments that slowly drift or lean. In many conventional panels, vacuum drives the attitude and heading indicators while the turn coordinator is electric, so I cross-check them; some airplanes differ. Gyros spin down gradually, so the errors are subtle. I cover the failed instruments, use compass and turn coordinator, stay or get into visual conditions, and tell ATC. Then I run the checklist and plan a landing.",
+    "explanation": "A slowly tumbling instrument is more dangerous than one that fails outright because it can be believed. Knowing the power source of each instrument tells you which ones to distrust.",
+    "common_mistakes": [
+      "Not knowing which instruments are vacuum driven in this airplane",
+      "Following the drifting attitude indicator"
+    ],
+    "dpe_evaluating": "Recognition of the failure and management of degraded instruments.",
+    "real_world": "Covering the bad instrument removes a powerful false cue.",
+    "requirement_level": "mixed",
+    "caveats": "Power sources for instruments vary; verify in the POH/AFM.",
+    "follow_ups": [
+      "What if the airplane has electronic attitude displays instead?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-004",
+    "acs": [
+      "CA.IX.C.K2c",
+      "CA.IX.C.R3"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "On descent your airspeed reads high and the altimeter seems to lag. What is happening and what is your risk?",
+    "model_answer": "A restricted static source would make the altimeter lag, show me higher than I am on descent, and make the airspeed read higher than actual. If I believe it, I may slow toward a stall or descend into terrain. I set pitch and power for a known condition, select the alternate static source if installed and follow the POH corrections, and cross-check GPS groundspeed and altitude as references only. A blocked pitot with an open static affects mainly airspeed; I check pitot heat in visible moisture.",
+    "explanation": "Pitot-static errors can create an undesired aircraft state while the panel looks plausible, so attitude and power are the anchor. Recognizing the pattern of errors matters more than memorizing a single symptom.",
+    "common_mistakes": [
+      "Chasing the airspeed indication",
+      "Not knowing alternate static effects"
+    ],
+    "dpe_evaluating": "Diagnosis of pitot-static faults and protection against an undesired state.",
+    "real_world": "Preflight pitot and static openings, especially after washing or storage.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How does the airspeed behave in a climb with a blocked pitot tube and drain?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-005",
+    "acs": [
+      "CA.IX.C.K2d",
+      "CA.IX.C.R2"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Your primary flight display goes dark or flags red. What now?",
+    "model_answer": "I transition to the standby instruments, fly known pitch and power, and avoid adding workload. Then I follow the AFM supplement: use reversionary or backup display mode, check breakers as permitted, and verify which data are still valid. Backup instruments may share the same pitot and static inputs, and an air data or AHRS fault may remove different items than a screen failure. I tell ATC, stay in or get to VMC, and land to have it fixed.",
+    "explanation": "Electronic failure indications are not standardized; knowing your system's architecture is the only reliable diagnosis. Practicing with the standby instruments beforehand makes the transition uneventful. Know these layouts before flying the airplane for hire.",
+    "common_mistakes": [
+      "Assuming every red X means total electrical failure",
+      "Never practicing with the standby instruments"
+    ],
+    "dpe_evaluating": "System-specific knowledge and calm reversion to backups.",
+    "real_world": "Review the failure pages of the avionics guide before flying a new airplane.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Behavior depends entirely on the installed avionics.",
+    "follow_ups": [
+      "What does losing air data remove, compared with losing attitude reference?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-006",
+    "acs": [
+      "CA.IX.C.K2e"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "One flap extends and the other does not, or the gear will not show three green. Handle it.",
+    "model_answer": "For a split flap, the airplane rolls toward the side with less flap; I counter with aileron and rudder, return the flaps to the previous position if the POH allows, and approach faster than normal, avoiding a crosswind from the extended-flap side. For gear, I break off the approach, go to a safe altitude, run the checklist including alternate extension, check breakers and lights, ask for a visual inspection if useful, and pick a suitable runway with emergency services. Total flap failure means a longer no-flap landing.",
+    "explanation": "Time and altitude are available in most of these; rushing creates the accident. A stabilized plan at a suitable runway also leaves room to deal with unexpected handling. Haste adds risk.",
+    "common_mistakes": [
+      "Troubleshooting low in the pattern",
+      "Forgetting no-flap landing distance can grow substantially"
+    ],
+    "dpe_evaluating": "Malfunction management and runway selection.",
+    "real_world": "A fixed-gear airplane applicant should still understand gear items conceptually.",
+    "requirement_level": "mixed",
+    "caveats": "Alternate gear and flap procedures are airplane-specific.",
+    "follow_ups": [
+      "How much extra runway would you want for a no-flap landing?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-007",
+    "acs": [
+      "CA.IX.C.K2f",
+      "CA.IX.C.R3"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "The elevator trim is stuck or running away. What do you do?",
+    "model_answer": "Hold the airplane in the desired attitude with control pressure. For electric trim that runs, I interrupt it with the disconnect or trim switch, pull the breaker, and disengage the autopilot, per the POH. Then I use power, speed and configuration changes to find a manageable control force, avoid large trim-changing inputs, and have a passenger stay clear of the controls. I plan a long, stable approach, expect different flare forces, and land at a suitable field with margin.",
+    "explanation": "Trim failures mostly create control forces; the danger is fatigue and surprise leading to loss of pitch control, especially on go-around. Preparing for abnormal forces before the approach avoids discovering them in the flare.",
+    "common_mistakes": [
+      "Fighting it without identifying the electric trim source",
+      "Accepting a short runway and unstable approach"
+    ],
+    "dpe_evaluating": "Ability to keep control with abnormal forces.",
+    "real_world": "Know the trim interrupt and breaker location by feel.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "What happens to control forces if you go around trimmed nose-up?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-008",
+    "acs": [
+      "CA.IX.C.K3",
+      "CA.IX.C.R1"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "Distinguish the response to an engine fire, an electrical fire and a cabin fire.",
+    "model_answer": "Engine fire: unless the POH says otherwise, cut fuel with mixture and selector, leave ignition on to burn off fuel, do not restart, and descend for a landing. Electrical: the smell of burning insulation; master and alternator off if flight conditions permit, extinguisher as needed, restore only essential items one at a time if truly necessary, and land. Cabin fire: identify and shut down the source, use the extinguisher, then ventilate; if ventilation feeds it, close the vents. In every case, land as soon as possible.",
+    "explanation": "The fire source decides what you shut off; a fire that seems out can rekindle. Ventilation supplies air as well as clearing smoke, which is why timing matters. Watch the effect and be ready to reverse it.",
+    "common_mistakes": [
+      "Opening vents before using the extinguisher",
+      "Turning off the master for an engine fire and losing radios unnecessarily"
+    ],
+    "dpe_evaluating": "Knowledge of causes and remedies and use of the correct checklist.",
+    "real_world": "Any in-flight fire also triggers immediate NTSB notification requirements.",
+    "requirement_level": "mixed",
+    "caveats": "Follow the airplane's checklist order.",
+    "follow_ups": [
+      "What must the operator report under 49 CFR 830.5?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-009",
+    "acs": [
+      "CA.IX.C.K4"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Pick another system on this airplane, such as oxygen or deicing, and tell me how it can fail.",
+    "model_answer": "For oxygen: leak, depleted cylinder, kinked tube, frozen or failed regulator or flow indicator; I verify flow, switch mask or source, and descend. For deicing or anti-ice: pitot heat failure, inoperative boots or fluid depletion; most light singles with only heated pitot are not certificated for icing, and equipment alone does not make an airplane approved for it. If I encounter ice, I exit the conditions immediately, keep speed, tell ATC, and expect changed stall behavior.",
+    "explanation": "Commercial applicants are expected to know the failure indications and limitations of whatever the airplane actually carries. Knowing what the system cannot do is as important as knowing how to switch it on.",
+    "common_mistakes": [
+      "Treating installed deice equipment as icing certification",
+      "No check of oxygen flow in cruise"
+    ],
+    "dpe_evaluating": "Aircraft-specific system knowledge.",
+    "real_world": "Your Kinds of Operation list states what the airplane is approved for.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "",
+    "follow_ups": [
+      "Where do you find whether your airplane is approved for flight in icing?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-010",
+    "acs": [
+      "CA.IX.C.K5",
+      "CA.IX.C.R4"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "The cabin door pops open just after liftoff with a loud bang. What do you do?",
+    "model_answer": "I expect a startle, so I consciously fly the airplane first: pitch, power, coordination. An open door seldom prevents flight. I do not reach for it or unbuckle. I climb to normal pattern altitude, fly a normal pattern, complete the landing checklist, land, and close it on the ground. I tell passengers it is noisy but the airplane flies. If loose items could leave the cabin, I consider that and follow any POH procedure.",
+    "explanation": "Accidents from open doors come from distraction and loss of control, not from the door. A calm, ordinary pattern is safer than a hurried return, and passengers follow the pilot's lead.",
+    "common_mistakes": [
+      "Rushing into steep low turns",
+      "Trying to close it in flight while flying"
+    ],
+    "dpe_evaluating": "Management of startle and distraction.",
+    "real_world": "Verbalizing the plan calms both pilot and passengers.",
+    "requirement_level": "recommended",
+    "caveats": "Some airplanes publish an in-flight door closing procedure; follow the POH/AFM.",
+    "follow_ups": [
+      "Would your answer change for a baggage door ahead of the propeller or tail?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-C-011",
+    "acs": [
+      "CA.IX.C.R4",
+      "CA.IX.C.R3"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "Describe startle and how you keep it from turning a small failure into an upset.",
+    "model_answer": "Startle is the involuntary jolt to something sudden; surprise is the mismatch with what I expected. Both can produce freezing, a yank on the controls or tunnel vision. My countermeasure is a short routine: hands quiet, check attitude, airspeed and coordination, correct, breathe, name the problem aloud, then open the checklist. I rehearse abnormal events mentally and in training so the first response is familiar.",
+    "explanation": "A deliberate pause on the order of seconds is usually available and prevents wrong switches and abrupt inputs. Composure is trainable, and a short consistent routine is easier to recall than general advice to stay calm.",
+    "common_mistakes": [
+      "Moving critical controls before identifying the problem",
+      "Ignoring aircraft state while reading"
+    ],
+    "dpe_evaluating": "Awareness of startle effects and a practiced recovery of composure.",
+    "real_world": "Confirm before moving mixture, fuel selector or ignition.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which failures truly require immediate action without the checklist?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-D-001",
+    "acs": [
+      "CA.IX.D.K1"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "What are the ELT inspection, battery and testing requirements?",
+    "model_answer": "An ELT is inspected within 12 calendar months for installation, battery corrosion, controls and crash sensor, and antenna signal. The battery is replaced or recharged after more than one cumulative hour of use or when 50 percent of useful life has expired, with the date marked outside and recorded. Analog 121.5 units may be tested only in the first five minutes of the hour, no more than three sweeps; 406 units per the manufacturer; no airborne tests. Limitations include antenna damage, submersion and failed activation.",
+    "explanation": "An ELT only helps if it works after an impact; currency of inspection and battery is part of airworthiness when required. Inadvertent activations also burden search and rescue, so testing limits matter.",
+    "common_mistakes": [
+      "Confusing 12 calendar months with 100 hours",
+      "Testing at any time of the hour"
+    ],
+    "dpe_evaluating": "ELT operation, limitations and testing.",
+    "real_world": "Listen on 121.5 before shutdown to catch an accidental activation.",
+    "requirement_level": "regulatory",
+    "caveats": "Exceptions exist in 91.207, including training within 50 nautical miles and single-seat aircraft; temporary removal has placard and time conditions.",
+    "follow_ups": [
+      "When may you fly without the ELT installed?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.207"
+      },
+      {
+        "ref": "AIM 6-2-4"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-D-002",
+    "acs": [
+      "CA.IX.D.K2"
+    ],
+    "category": "emergency",
+    "difficulty": 1,
+    "question": "What do you check on the cabin fire extinguisher, and what are its limitations?",
+    "model_answer": "I confirm it is present, secured, reachable from my seat, its indicator in the charged range, seal intact and inspection current, and I know how to release it. I read the label for what classes of fire it suits and how to use it. A small handheld unit has only a brief discharge and limited capacity, so it buys time rather than ending the need to land. In a closed cabin, agent and smoke are breathing hazards; after use, ventilate per the checklist and watch for re-ignition.",
+    "explanation": "The first application may be the only one, and a hidden source can reignite. Its purpose is to protect occupants long enough to get the airplane on the ground. Plan accordingly.",
+    "common_mistakes": [
+      "Not knowing where it is or how to unlatch it",
+      "Continuing the flight because the flames went out"
+    ],
+    "dpe_evaluating": "Knowledge of extinguisher operation and limits.",
+    "real_world": "Practice reaching it with your shoulder harness on.",
+    "requirement_level": "mixed",
+    "caveats": "Agent type, servicing and requirement to carry one depend on the airplane and operation.",
+    "follow_ups": [
+      "Would you use it before or after opening the vents?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-D-003",
+    "acs": [
+      "CA.IX.D.K3a",
+      "CA.IX.D.K3b",
+      "CA.IX.D.R1"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Build me a survival kit plan for a winter mountain leg versus a desert summer leg.",
+    "model_answer": "I plan to sustain everyone for 48 to 72 hours. Both kits carry water, first aid, signaling devices, light, fire starting means and a communication or locator beacon. Winter mountain: insulating layers, hats, gloves, boots, sleeping bags or blankets, shelter, high-energy food, and extra margin for cold at altitude. Desert summer: much more water, sun protection, loose covering clothing, shade, and a plan for cold nights. Clothing worn matters because bags may be unreachable.",
+    "explanation": "Search can take time, and climate and terrain determine what kills first: cold, heat or dehydration. A kit that matches the whole route, stowed within reach, is what helps after a hard landing.",
+    "common_mistakes": [
+      "Packing for the destination rather than the terrain overflown",
+      "Leaving the kit where it cannot be reached"
+    ],
+    "dpe_evaluating": "Matching equipment to climate and terrain.",
+    "real_world": "Count the kit in weight and balance.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which three items would you keep on your person?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 6-2-6"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-D-004",
+    "acs": [
+      "CA.IX.D.K3c",
+      "CA.IX.D.R1"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "You plan a paid flight that crosses water beyond gliding distance. What is required and what would you add?",
+    "model_answer": "For an airplane operated for hire over water beyond power-off gliding distance, 91.205 requires approved flotation gear readily available to each occupant and at least one pyrotechnic signaling device, unless operating under part 121. I would add wearing preservers rather than stowing them, uninflated in the cabin, a raft, a 406 MHz locator, water-temperature-appropriate clothing, a flight plan and radar service, an altitude that keeps shore in glide where possible, and a ditching briefing including exits.",
+    "explanation": "The legal list addresses flotation and signaling; cold water survival time often demands more. Planning for an exit after touchdown is part of the decision, not an afterthought. Check the placards too.",
+    "common_mistakes": [
+      "Quoting the 50-mile rule for large airplanes as governing a light single",
+      "Inflating a vest inside the cabin"
+    ],
+    "dpe_evaluating": "Regulatory and practical equipment for overwater operations.",
+    "real_world": "Passengers paying you expect you to have thought about this.",
+    "requirement_level": "mixed",
+    "caveats": "91.509 is in subpart F, which applies to large, turbine multiengine and fractional aircraft, not a typical single-engine piston airplane.",
+    "follow_ups": [
+      "Why not inflate before exiting?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.205(b)"
+      },
+      {
+        "ref": "AIM 6-3-3"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-D-005",
+    "acs": [
+      "CA.IX.D.K4",
+      "CA.IX.D.R2"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "If equipped with a ballistic parachute, when do you deploy and what do passengers need to know?",
+    "model_answer": "I deploy for conditions such as loss of control, loss of controllability from collision or structural or control failure, pilot incapacitation, or an engine failure where no survivable landing is available, within the manufacturer's envelope and as early as practical. I arm it before flight per the POH. Passengers with access are told the handle location, that generally they use it only if I am incapacitated, the steps, impact position, and evacuation, including the hazard of the canopy dragging in wind.",
+    "explanation": "The airframe is normally lost; delaying to save it can put the airplane outside deployment limits. Briefing matters because the person who needs to act may not be a pilot.",
+    "common_mistakes": [
+      "Treating deployment as a last-second option",
+      "Leaving the safety pin in"
+    ],
+    "dpe_evaluating": "Deployment judgment and briefing, if equipped.",
+    "real_world": "Pre-decide altitude gates so the choice is not made from scratch.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Speed and altitude envelope are system-specific. If not equipped, discuss conceptually.",
+    "follow_ups": [
+      "What would you do at 700 feet with an engine failure in your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IX-D-006",
+    "acs": [
+      "CA.IX.D.K5",
+      "CA.IX.D.R3"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Explain an emergency autoland system and how you would brief a passenger.",
+    "model_answer": "It can be activated by a pilot or passenger, or by the system after it detects unresponsiveness; it takes control, selects an airport, communicates, squawks 7700 and lands. I show the passenger the activation control, when to use it, and then to keep hands and feet off the controls, keep the belt on, and follow the displayed and spoken instructions, including exit after stop. Its limits include no traffic avoidance, no response to ATC or NOTAMs, and dependence on GPS.",
+    "explanation": "It is a tool for incapacitation, with known blind spots; brief it so it is used and not overridden. A passenger who understands what the system will do is less likely to fight it or leave the seat early.",
+    "common_mistakes": [
+      "Assuming it avoids traffic or restricted areas",
+      "No passenger briefing"
+    ],
+    "dpe_evaluating": "Activation judgment, limitations and briefing, if equipped.",
+    "real_world": "A solo pilot's passenger may be the only other person able to act.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Capabilities differ by manufacturer; if not equipped, discuss conceptually.",
+    "follow_ups": [
+      "Under what non-incapacitation circumstances might you consider it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-XI-A-001",
+    "acs": [
+      "CA.XI.A.K1",
+      "CA.XI.A.R1"
+    ],
+    "category": "postflight",
+    "difficulty": 1,
+    "question": "Walk me through shutdown and securing, and where distraction creeps in.",
+    "model_answer": "After landing I clear the runway, stop beyond the hold line, then run the after-landing checklist, so I am not moving switches on the roll. I park considering people, property and propwash, and shut down per the POH: listen to 121.5 for an ELT, avionics off, mixture idle cutoff, magnetos off, master off, fuel selector as directed. Then chocks or brake, tie downs, control lock, covers, and a walkaround for leaks, damage and fluid levels. Passengers, phones and schedule are the distractions, so I use the checklist.",
+    "explanation": "Most postflight errors are omissions caused by interruption; a checklist lets you resume correctly. The same sequence every time also makes an unusual switch position stand out. It protects the next flight as much as this one.",
+    "common_mistakes": [
+      "Retracting flaps or moving controls on the landing roll",
+      "Leaving the master or magnetos on"
+    ],
+    "dpe_evaluating": "Complete, orderly securing with attention management.",
+    "real_world": "The next pilot inherits whatever you miss.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "A passenger interrupts halfway through shutdown. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-XI-A-002",
+    "acs": [
+      "CA.XI.A.K2"
+    ],
+    "category": "postflight",
+    "difficulty": 2,
+    "question": "On postflight you find a cracked landing light lens and the radio was intermittent. What do you do with that?",
+    "model_answer": "I record both clearly in the squawk or discrepancy system the owner or operator uses, with what I observed and when, and tell the next scheduler or pilot. The airplane should not go out until someone determines its airworthiness. Inoperative items must be handled under an MEL or 91.213(d), placarded, and repaired or deferred as 91.405 provides. A landing light is required for night operation for hire. I do not leave it for the next preflight to find.",
+    "explanation": "An unrecorded defect does not get fixed, and the next pilot may depart with it. Accurate entries let maintenance reproduce an intermittent fault and protect the pilot who documented it.",
+    "common_mistakes": [
+      "Mentioning it verbally only",
+      "Writing a vague entry such as radio bad"
+    ],
+    "dpe_evaluating": "Proper documentation and follow-through on discrepancies.",
+    "real_world": "As a commercial pilot, schedule pressure will tempt you to skip the write-up.",
+    "requirement_level": "mixed",
+    "caveats": "Operator procedures may add requirements. An amendment to 91.405 was published in November 2026; verify current text.",
+    "follow_ups": [
+      "Who may return the airplane to service?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.405"
+      },
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-XI-A-003",
+    "acs": [
+      "CA.XI.A.R3",
+      "CA.XI.A.R4"
+    ],
+    "category": "postflight",
+    "difficulty": 2,
+    "question": "You arrive at an unfamiliar airport with three passengers. How do you handle security and getting them off the ramp?",
+    "model_answer": "Before arrival I check the Chart Supplement, NOTAMs and the FBO for parking, gate codes and any security rules. I shut down completely before anyone gets out, brief them to stay together, walk behind the wing and away from propellers, and watch for other aircraft and fuel trucks. I escort them to the terminal, keep gates from being tailgated, then secure and lock the airplane and report anything suspicious.",
+    "explanation": "Passengers do not understand ramp hazards; a spinning propeller is nearly invisible. The pilot in command remains responsible for passenger safety until they are clear of the ramp hazards. Plan this before shutdown.",
+    "common_mistakes": [
+      "Letting passengers exit with the engine running",
+      "Leaving the airplane unlocked with keys inside"
+    ],
+    "dpe_evaluating": "Management of passenger safety and local security procedures.",
+    "real_world": "Charter-style passengers often walk toward their ride by the shortest path.",
+    "requirement_level": "recommended",
+    "caveats": "Security rules are airport specific.",
+    "follow_ups": [
+      "A passenger's car is driving onto the ramp to meet them. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA Chart Supplement"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  }
+]

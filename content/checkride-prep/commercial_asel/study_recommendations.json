@@ -1,0 +1,348 @@
+[
+  {
+    "id": "CAS-T-I",
+    "acs": [
+      "CA.I.A.K2",
+      "CA.I.A.K3",
+      "CA.I.B.K3a",
+      "CA.I.B.R1",
+      "CA.I.C.R1a",
+      "CA.I.D.R4",
+      "CA.I.F.R1",
+      "CA.I.H.K4"
+    ],
+    "area": "I",
+    "title": "Preflight Preparation",
+    "read": [
+      "14 CFR 61.133",
+      "14 CFR 91.409",
+      "14 CFR 91.213",
+      "FAA-H-8083-25C ch. 11",
+      "FAA-H-8083-2A ch. 3"
+    ],
+    "practice": [
+      "Work three paid-flight requests and state for each who has operational control and what authority is needed",
+      "Audit an airplane's records and list every inspection that applies to a flight for hire",
+      "Complete a full performance and weight and balance for a hot, high departure with passengers and state your personal margin"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-II",
+    "acs": [
+      "CA.II.A.K2",
+      "CA.II.A.R4",
+      "CA.II.B.K1",
+      "CA.II.B.R2",
+      "CA.II.D.R4",
+      "CA.II.F.K1a"
+    ],
+    "area": "II",
+    "title": "Preflight Procedures",
+    "read": [
+      "FAA-H-8083-3C ch. 2",
+      "14 CFR 91.107",
+      "FAA-H-8083-25C ch. 14",
+      "POH/AFM"
+    ],
+    "practice": [
+      "Narrate a walkaround explaining the consequence of each possible defect",
+      "Deliver your passenger briefing aloud to a non-pilot and ask them to repeat the emergency items",
+      "Trace taxi routes on an airport diagram and mark hot spots and hold-short points"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.107"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-III",
+    "acs": [
+      "CA.III.A.K3",
+      "CA.III.A.K5",
+      "CA.III.A.K8",
+      "CA.III.A.R2",
+      "CA.III.B.K2",
+      "CA.III.B.R1"
+    ],
+    "area": "III",
+    "title": "Airport and Seaplane Base Operations",
+    "read": [
+      "AIM 6-4-1",
+      "49 CFR 830.5",
+      "FAA-H-8083-25C ch. 14"
+    ],
+    "practice": [
+      "Role-play a radio failure arriving at a towered airport",
+      "Draw entry and departure paths for a nontowered field with three different winds",
+      "Sort a list of events into immediate notification and not"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.123"
+      },
+      {
+        "ref": "49 CFR 830.5"
+      },
+      {
+        "ref": "AIM 6-1-2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-IV",
+    "acs": [
+      "CA.IV.A.R3a",
+      "CA.IV.B.K1",
+      "CA.IV.E.R1",
+      "CA.IV.M.K4",
+      "CA.IV.N.K4",
+      "CA.IV.N.R1"
+    ],
+    "area": "IV",
+    "title": "Takeoffs, Landings, and Go-Arounds",
+    "read": [
+      "FAA-H-8083-3C ch. 6",
+      "FAA-H-8083-3C ch. 9",
+      "FAA-H-8083-25C ch. 11",
+      "POH/AFM"
+    ],
+    "practice": [
+      "Brief a takeoff with an abort point and engine-failure plan for each runway at your home field",
+      "Explain how wind and weight change your power-off 180 pattern",
+      "Set written go-around criteria and apply them on every practice approach"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-V",
+    "acs": [
+      "CA.V.A.K2d",
+      "CA.V.A.K2c",
+      "CA.V.B.K1",
+      "CA.V.C.R6",
+      "CA.V.D.K2",
+      "CA.V.E.K3",
+      "CA.V.E.R7"
+    ],
+    "area": "V",
+    "title": "Performance Maneuvers and Ground Reference Maneuvers",
+    "read": [
+      "FAA-H-8083-3C ch. 10",
+      "FAA-H-8083-3C ch. 7",
+      "FAA-H-8083-25C ch. 5",
+      "POH/AFM"
+    ],
+    "practice": [
+      "Teach each maneuver on a whiteboard including entry, checkpoints and common errors",
+      "Compute pivotal altitude for two groundspeeds and explain the difference",
+      "Relate the steep spiral to an emergency descent and forced landing"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-VI",
+    "acs": [
+      "CA.VI.A.K1",
+      "CA.VI.A.K7",
+      "CA.VI.B.K2",
+      "CA.VI.B.R4",
+      "CA.VI.C.R3",
+      "CA.VI.D.K2",
+      "CA.VI.D.R4"
+    ],
+    "area": "VI",
+    "title": "Navigation",
+    "read": [
+      "FAA-H-8083-25C ch. 16",
+      "FAA-H-8083-25C ch. 8",
+      "AIM 1-1-17",
+      "AIM 4-1-17",
+      "AIM 6-1-2"
+    ],
+    "practice": [
+      "Fly or simulate a leg with the GPS off, logging actual times and revising the ETA",
+      "Pick a random point on your route and give heading, time and fuel to an alternate within a few minutes",
+      "Practice the lost-position sequence aloud, including the radio call"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "AIM 6-1-2"
+      },
+      {
+        "ref": "AIM 1-1-17"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-VII",
+    "acs": [
+      "CA.VII.A.K1",
+      "CA.VII.B.K4",
+      "CA.VII.C.R1",
+      "CA.VII.D.K3",
+      "CA.VII.E.K2",
+      "CA.VII.E.K3"
+    ],
+    "area": "VII",
+    "title": "Slow Flight and Stalls",
+    "read": [
+      "FAA-H-8083-3C ch. 5",
+      "FAA-H-8083-25C ch. 5",
+      "POH/AFM"
+    ],
+    "practice": [
+      "Explain accelerated stall risk using a base-to-final overshoot",
+      "List the warning cues your airplane gives and the limits of the stall warning device",
+      "Recite and explain your POH spin recovery"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-VIII",
+    "acs": [
+      "CA.VIII.A.K1",
+      "CA.VIII.A.K2b",
+      "CA.VIII.A.R4",
+      "CA.VIII.B.K1",
+      "CA.VIII.B.K2d"
+    ],
+    "area": "VIII",
+    "title": "High-Altitude Operations",
+    "read": [
+      "14 CFR 91.211",
+      "AIM 8-1-2",
+      "FAA-H-8083-25C ch. 7",
+      "FAA-H-8083-25C ch. 17"
+    ],
+    "practice": [
+      "Compute oxygen duration for a three-person flight using a bottle chart from the manufacturer",
+      "Write a passenger oxygen briefing and deliver it",
+      "Talk through a rapid decompression from first cue to landing"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "AIM 8-1-2"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-IX",
+    "acs": [
+      "CA.IX.A.K2",
+      "CA.IX.B.K1",
+      "CA.IX.B.R5",
+      "CA.IX.C.K3",
+      "CA.IX.C.R1",
+      "CA.IX.D.K1",
+      "CA.IX.D.R1"
+    ],
+    "area": "IX",
+    "title": "Emergency Operations",
+    "read": [
+      "FAA-H-8083-3C ch. 18",
+      "FAA-H-8083-3C ch. 3",
+      "AIM 6-3-2",
+      "AIM 6-2-4",
+      "POH/AFM"
+    ],
+    "practice": [
+      "Chair-fly every memory item until it is automatic, then verify against the checklist",
+      "Pause at random points on a map and pick a forced-landing site with wind",
+      "Draw the electrical, vacuum and pitot-static systems and fail one component at a time"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.207"
+      }
+    ]
+  },
+  {
+    "id": "CAS-T-XI",
+    "acs": [
+      "CA.XI.A.K1",
+      "CA.XI.A.K2",
+      "CA.XI.A.R1",
+      "CA.XI.A.R4"
+    ],
+    "area": "XI",
+    "title": "Postflight Procedures",
+    "read": [
+      "FAA-H-8083-3C ch. 2",
+      "14 CFR 91.405",
+      "14 CFR 91.213",
+      "POH/AFM"
+    ],
+    "practice": [
+      "Write three discrepancy entries stating symptom, phase of flight and conditions",
+      "Perform a shutdown with a deliberate interruption and recover using the checklist"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "14 CFR 91.405"
+      }
+    ]
+  }
+]
