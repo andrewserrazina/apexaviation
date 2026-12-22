@@ -1,7 +1,7 @@
--- Rollback for V194. Destroys checkride_* review history and student records
+-- Rollback for V195. Destroys checkride_* review history and student records
 -- created under the new tables; export them first if any exist.
 -- Deliberately does NOT restore the previous get_daily_question(), which
--- exposed unreleased content. Existing tables are untouched by V194.
+-- exposed unreleased content. Existing tables are untouched by V195.
 begin;
 drop table if exists public.checkride_oral_sessions;
 drop table if exists public.checkride_binder_entries;

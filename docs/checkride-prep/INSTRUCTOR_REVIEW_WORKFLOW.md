@@ -15,7 +15,7 @@ that citations exist and ACS codes are real, not that the statement is correct.
 
 ## In the portal
 
-Training Records → Checkride Review (admin only; works after V194 and seeding).
+Training Records → Checkride Review (admin only; works after V195 and seeding).
 
 1. Choose product, type and status.
 2. Open an item. You see exactly what a student will read, with sources.
@@ -33,7 +33,7 @@ Training Records → Checkride Review (admin only; works after V194 and seeding)
 
 ## Before reviewing outside the portal
 
-Until V194 is applied, review the JSON files or the pull request diffs directly.
+Until V195 is applied, review the JSON files or the pull request diffs directly.
 
 ## Publishing Private Pilot revisions to the current product
 

@@ -7,7 +7,7 @@ build whose content is entirely draft. Nothing was applied or deployed.
 
 | Branch | Contents | Base |
 |---|---|---|
-| `claude/checkride-prep-foundation` | schema V194, rules, Edge Function, content contract, validators, docs | `main` |
+| `claude/checkride-prep-foundation` | schema V195, rules, Edge Function, content contract, validators, docs | `main` |
 | `claude/checkride-prep-web` | review screen, admin-only preview, mobile client | foundation |
 | `claude/checkride-prep-private` | Private Pilot audit, revisions, additions | foundation |
 | `claude/checkride-prep-instrument` | Instrument content and review record | foundation |
@@ -55,7 +55,7 @@ knowledge elements are archived, seaplane-only or unsupported by the downloaded 
 | Portal lint and build | pass (pre-existing warnings only) |
 | SQL security harness | 383 passed |
 | Content validator | 0 errors |
-| Load all content into V194 twice | idempotent; 878 draft rows |
+| Load all content into V195 twice | idempotent; 878 draft rows |
 | Approve 60 revisions and publish onto the real 400-question bank | 60 updated, 400 questions remain |
 | Review and preview screens in Chromium, desktop and phone, mocked backend | no errors or overflow |
 | `npm run lab:verify` | did not run: `esbuild` not installed here; no lab files changed |
