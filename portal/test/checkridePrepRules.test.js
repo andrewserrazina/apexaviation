@@ -97,7 +97,7 @@ describe('simulated oral scope', () => {
 
 describe('contract consistency', () => {
   it('server registry, content validator and migration agree', () => {
-    const sql = read('portal/supabase-portal-schema-v194-checkride-prep-products.sql')
+    const sql = read('portal/supabase-portal-schema-v195-checkride-prep-products.sql')
     for (const key of CERTIFICATE_KEYS) {
       expect(CONTENT_CERTIFICATES[key].prefix).toBe(CERTIFICATES[key].prefix)
       expect(CONTENT_CERTIFICATES[key].document).toBe(CERTIFICATES[key].acsDocument)

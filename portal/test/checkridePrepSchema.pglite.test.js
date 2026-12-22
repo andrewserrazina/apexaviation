@@ -1,4 +1,4 @@
-// V194 multi-certificate Checkride Prep, against real Postgres (pglite).
+// V195 multi-certificate Checkride Prep, against real Postgres (pglite).
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import { PGlite } from '@electric-sql/pglite'
 import { readFileSync } from 'node:fs'
@@ -8,10 +8,10 @@ import { itemSql } from '../../scripts/checkride/generate_seed.mjs'
 
 const PORTAL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (f) => readFileSync(path.join(PORTAL, f), 'utf8')
-const V194 = read('supabase-portal-schema-v194-checkride-prep-products.sql')
-const ROLLBACK = read('supabase-portal-schema-v194-checkride-prep-products.rollback.sql')
+const V195 = read('supabase-portal-schema-v195-checkride-prep-products.sql')
+const ROLLBACK = read('supabase-portal-schema-v195-checkride-prep-products.rollback.sql')
 
-// Mirrors the production pieces V194 depends on, including Supabase's
+// Mirrors the production pieces V195 depends on, including Supabase's
 // default EXECUTE grant to anon/authenticated on every new function.
 const BOOTSTRAP = `
   create role anon; create role authenticated;
@@ -64,7 +64,7 @@ beforeEach(async () => {
   if (db) await db.close()
   db = new PGlite()
   await db.exec(BOOTSTRAP)
-  await db.exec(V194)
+  await db.exec(V195)
   const insert = async (role, unlocked = false) =>
     (await rows(`insert into public.profiles (role, checkride_prep_unlocked) values ($1,$2) returning id`, [role, unlocked]))[0].id
   ids.admin = await insert('admin')

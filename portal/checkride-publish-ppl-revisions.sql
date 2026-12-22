@@ -1,7 +1,7 @@
 -- Copies instructor-APPROVED Private Pilot revisions onto the live question
 -- bank, keeping question ids so student progress still applies.
 --
--- NOT PART OF ANY MIGRATION. Run by the owner, after V194, when approved
+-- NOT PART OF ANY MIGRATION. Run by the owner, after V195, when approved
 -- revisions should reach current customers. Safe to re-run.
 begin;
 

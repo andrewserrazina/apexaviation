@@ -53,7 +53,7 @@ without element codes.
 
 1. **Unreleased instrument content is reachable today.** `get_daily_question(p_exam_type)` is
    `SECURITY DEFINER`, executable by `anon`, and accepts `'instrument'`; it returns one question
-   with its model answer (a different one by day of year). Fixed in unapplied migration V194.
+   with its model answer (a different one by day of year). Fixed in unapplied migration V195.
 2. **Any `portal_access_purchases` row unlocks Private Pilot.** New products must never write
    there, or buying them would silently grant Private Pilot.
 3. **Admin edits to the live question bank are immediately student-visible** and unversioned.
