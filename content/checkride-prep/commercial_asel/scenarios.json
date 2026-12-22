@@ -1,0 +1,723 @@
+[
+  {
+    "id": "CAS-S-001",
+    "acs": [
+      "CA.I.A.K2",
+      "CA.I.D.R4"
+    ],
+    "title": "The friend with a business trip",
+    "difficulty": 3,
+    "situation": "You have a new commercial certificate. A friend's company offers to pay you to fly two employees to a meeting in an airplane you will rent yourself and provide to them.",
+    "decision_points": [
+      {
+        "prompt": "Does your commercial certificate allow this?",
+        "strong_response": "The certificate lets me be paid as a pilot only when I am also qualified under the parts that apply to the operation. Here I would be supplying both airplane and pilot and controlling the flight, which points to carriage requiring an operator certificate. I would decline and refer them to a certificated operator.",
+        "red_flags": [
+          "Saying a commercial certificate allows any paid flying",
+          "Relabelling the fee as a gift or expense share"
+        ]
+      },
+      {
+        "prompt": "What if they rent the airplane themselves and hire you to fly it?",
+        "strong_response": "That is a different arrangement, but only if they truly have operational control, choose the airplane and pilot, and carry the responsibility. A paper arrangement where I still supply both is the same thing. I would get qualified advice before accepting.",
+        "red_flags": [
+          "Assuming a signature settles who has operational control",
+          "Not asking who decides whether the flight goes"
+        ]
+      }
+    ],
+    "debrief": "The key questions are who holds operational control, whether the carriage is for compensation, and whether it is merely incidental to another business or is the business itself. Certificate privileges and operating authority are separate things.",
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 1.1"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-002",
+    "acs": [
+      "CA.I.A.K2",
+      "CA.I.D.R4"
+    ],
+    "title": "Posting seats online",
+    "difficulty": 3,
+    "situation": "To build time, a classmate suggests you post on a social media group: scenic weekend flights, your airplane, a flat price per seat.",
+    "decision_points": [
+      {
+        "prompt": "Is this acceptable with a commercial certificate?",
+        "strong_response": "No, not as described. Offering transportation or rides to the public for money is holding out, and it needs the appropriate authorization. Nonstop sightseeing within 25 statute miles of the departure airport is its own regulated operation needing a letter of authorization and drug and alcohol testing programs.",
+        "red_flags": [
+          "Believing a commercial certificate alone covers rides",
+          "Thinking a small audience makes it private"
+        ]
+      },
+      {
+        "prompt": "Could you instead call it cost sharing?",
+        "strong_response": "No. Pro rata sharing under 61.113 is a narrow private-pilot allowance, and a publicly advertised flat price per seat is not that. Renaming the payment does not change what is happening.",
+        "red_flags": [
+          "Keeping the price but calling it fuel money"
+        ]
+      }
+    ],
+    "debrief": "Look at substance: public offer, price, and who provides airplane and pilot. A legitimate route is to work for an operator that holds the authority, or to obtain it.",
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 91.147"
+      },
+      {
+        "ref": "14 CFR 61.113"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-003",
+    "acs": [
+      "CA.I.A.K2",
+      "CA.I.D.R4"
+    ],
+    "title": "The charity raffle ride",
+    "difficulty": 3,
+    "situation": "A community group asks you to fly raffle winners on short rides to raise money. They want to pay you a fee on top of fuel.",
+    "decision_points": [
+      {
+        "prompt": "What framework applies?",
+        "strong_response": "91.146 allows certain charitable, nonprofit or community event flights: nonstop from the same airport within 25 statute miles, day VFR, with limits on the number of events, reimbursement and other conditions. I would check each condition with the sponsor before agreeing.",
+        "red_flags": [
+          "Treating any fundraiser as exempt",
+          "Not knowing there are event limits"
+        ]
+      },
+      {
+        "prompt": "Can you keep the extra fee?",
+        "strong_response": "Reimbursement to the aircraft operator is limited to the pro rata cost of owning, operating and maintaining the aircraft for the flight. I would not accept payment beyond what the rule permits, and if the plan needs it, I would not fly it under this section.",
+        "red_flags": [
+          "Treating the fee as a harmless tip"
+        ]
+      }
+    ],
+    "debrief": "Exceptions are narrow and conditional. A strong applicant reads the section rather than relying on the label charity.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.146"
+      },
+      {
+        "ref": "14 CFR 61.133"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-004",
+    "acs": [
+      "CA.I.A.K2",
+      "CA.I.A.K3",
+      "CA.I.D.R4"
+    ],
+    "title": "The instrument limitation",
+    "difficulty": 2,
+    "situation": "You hold a commercial certificate without an instrument rating. A legitimate employer asks you to carry paying passengers to a town 80 nautical miles away, returning after dark.",
+    "decision_points": [
+      {
+        "prompt": "Can you accept?",
+        "strong_response": "No. The certificate carries a limitation prohibiting carriage of passengers for hire in airplanes on cross-country flights over 50 nautical miles or at night. I tell the employer plainly before the trip is sold.",
+        "red_flags": [
+          "Not knowing what is printed on the certificate",
+          "Planning two legs under 50 miles to get around it"
+        ]
+      },
+      {
+        "prompt": "What else would you check before any paid passenger flight?",
+        "strong_response": "A second-class medical within its 12-calendar-month window for commercial privileges, flight review and passenger recency including night where applicable, and that the airplane meets hire-related inspection and equipment rules.",
+        "red_flags": [
+          "Assuming a third-class medical is enough"
+        ]
+      }
+    ],
+    "debrief": "Privileges are limited by certificate limitations, medical, recency and the operating rules together. All must be satisfied.",
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 61.23"
+      },
+      {
+        "ref": "14 CFR 61.57"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-005",
+    "acs": [
+      "CA.I.B.K1b",
+      "CA.I.D.R4"
+    ],
+    "title": "Past the 100 hours",
+    "difficulty": 2,
+    "situation": "A paying sightseeing group is waiting. Reviewing the records, you find the airplane is 4 hours past its 100-hour inspection. The annual is current. The manager says the annual covers it.",
+    "decision_points": [
+      {
+        "prompt": "Can the flight go?",
+        "strong_response": "No. Carrying persons for hire requires an annual or 100-hour inspection within the preceding 100 hours of time in service. The permitted overrun of up to 10 hours is only while en route to reach a place where the inspection can be done, not for revenue flying.",
+        "red_flags": [
+          "Using the 10-hour allowance to fly customers",
+          "Assuming a current annual removes the 100-hour requirement"
+        ]
+      },
+      {
+        "prompt": "How do you handle the manager and customers?",
+        "strong_response": "I explain the specific rule, offer another airworthy aircraft or a new time, and document it. The customers hear a calm, honest explanation.",
+        "red_flags": [
+          "Giving in because the group is already there"
+        ]
+      }
+    ],
+    "debrief": "The annual is valid for 12 calendar months, but hire operations add the hour-based interval.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.409"
+      },
+      {
+        "ref": "14 CFR 91.7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-006",
+    "acs": [
+      "CA.I.B.K3a",
+      "CA.I.B.K3d",
+      "CA.II.B.R2"
+    ],
+    "title": "The inoperative landing light",
+    "difficulty": 3,
+    "situation": "On preflight for a paid flight that will end well after dark, the landing light is dead. The airplane has no approved MEL. Your passenger must be there tonight.",
+    "decision_points": [
+      {
+        "prompt": "Can you depart?",
+        "strong_response": "For VFR at night in an aircraft operated for hire, one electric landing light is required, so under 91.213(d) it cannot be deferred for this operation. I cannot depart for a flight that includes night without a repair.",
+        "red_flags": [
+          "Saying you can use taxi light and fly anyway without checking requirements",
+          "Calling it non-essential"
+        ]
+      },
+      {
+        "prompt": "What if the flight could be completed in daylight?",
+        "strong_response": "Then I would still work through 91.213(d): type certification, equipment list or KOEL, rule-required items, airworthiness directives, then remove or deactivate with placard and required maintenance entries, and decide it is not a hazard. I would want margin so delay cannot push the flight into night.",
+        "red_flags": [
+          "Placarding without checking the other conditions",
+          "No plan if the schedule slips"
+        ]
+      }
+    ],
+    "debrief": "Whether an item may be inoperative depends on the kind of operation, not just the airplane. Delays change the operation.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.205(c)"
+      },
+      {
+        "ref": "14 CFR 91.213(d)"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-007",
+    "acs": [
+      "CA.I.B.K3b",
+      "CA.I.B.R1"
+    ],
+    "title": "There is an MEL",
+    "difficulty": 2,
+    "situation": "You fly an airplane whose operator holds an MEL with a letter of authorization. The autopilot is inoperative. A colleague says just placard it like any other airplane.",
+    "decision_points": [
+      {
+        "prompt": "What procedure applies?",
+        "strong_response": "When operating under an approved MEL I use it: confirm the item is listed, follow its operating and maintenance conditions, make sure the aircraft records available to me describe the inoperative item, and apply the placard and any limitations. I do not substitute the 91.213(d) method.",
+        "red_flags": [
+          "Choosing whichever method is easier",
+          "Not reading the conditions attached to the item"
+        ]
+      },
+      {
+        "prompt": "The item is not in the MEL. Now what?",
+        "strong_response": "If it is not listed as deferrable under the MEL, I treat it as required and do not depart without repair or an appropriate special flight permit.",
+        "red_flags": [
+          "Assuming anything unlisted is optional"
+        ]
+      }
+    ],
+    "debrief": "An MEL is specific permission with conditions; it is not a general list of things that can be ignored.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.213(a)"
+      },
+      {
+        "ref": "14 CFR 91.213(e)"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-008",
+    "acs": [
+      "CA.I.F.K2a",
+      "CA.I.F.K2e",
+      "CA.I.F.R1",
+      "CA.I.F.R3",
+      "CA.IV.E.R1"
+    ],
+    "title": "Hot, high and four aboard",
+    "difficulty": 3,
+    "situation": "Summer afternoon at a high-elevation strip. Three adult passengers with bags. The computed takeoff distance over an obstacle is close to the runway available.",
+    "decision_points": [
+      {
+        "prompt": "How do you evaluate it?",
+        "strong_response": "I use actual weights, compute weight and balance for takeoff and landing, then performance for current pressure altitude and temperature, wind, slope and surface from the POH. I add a personal margin, since book figures assume a healthy airplane, proper technique and leaning.",
+        "red_flags": [
+          "Using estimated or wishful weights",
+          "Accepting a computed distance equal to runway length"
+        ]
+      },
+      {
+        "prompt": "The margin is not there. What are your options?",
+        "strong_response": "Leave weight behind, take less fuel with a planned fuel stop, make two trips if permitted, or go in the cool of the morning. I set an abort point before any departure.",
+        "red_flags": [
+          "Trying it and seeing how it feels",
+          "Exceeding maximum weight because the overage is small"
+        ]
+      }
+    ],
+    "debrief": "Operating limitations are mandatory; performance margins are judgment. A customer's baggage does not change the atmosphere.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.9"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-009",
+    "acs": [
+      "CA.I.F.K2e",
+      "CA.I.F.R2",
+      "CA.II.B.K4"
+    ],
+    "title": "The extra box",
+    "difficulty": 2,
+    "situation": "A client arrives with a heavy, unexpected equipment case and asks you to put it on the rear seat. You already computed weight and balance.",
+    "decision_points": [
+      {
+        "prompt": "What do you do?",
+        "strong_response": "Weigh it, recompute weight and center of gravity including the landing condition after fuel burn, check seat or compartment limits, and secure it with proper restraints. If it will not fit within limits or cannot be secured, it stays.",
+        "red_flags": [
+          "Eyeballing the weight",
+          "Leaving it unrestrained on a seat"
+        ]
+      },
+      {
+        "prompt": "It is within weight but aft of the CG limit.",
+        "strong_response": "I move load or passengers, or remove items. Aft loading degrades stability and stall and spin recovery, so I do not depart out of limits.",
+        "red_flags": [
+          "Planning to trim it out"
+        ]
+      }
+    ],
+    "debrief": "Loading changes after planning are common with customers. Recalculate every time.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 10"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-010",
+    "acs": [
+      "CA.I.C.R1a",
+      "CA.I.C.R1b",
+      "CA.VI.C.R3",
+      "CA.VI.C.K1",
+      "CA.I.D.R4"
+    ],
+    "title": "The wedding is at four",
+    "difficulty": 3,
+    "situation": "Carrying a passenger to a family event, you see ceilings lowering ahead and the next reporting station has gone marginal VFR. The passenger says it looks fine from here.",
+    "decision_points": [
+      {
+        "prompt": "When and how do you decide?",
+        "strong_response": "I decide now, against minimums set before departure, while terrain clearance, fuel and a good alternate remain. I check updated reports and pilot reports, turn toward better weather or land, and tell the passenger what we are doing.",
+        "red_flags": [
+          "Descending to stay under lowering cloud",
+          "Waiting for it to become unmistakable"
+        ]
+      },
+      {
+        "prompt": "The passenger pushes back.",
+        "strong_response": "I acknowledge the importance, offer ground transportation or a later departure, and keep the decision mine. I brief such possibilities before departure so it is not a surprise.",
+        "red_flags": [
+          "Negotiating minimums with the passenger"
+        ]
+      }
+    ],
+    "debrief": "External pressure is a hazard to be identified and mitigated, not argued with in the air. An early diversion is an ordinary professional outcome.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "14 CFR 91.155"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-011",
+    "acs": [
+      "CA.VI.C.R2",
+      "CA.VI.C.R4",
+      "CA.VI.C.R5",
+      "CA.VI.D.R4"
+    ],
+    "title": "Destination closes on you",
+    "difficulty": 2,
+    "situation": "Twenty miles out in late afternoon you learn your destination runway is closed for a disabled aircraft with no reopening estimate. A second field has fuel but no lights; a third has lights and is farther.",
+    "decision_points": [
+      {
+        "prompt": "How do you choose?",
+        "strong_response": "I compare fuel with reserve, ETA against darkness, lighting, runway performance, weather and services. With darkness close, the lighted field is likely the better choice if fuel permits with margin. I turn, then refine numbers, and ask ATC or Flight Service for current information.",
+        "red_flags": [
+          "Circling to wait without a bingo fuel time",
+          "Choosing the unlighted field on proximity alone"
+        ]
+      },
+      {
+        "prompt": "Who needs to know?",
+        "strong_response": "ATC or Flight Service for the flight plan change, the people meeting my passengers, and my operator if I have one, once the airplane is under control.",
+        "red_flags": [
+          "Forgetting to update or close the flight plan"
+        ]
+      }
+    ],
+    "debrief": "Divert decisions combine fuel, daylight and runway suitability. Set a time by which you stop waiting.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.151"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-012",
+    "acs": [
+      "CA.IX.C.K1",
+      "CA.IX.B.R1",
+      "CA.VI.C.R3"
+    ],
+    "title": "Rough engine with passengers",
+    "difficulty": 3,
+    "situation": "In cruise over broken terrain the engine runs rough and EGT on one cylinder changes. It smooths somewhat after you adjust mixture. Destination is 45 minutes away; an airport is 8 minutes away.",
+    "decision_points": [
+      {
+        "prompt": "Continue or land?",
+        "strong_response": "Land at the close airport. Improvement does not identify the cause. I keep altitude until within gliding reach, continue checklist items, declare urgency, and brief passengers.",
+        "red_flags": [
+          "Continuing because it sounds better",
+          "Descending early far from the field"
+        ]
+      },
+      {
+        "prompt": "On the ground the passengers want to press on after a run-up looks normal.",
+        "strong_response": "The airplane stays until a mechanic inspects it and returns it to service as required. I write up what happened and arrange other transport.",
+        "red_flags": [
+          "Departing on the strength of a good run-up"
+        ]
+      }
+    ],
+    "debrief": "A pilot in command must discontinue a flight when unairworthy conditions occur. Early landing keeps a choice that a full failure removes.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.7"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "AIM 6-1-2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-013",
+    "acs": [
+      "CA.VIII.A.K1",
+      "CA.VIII.A.R2",
+      "CA.VIII.A.S3",
+      "CA.I.H.R1"
+    ],
+    "title": "Over the top at 13,500",
+    "difficulty": 2,
+    "situation": "A client wants to cruise at 13,500 feet for about an hour to use a tailwind. There is one portable oxygen bottle with a single cannula on board.",
+    "decision_points": [
+      {
+        "prompt": "Is it legal and is it wise?",
+        "strong_response": "At 13,500 the required flight crew needs oxygen for time beyond 30 minutes, so I need it for part of this leg. Passengers are not required to have it below 15,000, but they can be impaired, so I would not sell this plan with one cannula. I would pick a lower altitude or equip everyone.",
+        "red_flags": [
+          "Thinking no oxygen is needed below 14,000",
+          "Ignoring passenger welfare because the rule is silent"
+        ]
+      },
+      {
+        "prompt": "What do you verify if you do use oxygen?",
+        "strong_response": "Quantity for all users for the whole period with margin, aviation oxygen, mask or cannula and regulator condition, flow indicators, and a passenger briefing including no smoking or petroleum products.",
+        "red_flags": [
+          "No quantity calculation"
+        ]
+      }
+    ],
+    "debrief": "The rule is a minimum. A tailwind rarely justifies impairment of anyone on board.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "AIM 8-1-2"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-014",
+    "acs": [
+      "CA.VIII.A.K2b",
+      "CA.VIII.A.K3c",
+      "CA.I.H.R1"
+    ],
+    "title": "Something is off at altitude",
+    "difficulty": 3,
+    "situation": "On a long leg at 12,000 feet, using oxygen, you misread a frequency twice and feel unusually cheerful. The flow indicator is hard to see.",
+    "decision_points": [
+      {
+        "prompt": "What do you do first?",
+        "strong_response": "Treat it as hypoxia: select maximum oxygen flow or a known good supply, check connections, flow indicator, tubing and quantity, and begin descending without waiting to prove it. Then control breathing and consider carbon monoxide, shutting off cabin heat and opening vents.",
+        "red_flags": [
+          "Finishing the leg because it is short",
+          "Assuming that wearing a cannula rules out hypoxia"
+        ]
+      },
+      {
+        "prompt": "Symptoms clear at 8,000. Do you climb back?",
+        "strong_response": "No. I stay low, land, and find the cause in the oxygen system or heater before flying at altitude again.",
+        "red_flags": [
+          "Climbing back after feeling better"
+        ]
+      }
+    ],
+    "debrief": "Descending is the treatment that works whatever the equipment fault. Hyperventilation and hypoxia feel similar, so verify oxygen first.",
+    "sources": [
+      {
+        "ref": "AIM 8-1-2"
+      },
+      {
+        "ref": "AIM 8-1-3"
+      },
+      {
+        "ref": "AIM 8-1-4"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-015",
+    "acs": [
+      "CA.I.H.K1h",
+      "CA.I.H.R1",
+      "CA.I.D.R1",
+      "CA.I.D.R4"
+    ],
+    "title": "The fourth leg",
+    "difficulty": 3,
+    "situation": "You have been on duty since early morning. The customer adds a night return and offers extra money. You feel you could manage.",
+    "decision_points": [
+      {
+        "prompt": "How do you assess yourself?",
+        "strong_response": "Honestly against IMSAFE: hours awake, sleep last night, food, hydration, stress. Fatigue degrades judgment before I notice. I also confirm night passenger currency and aircraft night equipment. If I would not have planned this flight this morning, I decline.",
+        "red_flags": [
+          "Using coffee as the plan",
+          "Judging only by whether you feel sleepy"
+        ]
+      },
+      {
+        "prompt": "How do you say no and keep the customer?",
+        "strong_response": "Offer a morning departure, lodging or ground transport, and explain it as a standard I apply to every customer. I make limits known when booking.",
+        "red_flags": [
+          "Accepting because of the money",
+          "Leaving the limit to the customer"
+        ]
+      }
+    ],
+    "debrief": "Part 91 commercial flying may have no prescribed duty limit for a given operation, so personal limits matter. Fatigue is a risk the pilot controls before departure.",
+    "sources": [
+      {
+        "ref": "14 CFR 61.57(b)"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-016",
+    "acs": [
+      "CA.IX.D.K3c",
+      "CA.IX.D.R1",
+      "CA.IX.B.R1"
+    ],
+    "title": "Shortcut across the bay",
+    "difficulty": 2,
+    "situation": "A paying passenger asks you to fly the direct route across open water, well beyond gliding distance. No flotation equipment is on board.",
+    "decision_points": [
+      {
+        "prompt": "Can you take the shortcut?",
+        "strong_response": "Not for hire without approved flotation gear readily available to each occupant and a pyrotechnic signaling device. I would fly a route within gliding distance of shore, or equip and brief properly.",
+        "red_flags": [
+          "Relying on the short time over water",
+          "Applying only the rules for large airplanes"
+        ]
+      },
+      {
+        "prompt": "With the equipment, what else would you plan?",
+        "strong_response": "Water temperature, wearing vests uninflated, raft and locator, altitude for glide range and radio, flight plan and ditching briefing.",
+        "red_flags": [
+          "No exit or inflation briefing"
+        ]
+      }
+    ],
+    "debrief": "Regulation sets the minimum equipment; survival in cold water depends on much more than the minimum.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.205(b)"
+      },
+      {
+        "ref": "AIM 6-3-3"
+      },
+      {
+        "ref": "AIM 6-2-6"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-017",
+    "acs": [
+      "CA.XI.A.K2"
+    ],
+    "title": "The squawk nobody wants",
+    "difficulty": 2,
+    "situation": "After a flight the flap motor hesitated once on retraction. The next booking is in 40 minutes and the dispatcher asks you not to write it up unless you are sure.",
+    "decision_points": [
+      {
+        "prompt": "What do you do?",
+        "strong_response": "Record exactly what happened and tell maintenance and the next pilot. I do not need to diagnose it to report it. Someone qualified decides whether the airplane is airworthy.",
+        "red_flags": [
+          "Cycling it once on the ground and saying nothing",
+          "Passing it on verbally only"
+        ]
+      },
+      {
+        "prompt": "The dispatcher says you are costing money.",
+        "strong_response": "I offer help rearranging the booking and keep the entry. An unreported fault can reappear on approach with a pilot who was not warned.",
+        "red_flags": [
+          "Removing or softening the entry"
+        ]
+      }
+    ],
+    "debrief": "Documentation protects the next pilot and passengers and is part of the job, including when it is inconvenient.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.405"
+      },
+      {
+        "ref": "14 CFR 91.7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-018",
+    "acs": [
+      "CA.I.D.R4",
+      "CA.IX.B.R5",
+      "CA.IX.B.R1"
+    ],
+    "title": "Just a little lower",
+    "difficulty": 2,
+    "situation": "A paying photography client asks you to descend and tighten your turns over a neighborhood for a better shot.",
+    "decision_points": [
+      {
+        "prompt": "What limits apply?",
+        "strong_response": "Over a congested area I need at least 1,000 feet above the highest obstacle within 2,000 feet, and anywhere an altitude that allows an emergency landing without undue hazard. I also keep speed and coordination margins in the turns. I will not go below either limit for a picture.",
+        "red_flags": [
+          "Treating a paying client as authority to descend",
+          "Ignoring the engine-failure requirement"
+        ]
+      },
+      {
+        "prompt": "How do you prevent this next time?",
+        "strong_response": "Brief altitudes, bank and airspeed limits before the flight, suggest a longer lens, and keep my eyes on flying while the client handles the camera. I also confirm beforehand that the operation itself is one I am authorized to conduct.",
+        "red_flags": [
+          "Negotiating limits in the middle of a turn"
+        ]
+      }
+    ],
+    "debrief": "Low, slow, steep and distracted is a classic loss-of-control setup. Limits briefed on the ground are easy to hold in the air.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.119"
+      },
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 3"
+      }
+    ]
+  }
+]

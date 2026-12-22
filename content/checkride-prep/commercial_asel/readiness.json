@@ -1,0 +1,338 @@
+[
+  {
+    "id": "CAS-C-I",
+    "acs": [
+      "CA.I.A.K2",
+      "CA.I.A.K3",
+      "CA.I.B.K3a",
+      "CA.I.B.R1",
+      "CA.I.C.R1a",
+      "CA.I.D.R4",
+      "CA.I.F.R1",
+      "CA.I.H.K4"
+    ],
+    "area": "I",
+    "title": "Preflight Preparation",
+    "ready_when": [
+      "Explains what a commercial certificate does and does not allow, and identifies a compensation or holding-out problem in a new scenario",
+      "Determines airworthiness and inoperative-equipment status from records and rules for the specific operation",
+      "Makes a go/no-go decision from weather, performance, loading and pilot condition with stated margins"
+    ],
+    "not_ready_signs": [
+      "Says a commercial certificate permits any paid flying",
+      "Quotes numbers without applying them to the airplane, weather or flight in front of them",
+      "Cannot say what would change the decision"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-II",
+    "acs": [
+      "CA.II.A.K2",
+      "CA.II.A.R4",
+      "CA.II.B.K1",
+      "CA.II.B.R2",
+      "CA.II.D.R4",
+      "CA.II.F.K1a"
+    ],
+    "area": "II",
+    "title": "Preflight Procedures",
+    "ready_when": [
+      "Conducts a preflight inspection and explains why each item matters and what a defect looks like",
+      "Gives a complete passenger briefing and manages distractions",
+      "Taxis and performs before-takeoff checks with a briefed plan for a rejected takeoff or engine failure"
+    ],
+    "not_ready_signs": [
+      "Recites checklist items without knowing their purpose",
+      "Skips or rushes the passenger briefing",
+      "Heads down while taxiing or unsure of a clearance without asking"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.107"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-III",
+    "acs": [
+      "CA.III.A.K3",
+      "CA.III.A.K5",
+      "CA.III.A.K8",
+      "CA.III.A.R2",
+      "CA.III.B.K2",
+      "CA.III.B.R1"
+    ],
+    "area": "III",
+    "title": "Airport and Seaplane Base Operations",
+    "ready_when": [
+      "Communicates clearly at towered and nontowered fields and knows light signals and lost-communication actions",
+      "Selects and flies a pattern suited to conditions and traffic",
+      "Knows when to declare an emergency and what accidents and incidents require notification"
+    ],
+    "not_ready_signs": [
+      "Relies on the radio alone for traffic",
+      "Cannot read light gun signals",
+      "Hesitates to declare an emergency or does not know where reporting requirements are found"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.123"
+      },
+      {
+        "ref": "49 CFR 830.5"
+      },
+      {
+        "ref": "AIM 6-1-2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-IV",
+    "acs": [
+      "CA.IV.A.R3a",
+      "CA.IV.B.K1",
+      "CA.IV.E.R1",
+      "CA.IV.M.K4",
+      "CA.IV.N.K4",
+      "CA.IV.N.R1"
+    ],
+    "area": "IV",
+    "title": "Takeoffs, Landings, and Go-Arounds",
+    "ready_when": [
+      "Selects runway and configuration from computed performance and states abort and go-around criteria in advance",
+      "Flies stabilized approaches with sound energy management, including the power-off accuracy approach",
+      "Goes around promptly when criteria are not met"
+    ],
+    "not_ready_signs": [
+      "Continues an unstable approach",
+      "Has no rejected-takeoff point",
+      "Raises the nose to stretch a glide"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-V",
+    "acs": [
+      "CA.V.A.K2d",
+      "CA.V.A.K2c",
+      "CA.V.B.K1",
+      "CA.V.C.R6",
+      "CA.V.D.K2",
+      "CA.V.E.K3",
+      "CA.V.E.R7"
+    ],
+    "area": "V",
+    "title": "Performance Maneuvers and Ground Reference Maneuvers",
+    "ready_when": [
+      "Explains load factor, maneuvering speed, rate and radius of turn and overbanking in the context of each maneuver",
+      "Describes how wind and groundspeed change bank and pivotal altitude",
+      "Keeps coordination, traffic scan and a forced-landing option while maneuvering"
+    ],
+    "not_ready_signs": [
+      "Describes control movements without the aerodynamics",
+      "Cannot say why maneuvering speed changes with weight",
+      "Fixates inside or on the reference point"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-VI",
+    "acs": [
+      "CA.VI.A.K1",
+      "CA.VI.A.K7",
+      "CA.VI.B.K2",
+      "CA.VI.B.R4",
+      "CA.VI.C.R3",
+      "CA.VI.D.K2",
+      "CA.VI.D.R4"
+    ],
+    "area": "VI",
+    "title": "Navigation",
+    "ready_when": [
+      "Plans and flies by pilotage and dead reckoning and corrects estimates from actual results",
+      "Uses electronic navigation while cross-checking it, and continues safely when it fails",
+      "Diverts promptly with reasonable heading, time and fuel estimates, and asks for help early when uncertain"
+    ],
+    "not_ready_signs": [
+      "Depends on the moving map to know position",
+      "Computes everything before turning toward the alternate",
+      "Delays calling for help"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "AIM 6-1-2"
+      },
+      {
+        "ref": "AIM 1-1-17"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-VII",
+    "acs": [
+      "CA.VII.A.K1",
+      "CA.VII.B.K4",
+      "CA.VII.C.R1",
+      "CA.VII.D.K3",
+      "CA.VII.E.K2",
+      "CA.VII.E.K3"
+    ],
+    "area": "VII",
+    "title": "Slow Flight and Stalls",
+    "ready_when": [
+      "Explains stalls in terms of angle of attack, load factor and coordination",
+      "Links each stall demonstration to a real-world situation and recognizes it early",
+      "States the spin recovery procedure for the airplane flown and how spins develop"
+    ],
+    "not_ready_signs": [
+      "Treats stall speed as fixed",
+      "Cannot say what cross-controlled or uncoordinated flight does at the stall",
+      "Recovers by adding power without first reducing angle of attack"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-VIII",
+    "acs": [
+      "CA.VIII.A.K1",
+      "CA.VIII.A.K2b",
+      "CA.VIII.A.R4",
+      "CA.VIII.B.K1",
+      "CA.VIII.B.K2d"
+    ],
+    "area": "VIII",
+    "title": "High-Altitude Operations",
+    "ready_when": [
+      "Applies the oxygen rules to a scenario and calculates quantity for all occupants",
+      "Recognizes hypoxia cues and describes immediate actions",
+      "Describes oxygen system types, safe handling and pressurization failures"
+    ],
+    "not_ready_signs": [
+      "Mixes up who must use and who must be provided with oxygen",
+      "Waits for certainty before acting on symptoms",
+      "Unaware of fire precautions around oxygen"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "AIM 8-1-2"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-IX",
+    "acs": [
+      "CA.IX.A.K2",
+      "CA.IX.B.K1",
+      "CA.IX.B.R5",
+      "CA.IX.C.K3",
+      "CA.IX.C.R1",
+      "CA.IX.D.K1",
+      "CA.IX.D.R1"
+    ],
+    "area": "IX",
+    "title": "Emergency Operations",
+    "ready_when": [
+      "Performs memory items for the airplane from recall and follows with the checklist",
+      "Chooses a landing area and manages energy with wind and terrain considered",
+      "Diagnoses system failures and states what equipment and survival gear the route calls for"
+    ],
+    "not_ready_signs": [
+      "Troubleshoots before establishing glide",
+      "Uses a generic procedure that conflicts with the POH",
+      "No plan for failure just after takeoff"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.207"
+      }
+    ]
+  },
+  {
+    "id": "CAS-C-XI",
+    "acs": [
+      "CA.XI.A.K1",
+      "CA.XI.A.K2",
+      "CA.XI.A.R1",
+      "CA.XI.A.R4"
+    ],
+    "area": "XI",
+    "title": "Postflight Procedures",
+    "ready_when": [
+      "Shuts down and secures the airplane using the checklist and performs a postflight inspection",
+      "Records discrepancies clearly enough for maintenance to act",
+      "Keeps passengers safe on the ramp and follows airport security procedures"
+    ],
+    "not_ready_signs": [
+      "Leaves switches or control locks wrong",
+      "Reports a defect only verbally",
+      "Lets passengers out with the propeller turning"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "14 CFR 91.405"
+      }
+    ]
+  }
+]

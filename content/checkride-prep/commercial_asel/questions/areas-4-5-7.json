@@ -1,0 +1,3565 @@
+[
+  {
+    "id": "CAS-Q-IV-A-001",
+    "acs": [
+      "CA.IV.A.K1",
+      "CA.IV.C.K1",
+      "CA.IV.E.K1"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "It's a hot afternoon at a field well above sea level. Explain what that does to your takeoff and climb, and why.",
+    "model_answer": "High field elevation, high temperature and, to a lesser degree, high humidity all raise density altitude. The air is less dense, so a normally aspirated engine makes less power, the propeller produces less thrust and the wing needs a higher true airspeed for the same lift. I rotate at the same indicated speeds, but the ground speed is higher, the roll is longer and the climb gradient is shallower. A headwind helps; a tailwind hurts. I use POH data for the actual conditions before deciding.",
+    "explanation": "Indicated speeds describe what the wing feels. Thin air raises the true and ground speed needed to reach them while also reducing the excess power available to accelerate and climb, so both penalties stack.",
+    "common_mistakes": [
+      "Raising the rotation indicated airspeed to compensate",
+      "Treating humidity, temperature and elevation as separate problems instead of one density effect",
+      "Using sea-level performance from memory"
+    ],
+    "dpe_evaluating": "Whether the applicant connects atmospheric conditions to engine, propeller and wing performance and then to a runway decision.",
+    "real_world": "A departure that works on a cool morning may not clear the same trees in the afternoon.",
+    "requirement_level": "mixed",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "Your computed takeoff distance fits with very little to spare. What are your options?",
+      "How does a runway slope change the picture?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-002",
+    "acs": [
+      "CA.IV.A.K2",
+      "CA.IV.C.K2",
+      "CA.IV.E.K2"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 1,
+    "question": "What is the difference between VX and VY, and when do you use each?",
+    "model_answer": "VX is the best angle of climb: the most altitude gained per unit of horizontal distance. I use it to clear an obstacle. VY is the best rate of climb: the most altitude per unit of time, which I use to get up to a safe altitude efficiently once obstacles are behind me. VX comes from the greatest excess thrust and VY from the greatest excess power. As altitude increases VX rises and VY falls, converging at the absolute ceiling. I take the actual numbers from my POH.",
+    "explanation": "Angle depends on thrust left over after drag; rate depends on power left over, which includes speed. That is why the two optimums sit at different airspeeds and move toward each other as excess performance disappears.",
+    "common_mistakes": [
+      "Swapping the definitions",
+      "Assuming the speeds are fixed at all weights and altitudes",
+      "Holding VX long after obstacles are cleared, with poor cooling and visibility"
+    ],
+    "dpe_evaluating": "Understanding of climb performance, not only recall of two numbers.",
+    "real_world": "On a short strip the choice between VX and VY decides whether you clear the far-end obstacle.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Published values are aircraft-specific and may vary with weight, configuration and altitude.",
+    "follow_ups": [
+      "Why is engine cooling a concern at VX?",
+      "What do you do if you are below VX just after liftoff?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-003",
+    "acs": [
+      "CA.IV.A.K3",
+      "CA.IV.C.K3",
+      "CA.IV.E.K3"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "How do you decide the takeoff configuration for a normal, a soft-field and a short-field departure in your airplane?",
+    "model_answer": "I use the POH/AFM procedure for each. That tells me the flap setting, power and mixture technique, trim, any cowl flap or propeller setting, rotation speed and climb speed. Flaps add lift and shorten the roll but add drag that can reduce climb, so the recommended setting is a tested compromise for that airplane, not something to improvise. Soft-field technique aims to get weight off the wheels early; short-field technique aims to clear an obstacle in the least distance. I recompute performance for the configuration I intend to use.",
+    "explanation": "Performance charts are only valid for the configuration and technique they were measured with. Borrowing a setting from another type breaks that link. It also keeps your runway and climb calculations honest.",
+    "common_mistakes": [
+      "Using a flap setting learned in a different airplane",
+      "Reading a short-field chart and then flying a different procedure",
+      "Retracting flaps abruptly near the ground"
+    ],
+    "dpe_evaluating": "Whether configuration choices come from the manufacturer's data and a stated reason.",
+    "real_world": "Many rental fleets contain similar airplanes with different procedures.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "What happens if you retract takeoff flaps too early?",
+      "The POH has no soft-field procedure. What then?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-004",
+    "acs": [
+      "CA.IV.A.R1",
+      "CA.IV.C.R1",
+      "CA.IV.E.R1"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "You're cleared for a runway with a light tailwind because it's closer. How do you decide whether to accept it?",
+    "model_answer": "I am the final authority, so I check before accepting. I compare POH takeoff distance, including the tailwind, density altitude, weight, surface and slope, against the runway available, then add a personal margin. I also look at obstacles and climb gradient off that end, the wind trend, and my options if the engine quits. Regulation requires me to know runway lengths and takeoff data. If the numbers or the margin don't work, I ask for the into-wind runway or wait.",
+    "explanation": "A clearance says ATC can fit you in, not that the airplane can do it. Tailwind adds ground speed and distance and flattens the climb path over the ground, all at once.",
+    "common_mistakes": [
+      "Accepting the runway because it was assigned",
+      "Ignoring slope and surface",
+      "Using total runway length when departing from an intersection"
+    ],
+    "dpe_evaluating": "Runway selection based on data and margins, plus willingness to decline.",
+    "real_world": "Asking for the longer or into-wind runway usually costs a few minutes of taxi.",
+    "requirement_level": "mixed",
+    "caveats": "The regulation requires familiarity with the data; the added margin is a recommended personal minimum.",
+    "follow_ups": [
+      "An intersection departure is offered. What changes?",
+      "What tailwind limit does your POH state, if any?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "AIM 4-3-10"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-005",
+    "acs": [
+      "CA.IV.A.R2a",
+      "CA.IV.C.R2a",
+      "CA.IV.E.R2a"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Talk me through control inputs for a crosswind takeoff and why they change during the roll.",
+    "model_answer": "Before the roll I place full aileron into the wind, and hold the elevator as the POH directs for that takeoff type. As airspeed builds and the ailerons become effective I progressively reduce deflection so I have just enough to keep the upwind wing down. I use rudder to keep the airplane tracking straight. I lift off cleanly, without settling back with side loads, then turn into the wind to a coordinated crab so the ground track follows the runway centerline.",
+    "explanation": "Control effectiveness grows with airspeed, so the deflection needed to counter the same crosswind shrinks. Too little early lets the wing lift; too much late rolls the airplane abruptly. Matching deflection to speed keeps the airplane level.",
+    "common_mistakes": [
+      "Neutral ailerons at the start of the roll",
+      "Holding full deflection through liftoff",
+      "Staying in a slip after liftoff instead of crabbing"
+    ],
+    "dpe_evaluating": "Positive, progressive control of the airplane in wind and an understanding of why.",
+    "real_world": "Poor crosswind technique shows up as skipping tires and drifting toward the runway edge.",
+    "requirement_level": "recommended",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "How do you calculate the crosswind component quickly?",
+      "What would make you abort?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-006",
+    "acs": [
+      "CA.IV.A.R2b",
+      "CA.IV.C.R2b",
+      "CA.IV.E.R2b"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "There are thunderstorm cells near the field and pilot reports of airspeed changes on departure. Do you go, and how does wind shear threaten a takeoff?",
+    "model_answer": "Wind shear is a rapid change in wind speed or direction. A microburst can give a headwind that raises airspeed, then a downdraft, then a tailwind that removes airspeed and climb capability when I have little altitude. A light airplane may not be able to out-climb it. With cells nearby and shear reports, I delay. I check METARs, TAF remarks, radar, any airport wind shear alerts and pilot reports. If I ever meet shear after liftoff, I use maximum power and protect angle of attack.",
+    "explanation": "The first part of an encounter can look like good performance. The loss comes when the headwind turns to tailwind, and recovery depends on altitude and excess power that a small airplane often lacks.",
+    "common_mistakes": [
+      "Planning to fly through because the runway is dry and visible",
+      "Reducing power during the performance-increasing phase",
+      "Assuming no alert means no shear"
+    ],
+    "dpe_evaluating": "Recognition of the hazard and a conservative go/no-go.",
+    "real_world": "Waiting a short time often lets a small convective cell move or die.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where can you get wind shear information at a towered field?",
+      "What clues suggest a dry microburst?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-24"
+      },
+      {
+        "ref": "AIM 4-3-7"
+      },
+      {
+        "ref": "AIM 7-1-22"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-007",
+    "acs": [
+      "CA.IV.A.R2c",
+      "CA.IV.C.R2c",
+      "CA.IV.E.R2c"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Why is a tailwind takeoff more costly than the headwind benefit would suggest?",
+    "model_answer": "With a tailwind I must accelerate to a higher ground speed to reach the same indicated airspeed, so the ground roll grows, and it takes longer to get there with the engine working against rolling friction. After liftoff the same climb rate is spread over more ground, so the climb angle over obstacles is shallower. A rejected takeoff also needs more room because I am moving faster over the ground. I check the POH for tailwind data or limits and use the other runway when I can.",
+    "explanation": "Distance depends on ground speed squared more than on airspeed, so wind effects on the roll are not symmetrical or intuitive. Charts, not estimates, should decide.",
+    "common_mistakes": [
+      "Applying the headwind correction in reverse without checking the chart note",
+      "Forgetting the reduced climb angle",
+      "Missing a wind shift at the windsock"
+    ],
+    "dpe_evaluating": "Understanding how wind changes ground speed, distance and obstacle clearance.",
+    "real_world": "Calm-wind runway designations can leave you with a small tailwind that matters on a short strip.",
+    "requirement_level": "recommended",
+    "caveats": "Tailwind correction factors and limits are aircraft-specific.",
+    "follow_ups": [
+      "How does your POH correct for tailwind?",
+      "The windsock disagrees with the AWOS. Which do you use?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-008",
+    "acs": [
+      "CA.IV.A.R2d",
+      "CA.IV.C.R2d",
+      "CA.IV.E.R2d"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "A large jet just departed your runway. Where is the wake and how do you avoid it?",
+    "model_answer": "Vortices start at rotation and end at touchdown, are strongest when the generating airplane is heavy, clean and slow, sink below its path, and move outward near the ground. A light quartering tailwind is the worst case. I want to rotate before the jet's rotation point, stay above its climb path and turn clear, or wait. ATC applies some intervals, but the responsibility to avoid wake stays with me, and I can ask to delay regardless of a takeoff clearance.",
+    "explanation": "Induced roll can exceed a small airplane's aileron authority, especially when its wingspan sits inside the vortex. Avoiding the area below and behind is the only reliable protection. Small margins disappear quickly.",
+    "common_mistakes": [
+      "Relying on ATC separation alone",
+      "Forgetting crosswind can hold the upwind vortex on the runway",
+      "Accepting an intersection departure that puts rotation beyond the jet's"
+    ],
+    "dpe_evaluating": "Practical visualization of vortex location and an avoidance plan.",
+    "real_world": "At mixed-traffic airports this is a routine departure decision.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "The jet made a low approach instead. Does that change anything?",
+      "What interval does the AIM suggest after a larger aircraft's touch-and-go?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-4-3"
+      },
+      {
+        "ref": "AIM 7-4-4"
+      },
+      {
+        "ref": "AIM 7-4-6"
+      },
+      {
+        "ref": "AIM 7-4-8"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-009",
+    "acs": [
+      "CA.IV.A.R2e",
+      "CA.IV.C.R2e",
+      "CA.IV.E.R2e"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Your departure strip is wet grass with soft patches. What changes, and what do you need to know first?",
+    "model_answer": "Grass, mud, snow and standing water add drag and slow acceleration, and wet surfaces reduce braking if I abort. I check POH surface corrections, look at the field or talk to someone who has, and identify soft spots and slope. I plan soft-field technique, keep moving while lining up, set a clear abort point, and check obstacles beyond. If the data doesn't cover the conditions or the margin is thin, I offload or don't go.",
+    "explanation": "Surface condition affects both ends of the decision: how quickly the airplane reaches flying speed and how quickly it can stop if it does not. A soft surface also decides whether you can stop or taxi at all.",
+    "common_mistakes": [
+      "Applying paved-runway numbers",
+      "Stopping on the soft surface to run checks",
+      "No abort point"
+    ],
+    "dpe_evaluating": "Assessment of takeoff surface as a performance and risk factor.",
+    "real_world": "Grass strips change quickly after rain.",
+    "requirement_level": "mixed",
+    "caveats": "Surface correction factors are aircraft-specific.",
+    "follow_ups": [
+      "Where would you place your abort point?",
+      "How does an upslope interact with a soft surface?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-010",
+    "acs": [
+      "CA.IV.A.R3a",
+      "CA.IV.C.R3a",
+      "CA.IV.E.R3a"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Brief me your rejected takeoff plan before you roll.",
+    "model_answer": "Before takeoff I pick a point on the runway where the airplane must be airborne. I name abort triggers: low engine power or abnormal indications, poor acceleration, airspeed not rising, a runway incursion, a door or control problem, or not flying by that point. If one occurs before liftoff I close the throttle, apply braking as needed while keeping directional control, and advise ATC. If there is a fire, I follow the POH shutdown procedure. I do not try to fix a problem during the roll.",
+    "explanation": "Deciding the triggers in advance removes hesitation when runway is disappearing. The AFH suggests POH takeoff plus landing ground roll as an estimate of accelerate-stop distance. Both must be known before power is applied.",
+    "common_mistakes": [
+      "No abort point",
+      "Looking inside to troubleshoot during the roll",
+      "Harsh braking that loses directional control"
+    ],
+    "dpe_evaluating": "Whether a specific, rehearsed plan exists before it is needed.",
+    "real_world": "A rejected takeoff is often the cheapest way to handle a problem.",
+    "requirement_level": "recommended",
+    "caveats": "The estimate of runway needed is a planning aid, not certified accelerate-stop data.",
+    "follow_ups": [
+      "How would you estimate accelerate-stop distance?",
+      "Airspeed reads zero halfway down. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-011",
+    "acs": [
+      "CA.IV.A.R3b",
+      "CA.IV.C.R3b",
+      "CA.IV.E.R3b"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "The engine quits at 300 feet after takeoff. What do you do, and what about turning back?",
+    "model_answer": "First I lower the nose promptly to hold a safe glide airspeed, because at climb attitude without power the wing is near the critical angle of attack. I keep it coordinated, choose a landing area mostly ahead with gentle turns, run the POH items time allows, declare, and secure the airplane before touchdown. From 300 feet I would not turn back. A turnback needs a minimum altitude established through training for that airplane and conditions, briefed before takeoff.",
+    "explanation": "A turnback takes more than 180 degrees of turning plus alignment, while pulling to stretch the glide invites a stall or spin. A controlled landing ahead is usually far more survivable.",
+    "common_mistakes": [
+      "Holding the pitch attitude too long",
+      "Steep skidding turn back toward the runway",
+      "No briefed plan for off-airport options"
+    ],
+    "dpe_evaluating": "Priority on airplane control and a realistic, pre-planned response.",
+    "real_world": "Brief altitudes and directions for each runway before power up.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What determines your turnback altitude?",
+      "How does wind influence which way you would turn?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-012",
+    "acs": [
+      "CA.IV.A.R4",
+      "CA.IV.C.R4",
+      "CA.IV.E.R4",
+      "CA.IV.N.R5"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 1,
+    "question": "How do you manage collision hazards around takeoff and go-around?",
+    "model_answer": "Before taking the runway I check final, base and both directions of the runway, listen for traffic and announce intentions. During the climb and any go-around I lower the nose periodically or use shallow turns to see ahead, follow pattern procedures, and keep lights on. On a go-around with traffic on the runway I move to the side so I can see it. I also watch for wildlife and known obstructions such as towers and terrain.",
+    "explanation": "High nose attitudes hide what is ahead, and traffic converges near runways. Radio calls help but never replace looking, especially where not everyone has a radio.",
+    "common_mistakes": [
+      "Relying on radio or traffic display alone",
+      "Not checking final before entering",
+      "Climbing straight into the path of departing traffic during a go-around"
+    ],
+    "dpe_evaluating": "Active visual and radio scanning in the highest-density area of flight.",
+    "real_world": "Non-radio traffic and straight-in approaches are real at non-towered fields.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where would you expect conflicting traffic at a non-towered field?",
+      "A departing airplane is under you on go-around. Where do you go?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "AIM 4-4-15"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-013",
+    "acs": [
+      "CA.IV.A.R5",
+      "CA.IV.C.R5",
+      "CA.IV.E.R5"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "Why is the initial climb a high-risk place for a stall, spin or controlled flight into terrain?",
+    "model_answer": "Angle of attack is high, airspeed is near the lower end, power is high so left-turning tendencies want yaw, and there is little altitude to recover. Distraction, a heavy airplane, high density altitude or an attempt to out-climb rising terrain by pulling can put me past the critical angle. Uncoordinated flight at that moment can start a spin. I fly known speeds, stay coordinated, keep turns modest, and pick a departure path with terrain clearance planned in advance.",
+    "explanation": "Pulling harder does not create more climb once excess power is gone; it only reduces airspeed. Terrain has to be solved by planning, not by pitch.",
+    "common_mistakes": [
+      "Raising the nose to force clearance",
+      "Ignoring right rudder",
+      "Steep early turns"
+    ],
+    "dpe_evaluating": "Awareness of the combination of low altitude and low energy.",
+    "real_world": "Mountain departures may require a planned circling climb or a different time of day.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How does bank change stall speed in this phase?",
+      "What is your plan if terrain ahead exceeds your climb gradient?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-014",
+    "acs": [
+      "CA.IV.A.R6",
+      "CA.IV.C.R6",
+      "CA.IV.E.R6"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "A door pops open just after liftoff. How do you keep that from becoming an accident?",
+    "model_answer": "Fly the airplane first: hold attitude, airspeed and coordination. An open door is usually noisy but not a control emergency in most light airplanes; I check the POH for mine. I avoid reaching across at low altitude, climb to a safe altitude or continue the pattern, and either return normally or deal with it when workload allows. I tell passengers not to touch it, and brief this on the ground. More generally I defer non-essential tasks, radio included, until the airplane is stable.",
+    "explanation": "Accidents from minor anomalies come from the pilot leaving the flying task. Prioritizing aviate, navigate, communicate keeps attention where the risk is.",
+    "common_mistakes": [
+      "Trying to close the door at low altitude",
+      "Rushing the return and landing unstabilized",
+      "Letting a passenger or radio call break the scan"
+    ],
+    "dpe_evaluating": "Task prioritization and recovery of situational awareness under distraction.",
+    "real_world": "Startle is predictable; a briefed response blunts it.",
+    "requirement_level": "recommended",
+    "caveats": "Handling characteristics with an open door or window are aircraft-specific.",
+    "follow_ups": [
+      "Name other distractions you expect on departure.",
+      "What would make you return immediately?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-A-015",
+    "acs": [
+      "CA.IV.A.R7",
+      "CA.IV.N.R8"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "What do you do to prevent a runway incursion before takeoff and after landing or a go-around?",
+    "model_answer": "I keep the airport diagram out, review hot spots, and write down complex taxi instructions. I read back runway assignments and hold-short instructions, and never cross a hold line without the clearance required. At the line-up I verify runway numbers against heading and check final. After landing I exit before doing flows and stay past the hold lines. I minimize head-down tasks while moving, and when unsure I stop and ask ATC.",
+    "explanation": "A runway incursion is any incorrect presence on the protected area of a runway, so an airplane, vehicle or person can create one. Most prevention is communication, airport knowledge and flight deck discipline.",
+    "common_mistakes": [
+      "Programming avionics while taxiing",
+      "Assuming a clearance to cross",
+      "Reading back without the hold-short"
+    ],
+    "dpe_evaluating": "Disciplined surface procedures and communication.",
+    "real_world": "Unfamiliar towered airports and night operations deserve a slower taxi.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What does a hold short line look like and which side may you cross freely?",
+      "How do you handle a confusing taxi clearance?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 1"
+      },
+      {
+        "ref": "AIM 4-3-18"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-001",
+    "acs": [
+      "CA.IV.B.K1",
+      "CA.IV.D.K1",
+      "CA.IV.F.K1"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "What is a stabilized approach, and how does energy management fit into it?",
+    "model_answer": "The airplane is on a steady descent path to the aiming point, in the intended configuration, at the target airspeed, trimmed, aligned, with only small corrections. Energy is altitude plus airspeed: power adds energy, drag removes it, and elevator trades one form for the other. So I read high or fast as excess energy and low or slow as a deficit, and correct early with coordinated pitch and power. If I am not stabilized by my gate, I go around.",
+    "explanation": "A constant energy state means the flare starts from the same conditions every time. Large late corrections change energy faster than you can judge it. It also gives a clear basis for deciding to go around.",
+    "common_mistakes": [
+      "Chasing airspeed with pitch alone while ignoring path",
+      "Salvaging a high, fast approach on short final",
+      "No defined gate"
+    ],
+    "dpe_evaluating": "Understanding of path and speed control together, and a decision point.",
+    "real_world": "Most landing problems begin several hundred feet before touchdown.",
+    "requirement_level": "recommended",
+    "caveats": "Stabilized-approach heights are recommendations; the AFH describes typical VMC and IMC go-around gates.",
+    "follow_ups": [
+      "You are low and slow. What is your correction?",
+      "What gates do you use in the pattern?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 4"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-002",
+    "acs": [
+      "CA.IV.B.K2",
+      "CA.IV.D.K2",
+      "CA.IV.F.K2"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "How do gusty wind and high density altitude change your approach and landing?",
+    "model_answer": "In gusts I add a margin, commonly half the gust factor to the normal approach speed if the POH allows, and I accept a longer distance. At high density altitude I fly the same indicated speed but true airspeed and ground speed are higher, so the landing roll is longer, sink is more noticeable and go-around climb is weak. A headwind steepens my path over the ground and shortens the roll; a wind that dies near the surface can cost airspeed.",
+    "explanation": "The wing responds to indicated speed, but the runway is consumed at ground speed. Gust additives buy stall margin at the price of distance, so both must be weighed. Both are checked in the performance data.",
+    "common_mistakes": [
+      "Adding large amounts of speed for gusts and floating",
+      "Increasing indicated speed because of altitude",
+      "Ignoring wind gradient on short final"
+    ],
+    "dpe_evaluating": "Linking conditions to speed, distance and go-around capability.",
+    "real_world": "A gust additive on a short runway can consume the margin you thought you had.",
+    "requirement_level": "mixed",
+    "caveats": "The half-gust additive is a handbook rule of thumb; use the manufacturer's figure when given.",
+    "follow_ups": [
+      "Normal approach is 70 knots and gusts add 15. What speed?",
+      "How does a full-flap choice change in strong gusts?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-003",
+    "acs": [
+      "CA.IV.B.K3",
+      "CA.IV.D.K3",
+      "CA.IV.F.K3"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Compare the crab and wing-low methods for crosswind correction, and tell me when the airplane's limit is reached.",
+    "model_answer": "In the crab the wings are level and the nose points into the wind so the track follows the centerline; I must align with rudder just before touchdown. In the wing-low method I align the nose with rudder and stop drift with bank into the wind, landing upwind main wheel first. Many pilots crab on final and transition before the flare. If full opposite rudder cannot keep the nose straight with the bank needed, the wind exceeds what the airplane can do, so I use another runway or airport.",
+    "explanation": "Touching down drifting or crabbed imposes side loads and starts directional problems. The sideslip runs out when rudder authority is exhausted, which decreases as speed decays. Knowing this limit beforehand makes the diversion easy.",
+    "common_mistakes": [
+      "Removing the crab too early or late",
+      "Relaxing aileron after touchdown",
+      "Treating demonstrated crosswind as irrelevant"
+    ],
+    "dpe_evaluating": "Correct technique and recognition of the airplane's and pilot's limits.",
+    "real_world": "Ailerons should keep increasing into the wind as you slow on the rollout.",
+    "requirement_level": "recommended",
+    "caveats": "Demonstrated crosswind values are aircraft-specific and are not necessarily limitations.",
+    "follow_ups": [
+      "What does demonstrated crosswind component mean in your POH?",
+      "How do ground operations change after landing?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-004",
+    "acs": [
+      "CA.IV.B.R1",
+      "CA.IV.D.R1",
+      "CA.IV.F.R1",
+      "CA.IV.M.R1"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "You're choosing where and how to land at an unfamiliar field. What drives runway, path and touchdown point?",
+    "model_answer": "I consider wind and crosswind component, landing distance from the POH for the conditions, runway length, slope, surface and lighting, obstacles on the approach, displaced thresholds, and my own recent proficiency. I pick an aiming point that gives obstacle clearance and leaves stopping room, plus a go-around path. Regulation requires me to know runway lengths and landing data. If my skill or the airplane's performance leaves thin margins, I go somewhere else.",
+    "explanation": "The best runway on paper may be unsuitable for this pilot today. Selection is a three-way fit between conditions, airplane data and current skill. Honest self-assessment is part of the calculation.",
+    "common_mistakes": [
+      "Choosing the runway only by wind",
+      "Forgetting a displaced threshold",
+      "Overestimating proficiency"
+    ],
+    "dpe_evaluating": "Integrated judgment about where to touch down and why.",
+    "real_world": "Decide your alternate field before you are low and busy.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "What is your personal crosswind limit and how did you set it?",
+      "How would a downhill runway change your plan?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-005",
+    "acs": [
+      "CA.IV.B.R2a",
+      "CA.IV.D.R2a",
+      "CA.IV.F.R2a",
+      "CA.IV.M.R2a"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "During the flare in a crosswind, what are your hands and feet doing and why?",
+    "model_answer": "As airspeed falls the controls lose effectiveness, so I progressively add aileron into the wind to keep the upwind wing down and continue rudder to hold the nose aligned with the runway. I touch the upwind main first, then the downwind main, then the nosewheel. On the rollout I keep increasing aileron to full deflection as I slow, and steer with rudder. If I drift or cannot stay aligned, I go around.",
+    "explanation": "The crosswind stays the same while the air over the controls decreases, so more deflection is needed for the same correction. Weight on the wheels does not remove the wind's lift on the upwind wing.",
+    "common_mistakes": [
+      "Neutralizing controls at touchdown",
+      "Lowering the nose abruptly with rudder deflected",
+      "Pressing on with drift instead of going around"
+    ],
+    "dpe_evaluating": "Continuous, coordinated correction through touchdown and rollout.",
+    "real_world": "Many crosswind excursions happen after the airplane is already on the ground.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would cause weathervaning?",
+      "How does a gusty crosswind change flap choice?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-006",
+    "acs": [
+      "CA.IV.B.R2b",
+      "CA.IV.D.R2b",
+      "CA.IV.F.R2b",
+      "CA.IV.M.R2b"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "On short final the airspeed jumps up ten knots, then starts falling rapidly with a sinking feeling. What is happening and what do you do?",
+    "model_answer": "That pattern suggests wind shear, possibly a microburst: an increasing headwind followed by downdraft and tailwind. I go around immediately: full power, control pitch to avoid exceeding the critical angle of attack, delay configuration changes until the descent is arrested as the POH allows, and tell ATC or traffic. I do not try again until I understand the hazard; diverting or holding well clear is usually right.",
+    "explanation": "The initial airspeed gain tempts a power reduction just before the loss. Acting on the first sign keeps altitude available for what follows. Position and height at the start of the encounter decide the outcome.",
+    "common_mistakes": [
+      "Pulling power back during the airspeed rise",
+      "Trying to salvage the landing",
+      "Reattempting immediately without new information"
+    ],
+    "dpe_evaluating": "Recognition of shear and a decisive escape.",
+    "real_world": "A pilot report from you may protect the next airplane.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What should a wind shear PIREP include?",
+      "What weather signs would have warned you?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-24"
+      },
+      {
+        "ref": "AIM 7-1-22"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-007",
+    "acs": [
+      "CA.IV.B.R2c",
+      "CA.IV.D.R2c",
+      "CA.IV.F.R2c",
+      "CA.IV.M.R2c"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "What does an unnoticed tailwind do to your pattern and landing?",
+    "model_answer": "With a tailwind on final, my ground speed is high, the descent path over the ground is shallower for the same sink, I tend to overshoot the aiming point, and the landing roll lengthens. On a power-off approach a tailwind on downwind carries me far past the key position. A tailwind on base can cause a late turn and a temptation to overshoot and skid. I verify wind with multiple sources and go around or change runway.",
+    "explanation": "The airplane flies in the air mass, while the pilot judges the pattern from the ground. Unexpected ground speed distorts that judgment and encourages unsafe corrections. A go-around is the cheap remedy.",
+    "common_mistakes": [
+      "Forcing the airplane onto the runway",
+      "Skidding to fix an overshoot",
+      "Ignoring a windsock that changed"
+    ],
+    "dpe_evaluating": "Anticipation of wind effects on path, touchdown point and pilot behavior.",
+    "real_world": "Check the windsock again on downwind.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How does a tailwind change your power-off 180 pattern?",
+      "What is your latest point to go around?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-008",
+    "acs": [
+      "CA.IV.B.R2d",
+      "CA.IV.D.R2d",
+      "CA.IV.F.R2d",
+      "CA.IV.M.R2d"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "You're following a larger airplane to the same runway. How do you position your approach and landing?",
+    "model_answer": "I stay at or above its final approach path, note where it touches down and land beyond that point, since vortices end at touchdown. Behind a departing larger aircraft I land well before its rotation point. I watch for crosswind holding a vortex on the runway and remember a light quartering tailwind is especially hazardous. I ask the tower about spacing when in doubt, extend or go around if needed.",
+    "explanation": "Wake sinks behind the generating aircraft, so altitude relative to its path matters more than distance alone. Accepting a visual follow instruction makes separation my job. Vortices cannot be seen, so position is the only defense.",
+    "common_mistakes": [
+      "Flying a lower, normal glide path behind a heavier aircraft",
+      "Landing short of its touchdown point",
+      "Power-off accuracy practice tucked in behind a jet"
+    ],
+    "dpe_evaluating": "Wake avoidance built into the approach plan.",
+    "real_world": "With runway length to spare, aiming long is a simple protection.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "The larger aircraft is landing on a crossing runway. Now what?",
+      "How does this conflict with a short-field task?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-4-4"
+      },
+      {
+        "ref": "AIM 7-4-6"
+      },
+      {
+        "ref": "AIM 7-4-8"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-009",
+    "acs": [
+      "CA.IV.B.R2e",
+      "CA.IV.D.R2e",
+      "CA.IV.F.R2e",
+      "CA.IV.M.R2e"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "How does the landing surface or its reported condition change your plan?",
+    "model_answer": "A wet, icy or contaminated surface lengthens the stopping distance and reduces directional control, especially in a crosswind. Soft ground or tall grass calls for soft-field technique and can stop the airplane abruptly. I check NOTAMs and runway condition reports, apply any POH corrections, consider slope, and add margin. If I cannot find reliable condition information or the distance doesn't work, I choose another runway.",
+    "explanation": "Braking needs friction and weight on the wheels, and crosswind control on the ground depends on tire grip. Surface condition therefore limits both length and width. Conditions can differ along the same runway.",
+    "common_mistakes": [
+      "Planning with dry paved data",
+      "Braking hard on a slick surface",
+      "Not checking NOTAMs"
+    ],
+    "dpe_evaluating": "Surface assessment as part of performance and control planning.",
+    "real_world": "Morning frost or recent rain can change a familiar strip.",
+    "requirement_level": "mixed",
+    "caveats": "Correction factors are aircraft-specific.",
+    "follow_ups": [
+      "What is in a runway condition report?",
+      "Which surface factors does your POH publish?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-8"
+      },
+      {
+        "ref": "AIM 4-3-9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-010",
+    "acs": [
+      "CA.IV.B.R3a",
+      "CA.IV.D.R3a",
+      "CA.IV.F.R3a",
+      "CA.IV.M.R3a"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "How do you plan for a go-around before you ever start the approach?",
+    "model_answer": "I decide the gate where I must be stabilized, the triggers that send me around, the flap and speed sequence from the POH, and where I will go to avoid traffic, obstacles or terrain. On a power-off accuracy approach, the training objective is idle power, but safety still wins: if the outcome is in doubt I add power and go around. I also think about density altitude and whether the field allows a go-around at all.",
+    "explanation": "A pre-made decision is easier to execute than one invented in the flare. Some terrain-constrained strips have a point after which a go-around is no longer possible, and that point must be known.",
+    "common_mistakes": [
+      "Treating a go-around as failure",
+      "No thought of obstacles on the go-around path",
+      "Continuing a poor approach because it was a practice accuracy landing"
+    ],
+    "dpe_evaluating": "Forethought and a willingness to discontinue.",
+    "real_world": "Saying the triggers aloud in the briefing makes them harder to ignore.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would make you go around from the flare?",
+      "How would you handle a strip with rising terrain at the far end?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-011",
+    "acs": [
+      "CA.IV.B.R3b",
+      "CA.IV.D.R3b",
+      "CA.IV.F.R3b",
+      "CA.IV.M.R3b"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Tower asks you to land and hold short of the crossing runway. How do you decide, and what are you committed to?",
+    "model_answer": "I am PIC and may decline. I compare the published available landing distance with my required distance for the conditions, considering wind, weight, slope and surface, and my own ability. I want good VFR conditions and to know where the hold point is from the diagram and markings. If I accept, I read back the hold-short and must comply unless amended or an emergency arises. I can still reject the landing, then maintain separation and tell ATC promptly.",
+    "explanation": "A LAHSO clearance trades runway length for airport capacity. Deciding in advance, at preflight, prevents an on-final calculation. Accepting commits you to a shorter usable distance, so the arithmetic belongs on the ground.",
+    "common_mistakes": [
+      "Accepting without knowing the available landing distance",
+      "Reading back without the words hold short",
+      "Believing a go-around is no longer allowed"
+    ],
+    "dpe_evaluating": "Knowledge of LAHSO responsibilities and a sound accept/decline decision.",
+    "real_world": "Unable is an entirely acceptable response.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "Where is available landing distance published?",
+      "What minimum weather does the AIM describe for LAHSO?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-11"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-012",
+    "acs": [
+      "CA.IV.B.R4",
+      "CA.IV.D.R4",
+      "CA.IV.F.R4",
+      "CA.IV.M.R4"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 1,
+    "question": "What collision hazards are particular to the approach and landing, including a power-off approach?",
+    "model_answer": "Traffic converges on base and final, including straight-in arrivals, faster aircraft and airplanes without radios. A power-off 180 flies a tighter, steeper path than others expect, so I announce it and look below and behind. I check the runway itself for aircraft, vehicles and wildlife, clear before each turn, and watch obstacles on the approach. If there is a conflict I go around early.",
+    "explanation": "High-wing and low-wing airplanes each have blind areas, and a steeper path can place you above traffic you cannot see. An early go-around keeps separation while there is still height and energy to maneuver.",
+    "common_mistakes": [
+      "Turning base or final without looking",
+      "Assuming everyone follows the standard pattern",
+      "Fixating on the touchdown point"
+    ],
+    "dpe_evaluating": "Traffic awareness while concentrating on accuracy.",
+    "real_world": "Accuracy practice should yield to traffic every time.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "A straight-in reports a five-mile final while you're abeam. What do you do?",
+      "How do you clear before turning final?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 8"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "AIM 4-4-15"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-013",
+    "acs": [
+      "CA.IV.B.R5",
+      "CA.IV.D.R5",
+      "CA.IV.F.R5",
+      "CA.IV.M.R5"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "Walk me through how a base-to-final overshoot can turn into a spin.",
+    "model_answer": "A tailwind on base or a late turn carries me past the centerline. To fix it I might add inside rudder to drag the nose around, hold opposite aileron to stop the overbank, and pull back as the nose drops. That is a skidding, cross-controlled condition with rising angle of attack at pattern altitude. If the wing stalls it can roll inverted and spin with no room to recover. The right answer is a coordinated turn with moderate bank and a go-around.",
+    "explanation": "In a skid the inside wing is closer to stalling and the yaw is already present, supplying both ingredients of a spin. The AFH advises reluctance to exceed 30 degrees of bank here.",
+    "common_mistakes": [
+      "Using rudder to tighten the turn",
+      "Pulling to keep the nose up",
+      "Believing airspeed alone guarantees safety"
+    ],
+    "dpe_evaluating": "Recognition of the cross-control trap and willingness to go around.",
+    "real_world": "Plan the base turn early and accept going around.",
+    "requirement_level": "recommended",
+    "caveats": "The bank value is a handbook recommendation, not a regulation.",
+    "follow_ups": [
+      "How does load factor enter into this?",
+      "How would a slip differ from a skid here?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-014",
+    "acs": [
+      "CA.IV.B.R6",
+      "CA.IV.D.R6",
+      "CA.IV.F.R6",
+      "CA.IV.M.R6"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "On final you get a runway change, a passenger question and a checklist item you aren't sure about. How do you handle it?",
+    "model_answer": "Flying comes first. I quiet the passenger with a briefed phrase, and I do not accept a late change that would rush me; I say unable or go around and set up again. I verify gear and configuration before short final, and if anything on the checklist is in doubt I go around and resolve it with altitude. I also brief a sterile flight deck for the approach. If I feel behind the airplane, that itself is a go-around trigger.",
+    "explanation": "Workload peaks while altitude is lowest. Adding altitude and time is the most reliable way to restore situational awareness. A go-around buys both without penalty.",
+    "common_mistakes": [
+      "Accepting a sidestep while already unstable",
+      "Finishing the checklist in the flare",
+      "Ignoring the sense of being rushed"
+    ],
+    "dpe_evaluating": "Prioritization, disciplined workload management and go-around use.",
+    "real_world": "Most distractions can wait two minutes.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What items are your final verification?",
+      "How do you brief passengers about talking during landing?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-B-015",
+    "acs": [
+      "CA.IV.B.K1"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 1,
+    "question": "What airspeed and touchdown standard apply to your normal approach and landing on this practical test?",
+    "model_answer": "I fly the manufacturer's published approach speed, or if none is published, not more than 1.3 times VSO, within plus or minus 5 knots with the gust factor applied. I aim to touch down at a proper pitch attitude within 200 feet beyond or on the point I specified, with no side drift and the longitudinal axis aligned with the centerline. If I can't meet that from a stabilized approach, I go around.",
+    "explanation": "The tolerance is an outcome of energy control. Announcing the point in advance shows planning rather than chance. A go-around resets the approach to a known condition when the standard is at risk.",
+    "common_mistakes": [
+      "Quoting a private pilot touchdown tolerance",
+      "Forgetting the gust factor",
+      "Forcing the airplane down to stay inside the distance"
+    ],
+    "dpe_evaluating": "Knowledge of the standard and judgment about protecting it with a go-around.",
+    "real_world": "A consistent touchdown point is what makes short runways predictable.",
+    "requirement_level": "mixed",
+    "caveats": "Tolerances are from the commercial ACS; the speed is aircraft-specific.",
+    "follow_ups": [
+      "How do the short-field and soft-field standards differ?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-C-001",
+    "acs": [
+      "CA.IV.C.K4",
+      "CA.IV.N.K2"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Explain ground effect and why it can fool you.",
+    "model_answer": "Within about one wingspan of the surface, the ground restricts downwash and wingtip vortices, which reduces induced drag and lets the wing produce the needed lift at a lower angle of attack. The airplane can lift off below a speed at which it can climb out of ground effect. As it rises out, induced drag returns and it may sink back, especially when heavy or at high density altitude. So I accelerate in ground effect to VX or VY before climbing. The same borrowed performance can mislead on a low go-around.",
+    "explanation": "Induced drag dominates at low speed and high angle of attack, so reducing it has a large effect exactly where takeoff and go-around happen. It is strongest very close to the surface.",
+    "common_mistakes": [
+      "Saying ground effect increases engine power",
+      "Climbing as soon as airborne",
+      "Assuming floating performance will continue"
+    ],
+    "dpe_evaluating": "Aerodynamic understanding applied to soft-field takeoff and go-around.",
+    "real_world": "Settling back onto a soft or rough surface can damage the gear.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How does ground effect change the landing flare?",
+      "How high would you level after a soft-field liftoff?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-C-002",
+    "acs": [
+      "CA.IV.C.K5"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Why does the soft-field takeoff emphasize moving the weight from the wheels to the wings, and how do you do it?",
+    "model_answer": "On soft or rough ground, weight on the wheels creates drag and can dig the nosewheel in. I keep the airplane moving, apply power smoothly, and hold back-pressure early to set a nose-high attitude so the wings start carrying weight as speed builds. As elevator effectiveness increases I adjust to hold that attitude without striking the tail. It lifts off early, then I lower the nose slightly to accelerate in ground effect.",
+    "explanation": "Lift grows with speed and angle of attack. Setting the angle of attack early unloads the gear progressively and reduces the drag that slows acceleration. Less weight on the gear also means less stress on a rough surface.",
+    "common_mistakes": [
+      "Neutral elevator until rotation speed",
+      "Over-rotating into a tail strike",
+      "Stopping on the soft surface"
+    ],
+    "dpe_evaluating": "Technique matched to the reason for it.",
+    "real_world": "A nosewheel dug into mud can end a flight before it starts.",
+    "requirement_level": "recommended",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "Why must the pitch be reduced as speed builds?",
+      "What changes in a tailwheel airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-C-003",
+    "acs": [
+      "CA.IV.C.K6"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Name the left-turning tendencies and tell me which matter most in a soft-field takeoff.",
+    "model_answer": "Torque reaction tends to roll and, on the ground, load the left wheel. The spiraling slipstream strikes the left side of the vertical tail and yaws the nose left. P-factor makes the descending blade produce more thrust at high angle of attack, yawing left. Gyroscopic precession acts when the pitch attitude changes, mainly noticeable in tailwheel airplanes raising the tail. At high power, low speed and high angle of attack, slipstream and P-factor are strong, so I need deliberate right rudder.",
+    "explanation": "All are strongest or least opposed when power is high and airspeed low, which describes soft-field liftoff and slow acceleration in ground effect. This assumes a clockwise-turning propeller as seen from the cockpit.",
+    "common_mistakes": [
+      "Listing only P-factor",
+      "Correcting yaw with aileron",
+      "Relaxing rudder after liftoff"
+    ],
+    "dpe_evaluating": "Ability to link each tendency to its cause and the needed control.",
+    "real_world": "Poor rudder use in the climb invites an uncoordinated stall.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why does P-factor increase with angle of attack?",
+      "What changes with a counter-rotating propeller direction?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-C-004",
+    "acs": [
+      "CA.IV.C.K2",
+      "CA.IV.C.K4"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "You're airborne early off a soft strip with trees ahead. What is your sequence and what speeds do you hold?",
+    "model_answer": "I lower the nose gently to stay in ground effect just above the surface and accelerate. With an obstacle I accelerate to at least VX, then climb at VX until clear, then pitch to VY, configure per the POH once a positive rate is established, and continue to a safe maneuvering altitude. On the test I hold the selected speed within plus or minus 5 knots. I never pull up early to clear trees; if I can't accelerate, I should have rejected earlier.",
+    "explanation": "Climbing below VX leaves the airplane with poor climb and little stall margin. Accelerating low is what buys the steepest climb. Ground effect is the one place where the airplane can gain speed cheaply before it has to climb.",
+    "common_mistakes": [
+      "Pitching up immediately after liftoff",
+      "Retracting all flaps at once",
+      "Selecting VY when obstacles require VX"
+    ],
+    "dpe_evaluating": "Correct order of actions and speed control.",
+    "real_world": "Plan the abort point so this decision is made while wheels can still stop you.",
+    "requirement_level": "mixed",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "Why not retract flaps in ground effect?",
+      "The airplane won't accelerate. What now?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-D-001",
+    "acs": [
+      "CA.IV.D.K1",
+      "CA.IV.D.R2e"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "How does a soft-field landing differ from a normal one, and why?",
+    "model_answer": "I fly a normal stabilized approach without unnecessary steepness unless obstacles require it, at the recommended speed. Through the round out and touchdown I carry a little power, flying just above the surface so speed bleeds off, and touch down as softly and slowly as practical. I hold the nosewheel off while the elevator works, avoid braking, and keep enough power and back-pressure to taxi clear without stopping. Crosswind correction continues throughout.",
+    "explanation": "The goal is to delay putting weight on the wheels and to lower it gently, which reduces nose-over forces on a surface that can grab the tires. Power also keeps airflow over the elevator.",
+    "common_mistakes": [
+      "Cutting power in the flare and dropping in",
+      "Braking on rollout",
+      "Stopping to clean up flaps on soft ground"
+    ],
+    "dpe_evaluating": "Technique and the reason behind it.",
+    "real_world": "A soft taxiway can trap you after a perfect landing.",
+    "requirement_level": "recommended",
+    "caveats": "On this practical test the ACS asks for minimum sink, no side drift and alignment with the runway center; tricycle-gear airplanes hold the nosewheel off until elevator effectiveness is lost.",
+    "follow_ups": [
+      "Can you still go around after the mains touch?",
+      "What would make you choose a different field?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-E-001",
+    "acs": [
+      "CA.IV.E.K2",
+      "CA.IV.E.K3",
+      "CA.IV.E.R5"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Fly me through a short-field takeoff over an obstacle, with the speeds and standards.",
+    "model_answer": "I configure per the POH, use all the available runway, set power as directed, confirm engine indications and release brakes. I rotate and lift off at the recommended speed, then hold the obstacle-clearance speed or VX within 5 knots until the obstacle is cleared, or to 50 feet when simulating one. Then I accelerate to VY within 5 knots, retract flaps as recommended, and hold VY to a safe maneuvering altitude.",
+    "explanation": "Obstacle speed gives the steepest path but little stall margin and reduced cooling, so it is held only as long as the obstacle requires. The POH figure assumes this exact speed and technique.",
+    "common_mistakes": [
+      "Rotating early",
+      "Letting speed decay below VX when the trees look close",
+      "Retracting flaps before clearing the obstacle"
+    ],
+    "dpe_evaluating": "Precise speed control and configuration management.",
+    "real_world": "A few knots below the target near the obstacle reduces both climb and margin.",
+    "requirement_level": "mixed",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "The obstacle is taller than 50 feet. How do you know you will clear it?",
+      "When is the POH technique different from this?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-F-001",
+    "acs": [
+      "CA.IV.F.K1",
+      "CA.IV.F.K2",
+      "CA.IV.F.R1"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "Plan a short-field landing for me. What matters most?",
+    "model_answer": "I compute landing distance for weight, density altitude, wind, slope and surface from the POH and add margin. I fly a stabilized approach at the published short-field speed, or not more than 1.3 VSO if none, within 5 knots plus the gust factor, to a chosen aiming point. I touch down with minimum float, within 100 feet beyond or on the specified point, then use the recommended braking and configuration. If it isn't working, I go around early.",
+    "explanation": "Excess speed is the main thief of runway, since it becomes float and then higher touchdown ground speed. Speed discipline does more than heavy braking. A go-around protects against a long landing.",
+    "common_mistakes": [
+      "Dragging in low with power",
+      "Adding speed for comfort",
+      "Braking hard with weight still on the wings"
+    ],
+    "dpe_evaluating": "Performance planning and energy control to a small target.",
+    "real_world": "POH numbers assume a technique and pilot condition you may not match.",
+    "requirement_level": "mixed",
+    "caveats": "The margin added to POH distance is a personal or operator choice, not a regulation.",
+    "follow_ups": [
+      "Does clearing an obstacle change your aiming point?",
+      "What is your margin and why that number?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-F-002",
+    "acs": [
+      "CA.IV.F.R2e"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Why does retracting flaps and applying back-pressure help braking, and what are the cautions?",
+    "model_answer": "After touchdown I want weight on the wheels and aerodynamic drag. If the POH calls for retracting flaps, that dumps lift so the tires carry more weight; holding the control back adds drag and resists the pitch-forward from braking. I brake firmly without locking the wheels. Cautions: confirm which lever I'm moving in a retractable, keep directional control, and hold aileron into any crosswind, which matters even more on a slick surface.",
+    "explanation": "Brakes only work as hard as the tire can grip, and grip depends on weight. A skidding tire stops poorly and steers worse. Aerodynamic drag helps most while speed is still high.",
+    "common_mistakes": [
+      "Locking the wheels",
+      "Grabbing the gear handle",
+      "Dropping crosswind correction while looking for the flap switch"
+    ],
+    "dpe_evaluating": "Understanding of braking physics and control discipline.",
+    "real_world": "If the POH procedure differs, fly the POH.",
+    "requirement_level": "recommended",
+    "caveats": "Flap retraction on rollout is aircraft-specific and not recommended in every airplane or situation.",
+    "follow_ups": [
+      "What does a skidding tire feel like and what do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-M-001",
+    "acs": [
+      "CA.IV.M.K4"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 1,
+    "question": "What is the purpose of the power-off 180 accuracy approach?",
+    "model_answer": "It builds the judgment to put the airplane on a chosen spot without engine power: estimating glide distance, reading wind, and managing altitude and speed by adjusting the pattern, flaps and slip. That is the same skill an actual engine failure demands. It is not about hitting the spot at any cost; a safe, controlled approach and landing comes first.",
+    "explanation": "With power fixed at idle, the pilot can only trade altitude, airspeed, drag and flight path. Learning those trades is the point. Judgment built here transfers directly to choosing a field.",
+    "common_mistakes": [
+      "Describing it only as a spot-landing contest",
+      "Sacrificing the approach to hit the point"
+    ],
+    "dpe_evaluating": "Understanding of why the maneuver exists and its link to emergency judgment.",
+    "real_world": "Knowing your airplane's glide picture pays off the day the engine stops.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How does a windmilling propeller affect the glide compared with idle power?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-M-002",
+    "acs": [
+      "CA.IV.M.K1",
+      "CA.IV.M.K2",
+      "CA.IV.M.K3"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Abeam your touchdown point, talk me through the power-off 180 and how wind changes it.",
+    "model_answer": "On downwind parallel to the runway, abeam the point, I close the throttle, apply carburetor heat if the POH calls for it, hold altitude while slowing to glide speed, then turn base with a medium or slightly steeper bank, adjusting how close base is for height and wind. In stronger wind I keep downwind closer and turn sooner, and crab on base. On final I add flaps or slip as needed, then correct the crosswind for touchdown within 200 feet beyond or on the point.",
+    "explanation": "Wind moves the whole pattern. A stronger headwind on final shortens the glide over the ground, so base must be closer; a tailwind on downwind carries you farther from the runway if you wait, which leaves you short. Adjust the plan continuously as you observe the drift.",
+    "common_mistakes": [
+      "Flying a fixed ground track regardless of wind",
+      "Extending downwind with a tailwind",
+      "Lowering flaps early and arriving short"
+    ],
+    "dpe_evaluating": "Planning and adapting an energy-managed pattern.",
+    "real_world": "Keep options in reserve: it is easier to lose altitude than to get it back.",
+    "requirement_level": "recommended",
+    "caveats": "The starting altitude, speed and configuration vary by airplane; the 200-foot tolerance is from the ACS.",
+    "follow_ups": [
+      "You're clearly high on base. List your tools in order.",
+      "You're low. What can you do, and what must you not do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-M-003",
+    "acs": [
+      "CA.IV.M.K1",
+      "CA.IV.M.R5"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "You're going to land short. Why can't you just raise the nose to stretch the glide?",
+    "model_answer": "The published best glide speed gives about the farthest distance in still air, and a headwind calls for a little faster. Pitching up to fly slower raises induced drag and steepens the glide path, even if the descent rate briefly looks smaller, and takes me toward a stall close to the ground. On this training approach I add power and go around. In a real engine-out, I hold the glide speed, delay drag, and accept a different touchdown area rather than stretch.",
+    "explanation": "Glide ratio is lift over drag, which peaks at one angle of attack. Any other angle of attack, higher or lower, covers less still air distance. The same is true of steep, skidding turns made to stretch distance.",
+    "common_mistakes": [
+      "Pulling up as the runway rises in the windshield",
+      "Skidding the turn to shortcut",
+      "Retracting flaps near the ground to extend"
+    ],
+    "dpe_evaluating": "Energy understanding and refusal to trade stall margin for distance.",
+    "real_world": "The instinct to pull is strongest exactly when it is most harmful.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How does a headwind change the best speed to fly?",
+      "Why is retracting flaps to stretch a glide hazardous?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-M-004",
+    "acs": [
+      "CA.IV.M.R7"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "You're high and want to slip. What are the airspeed, fuel and flap considerations?",
+    "model_answer": "A forward slip adds drag to steepen descent: I bank toward the wind if there is any and hold opposite rudder to keep the track, controlling speed with pitch. Airspeed indications can be wrong in a slip, so I rely on attitude, sound and feel. Some airplanes limit slip duration or fuel quantity because uncoordinated flight can unport fuel, and some restrict or caution against slips with flaps for aerodynamic reasons; the ACS specifically names tail stall with flaps as a risk to assess. I check my POH, then remove the slip before touchdown and set crosswind sideslip.",
+    "explanation": "Slipping presents the fuselage to the airflow for drag and displaces fuel and disturbs flow around static ports and tail surfaces, which is why manufacturer limits exist. Know these before you need the slip.",
+    "common_mistakes": [
+      "Trusting the airspeed indicator completely",
+      "Slipping with low fuel against a POH limit",
+      "Releasing the rudder abruptly and gaining speed"
+    ],
+    "dpe_evaluating": "Safe slip operation and knowledge of the specific airplane's limits.",
+    "real_world": "In a real engine failure the AFH notes the duration limit matters less than reaching the field, but know it beforehand.",
+    "requirement_level": "mixed",
+    "caveats": "Fuel, duration and flap limitations for slips are aircraft-specific. The handbook mentions aerodynamic reasons for flap-slip limits without detailing tail stall; instructor to confirm wording for the training airplane.",
+    "follow_ups": [
+      "What does your POH say about slips with flaps?",
+      "How is a forward slip different from a sideslip?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-N-001",
+    "acs": [
+      "CA.IV.N.K4",
+      "CA.IV.N.R1"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "When do you decide to go around, and why do pilots wait too long?",
+    "model_answer": "I go around whenever the approach is unstabilized at my gate, the touchdown point will be missed, there is traffic or an animal, shear or wake, a bounce I don't like, or simply doubt. Delay usually comes from expecting the landing to happen and from feeling a go-around is an admission of failure. I counter that by briefing triggers in advance and treating the go-around as a normal maneuver that can start at any point, even after a touchdown if the runway allows.",
+    "explanation": "The maneuver itself is routine; it becomes hazardous when started late, with little height, low speed and high drag. Expectation filters what the pilot notices, so a pre-set rule is more reliable than judgment formed in the moment.",
+    "common_mistakes": [
+      "Waiting for certainty",
+      "Trying to fix a bounce",
+      "No gate"
+    ],
+    "dpe_evaluating": "Timely decision-making and recognition of expectancy bias.",
+    "real_world": "Going around early is inexpensive.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Give me an example of when you should not go around.",
+      "What is your gate at this airport?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-N-002",
+    "acs": [
+      "CA.IV.N.K4",
+      "CA.IV.N.R2",
+      "CA.IV.N.R3",
+      "CA.IV.N.R4"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "Go around from the flare. What is your order of actions and why that order?",
+    "model_answer": "Power, attitude, configuration. I apply takeoff power smoothly and immediately, carburetor heat off as applicable, hold a safe pitch with firm forward pressure and right rudder, and let the airplane accelerate. Once the descent stops I retract flaps to the recommended setting in stages, then climb at VX or VY within 5 knots, retract gear after a positive rate where applicable, and hold VY to a safe altitude. Then I communicate. The later I start, the less height I have to absorb any error.",
+    "explanation": "Power addresses the descent; attitude prevents the trim-and-power pitch-up from stalling the airplane; flaps come up gradually because sudden retraction loses lift while you are still near the ground. Each step protects the margin needed for the next.",
+    "common_mistakes": [
+      "Retracting all flaps at once",
+      "Letting the nose rise with landing trim",
+      "Hesitant power application"
+    ],
+    "dpe_evaluating": "Correct sequence with positive control.",
+    "real_world": "Low-altitude go-arounds may briefly touch down; keep it straight and hold attitude.",
+    "requirement_level": "mixed",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "Why does the nose want to rise and yaw left?",
+      "Why partial flaps before gear?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-N-003",
+    "acs": [
+      "CA.IV.N.K2",
+      "CA.IV.N.R6"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "Why might a go-around that works at sea level fail at a high-elevation field on a hot day, and what hazard does that create?",
+    "model_answer": "Density altitude cuts engine and propeller performance, so with landing flaps the airplane may barely climb or not climb at all until cleaned up and accelerated. True and ground speeds are higher, so obstacles arrive sooner. The hazard is pulling up to force a climb, which leads to a stall or CFIT. I plan this beforehand: lean as the POH directs, know the go-around path, and make the decision higher.",
+    "explanation": "Climb comes only from excess power. When that is small, pitch cannot substitute for it, and ground effect can disguise the shortfall for a moment. The decision therefore has to be made with more height.",
+    "common_mistakes": [
+      "Assuming full power guarantees climb",
+      "Full rich mixture at a high field against POH guidance",
+      "Turning steeply at low speed to avoid terrain"
+    ],
+    "dpe_evaluating": "Realistic assessment of go-around capability.",
+    "real_world": "At some strips there is a point beyond which you are committed.",
+    "requirement_level": "recommended",
+    "caveats": "Mixture and configuration procedures are aircraft-specific.",
+    "follow_ups": [
+      "How do you set the mixture for a go-around in your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-N-004",
+    "acs": [
+      "CA.IV.N.K1",
+      "CA.IV.N.K3"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "How do stabilized approach criteria and wind correction carry into the go-around?",
+    "model_answer": "Unstable speed, path or alignment past my gate triggers the go-around. On the way out I change the wind correction from the approach sideslip back to coordinated flight with a crab, so the climb tracks the runway or intended path. I keep wings level until speed and control allow, keep the ball centered with right rudder, and if traffic is on the runway I move to the side so I can see it while still correcting for drift.",
+    "explanation": "A slip left in during the climb wastes performance and, near a stall, adds risk. A crab holds the track with minimum drag. Parallel runways make this especially important.",
+    "common_mistakes": [
+      "Holding cross-controls through the climb",
+      "Drifting toward a parallel runway",
+      "Turning before safe airspeed"
+    ],
+    "dpe_evaluating": "Wind correction through the transition from landing to departure.",
+    "real_world": "With parallel runways, drift on a go-around can create a conflict.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which side would you move to, and why? "
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-N-005",
+    "acs": [
+      "CA.IV.N.R7"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 2,
+    "question": "During a go-around, the tower calls with instructions while you're still cleaning up. What do you do?",
+    "model_answer": "I fly the airplane first: power, pitch, coordination, speed, configuration. The radio call can wait, or I answer 'standby'. I keep my eyes outside for traffic and terrain, then read back and comply when stable. If an instruction would be unsafe at my speed or altitude I say unable and state what I can do. After the event I rebrief the next approach and do the full checklist rather than relying on a partial reset.",
+    "explanation": "Workload and startle cluster at the start of a go-around. Deliberate sequencing keeps a routine maneuver routine. ATC expects the pilot to say when an instruction cannot be met safely; the pilot in command retains final authority throughout.",
+    "common_mistakes": [
+      "Reaching for the microphone before the airplane is stable",
+      "Early turn on instruction at low speed",
+      "Skipping the checklist on the second approach"
+    ],
+    "dpe_evaluating": "Task prioritization under pressure.",
+    "real_world": "Controllers can wait a few seconds.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What has to happen before you turn?",
+      "How could the second approach be degraded by this event?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-IV-N-006",
+    "acs": [
+      "CA.IV.N.R9"
+    ],
+    "category": "takeoffs_landings",
+    "difficulty": 3,
+    "question": "You've accepted a LAHSO clearance and then need to go around. What are the risks and your actions?",
+    "model_answer": "The clearance does not prohibit a rejected landing. The risk is that the other runway may be in use and our paths can cross. I go around promptly and decisively, keep visual contact, maintain separation from other aircraft or vehicles, and tell the controller as soon as workload allows, expecting instructions. Delaying to make the hold-short point can end in a runway overrun into the intersection, so I decide early.",
+    "explanation": "LAHSO protects intersecting operations only if each participant does what was briefed. Once that changes, the pilot must look and communicate while ATC resolves the conflict. Communicating early gives ATC the most room to help.",
+    "common_mistakes": [
+      "Forcing the airplane down to honor the hold-short",
+      "Going around without telling ATC",
+      "Not knowing what traffic the hold-short protects"
+    ],
+    "dpe_evaluating": "Judgment when two safety obligations interact.",
+    "real_world": "Noting the other traffic's call sign and type when cleared helps you find it.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Would you accept LAHSO with gusty tailwind?",
+      "What markings show the hold point?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-11"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-001",
+    "acs": [
+      "CA.V.A.K1"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "Describe how you fly a commercial steep turn and the standards you're holding.",
+    "model_answer": "I clear the area, set the manufacturer's recommended speed, or one not above VA, pick an outside reference, and roll into a coordinated 360 at about 50 degrees of bank. As the bank builds, generally before 30 degrees, I add back-pressure and power, and trim if I choose. I hold altitude within 100 feet, airspeed within 10 knots, bank within 5 degrees, lead the rollout by about half the bank angle onto the entry heading within 10 degrees, then repeat the other direction.",
+    "explanation": "More bank requires more total lift to keep the vertical part equal to weight, which raises drag, so pitch and power come in together. Rolling out reverses both inputs to prevent a climb.",
+    "common_mistakes": [
+      "Chasing the instruments",
+      "Fixing altitude with elevator alone when the nose is low in a steep bank",
+      "Forgetting to remove trim and power on rollout"
+    ],
+    "dpe_evaluating": "Smooth coordinated control and outside-reference flying to commercial tolerances.",
+    "real_world": "The same control discipline protects you in an unplanned steep turn.",
+    "requirement_level": "mixed",
+    "caveats": "Bank, altitude, airspeed and heading tolerances are from the ACS; the rollout lead is a rule of thumb.",
+    "follow_ups": [
+      "You've lost 200 feet with the nose dropping. What is your correction?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-002",
+    "acs": [
+      "CA.V.A.K2a",
+      "CA.V.A.R5"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "What does coordinated flight mean in a steep turn, and how do slips and skids come about?",
+    "model_answer": "Coordinated means the relative wind is aligned with the airplane, with the ball centered. The outer wing moves faster and makes more lift and drag, and engine effects add yaw, so rudder needs differ between left and right turns. Too little rudder in the turn gives a slip; too much gives a skid. I use the ball as a check but feel the seat. If I stall skidding, the airplane can roll sharply into a spin.",
+    "explanation": "Yaw matters because a stall with sideslip makes the two wings stall unequally. Coordination is a safety item, not only a smoothness item. It also keeps the airplane predictable.",
+    "common_mistakes": [
+      "Same rudder pressure both directions",
+      "Staring at the ball",
+      "Using rudder to hold altitude"
+    ],
+    "dpe_evaluating": "Understanding of the causes and consequences of uncoordinated flight.",
+    "real_world": "Turns near the ground are where this matters.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which is more dangerous at stall, slip or skid, and why?",
+      "Why is P-factor felt in a level steep turn?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-003",
+    "acs": [
+      "CA.V.A.K2b"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 1,
+    "question": "Why does an airplane tend to overbank in a steep turn?",
+    "model_answer": "The outside wing follows a larger circle in the same time, so it travels faster than the inside wing and produces more lift. That rolls the airplane further into the turn. In shallow banks the airplane's stability outweighs it, at medium banks they roughly balance, and at steep banks the overbanking tendency dominates, so I hold some opposite aileron once established.",
+    "explanation": "Lift varies with the square of airspeed, so even a modest speed difference across the span matters, particularly at low true airspeed and small turn radius. Recognize it and hold bank deliberately.",
+    "common_mistakes": [
+      "Blaming torque alone",
+      "Believing the aileron stays neutral in any turn",
+      "Relaxing and letting bank increase while looking away"
+    ],
+    "dpe_evaluating": "Aerodynamic understanding behind the control pressures felt.",
+    "real_world": "An unattended steep bank tends to steepen and can become a spiral.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where else have you felt this?",
+      "How does it affect a chandelle near the end?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-004",
+    "acs": [
+      "CA.V.A.K2c"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "What is maneuvering speed, and why does it go down when the airplane is lighter?",
+    "model_answer": "VA is the speed at or below which the airplane will stall before exceeding its limit load with a single full control input in smooth air. It is not protection against repeated or combined inputs. A lighter airplane needs less lift in level flight, so it flies at a lower angle of attack at a given speed and has more angle of attack in reserve before stalling, allowing a larger load factor. So the protective speed must be lower, roughly in proportion to the square root of the weight ratio.",
+    "explanation": "Protection comes from stalling first. Reducing weight lowers the stall speed, and VA moves down with it. At a lighter weight the same speed leaves enough spare angle of attack to exceed the limit load factor.",
+    "common_mistakes": [
+      "Saying VA increases at lighter weight",
+      "Believing any control movement is safe below VA",
+      "Using the max-gross VA when light"
+    ],
+    "dpe_evaluating": "Correct reasoning about weight and structural protection.",
+    "real_world": "Returning light with low fuel in turbulence calls for a slower speed.",
+    "requirement_level": "mixed",
+    "caveats": "Published values are aircraft-specific; square-root scaling is an approximation.",
+    "follow_ups": [
+      "Your VA is published at max gross. Estimate it 10 percent lighter.",
+      "What does VO mean if your POH lists it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-005",
+    "acs": [
+      "CA.V.A.K2d"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "How does load factor change with bank, and what does that do to stall speed at 50 degrees?",
+    "model_answer": "In a coordinated level turn load factor depends only on bank angle: it is one over the cosine of the bank. That is about 1.41 at 45 degrees, about 1.56 at 50 and 2.0 at 60. Stall speed rises with the square root of load factor, so at 50 degrees it is about 25 percent higher than level flight; a 50-knot stall becomes about 62. Pulling harder adds load and can stall the wing well above the usual indicated speed.",
+    "explanation": "The wing stalls at an angle of attack, and load factor uses up angle of attack. Airspeed alone does not tell you the margin. Know the value for the day’s weight.",
+    "common_mistakes": [
+      "Saying load factor depends on airspeed",
+      "Adding stall speed in proportion to G instead of its square root",
+      "Forgetting load limits"
+    ],
+    "dpe_evaluating": "Quantitative understanding of accelerated stall risk in turns.",
+    "real_world": "A tightened base turn borrows the same physics at pattern altitude.",
+    "requirement_level": "recommended",
+    "caveats": "The speed example is illustrative; use POH stall speed data.",
+    "follow_ups": [
+      "What happens to the margin if you hold VA and keep increasing bank?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-006",
+    "acs": [
+      "CA.V.A.K2e"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 3,
+    "question": "If you double your airspeed at the same bank, what happens to rate and radius of turn? How does this matter in a canyon?",
+    "model_answer": "Rate of turn is proportional to tangent of bank divided by true airspeed, so doubling speed halves the rate. Radius is proportional to speed squared over tangent of bank, so it becomes four times larger. To turn tightly I want low true airspeed and more bank, but bank raises stall speed, so there is a floor. In a canyon I plan the turnaround before entering, fly one side, and slow appropriately. High density altitude enlarges the radius at the same indicated speed.",
+    "explanation": "Radius uses true airspeed in the formula, and wind shifts the path over the ground. Both can surprise a pilot who relies on the airspeed indicator.",
+    "common_mistakes": [
+      "Saying radius doubles",
+      "Ignoring true airspeed",
+      "Assuming more bank is always free"
+    ],
+    "dpe_evaluating": "Ability to apply turn geometry to a real decision.",
+    "real_world": "Terrain does not give extra room for a fast airplane.",
+    "requirement_level": "recommended",
+    "caveats": "Radius in feet is approximately V squared divided by 11.26 times the tangent of bank, with V in knots true.",
+    "follow_ups": [
+      "How does a tailwind affect your ground track in that turn?",
+      "Give the radius formula in knots."
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-007",
+    "acs": [
+      "CA.V.A.R1",
+      "CA.V.B.R1",
+      "CA.V.C.R1",
+      "CA.V.D.R1"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 1,
+    "question": "How do you divide attention during a performance maneuver without losing control or orientation?",
+    "model_answer": "I fly mostly by outside references: the nose and wings against the horizon, and preselected landmarks for heading or checkpoints. I cycle quickly between the horizon, the reference point, traffic and a brief instrument check of altitude, airspeed and coordination. I set up references before starting. If I lose orientation or control, I roll level, stabilize, and start over rather than salvage.",
+    "explanation": "Instruments lag and narrow the view; the horizon gives immediate attitude information while keeping eyes where traffic is.",
+    "common_mistakes": [
+      "Heads-down flying",
+      "No reference chosen before entry",
+      "Continuing while disoriented"
+    ],
+    "dpe_evaluating": "Integrated scan and orientation.",
+    "real_world": "The same scan habit serves low-level and pattern flying.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where are your references for a lazy eight?",
+      "What tells you first that the nose is dropping?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-008",
+    "acs": [
+      "CA.V.A.R2",
+      "CA.V.B.R2",
+      "CA.V.C.R2",
+      "CA.V.D.R2"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 1,
+    "question": "How do you clear the area before and during maneuvers like steep turns, spirals, chandelles and lazy eights?",
+    "model_answer": "Before starting I make clearing turns, check below as well as level and above, listen on the appropriate frequency, consider flight following, and avoid airways, approach paths and busy practice areas. During the maneuver I look into the turn before and as I roll, lifting or lowering the nose or wing where needed to see. A steep spiral descends through other traffic altitudes, so I check below carefully. If I see a conflict I stop.",
+    "explanation": "These maneuvers change altitude and heading quickly, so traffic can enter the space after the first look. Scanning is continuous. A clearing turn only shows the sky as it was at that moment.",
+    "common_mistakes": [
+      "One perfunctory clearing turn",
+      "Not looking below before descending",
+      "Continuing through a radio call of nearby traffic"
+    ],
+    "dpe_evaluating": "Positive collision avoidance built into the maneuver.",
+    "real_world": "Practice areas are shared and often unannounced.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why clear between the two steep turns?",
+      "What scanning technique do you use?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "AIM 4-4-15"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-009",
+    "acs": [
+      "CA.V.A.R3",
+      "CA.V.B.R3",
+      "CA.V.C.R3",
+      "CA.V.D.R3"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "What altitudes do you use for these maneuvers, and why does height matter?",
+    "model_answer": "The ACS has me complete the steep spiral no lower than 1,500 feet AGL, and fly the whole chandelle and lazy eight no lower than 1,500 feet AGL. Steep turns have no specific floor stated in that task's skill elements, so I pick an altitude that gives recovery room from an unusual attitude or stall, clear of terrain, obstacles and airspace, and satisfies minimum safe altitudes, and I follow any school or POH minimum. I convert AGL to indicated MSL before entry.",
+    "explanation": "Performance maneuvers put the airplane at high load factor or near stall speed, so a recovery margin is part of the maneuver. Altitude above terrain is what gives time to recover.",
+    "common_mistakes": [
+      "Quoting AGL but flying it as MSL",
+      "Ignoring rising terrain under the practice area",
+      "Treating the floor as a target rather than a minimum"
+    ],
+    "dpe_evaluating": "Planning that protects against low-altitude loss of control and CFIT.",
+    "real_world": "Terrain elevation under a practice area can vary by hundreds of feet.",
+    "requirement_level": "mixed",
+    "caveats": "The 1,500-foot values are ACS tolerances for those tasks; any higher school minimum is policy.",
+    "follow_ups": [
+      "Your area's terrain is 2,300 feet MSL. What indicated altitude is your floor?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "14 CFR 91.119"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-A-010",
+    "acs": [
+      "CA.V.A.R4",
+      "CA.V.B.R4",
+      "CA.V.C.R4",
+      "CA.V.D.R4"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "Mid-maneuver your passenger starts feeling sick and ATC calls you. What now?",
+    "model_answer": "I recover to straight-and-level coordinated flight first. Then I handle the passenger with fresh air, smooth flying and a plan to return, and answer ATC when stable. I don't try to finish the maneuver while dividing attention further. If I become disoriented I use the horizon and instruments to level the wings, then re-identify my position before continuing.",
+    "explanation": "Performance maneuvers already consume most of the attention budget. Stopping is always available and usually free. An interrupted maneuver can be set up again; a lost picture of traffic and position is harder to rebuild.",
+    "common_mistakes": [
+      "Finishing the maneuver no matter what",
+      "Replying while rolling at high bank",
+      "Forgetting position after several turns"
+    ],
+    "dpe_evaluating": "Judgment to discontinue and rebuild situational awareness.",
+    "real_world": "Passengers on a commercial flight never want maneuvers they didn't agree to.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What are signs you are getting disoriented?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-B-001",
+    "acs": [
+      "CA.V.B.K1"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "What is the steep spiral for, and how does it relate to an emergency landing?",
+    "model_answer": "It is a gliding turn of at least three 360s about a point, losing a lot of altitude while staying over one spot. If I lose the engine high above a suitable field, it lets me descend over it, watch the wind and surface, and roll out at a point from which I can fly a normal power-off approach. Noting altitude lost per turn helps me judge when to leave. It differs from an emergency descent, where speed and configuration serve to get down fast for another reason.",
+    "explanation": "Staying over the field removes the risk of drifting out of glide range while using up altitude. It also gives time to plan: the pilot can observe drift and obstructions on each circuit and choose the exit heading.",
+    "common_mistakes": [
+      "Confusing it with a spiral dive or emergency descent",
+      "No plan for where to roll out",
+      "Forgetting engine care in a long glide"
+    ],
+    "dpe_evaluating": "Link between the maneuver and real emergency planning.",
+    "real_world": "A periodic throttle burst in training limits cooling, fouling and carburetor ice problems.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where in the circle would you like to roll out to join a downwind?",
+      "How many feet do you lose per turn in your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-B-002",
+    "acs": [
+      "CA.V.B.K2",
+      "CA.V.B.K3",
+      "CA.V.B.R6"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "How do you keep a constant radius in wind during the steep spiral?",
+    "model_answer": "The wind moves the airplane over the ground, so bank must follow ground speed. I use the steepest bank where ground speed is highest, on the downwind heading, and the shallowest on the upwind heading, changing smoothly between, with wind-drift correction on the crosswind segments. I set the radius so the steepest point does not exceed 60 degrees. Wind changes with altitude, so I keep correcting as I descend.",
+    "explanation": "Turn rate needed to hold a circle grows with ground speed, while the airplane itself only turns relative to the air mass. Planning the steepest point first sets the whole radius.",
+    "common_mistakes": [
+      "Constant bank all the way around",
+      "Entering so close that downwind needs more than 60 degrees",
+      "Assuming the surface wind applies at altitude"
+    ],
+    "dpe_evaluating": "Wind-drift correction while gliding.",
+    "real_world": "The drift you see in the spiral tells you the wind for the landing.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where is bank steepest and why?",
+      "How would you find the wind direction from the first turn?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-B-003",
+    "acs": [
+      "CA.V.B.R5",
+      "CA.V.B.R7"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 3,
+    "question": "What airframe and airspeed limits can you run into in a steep spiral, and what does coordination have to do with it?",
+    "model_answer": "I hold a selected glide speed within 10 knots. Bank up to 60 degrees means up to about 2 G if the turn were level, and pulling in a developing spiral dive raises load further while speed builds, so I watch VA, VNE and load limits and keep bank at 60 or less. If speed runs away, I reduce bank before pulling. Skidding with back-pressure near stall invites a spin, so I keep it coordinated.",
+    "explanation": "In a nose-low steep bank, elevator tightens the turn rather than raising the nose. Rolling level first is what restores a safe pull-out. Spiral dives load the structure far more than a controlled glide.",
+    "common_mistakes": [
+      "Pulling against a nose-low spiral",
+      "Using rudder to point at the reference",
+      "Letting speed drift toward limits"
+    ],
+    "dpe_evaluating": "Recognition of spiral dive development and protection of limitations.",
+    "real_world": "Rapidly increasing speed with increasing G is the warning of a spiral, not a spin.",
+    "requirement_level": "mixed",
+    "caveats": "Glide speed and limit speeds are aircraft-specific.",
+    "follow_ups": [
+      "How do you tell a spin from a spiral dive?",
+      "What recovery order do you use for a spiral dive?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-C-001",
+    "acs": [
+      "CA.V.C.K1"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "Describe a chandelle and how the two halves differ.",
+    "model_answer": "It is a maximum performance 180-degree climbing turn from straight-and-level flight ending wings level just above stall speed. In the first 90 degrees I hold bank at about 30 degrees and steadily increase pitch while adding power, reaching maximum pitch at the 90 point. In the second 90 I hold that pitch and roll out at a constant rate, reaching wings level at 180 within 10 degrees. I hold that attitude momentarily without stalling, then return to level with minimum altitude loss. I pick an altitude so that no part of it is below 1,500 feet AGL.",
+    "explanation": "Splitting the maneuver into constant bank then constant pitch gives a repeatable way to spend airspeed into altitude. Because airspeed changes throughout, the control pressures needed to keep those two targets change as well, which is the real skill being developed.",
+    "common_mistakes": [
+      "Continuing to raise pitch in the second half",
+      "Rolling out too fast",
+      "Ending well above stall speed"
+    ],
+    "dpe_evaluating": "Planning, coordination and control of a changing airspeed.",
+    "real_world": "It trains you to manage energy while turning away from something.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "What happens if the initial bank is too shallow? Too steep?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-C-002",
+    "acs": [
+      "CA.V.C.K2a",
+      "CA.V.C.R5"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 3,
+    "question": "In the last part of a chandelle, how do rudder needs differ between a left and right chandelle?",
+    "model_answer": "As airspeed falls with high power, P-factor and slipstream push the nose left, so right rudder increases progressively. Rolling out of a left chandelle means right aileron, whose adverse yaw is also to the left, so a lot of right rudder is needed. Rolling out of a right chandelle means left aileron, with adverse yaw to the right that partly cancels the left-turning tendency, so right rudder is reduced, or a little left may be needed depending on the airplane.",
+    "explanation": "Coordination is the sum of several yawing moments that change with speed, power and aileron input. A memorized foot position will be wrong for half the maneuver. Feet must follow the changing forces.",
+    "common_mistakes": [
+      "Symmetric rudder use",
+      "Letting go of right rudder at the top",
+      "Skidding near stall speed"
+    ],
+    "dpe_evaluating": "Coordination where stall and spin margins are smallest.",
+    "real_world": "This is the same yaw picture as a climbing turn after takeoff.",
+    "requirement_level": "recommended",
+    "caveats": "Exact pressures depend on the airplane and assume conventional propeller rotation.",
+    "follow_ups": [
+      "What would a stall look like if you were skidding here?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-C-003",
+    "acs": [
+      "CA.V.C.K2b",
+      "CA.V.C.K2d",
+      "CA.V.D.R7"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "How do overbanking and accelerated stall risk show up in chandelles and lazy eights?",
+    "model_answer": "As speed decays at a fixed bank, the turn radius shrinks and the difference between outer and inner wing speed matters more, so the airplane wants to steepen; I hold bank with slight opposite aileron. Accelerated stall risk comes from pulling abruptly or too hard, especially early in the entry or recovering from a nose-low attitude, which raises load factor and stall speed. Smooth, progressive pressure keeps load moderate, and I recover at the first buffet or horn.",
+    "explanation": "A smooth pull-up with moderate load factor also gains the most altitude, so safety and performance agree. Recognizing where each effect is strongest lets the pilot anticipate the correction instead of chasing bank and pitch afterward.",
+    "common_mistakes": [
+      "Jerking the pitch at entry",
+      "Allowing bank to creep",
+      "Pulling hard at the bottom of a lazy eight"
+    ],
+    "dpe_evaluating": "Anticipation of the control pressures and stall margin.",
+    "real_world": "The airplane can stall above the published stall speed whenever you are loading it.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why does a high-G entry reduce altitude gained?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-C-004",
+    "acs": [
+      "CA.V.C.K2c"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "What entry speed do you use for a chandelle and how does your weight affect it?",
+    "model_answer": "The manufacturer's recommended entry speed if there is one; otherwise typically up to VA or VO. Because VA is published for a given weight and falls as weight decreases, a light airplane calls for a slower entry than the maximum-gross figure to keep the stall-before-damage protection. In a fixed-pitch airplane I also watch RPM so power doesn't overspeed the engine during a shallow entry dive.",
+    "explanation": "Entry speed is the energy you will convert to altitude, bounded above by structural protection that depends on weight. A heavier airplane can accept a faster entry, while the same speed in a light airplane allows a load factor above the limit.",
+    "common_mistakes": [
+      "Always using the max-gross VA",
+      "Diving to gain extra speed",
+      "Ignoring RPM limits"
+    ],
+    "dpe_evaluating": "Selection of an entry speed with a structural reason.",
+    "real_world": "Solo and low fuel can put you well under gross.",
+    "requirement_level": "mixed",
+    "caveats": "Entry speeds and power settings are aircraft-specific.",
+    "follow_ups": [
+      "Where does your POH publish VA for lighter weights?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-C-005",
+    "acs": [
+      "CA.V.C.K3",
+      "CA.V.C.R6"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "How do you set the airplane up for maximum performance in a chandelle, and what is the energy trade?",
+    "model_answer": "Flaps and retractable gear up before starting, to remove drag. Power goes to the recommended setting as I begin to climb: with a constant-speed propeller that may be climb or cruise power; with a fixed-pitch I watch RPM. I trade airspeed for altitude while power offsets some drag. Too little pitch leaves speed unused; too much stalls before 180. The goal is the most altitude the chosen bank and power allow, judged by my control of it.",
+    "explanation": "Total energy is altitude plus speed. The chandelle converts speed into height, with engine power covering part of the drag bill. Extra drag from flaps or gear consumes the energy that would otherwise have become altitude.",
+    "common_mistakes": [
+      "Leaving flaps down",
+      "Judging success only by altitude gained",
+      "Reducing power during the rollout"
+    ],
+    "dpe_evaluating": "Configuration and energy management.",
+    "real_world": "In a real escape from rising terrain, energy you don't have cannot be converted.",
+    "requirement_level": "mixed",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "Why keep power constant through the second half?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 4"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-C-006",
+    "acs": [
+      "CA.V.C.K4"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "Why must elevator back-pressure change as the chandelle progresses, even when you want constant pitch?",
+    "model_answer": "As airspeed falls the elevator loses effectiveness and the airplane, trimmed for a higher speed, wants to lower its nose. So holding the same pitch attitude through the second half requires increasing back-pressure. At the same time, rolling out returns more of the lift vector to vertical. I watch the horizon, not the control position, and stop adding when the attitude is right so I don't stall early.",
+    "explanation": "Control pressure depends on speed and trim, while the target is an attitude. Flying the picture keeps the two from being confused. Trim left set for entry speed adds to the effect.",
+    "common_mistakes": [
+      "Freezing the yoke position",
+      "Letting pitch decay in the rollout",
+      "Letting pitch increase as bank comes out"
+    ],
+    "dpe_evaluating": "Precise pitch control with continuously decreasing airspeed.",
+    "real_world": "Low-speed control feel is a cue about your stall margin.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What does the stall warning at the 135-degree point tell you?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-C-007",
+    "acs": [
+      "CA.V.C.R7"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 3,
+    "question": "Would you use a chandelle to reverse course in a narrow valley?",
+    "model_answer": "Not as a rescue technique I'd plan on. A chandelle is a training maneuver that gains altitude while turning, but it needs entry energy and power margin, and its radius changes as I slow. In a confined area I want the smallest radius at a safe stall margin: slow to an appropriate speed, use the needed bank, and use the full width starting on one side. At high density altitude there may be little climb to gain. The best protection is not entering without an exit.",
+    "explanation": "Radius grows with the square of true airspeed and shrinks with bank, but bank raises stall speed. A fast entry makes a wide arc before the speed bleeds off. Planning beats maneuvering.",
+    "common_mistakes": [
+      "Assuming the chandelle is always the tightest turn",
+      "Starting from the middle of the valley",
+      "Ignoring density altitude and wind"
+    ],
+    "dpe_evaluating": "Judgment about rate and radius near terrain.",
+    "real_world": "Mountain flying deserves specific instruction before you try it.",
+    "requirement_level": "recommended",
+    "caveats": "Confined-area technique depends on airplane and terrain; instructor discussion recommended.",
+    "follow_ups": [
+      "How does a headwind component change where you should start the turn?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-6-7"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-D-001",
+    "acs": [
+      "CA.V.D.K1",
+      "CA.V.D.K4"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "Take me through one 180 of a lazy eight from entry to the start of the next.",
+    "model_answer": "From level flight I begin a gradual climbing turn toward a 45-degree reference. There I have maximum pitch-up with about 15 degrees of bank. Past 45 bank keeps increasing as pitch comes down; at 90 bank is about 30, pitch passes through level and airspeed is lowest, just above stall. Then I roll out slowly, lowest pitch at 135, and reach 180 level at the entry altitude and airspeed, and immediately begin the climbing turn the other way.",
+    "explanation": "Pitch and bank are never held still; each reference point is a check that they are changing in the right relationship. The references turn a flowing maneuver into checkpoints, so errors can be caught at 45 degrees rather than discovered at 180.",
+    "common_mistakes": [
+      "Holding a constant bank",
+      "Reaching the 45 point before maximum pitch",
+      "Pausing at 180"
+    ],
+    "dpe_evaluating": "A clear picture of the phases and references.",
+    "real_world": "It teaches anticipation: you lead each change instead of reacting.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why start the roll slowly?",
+      "Which references did you pick at 45, 90 and 135?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-D-002",
+    "acs": [
+      "CA.V.D.K2",
+      "CA.V.D.R5"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 3,
+    "question": "Why are lazy eights a demanding coordination exercise?",
+    "model_answer": "Airspeed, attitude and control effectiveness change continuously, so the rudder needed changes continuously. Climbing and slowing with power, I need more right rudder for P-factor and slipstream. At the apex, rolling right adds adverse yaw to the left tendency, needing more right rudder than rolling left. Diving and accelerating, I relax it. Near 90 I may need slight opposite aileron against overbanking while still holding rudder for yaw, which looks cross-controlled but keeps the ball centered.",
+    "explanation": "Coordination is defined by the airflow, not by where the controls sit. The inputs that achieve it vary with speed, power and roll direction. This is why it is such a good coordination teacher.",
+    "common_mistakes": [
+      "Fixed rudder pressure",
+      "Flying the ball from memory",
+      "Skidding at the slowest point"
+    ],
+    "dpe_evaluating": "Fine coordination through a wide speed range.",
+    "real_world": "Feet that work without thought are what protect you in a distracted climbing turn.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which direction of lazy eight loop needs the most right rudder?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-D-003",
+    "acs": [
+      "CA.V.D.K3"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "What performance and airspeed limits apply to your lazy eight?",
+    "model_answer": "Entry at the recommended speed, generally not above VA or VO. About 30 degrees of bank at the steepest point, constant change of pitch, roll and airspeed, and at each 180 point altitude within 100 feet of entry, airspeed within 10 knots and heading within 10 degrees. Minimum speed comes near the 90 point, typically about 5 to 10 knots above stall. No part of the maneuver goes below 1,500 feet AGL, and watch RPM with a fixed-pitch propeller.",
+    "explanation": "Power setting largely determines whether you end each half at the starting altitude: excess gains height, too little loses it. These limits keep the descending half from building speed beyond what the airframe and propeller allow and the climbing half from reaching a stall.",
+    "common_mistakes": [
+      "Quoting stall speed as the target at 90",
+      "Ignoring RPM in the descending half",
+      "Exceeding the entry speed in the dive"
+    ],
+    "dpe_evaluating": "Knowledge of tolerances and aircraft limits.",
+    "real_world": "Adjust power for the next loop when altitude drifts.",
+    "requirement_level": "mixed",
+    "caveats": "Entry speed and power are aircraft-specific. The minimum-speed figure is handbook guidance, not an ACS tolerance.",
+    "follow_ups": [
+      "You end 200 feet high at 180. What do you change?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-D-004",
+    "acs": [
+      "CA.V.D.R6"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "How is energy managed across a lazy eight, and how do you fix a half that ends slow and high?",
+    "model_answer": "In the climbing half I trade airspeed for altitude; in the descending half I trade it back. Power makes up drag losses. Ending high and slow means energy stayed stored as altitude, or power and pitch weren't matched: I check where maximum and minimum pitch occurred and whether the halves were symmetrical, and adjust the descent or power. A persistent gain means too much power, a persistent loss too little.",
+    "explanation": "Symmetry in attitude gives symmetry in energy. Errors at 90 usually began at 45. Diagnosing where the energy went is more useful than a last-moment pitch change that only hides the error.",
+    "common_mistakes": [
+      "Correcting with abrupt pitch at the end",
+      "Changing power constantly",
+      "Blaming the wind"
+    ],
+    "dpe_evaluating": "Diagnosis of errors using energy concepts.",
+    "real_world": "The same reasoning explains a high, slow final.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why does wind matter less here than in ground reference maneuvers?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 4"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-E-001",
+    "acs": [
+      "CA.V.E.K1"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 1,
+    "question": "What is the purpose of eights on pylons?",
+    "model_answer": "It develops the ability to fly the airplane accurately and coordinated while attention is mostly outside on a ground point. I keep a sight line from my eyes, parallel to the lateral axis, on the pylon so it appears to pivot, adjusting altitude as ground speed changes. Unlike other ground reference maneuvers, I do not hold a constant radius; I hold the lateral relationship to the pylon.",
+    "explanation": "Because altitude, not ground track correction, holds the reference, the pilot has to understand ground speed and pivotal altitude in real time. This makes the maneuver a test of judgment rather than tracking.",
+    "common_mistakes": [
+      "Calling it a constant-radius maneuver",
+      "Describing the reference as the wingtip"
+    ],
+    "dpe_evaluating": "Understanding of what distinguishes this maneuver.",
+    "real_world": "It trains flying by feel while looking outside, as in traffic patterns or observation flights.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why is the wingtip not necessarily the reference?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-E-002",
+    "acs": [
+      "CA.V.E.K3"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "What is pivotal altitude, how do you estimate it, and what changes it?",
+    "model_answer": "It is the height above the ground at which, for a given ground speed, the sight line appears to pivot on the pylon. A rule of thumb is ground speed in knots squared divided by 11.3, or in mph squared divided by 15, giving feet AGL; I add ground elevation to set the altimeter. At 100 knots that is about 885 feet. It depends on ground speed only; bank angle does not change it, except that bank may alter ground speed.",
+    "explanation": "The geometry that balances turn radius and height cancels out bank, leaving speed squared. That is why wind, which changes ground speed around the turn, changes the altitude needed. Ground speed is the only input you must update.",
+    "common_mistakes": [
+      "Using airspeed in wind",
+      "Forgetting to add field elevation",
+      "Saying steeper bank requires more altitude"
+    ],
+    "dpe_evaluating": "Correct computation and the factors behind it.",
+    "real_world": "Compute upwind, downwind and crosswind values in preflight planning.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Ground speed is 115 knots and terrain is 600 feet MSL. What indicated altitude?",
+      "What happens at a much higher ground speed?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-E-003",
+    "acs": [
+      "CA.V.E.K2",
+      "CA.V.E.R5"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "The reference line is moving ahead of the pylon. What do you do, and what must you not do?",
+    "model_answer": "If the line runs ahead of the pylon, so the pylon appears to move back, I am below pivotal altitude and climb. If the line falls behind, so the pylon appears to move forward, I descend. Small, prompt pitch changes are enough. I do not push rudder to drag the wing onto the pylon: that skids or slips the airplane in a steep bank at low altitude, which is how a cross-control stall starts. Rudder is only for coordination.",
+    "explanation": "Height relative to pivotal altitude is what makes the line drift. Yawing only disguises the error while adding stall-spin risk. Raising the wing or pointing the nose with rudder changes the sight line without changing the geometry that caused it to move.",
+    "common_mistakes": [
+      "Reversing the correction",
+      "Using rudder to hold the pylon",
+      "Chasing the altimeter"
+    ],
+    "dpe_evaluating": "Correct correction logic and coordination discipline.",
+    "real_world": "The temptation to cheat with rudder is strong and is the most common error described in the handbook.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why does the altimeter not help you correct?",
+      "How could bank changes help with a brief gust error?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-E-004",
+    "acs": [
+      "CA.V.E.K4",
+      "CA.V.E.K3"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 3,
+    "question": "With a steady wind, how does your altitude vary through the turn around a pylon?",
+    "model_answer": "Ground speed changes with heading, so pivotal altitude does too. Heading downwind ground speed is highest and so is the required altitude; turning into the wind ground speed falls, so I descend; turning back downwind I climb. The track is not a circle: wind shifts the radius as I turn, which is acceptable because I hold the sight line, not the distance. I apply drift correction on the straight segments between pylons.",
+    "explanation": "Pivotal altitude follows the square of ground speed, so a modest wind gives a noticeable altitude change. The altitude changes are therefore largest on a windy day, and the pilot should expect to work harder in pitch.",
+    "common_mistakes": [
+      "Holding one altitude all the way round",
+      "Applying drift correction in the turns to force a circle",
+      "Climbing into the wind"
+    ],
+    "dpe_evaluating": "Integration of wind, ground speed and altitude.",
+    "real_world": "Start into wind as the handbook describes so the first correction is predictable.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where is your altitude lowest?",
+      "A 20-knot wind at 100 knots airspeed: estimate the highest and lowest pivotal altitudes."
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-E-005",
+    "acs": [
+      "CA.V.E.K5",
+      "CA.V.E.R1"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "How do you select pylons and fly the maneuver from entry to recovery?",
+    "model_answer": "I choose two prominent points at about the same elevation, on a line roughly perpendicular to the wind, spaced to give about three to five seconds of straight flight between turns. I enter diagonally crosswind between them to a point downwind of the first, turn into wind with bank not over 40 degrees, roll out to fly diagonally to the second with wind correction, turn the opposite way, and exit straight-and-level. I keep scanning while watching the pylons.",
+    "explanation": "Good pylon choice removes avoidable corrections: unequal elevation forces climbs, and poor spacing removes planning time. Choosing pylons across the wind also makes the two turns mirror each other, which keeps the corrections predictable.",
+    "common_mistakes": [
+      "Pylons parallel to the wind",
+      "Fixating on the pylon and skidding",
+      "Entering so close that bank exceeds 40 degrees"
+    ],
+    "dpe_evaluating": "Setup and attention management.",
+    "real_world": "Picking points near a safe forced-landing area is part of choosing them.",
+    "requirement_level": "mixed",
+    "caveats": "The 40-degree maximum is from the ACS; spacing figures are handbook guidance.",
+    "follow_ups": [
+      "What bank limit applies?",
+      "How does distance from the pylon affect bank and pivotal altitude?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-E-006",
+    "acs": [
+      "CA.V.E.R2",
+      "CA.V.E.R4"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 2,
+    "question": "What distracts you most during eights on pylons, and how do you keep traffic and position awareness?",
+    "model_answer": "Staring at the pylon is the trap. I scan in a cycle: pylon, horizon, ahead and into the turn for traffic and obstacles such as towers, then a short glance at coordination and speed. I brief the wind and pylon locations first, pick landmarks for orientation, and stop the maneuver if traffic, a radio call or confusion takes over. Low-level aircraft, birds and drones are realistic hazards at these altitudes.",
+    "explanation": "At a few hundred to a thousand feet, closure with obstacles and other low-level users leaves little time to react. A deliberate scan cycle is the practical defense, because attention tends to lock onto the thing being tracked.",
+    "common_mistakes": [
+      "Tunnel vision on the pylon",
+      "Not checking obstacle heights beforehand",
+      "Continuing after losing the second pylon"
+    ],
+    "dpe_evaluating": "Division of attention under a strong visual fixation.",
+    "real_world": "Check the sectional for towers around the area before you go.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would make you climb out and stop?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      },
+      {
+        "ref": "AIM 7-6-4"
+      },
+      {
+        "ref": "AIM 4-4-15"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-V-E-007",
+    "acs": [
+      "CA.V.E.R3",
+      "CA.V.E.R7",
+      "CA.V.E.R6"
+    ],
+    "category": "performance_maneuvers",
+    "difficulty": 3,
+    "question": "Eights on pylons are flown low. What are your altitude, energy and forced-landing considerations?",
+    "model_answer": "Pivotal altitude for a typical trainer is often only several hundred to around a thousand feet AGL. I pick an area with no congested places, people or structures that would put me in conflict with minimum safe altitudes, and with fields available if the engine quits, since I must always be able to make an emergency landing without undue hazard. I keep speed and power consistent, avoid stalls in the climbing segments, and have a landing option in mind for each half.",
+    "explanation": "Low height shortens glide range and decision time, so site selection is the main mitigation and has to be done before the first turn. Planning the scan in advance keeps it from collapsing.",
+    "common_mistakes": [
+      "Practicing over houses",
+      "Letting speed decay while climbing for pivotal altitude",
+      "No forced-landing field identified"
+    ],
+    "dpe_evaluating": "Regulatory awareness and emergency planning at low altitude.",
+    "real_world": "Judge the area from a higher altitude before descending.",
+    "requirement_level": "mixed",
+    "caveats": "Minimum altitudes are regulatory; site-selection and energy habits are recommended practice.",
+    "follow_ups": [
+      "What does 14 CFR 91.119 require here?",
+      "The engine fails on the downwind side. What now?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.119"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-A-001",
+    "acs": [
+      "CA.VII.A.K1"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "Explain what is happening aerodynamically in slow flight, and why it takes so much power and rudder.",
+    "model_answer": "To make the same lift at low speed the wing needs a high angle of attack, close to but below the warning point. That creates large induced drag, so I am on the back side of the power curve and need more power to hold altitude as I slow. Airflow over the controls is reduced, so they feel soft, while propeller effects at high power and high angle of attack yaw left, requiring right rudder.",
+    "explanation": "Below the minimum-power speed, going slower costs more power. Pitch and power must be managed together, and reversing instincts can lead to a stall. This is why power, not pitch, controls altitude here.",
+    "common_mistakes": [
+      "Saying drag is lowest because speed is low",
+      "Raising the nose to stop a descent without power",
+      "Neglecting rudder"
+    ],
+    "dpe_evaluating": "Aerodynamic understanding behind the control behavior.",
+    "real_world": "Short final and go-around live in this region.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How do you stop a descent in slow flight?",
+      "Why is the elevator less responsive?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-A-002",
+    "acs": [
+      "CA.VII.A.K1"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 3,
+    "question": "In slow flight, how do weight, CG, flaps and bank each change your margin?",
+    "model_answer": "More weight requires more lift, so a higher angle of attack at a given speed and a higher stall speed. A forward CG needs more tail down-force, which adds to the load on the wing and raises stall speed; an aft CG lowers stall speed slightly but reduces stability and makes recovery harder. Flaps lower stall speed and add drag, and change pitch trim. Bank raises load factor and stall speed, so a turn needs more power and less bank than I may expect.",
+    "explanation": "Every one of these changes the lift the wing must make or the angle of attack at which it can make it. The published stall speed applies to one set of conditions only.",
+    "common_mistakes": [
+      "Saying aft CG raises stall speed",
+      "Forgetting that flap retraction can cause a sink",
+      "Using one stall speed for all weights"
+    ],
+    "dpe_evaluating": "Integrated understanding of the factors affecting angle of attack.",
+    "real_world": "A heavy, turning, flaps-up airplane stalls well above the number in your head.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What happens to stall speed with frost on the wing?",
+      "What attitude cues differ flaps up versus down?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-A-003",
+    "acs": [
+      "CA.VII.A.K1",
+      "CA.VII.A.R1"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "What are you actually asked to do in the commercial slow flight task, and why no stall warning?",
+    "model_answer": "I establish a speed at which any more angle of attack or load factor, or less power, would produce a stall warning, and maneuver there in straight flight, turns, climbs and descents without triggering it. Tolerances are altitude within 50 feet, heading within 10 degrees, airspeed plus 5 minus 0 knots, and bank within 5 degrees, completed no lower than 1,500 feet AGL. A warning means react and correct. The point is to stay clear of the stall while controlling the airplane.",
+    "explanation": "The warning marks the edge. Flying just short of it builds recognition of the edge without treating warnings as normal. The narrow speed tolerance reflects that even a small loss of speed puts the airplane into the warning.",
+    "common_mistakes": [
+      "Flying with the horn blaring",
+      "Letting speed drift below target",
+      "Using old full-stall-warning slow flight habits"
+    ],
+    "dpe_evaluating": "Current knowledge of the task and positive control near the limit.",
+    "real_world": "If the horn sounds on base or final, that is a prompt to act, not background noise.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "Why is the airspeed tolerance only on the high side?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-A-004",
+    "acs": [
+      "CA.VII.A.R2",
+      "CA.VII.B.R2",
+      "CA.VII.C.R2",
+      "CA.VII.D.R2"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "How reliable are your stall warnings? Give me their range and limitations.",
+    "model_answer": "Most horns or lights activate somewhat above the stall, but the margin varies by airplane, and it can shrink or disappear with an inoperative or iced sensor, electrical failure on electric types, or contamination on the wing that changes the stall angle. Some airplanes have no device and rely on buffet. In abrupt or accelerated entries the warning and stall can arrive nearly together. Buffet may be faint power-off. So I also use control feel, sound and attitude, and know my airplane's system.",
+    "explanation": "A warning senses airflow or vane position at one place on the airplane. It cannot account for every way the wing's stall angle changes. It builds the habit of respecting the warning.",
+    "common_mistakes": [
+      "Assuming the horn always gives a long warning",
+      "Not testing it on preflight",
+      "Ignoring a sluggish control feel because no horn sounded"
+    ],
+    "dpe_evaluating": "Recognition that no single cue is sufficient.",
+    "real_world": "A silent horn on a contaminated wing is not reassurance.",
+    "requirement_level": "mixed",
+    "caveats": "Warning type and margin are aircraft-specific.",
+    "follow_ups": [
+      "How does your airplane's stall warning work?",
+      "What other cues would you use with it failed?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-A-005",
+    "acs": [
+      "CA.VII.A.R3"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "Why is uncoordinated slow flight particularly hazardous?",
+    "model_answer": "At high angle of attack one wing can reach the critical angle before the other. Yaw from a skid or slip, adverse yaw from aileron or uncorrected propeller effects provide exactly that difference, so the stall can produce a sharp roll and lead into a spin. I keep the ball centered with rudder, use gentle aileron, and if I get a warning I reduce angle of attack before doing anything with roll.",
+    "explanation": "A spin needs a stall plus yaw. Slow flight already supplies most of the first; poor rudder supplies the second. Gentle, correctly ordered inputs keep the two wings at similar angles of attack.",
+    "common_mistakes": [
+      "Picking up a low wing with aileron near the stall",
+      "Holding cross-controls to keep heading",
+      "Fixating on airspeed"
+    ],
+    "dpe_evaluating": "Understanding the spin ingredients and how to remove them.",
+    "real_world": "Base-to-final is slow flight with a temptation to skid.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What is adverse yaw?",
+      "Why is rudder effectiveness still available?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-A-006",
+    "acs": [
+      "CA.VII.A.R4",
+      "CA.VII.B.R6",
+      "CA.VII.C.R6",
+      "CA.VII.D.R6"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 3,
+    "question": "How do turbulence, microbursts and high density altitude change your stall margin and recovery?",
+    "model_answer": "A vertical gust changes angle of attack suddenly and can stall the wing above the usual speed, or add load factor; a microburst can remove airspeed and add sink faster than a small airplane can recover near the ground. High density altitude leaves indicated stall speed essentially unchanged but raises true speed, increases turn radius, and reduces the power available to recover, so altitude loss grows. I add margin, practice higher, and avoid convective areas.",
+    "explanation": "Stall is an angle of attack event, so anything that moves the relative wind abruptly can trigger it; recovery depends on excess power that thin air takes away. Recognizing it early is the protection.",
+    "common_mistakes": [
+      "Saying indicated stall speed rises greatly with density altitude",
+      "Practicing stalls below in convective turbulence",
+      "Expecting the same altitude loss everywhere"
+    ],
+    "dpe_evaluating": "Environmental effects on both entry and recovery.",
+    "real_world": "The same stall at a mountain field costs more height and clears less terrain.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why does true airspeed matter in a turn at altitude?",
+      "What entry altitude would you pick today?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-24"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-A-007",
+    "acs": [
+      "CA.VII.A.R5",
+      "CA.VII.B.R7",
+      "CA.VII.C.R7",
+      "CA.VII.D.R7"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 1,
+    "question": "How do you make slow flight and stall practice safe from other traffic and terrain?",
+    "model_answer": "I clear the area with turns, look below since I will lose altitude, and announce or use flight following where it helps. Entry altitude lets me finish no lower than 1,500 feet AGL for slow flight, power-off and power-on stalls, and 3,000 feet AGL for accelerated stalls, or higher if the POH says. Nose-high attitudes hide traffic ahead, so I clear between entries. I stay away from airways, airports and built-up areas.",
+    "explanation": "In a stall you have limited ability to maneuver around traffic, so avoidance has to happen before the entry. Climbs and turns in slow flight and stall entries also restrict the view, which makes advance clearing essential.",
+    "common_mistakes": [
+      "Using 1,500 feet for the accelerated stall",
+      "Not looking below",
+      "Practicing over an airport or town"
+    ],
+    "dpe_evaluating": "Knowledge of minimum altitudes and proactive clearing.",
+    "real_world": "Terrain elevation must be added to the AGL floor before you start.",
+    "requirement_level": "mixed",
+    "caveats": "Altitude floors are ACS values for this test.",
+    "follow_ups": [
+      "Why is the accelerated stall floor higher?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-A-008",
+    "acs": [
+      "CA.VII.A.R6",
+      "CA.VII.B.R8",
+      "CA.VII.C.R8",
+      "CA.VII.D.R8"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "How can distraction lead to a stall, and how do you protect against it?",
+    "model_answer": "Looking for traffic, a chart or a phone during a slow turn, a go-around with an open door, or a passenger question lets pitch and speed drift. Startle then produces pulling and aileron. I fly attitude first, keep the airplane trimmed, avoid heads-down tasks at low altitude and speed, delegate or defer, and treat any buffet or horn as the only priority. If disoriented, I reduce angle of attack, level, coordinate and then sort it out.",
+    "explanation": "Most inadvertent stalls are not maneuvering errors in isolation but attention failures that let angle of attack rise unnoticed. Protection therefore comes from habits set up in advance, since a startled pilot has little spare capacity to reason.",
+    "common_mistakes": [
+      "Assuming stalls only happen in training",
+      "Silencing or talking over the warning",
+      "Pulling instinctively when startled"
+    ],
+    "dpe_evaluating": "Task management and reaction to unexpected warnings.",
+    "real_world": "Trim is a quiet ally: a mis-trimmed airplane needs attention you may not have.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Give a pattern-altitude distraction scenario and your response."
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-B-001",
+    "acs": [
+      "CA.VII.B.K1",
+      "CA.VII.C.K1",
+      "CA.VII.D.K1"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "What causes a stall? Tell me about airspeed, attitude and power.",
+    "model_answer": "A wing stalls when it exceeds its critical angle of attack, the angle between the chord line and relative wind. That can happen at any airspeed, attitude or power setting. Published stall speeds hold only for unaccelerated, coordinated flight at a stated weight, CG and configuration. Load factor raises stall speed by its square root. Power can lower the indicated stall speed through propwash and vertical thrust but also raises pitch attitude and yaw tendencies.",
+    "explanation": "Airflow separation depends on the geometry between wing and wind. Speed is only an indirect indicator of that angle in one G. Every recovery therefore starts by reducing that angle.",
+    "common_mistakes": [
+      "Saying a stall happens when airspeed is too low",
+      "Believing a level or nose-low attitude cannot stall",
+      "Saying the engine stalls"
+    ],
+    "dpe_evaluating": "Fundamental understanding that drives every recovery.",
+    "real_world": "A pull-out from a dive can stall the airplane at a speed far above VS.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would an angle of attack indicator help, and what limits it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-B-002",
+    "acs": [
+      "CA.VII.B.K2",
+      "CA.VII.C.K2"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "How does wing design affect stall behavior, and how do you recognize an approaching and a full stall?",
+    "model_answer": "Many trainers use washout or a rectangular planform so the root stalls first, keeping some aileron effectiveness and giving buffet warning; tapered or swept wings can behave differently, and CG and flaps also change the feel. Impending: horn or light, buffet, soft controls, quieter airflow, high nose or heavy back-pressure. Full: a nose-down pitch I cannot arrest, possible roll, high sink. Power-off cues are often subtler than power-on.",
+    "explanation": "Where separation starts decides how much warning and control you have. Knowing your airplane's pattern beats generic expectations. A pilot who learns these cues can act before the warning device does, and still recognize a stall if the device fails.",
+    "common_mistakes": [
+      "Relying on buffet alone",
+      "Expecting a sharp break every time",
+      "Assuming ailerons are safe because the root stalls first"
+    ],
+    "dpe_evaluating": "Recognition by sight, sound and feel tied to design.",
+    "real_world": "A gentle-stalling trainer can build habits a different airplane will punish.",
+    "requirement_level": "recommended",
+    "caveats": "Stall characteristics are aircraft-specific.",
+    "follow_ups": [
+      "What is washout?",
+      "How would a T-tail or aft CG change the picture?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-B-003",
+    "acs": [
+      "CA.VII.B.K3",
+      "CA.VII.B.R1"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "Which real situations lead to a power-off stall, and how do you prevent them?",
+    "model_answer": "Stretching a glide after power loss, getting slow on approach, a skidding or steepened base-to-final turn, a high flare, distraction in the pattern, and retracting flaps early on a go-around. Prevention is a stabilized approach at the target speed with trim, coordinated turns with modest bank, adding power or going around instead of pulling when low, and treating the first warning as final.",
+    "explanation": "In these cases the pilot wants the nose up to fix a path problem. Path should be fixed with power or a go-around, not with angle of attack. A go-around is nearly always available earlier.",
+    "common_mistakes": [
+      "Naming only the practice setup",
+      "Pulling to reach the runway",
+      "Tight turns at low speed"
+    ],
+    "dpe_evaluating": "Connection between the maneuver and accident scenarios.",
+    "real_world": "The pattern offers too little height to learn this the hard way.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why is a turning power-off stall practiced at no more than 20 degrees of bank?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-B-004",
+    "acs": [
+      "CA.VII.B.K4",
+      "CA.VII.C.K4",
+      "CA.VII.D.K4",
+      "CA.VII.B.R4"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "Give me the stall recovery, in order, and explain why the order matters.",
+    "model_answer": "Disconnect autopilot or wing leveler if equipped. Reduce angle of attack with nose-down pitch until the warning stops, using trim only if needed. Roll wings level, using rudder to cancel yaw. Add power smoothly as needed. Retract speedbrakes if fitted. Then return to the desired path without pulling into a second stall, configuring and accelerating to VX or VY per the POH. The POH procedure governs if it differs.",
+    "explanation": "Until angle of attack comes down the wing is still stalled, so neither power nor aileron fixes the cause and aileron can make one tip stall more. Each step depends on the one before it having worked.",
+    "common_mistakes": [
+      "Power first and holding the nose up",
+      "Leveling wings before lowering the nose",
+      "Excessive forward push causing negative G"
+    ],
+    "dpe_evaluating": "Correct priorities with smooth control.",
+    "real_world": "Low to the ground, the urge to pull is strongest and most harmful.",
+    "requirement_level": "mixed",
+    "caveats": "The template is generic; the manufacturer's recommended recovery takes priority.",
+    "follow_ups": [
+      "Why might power be applied immediately in some airplanes' procedures?",
+      "How much altitude do you expect to lose?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-B-005",
+    "acs": [
+      "CA.VII.B.R3",
+      "CA.VII.C.R3",
+      "CA.VII.D.R3"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "The stall horn chirps on short final or during a climbing turn in normal operations. What does it mean to you?",
+    "model_answer": "It means my angle of attack is near critical when I didn't intend it. I reduce angle of attack immediately, coordinate, roll level as appropriate and add power; on approach that often means going around. A brief chirp at touchdown in the flare is expected in many airplanes, but anywhere else it is a command to act. Afterwards I ask what caused it: speed, bank, load, gust, weight or distraction.",
+    "explanation": "Stall warning gives only a small and variable margin, so hesitation uses it up. Published stall speed assumes one weight, configuration and load factor, so the airspeed indicator may still look healthy.",
+    "common_mistakes": [
+      "Waiting to see if it continues",
+      "Adding power while holding the same attitude",
+      "Dismissing it as gusts"
+    ],
+    "dpe_evaluating": "Immediate, correct response to an unplanned warning.",
+    "real_world": "Treating warnings as routine in training carries over to the day it matters.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "On the test, can a slow flight task continue with the horn sounding?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-B-006",
+    "acs": [
+      "CA.VII.B.R5",
+      "CA.VII.C.R5",
+      "CA.VII.D.R5"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 3,
+    "question": "Explain secondary, accelerated and cross-control stalls and how each sneaks up.",
+    "model_answer": "A secondary stall follows recovery when I pull up too soon or too hard, or rely on power without lowering the nose. An accelerated stall occurs above the 1 G stall speed because load factor is high, as in a tight turn or abrupt pull-out, and tends to be sharper. A cross-control stall happens with aileron one way and rudder the other, typically a skidding base turn; it can roll over with little warning into a spin. Each is prevented by smooth pitch and coordination.",
+    "explanation": "All three are angle of attack exceedances with something added: impatience, load or yaw. Recognizing the added ingredient shows where each occurs. Smoothness is the common protection across all of them.",
+    "common_mistakes": [
+      "Saying accelerated stalls only happen at high speed",
+      "Confusing slip with skid",
+      "Snatching the nose up after recovery"
+    ],
+    "dpe_evaluating": "Ability to distinguish stall types and their risk situations.",
+    "real_world": "Secondary and cross-control stalls are most likely exactly where altitude is lowest.",
+    "requirement_level": "recommended",
+    "caveats": "The handbook notes secondary and cross-control stalls are demonstration items for instructor applicants, though all pilots should understand them.",
+    "follow_ups": [
+      "Why is a skid more dangerous than a slip?",
+      "Which of these are demonstration-only for commercial applicants?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-B-007",
+    "acs": [
+      "CA.VII.B.K3",
+      "CA.VII.B.K4"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 1,
+    "question": "Set up and fly a power-off stall the way you will on the test.",
+    "model_answer": "Clear the area and pick an altitude to finish no lower than 1,500 feet AGL. Configure for approach or landing as told, establish a stabilized descent, then smoothly raise the nose to induce the stall while coordinated, holding heading within 10 degrees, or a bank up to 20 degrees within 5 if turning. I call the first cues and recover at the point the evaluator specifies: reduce angle of attack, level the wings, add power as needed. Then I configure per the manufacturer, accelerate to VX or VY and return to the assigned heading, altitude and speed.",
+    "explanation": "Starting from a stabilized descent reproduces the approach scenario the maneuver is meant to prepare for. The recovery and climb-away rehearse what a real stall on approach would demand.",
+    "common_mistakes": [
+      "Entering from level flight without the descent",
+      "Jerking into an accelerated entry",
+      "Recovering before or after the specified point"
+    ],
+    "dpe_evaluating": "Procedure and tolerances under evaluator direction.",
+    "real_world": "The final climb-away is the go-around you would really need.",
+    "requirement_level": "mixed",
+    "caveats": "Speeds, flap settings and technique are aircraft-specific; the POH/AFM governs.",
+    "follow_ups": [
+      "Where does the carburetor heat fit in your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-C-001",
+    "acs": [
+      "CA.VII.C.K3",
+      "CA.VII.C.R1"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "What situations lead to a power-on stall, and how do you prevent one?",
+    "model_answer": "Over-pitching after takeoff or on a go-around, trying to clear an obstacle or terrain, climbing turns while distracted, soft-field liftoff climbed too early, and trim left set for approach when full power goes in. I hold known climb speeds, keep a known pitch picture, use forward pressure and trim on go-around, keep turns modest and right rudder applied, and never ask for climb the engine can't deliver.",
+    "explanation": "High power makes a very high nose attitude feel plausible and provides strong yawing forces, so a stall here tends to include a roll. The climb picture is convincing until the wing lets go.",
+    "common_mistakes": [
+      "Believing power prevents stalls",
+      "Looking over the nose for obstacles while pulling",
+      "Neglecting rudder"
+    ],
+    "dpe_evaluating": "Scenario awareness tied to prevention.",
+    "real_world": "High density altitude shrinks the margin without changing the sight picture much.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Describe the elevator trim stall on a go-around."
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-C-002",
+    "acs": [
+      "CA.VII.C.K4",
+      "CA.VII.C.R4"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "Describe the power-on stall as you'll fly it, including power setting and recovery.",
+    "model_answer": "After clearing, at an altitude that keeps me above 1,500 feet AGL, I slow to about lift-off speed, set takeoff, departure or cruise configuration as told, apply at least 65 percent power and transition smoothly to a pitch that induces the stall, adding right rudder. Heading within 10 degrees, or bank up to 20 within 10 if turning. At the specified cue I lower the nose, level wings, keep coordinated, confirm power, climb away at VX or VY and configure.",
+    "explanation": "Slowing before adding power avoids an extreme attitude held for a long time, which would not resemble a real departure stall. The pitch attitude and rudder demand then build the way they would after liftoff, which is the scenario being rehearsed.",
+    "common_mistakes": [
+      "Adding power at cruise speed and zooming",
+      "Using less than the minimum power",
+      "Ailerons to pick up a dropping wing"
+    ],
+    "dpe_evaluating": "Controlled entry, coordination and correct recovery.",
+    "real_world": "Right rudder demand is highest just before the break.",
+    "requirement_level": "mixed",
+    "caveats": "Power settings and lift-off speed are aircraft-specific.",
+    "follow_ups": [
+      "How do you know you are at 65 percent or more in your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-C-003",
+    "acs": [
+      "CA.VII.C.R5"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 3,
+    "question": "What is an elevator trim stall and how do you head it off?",
+    "model_answer": "If the airplane is trimmed nose-up for a gliding approach and I apply full power, the added propwash over the tail and the trim make the nose rise sharply and yaw left. Without firm forward pressure the airplane can stall at low altitude. I anticipate it, add power smoothly, hold the nose with forward pressure and right rudder, then re-trim promptly once under control.",
+    "explanation": "Trim holds a speed. After power is added, the trimmed condition corresponds to a much higher pitch attitude than the pilot wants near the ground. Positive control first, trim second, is the order to practice.",
+    "common_mistakes": [
+      "Trimming before controlling pitch",
+      "Retracting flaps abruptly with the other hand",
+      "Letting go to reach for the flap handle"
+    ],
+    "dpe_evaluating": "Anticipation of pitch forces in the go-around.",
+    "real_world": "Heavy control forces startle pilots who haven't expected them.",
+    "requirement_level": "recommended",
+    "caveats": "A demonstration item for instructor applicants; commercial applicants should still understand it.",
+    "follow_ups": [
+      "When else can this happen besides a go-around?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-D-001",
+    "acs": [
+      "CA.VII.D.K2",
+      "CA.VII.D.K3"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "What leads to an accelerated stall, how does it feel, and how do you prevent it?",
+    "model_answer": "Anything that raises load factor: steep or tightening turns, a base-to-final overshoot, abrupt pull-out from a dive, or snatching the nose in a stall or spin recovery. Because it happens at higher speed, the nose may be lower than expected and the buffet sharper, the break faster, and a wing may drop if uncoordinated. Prevention is smooth control, moderate bank at low altitude, coordination, and unloading the wing before tightening further.",
+    "explanation": "Load factor raises the speed at which the critical angle is reached, so normal attitude and speed cues mislead. Recognizing load, not only speed, as the trigger lets the pilot unload early instead of reacting after the break.",
+    "common_mistakes": [
+      "Expecting a stall only near VS",
+      "Pulling harder as the nose drops in a turn",
+      "Ignoring buffet because airspeed looks healthy"
+    ],
+    "dpe_evaluating": "Recognition of load-induced stalls and their prevention.",
+    "real_world": "Recovering from an unusual attitude is a classic place to create a second problem.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "With a 55-knot stall speed, what is stall speed at 60 degrees of bank?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-D-002",
+    "acs": [
+      "CA.VII.D.K3",
+      "CA.VII.D.R1",
+      "CA.VII.D.R4"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 3,
+    "question": "How will you set up and recover the accelerated stall on the test, and what limits protect the airplane?",
+    "model_answer": "Entry high enough to finish no lower than 3,000 feet AGL, configuration as specified, power set so speed stays at or below VA and other POH limits. I roll into a coordinated 45-degree bank and increase back-pressure smoothly and firmly to the impending stall, acknowledge the cue, and recover per the POH: unload, level, coordinate, power. Below VA the wing stalls before reaching limit load; above it, I could overstress. I avoid flaps extended because limit load is lower.",
+    "explanation": "The stall acts as a relief valve only below maneuvering speed for the current weight. The higher entry floor reflects the possibility of an abrupt roll and a larger altitude loss than in a 1 G stall.",
+    "common_mistakes": [
+      "Entering above VA",
+      "Using flaps",
+      "Abrupt, jerky pull"
+    ],
+    "dpe_evaluating": "Safe execution with awareness of structural limits and spin risk.",
+    "real_world": "Light weight means a lower VA than the placard value at gross.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "Why is coordination critical at the break?",
+      "How does your VA change today?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-E-001",
+    "acs": [
+      "CA.VII.E.K1"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 3,
+    "question": "Explain the aerodynamics of a spin, including what each wing is doing.",
+    "model_answer": "A spin is an aggravated stall with autorotation. Yaw makes the wings meet the air at different angles of attack: the inner, down-going wing is more deeply stalled, with less lift and more drag, while the outer wing is less stalled. That imbalance drives continued roll and yaw as the airplane descends in a corkscrew. Airspeed stays low and fairly steady and load is modest, unlike a spiral dive where speed and G build.",
+    "explanation": "Past the critical angle, increasing angle of attack reduces lift, so the down-going wing gets worse instead of damping the roll. That reverses normal roll stability. Recovery must restore both unstalled flow and controlled yaw.",
+    "common_mistakes": [
+      "Saying only one wing is ever stalled",
+      "Confusing a spin with a spiral",
+      "Believing high power helps"
+    ],
+    "dpe_evaluating": "Understanding of autorotation.",
+    "real_world": "Recognizing which one you're in decides the correct inputs.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why do ailerons not help?",
+      "What do the airspeed indicator and turn coordinator show?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-E-002",
+    "acs": [
+      "CA.VII.E.K1"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 3,
+    "question": "How do CG, weight, power, altitude and attitude affect spin behavior?",
+    "model_answer": "Aft CG reduces stability and elevator authority to lower the nose and can allow a flat spin that may be unrecoverable; forward CG usually aids recovery. More weight adds inertia and can slow recovery. Power tends to flatten the spin and speed rotation. High density altitude raises true airspeed and can change how the spin and recovery behave. Flaps and gear can affect characteristics. That is why approval, loading category and POH limits matter before any intentional spin.",
+    "explanation": "A spin is a balance of aerodynamic and inertial moments, so where mass sits changes the equilibrium and whether controls can break it. Loading errors cannot be fixed once the spin has started.",
+    "common_mistakes": [
+      "Saying aft CG helps recovery",
+      "Assuming any airplane may be spun",
+      "Ignoring fuel and baggage loading"
+    ],
+    "dpe_evaluating": "Knowledge of the loading and configuration factors.",
+    "real_world": "Baggage that is legal for normal flight may be prohibited for spins.",
+    "requirement_level": "mixed",
+    "caveats": "Spin approval and loading limits are aircraft-specific.",
+    "follow_ups": [
+      "Where would you find whether your airplane is approved for spins?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "14 CFR 91.9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-E-003",
+    "acs": [
+      "CA.VII.E.K2"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "What causes a spin, and how do you tell entry, incipient and developed phases apart?",
+    "model_answer": "A spin needs a stall plus yaw, from rudder misuse, adverse yaw, propeller effects or gusts. Entry is when those elements are supplied. The incipient phase runs from stall and first rotation until the motion stabilizes, often a few turns; airspeed starts settling low and rates are still changing. In the developed phase, rotation, airspeed and descent rate are steady and repetitive. Recovery begins when I act. Some airplanes move from incipient into a spiral instead.",
+    "explanation": "Early in the sequence the forces have not balanced, which is why prompt action in the incipient phase recovers fastest. Naming the phase matters less than acting early, because each added turn strengthens the motion and costs height.",
+    "common_mistakes": [
+      "Waiting to identify a developed spin before acting",
+      "Using the slip/skid ball to find direction",
+      "Saying high speed indicates a spin"
+    ],
+    "dpe_evaluating": "Recognition of phases and their cues.",
+    "real_world": "Accidental spins should be stopped at the first wing drop.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which instrument gives direction of rotation and which misleads?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-E-004",
+    "acs": [
+      "CA.VII.E.K3",
+      "CA.VII.E.R3"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "Give your spin recovery procedure.",
+    "model_answer": "Follow the POH procedure for my airplane first. Without one, the handbook template is: throttle idle; ailerons neutral; full opposite rudder against the rotation and hold; positive, brisk forward elevator past neutral as needed; hold until rotation stops; then neutralize rudder and ease out of the dive, without pulling into a secondary stall or exceeding load or speed limits. Retract flaps as soon as practicable. Direction comes from the turn indicator, not the ball.",
+    "explanation": "Idle and neutral ailerons remove aggravating forces, rudder stops the yaw and elevator breaks the stall. Holding the inputs matters because the response may take time. Sequence and positive inputs are what break the equilibrium.",
+    "common_mistakes": [
+      "Using aileron against the roll",
+      "Relaxing rudder early",
+      "Pulling hard once rotation stops"
+    ],
+    "dpe_evaluating": "Exact, ordered recall with reasons.",
+    "real_world": "In the dive after recovery the airspeed builds quickly.",
+    "requirement_level": "mixed",
+    "caveats": "The manufacturer's procedure takes precedence over the generic template. Spin flight is not part of this skill task's evaluation; confirm local training practice.",
+    "follow_ups": [
+      "Why might opposite aileron make things worse?",
+      "What does increasing airspeed mean during recovery?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-E-005",
+    "acs": [
+      "CA.VII.E.R1",
+      "CA.VII.E.R2"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 2,
+    "question": "Where is an inadvertent spin most likely, and why might warnings not save you?",
+    "model_answer": "Base-to-final skids, climbing turns after takeoff or go-around, low-level maneuvering to look at something on the ground, stretching a glide, and distracted slow flight. At pattern height there may be no altitude to recover, since the handbook puts roughly 1,000 feet lost in the first turn. Warning devices and buffet give small, variable margins and say nothing about yaw, so I prevent it with coordination and angle of attack discipline.",
+    "explanation": "Stall warning covers only half the recipe. The pilot has to manage the yaw. Removing either ingredient, excess angle of attack or yaw, prevents the spin from starting. Low altitude removes the option of recovering.",
+    "common_mistakes": [
+      "Believing modern airplanes can't spin",
+      "Trusting the horn",
+      "Skidding while circling a ground point"
+    ],
+    "dpe_evaluating": "Risk identification and limitation of cues.",
+    "real_world": "Circling a friend's house is a well-known trap: low, slow, turning, distracted.",
+    "requirement_level": "recommended",
+    "caveats": "The altitude-per-turn figure is a handbook approximation and varies by airplane.",
+    "follow_ups": [
+      "What would you do at the first wing drop?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "CAS-Q-VII-E-006",
+    "acs": [
+      "CA.VII.E.R4",
+      "CA.VII.E.R5",
+      "CA.VII.E.R6"
+    ],
+    "category": "slow_flight_stalls",
+    "difficulty": 3,
+    "question": "If you were approved to practice spins, what would your environmental, traffic and workload planning include?",
+    "model_answer": "Smooth air away from convective activity, since turbulence or a microburst can upset entry and recovery; allowance for high density altitude, which changes true speed and recovery altitude; entry high enough to recover by at least 1,500 feet AGL with generous margin; clearing below and around for traffic; secured loose items; and a briefed, qualified instructor. To avoid disorientation I pick a ground reference and count rotations, use the turn indicator for direction, and agree who has the controls.",
+    "explanation": "Spins lose height quickly and rotate the visual scene, so planning has to be complete before entry. None of these can be improvised once rotation begins, so the briefing carries most of the safety value.",
+    "common_mistakes": [
+      "Spinning without verifying approval",
+      "No clearing below",
+      "No positive exchange of controls"
+    ],
+    "dpe_evaluating": "Comprehensive risk management around spins.",
+    "real_world": "Parachute rules and aerobatic flight restrictions can apply to spin practice.",
+    "requirement_level": "mixed",
+    "caveats": "Intentional spins require an approved airplane; 91.307(d) exempts certain training maneuvers given by a flight instructor. Verify applicability to the specific flight.",
+    "follow_ups": [
+      "What does 91.303 restrict?",
+      "When are parachutes not required with an instructor?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "14 CFR 91.303"
+      },
+      {
+        "ref": "14 CFR 91.307"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  }
+]

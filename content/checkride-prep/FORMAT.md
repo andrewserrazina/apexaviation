@@ -77,6 +77,9 @@ part is which in the text).
 A question that revises an existing production question adds `"revises": "<existing id>"` and
 `"revision_reason": "..."`.
 
+Commercial items may carry `"aircraft_class": "ASEL"` or `"common"` so a later multi-engine pack
+can reuse only the common material.
+
 ## Scenario
 
 ```json

@@ -1,0 +1,508 @@
+[
+  {
+    "id": "CAS-F-01",
+    "acs": [
+      "CA.I.A.K1",
+      "CA.I.A.K2",
+      "CA.I.A.K3",
+      "CA.I.A.K4"
+    ],
+    "title": "Privileges, limitations and being offered work",
+    "opening": "You passed your commercial checkride last week. Today a local business owner asks what you can do for them and for how much.",
+    "stages": [
+      {
+        "level": 1,
+        "prompt": "What does a commercial pilot certificate let you do, in your own words?",
+        "expected": "I may act as PIC carrying persons or property for compensation or hire, and be paid to fly, provided I am qualified for the operation and it complies with the other rules that apply to it. The certificate qualifies the pilot; it does not authorize me to run an air carrier business.",
+        "if_weak": "Ask: does the certificate alone let you sell rides or charters?",
+        "if_strong": "Ask what else the operation itself may need, and who is responsible for holding it."
+      },
+      {
+        "level": 2,
+        "prompt": "What must you have with you and be current in before flying paying passengers?",
+        "expected": "Pilot certificate and an acceptable photo ID, at least a second-class medical for commercial privileges, a flight review within the preceding 24 calendar months, category and class rating, any required endorsements, and three takeoffs and landings in 90 days to carry passengers (full stop at night for night passengers). Operator or insurer rules may add more.",
+        "if_weak": "Ask about the medical class first, then what carrying passengers adds.",
+        "if_strong": "Give a date of medical exam and ask when commercial privileges end and what remains."
+      },
+      {
+        "level": 3,
+        "prompt": "Your second-class medical was issued 14 months ago and you are 30. Where do you stand?",
+        "expected": "For commercial privileges a second-class medical lasts through the end of the 12th calendar month after the examination month, so commercial privileges have lapsed. For private privileges under age 40 it continues through the 60th month. BasicMed or a third-class level of qualification does not allow exercising commercial privileges.",
+        "if_weak": "Walk through the 61.23 duration table step by step.",
+        "if_strong": "Ask how a company might still treat this and what you would tell them today."
+      },
+      {
+        "level": 4,
+        "prompt": "You have no instrument rating. What limitation is on your certificate?",
+        "expected": "Carriage of passengers for hire in airplanes on cross-country flights of more than 50 nautical miles, or at night, is prohibited. It is removed by meeting the instrument rating requirements in the same category and class.",
+        "if_weak": "Ask which two situations are restricted.",
+        "if_strong": "Ask whether a daytime 60 NM sightseeing flight for hire, returning without landing, raises a question, and how the applicant would resolve it from the regulation and FAA guidance."
+      },
+      {
+        "level": 5,
+        "prompt": "The owner wants you to fly his staff to meetings in his friend's airplane, and he'll pay you per trip. Do you say yes?",
+        "expected": "I slow down. If I am supplying both the airplane and the pilot, or holding out to carry people for pay, that is likely commercial operation needing an operating certificate. If he provides and operates his own airplane and simply hires me as a pilot, it can be different. I find out who has operational control, check the insurance and inspections, and get qualified advice before accepting.",
+        "if_weak": "Ask: who is providing the airplane, and who is deciding where and when it goes?",
+        "if_strong": "Add a friend-of-the-owner lease arranged by you and ask how that changes the analysis. Ask about 100-hour inspection implications."
+      },
+      {
+        "level": 6,
+        "prompt": "Now he says: 'Just call it sharing expenses and nobody will know.'",
+        "expected": "I decline. Expense sharing is a private pilot concept with strict conditions, not a way to disguise a paid operation. I am the PIC and my certificate is at risk, and passengers would be relying on protections that an illegal operation does not have. I explain the legal routes: a properly certificated operator, or a permitted arrangement confirmed first.",
+        "if_weak": "Ask what is at stake for the passengers and for the certificate.",
+        "if_strong": "Ask how to say no while keeping the relationship."
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 61.3"
+      },
+      {
+        "ref": "14 CFR 61.23"
+      },
+      {
+        "ref": "14 CFR 61.56"
+      },
+      {
+        "ref": "14 CFR 61.57"
+      },
+      {
+        "ref": "14 CFR 1.1"
+      },
+      {
+        "ref": "14 CFR 91.147"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-F-02",
+    "acs": [
+      "CA.I.B.K1a",
+      "CA.I.B.K1b",
+      "CA.I.B.K3a",
+      "CA.I.B.K3d",
+      "CA.I.B.R1",
+      "CA.I.G.K1c",
+      "CA.I.G.K1f",
+      "CA.I.G.K2"
+    ],
+    "title": "Airworthiness and systems on a revenue morning",
+    "opening": "You are about to fly a photographer for hire in a single-engine airplane you rented. Preflight turns up a couple of problems.",
+    "stages": [
+      {
+        "level": 1,
+        "prompt": "How do you know this airplane is legal to fly this flight?",
+        "expected": "Required documents aboard, including the airworthiness certificate and operating limitations such as the AFM/POH, markings and placards. In the records: annual within 12 calendar months, 100-hour where required, ELT, and transponder and static system checks where applicable, plus applicable airworthiness directives complied with. Legal is not the same as safe, so I also preflight.",
+        "if_weak": "Prompt for documents first, then inspections.",
+        "if_strong": "Ask which inspection applies because the flight is for hire, and who is responsible for records."
+      },
+      {
+        "level": 2,
+        "prompt": "The airplane is 3 hours past its 100-hour. Can you take the photographer?",
+        "expected": "If it is being operated carrying a non-crew person for hire, it needs an annual or 100-hour within the preceding 100 hours. The 10-hour extension is only for reaching a place where the inspection can be done while en route, and that time counts toward the next interval. It is not a buffer for revenue flying.",
+        "if_weak": "Ask what the 10 hours may be used for.",
+        "if_strong": "Ask how this differs if the same airplane is flown by you alone for your own purposes."
+      },
+      {
+        "level": 3,
+        "prompt": "The landing light is out. Day flight. Walk me through the decision.",
+        "expected": "Check for an MEL; without one, under 91.213(d) I check whether the item is required by the type certification day-VFR set, the equipment list or KOEL, 91.205 or another rule, or an AD. For day VFR a landing light isn't required by 91.205; for hire at night it is. If not required, it is deactivated or removed, placarded, recorded as required, and judged not a hazard.",
+        "if_weak": "Ask what list to check first and what 91.205 requires at night for hire.",
+        "if_strong": "Change the flight to dusk return and ask what changes."
+      },
+      {
+        "level": 4,
+        "prompt": "The alternator fails in flight. What do you expect and what do you do?",
+        "expected": "The battery now carries the load, indications show discharge or an alternator warning. I follow the POH checklist, often cycling the alternator switch once if allowed, shed non-essential loads, plan to land while radios and, where electric, flaps and gear still work, and brief ATC early. Ignition from magnetos keeps the engine running in most piston types.",
+        "if_weak": "Ask what keeps the engine running and what stops working first.",
+        "if_strong": "Ask how a glass cockpit or electric gear changes the urgency."
+      },
+      {
+        "level": 5,
+        "prompt": "On the takeoff roll of the next flight the engine sounds rough and RPM is low. What do you consider?",
+        "expected": "Abort on the runway. Then troubleshoot on the ground: fuel selector and mixture, carburetor heat or induction, magnetos and fouled plugs, density altitude leaning, propeller type and expected static RPM. With a constant-speed propeller, failing to reach rated takeoff RPM is also a warning, and normal RPM does not rule out a power loss, so I check manifold pressure, fuel flow and performance too. No flight until the cause is found.",
+        "if_weak": "Ask what static RPM the POH gives and why it matters.",
+        "if_strong": "Ask how carburetor icing would appear with fixed-pitch and constant-speed propellers."
+      },
+      {
+        "level": 6,
+        "prompt": "The photographer offers a bonus if you leave now anyway. What is your call?",
+        "expected": "No. The pilot in command decides airworthiness and must discontinue when unairworthy conditions occur. I explain what I found, offer alternatives such as another airplane or time, and write up the discrepancy so the next pilot isn't surprised.",
+        "if_weak": "Ask who has final authority.",
+        "if_strong": "Ask how you would document it and who gets told."
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.203"
+      },
+      {
+        "ref": "14 CFR 91.9"
+      },
+      {
+        "ref": "14 CFR 91.409"
+      },
+      {
+        "ref": "14 CFR 91.413"
+      },
+      {
+        "ref": "14 CFR 91.207"
+      },
+      {
+        "ref": "14 CFR 91.205"
+      },
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.7"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-F-03",
+    "acs": [
+      "CA.I.F.K1",
+      "CA.I.F.K2a",
+      "CA.I.F.K2e",
+      "CA.I.F.K3",
+      "CA.I.F.R1",
+      "CA.I.F.R2",
+      "CA.I.F.R3"
+    ],
+    "title": "Performance and weight and balance for a paying load",
+    "opening": "Three passengers, their bags and full fuel for a short charter-type leg in your single-engine airplane on a hot day from a high-elevation field.",
+    "stages": [
+      {
+        "level": 1,
+        "prompt": "What do you need to compute before you say yes?",
+        "expected": "Actual passenger and bag weights, fuel required and loaded, takeoff and landing weight and CG against limits, density altitude, takeoff, climb and landing performance from the POH for runway, surface, slope and wind, and fuel reserve. Everything from current aircraft weight and balance data.",
+        "if_weak": "Start with weight and CG, then add performance.",
+        "if_strong": "Ask which data in the airplane's records could be out of date and why."
+      },
+      {
+        "level": 2,
+        "prompt": "Your computation shows 90 pounds over maximum. Options?",
+        "expected": "Reduce fuel while keeping legal and sensible reserves, leave baggage, carry fewer people, make two trips, or wait. I never exceed maximum weight and never assume it will be fine. After offloading I recompute CG.",
+        "if_weak": "Ask what can be removed and what cannot.",
+        "if_strong": "Ask how removing fuel affects range, reserve and CG in this airplane."
+      },
+      {
+        "level": 3,
+        "prompt": "Weight is now legal but CG is near the aft limit. What changes in handling?",
+        "expected": "Less longitudinal stability, lighter control forces, slightly lower stall speed and higher cruise speed, but harder stall and spin recovery and more tendency to pitch up. It also shifts as fuel burns, so I check the landing condition. A forward CG raises stall speed, needs more back-pressure and may limit flare.",
+        "if_weak": "Ask which way stall speed moves and why.",
+        "if_strong": "Ask why an aft-loaded airplane can be dangerous on a go-around."
+      },
+      {
+        "level": 4,
+        "prompt": "Takeoff chart shows you need most of the runway over an obstacle. Is that acceptable?",
+        "expected": "Charts assume a new airplane, a test technique and conditions I may not match. I add a margin I have set in advance, consider cooler hours, less weight or a longer runway, and set an abort point. Legal familiarity with the data is required; a margin is my judgment.",
+        "if_weak": "Ask why real performance differs from the chart.",
+        "if_strong": "Ask for a specific abort point and climb gradient plan."
+      },
+      {
+        "level": 5,
+        "prompt": "After liftoff the climb is weak. What is happening and what do you do?",
+        "expected": "High density altitude reduces power and thrust. I hold VY or VX precisely, avoid pulling, check mixture and configuration per POH, keep turns shallow and use the planned path to lower terrain, returning if needed. Raising the nose below VX loses both climb angle and climb rate.",
+        "if_weak": "Ask what happens if you raise the nose.",
+        "if_strong": "Ask how maneuvering margin changes in a turn back."
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "14 CFR 91.9"
+      },
+      {
+        "ref": "14 CFR 91.151"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-F-04",
+    "acs": [
+      "CA.I.C.K1",
+      "CA.I.C.K2a",
+      "CA.I.C.K2c",
+      "CA.I.C.K2g",
+      "CA.I.C.R1a",
+      "CA.I.D.K3c",
+      "CA.I.D.R4",
+      "CA.I.D.R6"
+    ],
+    "title": "Weather and cross-country decision for a paid delivery",
+    "opening": "A customer wants a part delivered 180 NM away today. The forecast has afternoon convection and a front approaching. You hold no instrument rating.",
+    "stages": [
+      {
+        "level": 1,
+        "prompt": "Where do you get weather and what do you look at first?",
+        "expected": "A self-brief using official sources and, if useful, Flight Service: adverse conditions and advisories first, then the synopsis, METARs and PIREPs, GFA, TAFs, winds aloft and NOTAMs. I look for the big picture, then details along the route and at alternates.",
+        "if_weak": "Ask which items would alone cancel the flight.",
+        "if_strong": "Ask how the GFA and a TAF complement each other and where each is limited."
+      },
+      {
+        "level": 2,
+        "prompt": "Explain the difference between an AIRMET, a SIGMET and a Convective SIGMET.",
+        "expected": "All are inflight advisories of hazardous conditions. AIRMETs cover conditions such as IFR and mountain obscuration, turbulence or strong surface wind, and icing with freezing levels, over wide areas. SIGMETs describe more significant hazards to all aircraft; convective SIGMETs cover thunderstorm-related hazards. Which are current along the route shapes my go/no-go.",
+        "if_weak": "Ask which advisory would concern a small airplane in icing.",
+        "if_strong": "Ask how the AIRMET is presented over the contiguous U.S. and where to view it."
+      },
+      {
+        "level": 3,
+        "prompt": "The TAF shows thunderstorms possible near your arrival. You still want to go. Build the plan.",
+        "expected": "Depart early to arrive well before the forecast period, plan fuel with wind and a diversion beyond the legal reserve, identify alternates and turnaround points, set firm triggers for ceiling, visibility and distance from cells, file a VFR flight plan and use flight following, and keep updating weather en route.",
+        "if_weak": "Ask for the legal fuel reserve and then a realistic one.",
+        "if_strong": "Ask what triggers, with numbers, would make you divert."
+      },
+      {
+        "level": 4,
+        "prompt": "En route, ceilings are lowering and there's a gap ahead under the cloud. What now?",
+        "expected": "Without an instrument rating I do not press into lowering weather. I turn around or divert early while I still have visibility and options, ask ATC or Flight Service for help, and keep terrain and cloud clearances. Scud running is the trap. An emergency is declared if I am getting trapped.",
+        "if_weak": "Ask at what point you would turn around and why before that.",
+        "if_strong": "Ask what you do if the turnaround behind has also closed."
+      },
+      {
+        "level": 5,
+        "prompt": "Your limitation and the customer's deadline: does anything change the legality of this delivery?",
+        "expected": "Carrying property for hire is within commercial privileges if the operation itself is permissible; the 50 NM and night restriction is on passengers for hire. I still confirm the arrangement doesn't require an operating certificate. The deadline never changes minimums, and I tell the customer early that the flight may be delayed or cancelled.",
+        "if_weak": "Ask whether the limitation is about passengers or cargo, and whether that alone makes the job legal.",
+        "if_strong": "Ask how you would handle the customer's pressure after they've already paid."
+      },
+      {
+        "level": 6,
+        "prompt": "You diverted and landed short. Close out the flight.",
+        "expected": "Close or amend the VFR flight plan, tell the customer honestly with a new estimate, reassess weather and fuel, and set a personal rule for whether the delivery continues today or tomorrow. Log any discrepancies.",
+        "if_weak": "Ask what happens if the flight plan isn't closed.",
+        "if_strong": "Ask what you would change in your next preflight."
+      }
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-5"
+      },
+      {
+        "ref": "AIM 7-1-4"
+      },
+      {
+        "ref": "AIM 7-1-6"
+      },
+      {
+        "ref": "AIM 5-1-5"
+      },
+      {
+        "ref": "AIM 5-1-14"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 91.151"
+      },
+      {
+        "ref": "14 CFR 91.155"
+      },
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-F-05",
+    "acs": [
+      "CA.V.A.K2a",
+      "CA.V.A.K2d",
+      "CA.V.B.K1",
+      "CA.V.E.K3",
+      "CA.VII.B.K1",
+      "CA.VII.E.K2"
+    ],
+    "title": "Maneuvers and the aerodynamics behind them",
+    "opening": "Your evaluator sketches an airplane on the whiteboard and wants to know why it behaves as it does in your commercial maneuvers.",
+    "stages": [
+      {
+        "level": 1,
+        "prompt": "Why does stall speed rise in a level steep turn?",
+        "expected": "Only the vertical part of lift opposes weight, so total lift must increase. Load factor is one over the cosine of bank, and stall speed rises with the square root of load factor. At 60 degrees, 2 G and about 41 percent higher stall speed.",
+        "if_weak": "Draw the lift vector and ask what has to get bigger.",
+        "if_strong": "Ask for 50 degrees and what happens to the margin at VA."
+      },
+      {
+        "level": 2,
+        "prompt": "Now why does rudder matter there, and how is a skid different from a slip at the stall?",
+        "expected": "Coordination keeps the relative wind aligned so both wings reach critical angle together. In a skid the inside wing tends to stall first and the roll is into the turn, often toward inverted; in a slip the airplane tends to roll toward level. Either way, reduce angle of attack first.",
+        "if_weak": "Ask what the ball tells you and what rudder corrects it.",
+        "if_strong": "Ask where in a traffic pattern a skid is most tempting."
+      },
+      {
+        "level": 3,
+        "prompt": "You lose the engine at 6,000 feet over a good field. Which maneuver helps and why?",
+        "expected": "A steep spiral: glide speed, constant radius over the point with bank no more than 60 degrees, adjusting for wind, noting altitude lost per turn, then roll out to a normal power-off approach. Keep the engine-failure checklist going and communicate.",
+        "if_weak": "Ask why stay over the field.",
+        "if_strong": "Ask where to leave the spiral with a strong surface wind."
+      },
+      {
+        "level": 4,
+        "prompt": "Change subjects: what sets the altitude in eights on pylons, and why doesn't bank matter?",
+        "expected": "Pivotal altitude depends on ground speed: knots squared over 11.3 in feet AGL. Turn radius and the sight-line geometry both depend on tan bank, which cancels. So a tailwind raises the altitude needed and a headwind lowers it.",
+        "if_weak": "Ask what the line does if you're too low.",
+        "if_strong": "Ask for the values at 90 and 120 knots ground speed."
+      },
+      {
+        "level": 5,
+        "prompt": "Take that stall in a skidding turn and let it continue. What happens next?",
+        "expected": "Yaw plus stall starts autorotation: incipient spin, possibly developing. Recovery per POH; generically idle, ailerons neutral, full opposite rudder, brisk forward elevator, then neutralize rudder and recover smoothly from the dive.",
+        "if_weak": "Ask for the two ingredients of a spin.",
+        "if_strong": "Ask why aft CG makes this worse and what aileron does."
+      },
+      {
+        "level": 6,
+        "prompt": "How does all of this change how you fly a pattern with passengers?",
+        "expected": "Stabilized speed, moderate bank, coordinated turns, no chasing a centerline with rudder, go around on an overshoot, and treat any warning as final. The maneuvers train the recognition; normal flying should stay well inside it.",
+        "if_weak": "Ask for one specific habit.",
+        "if_strong": "Ask how passengers and workload change personal limits."
+      }
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-F-06",
+    "acs": [
+      "CA.I.H.R2",
+      "CA.I.D.R4",
+      "CA.IV.N.R1",
+      "CA.VII.A.R4",
+      "CA.VI.C.R3",
+      "CA.IV.B.R3a"
+    ],
+    "title": "Capstone: the professional decision day",
+    "opening": "You are flying two passengers for hire (within your privileges and an appropriately authorized operation) to a short mountain strip. You're running late, they have a meeting, and the afternoon is getting hot and windy.",
+    "stages": [
+      {
+        "level": 1,
+        "prompt": "Before departure, what concerns you about this flight and how do you sort it?",
+        "expected": "Pilot: fatigue, currency, pressure. Airplane: inspections, weight, performance. Environment: density altitude, terrain, wind, runway, weather. External: the meeting. I check myself for hazardous attitudes such as impulsivity or invulnerability, rate each risk, mitigate, and decide in advance what cancels the flight.",
+        "if_weak": "Offer PAVE and ask for one example in each.",
+        "if_strong": "Ask which risks combine to make each other worse."
+      },
+      {
+        "level": 2,
+        "prompt": "The passengers say the last pilot always made it. How do you respond?",
+        "expected": "I acknowledge the need and keep the decision on facts. I offer options: go earlier or lighter, a different airport with ground transport, or delay. External pressure is a hazard I name out loud, and the last pilot's choices do not set my limits.",
+        "if_weak": "Ask what hazardous attitudes might be creeping in.",
+        "if_strong": "Ask how you'd brief them so the decision isn't renegotiated airborne."
+      },
+      {
+        "level": 3,
+        "prompt": "Performance is marginal at arrival and the winds are variable. Build the approach plan.",
+        "expected": "Verify landing and go-around performance at actual density altitude, pick the runway and aiming point, identify the go-around point and escape path, short-field speed with gust factor, stabilized gate, and a firm alternate. If one-way terrain prevents a go-around, the decision point is earlier and higher.",
+        "if_weak": "Ask when the last point to abandon the landing is.",
+        "if_strong": "Ask how you'd adjust for a tailwind that appears on base."
+      },
+      {
+        "level": 4,
+        "prompt": "On final you're fast, the windsock swings, and a passenger is talking. What do you do?",
+        "expected": "Go around early: power, attitude, configuration, climb on the planned path. Quiet the cabin with a brief instruction. Do not try to save it. Then reassess wind and either try once more under the same criteria or divert.",
+        "if_weak": "Ask what your gate was.",
+        "if_strong": "Ask what makes a second attempt acceptable or not."
+      },
+      {
+        "level": 5,
+        "prompt": "You go around and terrain ahead is rising with weak climb. Talk me through it.",
+        "expected": "Hold the known climb speed, coordinated, clean up per POH, follow the pre-planned path to lower ground with moderate bank, no pulling to clear. Slow flight awareness: any warning means reduce angle of attack. Communicate.",
+        "if_weak": "Ask what raising the nose would do.",
+        "if_strong": "Ask how turn radius and stall speed limit your escape."
+      },
+      {
+        "level": 6,
+        "prompt": "You divert to a valley airport. The passengers are upset. What does a professional do now?",
+        "expected": "Explain calmly what was observed and why, arrange ground transport or a later flight, report conditions to help others, record discrepancies, and debrief honestly, including whether the flight should have departed.",
+        "if_weak": "Ask what you would change next time.",
+        "if_strong": "Ask how you'd turn this into a standing personal or company minimum."
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 8"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  }
+]

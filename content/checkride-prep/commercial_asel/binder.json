@@ -1,0 +1,823 @@
+[
+  {
+    "id": "CAS-B-01",
+    "acs": [
+      "CA.I.A.K1",
+      "CA.I.A.K3",
+      "CA.I.A.K4"
+    ],
+    "title": "Certificates, ID, medical and endorsements",
+    "part": "Applicant",
+    "aircraft_class": "common",
+    "items": [
+      {
+        "id": "pilot_certificate",
+        "label": "Pilot certificate (private or higher)",
+        "tip": "Carry it or keep it readily accessible; check ratings and limitations.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "photo_id",
+        "label": "Current government photo identification",
+        "tip": "Use one of the forms accepted by 61.3(a)(2) and confirm it has not expired.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "medical",
+        "label": "Medical certificate",
+        "tip": "Commercial privileges need second class; check the duration for your age at examination. The practical test itself requires at least third class, or BasicMed under 61.113(i) (61.23(a)(3)).",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "knowledge_report",
+        "label": "Knowledge test report",
+        "tip": "Review every missed-topic code with your instructor and be ready to explain those subjects.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "knowledge_endorsement",
+        "label": "Knowledge test endorsement",
+        "tip": "Required by 61.123(c).",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "practical_endorsement",
+        "label": "Practical test training and recommendation endorsements",
+        "tip": "61.123(e) requires training on the areas of operation and certification that you are prepared. Ask your instructor which other endorsements your application needs.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "complex_hp",
+        "label": "Complex and high-performance endorsements, if the test airplane needs them",
+        "tip": "One-time endorsements under 61.31(e) and (f).",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "flight_review",
+        "label": "Flight review or qualifying substitute is current",
+        "tip": "See 61.56(c) and (d).",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "application",
+        "label": "Application and fee arrangements confirmed",
+        "tip": "Confirm the application method, identity verification and payment with the examiner in advance.",
+        "aircraft_class": "common"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.3(a)"
+      },
+      {
+        "ref": "14 CFR 61.23(d)"
+      },
+      {
+        "ref": "14 CFR 61.123"
+      },
+      {
+        "ref": "14 CFR 61.31(e)"
+      },
+      {
+        "ref": "14 CFR 61.56(c)"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-02",
+    "acs": [
+      "CA.I.A.K1"
+    ],
+    "title": "61.129(a) experience worksheet: total, powered, airplane, PIC and cross-country",
+    "part": "Applicant",
+    "aircraft_class": "ASEL",
+    "items": [
+      {
+        "id": "total_250",
+        "label": "250 hours flight time as a pilot",
+        "tip": "Record logbook total and date. Simulator or FTD credit is limited by 61.129(i): 50 hours, or 100 in a Part 142 course. An approved Part 142 commercial course has a 190-hour provision.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "powered_100",
+        "label": "100 hours in powered aircraft, of which 50 in airplanes",
+        "tip": "Record both numbers.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "pic_100",
+        "label": "100 hours pilot-in-command",
+        "tip": "Record the logbook PIC column total.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "pic_airplane_50",
+        "label": "PIC: at least 50 hours in airplanes",
+        "tip": "Part of the 100 PIC hours.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "pic_xc_50",
+        "label": "PIC: at least 50 hours cross-country, of which 10 in airplanes",
+        "tip": "Confirm each flight meets the cross-country definition in 61.1 for this purpose.",
+        "aircraft_class": "ASEL"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.129(a)"
+      },
+      {
+        "ref": "14 CFR 61.129(i)"
+      },
+      {
+        "ref": "14 CFR 61.1"
+      },
+      {
+        "ref": "14 CFR 61.51"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-03",
+    "acs": [
+      "CA.I.A.K1"
+    ],
+    "title": "61.129(a) experience worksheet: 20 hours of training",
+    "part": "Applicant",
+    "aircraft_class": "ASEL",
+    "items": [
+      {
+        "id": "training_20",
+        "label": "20 hours of training on the 61.127(b)(1) areas of operation",
+        "tip": "Total the dual entries that list commercial areas of operation.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "instrument_10",
+        "label": "10 hours instrument training with a view-limiting device, 5 of them in a single-engine airplane",
+        "tip": "Entries should show attitude instrument flying, partial panel, unusual attitude recovery and intercepting and tracking navigation systems.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "complex_taa_10",
+        "label": "10 hours in a complex airplane, turbine airplane or technically advanced airplane (any combination)",
+        "tip": "For a TAA, confirm the equipment meets 61.129(j).",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "day_xc",
+        "label": "One 2-hour day cross-country in a single-engine airplane, more than 100 NM straight-line from departure",
+        "tip": "Record date, route, hours, distance and instructor.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "night_xc",
+        "label": "One 2-hour night cross-country in a single-engine airplane, more than 100 NM straight-line from departure",
+        "tip": "Record date, route, hours and distance.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "prep_3",
+        "label": "3 hours with an instructor in a single-engine airplane in preparation for the test, within the preceding 2 calendar months from the month of the test",
+        "tip": "If the test date slips into a later month, recheck this window.",
+        "aircraft_class": "ASEL"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.129(a)"
+      },
+      {
+        "ref": "14 CFR 61.129(j)"
+      },
+      {
+        "ref": "14 CFR 61.51"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-04",
+    "acs": [
+      "CA.I.A.K1"
+    ],
+    "title": "61.129(a) experience worksheet: 10 hours solo or performing PIC duties",
+    "part": "Applicant",
+    "aircraft_class": "ASEL",
+    "items": [
+      {
+        "id": "solo_10",
+        "label": "10 hours solo, or 10 hours performing PIC duties with an instructor on board, in a single-engine airplane",
+        "tip": "Either may be credited toward the 100 PIC hours. Check how each entry is labelled.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "long_xc",
+        "label": "Cross-country of at least 300 NM total, landings at a minimum of three points, one at least 250 NM straight-line from the original departure",
+        "tip": "Hawaii: longest segment 150 NM straight-line. Write out each point and distance.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "night_5",
+        "label": "5 hours in night VFR conditions",
+        "tip": "Part of the solo or PIC-duties requirement.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "night_tol",
+        "label": "10 takeoffs and 10 landings at night, each landing with a traffic pattern, at an airport with an operating control tower",
+        "tip": "Note the airport and that the tower was operating.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "tally_check",
+        "label": "Worksheet cross-checked against logbook page totals by you and your instructor",
+        "tip": "Tab the pages that show each requirement. Alaska night exception is in 61.131.",
+        "aircraft_class": "ASEL"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.129(a)"
+      },
+      {
+        "ref": "14 CFR 61.131"
+      },
+      {
+        "ref": "14 CFR 61.51"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-05",
+    "acs": [
+      "CA.I.B.K1a",
+      "CA.II.A.K2",
+      "CA.I.F.R2"
+    ],
+    "title": "Required documents and airworthiness",
+    "part": "Aircraft",
+    "aircraft_class": "common",
+    "items": [
+      {
+        "id": "airworthiness_cert",
+        "label": "Airworthiness certificate displayed at the cabin or cockpit entrance",
+        "tip": "Check the registration number matches.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "registration",
+        "label": "Effective registration certificate aboard",
+        "tip": "Read the expiration date.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "afm_poh",
+        "label": "Current AFM/POH, supplements, placards and markings",
+        "tip": "Include supplements for installed equipment.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "weight_balance",
+        "label": "Current empty weight and balance data",
+        "tip": "Use the latest revision in the records.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "equipment_list",
+        "label": "Equipment list and KOEL, if published",
+        "tip": "Know which items are required for day and night VFR.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "mel",
+        "label": "MEL and letter of authorization, if the airplane uses one",
+        "tip": "Both must be aboard.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "special",
+        "label": "Operating limitations for a special airworthiness certificate, if applicable",
+        "tip": "Confirm the test can legally be flown in the airplane.",
+        "aircraft_class": "common"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.203"
+      },
+      {
+        "ref": "14 CFR 91.9(b)"
+      },
+      {
+        "ref": "14 CFR 91.213(a)"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-06",
+    "acs": [
+      "CA.I.B.K1b",
+      "CA.I.B.K1c",
+      "CA.I.B.K1d",
+      "CA.I.B.K2"
+    ],
+    "title": "Maintenance records and inspection status",
+    "part": "Aircraft",
+    "aircraft_class": "common",
+    "items": [
+      {
+        "id": "annual",
+        "label": "Annual inspection within the preceding 12 calendar months",
+        "tip": "Tab the signoff.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "hundred_hour",
+        "label": "100-hour inspection, if the airplane is used for hire or instruction for hire as described in 91.409(b)",
+        "tip": "Note tach or hour meter at the last one and hours remaining.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "elt",
+        "label": "ELT inspection within 12 calendar months and battery replacement date",
+        "tip": "See 91.207(c) and (d).",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "transponder",
+        "label": "Transponder test within 24 calendar months",
+        "tip": "91.413.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "static",
+        "label": "Altimeter and static system test within 24 calendar months, for IFR in controlled airspace",
+        "tip": "Required for IFR, not for a VFR test; know the difference.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "ads",
+        "label": "AD compliance record, including recurring items and next due",
+        "tip": "Know where the status list is. Review SAIBs for the make and model.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "discrepancies",
+        "label": "Open discrepancies, deferrals and placards reviewed",
+        "tip": "Inoperative items need records and placards.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "preventive",
+        "label": "Any pilot preventive maintenance entries complete",
+        "tip": "Description, date, signature, certificate number and type.",
+        "aircraft_class": "common"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.409"
+      },
+      {
+        "ref": "14 CFR 91.411"
+      },
+      {
+        "ref": "14 CFR 91.413"
+      },
+      {
+        "ref": "14 CFR 91.207"
+      },
+      {
+        "ref": "14 CFR 91.417(a)"
+      },
+      {
+        "ref": "14 CFR 91.405(c)"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-07",
+    "acs": [
+      "CA.I.F.K1",
+      "CA.I.F.K2e",
+      "CA.I.F.R1",
+      "CA.I.F.S1",
+      "CA.I.F.S2",
+      "CA.II.F.S1"
+    ],
+    "title": "Weight and balance and performance worksheets",
+    "part": "Aircraft",
+    "aircraft_class": "ASEL",
+    "items": [
+      {
+        "id": "wb_takeoff",
+        "label": "Weight and balance for actual applicant, examiner and baggage",
+        "tip": "Use real weights and show takeoff and landing CG.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "takeoff_landing",
+        "label": "Takeoff and landing distances compared with runway available",
+        "tip": "Show pressure altitude, temperature, wind, surface and your margin.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "climb_cruise",
+        "label": "Climb, cruise and fuel figures from the POH",
+        "tip": "Note power setting and leaning method assumed.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "speeds",
+        "label": "Speed and limitation card",
+        "tip": "V-speeds, maneuvering speed at test weight, glide speed. All aircraft specific.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "systems_sheet",
+        "label": "One-page systems summary for the test airplane",
+        "tip": "Fuel, electrical, propeller, gear if fitted, and emergency procedures.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "endurance",
+        "label": "Oil, fuel grade and quantity plan",
+        "tip": "Include servicing limits from the POH.",
+        "aircraft_class": "ASEL"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-08",
+    "acs": [
+      "CA.I.D.S1",
+      "CA.I.D.S3",
+      "CA.I.C.S1",
+      "CA.I.C.S3",
+      "CA.I.D.S2"
+    ],
+    "title": "Cross-country plan and weather package",
+    "part": "Flight",
+    "aircraft_class": "common",
+    "items": [
+      {
+        "id": "navlog",
+        "label": "Navigation log to the first fuel stop for the assigned route",
+        "tip": "Be able to explain every column.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "charts",
+        "label": "Current sectional or EFB charts and Chart Supplement data",
+        "tip": "Confirm effective dates.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "notams",
+        "label": "NOTAMs and TFRs checked close to departure",
+        "tip": "Note the time you checked.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "weather",
+        "label": "Weather briefing printout or notes with METAR, TAF, winds aloft, advisories and GFA",
+        "tip": "Label each product with its time and state your go or no-go reasoning.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "fuel_plan",
+        "label": "Fuel plan with legal reserve and personal reserve",
+        "tip": "91.151 is the minimum.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "flight_plan",
+        "label": "VFR flight plan form completed",
+        "tip": "Know how you would open and close it.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "minimums",
+        "label": "Written personal minimums and diversion options",
+        "tip": "Be ready to apply them to a changed scenario.",
+        "aircraft_class": "common"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 91.151"
+      },
+      {
+        "ref": "14 CFR 91.153"
+      },
+      {
+        "ref": "AIM 5-1-5"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-09",
+    "acs": [
+      "CA.II.A.K1",
+      "CA.II.A.K3",
+      "CA.II.A.S1",
+      "CA.II.B.K1",
+      "CA.II.B.K3",
+      "CA.II.B.K4"
+    ],
+    "title": "Day of test: flight gear and airplane readiness",
+    "part": "Flight",
+    "aircraft_class": "common",
+    "items": [
+      {
+        "id": "headsets",
+        "label": "Headsets and backup, fresh batteries",
+        "tip": "Include one for the examiner.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "view_limiting",
+        "label": "View-limiting device",
+        "tip": "Bring it unless your examiner says it will not be needed.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "efb_backup",
+        "label": "Charged EFB, backup power and paper or second source",
+        "tip": "Check database and chart currency.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "checklists",
+        "label": "Manufacturer or approved checklists",
+        "tip": "Have normal, abnormal and emergency sections reachable.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "safety_brief",
+        "label": "Passenger briefing card",
+        "tip": "Belts and harness operation, exits, fire extinguisher, traffic, controls.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "imsafe",
+        "label": "Self-assessment completed",
+        "tip": "If you are not fit, reschedule. It is the right decision.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "securing",
+        "label": "Tie-downs, chocks, covers removed, loose items stowed",
+        "tip": "Check baggage limits.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "fuel_check",
+        "label": "Fuel quantity visually verified and sampled",
+        "tip": "Confirm grade.",
+        "aircraft_class": "ASEL"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.107(a)"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 61.53"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-10",
+    "acs": [
+      "CA.I.A.K2",
+      "CA.I.A.K5",
+      "CA.I.A.R1"
+    ],
+    "title": "Commercial privileges, limitations and operating rules",
+    "part": "Oral",
+    "aircraft_class": "common",
+    "items": [
+      {
+        "id": "privileges",
+        "label": "Explain 61.133 privileges and the instrument-rating limitation",
+        "tip": "State the 50 NM and night restriction for passengers for hire.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "carriage",
+        "label": "Explain common carriage, private carriage and being hired as a pilot",
+        "tip": "Have an instructor check your explanation; Part 119 is referenced by the ACS and should be studied from the current regulation.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "scenarios",
+        "label": "Work three scenarios: who supplies the airplane, who controls the operation, who pays",
+        "tip": "Say when you would decline or seek guidance.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "exceptions",
+        "label": "Know the 91.146 and 91.147 conditions",
+        "tip": "Be specific about limits.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "medical_basicmed",
+        "label": "Medical duration and BasicMed limits",
+        "tip": "BasicMed does not support commercial privileges.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "reference_tabs",
+        "label": "Tabbed current regulations and AIM",
+        "tip": "Look up what you are unsure of rather than guessing.",
+        "aircraft_class": "common"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.133"
+      },
+      {
+        "ref": "14 CFR 61.23"
+      },
+      {
+        "ref": "14 CFR 61.113(i)"
+      },
+      {
+        "ref": "14 CFR 91.146"
+      },
+      {
+        "ref": "14 CFR 91.147"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-11",
+    "acs": [
+      "CA.I.C.K3",
+      "CA.I.E.K1",
+      "CA.I.G.K1",
+      "CA.I.H.K1"
+    ],
+    "title": "Knowledge review: weather, airspace, systems and human factors",
+    "part": "Oral",
+    "aircraft_class": "common",
+    "items": [
+      {
+        "id": "weather",
+        "label": "Analyze current weather for at least three hazards",
+        "tip": "Say what each means for your route and decision.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "airspace",
+        "label": "Draw airspace along the route with entry and weather requirements",
+        "tip": "Include special use airspace and TFR checks.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "systems",
+        "label": "Teach each system in the test airplane aloud, with a failure and response",
+        "tip": "Use the POH, not a generic answer.",
+        "aircraft_class": "ASEL"
+      },
+      {
+        "id": "inop",
+        "label": "Walk through an inoperative item under 91.213(d) and with an MEL",
+        "tip": "State when you would cancel.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "human",
+        "label": "Hypoxia, hyperventilation, disorientation, CO, fatigue and ADM",
+        "tip": "Tie each to an example and corrective action.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "acs_self",
+        "label": "Self-check every knowledge and risk element in Areas I to III",
+        "tip": "Mark weak items and study them with your instructor.",
+        "aircraft_class": "common"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "14 CFR 91.213(d)"
+      },
+      {
+        "ref": "14 CFR 91.155"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-B-12",
+    "acs": [
+      "CA.I.A.R1",
+      "CA.I.D.R4",
+      "CA.II.A.R4",
+      "CA.II.A.S3"
+    ],
+    "title": "Final readiness review",
+    "part": "Final Readiness",
+    "aircraft_class": "common",
+    "items": [
+      {
+        "id": "docs_verified",
+        "label": "Sections 1 to 11 of this binder complete and re-verified",
+        "tip": "Recheck date-sensitive items: medical, flight review, the 3-hour preparation window, inspections, database.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "mock",
+        "label": "Mock oral and flight with an instructor",
+        "tip": "Note what you hesitated on and close those gaps.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "weather_call",
+        "label": "Go or no-go decision made with your own minimums",
+        "tip": "Telling the examiner you will not fly is an acceptable, informed decision.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "rest",
+        "label": "Rest, food and travel planned",
+        "tip": "Avoid late-night cramming.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "pressure",
+        "label": "External pressures identified",
+        "tip": "Schedules and cost are real; decide your limits beforehand.",
+        "aircraft_class": "common"
+      },
+      {
+        "id": "contacts",
+        "label": "Examiner and instructor contact details and backup date",
+        "tip": "Agree how weather or maintenance cancellations work.",
+        "aircraft_class": "common"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.129(a)"
+      },
+      {
+        "ref": "14 CFR 61.53"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      },
+      {
+        "ref": "FAA-S-ACS-7B"
+      }
+    ]
+  }
+]
