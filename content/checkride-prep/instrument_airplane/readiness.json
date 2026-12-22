@@ -1,0 +1,423 @@
+[
+ {
+  "id": "IRA-C-I",
+  "acs": [
+   "IR.I.A.K1",
+   "IR.I.A.K2",
+   "IR.I.A.K3",
+   "IR.I.A.R1",
+   "IR.I.A.R2",
+   "IR.I.A.R3",
+   "IR.I.A.R4",
+   "IR.I.B.K1",
+   "IR.I.B.K2a",
+   "IR.I.B.K2b",
+   "IR.I.B.K2c",
+   "IR.I.B.K2d",
+   "IR.I.B.K2e",
+   "IR.I.B.K2f",
+   "IR.I.B.K2g",
+   "IR.I.B.K3a",
+   "IR.I.B.K3b",
+   "IR.I.B.K3c",
+   "IR.I.B.K3d",
+   "IR.I.B.K3e",
+   "IR.I.B.K3f",
+   "IR.I.B.K3g",
+   "IR.I.B.K3h",
+   "IR.I.B.K3i",
+   "IR.I.B.K3j",
+   "IR.I.B.K3k",
+   "IR.I.B.K3l",
+   "IR.I.B.K4",
+   "IR.I.B.R1a",
+   "IR.I.B.R1b",
+   "IR.I.B.R1c",
+   "IR.I.B.R2a",
+   "IR.I.B.R2b",
+   "IR.I.B.R2c",
+   "IR.I.C.K1a",
+   "IR.I.C.K1b",
+   "IR.I.C.K1c",
+   "IR.I.C.K1d",
+   "IR.I.C.K1e",
+   "IR.I.C.K1f",
+   "IR.I.C.K1g",
+   "IR.I.C.K1h",
+   "IR.I.C.K2",
+   "IR.I.C.K3a",
+   "IR.I.C.K3b",
+   "IR.I.C.K3c",
+   "IR.I.C.K4",
+   "IR.I.C.K5",
+   "IR.I.C.R1",
+   "IR.I.C.R2",
+   "IR.I.C.R3",
+   "IR.I.C.R4",
+   "IR.I.C.R5",
+   "IR.I.C.R6",
+   "IR.I.C.R7"
+  ],
+  "area": "I",
+  "title": "Preflight preparation",
+  "ready_when": [
+   "Explains certificate, medical and instrument recency requirements and applies them to a dated example",
+   "Builds a weather picture for departure, en route, arrival and alternate and states a reasoned go or no-go",
+   "Produces a route, altitude, fuel and flight plan and defends each choice",
+   "Names specific personal minimums and the pressures that could erode them"
+  ],
+  "not_ready_signs": [
+   "Recites currency rules without applying them",
+   "Reads forecasts without saying what they mean for the flight",
+   "Relies on an app's output without checking it"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 61.57(c)"
+   },
+   {
+    "ref": "14 CFR 91.103"
+   },
+   {
+    "ref": "14 CFR 91.167"
+   },
+   {
+    "ref": "14 CFR 91.169"
+   },
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   }
+  ]
+ },
+ {
+  "id": "IRA-C-II",
+  "acs": [
+   "IR.II.A.K1",
+   "IR.II.A.K2",
+   "IR.II.A.R1",
+   "IR.II.A.R2",
+   "IR.II.A.R3",
+   "IR.II.B.K1a",
+   "IR.II.B.K1b",
+   "IR.II.B.K1c",
+   "IR.II.B.K1d",
+   "IR.II.B.K2a",
+   "IR.II.B.K2b",
+   "IR.II.B.K3",
+   "IR.II.B.R1",
+   "IR.II.B.R2",
+   "IR.II.B.R3",
+   "IR.II.B.R4",
+   "IR.II.B.R5",
+   "IR.II.C.K1",
+   "IR.II.C.K2",
+   "IR.II.C.K3",
+   "IR.II.C.R1",
+   "IR.II.C.R2"
+  ],
+  "area": "II",
+  "title": "Preflight procedures and aircraft systems",
+  "ready_when": [
+   "Explains instrument, navigation and ice protection systems of the training airplane and their failures",
+   "Shows IFR airworthiness from the records, including inspections and VOR check",
+   "Works an inoperative equipment case to a decision",
+   "Performs the instrument flight deck check and explains what each step detects"
+  ],
+  "not_ready_signs": [
+   "Describes a generic airplane",
+   "Cannot find a record entry",
+   "Treats placarding as enough on its own"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.205(d)"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   },
+   {
+    "ref": "14 CFR 91.171"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-C-III",
+  "acs": [
+   "IR.III.A.K1",
+   "IR.III.A.K2",
+   "IR.III.A.K3",
+   "IR.III.A.R1",
+   "IR.III.A.R2",
+   "IR.III.A.R3",
+   "IR.III.A.R4",
+   "IR.III.B.K1",
+   "IR.III.B.R1",
+   "IR.III.B.R2",
+   "IR.III.B.R3",
+   "IR.III.B.R4"
+  ],
+  "area": "III",
+  "title": "Air traffic control clearances and holding",
+  "ready_when": [
+   "Copies, reads back and questions clearances, including void times",
+   "Flies and explains holding entries with wind correction and timing",
+   "Recalculates fuel on receiving an EFC and states a limit",
+   "Explains emergency authority and when to use it"
+  ],
+  "not_ready_signs": [
+   "Accepts a clearance without understanding it",
+   "Guesses the entry",
+   "Does not revisit fuel while holding"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.123(a)"
+   },
+   {
+    "ref": "14 CFR 91.3(b)"
+   },
+   {
+    "ref": "AIM 5-3-8"
+   },
+   {
+    "ref": "AIM 5-2-7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-C-IV",
+  "acs": [
+   "IR.IV.A.K1",
+   "IR.IV.A.K2",
+   "IR.IV.A.K3",
+   "IR.IV.A.R1",
+   "IR.IV.A.R2",
+   "IR.IV.A.R3",
+   "IR.IV.B.K1",
+   "IR.IV.B.K2",
+   "IR.IV.B.K3",
+   "IR.IV.B.K4",
+   "IR.IV.B.R1",
+   "IR.IV.B.R3",
+   "IR.IV.B.R4",
+   "IR.IV.B.R5",
+   "IR.IV.B.R6",
+   "IR.IV.B.R7",
+   "IR.IV.B.R8",
+   "IR.IV.B.R9"
+  ],
+  "area": "IV",
+  "title": "Flight by reference to instruments",
+  "ready_when": [
+   "Flies attitude-based scan with trim and recognises abnormal indications",
+   "Recovers nose-high and nose-low attitudes in the correct order",
+   "Names causes of upsets and illusions and how to interrupt them",
+   "Explains a safe plan after unintended IMC"
+  ],
+  "not_ready_signs": [
+   "Chases needles",
+   "Pulls before levelling in a nose-low bank",
+   "Trusts body sensation"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "AIM 8-1-5"
+   }
+  ]
+ },
+ {
+  "id": "IRA-C-V",
+  "acs": [
+   "IR.V.A.K1",
+   "IR.V.A.K2",
+   "IR.V.A.R1",
+   "IR.V.A.R2",
+   "IR.V.A.R3",
+   "IR.V.B.K1",
+   "IR.V.B.K2",
+   "IR.V.B.R1",
+   "IR.V.B.R2",
+   "IR.V.B.R3"
+  ],
+  "area": "V",
+  "title": "Navigation systems",
+  "ready_when": [
+   "Orients on a VOR radial and intercepts courses and arcs without guesswork",
+   "Verifies GPS integrity, database and annunciations",
+   "Explains departure and arrival constraints and can say unable",
+   "Applies see-and-avoid and states traffic display limits"
+  ],
+  "not_ready_signs": [
+   "Reverse-sensing confusion",
+   "Cannot say what RAIM does",
+   "Descends on a plain arrival clearance"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.171"
+   },
+   {
+    "ref": "AIM 1-1-17"
+   },
+   {
+    "ref": "AIM 5-2-9"
+   },
+   {
+    "ref": "AIM 5-4-1"
+   }
+  ]
+ },
+ {
+  "id": "IRA-C-VI",
+  "acs": [
+   "IR.VI.A.K1",
+   "IR.VI.A.K2",
+   "IR.VI.A.K3",
+   "IR.VI.A.K4",
+   "IR.VI.A.R1",
+   "IR.VI.A.R2",
+   "IR.VI.A.R3",
+   "IR.VI.A.R4",
+   "IR.VI.A.R5",
+   "IR.VI.A.R6",
+   "IR.VI.A.R7",
+   "IR.VI.B.K1",
+   "IR.VI.B.K2",
+   "IR.VI.B.K3",
+   "IR.VI.B.K4",
+   "IR.VI.B.R1",
+   "IR.VI.B.R2",
+   "IR.VI.B.R3",
+   "IR.VI.B.R4",
+   "IR.VI.B.R5",
+   "IR.VI.B.R6",
+   "IR.VI.B.R7",
+   "IR.VI.C.K1",
+   "IR.VI.C.R1",
+   "IR.VI.C.R2",
+   "IR.VI.C.R3",
+   "IR.VI.C.R4",
+   "IR.VI.C.R5",
+   "IR.VI.D.K1",
+   "IR.VI.D.R1",
+   "IR.VI.D.R2",
+   "IR.VI.D.R3",
+   "IR.VI.D.R4",
+   "IR.VI.D.R5",
+   "IR.VI.D.R6",
+   "IR.VI.D.R7",
+   "IR.VI.E.K1",
+   "IR.VI.E.K2",
+   "IR.VI.E.K3",
+   "IR.VI.E.R1",
+   "IR.VI.E.R2",
+   "IR.VI.E.R3",
+   "IR.VI.E.R4"
+  ],
+  "area": "VI",
+  "title": "Instrument approach procedures",
+  "ready_when": [
+   "Briefs and flies non-precision and precision approaches stabilised to the correct minimums",
+   "States the conditions for descending below MDA or DA and acts on them",
+   "Flies a missed approach from on, before or during a circle",
+   "Judges when not to circle or continue"
+  ],
+  "not_ready_signs": [
+   "Unsure which line of minima applies",
+   "Continues an unstable approach",
+   "Turns early on the missed approach"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.175(c)"
+   },
+   {
+    "ref": "14 CFR 91.175(e)"
+   },
+   {
+    "ref": "AIM 5-4-20"
+   },
+   {
+    "ref": "AIM 5-4-21"
+   }
+  ]
+ },
+ {
+  "id": "IRA-C-VII",
+  "acs": [
+   "IR.VII.A.K1",
+   "IR.VII.A.R1",
+   "IR.VII.A.R2",
+   "IR.VII.D.K1",
+   "IR.VII.D.K2",
+   "IR.VII.D.R1",
+   "IR.VII.D.R2",
+   "IR.VII.D.R3"
+  ],
+  "area": "VII",
+  "title": "Emergency operations",
+  "ready_when": [
+   "Derives lost communication route, altitude and timing for a changing route",
+   "Detects instrument or display failures early and flies on what remains",
+   "Completes a non-precision approach without primary flight instruments",
+   "Tells ATC clearly what failed and what is needed"
+  ],
+  "not_ready_signs": [
+   "Only remembers 7600",
+   "Follows a failed indicator",
+   "Delays telling ATC"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.185"
+   },
+   {
+    "ref": "14 CFR 91.187"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-C-VIII",
+  "acs": [
+   "IR.VIII.A.K1",
+   "IR.VIII.A.R1"
+  ],
+  "area": "VIII",
+  "title": "Postflight procedures",
+  "ready_when": [
+   "Performs a postflight inspection and secures the airplane",
+   "Records discrepancies clearly and tells the right people",
+   "Explains how a fault affects IFR use of the airplane"
+  ],
+  "not_ready_signs": [
+   "Mentions faults only verbally",
+   "Cannot say what happens to an inoperative item"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.405"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ }
+]

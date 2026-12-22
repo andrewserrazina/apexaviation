@@ -1,0 +1,460 @@
+[
+  {
+    "id": "IRA-R-01",
+    "acs": [
+      "IR.I.A.K1",
+      "IR.I.A.R1"
+    ],
+    "title": "IFR currency and proficiency check",
+    "rows": [
+      {
+        "item": "Look-back period",
+        "detail": "Within the 6 calendar months preceding the month of the flight",
+        "source": "14 CFR 61.57(c)"
+      },
+      {
+        "item": "Approaches",
+        "detail": "Six instrument approaches, actual or view-limited, or in an approved training device",
+        "source": "14 CFR 61.57(c)"
+      },
+      {
+        "item": "Other tasks",
+        "detail": "Holding procedures and tasks; intercepting and tracking courses with electronic navigation",
+        "source": "14 CFR 61.57(c)"
+      },
+      {
+        "item": "Instrument proficiency check",
+        "detail": "Required once you have failed to meet the experience requirement for more than 6 calendar months",
+        "source": "14 CFR 61.57(d)"
+      },
+      {
+        "item": "Log each approach",
+        "detail": "Location and type of approach, plus safety pilot name if one was required",
+        "source": "14 CFR 61.51(g)"
+      },
+      {
+        "item": "Currency is not proficiency",
+        "detail": "Recommended: set personal minimums from recent actual and hand-flown practice",
+        "source": "FAA-H-8083-2A ch. 2"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.57"
+      },
+      {
+        "ref": "14 CFR 61.51"
+      }
+    ]
+  },
+  {
+    "id": "IRA-R-02",
+    "acs": [
+      "IR.I.C.K1d",
+      "IR.I.C.K3c",
+      "IR.I.C.R7"
+    ],
+    "title": "IFR alternate and fuel minimums",
+    "rows": [
+      {
+        "item": "Alternate not required (airplanes)",
+        "detail": "Destination has an instrument approach and, from 1 hour before to 1 hour after ETA, ceiling at least 2,000 ft above airport elevation and visibility at least 3 SM",
+        "source": "14 CFR 91.169(b)"
+      },
+      {
+        "item": "Alternate minimums: precision",
+        "detail": "Standard 600 ft ceiling and 2 SM, unless the procedure specifies otherwise",
+        "source": "14 CFR 91.169(c)"
+      },
+      {
+        "item": "Alternate minimums: nonprecision",
+        "detail": "Standard 800 ft ceiling and 2 SM, unless the procedure specifies otherwise",
+        "source": "14 CFR 91.169(c)"
+      },
+      {
+        "item": "Alternate with no instrument approach",
+        "detail": "Ceiling and visibility allowing descent from the MEA, approach and landing under basic VFR",
+        "source": "14 CFR 91.169(c)"
+      },
+      {
+        "item": "Fuel",
+        "detail": "To first airport of intended landing, then to alternate if required, then 45 minutes at normal cruise, considering weather",
+        "source": "14 CFR 91.167(a)"
+      },
+      {
+        "item": "GPS planning",
+        "detail": "Restrictions depend on equipment; plan LNAV or circling (or LNAV/VNAV with baro-VNAV) at the alternate",
+        "source": "AIM 1-1-17"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.167"
+      },
+      {
+        "ref": "14 CFR 91.169"
+      },
+      {
+        "ref": "AIM 1-1-17"
+      }
+    ]
+  },
+  {
+    "id": "IRA-R-03",
+    "acs": [
+      "IR.III.A.K3",
+      "IR.VII.A.K1"
+    ],
+    "title": "Lost communications (IFR)",
+    "rows": [
+      {
+        "item": "Transponder",
+        "detail": "Squawk 7600",
+        "source": "AIM 6-4-2"
+      },
+      {
+        "item": "VFR conditions",
+        "detail": "Continue VFR and land as soon as practicable",
+        "source": "14 CFR 91.185(b)"
+      },
+      {
+        "item": "Route",
+        "detail": "Assigned; if vectored, direct to the fix, route or airway in the vector clearance; else expected; else filed",
+        "source": "14 CFR 91.185(c)"
+      },
+      {
+        "item": "Altitude",
+        "detail": "Highest of: last assigned, minimum IFR altitude, or expected further clearance altitude, for each segment",
+        "source": "14 CFR 91.185(c)"
+      },
+      {
+        "item": "Clearance limit is an approach fix",
+        "detail": "Begin descent and approach as close as possible to EFC, or to ETA if no EFC",
+        "source": "14 CFR 91.185(c)"
+      },
+      {
+        "item": "Clearance limit is not an approach fix",
+        "detail": "Leave at EFC, or on arrival if none; proceed to a fix where an approach begins and arrive as close as possible to ETA",
+        "source": "14 CFR 91.185(c)"
+      },
+      {
+        "item": "Emergency authority",
+        "detail": "Deviate as required to meet an emergency",
+        "source": "14 CFR 91.3(b)"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.185"
+      },
+      {
+        "ref": "AIM 6-4-1"
+      },
+      {
+        "ref": "AIM 6-4-2"
+      }
+    ]
+  },
+  {
+    "id": "IRA-R-04",
+    "acs": [
+      "IR.III.B.K1",
+      "IR.III.B.R4"
+    ],
+    "title": "Holding speeds, timing and entries",
+    "rows": [
+      {
+        "item": "Maximum airspeed, minimum holding altitude to 6,000 ft",
+        "detail": "200 KIAS unless charted otherwise",
+        "source": "AIM 5-3-8"
+      },
+      {
+        "item": "6,001 to 14,000 ft",
+        "detail": "230 KIAS (some patterns restricted to 210 or another charted value)",
+        "source": "AIM 5-3-8"
+      },
+      {
+        "item": "Above 14,000 ft",
+        "detail": "265 KIAS",
+        "source": "AIM 5-3-8"
+      },
+      {
+        "item": "Inbound leg",
+        "detail": "1 minute at or below 14,000 ft; 1.5 minutes above",
+        "source": "AIM 5-3-8"
+      },
+      {
+        "item": "Direction",
+        "detail": "Standard right turns; nonstandard left turns",
+        "source": "AIM 5-3-8"
+      },
+      {
+        "item": "Entries",
+        "detail": "Direct, teardrop (30 degree) or parallel, by sector; mirror the sectors for left turns",
+        "source": "AIM 5-3-8"
+      },
+      {
+        "item": "Slow down",
+        "detail": "Begin when 3 minutes or less from the fix",
+        "source": "AIM 5-3-8"
+      },
+      {
+        "item": "Reports",
+        "detail": "Time and altitude reaching the fix; leaving the fix",
+        "source": "AIM 5-3-3"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-3-8"
+      },
+      {
+        "ref": "AIM 5-3-3"
+      }
+    ]
+  },
+  {
+    "id": "IRA-R-05",
+    "acs": [
+      "IR.II.C.K2",
+      "IR.II.C.K3",
+      "IR.II.C.R1"
+    ],
+    "title": "IFR equipment, inspections and inoperative items",
+    "rows": [
+      {
+        "item": "IFR equipment (in addition to day VFR, plus night items at night)",
+        "detail": "Radio and navigation suitable for route; rate-of-turn; slip-skid; sensitive altimeter; clock with seconds; generator or alternator; attitude indicator; heading indicator",
+        "source": "14 CFR 91.205(d)"
+      },
+      {
+        "item": "VOR check",
+        "detail": "Within preceding 30 days for IFR use of VOR; record date, place, error and signature",
+        "source": "14 CFR 91.171"
+      },
+      {
+        "item": "VOR tolerances",
+        "detail": "VOT, repair station or ground checkpoint plus or minus 4 degrees; airborne 6; dual VOR 4",
+        "source": "14 CFR 91.171"
+      },
+      {
+        "item": "Altimeter and static system",
+        "detail": "Within 24 calendar months for IFR in controlled airspace",
+        "source": "14 CFR 91.411"
+      },
+      {
+        "item": "Transponder",
+        "detail": "Within 24 calendar months",
+        "source": "14 CFR 91.413"
+      },
+      {
+        "item": "Annual / 100-hour",
+        "detail": "Annual within 12 calendar months; 100-hour when carrying persons for hire or instructing for hire in a provided aircraft",
+        "source": "14 CFR 91.409"
+      },
+      {
+        "item": "ELT",
+        "detail": "Inspection within 12 calendar months; battery replaced after 1 hour cumulative use or 50 percent of life",
+        "source": "14 CFR 91.207"
+      },
+      {
+        "item": "Inoperative items",
+        "detail": "Follow an approved MEL, or meet 91.213(d): not required by certification, equipment list, rule or AD; removed or deactivated, placarded and recorded; determined safe",
+        "source": "14 CFR 91.213"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.205"
+      },
+      {
+        "ref": "14 CFR 91.171"
+      },
+      {
+        "ref": "14 CFR 91.411"
+      },
+      {
+        "ref": "14 CFR 91.413"
+      },
+      {
+        "ref": "14 CFR 91.213"
+      }
+    ]
+  },
+  {
+    "id": "IRA-R-06",
+    "acs": [
+      "IR.VI.A.K1",
+      "IR.VI.B.K1",
+      "IR.VI.D.K1"
+    ],
+    "title": "Approach categories and minimums",
+    "rows": [
+      {
+        "item": "Category speed basis",
+        "detail": "VREF at maximum certificated landing weight, or 1.3 VSO at that weight if VREF not specified",
+        "source": "AIM 5-4-7"
+      },
+      {
+        "item": "Categories",
+        "detail": "A below 91 kt; B 91 to below 121; C 121 to below 141; D 141 to below 166; E 166 or more",
+        "source": "AIM 5-4-7"
+      },
+      {
+        "item": "Faster than category",
+        "detail": "Use the minimums for the higher category when maneuvering above its speed range",
+        "source": "AIM 5-4-7"
+      },
+      {
+        "item": "Controlling DA/MDA",
+        "detail": "Highest of procedure, pilot-specific and equipment-based values",
+        "source": "14 CFR 91.175(b)"
+      },
+      {
+        "item": "Below DA/MDA",
+        "detail": "Normal descent position, required flight visibility and a listed visual reference",
+        "source": "14 CFR 91.175(c)"
+      },
+      {
+        "item": "Approach lights only",
+        "detail": "No lower than 100 ft above touchdown zone without red terminating or side row bars",
+        "source": "14 CFR 91.175(c)"
+      },
+      {
+        "item": "Missed approach",
+        "detail": "Required when references are not met below MDA or at or after the MAP, or airport lost while circling",
+        "source": "14 CFR 91.175(e)"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.175"
+      },
+      {
+        "ref": "AIM 5-4-7"
+      }
+    ]
+  },
+  {
+    "id": "IRA-R-07",
+    "acs": [
+      "IR.V.B.K2",
+      "IR.III.A.K1",
+      "IR.III.B.K1"
+    ],
+    "title": "Required IFR reports",
+    "rows": [
+      {
+        "item": "Always (ATC or FSS)",
+        "detail": "Vacating an assigned altitude; unable to climb or descend 500 fpm; missed approach; reaching and leaving a holding fix or clearance limit",
+        "source": "AIM 5-3-3"
+      },
+      {
+        "item": "Airspeed",
+        "detail": "Average true airspeed change of 5 percent or 10 kt, whichever is greater",
+        "source": "AIM 5-3-3"
+      },
+      {
+        "item": "Equipment",
+        "detail": "Loss of navigation, approach or communication capability: identification, equipment, degree of impairment, help wanted",
+        "source": "14 CFR 91.187"
+      },
+      {
+        "item": "Weather and safety",
+        "detail": "Unforecast weather and any safety-of-flight information",
+        "source": "14 CFR 91.183"
+      },
+      {
+        "item": "Not in radar contact",
+        "detail": "Final approach fix or outer marker inbound; revised ETA when in error by more than 2 minutes",
+        "source": "AIM 5-3-3"
+      },
+      {
+        "item": "Compulsory reporting points",
+        "detail": "Position reports when not in radar contact",
+        "source": "AIM 5-3-2"
+      },
+      {
+        "item": "VFR-on-top",
+        "detail": "Report altitude changes",
+        "source": "AIM 5-3-3"
+      },
+      {
+        "item": "Emergency deviation",
+        "detail": "Notify ATC as soon as possible",
+        "source": "14 CFR 91.123(c)"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.183"
+      },
+      {
+        "ref": "14 CFR 91.187"
+      },
+      {
+        "ref": "AIM 5-3-2"
+      },
+      {
+        "ref": "AIM 5-3-3"
+      }
+    ]
+  },
+  {
+    "id": "IRA-R-08",
+    "acs": [
+      "IR.V.B.K1",
+      "IR.III.A.K1",
+      "IR.I.C.K1h"
+    ],
+    "title": "IFR departure planning",
+    "rows": [
+      {
+        "item": "Takeoff minimums",
+        "detail": "14 CFR 91.175(f) minimums apply to Parts 121, 125, 129 and 135; Part 91 pilots should set their own",
+        "source": "14 CFR 91.175(f)"
+      },
+      {
+        "item": "ODP",
+        "detail": "Obstacle clearance; may be flown without ATC clearance unless another departure is assigned",
+        "source": "AIM 5-2-9"
+      },
+      {
+        "item": "SID",
+        "detail": "ATC clearance required",
+        "source": "AIM 5-2-9"
+      },
+      {
+        "item": "Default obstacle assumptions",
+        "detail": "Cross the runway end at least 35 ft, climb to 400 ft above it before turning, at least 200 ft per NM unless published otherwise",
+        "source": "AIM 5-2-9"
+      },
+      {
+        "item": "Night or IMC",
+        "detail": "Recommended: file and fly a departure procedure when available",
+        "source": "AIM 5-2-9"
+      },
+      {
+        "item": "Void time",
+        "detail": "Do not depart IFR after it; notify ATC of intentions within the time given (not more than 30 minutes)",
+        "source": "AIM 5-2-7"
+      },
+      {
+        "item": "Vectors and published areas",
+        "detail": "A DVA lets ATC vector during climb with obstacle avoidance",
+        "source": "AIM 5-2-9"
+      }
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-2-7"
+      },
+      {
+        "ref": "AIM 5-2-9"
+      },
+      {
+        "ref": "14 CFR 91.175(f)"
+      }
+    ]
+  }
+]

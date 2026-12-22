@@ -1,0 +1,519 @@
+[
+ {
+  "id": "IRA-F-01",
+  "acs": [
+   "IR.I.A.K1",
+   "IR.I.A.R1",
+   "IR.I.A.R2",
+   "IR.I.C.K2",
+   "IR.I.C.K3c",
+   "IR.I.C.K4",
+   "IR.I.C.R4",
+   "IR.I.C.R7",
+   "IR.II.C.K2",
+   "IR.II.C.K3"
+  ],
+  "title": "Preflight planning: from legality to judgment",
+  "opening": "You plan an IFR cross-country in a single-engine airplane for tomorrow morning and intend to carry a passenger. Convince me the flight can be planned, and should be.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "What must you personally have to act as PIC on this flight under IFR?",
+    "expected": "Pilot certificate with instrument rating, the appropriate medical or BasicMed eligibility, a current flight review, instrument recency under 61.57(c) (six approaches, holding, intercepting and tracking within the preceding six calendar months), passenger recency under 61.57(a), and any endorsements the airplane needs.",
+    "if_weak": "Ask what happens when instrument recency has lapsed.",
+    "if_strong": "Ask how long the grace period runs before an instrument proficiency check is the only route."
+   },
+   {
+    "level": 2,
+    "prompt": "Which airplane checks make it legal for IFR?",
+    "expected": "Required equipment for the operation including 91.205(d), annual and any 100-hour as applicable, altimeter and static system and transponder tests within 24 calendar months, VOR check within 30 days if VOR is used, ELT and ADs, and current data for navigation.",
+    "if_weak": "Have the applicant find each date in the maintenance records.",
+    "if_strong": "Present one inoperative item and ask for the 91.213 path."
+   },
+   {
+    "level": 3,
+    "prompt": "Do you need an alternate, and how much fuel?",
+    "expected": "Alternate needed unless from 1 hour before to 1 hour after ETA the ceiling is at least 2,000 feet above airport elevation and visibility 3 SM and the destination has an approach. Fuel to destination, then alternate if required, then 45 minutes at normal cruise.",
+    "if_weak": "Walk through the 1-2-3 window using an actual TAF.",
+    "if_strong": "Ask what makes an airport legal to list as an alternate, including non-standard minimums and GPS limits."
+   },
+   {
+    "level": 4,
+    "prompt": "How did you pick your cruise altitude?",
+    "expected": "Minimum IFR altitudes, terrain and obstacles, direction-based IFR altitude in uncontrolled airspace and ATC assignment, winds, freezing level and icing, oxygen requirements, and glide options over terrain.",
+    "if_weak": "Ask for the lowest legal altitude on one leg of the planned route.",
+    "if_strong": "Move the freezing level to your altitude and ask what changes."
+   },
+   {
+    "level": 5,
+    "prompt": "Legal and fueled. Why might you still not go?",
+    "expected": "Personal minimums, proficiency against currency, fatigue and health, passenger and schedule pressure, no realistic way out if conditions deteriorate, and a concrete alternate plan such as delay or cancel.",
+    "if_weak": "Ask for actual numbers in the applicant's personal minimums.",
+    "if_strong": "Add a passenger who must arrive by noon and ask how the decision is protected from that pressure."
+   },
+   {
+    "level": 6,
+    "prompt": "Your forecast improves your reserve margin only if the wind holds. What is your in-flight trigger to act?",
+    "expected": "Named fuel checkpoints with minimum quantity, groundspeed comparison, weather update points, and a pre-decided diversion airport.",
+    "if_weak": "Ask how the applicant would notice a 20 knot stronger headwind.",
+    "if_strong": "Ask when minimum fuel and when an emergency declaration apply."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 61.56"
+   },
+   {
+    "ref": "14 CFR 61.57(a)"
+   },
+   {
+    "ref": "14 CFR 61.57(c)"
+   },
+   {
+    "ref": "14 CFR 91.207"
+   },
+   {
+    "ref": "14 CFR 91.167"
+   },
+   {
+    "ref": "14 CFR 91.169"
+   },
+   {
+    "ref": "14 CFR 91.205(d)"
+   },
+   {
+    "ref": "14 CFR 91.411"
+   },
+   {
+    "ref": "14 CFR 91.413"
+   },
+   {
+    "ref": "14 CFR 91.171"
+   },
+   {
+    "ref": "14 CFR 91.103"
+   },
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   }
+  ]
+ },
+ {
+  "id": "IRA-F-02",
+  "acs": [
+   "IR.I.B.K1",
+   "IR.I.B.K2a",
+   "IR.I.B.K2c",
+   "IR.I.B.K2d",
+   "IR.I.B.K2g",
+   "IR.I.B.K3i",
+   "IR.I.B.K3h",
+   "IR.I.B.R1c",
+   "IR.I.B.R1b",
+   "IR.I.B.R2b"
+  ],
+  "title": "Weather and alternates",
+  "opening": "Your destination is forecasting low ceilings at your arrival time and there is a front between you and it. Brief me.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "Where does your weather come from, and what is each product for?",
+    "expected": "Official sources such as NWS and Flight Service; METAR and PIREP for now, TAF and GFA for forecast, winds and temperatures aloft, convective outlook, AIRMETs and SIGMETs for hazards, and NOTAMs alongside.",
+    "if_weak": "Ask to decode one METAR and TAF line.",
+    "if_strong": "Ask which products have gaps between airports and how those are covered."
+   },
+   {
+    "level": 2,
+    "prompt": "What is the front doing and what will it bring?",
+    "expected": "Air mass and front type, stability, expected cloud and precipitation, wind shift, turbulence, visibility and timing relative to the route.",
+    "if_weak": "Ask for the difference in weather ahead of a warm and a cold front.",
+    "if_strong": "Ask how timing error in the front would change the plan."
+   },
+   {
+    "level": 3,
+    "prompt": "Where is the freezing level and where could you meet ice?",
+    "expected": "Freezing level and cloud tops from forecasts and PIREPs, visible moisture near freezing and colder as the risk, a clear escape altitude above terrain, and the airplane's approval or lack of it for known icing.",
+    "if_weak": "Ask what conditions make airframe ice.",
+    "if_strong": "Ask for the escape if the warm layer is below the minimum altitude."
+   },
+   {
+    "level": 4,
+    "prompt": "Convective activity is possible. What do you do with it?",
+    "expected": "Use convective SIGMETs and outlooks, avoid thunderstorms by wide margins, do not rely on delayed datalink images to thread gaps, and plan a route or time that avoids them.",
+    "if_weak": "Ask why datalink radar age matters.",
+    "if_strong": "Offer a gap between two cells and see whether it is refused."
+   },
+   {
+    "level": 5,
+    "prompt": "Pick your alternate and defend it.",
+    "expected": "Meets the filing minima for its approaches (standard or published non-standard), weather trend better than destination, not in the same weather system, fuel reachable, usable approach for the equipment including GPS limits, and services.",
+    "if_weak": "Ask for standard alternate minima for precision and non-precision.",
+    "if_strong": "Ask why a legal alternate could still be a poor one."
+   },
+   {
+    "level": 6,
+    "prompt": "En route the destination goes below minimums. Decide.",
+    "expected": "Use updates, compare trend against fuel, hold only with a firm reason and time limit, divert early, tell ATC.",
+    "if_weak": "Ask what information would be needed.",
+    "if_strong": "Make the alternate deteriorate too."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.103"
+   },
+   {
+    "ref": "14 CFR 91.169"
+   },
+   {
+    "ref": "AIM 1-1-17"
+   },
+   {
+    "ref": "FAA-H-8083-28B ch. 27"
+   },
+   {
+    "ref": "FAA-H-8083-28B ch. 24"
+   },
+   {
+    "ref": "FAA-H-8083-28B ch. 13"
+   },
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   }
+  ]
+ },
+ {
+  "id": "IRA-F-03",
+  "acs": [
+   "IR.III.A.K1",
+   "IR.III.A.K3",
+   "IR.III.A.R1",
+   "IR.III.A.R3",
+   "IR.V.B.K1",
+   "IR.V.B.K2",
+   "IR.V.B.R1",
+   "IR.V.A.K2",
+   "IR.V.A.R1",
+   "IR.III.B.K1",
+   "IR.III.B.R1",
+   "IR.III.B.R4"
+  ],
+  "title": "Departure and en route",
+  "opening": "You are on the ramp at a nontowered airport in a valley. Ceiling is 700 feet and you have a clearance to pick up.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "How do you get the clearance and what is in it?",
+    "expected": "Phone or radio to ATC or Flight Service; clearance limit, route or departure, altitude, departure frequency, transponder code, plus void time or release; read back and write it down.",
+    "if_weak": "Ask what each CRAFT item means.",
+    "if_strong": "Give a void time the applicant cannot meet."
+   },
+   {
+    "level": 2,
+    "prompt": "How will you avoid terrain on the way out?",
+    "expected": "Find the ODP or SID for the runway, check takeoff obstacle notes and climb gradient, convert to feet per minute, compare with POH, know the VCOA option, and have a plan if unable.",
+    "if_weak": "Ask where takeoff minimums and ODPs are published.",
+    "if_strong": "Use a 400 foot per mile gradient and a hot day."
+   },
+   {
+    "level": 3,
+    "prompt": "Departure gives you a clearance your GPS cannot fly or your airplane cannot climb to. What do you say?",
+    "expected": "Unable, with the reason, and request an alternative; never accept and hope. Query anything unclear.",
+    "if_weak": "Ask what the applicant does if only partly unsure.",
+    "if_strong": "Add a similar call sign on frequency."
+   },
+   {
+    "level": 4,
+    "prompt": "ATC says radar contact lost. What changes?",
+    "expected": "Position reports resume with the required items, report the final approach fix and estimate errors over 2 minutes; continue on the cleared route and altitude.",
+    "if_weak": "Ask for the items in a position report.",
+    "if_strong": "Ask how this interacts with lost communication planning."
+   },
+   {
+    "level": 5,
+    "prompt": "You are told to hold with an EFC. Set it up.",
+    "expected": "Read back fix, direction, radial or course, leg length, turns, altitude, EFC; slow to holding speed within three minutes of the fix, choose entry, correct for wind, report entry, and recompute fuel.",
+    "if_weak": "Sketch a standard pattern and ask for the entry from a given heading.",
+    "if_strong": "Extend the EFC so reserve is threatened."
+   },
+   {
+    "level": 6,
+    "prompt": "Your map position and VOR disagree. Now?",
+    "expected": "Suspect GPS degradation or wrong setup, verify source and database, cross-check independent aids, tell ATC, revert to conventional navigation.",
+    "if_weak": "Ask what RAIM does.",
+    "if_strong": "Ask what other systems depend on GPS."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-2-7"
+   },
+   {
+    "ref": "AIM 5-2-9"
+   },
+   {
+    "ref": "AIM 5-3-3"
+   },
+   {
+    "ref": "AIM 5-3-8"
+   },
+   {
+    "ref": "AIM 1-2-4"
+   },
+   {
+    "ref": "14 CFR 91.123(a)"
+   },
+   {
+    "ref": "14 CFR 91.175(f)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-F-04",
+  "acs": [
+   "IR.V.B.K1",
+   "IR.VI.A.K1",
+   "IR.VI.A.K4",
+   "IR.VI.B.K1",
+   "IR.VI.B.R7",
+   "IR.VI.C.K1",
+   "IR.VI.C.R2",
+   "IR.VI.D.K1",
+   "IR.VI.D.R6",
+   "IR.VI.E.K1",
+   "IR.VI.E.R3"
+  ],
+  "title": "Arrival and approach",
+  "opening": "Twenty minutes out, ATIS has 500 overcast and 1 SM with a crosswind. Set up the arrival.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "How do you brief and choose the approach?",
+    "expected": "Current weather and NOTAMs, runway and wind, chart title and date, frequency and course, altitudes, minimums for equipment and category, missed approach, and whether a circle is needed.",
+    "if_weak": "Ask for the applicant's briefing order.",
+    "if_strong": "Make the favored runway have only a non-precision approach."
+   },
+   {
+    "level": 2,
+    "prompt": "You are cleared to descend via the arrival, then vectored off. What altitudes apply?",
+    "expected": "Maintain the last assigned altitude on vectors or unpublished routes until established on a published segment; then published altitudes apply unless ATC says otherwise.",
+    "if_weak": "Ask what established means.",
+    "if_strong": "Ask when a procedure turn is not permitted."
+   },
+   {
+    "level": 3,
+    "prompt": "Precision or non-precision: how do you fly the last segment?",
+    "expected": "DA versus MDA behavior, stabilised configuration and speed, descent rate from groundspeed, stepdowns and VDP, annunciations checked.",
+    "if_weak": "Ask for the rate at 100 knots groundspeed.",
+    "if_strong": "Ask what the vertical guidance on an LNAV advisory path permits below MDA."
+   },
+   {
+    "level": 4,
+    "prompt": "At minimums you see the approach lights only. What can you do?",
+    "expected": "Descend no lower than 100 feet above touchdown zone elevation on the approach lights alone, unless red terminating or side row bars or another listed reference appear, and only with required visibility and a normal landing position; otherwise miss.",
+    "if_weak": "List the three conditions of 91.175(c) together.",
+    "if_strong": "Take the lights away at 80 feet."
+   },
+   {
+    "level": 5,
+    "prompt": "Tower offers a circle to the into-wind runway. Accept?",
+    "expected": "Category and speed, chart restrictions, radius, visibility and night, traffic pattern direction, plan to stay at MDA until a normal descent, missed approach if the airport is lost, or decline.",
+    "if_weak": "Ask how category is determined.",
+    "if_strong": "Ask for the missed approach turn from downwind."
+   },
+   {
+    "level": 6,
+    "prompt": "You go missed. What happens in the next two minutes?",
+    "expected": "Power, pitch, configuration, positive climb, follow the procedure from the missed approach point, tell ATC and reason, then decide on another try, hold or divert with fuel.",
+    "if_weak": "Ask where obstacle protection starts.",
+    "if_strong": "Ask for the divert decision with numbers."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-7"
+   },
+   {
+    "ref": "AIM 5-4-20"
+   },
+   {
+    "ref": "AIM 5-4-21"
+   },
+   {
+    "ref": "14 CFR 91.175(c)"
+   },
+   {
+    "ref": "14 CFR 91.175(e)"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   }
+  ]
+ },
+ {
+  "id": "IRA-F-05",
+  "acs": [
+   "IR.IV.A.K3",
+   "IR.VII.D.K1",
+   "IR.VII.D.K2",
+   "IR.VII.D.R1",
+   "IR.VII.D.R3",
+   "IR.VII.A.K1",
+   "IR.VII.A.R1",
+   "IR.II.A.R1",
+   "IR.III.A.K2"
+  ],
+  "title": "Abnormal operations in instrument conditions",
+  "opening": "Level in cloud at your assigned altitude, something starts to feel wrong.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "The attitude indicator and turn coordinator disagree. What do you do first?",
+    "expected": "Keep control, cross-check other instruments to identify the failed one, cover it, fly on the remainder with small inputs.",
+    "if_weak": "Ask which instruments share a power source.",
+    "if_strong": "Make the failure slow and coupled to the autopilot."
+   },
+   {
+    "level": 2,
+    "prompt": "Identify the system and tell ATC.",
+    "expected": "Check suction, annunciators and electrical indications; report equipment, capability lost and help wanted; ask for no-gyro vectors if heading is lost and head for better weather.",
+    "if_weak": "Ask what 91.187 requires.",
+    "if_strong": "Ask whether this is an emergency and why."
+   },
+   {
+    "level": 3,
+    "prompt": "Now the radio goes quiet. Route and altitude?",
+    "expected": "Troubleshoot, 7600, previous frequency and alternates; assigned, vectored, expected then filed route; highest of assigned, minimum and expected altitude by segment; VFR conditions means stay VFR and land.",
+    "if_weak": "Give one segment and ask for altitude only.",
+    "if_strong": "Ask when to start the approach with and without an EFC."
+   },
+   {
+    "level": 4,
+    "prompt": "The ammeter shows discharge. How does this change everything?",
+    "expected": "Alternator failure, load shed per POH, battery time uncertain, communicate now if possible, divert to a nearer suitable airport.",
+    "if_weak": "Ask what draws the most power on the airplane.",
+    "if_strong": "Ask which approach remains flyable on backup equipment."
+   },
+   {
+    "level": 5,
+    "prompt": "Ice starts forming. You cannot follow the lost communication altitude safely.",
+    "expected": "Use emergency authority under 91.3(b), descend or divert to a safe option above terrain, squawk and broadcast, report later if asked.",
+    "if_weak": "Ask what 91.3(b) permits.",
+    "if_strong": "Ask what icing does to pitot-static instruments."
+   },
+   {
+    "level": 6,
+    "prompt": "You are now task saturated. Show me your priorities.",
+    "expected": "Aviate, navigate, communicate; simplify; autopilot only if trustworthy; accept help and ask for the easiest approach.",
+    "if_weak": "Ask for one concrete action to reduce workload.",
+    "if_strong": "Ask how to notice disorientation early."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.185(c)"
+   },
+   {
+    "ref": "14 CFR 91.187"
+   },
+   {
+    "ref": "14 CFR 91.3(b)"
+   },
+   {
+    "ref": "AIM 6-4-1"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-F-06",
+  "acs": [
+   "IR.I.C.R1",
+   "IR.I.C.R3",
+   "IR.I.C.R4",
+   "IR.II.C.R1",
+   "IR.III.B.R3",
+   "IR.IV.B.K2",
+   "IR.IV.B.R1",
+   "IR.VI.C.R2",
+   "IR.VI.C.R4",
+   "IR.VI.E.R1",
+   "IR.VIII.A.K1",
+   "IR.VIII.A.R1"
+  ],
+  "title": "Integrated capstone: one flight, many decisions",
+  "opening": "Evening flight, two hours, a passenger, a destination with marginal forecast, and you have been up since early morning. During preflight the standby vacuum gauge reading looks low.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "Do you go? Walk me through it.",
+    "expected": "Assess pilot, aircraft, environment and pressure; resolve the gauge with maintenance data and the 91.213 process rather than hoping; personal minimums and alternates; willingness to delay.",
+    "if_weak": "Ask for the specific items in each risk category.",
+    "if_strong": "Say the passenger has a connection tomorrow."
+   },
+   {
+    "level": 2,
+    "prompt": "Assume it checks good. Weather en route lowers and you are told to expect holding. Your thinking?",
+    "expected": "Fuel and reserve recalculation, EFC, alternate status, a time or fuel limit for diverting, and fatigue.",
+    "if_weak": "Ask for the fuel number that triggers action.",
+    "if_strong": "Ask when to say minimum fuel versus emergency."
+   },
+   {
+    "level": 3,
+    "prompt": "In the turbulent descent you find yourself in a nose-low bank. Recover and explain how you got there.",
+    "expected": "Power reduce, unload and level wings, raise nose, verify instruments, then identify the cause such as distraction, illusion or mode confusion and tell ATC.",
+    "if_weak": "Ask for the order of inputs.",
+    "if_strong": "Ask what would have prevented it."
+   },
+   {
+    "level": 4,
+    "prompt": "On the approach you are unstable at your gate. Then what?",
+    "expected": "Go around without debate, fly the missed, review cause, decide whether another attempt is justified or divert.",
+    "if_weak": "Ask for the applicant's stabilised criteria.",
+    "if_strong": "The second approach is lower than the first."
+   },
+   {
+    "level": 5,
+    "prompt": "You land at the alternate. What do you owe the next pilot and yourself?",
+    "expected": "Close or confirm the flight plan, secure the airplane, write discrepancies, inform the operator, report anomalies, then rest before flying home.",
+    "if_weak": "Ask where a discrepancy is recorded.",
+    "if_strong": "Owner asks to leave a fault off the sheet."
+   },
+   {
+    "level": 6,
+    "prompt": "Which single decision today mattered most, and what would you change?",
+    "expected": "A reasoned answer showing earlier intervention points such as delaying departure, setting fuel and attempt limits, or diverting sooner.",
+    "if_weak": "Offer the preflight gauge as a prompt.",
+    "if_strong": "Ask how the applicant would turn it into a personal minimum."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   },
+   {
+    "ref": "14 CFR 91.167"
+   },
+   {
+    "ref": "14 CFR 91.405"
+   },
+   {
+    "ref": "AIM 5-5-15"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   }
+  ]
+ }
+]

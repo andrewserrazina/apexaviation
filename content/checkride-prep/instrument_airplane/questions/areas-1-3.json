@@ -1,0 +1,2733 @@
+[
+  {
+    "id": "IRA-Q-I-A-001",
+    "acs": [
+      "IR.I.A.K1",
+      "IR.I.A.R1"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 1,
+    "question": "What does it take to stay instrument current, and what exactly has to be in your logbook?",
+    "model_answer": "To act as PIC under IFR or below VFR minimums, within the six calendar months preceding the month of the flight I need six instrument approaches, holding procedures and tasks, and intercepting and tracking courses with navigation systems, in actual or view-limited conditions, in an appropriate aircraft or approved training device. For currency logging I record the location and type of each approach and the safety pilot's name if one was required, along with the usual date, aircraft or device, and conditions of flight.",
+    "explanation": "Currency is a rolling look-back by calendar month, so an approach flown early in a month ages out at the same time as one flown late in that month. The log is your only proof the tasks were done.",
+    "common_mistakes": [
+      "Counting by days instead of calendar months",
+      "Logging approaches without location and type"
+    ],
+    "dpe_evaluating": "Whether the applicant can state the recency requirement and show how it is documented.",
+    "real_world": "Before filing on a marginal day you should be able to open the logbook and prove currency in under a minute.",
+    "requirement_level": "regulatory",
+    "caveats": "The regulation does not itself require approaches to be flown to minimums; an instructor may set a stricter standard.",
+    "follow_ups": [
+      "If you flew your sixth approach on March 3, what is the last month you are still current?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.57(c)"
+      },
+      {
+        "ref": "14 CFR 61.51(g)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-A-002",
+    "acs": [
+      "IR.I.A.K1",
+      "IR.I.A.R1"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 2,
+    "question": "Your instrument currency ran out. What are your options, and when does an instrument proficiency check become mandatory?",
+    "model_answer": "Once currency lapses I cannot act as PIC under IFR, but I have a further six calendar months to regain it by performing the missing tasks, using a view-limiting device with a safety pilot in VFR conditions, with an authorized instructor, or in a qualifying training device. If I have failed to meet the experience requirement for more than six calendar months, the only way back is an instrument proficiency check given by an examiner, authorized instructor or other person listed in the rule, covering the areas in the applicable ACS.",
+    "explanation": "The second six months is not a grace period for IFR flying. It only determines which method restores the privilege: self-directed practice or a formal check. Knowing which window you are in tells you what to schedule, who must be on board and whether an IFR trip is possible at all.",
+    "common_mistakes": [
+      "Believing you may still file IFR during the second six months",
+      "Thinking a flight review resets instrument currency"
+    ],
+    "dpe_evaluating": "Understanding of the difference between lapsed currency and a required proficiency check.",
+    "real_world": "A pilot who flies little IFR should watch both dates and schedule training before the check becomes the only option.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "Can you act as PIC on an IFR flight if your safety pilot is instrument current but you are not?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.57(c)"
+      },
+      {
+        "ref": "14 CFR 61.57(d)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-A-003",
+    "acs": [
+      "IR.I.A.R1",
+      "IR.I.A.R2"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 3,
+    "question": "You are legally current. How do you decide whether you are proficient enough for today's flight into low IFR?",
+    "model_answer": "Currency is the legal floor; proficiency is whether I can actually do today's tasks to standard. I look at how recently I flew in actual IMC, hand-flew an approach to minimums, used this avionics suite and flew at night, and compare the forecast ceilings, visibility, winds and icing against personal minimums I wrote down in advance. If today's conditions exceed them, I add margin, take an instructor or qualified second pilot, delay, or cancel. I do not lower a minimum on the day of the flight to make the trip work.",
+    "explanation": "Six approaches spread over six months may have been flown in benign conditions with autopilot help. Personal minimums turn a vague feeling of rustiness into a decision made before pressure appears.",
+    "common_mistakes": [
+      "Treating legal currency as proof of readiness",
+      "Adjusting personal minimums at the airport to fit the weather"
+    ],
+    "dpe_evaluating": "The applicant's ability to separate legality from proficiency and apply personal minimums.",
+    "real_world": "Many pilots set higher ceiling and visibility numbers for single-pilot, night or unfamiliar-airport IFR.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Tell me your personal minimums and what would have to happen before you lowered them."
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      },
+      {
+        "ref": "14 CFR 61.57(c)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-A-004",
+    "acs": [
+      "IR.I.A.K2"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 1,
+    "question": "What may you do with an instrument rating that you could not do before, and what limits still apply?",
+    "model_answer": "With the instrument rating I may act as PIC under IFR and in weather below VFR minimums, provided the rating is appropriate to the aircraft, I hold the required medical qualification, I am current, and the aircraft is equipped and inspected for IFR. It does not add a category or class, does not replace complex, high-performance or high-altitude endorsements, and does not change my certificate's compensation limits. A private pilot with an instrument rating still cannot fly for hire.",
+    "explanation": "The rating adds an operating environment to a certificate. Everything else about that certificate, including its limitations, stays in place. That is why a legal answer always combines the rating with medical, currency, aircraft and operating-rule checks.",
+    "common_mistakes": [
+      "Assuming the rating permits flight into any weather",
+      "Forgetting that aircraft equipment and icing limits still apply"
+    ],
+    "dpe_evaluating": "Knowledge of the privileges granted by the rating and the limitations that remain.",
+    "real_world": "A rated pilot in a capable-looking airplane may still be prohibited from the day's flight because of equipment, inspections or forecast icing.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What must you have with you when you exercise these privileges?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.3(e)"
+      },
+      {
+        "ref": "14 CFR 61.3(c)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-A-005",
+    "acs": [
+      "IR.I.A.K2",
+      "IR.I.A.K3"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 1,
+    "question": "Which medical qualification do you need to exercise instrument privileges as a private pilot, and how long does it last?",
+    "model_answer": "For private pilot privileges I need at least a third-class medical certificate, or I may operate under BasicMed if I meet its requirements. A third-class certificate is good through the end of the 60th month after the month of the exam if I was under 40 on the exam date, or the 24th month if I was 40 or older. Regardless of the paperwork, I may not fly when I know of a condition that would make me unable to operate safely.",
+    "explanation": "The duration depends on age at the time of the examination, not age today. Self-certification applies before every flight. The same certificate can therefore still be valid for private privileges after it has lapsed for operations needing a higher class.",
+    "common_mistakes": [
+      "Using current age instead of age at examination",
+      "Treating an unexpired certificate as proof of present fitness"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the medical options and their validity.",
+    "real_world": "Check the expiration when you plan recurrent training, not on the morning of a trip.",
+    "requirement_level": "regulatory",
+    "caveats": "Special issuance certificates may carry their own shorter validity and conditions.",
+    "follow_ups": [
+      "A new medication makes you drowsy. Is your medical certificate still enough?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.23(a)"
+      },
+      {
+        "ref": "14 CFR 61.23(d)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-A-006",
+    "acs": [
+      "IR.I.A.K3"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 2,
+    "question": "Explain BasicMed. Can you fly IFR under it, and what are the limits?",
+    "model_answer": "BasicMed lets a private pilot act as PIC without a current medical certificate. I need a U.S. driver's license, to have held a medical certificate at some point after July 14, 2006, the medical education course within the preceding 24 calendar months, and a physician's examination using the FAA checklist within the preceding 48 months. IFR is allowed within the limits: aircraft authorized for no more than 7 occupants and 12,500 pounds maximum takeoff weight, no more than 6 passengers, at or below 18,000 feet MSL, not above 250 knots indicated, and outside the U.S. only if that country permits.",
+    "explanation": "BasicMed changes how medical fitness is shown, not the instrument currency, equipment or judgment requirements. A pilot using it still has to be honest about fitness, because the physician visit is periodic and the flight decision is made every day.",
+    "common_mistakes": [
+      "Saying BasicMed prohibits IFR",
+      "Quoting the older six-occupant and 6,000-pound limits"
+    ],
+    "dpe_evaluating": "Knowledge of Part 68 eligibility, privileges and current limitations.",
+    "real_world": "Keep the course certificate and signed exam checklist with your logbook; they are the evidence you qualify.",
+    "requirement_level": "regulatory",
+    "caveats": "The occupant and weight limits were raised in recent amendments; older study material may be out of date. A previously denied, suspended or revoked medical affects eligibility.",
+    "follow_ups": [
+      "Which medical conditions would still require a special issuance before using BasicMed?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.113(i)"
+      },
+      {
+        "ref": "14 CFR 61.23(c)"
+      },
+      {
+        "ref": "14 CFR 68.3"
+      },
+      {
+        "ref": "14 CFR 68.9"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-A-007",
+    "acs": [
+      "IR.I.A.R2"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 2,
+    "question": "Walk me through how you would build IFR personal minimums.",
+    "model_answer": "I start from my training and recent experience and set numbers for ceiling and visibility at departure, destination and alternate, crosswind, runway length, fuel reserve, icing and convective proximity. I consider day or night, single-pilot or two, autopilot available, terrain and familiarity with the airport. I include a departure minimum that would let me return and land if something failed after takeoff. I write them down, review them as proficiency changes, and raise them when I have been away from instrument flying.",
+    "explanation": "A departure weather minimum is especially important because Part 91 flights have no regulatory takeoff minimum, so the decision rests entirely with the pilot. Setting the number at home, without passengers waiting, keeps the choice from being shaped by the wish to leave.",
+    "common_mistakes": [
+      "Using only the approach chart minimums as personal minimums",
+      "Ignoring departure weather because Part 91 permits zero-visibility takeoff"
+    ],
+    "dpe_evaluating": "Ability to create realistic limits and apply them to risk decisions.",
+    "real_world": "Written limits make it easier to say no to passengers and to yourself.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Would you depart in conditions below the lowest approach minimum at your departure airport?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      },
+      {
+        "ref": "14 CFR 91.175(f)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-A-008",
+    "acs": [
+      "IR.I.A.R3"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 2,
+    "question": "Which physiological and fitness factors concern you most when flying in instrument conditions?",
+    "model_answer": "I screen myself with an illness, medication, stress, alcohol, fatigue and emotion check. Regulations prohibit acting as a crewmember within 8 hours of drinking, under the influence, with 0.04 alcohol concentration or more, or while using a drug that adversely affects safety. In IMC I am especially concerned about spatial disorientation, because the inner ear gives convincing but false sensations without a horizon, and about fatigue, hypoxia at night or altitude, sinus or ear problems on descent, and dehydration, all of which slow scan and decision-making.",
+    "explanation": "Instrument flying is mentally demanding, so small impairments that are tolerable in clear weather show up as scan breakdown, missed calls and poor judgment. The hard part is that impairment also dulls the ability to notice it, so screening belongs before the flight.",
+    "common_mistakes": [
+      "Treating the 8-hour rule as the whole alcohol rule",
+      "Believing experience makes you immune to disorientation"
+    ],
+    "dpe_evaluating": "Recognition of fitness hazards that degrade instrument performance and how to manage them.",
+    "real_world": "A late-day IFR return after a long work meeting is a classic setup for fatigue; plan an overnight option.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "How would you recognize hypoxia in yourself, and what would you do?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.17"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-A-009",
+    "acs": [
+      "IR.I.A.R4"
+    ],
+    "category": "pilot_qualifications",
+    "difficulty": 3,
+    "question": "You have an IFR trip in an airplane with a glass panel you have never used. What is your plan?",
+    "model_answer": "I would not take it into IMC yet. I would get avionics-specific ground study, practice on the ground with external power or a simulator, then fly with an instructor in VMC: loading and activating procedures, autopilot and flight director modes, direct-to and holds, and failure modes including reversionary display and standby instruments. I also learn the airframe's speeds, systems and performance. Then I would start IFR with higher personal minimums until the workflow is automatic.",
+    "explanation": "Unfamiliar avionics cause heads-down time, mode confusion and late responses exactly when the workload peaks. Training out those surprises in visual conditions is cheap compared with discovering them on an approach with ATC talking and terrain nearby.",
+    "common_mistakes": [
+      "Assuming all GPS units work alike",
+      "Learning button sequences in actual IMC"
+    ],
+    "dpe_evaluating": "Awareness of the risk of unfamiliar aircraft and displays and a credible mitigation plan.",
+    "real_world": "Rental and club fleets often mix avionics and software versions across otherwise identical airplanes.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would you verify about the standby instruments before departure?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-001",
+    "acs": [
+      "IR.I.B.K1",
+      "IR.I.B.R2b"
+    ],
+    "category": "weather",
+    "difficulty": 1,
+    "question": "Where do you get weather for an IFR flight, and how do you know it is adequate preflight action?",
+    "model_answer": "I use Flight Service for a standard briefing or a self-briefing from reliable sources such as the Aviation Weather Center and an approved briefing service, covering observations, forecasts, advisories, winds aloft, PIREPs and NOTAMs for departure, route, destination and alternate. The rule requires me to become familiar with all available information, including weather reports and forecasts, fuel requirements, alternatives and known ATC delays. I note each product's issue and valid time, because a product outside its valid period or superseded tells me little.",
+    "explanation": "The regulation sets a result, not a specific website. Using several product types lets observations check the forecast. Knowing the age of each product tells you how much weight to give it and when you need an update.",
+    "common_mistakes": [
+      "Looking only at METARs and an app's radar picture",
+      "Ignoring issue and valid times"
+    ],
+    "dpe_evaluating": "Knowledge of weather sources and the ability to assemble a complete briefing.",
+    "real_world": "Recheck before departure and keep updating en route; the briefing ages quickly on unsettled days.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What is the difference between a standard, abbreviated and outlook briefing?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.103(a)"
+      },
+      {
+        "ref": "AIM 7-1-5"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-002",
+    "acs": [
+      "IR.I.B.K2a"
+    ],
+    "category": "weather",
+    "difficulty": 1,
+    "question": "How do METARs, SPECIs and PIREPs differ, and how would each change your thinking?",
+    "model_answer": "A METAR is the routine surface observation, typically hourly. A SPECI is an unscheduled observation issued when conditions change by defined criteria, so it flags that something important moved. A PIREP is a pilot's report of actual conditions aloft, such as cloud bases and tops, temperature, icing and turbulence; an urgent PIREP is coded UUA and a routine one UA. Surface reports tell me about the airport; PIREPs tell me what forecasts cannot confirm. I consider the reporting aircraft type and the report's age.",
+    "explanation": "Icing and turbulence intensity depend on the aircraft, so a report from a large jet may understate what a light airplane would experience. Reading the three together shows whether conditions are steady, trending or changing faster than the forecast expected.",
+    "common_mistakes": [
+      "Treating the absence of PIREPs as absence of hazard",
+      "Ignoring remarks such as rapidly falling pressure or wind shifts"
+    ],
+    "dpe_evaluating": "Ability to use observations to verify or challenge a forecast.",
+    "real_world": "Give PIREPs as well as use them; yours may be the only data for the next pilot.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "A METAR is 55 minutes old and the TAF disagrees. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 24"
+      },
+      {
+        "ref": "AIM 7-1-18"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-003",
+    "acs": [
+      "IR.I.B.K2b"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "What do a surface analysis chart and a ceiling and visibility analysis tell you, and what do they not?",
+    "model_answer": "The surface analysis shows the observed positions of highs, lows, fronts and isobars, with station reports, so I can see where the lifting, wind shifts and moisture are and how my route crosses them. A ceiling and visibility analysis, now viewed through graphical observation displays, shows current flight category areas derived from observations. Both are snapshots, not forecasts. Between stations, especially in terrain, conditions may differ, so I combine them with TAFs, GFA, satellite, radar and PIREPs.",
+    "explanation": "Knowing where systems are now lets you judge whether the forecast is evolving on schedule. It also shows why weather sits where it does, which lets you anticipate conditions at places that have no reporting station.",
+    "common_mistakes": [
+      "Treating an analysis as a forecast",
+      "Assuming interpolated color areas are correct over terrain"
+    ],
+    "dpe_evaluating": "Ability to interpret analysis products and state their limits.",
+    "real_world": "If a front is already ahead of its forecast position, revise timing for the destination and alternate.",
+    "requirement_level": "recommended",
+    "caveats": "The ACS names the Ceiling and Visibility Analysis (CVA); current AWC presentation is through GFA CIG/VIS. Instructor should confirm the product name and display in current use.",
+    "follow_ups": [
+      "How would closely spaced isobars affect your route planning?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 25"
+      },
+      {
+        "ref": "AIM 7-1-4"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-004",
+    "acs": [
+      "IR.I.B.K2c",
+      "IR.I.B.R2b"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Decode the value and limits of a TAF for your destination.",
+    "model_answer": "A TAF forecasts wind, visibility, significant weather and clouds for the area close to the airport, usually within 5 statute miles, with 24- or 30-hour validity at many airports and routine issuance four times a day. I read change groups: FM means a rapid, lasting change; TEMPO means temporary fluctuations; PROB30 flags a chance. I plan for the worst condition that overlaps my arrival window, including TEMPO. It says nothing directly about conditions farther away or about icing and turbulence aloft.",
+    "explanation": "A TAF is a local forecast. Weather a few miles away, or on the approach path, can differ substantially. Change groups carry timing, so matching them to your estimated arrival, with a margin for delay, matters more than reading the first line.",
+    "common_mistakes": [
+      "Using a nearby airport's TAF as if it covered a field miles away",
+      "Ignoring TEMPO periods"
+    ],
+    "dpe_evaluating": "Correct interpretation of forecast groups and awareness of coverage limits.",
+    "real_world": "Check the TAF's amendment status and compare it with the latest METAR trend before committing.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Your destination has no TAF. How would you decide whether an alternate is required?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 27"
+      },
+      {
+        "ref": "14 CFR 91.169(b)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-005",
+    "acs": [
+      "IR.I.B.K2d"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "How do you use the Graphical Forecasts for Aviation in IFR planning?",
+    "model_answer": "GFA gives gridded forecasts and observations for the contiguous U.S.: clouds, ceiling and visibility, precipitation and weather, thunderstorms, winds, turbulence and icing, with winds, icing and turbulence selectable by altitude. I use it to find where my route meets IMC, at what altitudes icing and turbulence are expected, and where better weather lies for an escape. It fills the gaps between TAF sites. It is a model-based picture, so I confirm with TAFs, AIRMETs, SIGMETs and PIREPs.",
+    "explanation": "The altitude slices make GFA a tool for choosing altitude, not just for go or no-go. Because it covers the space between airports, it helps you see where an engine-out or ice escape would lead, not only what the endpoints look like.",
+    "common_mistakes": [
+      "Viewing only one time step or one altitude",
+      "Treating shaded areas as precise boundaries"
+    ],
+    "dpe_evaluating": "Use of current graphical products to form a route-wide picture.",
+    "real_world": "Step the time slider through your whole flight, including a late departure.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What GFA layers would you check for a winter flight at 8,000 feet?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-4"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 28"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-006",
+    "acs": [
+      "IR.I.B.K2e"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "How do you read the winds and temperatures aloft forecast, and how do you use it?",
+    "model_answer": "FB forecasts give true wind direction in tens of degrees, speed in knots and temperature in Celsius at set altitudes; above 24,000 feet temperatures are negative without a minus sign. No temperature is forecast within 2,500 feet of station elevation. I interpolate to my altitude and use the winds for groundspeed, fuel and alternate calculations, and temperatures to estimate the freezing level and icing exposure. I check the valid and use times, and compare neighboring stations and levels for strong shear.",
+    "explanation": "A small headwind error multiplied over a long leg can use up a planned reserve, so the winds deserve a sanity check in flight. The same data shows where temperatures cross freezing, which ties wind planning directly to icing avoidance and altitude choice.",
+    "common_mistakes": [
+      "Mixing true wind with magnetic runway or course values",
+      "Using a forecast outside its use period"
+    ],
+    "dpe_evaluating": "Ability to decode FB data and apply it to performance and icing decisions.",
+    "real_world": "Compare actual groundspeed with plan at the first checkpoint and recompute fuel.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What does 9900 mean in a wind group, and how are speeds above 99 knots coded?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 27"
+      },
+      {
+        "ref": "14 CFR 91.167(a)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-007",
+    "acs": [
+      "IR.I.B.K2f"
+    ],
+    "category": "weather",
+    "difficulty": 1,
+    "question": "What is the Convective Outlook and how does it affect an IFR flight?",
+    "model_answer": "The Storm Prediction Center's Convective Outlook forecasts severe and general thunderstorm potential, covering days ahead. Days one to three use categories from general thunderstorms through marginal, slight, enhanced, moderate and high risk. I use it for strategic planning: whether to move the departure earlier, plan a different route or cancel. It does not show where individual cells will be, and a low category does not mean a thunderstorm is safe to fly near.",
+    "explanation": "The categories express probability of severe weather, not how hazardous any single cell is to a small airplane. Used early, it shapes the whole day; used late, it is too coarse to tell you which way to turn around a particular buildup.",
+    "common_mistakes": [
+      "Reading marginal risk as safe",
+      "Using the outlook for tactical avoidance"
+    ],
+    "dpe_evaluating": "Knowledge of the product's purpose and appropriate use.",
+    "real_world": "Check it the evening before so passengers can be told the trip may shift.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which products would you use closer to departure to locate the actual convection?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 27"
+      },
+      {
+        "ref": "AIM 7-1-27"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-008",
+    "acs": [
+      "IR.I.B.K2g"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Compare AIRMETs, SIGMETs and Convective SIGMETs.",
+    "model_answer": "AIRMETs cover widespread IFR, mountain obscuration, moderate turbulence or icing, freezing levels, strong surface winds and low-level wind shear; over the contiguous U.S. they are graphical snapshots out to 12 hours, issued every six hours. SIGMETs are unscheduled advisories for severe non-convective hazards such as severe icing or turbulence, generally valid four hours. Convective SIGMETs cover severe, embedded or lines of thunderstorms and similar convection; they are issued hourly and imply severe turbulence, severe icing and low-level wind shear.",
+    "explanation": "Each is a safety-of-flight signal, but AIRMET intensity can already exceed a light airplane's or pilot's capability. The distinction is mainly intensity and coverage, so your own airplane and experience decide whether even the lowest level of advisory is acceptable.",
+    "common_mistakes": [
+      "Treating AIRMETs as only for VFR pilots",
+      "Missing hazards between graphical AIRMET valid times"
+    ],
+    "dpe_evaluating": "Knowledge of inflight advisory criteria and their operational meaning.",
+    "real_world": "If an AIRMET is absent in one snapshot and present in the next, assume the hazard exists in between.",
+    "requirement_level": "recommended",
+    "caveats": "Text AIRMETs remain for Alaska and Hawaii; CONUS products are graphical. SIGMETs for tropical cyclones and volcanic ash have longer validity.",
+    "follow_ups": [
+      "Where would you receive an updated Convective SIGMET in flight?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-6"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-009",
+    "acs": [
+      "IR.I.B.K3a",
+      "IR.I.B.K3f"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "How does atmospheric stability shape the clouds, visibility and ride you expect?",
+    "model_answer": "The atmosphere is mostly nitrogen and oxygen with variable water vapor, which drives weather. In stable air a lifted parcel tends to return, giving layered stratiform clouds, steady precipitation, smoother air and often poor visibility. In unstable air a parcel keeps rising, giving cumuliform clouds, showers, turbulence, good visibility outside precipitation and possible thunderstorms. Clues include the lapse rate, inversions, cloud type and stability charts. For IFR, stable air often means long, uniform IMC; unstable air means hazards that must be circumnavigated.",
+    "explanation": "Cloud form is visible evidence of vertical motion, which also indicates the likely icing type and turbulence. Knowing the reason for the pattern lets you predict what you will meet at altitude instead of being surprised inside the cloud.",
+    "common_mistakes": [
+      "Saying stable air means safe air",
+      "Ignoring embedded convection within layered cloud"
+    ],
+    "dpe_evaluating": "Understanding of stability and how it produces cloud and hazard patterns.",
+    "real_world": "A forecast of layered cloud with embedded thunderstorms combines both problems and can hide cells.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What can turn a stable air mass unstable during your flight?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 13"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 4"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 12"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-010",
+    "acs": [
+      "IR.I.B.K3c",
+      "IR.I.B.K3a"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "What is a temperature inversion, and why should an instrument pilot care?",
+    "model_answer": "An inversion is a layer where temperature increases with height instead of decreasing. It often forms on clear, calm nights when the ground radiates heat away, or where warm air overrides cold air at a front. It is very stable, so it can trap haze, smoke, fog and low stratus beneath it, produce wind shear at its top, and, when the warm layer is above freezing over subfreezing air, set up freezing rain or ice pellets. Uneven surface heating also drives daytime convection.",
+    "explanation": "Heat exchange between the surface and air controls whether the lower atmosphere mixes or stagnates. An inversion also tells you that the usual habit of descending to warmer air may not work, or may work in the opposite direction.",
+    "common_mistakes": [
+      "Assuming temperature always falls with altitude",
+      "Climbing or descending for ice without checking the actual temperature profile"
+    ],
+    "dpe_evaluating": "Understanding of temperature, heat exchange and their weather effects.",
+    "real_world": "On a winter night the air above may be warmer than at the surface; know where before you need it.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where would you look to find the temperature profile along your route?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 13"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 14"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-011",
+    "acs": [
+      "IR.I.B.K3j"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Which fog types matter on your route, and how would you predict them?",
+    "model_answer": "Radiation fog forms on clear, nearly calm nights with moist air and a small temperature-dewpoint spread, and usually clears after sunrise. Advection fog forms when moist air moves over a colder surface, common near coasts, and can persist with wind. Upslope fog forms as moist air is pushed up rising terrain. Steam and frontal fog arise from evaporation into cool air. Mist is a less restrictive obscuration. I watch spread, dewpoint trend, wind and time of day.",
+    "explanation": "Each fog type has a different trigger and therefore a different clearing mechanism, which matters for timing arrivals and alternates. It also tells you what to watch: wind and sky cover for one type, moisture flow and terrain for another.",
+    "common_mistakes": [
+      "Assuming all fog burns off by mid-morning",
+      "Ignoring a closing spread near sunset"
+    ],
+    "dpe_evaluating": "Ability to relate fog formation to planning decisions.",
+    "real_world": "A destination that is clear at departure can be below minimums at an evening arrival; choose an alternate from a different weather regime.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why might advection fog thicken when radiation fog would not?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-012",
+    "acs": [
+      "IR.I.B.K3d",
+      "IR.I.B.K3i"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "A briefing shows ice pellets at your departure airport. What does that tell you about the air above?",
+    "model_answer": "Ice pellets mean precipitation melted in an above-freezing layer aloft and refroze while falling through a deep subfreezing layer beneath. Somewhere above there is likely freezing rain, which produces very rapid, severe clear icing. If the warm layer is deeper aloft with only a shallow cold layer at the surface, the precipitation reaches the ground as freezing rain. I would not climb through that in an airplane without the certification for it, and would delay or cancel.",
+    "explanation": "Precipitation type at the surface is a probe of the temperature structure and moisture above. Reading the profile from the ground report lets you anticipate the hazard before any pilot has had to fly through it and report it.",
+    "common_mistakes": [
+      "Treating ice pellets as harmless because they bounce off",
+      "Assuming colder air above is the only danger"
+    ],
+    "dpe_evaluating": "Ability to infer icing hazards from precipitation type.",
+    "real_world": "Supercooled large drops can exceed what many ice protection systems are certified to handle.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "If you encounter freezing rain in flight, what options might you have?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 14"
+      },
+      {
+        "ref": "AIM 7-1-20"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-013",
+    "acs": [
+      "IR.I.B.K3e"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Describe how air masses and fronts create IFR weather, using a warm and a cold front.",
+    "model_answer": "Air masses take on the temperature and moisture of their source regions; fronts are the boundaries between them. A warm front has a shallow slope, so warm air rises gradually over cold, giving a wide band of layered cloud, lowering ceilings, steady precipitation, fog and possible freezing rain or embedded storms. A cold front is steeper and often faster, lifting air abruptly, producing a narrower band of cumuliform cloud, showers, thunderstorms or squall lines, gusty wind shifts and then improving visibility.",
+    "explanation": "Frontal slope and speed govern how wide the bad weather is and how long you would be in it. That picture also indicates which direction offers improvement, which is the information you need when choosing an alternate or a turnaround.",
+    "common_mistakes": [
+      "Assuming weather ends exactly at the front symbol",
+      "Forgetting that a squall line can run well ahead of a cold front"
+    ],
+    "dpe_evaluating": "Understanding of weather system formation and its effect on an IFR route.",
+    "real_world": "Crossing a front at a right angle usually shortens exposure compared with flying along it.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What happens with a stationary or occluded front?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-014",
+    "acs": [
+      "IR.I.B.K3b",
+      "IR.I.B.K3g"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "Winds at mountain-top level are strong and perpendicular to the ridge. What do you expect?",
+    "model_answer": "I expect the possibility of mountain waves, with strong updrafts and downdrafts downwind of the ridge, rotor turbulence near or below ridge level, and altimeter errors from pressure changes. Lenticular and rotor clouds can mark it, but the air may be too dry to show any. In IMC I would have no visual cues and climb performance may not beat the downdraft, so I would route elsewhere, fly much higher if the airplane can, or wait. I would advise ATC of altitude deviations.",
+    "explanation": "Stable air flowing across a barrier oscillates downwind, and those oscillations can exceed a light airplane's climb rate. Without a horizon, the first clues are airspeed and altitude trends, so anticipating the wave from the forecast is the real protection.",
+    "common_mistakes": [
+      "Expecting clouds to always reveal the wave",
+      "Believing an MEA guarantees protection from downdrafts"
+    ],
+    "dpe_evaluating": "Recognition of wind-related hazards and appropriate risk decisions.",
+    "real_world": "Cross ridges with altitude in hand and plan an escape toward lower terrain.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why should you avoid holding altitude by pulling ever harder in a downdraft?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 16"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-015",
+    "acs": [
+      "IR.I.B.K3g"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "What kinds of turbulence can you meet in IMC and how do you prepare?",
+    "model_answer": "Turbulence comes from convection, mechanical flow over terrain and buildings, wind shear including near fronts, inversions and jet streams, mountain waves and wake from other aircraft. Intensity reports run light, moderate, severe and extreme and depend on the aircraft. I check SIGMETs, graphical AIRMETs, GFA and PIREPs, secure the cabin, keep at or below maneuvering speed appropriate to weight in significant turbulence, hold attitude rather than chase altitude, and tell ATC if I need a block or a different altitude.",
+    "explanation": "In IMC turbulence adds to disorientation and scan workload as well as structural risk. Knowing the source also suggests the fix, such as a different altitude for shear or a lateral deviation for convection.",
+    "common_mistakes": [
+      "Using a single maneuvering speed regardless of weight",
+      "Fighting every altitude excursion with large pitch inputs"
+    ],
+    "dpe_evaluating": "Knowledge of turbulence sources and safe handling.",
+    "real_world": "Report it; a timely PIREP changes other pilots' decisions.",
+    "requirement_level": "recommended",
+    "caveats": "Maneuvering speed is aircraft specific and varies with weight; use the POH/AFM.",
+    "follow_ups": [
+      "How would you know from a briefing that wind shear is likely?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 19"
+      },
+      {
+        "ref": "AIM 7-1-21"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-016",
+    "acs": [
+      "IR.I.B.K3h"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "What does a thunderstorm need to form, and why do you stay well clear of them on instruments?",
+    "model_answer": "A thunderstorm needs moisture, unstable air and a lifting action. It passes through cumulus, mature and dissipating stages; the mature stage brings the greatest mix of updrafts, downdrafts, turbulence, hail, icing, lightning and microbursts. Embedded cells are hidden in cloud. I avoid them: at least 20 miles from a severe or intense echo, no flight into cloud with scattered embedded storms without airborne radar, and no attempt to get under one. ATC can help but is not guaranteed to have accurate weather.",
+    "explanation": "Hazards extend well outside the visible cloud, and hail can fall from the anvil into clear air. Staying on the ground or keeping well clear is the reliable defense, because no instrument skill restores performance the airplane does not have.",
+    "common_mistakes": [
+      "Picking a gap on datalink radar and flying through it",
+      "Assuming ATC will keep you out of weather"
+    ],
+    "dpe_evaluating": "Understanding of thunderstorm ingredients, life cycle and avoidance.",
+    "real_world": "In convective season, early departures and visual conditions give you the most options.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would make you turn around rather than deviate?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 22"
+      },
+      {
+        "ref": "AIM 7-1-27"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-017",
+    "acs": [
+      "IR.I.B.K3h",
+      "IR.I.B.K3b"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "What is a microburst, and what would you do on an approach if you met one?",
+    "model_answer": "A microburst is a small, intense downdraft that spreads outward at the surface, typically under a mile across descending and about two and a half miles at the ground, and seldom lasting more than 15 minutes. Flying through it gives an increasing headwind, then downdraft, then a rapidly increasing tailwind, with performance loss near the ground. Signs include virga, dust rings, convective activity and wind shear alerts. I delay or divert; if caught, I go around immediately using the airplane's maximum performance technique.",
+    "explanation": "The initial airspeed gain tempts a power reduction just before the tailwind removes energy. Near the ground there is little height to trade, so recognizing the setup and not starting the approach is far better than escaping.",
+    "common_mistakes": [
+      "Reducing power during the initial headwind gain",
+      "Assuming light rain or virga is benign"
+    ],
+    "dpe_evaluating": "Recognition of microburst hazards and prompt decisions.",
+    "real_world": "A wind shear alert or a preceding pilot's report of loss of airspeed is reason to hold, not to try.",
+    "requirement_level": "recommended",
+    "caveats": "Escape technique is aircraft specific; follow the POH/AFM.",
+    "follow_ups": [
+      "Why can a microburst form from a shower that never reaches the ground?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-24"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 22"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-018",
+    "acs": [
+      "IR.I.B.K3i",
+      "IR.I.B.R1c"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Explain the types of structural icing and where you find the freezing level.",
+    "model_answer": "Structural icing needs visible moisture and a surface at or below freezing. Rime is rough and opaque from small supercooled droplets freezing on impact. Clear or glaze ice forms from larger droplets that flow before freezing, can build horns and is heavy and hard to remove. Mixed ice combines them. I find freezing levels and icing forecasts in graphical AIRMETs, GFA icing layers, FB temperatures, SIGMETs and PIREPs, and confirm with my own temperature gauge. Severe accretion can exceed a protection system's ability.",
+    "explanation": "Droplet size and temperature govern shape, and shape determines how badly the airfoil is disrupted. Intensity is also relative to the aircraft, which is why the same cloud can be routine for one airplane and unflyable for yours.",
+    "common_mistakes": [
+      "Judging danger only by ice thickness",
+      "Relying on a single freezing level when warm and cold layers alternate"
+    ],
+    "dpe_evaluating": "Knowledge of icing formation and use of freezing level information in planning.",
+    "real_world": "Know the altitude where you can shed ice and confirm terrain allows you to get there.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What intensity would you report if your deicing equipment could not keep up?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 20"
+      },
+      {
+        "ref": "AIM 7-1-19"
+      },
+      {
+        "ref": "AIM 7-1-20"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-019",
+    "acs": [
+      "IR.I.B.K3k"
+    ],
+    "category": "weather",
+    "difficulty": 1,
+    "question": "Is a little frost on the wing a problem if you plan to be in cloud within minutes anyway?",
+    "model_answer": "Yes. Frost forms when a surface is below the dewpoint and freezing, and even a coarse-sandpaper roughness on the leading edge or upper wing can cut lift substantially and add drag, raising stall speed and stretching takeoff distance. I remove all frost, snow and ice from the wings, control surfaces, propeller and pitot-static openings before flight, then check that no water has refrozen in control hinges. The airplane flight manual limitations apply, and climbing into cloud can only add to contamination.",
+    "explanation": "The effect is aerodynamic roughness, not weight, so a thin layer that looks trivial is still dangerous. Because lift loss is not visible from the cockpit, the airplane may only reveal it during rotation, when there is no room to recover.",
+    "common_mistakes": [
+      "Expecting frost to blow off on the takeoff roll",
+      "Polishing frost smooth without approval"
+    ],
+    "dpe_evaluating": "Understanding of frost formation and its effect on performance.",
+    "real_world": "Budget time or a heated hangar on cold clear mornings.",
+    "requirement_level": "regulatory",
+    "caveats": "14 CFR 91.527(a) states an explicit prohibition for Subpart F operations (large and turbine multiengine); light singles rely on 91.9 and the POH/AFM and FAA guidance.",
+    "follow_ups": [
+      "Which regulation or limitation prohibits takeoff with frost in your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 20"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.103(b)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-020",
+    "acs": [
+      "IR.I.B.K3l"
+    ],
+    "category": "weather",
+    "difficulty": 1,
+    "question": "What besides cloud and fog can restrict visibility, and why does it matter for an approach?",
+    "model_answer": "Haze, smoke, dust, blowing sand or snow, precipitation and volcanic ash all restrict visibility. Smoke and haze often sit under an inversion, so reported surface visibility may differ greatly from slant visibility on final, especially into the sun. I may see the airport from overhead yet lose it on approach. Volcanic ash can damage engines, windshields and pitot-static systems, so I avoid it entirely and check ash advisories and NOTAMs.",
+    "explanation": "Flight visibility, not only the reported value, determines whether you can continue below minimums. Slant visibility through a shallow haze layer can be much worse than the view straight down, so plan for the missed approach.",
+    "common_mistakes": [
+      "Planning a visual arrival from surface visibility alone",
+      "Assuming ash is only a jet problem"
+    ],
+    "dpe_evaluating": "Awareness of obstructions to vision and their operational impact.",
+    "real_world": "In wildfire season expect IFR conditions far from the fire.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which visibility controls your landing decision on an instrument approach?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 26"
+      },
+      {
+        "ref": "14 CFR 91.175(c)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-021",
+    "acs": [
+      "IR.I.B.K4",
+      "IR.I.B.R2a",
+      "IR.I.B.R2c"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Your panel shows datalink radar. How do you use it, and what can mislead you?",
+    "model_answer": "Datalink weather gives a useful strategic picture of precipitation, METARs, TAFs, advisories and more. The radar mosaic is already old when displayed, and its age stamp can understate how old the underlying scans are, so fast-moving cells may have moved or grown. Coverage gaps can appear as clear areas. I use it to plan large deviations early, not to thread gaps, and cross-check with ATC, onboard sensors and what I see. NEXRAD shows precipitation, not turbulence or clouds.",
+    "explanation": "Delay and compositing make datalink unsuitable for tactical avoidance. A cell can develop, move or close a gap in the interval between the scan and your screen, especially when you are approaching it quickly.",
+    "common_mistakes": [
+      "Flying through a gap shown on the mosaic",
+      "Reading no echoes as no weather or no icing"
+    ],
+    "dpe_evaluating": "Understanding of flight deck weather displays and their limitations.",
+    "real_world": "Decide the deviation while you are still far from the weather.",
+    "requirement_level": "recommended",
+    "caveats": "Display symbology and data age behavior are avionics specific.",
+    "follow_ups": [
+      "How does your display indicate that data is unavailable as opposed to clear?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-9"
+      },
+      {
+        "ref": "AIM 7-1-11"
+      },
+      {
+        "ref": "AIM 7-1-27"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-022",
+    "acs": [
+      "IR.I.B.R2a",
+      "IR.I.B.R2c"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "Compare onboard weather radar, lightning detection and datalink. Which would you trust near convection?",
+    "model_answer": "Airborne radar is near real time and lets me see precipitation ahead, but it depends on tilt and range settings and can be attenuated by heavy rain so that a strong cell hides another. Lightning detection shows electrical activity, with range and bearing limits, and no strikes does not mean no hazard. Datalink covers a wide area but is delayed. I use datalink for strategy and onboard sensors and my eyes for tactics, and if none give a clear picture I stay away.",
+    "explanation": "Each sensor measures something different and fails differently, so agreement between them matters more than any one display. Disagreement is itself information: if one source shows weather that another does not, assume the worse picture until you can resolve it.",
+    "common_mistakes": [
+      "Ignoring radar attenuation",
+      "Operating radar without training or appropriate precautions"
+    ],
+    "dpe_evaluating": "Use and limitations of installed and inflight weather resources.",
+    "real_world": "In a light single without radar, visual separation from buildups or staying on the ground are the dependable options.",
+    "requirement_level": "mixed",
+    "caveats": "Capabilities depend on installed equipment; consult the avionics supplement.",
+    "follow_ups": [
+      "What is a radar shadow?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 15"
+      },
+      {
+        "ref": "AIM 7-1-27"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-023",
+    "acs": [
+      "IR.I.B.R1a",
+      "IR.I.B.R1b"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "En route, your destination has dropped below your personal minimums but remains above the approach minimums. What do you do?",
+    "model_answer": "Legal is not the only test. I decide early using the triggers I set: the latest METAR and trend, the TAF, PIREPs from the approach, my fuel and the alternate's condition. If the weather is below my personal limits I divert while I still have reserves and options, or hold only if there is a clear improvement expected and a firm fuel-based time to leave. Diversion is also prudent for unforecast ice, convection, fuel trends, equipment failures, fatigue or illness.",
+    "explanation": "Pre-set triggers prevent a slow drift into attempting an approach because you are already close. Deciding early also leaves more airports within reach and lets ATC and passengers adjust without urgency.",
+    "common_mistakes": [
+      "Waiting to see it for yourself with minimum fuel",
+      "Redefining personal minimums in flight"
+    ],
+    "dpe_evaluating": "Judgment in go/no-go and continue/divert decisions.",
+    "real_world": "Brief passengers before departure that landing elsewhere is a normal outcome.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What is your bingo fuel for leaving the hold, and how did you compute it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 8"
+      },
+      {
+        "ref": "14 CFR 91.167(a)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-B-024",
+    "acs": [
+      "IR.I.B.R1c",
+      "IR.I.B.K3i"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "A graphical AIRMET forecasts moderate icing along your route in your non-deiced single. Can you go?",
+    "model_answer": "I check the airplane's limitations first: a POH/AFM that prohibits flight into known icing governs. I also weigh where the icing is forecast against my altitude, the cloud layers, temperatures and PIREPs. If I can stay clear of visible moisture or below the freezing level with safe terrain clearance and an escape route, the flight may be possible; if it requires climbing through cloud in the icing layer, I do not go. A forecast is not permission to test it.",
+    "explanation": "Practical avoidance depends on a layer-by-layer picture and a real exit, not on whether someone has already reported ice. Ice can change drag and stall speed quickly, so the plan must work if the forecast is right, not only if it is wrong.",
+    "common_mistakes": [
+      "Assuming no PIREPs means no ice",
+      "Counting on pitot heat as airframe ice protection"
+    ],
+    "dpe_evaluating": "Ability to make go/no-go decisions about known or forecast icing.",
+    "real_world": "Pick an altitude and escape plan before entering cloud, and leave at the first sign of accumulation.",
+    "requirement_level": "mixed",
+    "caveats": "14 CFR 91.527 is in Subpart F, which applies to large and turbine multiengine airplanes and fractional operations, so it usually does not apply to a light single. The legal meaning of known icing should be taught by the instructor; it is not settled by the sources cited here.",
+    "follow_ups": [
+      "Does 14 CFR 91.527 apply to your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.9"
+      },
+      {
+        "ref": "14 CFR 91.103(a)"
+      },
+      {
+        "ref": "AIM 7-1-20"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-001",
+    "acs": [
+      "IR.I.C.K1a",
+      "IR.I.C.K1f"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 1,
+    "question": "How do you find out which navigation facilities are usable along your route and at your airports?",
+    "model_answer": "I review the en route charts for navaids, frequencies and service limits, then the Chart Supplement for airport data, navaid restrictions, unusable radials, services, lighting and remarks, and NOTAMs for current outages. For GPS I check RAIM or WAAS availability as my equipment requires, and keep a ground-based backup in mind. I confirm that what I plan to use is receivable at my altitude within its service volume.",
+    "explanation": "A charted navaid may be restricted or out of service, and the restriction often lives only in the supplement or NOTAMs. Checking all three sources catches outages and local limitations before you are committed to that facility in cloud.",
+    "common_mistakes": [
+      "Relying only on the navigation database",
+      "Ignoring service volume at low altitude"
+    ],
+    "dpe_evaluating": "Use of current publications to plan navigation.",
+    "real_world": "An out-of-service localizer can remove the only approach you planned on.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What is in the Chart Supplement that is not on the chart?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA Chart Supplement"
+      },
+      {
+        "ref": "AIM 1-1-8"
+      },
+      {
+        "ref": "AIM 5-1-3"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-002",
+    "acs": [
+      "IR.I.C.K1b",
+      "IR.I.C.K1e"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "Your route crosses a restricted area and a MOA. What happens on an IFR flight plan?",
+    "model_answer": "Special use airspace is shown on en route charts with its details in the chart panels. In a MOA, ATC may clear me through if it can provide IFR separation from the military activity; otherwise it will reroute or restrict me. A joint-use restricted area that is not active may be used; when active, ATC routes me around it unless I have permission. Prohibited areas must be avoided. I plan for a possible reroute in time and fuel, and check NOTAMs and TFRs.",
+    "explanation": "ATC manages separation, but the pilot still plans for the longer route that activation can force. Planning the alternative route on the ground avoids doing it under pressure, and shows whether your fuel still supports the trip.",
+    "common_mistakes": [
+      "Assuming a MOA is closed to IFR traffic",
+      "Forgetting TFRs, which may not be charted"
+    ],
+    "dpe_evaluating": "Knowledge of special use airspace effects on route planning.",
+    "real_world": "Weekday military activity can add noticeable fuel burn; know the alternative airway.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you find out whether a MOA is active today?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 3-4-3"
+      },
+      {
+        "ref": "AIM 3-4-5"
+      },
+      {
+        "ref": "FAA Aeronautical Chart Users' Guide"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-003",
+    "acs": [
+      "IR.I.C.K1c",
+      "IR.I.C.K1e"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "How do you choose an IFR route, and what are preferred routes?",
+    "model_answer": "Preferred IFR routes, listed in the Chart Supplement, are routes ATC commonly assigns between busy areas, so filing one reduces the chance of a reroute. Otherwise I use airways, T-routes or direct legs appropriate to my equipment, reading en route charts for minimum altitudes, changeover points, mountain obstacles and radar coverage. I check that recently issued ATC routings make sense and have a way to load and fly an amended route quickly.",
+    "explanation": "Filing what ATC is likely to clear reduces heads-down reprogramming during departure. A route that already fits terrain, equipment and traffic flow needs fewer changes, and each change in cloud is a chance for an entry error.",
+    "common_mistakes": [
+      "Filing direct without checking terrain, airspace or equipment",
+      "Expecting clearance exactly as filed"
+    ],
+    "dpe_evaluating": "Route planning with preferred routes and en route charts.",
+    "real_world": "Ask the clearance for the full route if anything sounds different.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What do MEA, MOCA and OROCA mean, and which can ATC assign?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA Chart Supplement"
+      },
+      {
+        "ref": "AIM 5-1-6"
+      },
+      {
+        "ref": "FAA-H-8083-16B ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-004",
+    "acs": [
+      "IR.I.C.K1d",
+      "IR.I.C.K3c"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "When must you file an alternate, and how does that affect fuel?",
+    "model_answer": "I must list an alternate unless the first airport has a published instrument approach and reports or forecasts show, from one hour before to one hour after my ETA, a ceiling of at least 2,000 feet above airport elevation and visibility of at least 3 statute miles. Fuel must cover flight to the first airport of intended landing, then to the alternate if required, and then 45 minutes at normal cruise, considering weather. If no alternate is required, I still need the 45-minute reserve.",
+    "explanation": "The one-two-three memory aid is only a summary; the destination also needs an approach procedure. The destination window covers early arrival and delay, and the fuel rule makes you carry enough to act if the forecast is wrong.",
+    "common_mistakes": [
+      "Using conditions at ETA only instead of the two-hour window",
+      "Computing the 45 minutes after an alternate that was left out"
+    ],
+    "dpe_evaluating": "Knowledge of alternate and IFR fuel requirements.",
+    "real_world": "A legal reserve is small once delays and vectors are added; many pilots carry more.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "The destination has no approach. What changes?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.167"
+      },
+      {
+        "ref": "14 CFR 91.169(a)"
+      },
+      {
+        "ref": "14 CFR 91.169(b)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-005",
+    "acs": [
+      "IR.I.C.K1d",
+      "IR.I.C.R2"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 3,
+    "question": "How do you decide whether an airport is legal as an alternate, especially with only GPS approaches?",
+    "model_answer": "Unless the chart lists different alternate minimums, forecast at my ETA must be at least 600 and 2 for a precision approach or 800 and 2 for a nonprecision approach; with no approach, conditions must allow descent from the MEA and landing under basic VFR. I check the chart for nonstandard or not-authorized notes and NOTAMs. With GPS equipment I plan on a GPS approach at either destination or alternate under the conditions for my receiver type, and at the alternate use LNAV or circling minimums.",
+    "explanation": "Alternate minimums are for planning; if you actually divert, the published approach minimums apply. Higher planning numbers give a buffer for forecast error, while the approach chart governs what you can actually do when you get there.",
+    "common_mistakes": [
+      "Using LPV minimums to qualify a WAAS alternate",
+      "Treating filing minimums as the minimums for flying the approach"
+    ],
+    "dpe_evaluating": "Application of alternate requirements to equipment and airport.",
+    "real_world": "Pick an alternate in a different weather pattern with a familiar approach and services.",
+    "requirement_level": "regulatory",
+    "caveats": "GPS alternate planning rules differ by receiver TSO and WAAS capability and have been revised over time; verify against the current AIM and the AFM supplement.",
+    "follow_ups": [
+      "What equipment capability lets you choose a GPS approach for both destination and alternate?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.169(c)"
+      },
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "AIM 1-1-18"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-006",
+    "acs": [
+      "IR.I.C.K1g"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "Which NOTAMs do you check, and give an example of one that would change your plan.",
+    "model_answer": "I check NOTAMs for departure, route, destination and alternate: NOTAM D items such as runway closures, navaid and lighting outages; FDC NOTAMs, which are regulatory and include changes to instrument procedures and temporary flight restrictions; and GPS or WAAS outage notices. For example, an FDC NOTAM raising a minimum, or making an approach not authorized, can remove my alternate. An unlit obstacle or a closed runway can change a night departure or circling plan.",
+    "explanation": "Charts are fixed for a cycle; NOTAMs carry the changes that happen between cycles. A procedure that looks usable on the chart may be restricted today, and ATC will not necessarily volunteer every item that affects you.",
+    "common_mistakes": [
+      "Skipping FDC NOTAMs",
+      "Reading only destination NOTAMs"
+    ],
+    "dpe_evaluating": "Ability to obtain and apply NOTAM information.",
+    "real_world": "Filter carefully, but read every line that touches a procedure you intend to use.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you learn of a GPS testing event along your route?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-1-3"
+      },
+      {
+        "ref": "AIM 1-1-18"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-007",
+    "acs": [
+      "IR.I.C.K1h"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "What information do you pull from the Terminal Procedures Publication before an IFR flight?",
+    "model_answer": "For departure I review takeoff minimums, obstacle notes and departure procedures, including any climb gradient. For arrival I review STARs, approach charts with minimums for my category and equipment, notes on alternate minimums, airport diagrams and hot spots. The legend and tables give symbols, inoperative component adjustments, RVR conversion and climb-rate conversions. I check that the publication is current and check NOTAMs that amend it.",
+    "explanation": "Much of the critical information is in the front and back pages rather than on the individual chart. Missing a takeoff note or climb gradient can put the airplane below the protected surface even though the departure was flown accurately.",
+    "common_mistakes": [
+      "Briefing the approach but not the obstacle departure procedure",
+      "Overlooking the climb gradient table"
+    ],
+    "dpe_evaluating": "Use of the TPP for departure and arrival planning.",
+    "real_world": "Compare required feet per nautical mile with your airplane's climb at planned weight and groundspeed.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Convert 300 feet per nautical mile into feet per minute at 90 knots groundspeed."
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-2-9"
+      },
+      {
+        "ref": "AIM 5-4-5"
+      },
+      {
+        "ref": "FAA-H-8083-16B ch. 1"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-008",
+    "acs": [
+      "IR.I.C.K2"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 3,
+    "question": "How do you select a cruising altitude for an IFR flight in a single-engine airplane?",
+    "model_answer": "I start above the applicable minimum IFR altitudes; without one published, at least 2,000 feet above the highest obstacle within 4 nautical miles in mountainous areas and 1,000 elsewhere. In controlled airspace I request what I want and fly what ATC assigns; in uncontrolled airspace magnetic course 0 to 179 takes odd thousands and 180 to 359 even thousands. Then I weigh glide distance to suitable areas, winds for time and fuel, icing and cloud layers, terrain, radio and navigation reception, and oxygen needs.",
+    "explanation": "The best altitude balances several risks; the lowest legal one often leaves the fewest options after an engine failure. It should also leave room to shed ice, stay in radio and radar coverage, and reach the minimum altitudes along later segments.",
+    "common_mistakes": [
+      "Applying VFR plus-500 altitudes to IFR",
+      "Choosing altitude for tailwind without considering icing or engine-out options"
+    ],
+    "dpe_evaluating": "Ability to select altitude using terrain, performance, rules and weather.",
+    "real_world": "At night or over rough terrain, extra altitude buys time.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "What must you do when a higher minimum altitude begins along your route?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.177"
+      },
+      {
+        "ref": "14 CFR 91.179"
+      },
+      {
+        "ref": "FAA-H-8083-16B ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-009",
+    "acs": [
+      "IR.I.C.K2"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 1,
+    "question": "When is supplemental oxygen required, and when would you use it earlier?",
+    "model_answer": "In an unpressurized airplane, the required flight crew must use oxygen for any time beyond 30 minutes at cabin pressure altitudes above 12,500 up to and including 14,000 feet, and continuously above 14,000 feet. Above 15,000 feet each occupant must be provided with oxygen. These are legal minimums; hypoxia can affect night vision and judgment at lower altitudes, so I would consider oxygen earlier, particularly at night, when tired or if I smoke, and check the system and supply before departure.",
+    "explanation": "Cabin pressure altitude, not indicated altitude, drives the rule, and symptoms are easy to miss. Judgment and self-awareness degrade first, so waiting to feel impaired is an unreliable trigger for putting on the mask.",
+    "common_mistakes": [
+      "Starting the 30-minute clock at 12,000 feet",
+      "Thinking passengers must use oxygen above 15,000 rather than be provided it"
+    ],
+    "dpe_evaluating": "Knowledge of oxygen requirements in altitude selection.",
+    "real_world": "A pulse oximeter is a useful cross-check but does not replace the rule.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "Why is hypoxia especially dangerous during an instrument approach after a high cruise?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.211(a)"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-010",
+    "acs": [
+      "IR.I.C.K3a",
+      "IR.I.C.K3b"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "Your leg is 210 NM, true airspeed 130 knots, with a 20-knot headwind component. You take off at 09:40 Eastern Standard Time. What is your ETA in UTC, ignoring climb?",
+    "model_answer": "Groundspeed is 110 knots, so 210 NM takes about 1 hour 55 minutes. Eastern Standard Time is UTC minus 5, so takeoff is 1440Z and arrival about 1635Z. In a real plan I would add climb and descent segments using POH time, fuel and distance, convert true course to magnetic heading with wind correction and variation, and use the filed estimated time en route, which also matters for lost communications.",
+    "explanation": "Time estimates feed fuel, weather windows, alternate rules and the lost-communications arrival time. An error of even a few minutes or an hour in conversion can move your arrival outside the forecast period you planned around.",
+    "common_mistakes": [
+      "Adding the headwind to true airspeed",
+      "Converting local to UTC in the wrong direction or forgetting daylight time"
+    ],
+    "dpe_evaluating": "Accurate calculation of time, groundspeed, heading and UTC.",
+    "real_world": "Recompute groundspeed at the first fixes and revise your ETA with ATC if it changes materially.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Your true airspeed differs from filed by 12 knots. Do you report it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "AIM 5-3-3"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-011",
+    "acs": [
+      "IR.I.C.K3c",
+      "IR.I.C.R7"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 3,
+    "question": "Calculate and defend your fuel plan: 2.0 hours to destination, 0.6 to the alternate, 10 gallons per hour in cruise.",
+    "model_answer": "The legal minimum is 2.0 plus 0.6 plus 0.75 hours, or 3.35 hours, which is 33.5 gallons at cruise flow, before adding start, taxi, takeoff and the extra burn in climb from the POH. I also allow for approaches, vectors, holding and winds worse than forecast. I use usable fuel, verify quantity visually or with a reliable method, plan leaning as the POH describes, and set a point at which I will land for fuel rather than press on.",
+    "explanation": "Fuel reserves protect against forecast error and ATC delay; arithmetic with total instead of usable fuel erases that protection. Writing each part separately shows what is legally required, what is aircraft performance and what is your own margin.",
+    "common_mistakes": [
+      "Omitting taxi and climb fuel",
+      "Planning to land with only the legal reserve after all likely delays"
+    ],
+    "dpe_evaluating": "Ability to calculate fuel and manage fuel planning risk.",
+    "real_world": "Write expected fuel remaining at each checkpoint so a discrepancy shows early.",
+    "requirement_level": "mixed",
+    "caveats": "Fuel flows and usable fuel are aircraft specific; the figures in the question are illustrative.",
+    "follow_ups": [
+      "ATC gives a 30-minute EFC. Show me the effect on your plan."
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.167(a)"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-012",
+    "acs": [
+      "IR.I.C.K4"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 1,
+    "question": "What goes into an IFR flight plan, and why do equipment codes matter?",
+    "model_answer": "It includes aircraft identification, type and equipment, flight rules, departure point and time, true airspeed, altitude, route, destination and estimated time en route, alternate when required, fuel endurance, persons on board, color and pilot contact details. Equipment and surveillance codes, and performance-based navigation capability, tell ATC what procedures it can clear me to fly, so I file only what is installed, working and that I am authorized and prepared to use. I file at least 30 minutes ahead.",
+    "explanation": "ATC issues clearances based on filed capability; an overstated code can produce a clearance you cannot fly. It also determines what procedures you can expect, so accurate filing avoids a late refusal and reprogramming during a busy phase.",
+    "common_mistakes": [
+      "Reusing a saved flight plan with stale equipment codes",
+      "Filing duplicate plans for one flight"
+    ],
+    "dpe_evaluating": "Knowledge of flight plan elements and their consequences.",
+    "real_world": "If equipment fails before departure, amend the plan.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "When is the international form required for an IFR flight?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.169(a)"
+      },
+      {
+        "ref": "AIM 5-1-6"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-013",
+    "acs": [
+      "IR.I.C.K5"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "How do you open and close an IFR flight plan at towered and nontowered airports?",
+    "model_answer": "At a towered field I obtain the clearance from clearance delivery or ground, and the plan activates with departure; on landing with an operating tower it closes automatically. At a nontowered field I get the clearance by radio or phone, often with a release and void time, and activation follows departure. After landing there is no automatic closure: I must cancel with ATC or Flight Service, by radio or phone. In VFR conditions outside Class A I may cancel airborne.",
+    "explanation": "An open IFR plan can block other traffic at a nontowered airport and can start search and rescue. Knowing which method applies at each airport means the cancellation is planned before departure and not forgotten after shutdown.",
+    "common_mistakes": [
+      "Assuming the plan closes itself at a nontowered field",
+      "Canceling in the air before being sure you can remain VFR to landing"
+    ],
+    "dpe_evaluating": "Procedures for activating and closing flight plans.",
+    "real_world": "Save the cancellation phone number from the Chart Supplement before departure.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "If you cancel on final and then have to go around into cloud, what happens?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-1-15"
+      },
+      {
+        "ref": "AIM 5-2-3"
+      },
+      {
+        "ref": "14 CFR 91.169(d)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-014",
+    "acs": [
+      "IR.I.C.R1",
+      "IR.I.C.R2"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 3,
+    "question": "Use a risk framework to assess the pilot and airplane for your planned flight.",
+    "model_answer": "Using PAVE, for the pilot I assess currency and proficiency, experience in this kind of weather, rest, health, stress and recent time in this airplane. For the aircraft I assess inspections, inoperative items, IFR equipment and database status, performance at planned weight and density altitude, fuel endurance, ice and weather avoidance capability, and backups for electrical, vacuum or display failures. Each hazard gets a specific mitigation, or the flight changes or stops.",
+    "explanation": "Listing hazards only helps if each one leads to a concrete action or limit. Separating pilot from aircraft also exposes interactions, such as limited recent practice combined with a failed or unfamiliar system.",
+    "common_mistakes": [
+      "Filling in a checklist without deciding anything",
+      "Ignoring combinations, such as tired pilot plus night plus IMC"
+    ],
+    "dpe_evaluating": "Identification and mitigation of pilot and aircraft risks.",
+    "real_world": "Single-engine IMC over terrain or widespread low ceilings deserves an explicit decision about engine failure options.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which single change would reduce today's risk the most?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 4"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-015",
+    "acs": [
+      "IR.I.C.R3",
+      "IR.I.C.R4"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 3,
+    "question": "Weather is marginal and your passenger must be at a meeting. How do you handle environment and pressure together?",
+    "model_answer": "I assess the environment on its own first: ceilings, visibility, convection, ice, terrain, obstacles, airport lighting, runway length, approach types and alternates. Then I name the external pressure out loud and remove it: arrange a backup such as leaving the day before, ground transport or a clear statement that the flight may divert. The go decision uses only the environment and my limits. The meeting never lowers a minimum.",
+    "explanation": "Pressure works by making evidence look better than it is; a prepared alternative takes away its force. Separating the two keeps the weather assessment honest, and a plan arranged in advance makes a delay or diversion much easier to accept.",
+    "common_mistakes": [
+      "Deciding to take a look when there is no real exit",
+      "Keeping the passenger's schedule as a hidden criterion"
+    ],
+    "dpe_evaluating": "Recognition and management of environmental hazards and external pressure.",
+    "real_world": "Tell passengers the plan B before the day of travel.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Halfway there the alternate weather drops too. What now?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 5"
+      },
+      {
+        "ref": "14 CFR 91.103(a)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-016",
+    "acs": [
+      "IR.I.C.R5"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "What can ATC not do for you, even in radar contact?",
+    "model_answer": "ATC separates IFR traffic and issues clearances based on known traffic and conditions. It may not see all weather, its precipitation depiction is limited, traffic information about VFR aircraft depends on workload and equipment, radar and radio coverage have gaps at low altitude, and its assigned altitudes do not relieve me of seeing and avoiding in visual conditions or of verifying terrain clearance and fuel. A clearance does not authorize breaking a rule; if it would, I ask for an amendment.",
+    "explanation": "Services are provided on a workload-permitting basis and the pilot in command remains responsible. Knowing the gaps prompts you to ask specific questions and to build your own terrain, weather and fuel cross-checks.",
+    "common_mistakes": [
+      "Assuming silence about weather means it is clear",
+      "Accepting an altitude without checking it against the chart"
+    ],
+    "dpe_evaluating": "Understanding of the limitations of ATC services.",
+    "real_world": "Ask specifically: request deviation, request lowest usable altitude, report what you see.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "You are vectored toward a buildup. What do you say?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-4-1"
+      },
+      {
+        "ref": "AIM 7-1-12"
+      },
+      {
+        "ref": "14 CFR 91.3(a)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-I-C-017",
+    "acs": [
+      "IR.I.C.R6"
+    ],
+    "category": "cross_country_planning",
+    "difficulty": 2,
+    "question": "What could go wrong if you plan the whole trip in an app and accept its output?",
+    "model_answer": "The app may use old weather or charts if it did not update, assume winds, fuel flow or performance that do not match my airplane, generate a route through terrain, airspace or an unusable navaid, or omit a NOTAM. The device can overheat, lose battery or GPS signal. I verify data currency, check numbers against the POH, sanity-check the route and altitude on the chart, obtain NOTAMs and briefing, and carry a backup with power.",
+    "explanation": "The app computes from its inputs; the responsibility to verify them stays with the pilot. Cross-checking against independent sources catches stale data and wrong assumptions that the display presents with the same confidence as correct data.",
+    "common_mistakes": [
+      "Trusting default aircraft profiles",
+      "Assuming a downloaded chart is current"
+    ],
+    "dpe_evaluating": "Awareness of the limits of electronic planning tools.",
+    "real_world": "Calibrate your app profile against actual fuel burn and recheck after maintenance.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Your tablet dies in IMC. What do you still have?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "FAA-H-8083-16B ch. 2"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-A-001",
+    "acs": [
+      "IR.II.A.K1"
+    ],
+    "category": "ifr_systems",
+    "difficulty": 1,
+    "question": "Which anti-icing and deicing systems does your airplane have, and what is the difference between those terms?",
+    "model_answer": "Anti-icing prevents ice from forming, so it is turned on before entering icing conditions; deicing removes ice that has formed. Typical light-airplane items are pitot heat, carburetor heat or alternate induction air, windshield defrost, and on equipped aircraft propeller heat or fluid, pneumatic boots or fluid-weeping wings. I name what is actually installed, its power source, how I check it, its limitations from the POH/AFM supplement, and what remains unprotected.",
+    "explanation": "Having pitot heat or a defroster does not make the airframe certified for icing. Knowing whether a system prevents or removes ice also determines when to switch it on, which differs between installations.",
+    "common_mistakes": [
+      "Calling defrost a certified windshield deice",
+      "Waiting to switch on anti-ice until ice is visible"
+    ],
+    "dpe_evaluating": "Knowledge of the operational characteristics of installed ice protection.",
+    "real_world": "Test pitot heat on preflight carefully; the probe can burn you.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "",
+    "follow_ups": [
+      "Is your airplane approved for flight into known icing, and where does it say so?"
+    ],
+    "sources": [
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-A-002",
+    "acs": [
+      "IR.II.A.K1"
+    ],
+    "category": "ifr_systems",
+    "difficulty": 2,
+    "question": "Explain ice hazards to the induction system, propeller, fuel and pitot-static system.",
+    "model_answer": "Carburetor ice can form well above freezing in humid air; falling RPM or manifold pressure and roughness are signs, and I apply full carburetor heat. Impact ice can block the intake filter, so I use alternate air. Propeller ice cuts thrust and, if shed unevenly, causes vibration. Water in fuel can freeze and block lines, so I sump thoroughly and follow POH guidance on additives. Iced pitot or static openings give false indications; use pitot heat early and alternate static if installed.",
+    "explanation": "Ice attacks power and information as well as lift, often before wing ice is obvious. A pilot who recognizes the early symptoms can respond while power and reliable instruments are still available to leave the conditions.",
+    "common_mistakes": [
+      "Applying partial carburetor heat and removing it when roughness briefly worsens",
+      "Forgetting alternate static changes instrument readings slightly"
+    ],
+    "dpe_evaluating": "Understanding of intake, propeller, fuel and pitot-static ice protection.",
+    "real_world": "Run the POH check of carburetor heat and alternate air before you need them.",
+    "requirement_level": "mixed",
+    "caveats": "Carburetor versus fuel injection and alternate air operation are aircraft specific.",
+    "follow_ups": [
+      "Why might the engine run rougher right after applying carburetor heat?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-A-003",
+    "acs": [
+      "IR.II.A.K2"
+    ],
+    "category": "ifr_systems",
+    "difficulty": 1,
+    "question": "Describe your flight control system and the failures you would plan for in IMC.",
+    "model_answer": "I describe the primary controls, ailerons, elevator or stabilator and rudder, how they are connected, and the secondary controls, trim and flaps, including their power source. For IMC I plan for trim runaway or failure, flap failure or asymmetry, a jammed control, and autopilot or electric trim malfunctions: maintain attitude with the other controls, disconnect by the fastest means, know which circuit breaker removes power, and tell ATC what I need.",
+    "explanation": "A trim or autopilot failure in cloud is urgent because the pilot may not feel the problem building. Planning the response on the ground means you can remove power and regain control without searching for a switch while the attitude changes.",
+    "common_mistakes": [
+      "Not knowing how to disconnect electric trim",
+      "Changing configuration after a suspected flap problem"
+    ],
+    "dpe_evaluating": "Knowledge of the aircraft's flight control systems.",
+    "real_world": "Before each flight verify disconnect switches and trim operation as the checklist specifies.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "",
+    "follow_ups": [
+      "How would you control pitch if the elevator trim failed nose-up?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-A-004",
+    "acs": [
+      "IR.II.A.R1",
+      "IR.II.A.R2"
+    ],
+    "category": "ifr_systems",
+    "difficulty": 3,
+    "question": "You encounter unexpected ice in a non-certified airplane. What do you do, and why can protection equipment mislead you?",
+    "model_answer": "I turn on pitot heat and any anti-ice, and act immediately to leave: tell ATC, declare an emergency if needed, and change altitude, reverse course or descend to warmer or clear air with terrain clearance. I hand-fly, keep extra airspeed, avoid abrupt maneuvers, and land with minimal flaps as appropriate, watching for tailplane stall signs. Equipment not certified for icing is only an aid to escape; even certified systems can be overwhelmed by large droplets or severe ice.",
+    "explanation": "Ice raises stall speed by an unknown amount and may disable warnings, so margins and early action matter more than equipment. An early exit while the airplane still flies normally is the only margin you can count on.",
+    "common_mistakes": [
+      "Continuing to see whether the ice stops",
+      "Extending full flaps on a contaminated airplane"
+    ],
+    "dpe_evaluating": "Judgment about operating in icing and limitations of protection systems.",
+    "real_world": "Ask for help early; a controller can often offer lower altitude or a nearby field with better temperatures.",
+    "requirement_level": "mixed",
+    "caveats": "Recovery actions for tailplane and wing stall differ and are aircraft specific; follow the POH/AFM.",
+    "follow_ups": [
+      "What would indicate a tailplane stall rather than a wing stall?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 4"
+      },
+      {
+        "ref": "AIM 7-1-20"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-A-005",
+    "acs": [
+      "IR.II.A.R3",
+      "IR.II.A.K2"
+    ],
+    "category": "ifr_systems",
+    "difficulty": 2,
+    "question": "How should you use the autopilot in instrument conditions, and when should you not?",
+    "model_answer": "The autopilot is a strong workload tool when I know its modes, limits and minimum use height. I confirm the engaged and armed modes on the annunciator, not from button presses, keep scanning, and remain ready to disconnect and hand-fly. I avoid relying on it in icing unless the AFM allows, because it can mask changing trim forces and then disconnect suddenly, and I do not use it in conditions or configurations the supplement prohibits.",
+    "explanation": "Automation lowers workload but can also hide a developing problem and cause mode surprise. The pilot remains responsible for the flight path, so the scan must continue whether the hands or the servos are moving the controls.",
+    "common_mistakes": [
+      "Not verifying the mode after selection",
+      "Losing hand-flying proficiency by always engaging it"
+    ],
+    "dpe_evaluating": "Use of automated systems in instrument conditions and the associated risk.",
+    "real_world": "Practice a hand-flown approach regularly and a surprise disconnect with an instructor.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "The autopilot is flying but the altitude is drifting. What do you check?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 13"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-001",
+    "acs": [
+      "IR.II.B.K1a",
+      "IR.II.B.R3"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 2,
+    "question": "The pitot tube and its drain hole ice over in cruise. What do the instruments do, and what about a blocked static port?",
+    "model_answer": "With the ram opening and drain blocked, pressure is trapped in the pitot system, so the airspeed indicator behaves like an altimeter: reading higher in a climb and lower in a descent. If only the ram opening is blocked and the drain is open, airspeed falls toward zero. With static blocked, the altimeter freezes, the vertical speed indicator reads zero and airspeed errs as altitude changes. I use pitot heat, alternate static and known pitch and power settings.",
+    "explanation": "Both systems use trapped pressures differently, so the pattern of errors identifies which port is blocked. Cross-checking against known pitch and power exposes the false reading before you act on it, which is the real skill being tested.",
+    "common_mistakes": [
+      "Chasing a rising airspeed by pitching up toward a stall",
+      "Forgetting the altitude reported to ATC may also be wrong"
+    ],
+    "dpe_evaluating": "Operation of pitot-static instruments and recognition of failures.",
+    "real_world": "Know the pitch and power for climb, cruise and approach in your airplane.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What happens to the altimeter and VSI when you select alternate static?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-002",
+    "acs": [
+      "IR.II.B.K1b",
+      "IR.II.B.R3"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 3,
+    "question": "Explain your gyroscopic instruments' power sources and how you would detect a vacuum or AHRS failure.",
+    "model_answer": "In a conventional panel the attitude and heading indicators are commonly vacuum driven and the turn coordinator electric, giving independent sources; glass panels use an attitude and heading reference system and air data computer with a standby. A failing vacuum pump may let the attitude indicator tip slowly, which looks like a gentle roll. I cross-check against turn indicator, altimeter, VSI, airspeed and compass, check the suction gauge or flags, cover the failed instrument and tell ATC.",
+    "explanation": "Slow failures are dangerous because the pilot follows the bad instrument before recognizing it. Two independent sources that agree are the basis for deciding which instrument has failed, so know what drives each one.",
+    "common_mistakes": [
+      "Trusting the attitude indicator over two agreeing instruments",
+      "Leaving a failed instrument uncovered in view"
+    ],
+    "dpe_evaluating": "Knowledge of instrument systems and failure recognition.",
+    "real_world": "Glance at suction, alternator and annunciators as part of the cruise scan.",
+    "requirement_level": "recommended",
+    "caveats": "Power source arrangement varies by aircraft; confirm in the POH/AFM.",
+    "follow_ups": [
+      "Which instruments remain if the electrical system fails instead?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-003",
+    "acs": [
+      "IR.II.B.K1c"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 2,
+    "question": "You lose the alternator in IMC. What is affected, including your transponder and ADS-B?",
+    "model_answer": "The battery now supplies everything for a limited time that depends on its condition and load. I run the POH checklist, attempt the reset it allows, shed nonessential load, keep what I need to aviate, navigate and communicate, and tell ATC early, requesting the nearest suitable weather. PFD and MFD may fall back to standby power, and transponder and ADS-B Out stop when unpowered, so ATC may lose my altitude and position. I fly to land before the battery is gone.",
+    "explanation": "Battery endurance is often shorter than assumed, especially for an aged battery. Telling ATC early lets them protect you and give vectors before your transponder or radios stop working. It also gives you time to brief the approach.",
+    "common_mistakes": [
+      "Waiting to tell ATC until radios fade",
+      "Keeping all displays and heaters on"
+    ],
+    "dpe_evaluating": "Operation of electrical, electronic display and surveillance systems.",
+    "real_world": "A handheld radio and a backup GPS with their own batteries buy options.",
+    "requirement_level": "mixed",
+    "caveats": "Load shedding items and standby battery endurance are aircraft specific.",
+    "follow_ups": [
+      "Which transponder and ADS-B airspace requirements apply to your route today?"
+    ],
+    "sources": [
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.215"
+      },
+      {
+        "ref": "14 CFR 91.225"
+      },
+      {
+        "ref": "14 CFR 91.187"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-004",
+    "acs": [
+      "IR.II.B.K1d"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 1,
+    "question": "What errors does the magnetic compass have, and how would you use it after losing the heading indicator?",
+    "model_answer": "The compass has variation, deviation, acceleration and deceleration errors on east and west headings, and turning errors on north and south headings, lagging or leading because of magnetic dip in the Northern Hemisphere. It only reads well in level, unaccelerated flight. Without a heading indicator I use timed turns at standard rate from the turn coordinator, roll out, let the compass settle, and correct; I ask ATC for no-gyro vectors if workload is high.",
+    "explanation": "Dip causes the card to tilt in turns and speed changes, so readings during maneuvering mislead. Waiting for straight, level, unaccelerated flight removes most of the error, which is why partial panel turns are timed and then checked.",
+    "common_mistakes": [
+      "Reading the compass during a bank or acceleration",
+      "Forgetting to apply deviation from the card"
+    ],
+    "dpe_evaluating": "Operation of the magnetic compass and partial panel use.",
+    "real_world": "A controller's start turn and stop turn instructions can remove the math in a tense moment.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which way does the compass indicate when you accelerate on an easterly heading?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-005",
+    "acs": [
+      "IR.II.B.K2a"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 2,
+    "question": "Explain VOR, DME, ILS and marker beacons and the checks or traps for each.",
+    "model_answer": "A VOR gives a magnetic radial and needs an operational check within 30 days for IFR use; I also identify every station. DME gives slant-range distance, so directly overhead it reads altitude in miles. An ILS provides localizer lateral guidance and glideslope vertical guidance, with protected areas and possible false glideslopes above the normal path, so I intercept from below. Marker beacons or suitable fixes mark positions along the approach. A flag or missing identifier means do not use it.",
+    "explanation": "Each aid measures something specific; knowing its geometry prevents misreading it. Position, course guidance and distance come from different transmitters, so a failure or limitation in one does not look like a failure in another.",
+    "common_mistakes": [
+      "Skipping Morse identification",
+      "Capturing the glideslope from above"
+    ],
+    "dpe_evaluating": "Operation of ground-based navigation systems.",
+    "real_world": "A test signal or maintenance identifier can look like a normal needle.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "What are the permitted errors for a VOT, ground, airborne and dual VOR check?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.171"
+      },
+      {
+        "ref": "AIM 1-1-4"
+      },
+      {
+        "ref": "AIM 1-1-9"
+      },
+      {
+        "ref": "AIM 1-1-7"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-006",
+    "acs": [
+      "IR.II.B.K2b"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 2,
+    "question": "Explain GPS integrity, RAIM and WAAS, and what a RAIM loss means for you.",
+    "model_answer": "GPS finds position by ranging from satellites. RAIM lets the receiver check integrity using extra satellites, typically five, or four with baro aiding, to detect a fault. WAAS adds correction and integrity monitoring that supports LNAV/VNAV and LPV. For non-WAAS IFR I need a usable alternate means of navigation and predict RAIM where required. If integrity is lost or annunciated, I do not rely on it for that phase: I revert, tell ATC, or use another approach.",
+    "explanation": "A moving map can look normal while integrity cannot be assured. Integrity is the assurance that an error would be detected, and vertical guidance demands more of it than en route navigation.",
+    "common_mistakes": [
+      "Assuming WAAS equipment needs no NOTAM check",
+      "Continuing an approach after an integrity warning"
+    ],
+    "dpe_evaluating": "Operation and limitations of area navigation equipment.",
+    "real_world": "Know the downgrade messages your unit shows and what each means on final.",
+    "requirement_level": "mixed",
+    "caveats": "Annunciations and downgrade behavior are receiver specific.",
+    "follow_ups": [
+      "LPV is annunciated at first but changes to LNAV near the final fix. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "AIM 1-1-18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-007",
+    "acs": [
+      "IR.II.B.R2",
+      "IR.II.B.K2b"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 2,
+    "question": "May you navigate IFR with a handheld GPS or a tablet moving map?",
+    "model_answer": "No, not as the primary means. IFR GPS navigation requires approved installed equipment used within the limits of the AFM supplement, with a current database. A tablet or handheld can support situational awareness and be a backup in an emergency, but it is not approved navigation and lacks the integrity monitoring. Equipment suitable for the route is required, and ATC expects capability consistent with the codes I file.",
+    "explanation": "Accuracy is not the same as approval: integrity, installation and failure annunciation are what certification provides. A portable device can fail or drift without any warning, and nothing in the aircraft's approval accounts for how it is mounted or powered.",
+    "common_mistakes": [
+      "Flying a clearance direct to a fix using only a tablet",
+      "Assuming any panel GPS is approach approved"
+    ],
+    "dpe_evaluating": "Distinguishing approved from non-approved navigation devices.",
+    "real_world": "Check the AFM supplement to see whether your installation is en route only or approach capable.",
+    "requirement_level": "regulatory",
+    "caveats": "In a genuine emergency the pilot may use any available resource under 91.3(b).",
+    "follow_ups": [
+      "You lose your only approved VOR; may you use the tablet to continue?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.205(d)"
+      },
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "14 CFR 91.3(b)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-008",
+    "acs": [
+      "IR.II.B.R1",
+      "IR.II.B.R3"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 3,
+    "question": "Describe a mode awareness failure and how you prevent it.",
+    "model_answer": "A common example: the autopilot is in heading mode while I believe it is following the GPS course, or altitude capture was never armed and the airplane descends through my altitude. I prevent it by saying the mode aloud, reading the annunciator after every change, confirming the CDI source is correct for the approach, and monitoring raw attitude, altitude and course. If the airplane does something unexpected, I disconnect, fly it by hand, then sort out the settings.",
+    "explanation": "Modes can change on their own at capture points, so selection is not the same as engagement. Reading the annunciator and watching the flight path closes the gap between what you asked for and what the system is doing.",
+    "common_mistakes": [
+      "Troubleshooting menus while the airplane deviates",
+      "Leaving the CDI on GPS when flying a localizer"
+    ],
+    "dpe_evaluating": "Monitoring and management of automation and instrument modes.",
+    "real_world": "A verify-mode callout takes seconds and catches most setup errors.",
+    "requirement_level": "recommended",
+    "caveats": "Mode logic is specific to the installed autopilot and avionics.",
+    "follow_ups": [
+      "What annunciation tells you the approach mode is armed rather than active?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-16B ch. 4"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-009",
+    "acs": [
+      "IR.II.B.K3",
+      "IR.II.B.R4"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 2,
+    "question": "How do you set up and manage an electronic flight bag for IFR?",
+    "model_answer": "Before flight I update charts and databases and confirm effective dates, charge the device and bring a power source, mount it where it does not block controls or vision or affect the compass, and load the airport, departure and approach charts. I have a backup such as a second device or current paper. In flight I limit heads-down time, set up before busy phases, and treat its position display as supplemental awareness. Operators may need specific authorization.",
+    "explanation": "The EFB removes paper but adds failure modes: battery, heat, software and distraction. Managing it is therefore part of preflight and cockpit organization, with a defined backup and a point at which you stop troubleshooting.",
+    "common_mistakes": [
+      "Running low on battery with no backup",
+      "Zooming so far in that notes and minimums are off screen"
+    ],
+    "dpe_evaluating": "Use of an EFB and management of its risks.",
+    "real_world": "Cold or direct sun can shut a tablet down at a bad moment.",
+    "requirement_level": "recommended",
+    "caveats": "Part 121, 125, 135 and some Part 91K operations have separate EFB authorization requirements.",
+    "follow_ups": [
+      "Your EFB overheats on an approach. What is your next action?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-16B ch. 2"
+      },
+      {
+        "ref": "14 CFR 91.21"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-B-010",
+    "acs": [
+      "IR.II.B.R5"
+    ],
+    "category": "instruments_navigation",
+    "difficulty": 2,
+    "question": "How do you use a navigation database safely?",
+    "model_answer": "I check the effective and expiry dates; data used for IFR must be current and appropriate for the region. I load procedures by name from the database, not as hand-built points, then compare waypoint names, sequence, courses and altitudes with the current chart, and check NOTAMs for changes after the database was produced. If they disagree or the logic looks wrong, I do not use that procedure until resolved, and I tell ATC.",
+    "explanation": "Database coding can differ from the chart or lag a NOTAM; the chart and NOTAMs are the reference for what was authorized. Checking the loaded sequence against the chart catches selection mistakes as well as coding errors before the airplane follows them.",
+    "common_mistakes": [
+      "Loading the wrong transition or runway",
+      "Editing database approach waypoints"
+    ],
+    "dpe_evaluating": "Use of navigation databases and verification.",
+    "real_world": "Brief the loaded flight plan against the chart before the workload builds.",
+    "requirement_level": "mixed",
+    "caveats": "Some installations have AFM provisions about expired en route data; approach use requires the procedure to be retrievable from the current database.",
+    "follow_ups": [
+      "May you fly a GPS approach that is not in your database if you type in the coordinates?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "FAA-H-8083-16B ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-C-001",
+    "acs": [
+      "IR.II.C.K1"
+    ],
+    "category": "flight_deck_check",
+    "difficulty": 1,
+    "question": "Why do you do an instrument flight deck check, and how would you find a defect during taxi?",
+    "model_answer": "It confirms the instruments I will depend on work before I need them. I check altimeter error against field elevation, airspeed at rest, suction or annunciators, attitude indicator erect within limits, compass fluid and freedom, heading indicator set and checked, and clock and navigation setup. In taxi turns the turn indicator shows the turn direction, the ball moves to the outside, heading indicator and compass follow, and the attitude indicator stays level.",
+    "explanation": "Most gyro and compass faults show up during ground turns, where finding them costs nothing. In cloud you have no outside reference to expose a slow or erratic instrument, so the ground is the place to catch it.",
+    "common_mistakes": [
+      "Skipping the taxi turn check",
+      "Not giving gyros time to stabilize"
+    ],
+    "dpe_evaluating": "Purpose of the check and detection of possible defects.",
+    "real_world": "Note any discrepancy and get it resolved before launching into cloud.",
+    "requirement_level": "recommended",
+    "caveats": "Allowable altimeter error guidance is in FAA handbooks and the AIM altimetry section; instructor should confirm the figure taught (commonly 75 feet).",
+    "follow_ups": [
+      "The altimeter is 100 feet off field elevation with the current setting. Are you going?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 5"
+      },
+      {
+        "ref": "AIM 1-1-4"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-C-002",
+    "acs": [
+      "IR.II.C.K2"
+    ],
+    "category": "flight_deck_check",
+    "difficulty": 1,
+    "question": "What equipment does 14 CFR 91.205 add for IFR flight?",
+    "model_answer": "Beyond the day VFR items, plus night items if at night: two-way radio and navigation equipment suitable for the route, gyroscopic rate-of-turn indicator, slip-skid indicator, sensitive altimeter adjustable for barometric pressure, clock showing hours, minutes and seconds, adequate generator or alternator, gyroscopic pitch and bank indicator, and gyroscopic direction indicator. Many pilots use the memory aid GRABCARD, but I also check the equipment list, AFM limitations and any airworthiness directives.",
+    "explanation": "The rule is the floor; type certification and operating limitations can require more. Suitable for the route also means the navigation equipment can support the airways, departures, approaches and alternate you intend to use.",
+    "common_mistakes": [
+      "Forgetting that day VFR items still apply",
+      "Believing approved substitutes are never permitted for rate-of-turn"
+    ],
+    "dpe_evaluating": "Knowledge of required IFR equipment.",
+    "real_world": "A dead clock or slip indicator grounds an IFR flight just as a radio would.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "Which exception lets some airplanes omit the rate-of-turn indicator?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.205(d)"
+      },
+      {
+        "ref": "14 CFR 91.205(b)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-C-003",
+    "acs": [
+      "IR.II.C.K2"
+    ],
+    "category": "flight_deck_check",
+    "difficulty": 2,
+    "question": "Show me that this airplane is airworthy for IFR. Which inspections do you look for?",
+    "model_answer": "I check the annual within 12 calendar months, a 100-hour if carrying persons for hire or giving instruction for hire in a provided aircraft, airworthiness directives complied with, ELT inspection within 12 months and battery status, transponder within 24 calendar months, and altimeter, static pressure and altitude reporting system within 24 calendar months for IFR in controlled airspace. A VOR check within 30 days if using VOR. ARROW documents and required placards must be aboard.",
+    "explanation": "Each item has its own clock, and opening the static system can require a new test even inside 24 months. Knowing what starts each clock and what resets it lets you confirm the airplane will stay legal for the whole trip.",
+    "common_mistakes": [
+      "Treating the annual as covering pitot-static and transponder",
+      "Mixing days with calendar months"
+    ],
+    "dpe_evaluating": "Aircraft inspection requirements for IFR.",
+    "real_world": "Keep a one-page status sheet and verify it against the logbooks.",
+    "requirement_level": "regulatory",
+    "caveats": "14 CFR 91.411(a)(2) excepts use of system drain and alternate static valves from the retest requirement.",
+    "follow_ups": [
+      "The static drain was opened to remove water. Is a new test required?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.409"
+      },
+      {
+        "ref": "14 CFR 91.411"
+      },
+      {
+        "ref": "14 CFR 91.413"
+      },
+      {
+        "ref": "14 CFR 91.207"
+      },
+      {
+        "ref": "14 CFR 91.171"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-C-004",
+    "acs": [
+      "IR.II.C.K3",
+      "IR.II.C.R1"
+    ],
+    "category": "flight_deck_check",
+    "difficulty": 3,
+    "question": "Your vertical speed indicator is inoperative before an IFR flight. Can you depart?",
+    "model_answer": "If I have an approved MEL, I follow it and its letter of authorization. Without one, under 91.213(d) a non-turbine airplane may depart only if the item is not part of the type certificate day VFR equipment, not required by the equipment list or kinds-of-operation list, not required by 91.205 or another rule for this flight, and not required by an airworthiness directive. It must be removed or deactivated, placarded inoperative and recorded as required, and judged not a hazard.",
+    "explanation": "The VSI is not listed in 91.205, but the aircraft's own documents can still require it; you check all four layers. Legality is only the first gate; you still decide whether the flight is sensible.",
+    "common_mistakes": [
+      "Looking only at 91.205",
+      "Placarding without deactivating or recording"
+    ],
+    "dpe_evaluating": "Procedures and risk judgment with inoperative equipment.",
+    "real_world": "Even if legal, consider how the loss affects your IFR workload and partial-panel margin.",
+    "requirement_level": "regulatory",
+    "caveats": "The VSI example depends on the aircraft's equipment list and limitations.",
+    "follow_ups": [
+      "Who may decide the item does not create a hazard?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.205(d)"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-II-C-005",
+    "acs": [
+      "IR.II.C.R2",
+      "IR.II.C.K3"
+    ],
+    "category": "flight_deck_check",
+    "difficulty": 2,
+    "question": "Your GPS database expired yesterday and your paper approach chart is from the last cycle. What now?",
+    "model_answer": "I get current charts and check what changed. For the database, I follow the AFM supplement: approaches must be retrievable from a current database, and en route or terminal IFR use generally requires current data, with any permitted exception spelled out there. Without current data I plan the flight using ground-based navigation and approaches that my equipment supports, file accordingly, or wait for the update. I never assume nothing changed.",
+    "explanation": "A small change in an altitude, fix or frequency is exactly what outdated publications hide. Outdated data may look entirely normal on the screen, which is why the effective date is checked before anything is trusted.",
+    "common_mistakes": [
+      "Flying an RNAV approach on an expired database",
+      "Assuming a one-day expiry is harmless"
+    ],
+    "dpe_evaluating": "Operating with outdated publications and databases.",
+    "real_world": "Set a calendar reminder for the 28-day database cycle.",
+    "requirement_level": "mixed",
+    "caveats": "Exceptions for verifying waypoints with an expired database depend on the AFM supplement and current FAA guidance.",
+    "follow_ups": [
+      "A database expires mid-trip. How would you plan for it?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-001",
+    "acs": [
+      "IR.III.A.K1"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 1,
+    "question": "What is in an IFR clearance, and what is your responsibility when you receive it?",
+    "model_answer": "A clearance normally includes the clearance limit, departure procedure, route, altitude and expected altitude, departure frequency and squawk, often remembered as CRAFT. I write it down, read back altitudes, headings, runway assignments and the parts that matter, confirm I can comply with any climb gradient or navigation requirement, and ask about anything unclear. I am responsible for accepting or refusing it.",
+    "explanation": "A clearance is an agreement to fly specific conditions; accepting what you cannot fly defeats the separation it provides. Writing it down also gives you a record to fly from if the radio fails later in the flight.",
+    "common_mistakes": [
+      "Reading back without loading or checking the route",
+      "Assuming cleared as filed includes an unchanged altitude"
+    ],
+    "dpe_evaluating": "Elements of clearances and pilot responsibilities.",
+    "real_world": "Ask for readback help early if frequency congestion makes you unsure.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What might be different in an abbreviated 'cleared as filed' clearance?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-4-7"
+      },
+      {
+        "ref": "AIM 5-2-6"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-002",
+    "acs": [
+      "IR.III.A.K1"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 2,
+    "question": "At a nontowered field you hear 'clearance void if not off by 1525, advise no later than 1530.' Explain.",
+    "model_answer": "The clearance authorizes IFR departure only until 1525 Zulu. If I am not airborne by then, I must not take off IFR, and I contact ATC with my intentions no later than the advised time, which cannot be more than 30 minutes after the void time, or search and rescue action may begin. Other IFR traffic for the airport is held meanwhile. I can request a new release. I also distinguish hold for release, release times and EDCT.",
+    "explanation": "ATC protects airspace for your departure; the void time is how that protection ends. Once that window closes, ATC may be releasing other aircraft into the same space, and an unannounced departure removes the separation.",
+    "common_mistakes": [
+      "Departing a few minutes late and picking it up airborne",
+      "Failing to call after deciding not to go"
+    ],
+    "dpe_evaluating": "Knowledge of departure restrictions and clearance void times.",
+    "real_world": "Do not request the release until the engine run-up is done and you are ready.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "If you depart VFR after the void time, what code should you not use?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-2-7"
+      },
+      {
+        "ref": "14 CFR 91.173"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-003",
+    "acs": [
+      "IR.III.A.K1",
+      "IR.III.A.R2"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 2,
+    "question": "How do pilot and controller responsibilities change from departure through arrival, and what if a clearance seems wrong?",
+    "model_answer": "On departure I fly the clearance and any procedure, meet climb gradients and check in as instructed. En route I maintain altitude and course, report required items and monitor frequency. On arrival I brief the STAR or approach, keep the last assigned altitude on vectors until established on a published segment, and then follow published altitudes. If an instruction seems wrong or unsafe, such as below the minimum altitude, I question it immediately and ask for an amendment.",
+    "explanation": "ATC can make errors; the pilot's independent terrain and reality check is a required safeguard. Each phase has a different trap, from climb gradient on departure to premature descent on arrival, so the check has to be continuous.",
+    "common_mistakes": [
+      "Descending to a published altitude before established",
+      "Complying silently with an instruction that conflicts with the chart"
+    ],
+    "dpe_evaluating": "Responsibilities across phases and handling of incorrect clearances.",
+    "real_world": "Say 'confirm' and repeat what you heard; it costs seconds.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "You get an approach clearance while on a vector well above the initial altitude. When may you descend?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.175(i)"
+      },
+      {
+        "ref": "14 CFR 91.123"
+      },
+      {
+        "ref": "AIM 5-4-7"
+      },
+      {
+        "ref": "AIM 4-4-1"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-004",
+    "acs": [
+      "IR.III.A.K2"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 2,
+    "question": "Explain your emergency authority and what follows its use.",
+    "model_answer": "As PIC I am directly responsible and the final authority for the operation. In an emergency requiring immediate action I may deviate from any Part 91 rule to the extent needed, including an ATC clearance. I notify ATC as soon as possible and get an amended clearance. A written report of a rule deviation is due if the Administrator requests it, and if ATC gave me priority it may request a detailed report within 48 hours to the facility manager.",
+    "explanation": "The authority exists so safety is not delayed by procedure; it covers what the emergency requires and no more. Using it early, when options still exist, is normally safer than waiting until the deviation is large and forced.",
+    "common_mistakes": [
+      "Delaying a declaration to avoid paperwork",
+      "Believing every declaration automatically requires a written report"
+    ],
+    "dpe_evaluating": "Knowledge of PIC emergency authority.",
+    "real_world": "Declare early when fuel, ice or failures put the outcome in doubt.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "Is loss of your alternator an emergency? Who decides?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "14 CFR 91.123(c)"
+      },
+      {
+        "ref": "14 CFR 91.123(d)"
+      },
+      {
+        "ref": "AIM 6-1-1"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-005",
+    "acs": [
+      "IR.III.A.K3"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 2,
+    "question": "Radio failure in IMC: what route and altitude do you fly?",
+    "model_answer": "I squawk 7600 and try to re-establish contact. Route, in order: the route last assigned; if vectored, direct to the fix, route or airway in the vector clearance; otherwise the route ATC said to expect; otherwise the filed route. Altitude, for each segment, the highest of the last assigned altitude, the minimum IFR altitude, or the altitude ATC said to expect, applying the expected one at the specified time or fix. If I break into VFR, I continue VFR and land as soon as practicable.",
+    "explanation": "ATC assumes you will follow these priorities and protects the airspace accordingly. The highest-altitude rule keeps you clear of terrain while staying as close as possible to what the controller already expects.",
+    "common_mistakes": [
+      "Flying the highest altitude for the whole trip",
+      "Choosing 'as soon as possible' over good judgment when VFR"
+    ],
+    "dpe_evaluating": "Lost communication procedures for route and altitude.",
+    "real_world": "Check volume, squelch, headset, audio panel and previous frequency before concluding the radio failed.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "When do you leave the clearance limit and start the approach?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.185"
+      },
+      {
+        "ref": "AIM 6-4-1"
+      },
+      {
+        "ref": "AIM 6-4-2"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-006",
+    "acs": [
+      "IR.III.A.K3"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 3,
+    "question": "You lose communication en route with no EFC. Your clearance limit is the destination VOR, not an approach fix. When do you descend, and what reports apply outside radar contact?",
+    "model_answer": "If the limit is not a fix from which an approach begins and I have no EFC, I leave it on arrival, proceed to a fix from which an approach begins and start descent and approach as close as possible to my ETA from the filed or amended ETE. Outside radar contact while communications work, I report compulsory points, the final approach fix inbound, corrected estimates off by more than 2 minutes, altitude changes and other required items.",
+    "explanation": "Timing the approach to the ETA puts you where ATC expects you when it cannot see or hear you. Separation of others is built around that expectation, so arriving early or descending at once could put you into protected traffic.",
+    "common_mistakes": [
+      "Descending immediately on reaching the limit",
+      "Forgetting position reports in non-radar areas"
+    ],
+    "dpe_evaluating": "Lost communications timing and non-radar procedures.",
+    "real_world": "Note your takeoff time and keep the ETE handy; you may need it.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What are the items of a position report?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.185(c)"
+      },
+      {
+        "ref": "14 CFR 91.183"
+      },
+      {
+        "ref": "AIM 5-3-2"
+      },
+      {
+        "ref": "AIM 5-3-3"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-007",
+    "acs": [
+      "IR.III.A.R1"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 1,
+    "question": "ATC reads an amended clearance very fast and you catch only part of it. What do you do?",
+    "model_answer": "I do not guess or act on a partial version. I fly the airplane, then ask immediately for the controller to say again or read the clearance slowly, and read back what I have for confirmation. Until it is clear I continue on my current clearance. If safety demands action, I say unable or use emergency authority. Uncertainty obliges me to request clarification; it is not an option to assume.",
+    "explanation": "A confident readback of the wrong item can be missed by a busy controller. Asking again costs a few seconds, while flying a wrong altitude or fix can cost terrain or traffic separation.",
+    "common_mistakes": [
+      "Saying roger to end the conversation",
+      "Programming the box before confirming the fix spelling"
+    ],
+    "dpe_evaluating": "Handling less than full understanding of a clearance.",
+    "real_world": "Ask for fix spellings; similar sounding waypoints are a trap.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "The frequency is jammed and you must act in 30 seconds. Now what?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.123(a)"
+      },
+      {
+        "ref": "AIM 4-4-7"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-008",
+    "acs": [
+      "IR.III.A.R3"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 2,
+    "question": "ATC asks for a crossing restriction you cannot meet, or a GPS procedure you cannot fly. What do you say?",
+    "model_answer": "I say unable immediately and give the reason or an alternative: what rate I can give, a later crossing, vectors, or a ground-based routing. I do not accept and hope. If my climb or descent is below 500 feet per minute I report it. If equipment capability is wrong on file I correct it. A preplanned review of performance and capability lets me answer quickly.",
+    "explanation": "Early refusal gives the controller time to solve the separation problem another way. An accepted clearance that is then missed leaves no time to fix the conflict and may put the airplane near terrain or traffic.",
+    "common_mistakes": [
+      "Accepting and missing the restriction",
+      "Saying nothing when climb performance decays at altitude"
+    ],
+    "dpe_evaluating": "Recognizing clearances inconsistent with performance or navigation capability.",
+    "real_world": "High density altitude and ice can turn an ordinary clearance into an impossible one.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "When must you report a change in true airspeed?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-4-1"
+      },
+      {
+        "ref": "AIM 5-3-3"
+      },
+      {
+        "ref": "14 CFR 91.3(a)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-A-009",
+    "acs": [
+      "IR.III.A.R4"
+    ],
+    "category": "atc_clearances",
+    "difficulty": 2,
+    "question": "There is an aircraft on frequency with a call sign very like yours. How do you protect yourself?",
+    "model_answer": "I use my full call sign, listen for the whole call sign on each instruction, and if unsure ask ATC to confirm the clearance was for me. I tell the controller there is a similar call sign if it has not been noted. I check that an altitude or heading makes sense for my flight. I may not follow a radar clearance or instruction issued to another aircraft, and I question conflicting or duplicate readbacks.",
+    "explanation": "Expectation bias makes a pilot hear their own number in someone else's clearance. A second aircraft may accept the same instruction, so both readbacks can be transmitted at once and the error goes unnoticed.",
+    "common_mistakes": [
+      "Abbreviating the call sign when another is similar",
+      "Acknowledging while unsure who was called"
+    ],
+    "dpe_evaluating": "Managing clearances intended for other aircraft.",
+    "real_world": "Readbacks that are stepped on are a warning; repeat yours.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "You read back a descent and hear two voices. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.123(e)"
+      },
+      {
+        "ref": "AIM 4-2-4"
+      },
+      {
+        "ref": "AIM 4-4-7"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-B-001",
+    "acs": [
+      "IR.III.B.K1"
+    ],
+    "category": "holding",
+    "difficulty": 1,
+    "question": "What are the maximum holding airspeeds, leg timing and reporting requirements in a hold?",
+    "model_answer": "Maximum indicated airspeeds are 200 knots from the minimum holding altitude through 6,000 feet, 230 knots from 6,001 through 14,000, and 265 knots above 14,000, unless charted otherwise. Inbound legs are one minute at or below 14,000 and one and a half minutes above. I start slowing within 3 minutes of the fix, report time and altitude on reaching the fix, and report leaving. Standard turns are right; nonstandard are left.",
+    "explanation": "Protected airspace is built around speed and timing, so excess speed can put you outside it. Slowing before the fix also reduces fuel flow and gives time to set up the entry and timing without rushing.",
+    "common_mistakes": [
+      "Slowing only after crossing the fix",
+      "Adjusting the inbound instead of the outbound leg to fix timing"
+    ],
+    "dpe_evaluating": "Holding speeds, timing and reporting criteria.",
+    "real_world": "A light airplane holds well below the limits; choose a fuel-efficient speed with safe margin.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "Where do you find a nonstandard speed restriction on a chart?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-3-8"
+      },
+      {
+        "ref": "AIM 5-3-3"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-B-002",
+    "acs": [
+      "IR.III.B.K1",
+      "IR.III.B.R4"
+    ],
+    "category": "holding",
+    "difficulty": 2,
+    "question": "You are approaching a fix and ATC says, 'Hold north on the 360 radial, left turns, expect further clearance at 1845.' Your heading is 090. Which entry, and how do you correct for wind?",
+    "model_answer": "The hold is north of the fix, so the inbound course is 180 and outbound 360, and left turns put the pattern on the east side. Heading 090, I am arriving from the west, which falls in the direct entry sector: I cross the fix, turn left to about 360, fly outbound on the holding side, then turn left to intercept the 180 course inbound. I draw it to confirm. Inbound I find the wind correction that holds the course, then apply about triple that correction outbound.",
+    "explanation": "The entry keeps you within protected airspace; drawing it beats memorizing clock positions in a busy moment. It also forces you to picture the holding side before the turn, which is where errors usually start.",
+    "common_mistakes": [
+      "Applying right-turn sectors to a left-turn hold",
+      "Failing to correct drift on the outbound leg"
+    ],
+    "dpe_evaluating": "Entry selection and wind correction for nonstandard holds.",
+    "real_world": "Draw the fix, inbound course and turn direction on your kneeboard before arrival.",
+    "requirement_level": "recommended",
+    "caveats": "Instructor should verify the worked entry geometry; the triple-drift figure is a training technique rather than an AIM requirement, and the 5 degree tolerance applies at sector boundaries.",
+    "follow_ups": [
+      "How would the entry differ if you arrived heading 040, or heading 310?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-3-8"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 10"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-B-003",
+    "acs": [
+      "IR.III.B.K1"
+    ],
+    "category": "holding",
+    "difficulty": 2,
+    "question": "Compare charted, uncharted and DME or RNAV holds. What if you reach the limit with no instructions?",
+    "model_answer": "Published holds appear on en route, STAR, approach or departure charts and I fly them as depicted unless told otherwise, including 'hold as published.' For an uncharted hold ATC gives direction from the fix, the radial or course, leg length, turn direction if left, and EFC time. DME or RNAV holds use distance legs instead of time. With no instructions, I ask before reaching the fix; if unable, I hold in a standard pattern on the course I arrived on and request clearance.",
+    "explanation": "Knowing the default behavior avoids a surprise maneuver that ATC cannot predict. It also matters for navigation units, which may choose an entry or leg length that differs from what the controller assigned.",
+    "common_mistakes": [
+      "Letting the avionics pick an unintended entry without checking",
+      "Proceeding beyond the clearance limit"
+    ],
+    "dpe_evaluating": "Entry and holding procedures for published and unpublished patterns.",
+    "real_world": "Check the RNAV unit's loaded turn direction and leg length against the clearance.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "What should your flight director bank limit be when using RNAV in a hold?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-3-8"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-B-004",
+    "acs": [
+      "IR.III.B.R1"
+    ],
+    "category": "holding",
+    "difficulty": 3,
+    "question": "ATC gives you an unexpected EFC 40 minutes later than planned. What do you do?",
+    "model_answer": "I note fuel on board and actual burn, calculate the time to fly from the hold to destination, the approach, a missed approach, the alternate if required, and the 45-minute reserve. The difference is my available holding time, converted to a clock time to leave. If the EFC is beyond it, I tell ATC now, request an earlier clearance or divert. I set holding power and lean per the POH to stretch endurance.",
+    "explanation": "The decision must be made while the alternate is still reachable with reserves. Converting fuel into a clock time gives a single number that is easy to monitor and to tell ATC.",
+    "common_mistakes": [
+      "Accepting the EFC without doing the math",
+      "Using total fuel or cruise planning values instead of actual burn"
+    ],
+    "dpe_evaluating": "Recalculating reserves after unanticipated holding.",
+    "real_world": "Write the bingo time beside the EFC.",
+    "requirement_level": "mixed",
+    "caveats": "",
+    "follow_ups": [
+      "Groundspeed to the alternate is lower than planned. How does it change your answer?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.167(a)"
+      },
+      {
+        "ref": "AIM 5-3-8"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-B-005",
+    "acs": [
+      "IR.III.B.R2"
+    ],
+    "category": "holding",
+    "difficulty": 3,
+    "question": "What is minimum fuel, and when do you declare an emergency instead?",
+    "model_answer": "Minimum fuel is an advisory that on reaching destination I cannot accept any undue delay. It does not give me priority. If the remaining usable fuel means I need priority to land safely, I declare an emergency and report fuel remaining in minutes. Scenarios leading there include stronger headwinds, long holds, reroutes, missed approaches, a closed runway, deteriorating weather at both destination and alternate, leaks or incorrect leaning.",
+    "explanation": "The two phrases trigger different ATC actions; using the softer one when priority is needed wastes time you do not have. Stating fuel remaining in minutes gives the controller something usable for sequencing and lets others move out of the way.",
+    "common_mistakes": [
+      "Saying minimum fuel and expecting priority",
+      "Waiting until reserves are gone to speak up"
+    ],
+    "dpe_evaluating": "Recognizing fuel emergencies and declaring them.",
+    "real_world": "An early advisory lets ATC plan; an emergency call gets you to the runway.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Your fuel gauges and calculated fuel disagree. Which do you believe?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-5-15"
+      },
+      {
+        "ref": "AIM 6-1-2"
+      }
+    ]
+  },
+  {
+    "id": "IRA-Q-III-B-006",
+    "acs": [
+      "IR.III.B.R3"
+    ],
+    "category": "holding",
+    "difficulty": 2,
+    "question": "What could put you into an unplanned hold, and how do you prepare for it?",
+    "model_answer": "Causes include destination weather below minimums or waiting for improvement, traffic flow, runway closure or snow removal, an aircraft ahead holding the airport in non-radar IFR, approach equipment failure, convection on the route, emergencies and missed approaches. I prepare by monitoring destination METARs and trends, keeping reserves beyond the minimum, knowing the alternate's current weather, and asking ATC for delay information early.",
+    "explanation": "A hold is often the first sign the plan is changing, and waiting without a limit consumes the alternate. Preparing for it means knowing the fuel you can spend and the weather elsewhere before the instruction arrives.",
+    "common_mistakes": [
+      "Holding indefinitely hoping for improvement",
+      "Not asking for the expected delay"
+    ],
+    "dpe_evaluating": "Scenarios leading to holding, including deteriorating weather.",
+    "real_world": "Decide the leave-by time on entry, not when the fuel gauge forces it.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "The METAR keeps fluctuating around minimums. How long do you stay?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-3-8"
+      },
+      {
+        "ref": "14 CFR 91.167(a)"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 8"
+      }
+    ]
+  }
+]
