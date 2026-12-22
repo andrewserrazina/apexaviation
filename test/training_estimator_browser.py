@@ -351,7 +351,7 @@ class Estimator(unittest.TestCase):
         leads = []
         def intercept(route):
             leads.append(route.request.post_data_json)
-            route.fulfill(json={"ok": True}, headers={"Access-Control-Allow-Origin": "*"})
+            route.fulfill(json={"ok": True, "lead_id": "11111111-1111-4111-8111-111111111111"}, headers={"Access-Control-Allow-Origin": "*"})
         page.route("**/functions/v1/capture-waitlist-lead", intercept)
         for field, value in [("FirstName", "Test"), ("LastName", "Pilot"), ("Email", "test@example.com")]:
             page.locator("#wl" + field).fill(value)
