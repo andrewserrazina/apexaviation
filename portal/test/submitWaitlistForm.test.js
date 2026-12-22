@@ -43,6 +43,8 @@ function extractBlock(src, marker, label = marker) {
 }
 
 const apexTrackLeadSrc = extractBlock(source, 'function apexTrackLead(', 'apexTrackLead')
+const createWaitlistClientEventIdSrc = extractBlock(source, 'function createWaitlistClientEventId(', 'createWaitlistClientEventId')
+const waitlistClientEventIdSrc = extractBlock(source, 'function waitlistClientEventId(', 'waitlistClientEventId')
 const captureWaitlistLeadSrc = extractBlock(source, 'function captureWaitlistLead(', 'captureWaitlistLead')
 const wireWaitlistFormStartedSrc = extractBlock(source, 'function wireWaitlistFormStarted(', 'wireWaitlistFormStarted')
 const submitWaitlistFormSrc = extractBlock(source, 'function submitWaitlistForm(', 'submitWaitlistForm')
@@ -55,6 +57,8 @@ const submitExitPopupFormSrc = extractBlock(source, 'function submitExitPopupFor
 function buildSandbox() {
   const factory = new Function(`
     ${apexTrackLeadSrc}
+    ${createWaitlistClientEventIdSrc}
+    ${waitlistClientEventIdSrc}
     ${captureWaitlistLeadSrc}
     ${wireWaitlistFormStartedSrc}
     ${submitWaitlistFormSrc}
@@ -278,9 +282,91 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
     expect(successEl.classList.contains('visible')).toBe(true)
     expect(form.style.display).toBe('none')
     expect(window.alert).not.toHaveBeenCalled()
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'home', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', {
+      landing_page: 'home', duplicate: false, client_event_id: expect.stringMatching(/^flight-training-lead:[0-9a-f-]+$/),
+    })
     expect(window.apexTrack).toHaveBeenCalledWith('landing_page_lead_submitted', { landing_page: 'home' })
     expect(window.gtag).toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
+  })
+
+  it('generates one non-PII client_event_id and reuses it for duplicate delivery of the same logical conversion', async () => {
+    const { submitWaitlistForm } = buildSandbox()
+    const form = buildForm()
+    const successEl = buildSuccessEl()
+
+    fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: okCrmResponse }))
+    await submitWaitlistForm(form, successEl, 'home')
+    const firstEvent = window.apexTrack.mock.calls.find(([name]) => name === 'flight_training_lead_created')[1]
+
+    window.apexTrack.mockClear()
+    fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: duplicateCrmResponse }))
+    await submitWaitlistForm(form, successEl, 'home')
+    const secondEvent = window.apexTrack.mock.calls.find(([name]) => name === 'flight_training_lead_created')[1]
+
+    expect(firstEvent.client_event_id).toMatch(/^flight-training-lead:[0-9a-f-]+$/)
+    expect(secondEvent.client_event_id).toBe(firstEvent.client_event_id)
+    expect(secondEvent.email).toBeUndefined()
+    expect(secondEvent.full_name).toBeUndefined()
+  })
+
+  it('reuses the same generated ID across an ambiguous network retry before success', async () => {
+    const { submitWaitlistForm } = buildSandbox()
+    const form = buildForm()
+    const successEl = buildSuccessEl()
+    const crmAttempts = []
+    fetchMock.mockImplementation(fetchRouter({
+      formspree: okCrmResponse,
+      crm: () => {
+        crmAttempts.push(form.__waitlistClientEventId)
+        return crmAttempts.length === 1
+          ? Promise.reject(new Error('ambiguous network response'))
+          : okCrmResponse()
+      },
+    }))
+
+    await submitWaitlistForm(form, successEl, 'home')
+
+    expect(crmAttempts).toHaveLength(2)
+    expect(crmAttempts[0]).toBe(crmAttempts[1])
+    expect(window.apexTrack.mock.calls.find(([name]) => name === 'flight_training_lead_created')[1].client_event_id)
+      .toBe(crmAttempts[0])
+  }, 10000)
+
+  it('keeps double-click delivery on one client_event_id and does not turn duplicate analytics delivery into failure', async () => {
+    const { submitWaitlistForm } = buildSandbox()
+    const form = buildForm()
+    const firstSuccess = buildSuccessEl()
+    const secondSuccess = buildSuccessEl()
+    let releaseCrm
+    const crmResponse = new Promise((resolve) => { releaseCrm = () => resolve(okCrmResponse()) })
+    fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: () => crmResponse }))
+
+    const first = submitWaitlistForm(form, firstSuccess, 'home')
+    const second = submitWaitlistForm(form, secondSuccess, 'home')
+    releaseCrm()
+    await expect(Promise.all([first, second])).resolves.toEqual([true, true])
+
+    const events = window.apexTrack.mock.calls.filter(([name]) => name === 'flight_training_lead_created')
+    expect(events).toHaveLength(2)
+    expect(events[0][1].client_event_id).toBe(events[1][1].client_event_id)
+  })
+
+  it('uses distinct IDs for distinct legitimate form conversions', async () => {
+    const { submitWaitlistForm } = buildSandbox()
+    const firstForm = buildForm({ id: 'firstForm' })
+    const secondForm = buildForm({ id: 'secondForm' })
+    const firstSuccess = buildSuccessEl()
+    const secondSuccess = buildSuccessEl()
+    fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: okCrmResponse }))
+
+    await submitWaitlistForm(firstForm, firstSuccess, 'home')
+    await submitWaitlistForm(secondForm, secondSuccess, 'taylor')
+
+    const ids = window.apexTrack.mock.calls
+      .filter(([name]) => name === 'flight_training_lead_created')
+      .map(([, props]) => props.client_event_id)
+    expect(ids).toHaveLength(2)
+    expect(ids[0]).not.toBe(ids[1])
   })
 
   it('on Formspree success + CRM failure (even after retries): does NOT show success, does NOT fire any conversion, shows an honest alert', async () => {
@@ -312,7 +398,7 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
 
     expect(ok).toBe(true)
     expect(successEl.classList.contains('visible')).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'home', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'home', duplicate: false }))
   })
 
   it('when both Formspree and CRM fail: no success, no conversion, honest alert', async () => {
@@ -342,7 +428,7 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
 
     expect(ok).toBe(true)
     expect(successEl.classList.contains('visible')).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'home', duplicate: true })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'home', duplicate: true }))
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'flight_training_interest_submitted', expect.anything())
     expect(window.fbq).not.toHaveBeenCalled()
@@ -361,7 +447,7 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
 
     expect(ok).toBe(true)
     expect(successEl.classList.contains('visible')).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'home', duplicate: null })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'home', duplicate: null }))
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'flight_training_interest_submitted', expect.anything())
     expect(window.fbq).not.toHaveBeenCalled()
@@ -442,7 +528,7 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
     const ok = await submitWaitlistForm(form, successEl, 'taylor')
 
     expect(ok).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'taylor', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'taylor', duplicate: false }))
     expect(window.apexTrack).toHaveBeenCalledWith('landing_page_lead_submitted', { landing_page: 'taylor' })
   })
 
@@ -455,7 +541,7 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
     const ok = await submitWaitlistForm(form, successEl, 'austin')
 
     expect(ok).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'austin', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'austin', duplicate: false }))
   })
 })
 
@@ -492,7 +578,7 @@ describe('submitExitPopupForm() (real shipped source, executed) -- FT01 Conversi
     expect(ok).toBe(true)
     expect(form.style.display).toBe('none')
     expect(successEl.style.display).toBe('block')
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'exit_popup', duplicate: false }))
     expect(window.gtag).toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
 
     await vi.advanceTimersByTimeAsync(2800)
@@ -558,7 +644,7 @@ describe('submitExitPopupForm() (real shipped source, executed) -- FT01 Conversi
     const ok = await submitExitPopupForm(form, successEl, vi.fn())
 
     expect(ok).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: true })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'exit_popup', duplicate: true }))
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
     expect(window.fbq).not.toHaveBeenCalled()
   })
@@ -573,7 +659,7 @@ describe('submitExitPopupForm() (real shipped source, executed) -- FT01 Conversi
 
     expect(ok).toBe(true)
     expect(successEl.style.display).toBe('block')
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: null })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'exit_popup', duplicate: null }))
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
     expect(window.fbq).not.toHaveBeenCalled()
   })

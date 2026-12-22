@@ -149,7 +149,19 @@ function leadAttributionSnapshot() {
   };
 }
 
-function captureWaitlistLead(form, attempt = 1) {
+function createWaitlistClientEventId() {
+  const uuid = window.crypto && typeof window.crypto.randomUUID === 'function'
+    ? window.crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  return `flight-training-lead:${uuid}`;
+}
+
+function waitlistClientEventId(form) {
+  if (!form.__waitlistClientEventId) form.__waitlistClientEventId = createWaitlistClientEventId();
+  return form.__waitlistClientEventId;
+}
+
+function captureWaitlistLead(form, attempt = 1, clientEventId = waitlistClientEventId(form)) {
   const MAX_ATTEMPTS = 3;
   const data = new FormData(form);
   const attribution = typeof leadAttributionSnapshot === 'function'
@@ -209,7 +221,7 @@ function captureWaitlistLead(form, attempt = 1) {
   }).catch((err) => {
     if (attempt < MAX_ATTEMPTS) {
       const delayMs = attempt * 600;
-      return new Promise((resolve) => setTimeout(resolve, delayMs)).then(() => captureWaitlistLead(form, attempt + 1));
+      return new Promise((resolve) => setTimeout(resolve, delayMs)).then(() => captureWaitlistLead(form, attempt + 1, clientEventId));
     }
     console.error('CRM lead capture failed after ' + MAX_ATTEMPTS + ' attempts; Formspree record (if any) was still submitted independently.', err);
     return { ok: false, duplicate: null };
@@ -267,7 +279,7 @@ function submitWaitlistForm(form, successEl, landingPage) {
       const eventProps = {
         landing_page: landingPage,
         duplicate: result.duplicate,
-        ...(result.lead_id ? { client_event_id: `flight-training-lead:${result.lead_id}` } : {}),
+        client_event_id: waitlistClientEventId(form),
       };
       if (window.apexTrack) window.apexTrack('flight_training_lead_created', eventProps);
       if (result.duplicate === false) {
@@ -331,7 +343,7 @@ function submitExitPopupForm(form, successEl, dismissFn) {
       const eventProps = {
         landing_page: 'exit_popup',
         duplicate: result.duplicate,
-        ...(result.lead_id ? { client_event_id: `flight-training-lead:${result.lead_id}` } : {}),
+        client_event_id: waitlistClientEventId(form),
       };
       if (window.apexTrack) window.apexTrack('flight_training_lead_created', eventProps);
       if (result.duplicate === false) {

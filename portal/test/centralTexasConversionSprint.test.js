@@ -75,12 +75,16 @@ describe('Central Texas conversion sprint', () => {
     expect(eventProps).not.toMatch(/email|full_name|firstName|lastName/i)
   })
 
+  it('preserves the v194 analytics unique index definition for the conversion identity', () => {
+    expect(V194).toMatch(/create unique index if not exists analytics_events_flight_training_lead_created_unique\s+on public\.analytics_events \(\(properties->>'client_event_id'\)\)\s+where event_name = 'flight_training_lead_created'\s+and properties->>'client_event_id' like 'flight-training-lead:%';/)
+  })
+
   it('uses lower(trim(email)) consistently without rewriting existing records', () => {
     expect(V194).toContain('on public.leads ((lower(trim(email))))')
     expect(V194).not.toContain('on public.leads ((lower(email)))')
     expect(CAPTURE).toContain('return value.trim().toLowerCase()')
     expect(CAPTURE).toContain('normalizeEmail(lead.email || \'\') === email')
     expect(CAPTURE).toContain('email: email,')
-    expect(V194).toContain('does not\n-- rewrite existing lead rows')
+    expect(V194).toMatch(/does not\s+-- rewrite existing lead rows/)
   })
 })
