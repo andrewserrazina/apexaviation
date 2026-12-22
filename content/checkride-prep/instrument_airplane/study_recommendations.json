@@ -1,0 +1,419 @@
+[
+ {
+  "id": "IRA-T-I",
+  "acs": [
+   "IR.I.A.K1",
+   "IR.I.A.K2",
+   "IR.I.A.K3",
+   "IR.I.A.R1",
+   "IR.I.A.R2",
+   "IR.I.A.R3",
+   "IR.I.A.R4",
+   "IR.I.B.K1",
+   "IR.I.B.K2a",
+   "IR.I.B.K2b",
+   "IR.I.B.K2c",
+   "IR.I.B.K2d",
+   "IR.I.B.K2e",
+   "IR.I.B.K2f",
+   "IR.I.B.K2g",
+   "IR.I.B.K3a",
+   "IR.I.B.K3b",
+   "IR.I.B.K3c",
+   "IR.I.B.K3d",
+   "IR.I.B.K3e",
+   "IR.I.B.K3f",
+   "IR.I.B.K3g",
+   "IR.I.B.K3h",
+   "IR.I.B.K3i",
+   "IR.I.B.K3j",
+   "IR.I.B.K3k",
+   "IR.I.B.K3l",
+   "IR.I.B.K4",
+   "IR.I.B.R1a",
+   "IR.I.B.R1b",
+   "IR.I.B.R1c",
+   "IR.I.B.R2a",
+   "IR.I.B.R2b",
+   "IR.I.B.R2c",
+   "IR.I.C.K1a",
+   "IR.I.C.K1b",
+   "IR.I.C.K1c",
+   "IR.I.C.K1d",
+   "IR.I.C.K1e",
+   "IR.I.C.K1f",
+   "IR.I.C.K1g",
+   "IR.I.C.K1h",
+   "IR.I.C.K2",
+   "IR.I.C.K3a",
+   "IR.I.C.K3b",
+   "IR.I.C.K3c",
+   "IR.I.C.K4",
+   "IR.I.C.K5",
+   "IR.I.C.R1",
+   "IR.I.C.R2",
+   "IR.I.C.R3",
+   "IR.I.C.R4",
+   "IR.I.C.R5",
+   "IR.I.C.R6",
+   "IR.I.C.R7"
+  ],
+  "area": "I",
+  "title": "Preflight preparation",
+  "read": [
+   "FAA-H-8083-28B ch. 27",
+   "FAA-H-8083-15B ch. 10",
+   "14 CFR 61.57",
+   "14 CFR 91.169"
+  ],
+  "practice": [
+   "Plan two cross-countries with different alternate outcomes and brief them aloud",
+   "Take one day's weather and write what each product adds",
+   "Work fuel and ETA updates after a changed wind"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-28B ch. 27"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 10"
+   },
+   {
+    "ref": "14 CFR 61.57"
+   },
+   {
+    "ref": "14 CFR 91.169"
+   }
+  ]
+ },
+ {
+  "id": "IRA-T-II",
+  "acs": [
+   "IR.II.A.K1",
+   "IR.II.A.K2",
+   "IR.II.A.R1",
+   "IR.II.A.R2",
+   "IR.II.A.R3",
+   "IR.II.B.K1a",
+   "IR.II.B.K1b",
+   "IR.II.B.K1c",
+   "IR.II.B.K1d",
+   "IR.II.B.K2a",
+   "IR.II.B.K2b",
+   "IR.II.B.K3",
+   "IR.II.B.R1",
+   "IR.II.B.R2",
+   "IR.II.B.R3",
+   "IR.II.B.R4",
+   "IR.II.B.R5",
+   "IR.II.C.K1",
+   "IR.II.C.K2",
+   "IR.II.C.K3",
+   "IR.II.C.R1",
+   "IR.II.C.R2"
+  ],
+  "area": "II",
+  "title": "Preflight procedures and aircraft systems",
+  "read": [
+   "FAA-H-8083-15B ch. 5",
+   "FAA-H-8083-25C ch. 8",
+   "14 CFR 91.205",
+   "14 CFR 91.213"
+  ],
+  "practice": [
+   "Draw your airplane's power source and instrument map",
+   "Run three inoperative equipment cases",
+   "Do the flight deck check aloud with an instructor"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 5"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 8"
+   },
+   {
+    "ref": "14 CFR 91.205"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   }
+  ]
+ },
+ {
+  "id": "IRA-T-III",
+  "acs": [
+   "IR.III.A.K1",
+   "IR.III.A.K2",
+   "IR.III.A.K3",
+   "IR.III.A.R1",
+   "IR.III.A.R2",
+   "IR.III.A.R3",
+   "IR.III.A.R4",
+   "IR.III.B.K1",
+   "IR.III.B.R1",
+   "IR.III.B.R2",
+   "IR.III.B.R3",
+   "IR.III.B.R4"
+  ],
+  "area": "III",
+  "title": "Air traffic control clearances and holding",
+  "read": [
+   "AIM 4-4-7",
+   "AIM 5-2-7",
+   "AIM 5-3-8",
+   "FAA-H-8083-15B ch. 10"
+  ],
+  "practice": [
+   "Copy clearances from live or recorded audio",
+   "Draw entries from random headings",
+   "Hold in a simulator with a crosswind and a changing EFC"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 4-4-7"
+   },
+   {
+    "ref": "AIM 5-2-7"
+   },
+   {
+    "ref": "AIM 5-3-8"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 10"
+   }
+  ]
+ },
+ {
+  "id": "IRA-T-IV",
+  "acs": [
+   "IR.IV.A.K1",
+   "IR.IV.A.K2",
+   "IR.IV.A.K3",
+   "IR.IV.A.R1",
+   "IR.IV.A.R2",
+   "IR.IV.A.R3",
+   "IR.IV.B.K1",
+   "IR.IV.B.K2",
+   "IR.IV.B.K3",
+   "IR.IV.B.K4",
+   "IR.IV.B.R1",
+   "IR.IV.B.R3",
+   "IR.IV.B.R4",
+   "IR.IV.B.R5",
+   "IR.IV.B.R6",
+   "IR.IV.B.R7",
+   "IR.IV.B.R8",
+   "IR.IV.B.R9"
+  ],
+  "area": "IV",
+  "title": "Flight by reference to instruments",
+  "read": [
+   "FAA-H-8083-15B ch. 3",
+   "FAA-H-8083-15B ch. 6",
+   "FAA-H-8083-15B ch. 7",
+   "AIM 8-1-5"
+  ],
+  "practice": [
+   "Fly timed turns and speed changes under the hood",
+   "Practise unusual attitude recoveries with an instructor",
+   "Narrate your scan during a climbing turn"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 3"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "AIM 8-1-5"
+   }
+  ]
+ },
+ {
+  "id": "IRA-T-V",
+  "acs": [
+   "IR.V.A.K1",
+   "IR.V.A.K2",
+   "IR.V.A.R1",
+   "IR.V.A.R2",
+   "IR.V.A.R3",
+   "IR.V.B.K1",
+   "IR.V.B.K2",
+   "IR.V.B.R1",
+   "IR.V.B.R2",
+   "IR.V.B.R3"
+  ],
+  "area": "V",
+  "title": "Navigation systems",
+  "read": [
+   "FAA-H-8083-15B ch. 9",
+   "AIM 1-1-17",
+   "AIM 5-2-9",
+   "FAA-H-8083-16B ch. 3"
+  ],
+  "practice": [
+   "Fly a DME arc to a final course with a wind",
+   "Compute climb rates from three published gradients",
+   "Simulate GPS loss and revert to VOR"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 9"
+   },
+   {
+    "ref": "AIM 1-1-17"
+   },
+   {
+    "ref": "AIM 5-2-9"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 3"
+   }
+  ]
+ },
+ {
+  "id": "IRA-T-VI",
+  "acs": [
+   "IR.VI.A.K1",
+   "IR.VI.A.K2",
+   "IR.VI.A.K3",
+   "IR.VI.A.K4",
+   "IR.VI.A.R1",
+   "IR.VI.A.R2",
+   "IR.VI.A.R3",
+   "IR.VI.A.R4",
+   "IR.VI.A.R5",
+   "IR.VI.A.R6",
+   "IR.VI.A.R7",
+   "IR.VI.B.K1",
+   "IR.VI.B.K2",
+   "IR.VI.B.K3",
+   "IR.VI.B.K4",
+   "IR.VI.B.R1",
+   "IR.VI.B.R2",
+   "IR.VI.B.R3",
+   "IR.VI.B.R4",
+   "IR.VI.B.R5",
+   "IR.VI.B.R6",
+   "IR.VI.B.R7",
+   "IR.VI.C.K1",
+   "IR.VI.C.R1",
+   "IR.VI.C.R2",
+   "IR.VI.C.R3",
+   "IR.VI.C.R4",
+   "IR.VI.C.R5",
+   "IR.VI.D.K1",
+   "IR.VI.D.R1",
+   "IR.VI.D.R2",
+   "IR.VI.D.R3",
+   "IR.VI.D.R4",
+   "IR.VI.D.R5",
+   "IR.VI.D.R6",
+   "IR.VI.D.R7",
+   "IR.VI.E.K1",
+   "IR.VI.E.K2",
+   "IR.VI.E.K3",
+   "IR.VI.E.R1",
+   "IR.VI.E.R2",
+   "IR.VI.E.R3",
+   "IR.VI.E.R4"
+  ],
+  "area": "VI",
+  "title": "Instrument approach procedures",
+  "read": [
+   "FAA-H-8083-16B ch. 4",
+   "AIM 5-4-20",
+   "AIM 5-4-21",
+   "14 CFR 91.175"
+  ],
+  "practice": [
+   "Chair-fly five different charts including a circle",
+   "Fly one approach without autopilot or vectors from an initial fix",
+   "Practise go-arounds at unexpected points"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   },
+   {
+    "ref": "AIM 5-4-20"
+   },
+   {
+    "ref": "AIM 5-4-21"
+   },
+   {
+    "ref": "14 CFR 91.175"
+   }
+  ]
+ },
+ {
+  "id": "IRA-T-VII",
+  "acs": [
+   "IR.VII.A.K1",
+   "IR.VII.A.R1",
+   "IR.VII.A.R2",
+   "IR.VII.D.K1",
+   "IR.VII.D.K2",
+   "IR.VII.D.R1",
+   "IR.VII.D.R2",
+   "IR.VII.D.R3"
+  ],
+  "area": "VII",
+  "title": "Emergency operations",
+  "read": [
+   "14 CFR 91.185",
+   "AIM 6-4-1",
+   "FAA-H-8083-15B ch. 11"
+  ],
+  "practice": [
+   "Work four lost communication scenarios",
+   "Fly partial panel approaches with an instructor",
+   "Rehearse alternator and display failure checklists"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.185"
+   },
+   {
+    "ref": "AIM 6-4-1"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   }
+  ]
+ },
+ {
+  "id": "IRA-T-VIII",
+  "acs": [
+   "IR.VIII.A.K1",
+   "IR.VIII.A.R1"
+  ],
+  "area": "VIII",
+  "title": "Postflight procedures",
+  "read": [
+   "14 CFR 91.405",
+   "14 CFR 91.213",
+   "14 CFR 91.7"
+  ],
+  "practice": [
+   "Write three sample discrepancy entries and have an instructor critique them",
+   "Do a postflight walkaround aloud"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.405"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   },
+   {
+    "ref": "14 CFR 91.7"
+   }
+  ]
+ }
+]

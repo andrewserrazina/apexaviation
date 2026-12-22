@@ -1,0 +1,2668 @@
+[
+ {
+  "id": "IRA-Q-IV-A-001",
+  "acs": [
+   "IR.IV.A.K1",
+   "IR.IV.A.K2"
+  ],
+  "category": "attitude_instrument_flying",
+  "difficulty": 1,
+  "question": "Talk me through how you hold straight-and-level flight on instruments using control and performance instruments.",
+  "model_answer": "I set an attitude and power that should give the performance I want, trim, then cross-check the performance instruments to see whether it did. The attitude indicator and power indication are the control instruments. Altimeter, airspeed, VSI, heading indicator and turn coordinator tell me the result. When something drifts, I make a small attitude or power change on the control side, let it settle, retrim and check again rather than chasing a needle.",
+  "explanation": "Attitude plus power produces performance. Performance instruments report that result, and several of them lag or only show a trend, so controlling directly from them tends to produce oscillation.",
+  "common_mistakes": [
+   "Chasing the VSI or altimeter",
+   "Skipping trim and holding pressure",
+   "Staring at one instrument"
+  ],
+  "dpe_evaluating": "Whether the applicant understands how pitch, bank and power instruments relate and what each can and cannot tell them.",
+  "real_world": "Disciplined attitude-first control leaves spare attention for clearances, charts and weather.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "How does the primary and supporting method describe the same job?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-A-002",
+  "acs": [
+   "IR.IV.A.K2"
+  ],
+  "category": "attitude_instrument_flying",
+  "difficulty": 2,
+  "question": "Which pitch information is direct, which is indirect, and what limitations matter?",
+  "model_answer": "The attitude indicator is my direct picture of pitch and responds immediately, but it can fail and small changes need careful reading. The altimeter, airspeed indicator and VSI give indirect pitch information: they show what the pitch attitude is doing to altitude and speed. The VSI is useful as a trend instrument, but it lags when I move abruptly. The altimeter is only as good as its setting and static source, and airspeed depends on both pitot and static pressure.",
+  "explanation": "Each indirect instrument depends on a pressure system and on the aircraft actually responding, so none is a substitute for knowing the failure modes behind it.",
+  "common_mistakes": [
+   "Treating the VSI as instantaneous",
+   "Forgetting that three indirect pitch instruments share the static source"
+  ],
+  "dpe_evaluating": "Interpretation and limitations of pitch instruments, not just their names.",
+  "real_world": "If the static system is blocked, several indications can agree with each other and all be wrong.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "If the altimeter and VSI freeze together, what do you suspect?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 5"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-A-003",
+  "acs": [
+   "IR.IV.A.K3",
+   "IR.IV.A.K2"
+  ],
+  "category": "attitude_instrument_flying",
+  "difficulty": 2,
+  "question": "How would you recognize that an attitude indicator is failing rather than the airplane really banking?",
+  "model_answer": "I compare it against independent sources. If the attitude indicator shows a bank, the turn coordinator and heading indicator should agree, and the altimeter, airspeed and VSI should match the pitch it shows. A flag or a red X is the easy case. A slowly dying vacuum gyro can drift with no obvious warning, so a disagreement makes me expand my scan, identify the odd one out, keep the airplane under control with the good instruments, and then cover the bad one.",
+  "explanation": "A gyro losing its power source does not stop instantly. It can lean or wander gradually, and a pilot or autopilot that follows it will bank a level airplane.",
+  "common_mistakes": [
+   "Believing the attitude indicator by default",
+   "Troubleshooting before controlling the airplane",
+   "Ignoring flags or the suction gauge"
+  ],
+  "dpe_evaluating": "Recognition of normal versus abnormal indications through cross-check.",
+  "real_world": "Early detection is the difference between a nuisance and an unusual attitude in cloud.",
+  "requirement_level": "recommended",
+  "caveats": "Power sources and failure annunciations vary by airplane; use the POH/AFM and avionics supplement.",
+  "follow_ups": [
+   "Which instruments in your airplane use a different power source from the attitude indicator?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 5"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-A-004",
+  "acs": [
+   "IR.IV.A.R1"
+  ],
+  "category": "attitude_instrument_flying",
+  "difficulty": 2,
+  "question": "What can degrade your cross-check on an instrument flight, and what do you do about it?",
+  "model_answer": "Fatigue, illness, dehydration, medication, stress, hypoxia and carbon monoxide all slow my scan and judgment. So do workload spikes: a reroute, a chart hunt, a new frequency at the same moment. I deal with the physical side before flight with an honest fitness check. In flight I reduce workload early, ask ATC for a delay vector or hold if I am behind, use the autopilot if it is healthy, and treat fixation or a creeping altitude as a warning sign.",
+  "explanation": "The scan is usually the first thing to deteriorate and the pilot is often the last to notice, so trends in performance are a useful self-check.",
+  "common_mistakes": [
+   "Listing illnesses without saying how they show up in the scan",
+   "Assuming experience cancels fatigue"
+  ],
+  "dpe_evaluating": "Risk identification and a practical mitigation for physiological and workload factors.",
+  "real_world": "A two-hour flight ending in a night approach puts the hardest task where the pilot is most tired.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "What would make you divert for your own condition rather than the weather?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 8-1-1"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 3"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-A-005",
+  "acs": [
+   "IR.IV.A.R2"
+  ],
+  "category": "attitude_instrument_flying",
+  "difficulty": 2,
+  "question": "Describe a vestibular illusion you could get in IMC and how you would beat it.",
+  "model_answer": "A common one is the leans. If the airplane rolls into a bank too slowly for my inner ear to notice and I then correct it quickly, I can feel banked the opposite way and want to roll back. Another is the graveyard spiral: in a prolonged turn the turning sensation fades, the altitude loss feels like a wings-level descent, and pulling tightens the spiral. The answer to both is to believe verified instruments, level the wings before pitching, and avoid abrupt head movements.",
+  "explanation": "The vestibular system senses changes in motion, not steady states, so it can report something confidently false. Sensation is not a usable attitude reference without outside cues.",
+  "common_mistakes": [
+   "Saying experienced pilots can feel the attitude",
+   "Pulling before rolling level in a spiral"
+  ],
+  "dpe_evaluating": "Understanding of how disorientation arises and the discipline to use instruments.",
+  "real_world": "Dropping something on the floor during a turn is a realistic trigger for coriolis illusion.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "What is different about somatogravic illusion on a dark departure?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 8-1-5"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 3"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-A-006",
+  "acs": [
+   "IR.IV.A.R3"
+  ],
+  "category": "attitude_instrument_flying",
+  "difficulty": 2,
+  "question": "You are checked out in a round-gauge airplane and offered a glass-panel rental for an IFR trip tomorrow. What concerns you?",
+  "model_answer": "Legal category and class currency does not mean I can manage that panel. I need to know where attitude, airspeed, altitude and heading are, how to set courses and load approaches, how the autopilot modes annunciate, what reversionary mode and the standby instruments look like, and what the flight manual supplement approves. I would get instruction, use a simulator or ground power, and fly it VFR or with an instructor before taking it into IMC alone.",
+  "explanation": "Tape displays and mode-driven automation change both the scan and the failure picture, and hunting through menus consumes the attention the airplane needs.",
+  "common_mistakes": [
+   "Assuming any IFR GPS works the same way",
+   "Never practising the reversionary configuration"
+  ],
+  "dpe_evaluating": "Risk assessment of unfamiliar equipment and a concrete mitigation.",
+  "real_world": "Most surprises with new avionics arrive during a late change, when there is least time to read a menu.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "What would you have to demonstrate to yourself before accepting instrument conditions in it?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-A-007",
+  "acs": [
+   "IR.IV.A.K1"
+  ],
+  "category": "attitude_instrument_flying",
+  "difficulty": 2,
+  "question": "You are entering a climbing standard-rate turn. What is your scan doing, and what errors are you guarding against?",
+  "model_answer": "I lead with the attitude indicator to set bank and pitch, add climb power and confirm coordination with the ball. Then I cross-check turn coordinator, airspeed, altimeter, VSI and heading, returning to the attitude indicator between them. I guard against fixation on the heading for the rollout, omitting the altimeter or airspeed, and emphasis on a favourite instrument. I lead the rollout and level-off instead of waiting for the target number.",
+  "explanation": "Climbing and turning changes several variables at once. The scan has to shift priority through entry, stabilised climb, rollout and level-off.",
+  "common_mistakes": [
+   "Fixation",
+   "Omission",
+   "Emphasis on one instrument",
+   "No lead on rollout or level-off"
+  ],
+  "dpe_evaluating": "Attitude instrument flying through combined manoeuvres.",
+  "real_world": "A departure with a turn and an altitude restriction is exactly this task under workload.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "How does your scan change if pitch and bank information moves to standby instruments?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-B-001",
+  "acs": [
+   "IR.IV.B.K1",
+   "IR.IV.B.R4"
+  ],
+  "category": "unusual_attitudes",
+  "difficulty": 1,
+  "question": "You look up and see airspeed decreasing and the altimeter climbing quickly. How do you recover?",
+  "model_answer": "That is nose-high. I confirm it on the airspeed, altimeter, VSI and turn coordinator as well as the attitude indicator. Then, nearly together but in priority order: add power as needed, apply forward elevator to reduce the angle of attack, and level the wings with coordinated aileron and rudder, ball centered. I watch the airspeed and altimeter needles slow and reverse to confirm level pitch, then stabilise, retrim and return to my assigned altitude and heading.",
+  "explanation": "The immediate threat nose-high is a stall, so energy and angle of attack come first. Needle reversal gives a pitch reference even if the attitude indicator is suspect.",
+  "common_mistakes": [
+   "Rolling aggressively before unloading",
+   "Forgetting power",
+   "Relying on body sensation"
+  ],
+  "dpe_evaluating": "A correct, prioritised recovery solely by instruments.",
+  "real_world": "Distraction with a chart while trimmed incorrectly can produce this quickly.",
+  "requirement_level": "recommended",
+  "caveats": "Follow any recovery procedure in the POH/AFM.",
+  "follow_ups": [
+   "The stall warning sounds during the recovery. What changes?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-B-002",
+  "acs": [
+   "IR.IV.B.K1",
+   "IR.IV.B.R6",
+   "IR.IV.B.R7"
+  ],
+  "category": "unusual_attitudes",
+  "difficulty": 2,
+  "question": "Airspeed is building, you are losing altitude in a steep bank. Recover, and tell me the control error that would make it worse.",
+  "model_answer": "Reduce power first, then correct the bank with coordinated aileron and rudder toward wings level, then raise the nose smoothly to level flight. The dangerous error is pulling while still banked: it tightens the spiral and loads the structure. If the dive is developed, I relax back pressure before rolling so I am not rolling and pulling at once. I stop the pull as the airspeed and altimeter needles stabilise so I do not overshoot into a nose-high attitude.",
+  "explanation": "In a bank, extra back pressure mostly increases turn rate and load factor. Unloading and levelling lets the elevator actually raise the nose.",
+  "common_mistakes": [
+   "Pulling first",
+   "Abrupt pull after rolling level",
+   "Overcontrolling into the opposite attitude"
+  ],
+  "dpe_evaluating": "Control application and sequencing solely by reference to instruments.",
+  "real_world": "Instinct says pull; the recovery requires deliberately doing something else first.",
+  "requirement_level": "recommended",
+  "caveats": "The Airplane Flying Handbook discussion of spiral dives adds an explicit unload step before rolling.",
+  "follow_ups": [
+   "Why is a rolling pull-out harder on the airframe?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 5"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-B-003",
+  "acs": [
+   "IR.IV.B.K2"
+  ],
+  "category": "unusual_attitudes",
+  "difficulty": 2,
+  "question": "How do unusual attitudes usually start, and what do you do to prevent one?",
+  "model_answer": "They start with something taking my attention or my references: fumbling for charts, programming the GPS, a failing gyro, turbulence, an illusion, icing, or an autopilot mode I did not expect or that disconnects out of trim. Prevention is keeping trim current, organising the cockpit before takeoff, briefing early, keeping the scan alive during tasks, knowing my failure indications, and asking ATC for time when I am saturated.",
+  "explanation": "The causes fall into pilot, physiological, environmental and equipment groups, and several often act together.",
+  "common_mistakes": [
+   "Only naming spatial disorientation",
+   "No mention of equipment or trim causes"
+  ],
+  "dpe_evaluating": "Ability to anticipate causal factors and break the chain before an upset.",
+  "real_world": "A reroute during climb in turbulence is a classic moment to stop flying while you type.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "Which of these is most likely on your own typical flight?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-B-004",
+  "acs": [
+   "IR.IV.B.K3"
+  ],
+  "category": "unusual_attitudes",
+  "difficulty": 3,
+  "question": "A VFR-only flight turns into solid cloud. As the pilot who can fly instruments, how do you get back to visual conditions?",
+  "model_answer": "Control first: trust the instruments, wings level, stable power and attitude. Then decide where the good weather is. Often that is behind me, so a gentle shallow 180-degree turn, but only if terrain and obstacles allow at my altitude; otherwise I climb to a safe altitude first. I tell ATC, declare an emergency if needed, and ask for vectors. If I am current, capable and equipped, an IFR clearance may be the safer option than turning around.",
+  "explanation": "The accident pattern is loss of control or flight into terrain while manoeuvring by sensation. Small, deliberate changes and early help reduce both.",
+  "common_mistakes": [
+   "Diving to get under the cloud",
+   "Steep turn back",
+   "Delaying the call to ATC"
+  ],
+  "dpe_evaluating": "A safe plan to regain VMC, or to stay controlled and get help.",
+  "real_world": "Twilight haze and rising terrain can remove the horizon before the pilot realises it.",
+  "requirement_level": "recommended",
+  "caveats": "The best escape depends on terrain, icing, fuel and equipment; no single turn direction or manoeuvre is universal.",
+  "follow_ups": [
+   "Terrain is above you on both sides of the route. What changes?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 6-3-2"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "14 CFR 91.3(b)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-B-005",
+  "acs": [
+   "IR.IV.B.K4"
+  ],
+  "category": "unusual_attitudes",
+  "difficulty": 2,
+  "question": "Where does automation help, and where can it hurt, when you are disoriented or upset?",
+  "model_answer": "If the airplane is within a normal attitude and I am disoriented, engaging a healthy autopilot to hold wings level and attitude can buy back capacity, and some systems have a dedicated level function. In a real upset I hand-fly unless the flight manual says otherwise, because the autopilot may have limits, may be following a failed sensor, or may have caused the problem through trim. So I disconnect, recover, stabilise, and only then decide whether to re-engage.",
+  "explanation": "Automation follows its sensors and mode. It reduces workload only when both are right and the airplane is inside its operating limits.",
+  "common_mistakes": [
+   "Engaging it in a steep upset without knowing limits",
+   "Not knowing how to disconnect"
+  ],
+  "dpe_evaluating": "Judgment about appropriate use of automation, if equipped.",
+  "real_world": "Knowing every way to disconnect is part of the preflight, not the emergency.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Autopilot engagement limits and level functions are installation specific.",
+  "follow_ups": [
+   "What annunciation tells you the autopilot is actually in the mode you think?"
+  ],
+  "sources": [
+   {
+    "ref": "POH/AFM"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-B-006",
+  "acs": [
+   "IR.IV.B.R1",
+   "IR.IV.B.R9"
+  ],
+  "category": "unusual_attitudes",
+  "difficulty": 2,
+  "question": "Give me a realistic chain that leads to loss of control in IMC, and show me where you break it.",
+  "model_answer": "Example: single pilot, night, tired, a late runway change. I start loading the new approach, miss that I am not on autopilot, a shallow bank develops, I notice the heading, roll abruptly, get the leans, and overcontrol. I break it early: fly first, engage the autopilot or set a stable attitude, request a delay vector, and do one task at a time with a scan between each. If I have lost awareness I say so and ask for help.",
+  "explanation": "Loss of control usually follows task saturation and a scan breakdown, not a single dramatic event. Each link is an opportunity to intervene.",
+  "common_mistakes": [
+   "Accepting every clearance at the controller's pace",
+   "Head down for long periods"
+  ],
+  "dpe_evaluating": "Recognition of LOC-I precursors, task prioritisation and recovery of situational awareness.",
+  "real_world": "Saying unable or request delay vectors is a normal professional tool.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "What is your personal trigger for asking ATC for more time?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 3"
+   },
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-B-007",
+  "acs": [
+   "IR.IV.B.R3",
+   "IR.IV.B.R5"
+  ],
+  "category": "unusual_attitudes",
+  "difficulty": 3,
+  "question": "Before you move the controls in an upset, what are you assessing, and what limits bound the recovery?",
+  "model_answer": "Very quickly: nose high or nose low from the airspeed and altimeter trend, bank direction and amount from the attitude indicator and turn coordinator, coordination, and whether the instruments agree. Then the envelope: airspeed against stall speed and maneuvering speed and never-exceed speed, load factor, configuration and flap or gear speeds. Nose high protects against stall; nose low protects against overspeed and overstress. Terrain and altitude available set how urgent it is.",
+  "explanation": "The correct first input depends on which limit is closest. A wrong diagnosis can turn a recoverable attitude into a stall or structural event.",
+  "common_mistakes": [
+   "Reacting before reading the instruments",
+   "Ignoring configuration limits",
+   "Trusting a single instrument"
+  ],
+  "dpe_evaluating": "Assessment of the attitude and awareness of the operating envelope.",
+  "real_world": "With flaps out, the limit you reach first may not be the one you practised clean.",
+  "requirement_level": "mixed",
+  "caveats": "Limit speeds and load factors come from the POH/AFM.",
+  "follow_ups": [
+   "How does maneuvering speed vary with weight in your airplane?"
+  ],
+  "sources": [
+   {
+    "ref": "POH/AFM"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-IV-B-008",
+  "acs": [
+   "IR.IV.B.R8"
+  ],
+  "category": "unusual_attitudes",
+  "difficulty": 2,
+  "question": "You recover from an unusual attitude in actual conditions. What collision hazards remain?",
+  "model_answer": "I may now be off my altitude and course, which means possible conflict with other traffic or terrain and obstacles. I tell ATC promptly what happened, give my altitude and heading, and ask for vectors or a block if needed; if it was an emergency I say so. I return to the clearance smoothly. If I am in or near visual conditions I look outside, because see-and-avoid applies whenever weather permits.",
+  "explanation": "ATC separation assumes you are where you were cleared. An unreported excursion removes that protection, and a deviation in an emergency must be reported as soon as possible.",
+  "common_mistakes": [
+   "Silently drifting back",
+   "Forgetting minimum altitudes"
+  ],
+  "dpe_evaluating": "Awareness of traffic, terrain and notification duties following an upset.",
+  "real_world": "In busy terminal airspace a few hundred feet matters.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "Which regulation lets you deviate, and what may follow?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.123(c)"
+   },
+   {
+    "ref": "AIM 5-5-8"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-001",
+  "acs": [
+   "IR.V.A.K1"
+  ],
+  "category": "navigation",
+  "difficulty": 1,
+  "question": "Your CDI is centered with a TO flag on 090. Where are you, and what happens if you turn around without changing the course selector?",
+  "model_answer": "Centered with TO on 090 means flying 090 takes me to the station, so I am on the 270 radial, west of it. The CDI shows position relative to the selected course, not my heading. If I turn to 270 and leave 090 selected, I get reverse sensing on a VOR indicator: the needle correction is opposite, so I would have to turn away from the needle. I set the course selector to agree with my intended course to avoid that.",
+  "explanation": "A VOR receiver is heading-independent. Orientation comes from the selected course and the TO/FROM flag.",
+  "common_mistakes": [
+   "Saying you are on the 090 radial",
+   "Thinking the CDI reflects heading"
+  ],
+  "dpe_evaluating": "Orientation and course determination with ground-based navigation.",
+  "real_world": "Setting the course to match the direction of flight prevents a wrong-way correction during an approach.",
+  "requirement_level": "recommended",
+  "caveats": "Localizer back-course sensing differs; see AIM 1-1-9 and the avionics manual.",
+  "follow_ups": [
+   "Does an HSI change the reverse-sensing picture?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 9"
+   },
+   {
+    "ref": "AIM 1-1-3"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-002",
+  "acs": [
+   "IR.V.A.K1"
+  ],
+  "category": "navigation",
+  "difficulty": 1,
+  "question": "What VOR check do you need before using VOR under IFR, and what are the tolerances?",
+  "model_answer": "Unless the equipment is maintained and inspected under an approved procedure, it must have been checked within the preceding 30 days. A VOT, repair-station test signal or surface checkpoint allows plus or minus 4 degrees. An airborne checkpoint, or a prominent point along an airway if nothing else exists, allows 6 degrees. A dual independent VOR cross-check allows 4 degrees between them. The person records date, place, bearing error and signature in the log or other record.",
+  "explanation": "The check confirms the receiver's indicated bearing is trustworthy; the logged entry is what shows it was done.",
+  "common_mistakes": [
+   "Saying monthly instead of within 30 days",
+   "Omitting the log entry",
+   "Mixing up 4 and 6 degrees"
+  ],
+  "dpe_evaluating": "Regulatory equipment tests for ground-based navigation.",
+  "real_world": "Do the dual check on the ramp so an expired check does not surprise you at departure time.",
+  "requirement_level": "regulatory",
+  "caveats": "A VOR check is relevant when VOR is actually used for IFR navigation.",
+  "follow_ups": [
+   "Where do you find the checkpoint radial and distance?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.171"
+   },
+   {
+    "ref": "AIM 1-1-4"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-003",
+  "acs": [
+   "IR.V.A.K1"
+  ],
+  "category": "navigation",
+  "difficulty": 2,
+  "question": "Explain how you would intercept and fly a DME arc with a crosswind.",
+  "model_answer": "I track toward the station checking DME and begin a turn of about 90 degrees with a lead, roughly half a mile at groundspeeds of 150 knots or less, adjusting if I am over or undershooting. Then I fly short straight legs, keeping the station near the wingtip, or using the course selector and distance. Outside the arc I turn toward the station; inside, I let it widen. I adjust for drift that changes around the arc, and lead the turn onto the inbound course at the lead radial.",
+  "explanation": "An arc is a series of small corrections. Wind correction cannot be set once because the wind angle changes continuously.",
+  "common_mistakes": [
+   "Holding one wind correction",
+   "Missing the lead radial",
+   "Turning the wrong way for distance corrections"
+  ],
+  "dpe_evaluating": "Procedures for intercepting and tracking arcs and courses.",
+  "real_world": "Staying slightly inside is easier to manage because the arc curves toward you.",
+  "requirement_level": "recommended",
+  "caveats": "Arc geometry at higher groundspeeds needs a larger lead.",
+  "follow_ups": [
+   "How would a suitable GPS change your workload and what must you still verify?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 9"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-004",
+  "acs": [
+   "IR.V.A.K1"
+  ],
+  "category": "navigation",
+  "difficulty": 2,
+  "question": "You are cleared to intercept a VOR radial outbound from a vector. How do you set up the intercept and know it is working?",
+  "model_answer": "I identify the station, set the course selector to the outbound course, and confirm a FROM flag makes sense. Comparing my heading with the course and needle side, I pick an intercept heading toward the needle, using a larger angle when far off and a smaller one close to the course or station. As the needle starts moving, I lead the turn, then track with small corrections and find a heading that holds it centered.",
+  "explanation": "Needle movement rate is the cue for lead; it speeds up near the station, where angular deviation represents less distance.",
+  "common_mistakes": [
+   "Not identifying the station",
+   "Bracketing with large swings",
+   "Setting the reciprocal course"
+  ],
+  "dpe_evaluating": "Intercept and tracking technique and orientation.",
+  "real_world": "A clean intercept keeps you inside protected airspace and off the controller's radar query list.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "What indications tell you that you are approaching station passage?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 9"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-005",
+  "acs": [
+   "IR.V.A.K2"
+  ],
+  "category": "navigation",
+  "difficulty": 2,
+  "question": "What is RAIM, and what do you do if it is not available?",
+  "model_answer": "Receiver Autonomous Integrity Monitoring lets an IFR GPS check whether the satellite solution can be trusted. It needs at least five satellites, or four with baro-aiding, to detect a fault, and more to exclude one. I check predicted availability before flight. If it is unavailable, I use other approved navigation, change route or destination, or delay. A RAIM annunciation before the final approach waypoint means I do not descend on the approach; after it, I climb and go missed.",
+  "explanation": "Position without integrity can look normal while being wrong, which is why the alert matters even when the map still moves.",
+  "common_mistakes": [
+   "Confusing accuracy with integrity",
+   "Continuing an approach after a RAIM flag"
+  ],
+  "dpe_evaluating": "Satellite navigation integrity and the required response.",
+  "real_world": "A RAIM check is a small preflight step that avoids discovering the problem at the final approach fix.",
+  "requirement_level": "mixed",
+  "caveats": "Annunciations vary by receiver. WAAS equipment monitors integrity differently; see the flight manual supplement.",
+  "follow_ups": [
+   "How does WAAS change your reliance on RAIM prediction?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-17"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-006",
+  "acs": [
+   "IR.V.A.K2"
+  ],
+  "category": "navigation",
+  "difficulty": 2,
+  "question": "What do you check about your GPS database and WAAS status before flying an RNAV approach?",
+  "model_answer": "The database must be current for the time of use and the procedure must be retrievable by name from it; I do not build an approach from hand-entered waypoints. I compare what loads with the chart, including fixes and altitudes. I read GPS and WAAS NOTAMs, because WAAS unavailability can remove LPV or LNAV/VNAV minima, so I plan an LNAV fallback. I also follow the flight manual supplement for what my installation is approved to do.",
+  "explanation": "The receiver flies what is in its database. Chart and database disagreement, or a degraded signal, has to be caught by the pilot.",
+  "common_mistakes": [
+   "Hand-building an approach",
+   "Ignoring WAAS NOTAMs",
+   "Assuming every GPS supports LPV"
+  ],
+  "dpe_evaluating": "Appropriate use of databases, WAAS and approved equipment.",
+  "real_world": "A backup plan for LNAV minima should be briefed, not invented at the decision altitude.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "The database cycle changes mid-trip. What do you verify?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-17"
+   },
+   {
+    "ref": "AIM 1-1-18"
+   },
+   {
+    "ref": "AIM 1-2-3"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-007",
+  "acs": [
+   "IR.V.A.K2"
+  ],
+  "category": "navigation",
+  "difficulty": 3,
+  "question": "Your position suddenly jumps on the moving map and the clock is wrong. What is happening and what do you do?",
+  "model_answer": "Those are possible signs of GPS jamming or spoofing. I stop trusting GPS-derived information, including the moving map and anything fed by it, cross-check position with VOR or DME or ATC radar, revert to conventional navigation, and tell ATC what I can no longer do. I consider which other systems use GPS, such as ADS-B and terrain alerting, plan a non-GPS approach and watch fuel. Afterwards I write it up and report it.",
+  "explanation": "GPS signals are weak and can be interfered with; the displays that depend on them can fail quietly or mislead convincingly.",
+  "common_mistakes": [
+   "Trusting the map because it looks normal",
+   "Not telling ATC",
+   "Having no conventional backup"
+  ],
+  "dpe_evaluating": "Recognition of interference and safe reversion.",
+  "real_world": "Carrying a plan that does not need GPS is what makes this manageable.",
+  "requirement_level": "recommended",
+  "caveats": "Within NOTAMed test areas, AIM guidance is to report to ATC only if assistance is needed.",
+  "follow_ups": [
+   "Would you report it if you were inside a NOTAMed test area?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-2-4"
+   },
+   {
+    "ref": "14 CFR 91.187"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-008",
+  "acs": [
+   "IR.V.A.R1"
+  ],
+  "category": "navigation",
+  "difficulty": 2,
+  "question": "ATC gives you a direct-to and a new altitude while the autopilot is flying. What can go wrong and how do you manage it?",
+  "model_answer": "I fly the clearance through a verify loop: enter it, check the waypoint and sequence before activating, confirm the navigation source, then confirm on the annunciator which lateral and vertical modes are armed and active. Typical traps are GPS selected on the display while the autopilot follows heading, or an altitude not captured because it was not selected. If I am unsure what it will do, I use heading and vertical modes I understand, or hand-fly.",
+  "explanation": "Automation does exactly what is selected, not what was intended. Annunciators, not button presses, tell you the truth.",
+  "common_mistakes": [
+   "Not reading mode annunciations",
+   "Activating a direct-to that drops needed fixes"
+  ],
+  "dpe_evaluating": "Monitoring and management of automated navigation and autoflight.",
+  "real_world": "Single-pilot IFR depends on using automation as a monitored crew member.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Mode names and behaviour are installation specific.",
+  "follow_ups": [
+   "How do you confirm which source drives your CDI?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 6"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-009",
+  "acs": [
+   "IR.V.A.R2"
+  ],
+  "category": "navigation",
+  "difficulty": 3,
+  "question": "You have lost track of where you are relative to your clearance while reprogramming. What now?",
+  "model_answer": "I stop programming and fly: hold a safe heading and an altitude at or above the minimum for where I am. Then I rebuild the picture with the simplest tools: distance and bearing from a known fix, the map cross-checked with a VOR radial, or a direct question to ATC. I tell ATC I need a vector while I sort it out. Once oriented, I brief the next segment and resume. Guessing and turning is the worst choice near terrain.",
+  "explanation": "Situational awareness is rebuilt from position, altitude and next constraint. Terrain clearance has to be secured first.",
+  "common_mistakes": [
+   "Continuing to push buttons",
+   "Hiding the confusion from ATC"
+  ],
+  "dpe_evaluating": "Task prioritisation and recovery from disorientation.",
+  "real_world": "Asking for a heading early is routine; a controller cannot help with a problem they do not know about.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "How would you determine the minimum safe altitude right now?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   },
+   {
+    "ref": "AIM 5-5-6"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-A-010",
+  "acs": [
+   "IR.V.A.R3"
+  ],
+  "category": "navigation",
+  "difficulty": 2,
+  "question": "What limitations of VOR, DME and GPS could mislead you on an IFR flight?",
+  "model_answer": "VOR is line of sight and limited to its service volume, and overhead there is an area of ambiguity where the needle and flag fluctuate. DME reads slant range, so near and high over the station it differs noticeably from ground distance. GPS depends on satellite geometry, integrity, a current database, approved installation, and can be jammed. I check NOTAMs, identify ground stations, and cross-check one system against another.",
+  "explanation": "Each system fails differently, so independent sources catch errors that one source cannot reveal about itself.",
+  "common_mistakes": [
+   "Saying GPS has no meaningful limitations",
+   "Treating DME as ground distance overhead"
+  ],
+  "dpe_evaluating": "Awareness of limitations of the navigation system in use.",
+  "real_world": "A MEA or service volume gap can leave a perfectly good receiver with no usable signal.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "What does an identifier that is missing tell you?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-3"
+   },
+   {
+    "ref": "AIM 1-1-7"
+   },
+   {
+    "ref": "AIM 1-1-8"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 9"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-B-001",
+  "acs": [
+   "IR.V.B.K1"
+  ],
+  "category": "departure_enroute_arrival",
+  "difficulty": 2,
+  "question": "A departure procedure requires a climb gradient. How do you decide whether you can make it, and what applies if none is published?",
+  "model_answer": "Departure design generally assumes crossing the departure end at least 35 feet up, climbing to 400 feet above it before turning, and at least 200 feet per nautical mile. If a higher gradient is published, I convert it to feet per minute with my climb groundspeed: feet per mile times groundspeed divided by 60. I compare that with POH climb performance at today's weight and density altitude, with margin. If I cannot, I use another runway, procedure or time.",
+  "explanation": "Gradient is per distance, so a tailwind raises the required rate. The procedure assumes all engines operating and normal performance.",
+  "common_mistakes": [
+   "Comparing feet per mile directly to the VSI",
+   "Ignoring wind and density altitude",
+   "Assuming a SID fits any airplane's performance"
+  ],
+  "dpe_evaluating": "Departure procedures and associated climb gradients.",
+  "real_world": "A hot day at a high field can turn a routine SID into one you must refuse.",
+  "requirement_level": "mixed",
+  "caveats": "Part 91 ODP use is strongly advisable for safety though the takeoff-minimum rules in 91.175(f) address other operations.",
+  "follow_ups": [
+   "Compute the rate for 300 feet per mile at 90 knots groundspeed."
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-2-9"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 1"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-B-002",
+  "acs": [
+   "IR.V.B.K1"
+  ],
+  "category": "departure_enroute_arrival",
+  "difficulty": 2,
+  "question": "What is the difference between an ODP and a SID, and do you have to fly them?",
+  "model_answer": "An obstacle departure procedure exists for terrain and obstacle clearance and can be textual or graphic; a standard instrument departure is designed for traffic flow and reduced clearance complexity and is assigned by ATC. I fly a SID when it is in my clearance, and can refuse by saying no SID. An ODP may be flown without being assigned unless ATC gives another departure or route, and at night or in poor weather I plan to fly it.",
+  "explanation": "ATC separation and terrain clearance are different jobs. A vector or SID may replace an ODP, so I confirm what I am cleared to do.",
+  "common_mistakes": [
+   "Assuming ATC always protects terrain on departure",
+   "Flying an ODP over a conflicting ATC instruction"
+  ],
+  "dpe_evaluating": "Departure procedure knowledge and compliance.",
+  "real_world": "At a nontowered mountain field, the ODP may be the only terrain protection you have.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "How do you find out whether a runway has one?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-2-9"
+   },
+   {
+    "ref": "AIM 5-5-14"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-B-003",
+  "acs": [
+   "IR.V.B.K1"
+  ],
+  "category": "departure_enroute_arrival",
+  "difficulty": 2,
+  "question": "Compare 'cleared the arrival' with 'descend via the arrival.'",
+  "model_answer": "A clearance for the arrival gives me the lateral path and I still comply with published speed restrictions, but it does not authorise descent. I stay at my assigned altitude until given one. Descend via clears me to descend at my discretion to meet the published altitude and speed restrictions once established. In both cases I need the chart or a textual description and must be able to meet the constraints; if not, I tell ATC or file no STARs.",
+  "explanation": "Altitude authority comes from the phraseology. Reading published altitudes on the chart is not itself a descent clearance.",
+  "common_mistakes": [
+   "Descending on a plain arrival clearance",
+   "Missing speed restrictions"
+  ],
+  "dpe_evaluating": "STAR procedures and associated constraints.",
+  "real_world": "Plan the top of descent early so the constraint does not force an unstable arrival.",
+  "requirement_level": "recommended",
+  "caveats": "Amended clearances can cancel or restate restrictions; ask if unsure.",
+  "follow_ups": [
+   "ATC issues an altitude during a descend via. What happens to the published restrictions?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-1"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-B-004",
+  "acs": [
+   "IR.V.B.K2",
+   "IR.V.B.R1"
+  ],
+  "category": "departure_enroute_arrival",
+  "difficulty": 1,
+  "question": "What are your communication and reporting responsibilities en route under IFR?",
+  "model_answer": "I keep a continuous watch on the assigned frequency and read back altitudes, vectors and runway assignments with my callsign. I report unforecast or hazardous weather and safety information, vacating an altitude, inability to climb or descend at 500 feet per minute, a 10 knot or 5 percent airspeed change, missed approaches, holding fix arrival and departure, and equipment malfunctions. Without radar contact I also report designated points, the final approach fix inbound and ETA errors over 2 minutes.",
+  "explanation": "Some reports are regulatory, others AIM procedure. They let ATC keep accurate separation, especially outside radar coverage.",
+  "common_mistakes": [
+   "Not knowing that radar loss restores position reports",
+   "Acknowledging without reading back the numbers"
+  ],
+  "dpe_evaluating": "Pilot/controller responsibilities and compliance.",
+  "real_world": "The words radar contact lost should change what you say and when.",
+  "requirement_level": "recommended",
+  "caveats": "91.183 requires the reporting points, unforecast weather and safety items; 91.187 requires malfunction reports.",
+  "follow_ups": [
+   "Which of these are required by regulation?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-3-3"
+   },
+   {
+    "ref": "14 CFR 91.183"
+   },
+   {
+    "ref": "AIM 4-4-7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-B-005",
+  "acs": [
+   "IR.V.B.K2"
+  ],
+  "category": "departure_enroute_arrival",
+  "difficulty": 2,
+  "question": "What can ATC do for you on an instrument flight, and what stays your job?",
+  "model_answer": "ATC separates IFR traffic, issues clearances, vectors, approach information and, workload permitting, traffic advisories and safety alerts, and can help with weather and emergencies. I remain responsible for the safe operation: accepting or refusing clearances, terrain awareness, knowing my position, and seeing and avoiding traffic in visual conditions. At a nontowered airport I also handle advisory-frequency calls and cancel IFR or close the flight plan.",
+  "explanation": "Services are bounded by radar coverage, workload and what the controller knows. A clearance does not mean it suits my airplane.",
+  "common_mistakes": [
+   "Assuming vectors remove terrain responsibility entirely",
+   "Forgetting to cancel at a nontowered field"
+  ],
+  "dpe_evaluating": "ATC services and responsibilities across departure, en route and arrival.",
+  "real_world": "Cancelling IFR promptly releases the airspace for the next airplane waiting on the ground.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "How can you cancel if you lose radio range after landing?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-5-1"
+   },
+   {
+    "ref": "AIM 5-5-2"
+   },
+   {
+    "ref": "14 CFR 91.3(a)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-B-006",
+  "acs": [
+   "IR.V.B.R2"
+  ],
+  "category": "departure_enroute_arrival",
+  "difficulty": 2,
+  "question": "What are the limits of your traffic display?",
+  "model_answer": "Traffic services and displays are aids to visual acquisition. They may not show aircraft without a working transponder or out of coverage, position can lag, and a traffic information display gives no authorised avoidance maneuver. A TCAS I alert is also proximity only. I use it to know where to look, do not deviate from a clearance just because of a symbol, tell ATC, and never answer 'traffic in sight' unless I see it out the window.",
+  "explanation": "Coverage and equipment dependence mean absence of a target is not absence of traffic.",
+  "common_mistakes": [
+   "Calling traffic in sight from the screen",
+   "Maneuvering on a proximity alert without telling ATC"
+  ],
+  "dpe_evaluating": "Limitations of traffic avoidance equipment.",
+  "real_world": "Head-down fixation on a traffic screen can cost more than it gives.",
+  "requirement_level": "recommended",
+  "caveats": "Display capabilities vary by equipment.",
+  "follow_ups": [
+   "What differs if the airplane had a resolution-advisory capability?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 4-4-16"
+   },
+   {
+    "ref": "AIM 4-4-17"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-B-007",
+  "acs": [
+   "IR.V.B.R3",
+   "IR.V.B.R1"
+  ],
+  "category": "departure_enroute_arrival",
+  "difficulty": 2,
+  "question": "You are on an IFR clearance, just broke out of cloud, and ATC is silent. Who is separating you from a VFR airplane?",
+  "model_answer": "I am, in the sense that see-and-avoid applies whenever weather permits, whatever my flight plan says. ATC may not be talking to or even seeing that VFR airplane. I scan outside with short systematic eye movements, limit head-down time, and if I must maneuver to avoid a collision I do it and tell ATC as soon as possible. On approach I watch for pattern traffic at nontowered fields and make position calls.",
+  "explanation": "IFR separation covers participating traffic. In visual conditions unannounced VFR traffic can legitimately be there.",
+  "common_mistakes": [
+   "Believing IFR means ATC sees everyone",
+   "Staying on instruments after breaking out"
+  ],
+  "dpe_evaluating": "Responsibility to use see-and-avoid when possible.",
+  "real_world": "The transition out of cloud is a classic place for a surprise in the pattern.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "What is empty-field myopia?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-5-8"
+   },
+   {
+    "ref": "AIM 8-1-6"
+   },
+   {
+    "ref": "14 CFR 91.123(c)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-V-B-008",
+  "acs": [
+   "IR.V.B.K2",
+   "IR.V.B.R1"
+  ],
+  "category": "departure_enroute_arrival",
+  "difficulty": 2,
+  "question": "You receive a clearance at a nontowered airport with a void time. Explain it and your options if you are not off in time.",
+  "model_answer": "It means my authority to depart IFR ends at that time. If I will not be airborne by then, I must not depart on that clearance, and I advise ATC of my intentions as soon as possible, within the time they give, which cannot exceed 30 minutes; otherwise search and rescue can be started. The flight plan is not cancelled; I need a new release. If I choose VFR instead, I do not use the assigned IFR code and tell ATC.",
+  "explanation": "Other IFR traffic is held for you, so the time limit protects both separation and your own accountability.",
+  "common_mistakes": [
+   "Departing late and calling airborne",
+   "Not calling ATC back"
+  ],
+  "dpe_evaluating": "Departure clearance elements and compliance.",
+  "real_world": "Arrange how to reach ATC by phone before you taxi.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "What is the difference between hold for release and a release time?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-2-7"
+   },
+   {
+    "ref": "14 CFR 91.123(a)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-001",
+  "acs": [
+   "IR.VI.A.K1"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "What is the difference between LP and LNAV minima on an RNAV approach?",
+  "model_answer": "Both are lateral-only, flown to an MDA. LP uses WAAS with angular lateral guidance similar to a localizer and may give lower minima where obstacles prevent LPV. LNAV is lateral GPS guidance with linear scaling. LP requires a receiver and flight manual that specifically support it. Any advisory glidepath does not turn either one into vertical guidance: I level at or before MDA. If LP is not annunciated I use LNAV minima if published, decided before the approach.",
+  "explanation": "Angular guidance tightens as you near the runway, which lets designers narrow the obstacle area, but only for equipment that can provide it.",
+  "common_mistakes": [
+   "Calling LP a vertically guided approach",
+   "Assuming every WAAS receiver can fly LP"
+  ],
+  "dpe_evaluating": "Procedures, limitations and differences between LP and LNAV.",
+  "real_world": "Check the annunciation before the final approach fix so you know which number to use.",
+  "requirement_level": "recommended",
+  "caveats": "Receivers certified before the relevant WAAS standard may lack LP capability.",
+  "follow_ups": [
+   "The receiver annunciates LNAV only on a chart with LP and LNAV. What do you brief?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-18"
+   },
+   {
+    "ref": "AIM 5-4-5"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-002",
+  "acs": [
+   "IR.VI.A.K1"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "How do you manage descent to an MDA and from the MDA to the runway?",
+  "model_answer": "I plan a stabilised, constant-rate descent from the final approach fix, respecting every stepdown altitude, and level or go missed no lower than the MDA until the requirements to go below it are met. A visual descent point, if published, is where a normal descent from MDA can begin; I do not leave MDA before it even if I see the runway. Vertical descent angle information is advisory and provides no assured obstacle clearance below MDA.",
+  "explanation": "Arriving at MDA early and level near the missed approach point often leaves only a steep dive to the runway, which fails the normal-descent requirement.",
+  "common_mistakes": [
+   "Ducking below MDA at first ground contact",
+   "Treating VDA as a glidepath with protection to touchdown",
+   "Ignoring stepdowns"
+  ],
+  "dpe_evaluating": "Non-precision approach procedure and limitations.",
+  "real_world": "If you reach the VDP without the required references, expect to go missed.",
+  "requirement_level": "mixed",
+  "caveats": "Constant descent technique is recommended; MDA and visual requirements are regulatory.",
+  "follow_ups": [
+   "No VDP is published. How do you estimate one?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-5"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   },
+   {
+    "ref": "14 CFR 91.175(c)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-003",
+  "acs": [
+   "IR.VI.A.K2"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "What annunciations do you expect as a GPS approach progresses, and what does a missing one mean?",
+  "model_answer": "Around 30 miles from the airport the receiver should be in terminal sensitivity with the approach armed. About 2 miles before the final approach waypoint it goes active and sensitivity tightens, and WAAS units announce the level of service such as LPV, LNAV/VNAV, LP or LNAV. I confirm that before the fix. If it does not go active or flags integrity, I do not descend: I proceed to the missed approach point by the lateral path, go missed and tell ATC.",
+  "explanation": "The annunciation is the receiver telling you which scaling and integrity limits are in force.",
+  "common_mistakes": [
+   "Descending while still in terminal mode",
+   "Forcing sensitivity manually",
+   "Not noticing a downgrade"
+  ],
+  "dpe_evaluating": "Navigation system indications and annunciations on RNAV approaches.",
+  "real_world": "Make the annunciation a fixed callout before the final approach fix.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Exact wording, distances and behaviour depend on the receiver and its flight manual supplement.",
+  "follow_ups": [
+   "The needle deflection grows as sensitivity changes. Why might that fool you?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-17"
+   },
+   {
+    "ref": "AIM 1-1-18"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-004",
+  "acs": [
+   "IR.VI.A.K3"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "Name the ground and satellite options for flying non-precision approaches and what you verify for each.",
+  "model_answer": "Ground-based: VOR, localizer, LDA and NDB approaches, needing a tuned and identified station, correct course, and for VOR a current equipment check. Satellite: RNAV (GPS) to LNAV or LP, needing approved equipment, current database, integrity and NOTAMs. A suitable RNAV system can substitute for some conventional fixes, but I may not use it in place of the localizer for final lateral guidance, and on a VOR or NDB final the underlying station must be operating and monitored.",
+  "explanation": "Substitution rules exist because the protected area and accuracy of a final segment depend on the signal it was designed around.",
+  "common_mistakes": [
+   "Flying a localizer final from the GPS map",
+   "Ignoring required equipment notes"
+  ],
+  "dpe_evaluating": "Ground and satellite systems used for non-precision approaches.",
+  "real_world": "A NAVAID outage may leave only one approach your equipment can legally fly.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "The NDB used to identify the final fix is out. Can GPS identify it?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-2-3"
+   },
+   {
+    "ref": "AIM 5-4-5"
+   },
+   {
+    "ref": "AIM 1-1-17"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-005",
+  "acs": [
+   "IR.VI.A.K4"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "What makes a non-precision approach stabilized, and how do you manage energy?",
+  "model_answer": "Configuration set, on the lateral course, at target speed, with a steady descent rate and only small corrections, established early. As a gauge for a three degree path, I want about 300 feet per mile, so rate is roughly groundspeed times five. Pitch and power work together: I change energy early rather than diving. The IPH recommends being stable by 1,000 feet above the airport on a straight-in in IMC, and treats more than about 1,000 feet per minute low on approach as unacceptable.",
+  "explanation": "Stable inputs free attention for the decision at minimums and give predictable energy for the flare.",
+  "common_mistakes": [
+   "Late configuration",
+   "Excess speed to stay ahead of traffic",
+   "Level-off and dive technique"
+  ],
+  "dpe_evaluating": "Stabilized approach and energy management concepts.",
+  "real_world": "Wind changes groundspeed, so the rate that worked yesterday may not work today.",
+  "requirement_level": "recommended",
+  "caveats": "Stabilized-approach heights are recommendations; operator, school and airplane procedures may be stricter.",
+  "follow_ups": [
+   "Your tailwind on final is 20 knots. What changes?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-006",
+  "acs": [
+   "IR.VI.A.R1",
+   "IR.VI.A.R2"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "How could you end up flying the wrong approach or wrong frequency, and what stops it?",
+  "model_answer": "Loading the wrong runway or transition, leaving a previous localizer tuned, selecting standby instead of active, or wrong navigation source. My defence is a fixed flow: load, compare chart title and date, set and identify the frequency, set the course, confirm the source, then brief. If I notice a deviation from the cleared procedure, I stop descending, tell ATC, and go missed or climb to a safe altitude rather than salvage it.",
+  "explanation": "An unidentified or wrong station can give a perfectly centered needle to the wrong place.",
+  "common_mistakes": [
+   "Skipping Morse identification",
+   "Briefing from the wrong chart",
+   "Trying to fix a mistake low on final"
+  ],
+  "dpe_evaluating": "Risk of deviating from the assigned procedure and selecting a navigation frequency.",
+  "real_world": "Similar approach names at one airport make a late runway change a real trap.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "What if ATIS advertises one approach and you are cleared for another?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-7"
+   },
+   {
+    "ref": "AIM 1-1-9"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 10"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-007",
+  "acs": [
+   "IR.VI.A.R3",
+   "IR.VI.A.R4"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "How do you manage autopilot and configuration on the approach and into a missed approach?",
+  "model_answer": "I decide which modes will fly each segment and verify them by annunciation, including that nothing will follow an advisory path below MDA. I set the MDA as I am able and know how my autopilot levels off. Gear, flaps, prop, mixture and speed follow a set point, usually at or before the final fix. On the missed it is power and pitch for climb first, then flaps and gear on the POH schedule, then navigation and modes.",
+  "explanation": "Some autopilots will not capture an MDA or will disconnect or behave unexpectedly on go-around, and drag left out can prevent a climb.",
+  "common_mistakes": [
+   "Letting the autopilot fly through MDA",
+   "Retracting flaps all at once",
+   "Programming before climbing"
+  ],
+  "dpe_evaluating": "Automation management and aircraft configuration.",
+  "real_world": "Rehearse the first five missed-approach actions for your airplane until they are automatic.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Configuration schedule and autopilot limits come from the POH/AFM and supplements.",
+  "follow_ups": [
+   "Your autopilot has a minimum use height. Where is that documented?"
+  ],
+  "sources": [
+   {
+    "ref": "POH/AFM"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-008",
+  "acs": [
+   "IR.VI.A.R5"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "At 600 feet above the field on a non-precision approach you are fast, high and descending at 1,400 feet per minute. What do you do?",
+  "model_answer": "Go around. That is unstable, and the descent rate is beyond what the IPH considers acceptable below 1,000 feet. I add power, pitch for climb, clean up per the POH, navigate along the published path to the missed approach point before turning, tell ATC, and then work out why: late descent, tailwind, configuration or speed. A steeper dive or heavy slip to save the approach in low visibility is not a plan.",
+  "explanation": "Salvaging an unstable approach trades a manageable missed approach for a hard or long landing or obstacle contact.",
+  "common_mistakes": [
+   "Continuing because the runway is visible",
+   "Turning early on the missed"
+  ],
+  "dpe_evaluating": "Recognition and rejection of an unstable approach.",
+  "real_world": "Deciding your stabilisation gate on the ground removes the argument in the cockpit.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "Would your answer change in clear daylight on a long runway?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   },
+   {
+    "ref": "AIM 5-4-21"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-A-009",
+  "acs": [
+   "IR.VI.A.R6",
+   "IR.VI.A.R7"
+  ],
+  "category": "approaches",
+  "difficulty": 3,
+  "question": "Weather is dropping. You reach MDA with glimpses of the ground but no runway. What applies?",
+  "model_answer": "I stay at or above MDA. To go below, three things must be true together: I am continuously in a position to land on the intended runway with a normal descent and maneuvers, flight visibility is at least what the approach requires, and at least one listed visual reference for that runway is distinctly visible and identifiable. Ground glimpses are not on the list. At the missed approach point without all three, I execute the missed approach.",
+  "explanation": "The rule is a set of simultaneous conditions, and it continues to apply all the way to touchdown: lose the references and you go missed.",
+  "common_mistakes": [
+   "Descending a little to look",
+   "Treating reported visibility as flight visibility for this test",
+   "Counting ground contact"
+  ],
+  "dpe_evaluating": "Refusal to operate below MDA without required references, including deteriorating conditions.",
+  "real_world": "Set a diversion decision before you start: how many attempts, and what report ends the attempt.",
+  "requirement_level": "regulatory",
+  "caveats": "The 100-foot approach-light provision applies to descent using approach lights; see the precision approach discussion and 91.175(c)(3)(i).",
+  "follow_ups": [
+   "What may you do with only the approach lights in sight?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.175(c)"
+   },
+   {
+    "ref": "14 CFR 91.175(e)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-001",
+  "acs": [
+   "IR.VI.B.K1"
+  ],
+  "category": "approaches",
+  "difficulty": 1,
+  "question": "How do you determine the descent rate for a three degree glidepath?",
+  "model_answer": "Three degrees is about 300 feet per nautical mile, a bit over 318 exactly, so rate in feet per minute is roughly groundspeed times five. At 90 knots that is around 450 to 480 feet per minute. I use it as a starting target, then fly the glidepath indication and adjust with power and pitch. A tailwind raises the required rate, and a sudden change in the rate needed can reveal wind shear.",
+  "explanation": "The path is fixed over the ground, so the vertical speed to stay on it follows groundspeed, not airspeed.",
+  "common_mistakes": [
+   "Using indicated airspeed",
+   "Chasing the glideslope with large pitch changes"
+  ],
+  "dpe_evaluating": "Determining required descent rates.",
+  "real_world": "Knowing the expected number makes a developing shear or configuration error obvious.",
+  "requirement_level": "recommended",
+  "caveats": "Rule-of-thumb values; charts may publish other glidepath angles and descent-rate tables.",
+  "follow_ups": [
+   "The published angle is steeper than three degrees. What changes?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 10"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-002",
+  "acs": [
+   "IR.VI.B.K1"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "Your destination ILS has an approach light system out. How does that affect your minimums?",
+  "model_answer": "Inoperative ground or airborne components can raise the required visibility and sometimes the DA. I check NOTAMs and apply the Inoperative Components table in the Terminal Procedures Publication, unless the chart notes say otherwise. If the glideslope is out, the approach becomes a localizer approach flown to the localizer MDA; if the localizer is out, the ILS is not authorised. I also use the highest of the procedure, personal and equipment minimums.",
+  "explanation": "Published minimums assume certain lighting and guidance are working. Removing one changes what you can safely see or fly.",
+  "common_mistakes": [
+   "Using the full ILS DA on a localizer-only approach",
+   "Ignoring NOTAMs for lighting"
+  ],
+  "dpe_evaluating": "Adjusting minimums with inoperative equipment.",
+  "real_world": "Checking this before departure may change your alternate.",
+  "requirement_level": "regulatory",
+  "caveats": "Amounts of the adjustment come from the table in the current TPP; they are not restated here.",
+  "follow_ups": [
+   "The controller clears you for the ILS and says glideslope unusable. Which minimums?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-9"
+   },
+   {
+    "ref": "14 CFR 91.175(b)"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-003",
+  "acs": [
+   "IR.VI.B.K2"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "On an LPV approach the vertical guidance flags before the final approach fix. What do you expect to see and what can you do?",
+  "model_answer": "The receiver may annunciate LNAV available or remove the glidepath. It will not return to LPV until the approach is activated again. If LNAV minima are published and I have briefed them, I can continue to the LNAV MDA, flying it as a non-precision approach; otherwise I request a new approach or go missed. If only vertical guidance flags after I am already on the path, I decide conservatively, climbing if there is any doubt about position or minimums.",
+  "explanation": "Level of service is set at activation and the receiver does not quietly upgrade or step through levels during the approach.",
+  "common_mistakes": [
+   "Continuing to the LPV DA without vertical guidance",
+   "Not briefing LNAV minima"
+  ],
+  "dpe_evaluating": "Displays, annunciations and modes of operation.",
+  "real_world": "A briefed fallback number turns a downgrade into a routine adjustment.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Behaviour and annunciation text vary by receiver. Below the fallback MDA the safe action is normally a missed approach.",
+  "follow_ups": [
+   "Would you continue with the LNAV fallback if you were already below the LNAV MDA?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-18"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-004",
+  "acs": [
+   "IR.VI.B.K3"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "What can corrupt an ILS signal even though the facility is working?",
+  "model_answer": "Vehicles or aircraft in the localizer or glideslope critical areas can bend or disturb the signal. ATC protection depends on reported ceiling and visibility; in better weather it may not be provided unless I ask. Glideslope false signals exist well above the published path, so I intercept from below at the charted altitude and check the fix crossing altitude against my altimeter. I monitor flags and identifiers and go missed if indications become erratic.",
+  "explanation": "A needle can be centered on a reflected or false signal, so a cross-check against charted altitudes and position is part of signal integrity.",
+  "common_mistakes": [
+   "Capturing the glideslope from above",
+   "Assuming critical areas are always protected"
+  ],
+  "dpe_evaluating": "Interference and signal integrity of ground-based systems.",
+  "real_world": "On a good-weather practice approach, a taxiing airplane can produce surprising needle swings.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "How does the holding marking for the ILS critical area relate to this?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-9"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-005",
+  "acs": [
+   "IR.VI.B.K3",
+   "IR.VI.B.K2"
+  ],
+  "category": "approaches",
+  "difficulty": 3,
+  "question": "Compare an ILS and an LPV: orientation, equipment, and what you would verify.",
+  "model_answer": "An ILS gives ground-transmitted localizer and glideslope to a DA; I tune, identify, set the course and watch flags. LPV gives WAAS satellite lateral and vertical guidance to a DA with angular scaling much like an ILS; I load it from a current database, check the approach ID, NOTAMs and that LPV annunciates. LPV is technically classed as an approach with vertical guidance, not a precision approach in the ICAO sense, although it is flown in a very similar way.",
+  "explanation": "Similar needles hide different failure modes: interference near the antennas for one, satellite integrity and database for the other.",
+  "common_mistakes": [
+   "Assuming LPV needs no verification",
+   "Saying both are identical"
+  ],
+  "dpe_evaluating": "Ground and satellite precision-type guidance and its verification.",
+  "real_world": "Having both in your options widens the choice of destinations and alternates.",
+  "requirement_level": "recommended",
+  "caveats": "FAA-S-ACS-8C defines a precision approach for the practical test as a standard procedure to a published DA using approved vertical guidance, which is broader than the AIM classification of LPV as APV. Confirm with the instructor what will be flown on the test.",
+  "follow_ups": [
+   "Why might LPV matter when choosing an alternate?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-9"
+   },
+   {
+    "ref": "AIM 1-1-18"
+   },
+   {
+    "ref": "AIM 5-4-5"
+   },
+   {
+    "ref": "FAA-S-ACS-8C"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-006",
+  "acs": [
+   "IR.VI.B.K4",
+   "IR.VI.B.R4"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "How do you set up airplane configuration and speed for a precision approach, including a go-around?",
+  "model_answer": "I decide target speed, power and flap setting for the approach, set configuration by about glideslope intercept, and trim. Intercepting with gear extension often gives a natural start to the descent. Flap changes low down are limited. At DA without references I go to missed power and pitch immediately, then retract flaps and gear on the POH schedule with a positive climb, keeping the localizer course until the published turn.",
+  "explanation": "A consistent configuration gives a known power-pitch combination, so deviations mean something and the transition to climb is predictable.",
+  "common_mistakes": [
+   "Changing flaps at minimums",
+   "Delaying the climb while cleaning up",
+   "Using a different setup each time"
+  ],
+  "dpe_evaluating": "Stabilised approach energy management and configuration.",
+  "real_world": "Write the numbers for your airplane on your kneeboard until they are memory.",
+  "requirement_level": "mixed",
+  "caveats": "Speeds, flap and gear schedule are airplane specific.",
+  "follow_ups": [
+   "ATC asks you to keep your speed up to the final fix. What do you accept?"
+  ],
+  "sources": [
+   {
+    "ref": "POH/AFM"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-007",
+  "acs": [
+   "IR.VI.B.R1",
+   "IR.VI.B.R2",
+   "IR.VI.B.R3"
+  ],
+  "category": "approaches",
+  "difficulty": 3,
+  "question": "You are on vectors to the ILS, the autopilot is in heading mode, and you see the localizer needle pass center. Diagnose it.",
+  "model_answer": "Likely causes: approach mode not armed, the navigation source still on GPS instead of localizer, the wrong frequency or course, or an intercept too steep. I stop following the automation: verify source, frequency and identifier, course, and annunciations, and turn back with a controlled intercept or ask ATC for a new vector. I do not descend on glideslope until established on the localizer. If it is not sorted quickly, I break off and re-sequence.",
+  "explanation": "The autopilot only does what modes and sources allow. Catching it at the needle is the last layer, not the first.",
+  "common_mistakes": [
+   "Continuing to descend off course",
+   "Assuming NAV mode will capture without checking the source"
+  ],
+  "dpe_evaluating": "Deviation risk, frequency selection and automation management.",
+  "real_world": "Arm and confirm before the vector, not after the needle moves.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Effect of course setting differs between CDI and HSI installations.",
+  "follow_ups": [
+   "Your localizer course needle is set to the wrong value. Does the signal change on your display?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   },
+   {
+    "ref": "AIM 1-1-9"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-008",
+  "acs": [
+   "IR.VI.B.R5",
+   "IR.VI.B.R6"
+  ],
+  "category": "approaches",
+  "difficulty": 3,
+  "question": "On an ILS in gusty rain, you are one dot below and two dots left at 300 feet above touchdown. Your decision?",
+  "model_answer": "Go missed. Below the glideslope that close in threatens obstacle clearance, and the lateral error requires a large correction low to the ground. I would not dive or bank aggressively to rescue it. I climb on the missed approach, tell ATC with the reason, then reassess winds, whether my technique or the conditions caused it, fuel, and whether another approach is better than diverting. Deteriorating weather raises the bar, not my willingness to push.",
+  "explanation": "Full or near-full scale errors close to the runway represent an unstable approach, and the glideslope exists to keep you above obstacles.",
+  "common_mistakes": [
+   "Continuing to see what appears",
+   "Large corrections below the path",
+   "No diversion thought"
+  ],
+  "dpe_evaluating": "Unstable approach and deteriorating weather judgment.",
+  "real_world": "A pre-set deviation limit makes the call quickly and without ego.",
+  "requirement_level": "mixed",
+  "caveats": "Dot-based limits are a personal or school standard; the ACS sets evaluation tolerances.",
+  "follow_ups": [
+   "What deviation limit do you set for yourself, and why?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-9"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-B-009",
+  "acs": [
+   "IR.VI.B.R7"
+  ],
+  "category": "approaches",
+  "difficulty": 2,
+  "question": "At DA you see only the approach lights. Can you continue?",
+  "model_answer": "The approach light system is a permitted visual reference, so if I am in a position to land normally and flight visibility meets the chart, I may continue down, but not below 100 feet above touchdown zone elevation on the lights alone. To go lower I need the red terminating bars or red side row bars, or another listed reference such as the threshold or runway, distinctly visible. If any condition is not met, including later, I go missed immediately.",
+  "explanation": "Approach lights prove you are near the runway but not that you have it, so the rule limits how far they alone can take you.",
+  "common_mistakes": [
+   "Descending to touchdown on the lights",
+   "Forgetting visibility and position conditions",
+   "Delaying the missed to look longer"
+  ],
+  "dpe_evaluating": "Refusal to continue below DA without the required references.",
+  "real_world": "At DA the decision is immediate; a momentary sink below while initiating a missed differs from continuing.",
+  "requirement_level": "regulatory",
+  "caveats": "",
+  "follow_ups": [
+   "Flight visibility looks less than published although the report says otherwise. What governs landing?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.175(c)"
+   },
+   {
+    "ref": "14 CFR 91.175(d)"
+   },
+   {
+    "ref": "AIM 2-1-1"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-C-001",
+  "acs": [
+   "IR.VI.C.K1"
+  ],
+  "category": "missed_approach",
+  "difficulty": 1,
+  "question": "Where does a published missed approach protect you from, and what do you do if you decide to miss early?",
+  "model_answer": "Obstacle protection assumes the missed approach starts at DA or at the missed approach point, not below MDA, and a climb of at least 200 feet per nautical mile unless higher is published. If I decide early, I can start climbing but keep flying the lateral path to the missed approach point before any turn, unless ATC says otherwise, and observe any maximum altitude. A clearance for the approach includes the published missed approach.",
+  "explanation": "The turn area is designed from a known point. Turning early can put you outside it.",
+  "common_mistakes": [
+   "Turning as soon as power is added",
+   "Not knowing the climb gradient"
+  ],
+  "dpe_evaluating": "Missed approach procedures and limitations.",
+  "real_world": "Brief the first heading and altitude so you do not read them while climbing.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "Your initial missed approach is a climbing turn to a fix. You add power 3 miles early. Sketch your path."
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-21"
+   },
+   {
+    "ref": "AIM 5-5-5"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-C-002",
+  "acs": [
+   "IR.VI.C.K1",
+   "IR.VI.C.R5"
+  ],
+  "category": "missed_approach",
+  "difficulty": 2,
+  "question": "How do you fly a missed approach with your FMS or GPS and autopilot?",
+  "model_answer": "I fly first: power, pitch, positive climb, configuration. Then I command the missed approach in the box, since many receivers will not sequence past the missed approach point until I do, and activating early changes sensitivity but still navigates to that point. I check the next leg, especially if it is a course or heading that needs setting, then select autopilot modes and verify them. If it gets confusing, I hand-fly heading and altitude and ask ATC.",
+  "explanation": "A receiver left unsequenced extends the final course indefinitely, which can lead straight toward what the procedure was turning you away from.",
+  "common_mistakes": [
+   "Pressing buttons before climbing",
+   "Assuming automatic sequencing",
+   "Wrong mode after go-around"
+  ],
+  "dpe_evaluating": "Missed approach with automation.",
+  "real_world": "Know your unit's exact button and timing from practice, not from memory of another airplane.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Sequencing behaviour differs by receiver and procedure coding.",
+  "follow_ups": [
+   "How does a WAAS unit differ from an older GPS here?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 1-1-17"
+   },
+   {
+    "ref": "AIM 1-1-18"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-C-003",
+  "acs": [
+   "IR.VI.C.R1"
+  ],
+  "category": "missed_approach",
+  "difficulty": 2,
+  "question": "On the missed approach ATC gives you a heading and altitude that differ from the chart. What do you do?",
+  "model_answer": "I comply with the ATC instruction, read it back and fly it, because an alternate instruction replaces the published one and controllers can vector in lieu of it. If it conflicts with terrain awareness or my equipment, I query or say unable right away. If I hear nothing, I fly the published procedure exactly, including climb to the altitude before leaving it. I do not abandon the published missed early in nonradar terrain on my own idea.",
+  "explanation": "Deviating from either the clearance or the procedure without authority removes separation and obstacle protection.",
+  "common_mistakes": [
+   "Flying the chart over a new instruction",
+   "Leaving the missed approach before the altitude"
+  ],
+  "dpe_evaluating": "Risk of deviating from procedures or ATC instructions.",
+  "real_world": "An alternate missed approach issued before the approach needs to be accepted or refused before you start down.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "ATC issues an alternate missed that needs equipment you lack, after you began the approach. Options?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-21"
+   },
+   {
+    "ref": "14 CFR 91.123(a)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-C-004",
+  "acs": [
+   "IR.VI.C.R2"
+  ],
+  "category": "missed_approach",
+  "difficulty": 3,
+  "question": "You have just gone missed. How do you choose between trying again, holding and diverting?",
+  "model_answer": "I first stabilise and get to a safe altitude. Then I ask what has changed: if I missed because of my own setup and weather supports it, another attempt is reasonable. If weather is at or below minimums with no improving trend, repeating it invites pressure to go lower, so I hold only with a specific expected improvement and fuel to spare, otherwise I divert. I recalculate fuel including alternate and reserve, check alternate weather, and set a limit on attempts.",
+  "explanation": "A second approach without new information usually reproduces the first result with less fuel and more pressure.",
+  "common_mistakes": [
+   "Deciding before checking fuel",
+   "Repeated attempts from get-there pressure"
+  ],
+  "dpe_evaluating": "Judgment about holding, diverting or flying again.",
+  "real_world": "Decide the attempt limit and divert fuel before departure, when nobody is waiting.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "Destination reports 200 overcast and holding steady. Your alternate is deteriorating. Now what?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-21"
+   },
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   },
+   {
+    "ref": "14 CFR 91.167"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-C-005",
+  "acs": [
+   "IR.VI.C.R3"
+  ],
+  "category": "missed_approach",
+  "difficulty": 2,
+  "question": "Walk me through configuration during a missed approach and why sequence matters.",
+  "model_answer": "Power as required by the POH, prop and mixture forward where applicable, pitch to stop the descent and climb, carburettor heat as directed, then flaps to the go-around setting in stages, gear up once a positive rate is confirmed, trim, and climb speed. Only then navigation and radio. Retracting all flap at once or pitching for climb without power can put me near a stall with a sinking airplane.",
+  "explanation": "Drag and trim change together during a go-around; strong nose-up trim with full power can pitch up sharply.",
+  "common_mistakes": [
+   "Radio call first",
+   "Dumping flaps",
+   "Ignoring trim forces"
+  ],
+  "dpe_evaluating": "Configuration management in approach and missed approach.",
+  "real_world": "Practise it until it happens without looking for switches in cloud.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Exact sequence is airplane specific; POH/AFM governs.",
+  "follow_ups": [
+   "What does your POH say about flap retraction on go-around?"
+  ],
+  "sources": [
+   {
+    "ref": "POH/AFM"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-C-006",
+  "acs": [
+   "IR.VI.C.R4"
+  ],
+  "category": "missed_approach",
+  "difficulty": 2,
+  "question": "What would make you go missed before the missed approach point, or go around below DA or MDA?",
+  "model_answer": "Before the point: unstable approach, full-scale or growing deviations, a failed or flagged navigation source, a RAIM alert, wind shear, a configuration problem or ATC instruction. Below minimums: losing the required visual reference, flight visibility below the approach value, not being in a position to land normally, or a runway incursion or traffic. I note that obstacle protection is not assured from low or off the missed approach point, so I climb toward the runway and rejoin.",
+  "explanation": "The regulation requires a missed approach whenever the below-minimums conditions stop being met, right up to touchdown.",
+  "common_mistakes": [
+   "Thinking the decision ends at DA",
+   "Turning directly to the hold from low altitude"
+  ],
+  "dpe_evaluating": "Factors that might lead to an early missed or a go-around.",
+  "real_world": "Think about the balked landing before the approach: where are the obstacles and what can the airplane climb?",
+  "requirement_level": "regulatory",
+  "caveats": "The obligation to execute a missed approach under 91.175(e) is regulatory; early-miss criteria are judgment and recommended practice.",
+  "follow_ups": [
+   "You reject the landing halfway down the runway. How do you protect yourself from terrain?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.175(e)"
+   },
+   {
+    "ref": "AIM 5-4-21"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-D-001",
+  "acs": [
+   "IR.VI.D.K1"
+  ],
+  "category": "circling",
+  "difficulty": 2,
+  "question": "How do you determine your approach category, and what if you circle faster than that?",
+  "model_answer": "Category comes from VREF, or 1.3 VSO if VREF is not specified, at maximum certificated landing weight: A is under 91 knots, B 91 to under 121, C 121 to under 141, D 141 to under 166, E 166 and above. Actual weight today does not lower it. If I maneuver faster than my category allows, I should use the higher category minimums. Circling radius and minima depend on category and, on newer charts, altitude.",
+  "explanation": "The protected area is sized for a speed range. Flying faster widens your turns beyond it.",
+  "common_mistakes": [
+   "Using current weight to drop a category",
+   "Using straight-in minima to circle"
+  ],
+  "dpe_evaluating": "Circling procedures, categories and airspeed restrictions.",
+  "real_world": "Ice or gusts may push you into the next category on a day when the weather is already poor.",
+  "requirement_level": "mixed",
+  "caveats": "Radius values are in the current TPP and are not restated here.",
+  "follow_ups": [
+   "Your Category A airplane flies the approach at 100 knots. Which minimums?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-7"
+   },
+   {
+    "ref": "AIM 5-4-20"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-D-002",
+  "acs": [
+   "IR.VI.D.R1"
+  ],
+  "category": "circling",
+  "difficulty": 1,
+  "question": "What rules govern how you circle at towered and nontowered airports?",
+  "model_answer": "I follow ATC instructions at a towered field, but no clearance overrides a charted circling restriction. At a nontowered field, I make left turns unless the airport markings or a restriction requires otherwise. I stay inside the protected radius for my category, at or above MDA until I am continuously in a position to land with a normal descent, and check chart notes such as sectors where circling is not authorised and night restrictions.",
+  "explanation": "The chart's restrictions reflect obstacles. Traffic-pattern rules set direction where no one is controlling it.",
+  "common_mistakes": [
+   "Circling through a restricted sector",
+   "Right traffic at a nontowered field by habit",
+   "Descending on base because the runway is in sight"
+  ],
+  "dpe_evaluating": "Prescribed circling procedures.",
+  "real_world": "Brief the circling direction and the restricted side before the approach.",
+  "requirement_level": "regulatory",
+  "caveats": "",
+  "follow_ups": [
+   "Where do you find the circling radius for your approach?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-20"
+   },
+   {
+    "ref": "14 CFR 91.126(b)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-D-003",
+  "acs": [
+   "IR.VI.D.R2"
+  ],
+  "category": "circling",
+  "difficulty": 3,
+  "question": "Night, rain, visibility at circling minimums. Would you circle, and what is your plan?",
+  "model_answer": "Legal minimums do not make it wise. At night with marginal visibility, obstacles and visual illusions are hard to see and the maneuver is low and slow. I would look for a straight-in to another runway or another airport first. If I did circle, I would need local familiarity, chart restrictions reviewed, a clear downwind plan near the runway, shallow planned turns, stay at MDA until a normal descent works, and go missed at any loss of sight.",
+  "explanation": "Circling combines low altitude, maneuvering, degraded cues and divided attention, the conditions that lead to loss of control and terrain contact.",
+  "common_mistakes": [
+   "Treating published minima as personal minima",
+   "No escape plan"
+  ],
+  "dpe_evaluating": "Risk judgment for circling at night or in marginal visibility.",
+  "real_world": "Set a night circling rule for yourself before you ever need it.",
+  "requirement_level": "mixed",
+  "caveats": "Some procedures prohibit night circling; check chart notes and NOTAMs.",
+  "follow_ups": [
+   "The only approach into wind is circling. What else could you do?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-20"
+   },
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   },
+   {
+    "ref": "AIM 8-1-5"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-D-004",
+  "acs": [
+   "IR.VI.D.R3",
+   "IR.VI.D.R7"
+  ],
+  "category": "circling",
+  "difficulty": 2,
+  "question": "Halfway round the circle, cloud takes the airport. What exactly do you do?",
+  "model_answer": "I go missed immediately, unless the airport disappeared only because of the normal bank of my turn. I start a climbing turn toward the landing runway and continue turning until established on the missed approach course for that procedure, or follow ATC's alternate. Because I am probably past the missed approach point and off the designed path, I climb as much as I need inside the circling area before leaving it.",
+  "explanation": "Turning toward the runway keeps you over the protected area; joining the missed course directly from any position may not give vertical obstacle clearance.",
+  "common_mistakes": [
+   "Turning away from the airport",
+   "Descending to stay visual",
+   "Flying straight to the holding fix"
+  ],
+  "dpe_evaluating": "Loss of visual contact and missed approach while circling.",
+  "real_world": "Visualise this turn from each leg of the circle during the brief.",
+  "requirement_level": "regulatory",
+  "caveats": "",
+  "follow_ups": [
+   "Which way do you turn from a right downwind?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.175(e)"
+   },
+   {
+    "ref": "AIM 5-4-21"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-D-005",
+  "acs": [
+   "IR.VI.D.R4",
+   "IR.VI.D.R5"
+  ],
+  "category": "circling",
+  "difficulty": 2,
+  "question": "How do you manage altitude, speed, distance and automation while circling?",
+  "model_answer": "I set configuration and speed early, hold MDA precisely with power, keep the runway in sight, and fly a path close enough to stay inside the radius but wide enough to avoid steep turns. Wind changes my groundspeed, so I plan turns for the downwind push. Autopilot may help hold altitude if it is within limits; I know when I will disconnect, and I do not let a navigation mode steer me back to the approach course mid-maneuver.",
+  "explanation": "Radius depends on true airspeed and bank, and tailwind on downwind carries you farther. Precision in altitude is what protects from obstacles.",
+  "common_mistakes": [
+   "Drifting below MDA",
+   "Wide downwind",
+   "Autopilot left coupled to a stale mode"
+  ],
+  "dpe_evaluating": "Altitude, airspeed, distance and automation management.",
+  "real_world": "Looking outside and inside must alternate; a slow airplane gives you little extra time if the visibility is low.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "Your autopilot minimum height is above the MDA height. What then?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 5-4-7"
+   },
+   {
+    "ref": "AIM 5-4-20"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-D-006",
+  "acs": [
+   "IR.VI.D.R6"
+  ],
+  "category": "circling",
+  "difficulty": 3,
+  "question": "What is the stall or CFIT scenario in circling, and how do you defend against it?",
+  "model_answer": "A tight base-to-final with a tailwind pushing me past centerline tempts more bank and inside rudder while I am slow and holding back pressure, which can produce a skidding stall or spin with no altitude to recover. CFIT comes from drifting below MDA or outside the radius at night. I plan the turn early, limit bank to my planned value, stay coordinated, keep speed, and go around if it is not working.",
+  "explanation": "Load factor raises stall speed as bank increases, and a skid at stall can roll the airplane abruptly.",
+  "common_mistakes": [
+   "Tightening the turn to save an overshoot",
+   "Skidding with rudder",
+   "Descending while looking for the runway"
+  ],
+  "dpe_evaluating": "Low altitude maneuvering risk: stall, spin, CFIT.",
+  "real_world": "An overshoot is a reason to go missed, not to pull harder.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "Why does a skid make the stall more dangerous than a slip?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   },
+   {
+    "ref": "AIM 5-4-7"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-E-001",
+  "acs": [
+   "IR.VI.E.K1"
+  ],
+  "category": "landing_from_approach",
+  "difficulty": 2,
+  "question": "You broke out at minimums on a straight-in. What determines whether you may and should land?",
+  "model_answer": "Legally, a normal descent with normal maneuvers, flight visibility at least what the approach requires, and a required visual reference. Should I land depends on the runway length and surface against POH distance, wind and gusts, braking, runway lighting, traffic, my alignment and energy, and whether I am stable. A circling arrival adds the maneuver. If any are doubtful, I go around; the clearance to land does not oblige me to.",
+  "explanation": "Instrument minimums answer whether you may descend and land, not whether this runway, wind and energy state will let you stop.",
+  "common_mistakes": [
+   "Assuming breaking out means committed",
+   "No landing distance consideration"
+  ],
+  "dpe_evaluating": "Pilot responsibilities and factors affecting landing from an approach.",
+  "real_world": "A tailwind, wet runway and high crossing height can combine to run out of pavement.",
+  "requirement_level": "regulatory",
+  "caveats": "",
+  "follow_ups": [
+   "The METAR says one mile but you see less. What governs?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.175(c)"
+   },
+   {
+    "ref": "14 CFR 91.175(d)"
+   },
+   {
+    "ref": "14 CFR 91.103"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-E-002",
+  "acs": [
+   "IR.VI.E.K2"
+  ],
+  "category": "landing_from_approach",
+  "difficulty": 2,
+  "question": "You see a blur of lights at minimums. How do approach lights, glideslope indicators and runway signs help you?",
+  "model_answer": "Approach lighting gives early alignment and roll cues and, depending on type, distance to the threshold. A VASI or PAPI gives a visual glidepath. Threshold and runway edge lights and markings define the landing area and displaced thresholds; runway and holding signs keep me from a runway incursion after landing. Before the approach I look up which systems are installed, how to activate pilot-controlled lighting, and the airport diagram.",
+  "explanation": "Knowing what to expect speeds recognition at minimums, when there are only seconds to identify what you see.",
+  "common_mistakes": [
+   "Not knowing the lighting type",
+   "Confusing approach lights with the runway",
+   "Stopping inside the holding line or clearing only partly"
+  ],
+  "dpe_evaluating": "Airport signs, markings and lighting including approach lighting.",
+  "real_world": "At night in mist the first thing seen is usually lights, not pavement.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "What do the red terminating or side row bars permit?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 2-1-1"
+   },
+   {
+    "ref": "AIM 2-1-2"
+   },
+   {
+    "ref": "AIM 2-3-5"
+   },
+   {
+    "ref": "FAA Chart Supplement"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-E-003",
+  "acs": [
+   "IR.VI.E.K3",
+   "IR.VI.E.R4"
+  ],
+  "category": "landing_from_approach",
+  "difficulty": 2,
+  "question": "What landing profile and configuration do you use after an instrument approach, compared with a visual one?",
+  "model_answer": "I aim to arrive over the threshold on a normal path with the same flare I practise. From a straight-in I transition from the approach configuration to the landing configuration only if the POH and my stability allow; adding full flap very low can cause a large trim change and balloon or sink. Sometimes landing with approach flap is better, after checking landing distance. From circling, I plan configuration so it is complete on final.",
+  "explanation": "Late configuration changes disturb a stable approach at the worst moment, while landing with less flap lengthens the landing roll.",
+  "common_mistakes": [
+   "Automatic full flap at 200 feet",
+   "Forgetting gear or prop checks",
+   "Ignoring increased distance with partial flap"
+  ],
+  "dpe_evaluating": "Appropriate landing profiles and configuration.",
+  "real_world": "Decide the landing flap before the approach, based on runway length.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Speeds and flap settings are airplane specific.",
+  "follow_ups": [
+   "How does partial flap change your expected distance?"
+  ],
+  "sources": [
+   {
+    "ref": "POH/AFM"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-E-004",
+  "acs": [
+   "IR.VI.E.R1",
+   "IR.VI.E.R2"
+  ],
+  "category": "landing_from_approach",
+  "difficulty": 2,
+  "question": "You see the runway early and the VASI shows you slightly low. Where is the temptation and the danger?",
+  "model_answer": "The temptation is to level off late or keep descending toward the lights because it looks high. I correct back to the visual glidepath with power and pitch and do not go below it until necessary for landing. Darkness, featureless terrain, rain on the windscreen, a narrow or upsloping runway can all make me believe I am high and fly low. If I cannot get stable, I go around and do not force a landing from an unstable approach.",
+  "explanation": "Most of these illusions push the approach lower, and obstacles or terrain short of the runway give no warning at night.",
+  "common_mistakes": [
+   "Diving for the threshold after breakout",
+   "Trusting perception over VASI or glideslope"
+  ],
+  "dpe_evaluating": "Risks of an unstable approach and flying below glidepath.",
+  "real_world": "Keep cross-checking the glideslope after you look outside.",
+  "requirement_level": "mixed",
+  "caveats": "Regulatory part: 14 CFR 91.129(e)(3) requires an airplane landing on a runway with a VASI to stay at or above the glide path until lower is necessary for a safe landing, in Class D and, through 91.130 and 91.131, Class C and B. The illusion and go-around advice is recommended practice, good elsewhere too.",
+  "follow_ups": [
+   "Which illusion comes with a wider than usual runway?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 8-1-5"
+   },
+   {
+    "ref": "AIM 2-1-2"
+   },
+   {
+    "ref": "14 CFR 91.129(e)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VI-E-005",
+  "acs": [
+   "IR.VI.E.R3"
+  ],
+  "category": "landing_from_approach",
+  "difficulty": 3,
+  "question": "Describe your transition from instruments to visual at minimums and what goes wrong there.",
+  "model_answer": "I keep flying instruments while glancing out to find the references, then shift outside only when I have positively identified them, while still checking airspeed and the glidepath. Common failures are pitching down to reach the runway, losing speed control, ducking under, accepting a false picture in fog that makes me feel pitched up, and losing the references again. If they disappear, I go missed immediately.",
+  "explanation": "The eyes and inner ear need a moment to reinterpret the picture, and partial visual cues are easy to misread.",
+  "common_mistakes": [
+   "Abandoning instruments completely",
+   "Pushing the nose over",
+   "Delaying the go-around when visibility is patchy"
+  ],
+  "dpe_evaluating": "Transitioning from instrument to visual references.",
+  "real_world": "Shallow fog can let you see the runway from above and lose it in the flare.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "As a single pilot, how do you arrange your scan in the last 200 feet?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   },
+   {
+    "ref": "AIM 8-1-5"
+   },
+   {
+    "ref": "14 CFR 91.175(e)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-A-001",
+  "acs": [
+   "IR.VII.A.K1"
+  ],
+  "category": "lost_communications",
+  "difficulty": 2,
+  "question": "You lose two-way radio communications in IMC. What route and altitude do you fly?",
+  "model_answer": "Route, in order: the last assigned route; if on vectors, direct from the failure point to the fix, route or airway in the vector clearance; otherwise the route ATC told me to expect; otherwise the filed route. Altitude, for each segment, is the highest of last assigned, the minimum IFR altitude, and what I was told to expect. An expected altitude applies from its stated time or fix. I squawk 7600.",
+  "explanation": "ATC protects airspace on the assumption you follow 91.185, so the route and altitude logic must be predictable segment by segment.",
+  "common_mistakes": [
+   "Staying at the last altitude below a higher MEA",
+   "Not dropping back after a high MEA segment",
+   "Using the filed route over an assigned one"
+  ],
+  "dpe_evaluating": "Lost communication procedures.",
+  "real_world": "Writing every expected altitude and EFC on your log is what makes this easy.",
+  "requirement_level": "regulatory",
+  "caveats": "Unless otherwise authorised by ATC.",
+  "follow_ups": [
+   "Assigned 6,000, expect 8,000 at B, MEA 11,000 from C to D. Give altitudes."
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.185(c)"
+   },
+   {
+    "ref": "AIM 6-4-1"
+   },
+   {
+    "ref": "AIM 6-4-2"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-A-002",
+  "acs": [
+   "IR.VII.A.K1"
+  ],
+  "category": "lost_communications",
+  "difficulty": 3,
+  "question": "Lost comm, and you are arriving ahead of schedule. When do you leave the clearance limit and start the approach?",
+  "model_answer": "If the clearance limit is a fix where an approach begins, I start descent and approach as close as possible to the expect further clearance time, or if none, to my ETA from the filed or amended time en route. If it is not an approach fix, I leave at the EFC, or on arrival if none, proceed to a fix where an approach begins, and then time the descent the same way.",
+  "explanation": "Timing lets ATC predict when you will occupy the approach airspace.",
+  "common_mistakes": [
+   "Descending on arrival regardless of ETA",
+   "Ignoring the EFC",
+   "Inventing a long hold"
+  ],
+  "dpe_evaluating": "Clearance limit timing with lost communications.",
+  "real_world": "If you truly have an emergency, fuel or ice for example, 91.3(b) is available.",
+  "requirement_level": "regulatory",
+  "caveats": "The regulation does not dictate which approach to fly; the choice and any holding technique involve judgment.",
+  "follow_ups": [
+   "Which approach do you choose, and does ATC expect a particular one?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.185(c)"
+   },
+   {
+    "ref": "AIM 6-4-1"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-A-003",
+  "acs": [
+   "IR.VII.A.K1"
+  ],
+  "category": "lost_communications",
+  "difficulty": 2,
+  "question": "How do you try to re-establish contact, and when may you depart from the lost communication rules?",
+  "model_answer": "I check audio panel, volume, frequency, headset and breakers, try the previous frequency, another facility on the chart, Flight Service, and 121.5, and listen on NAVAID voice. If I break into VFR conditions, I stay VFR and land as soon as practicable, which need not be the nearest field. Otherwise I follow 91.185 unless ATC authorised otherwise, or an emergency requires deviating under 91.3(b), which I report if asked.",
+  "explanation": "The rules aim to limit how long an unreachable IFR flight occupies the system while keeping it predictable.",
+  "common_mistakes": [
+   "Skipping simple cockpit checks",
+   "Continuing IFR in clear weather to the planned destination",
+   "Treating practicable as immediate"
+  ],
+  "dpe_evaluating": "Re-establishing communications and acceptable deviations.",
+  "real_world": "A phone or text relay is never a substitute for flying the airplane.",
+  "requirement_level": "mixed",
+  "caveats": "Whether a failure is an emergency depends on circumstances and is the pilot's determination.",
+  "follow_ups": [
+   "Is lost comm automatically an emergency?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 6-4-3"
+   },
+   {
+    "ref": "14 CFR 91.185(b)"
+   },
+   {
+    "ref": "14 CFR 91.3(b)"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-A-004",
+  "acs": [
+   "IR.VII.A.R1"
+  ],
+  "category": "lost_communications",
+  "difficulty": 2,
+  "question": "What are likely reasons for losing communication, and how do you separate them?",
+  "model_answer": "Simple ones first: wrong frequency, a missed handoff, volume or squelch, audio panel selection, stuck microphone, headset or jack, being out of range or below line of sight. Then equipment: a radio fault, pulled breaker, or electrical failure. If other radios and navigation work, it is probably one component. If displays dim or an alternator annunciates, it is electrical and I have a bigger problem than radios.",
+  "explanation": "The cause changes the plan: a wrong frequency is fixed in seconds, a dead alternator means managing battery life and navigation too.",
+  "common_mistakes": [
+   "Jumping straight to 91.185",
+   "Missing the electrical failure behind the radio loss"
+  ],
+  "dpe_evaluating": "Identification of causes of loss of communication.",
+  "real_world": "A stuck mic can also block everyone else; check the transmit indicator.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "You notice the ammeter showing discharge. New priorities?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 6-4-3"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-A-005",
+  "acs": [
+   "IR.VII.A.R2"
+  ],
+  "category": "lost_communications",
+  "difficulty": 3,
+  "question": "Following the lost comm rule would take you into forecast icing you cannot handle. What do you do?",
+  "model_answer": "I deviate. The regulation anticipates that it cannot cover everything, and in an emergency I may deviate from the rule to the extent needed. I choose the safest option, such as descending to a safe altitude above terrain or diverting to a suitable airport, squawk 7700 or otherwise signal the emergency as appropriate, broadcast my intentions on any radio that may be heard, and report afterwards if asked.",
+  "explanation": "91.185 is a predictability rule; 91.3(b) keeps the pilot's authority to preserve safety.",
+  "common_mistakes": [
+   "Flying into a known hazard because the rule said so",
+   "Deviating casually for convenience",
+   "Ignoring terrain while improvising"
+  ],
+  "dpe_evaluating": "Judgment about deviating from lost communication procedures.",
+  "real_world": "Tell someone on whatever channel works; assume ATC is watching your target.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "How far does the deviation authority extend?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.3(b)"
+   },
+   {
+    "ref": "AIM 6-4-1"
+   },
+   {
+    "ref": "AIM 6-3-2"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-D-001",
+  "acs": [
+   "IR.VII.D.K1"
+  ],
+  "category": "instrument_failures",
+  "difficulty": 2,
+  "question": "How do you recognize a primary instrument failure, and what do you tell ATC?",
+  "model_answer": "Flags, red X, annunciators, a low suction or alternator warning, or more subtly one indication disagreeing with the others. I confirm against independent instruments, keep flying on the reliable ones and cover the bad one. In controlled airspace under IFR I report malfunctions of navigation, approach or communication equipment as soon as practical: callsign, equipment, how it limits my IFR capability, and help I need. An instrument failure that affects safety gets reported too.",
+  "explanation": "ATC can give no-gyro vectors, a simpler approach or priority only if told early.",
+  "common_mistakes": [
+   "Waiting until the approach to tell ATC",
+   "Giving no detail about the capability lost"
+  ],
+  "dpe_evaluating": "Recognizing inoperative instruments and advising ATC.",
+  "real_world": "Plain language is fine: say what failed and what you need.",
+  "requirement_level": "regulatory",
+  "caveats": "91.187 names navigation, approach and communication equipment; AIM guidance extends to other equipment affecting safety.",
+  "follow_ups": [
+   "Would you declare an emergency? What tips the decision?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.187"
+   },
+   {
+    "ref": "AIM 5-3-3"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-D-002",
+  "acs": [
+   "IR.VII.D.K2",
+   "IR.VII.D.R2"
+  ],
+  "category": "instrument_failures",
+  "difficulty": 2,
+  "question": "The vacuum pump fails in IMC on a conventional panel. What do you lose and how do you fly?",
+  "model_answer": "Typically the attitude and heading indicators, which may wind down slowly. I cover them. Bank and turn come from the turn coordinator and ball, heading from the magnetic compass using timed turns, pitch from altimeter, airspeed and VSI. I use small, smooth inputs, trim, tell ATC, ask for no-gyro vectors and head for better weather. The airplane flies the same; my job is to avoid overcontrolling.",
+  "explanation": "The turn coordinator is normally electric, which is why it survives a pneumatic failure, but that must be confirmed for the airplane.",
+  "common_mistakes": [
+   "Following the dying attitude indicator",
+   "Using the compass during turns or acceleration as if accurate"
+  ],
+  "dpe_evaluating": "Failure modes, minimising their effect and maintaining control.",
+  "real_world": "Test partial panel with an instructor often enough that compass errors do not surprise you.",
+  "requirement_level": "mixed",
+  "caveats": "Which instruments are vacuum powered is airplane specific.",
+  "follow_ups": [
+   "How do you make a timed turn from 090 to 180 at standard rate?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-D-003",
+  "acs": [
+   "IR.VII.D.K2",
+   "IR.VII.D.K1"
+  ],
+  "category": "instrument_failures",
+  "difficulty": 3,
+  "question": "In cloud, airspeed starts rising as you climb although power and attitude are unchanged. What is wrong?",
+  "model_answer": "A pitot blockage where the ram opening and drain are both blocked, often ice. The trapped pressure makes the airspeed indicator behave like an altimeter, reading higher as I climb. I turn on pitot heat, fly known pitch and power settings, and do not slow down to chase the false reading. A blocked static source is different: altimeter frozen, VSI at zero, airspeed wrong depending on altitude, and alternate static restores them with small errors.",
+  "explanation": "Each pressure instrument's errors follow from which pressure is trapped. Recognising the pattern prevents a stall caused by obeying a lying instrument.",
+  "common_mistakes": [
+   "Pulling up to reduce the indicated speed",
+   "Confusing static and pitot symptoms",
+   "Forgetting pitot heat and alternate static"
+  ],
+  "dpe_evaluating": "Failure modes of pitot-static instruments and correction.",
+  "real_world": "A known pitch and power table for your airplane is your backup airspeed indicator.",
+  "requirement_level": "recommended",
+  "caveats": "Alternate static errors and availability are airplane specific.",
+  "follow_ups": [
+   "What happens if only the ram opening blocks and the drain stays open?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 5"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-D-004",
+  "acs": [
+   "IR.VII.D.K2",
+   "IR.VII.D.R1"
+  ],
+  "category": "instrument_failures",
+  "difficulty": 2,
+  "question": "Your primary flight display goes blank. What is your response?",
+  "model_answer": "Fly the standby instruments immediately and keep wings level and attitude stable. Then use reversionary mode to move flight data to the other screen if the airplane provides it, run the checklist, check breakers only as the POH allows, and establish whether this is a display, sensor or electrical failure. Each changes what else is lost: autopilot, navigation source, or time on battery. I tell ATC and choose an approach my remaining equipment supports.",
+  "explanation": "A screen failure and a sensor or air data failure look different and have different remedies; reversionary mode does not restore a failed sensor.",
+  "common_mistakes": [
+   "Resetting breakers repeatedly",
+   "Head down troubleshooting",
+   "Never having flown on standbys"
+  ],
+  "dpe_evaluating": "Use of secondary displays when primary displays fail.",
+  "real_world": "Know where the standby instruments are and which battery powers them before flight.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Reversionary behaviour and standby power are installation specific.",
+  "follow_ups": [
+   "The PFD shows red X on attitude only. Does reversionary mode help?"
+  ],
+  "sources": [
+   {
+    "ref": "POH/AFM"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-D-005",
+  "acs": [
+   "IR.VII.D.K2"
+  ],
+  "category": "instrument_failures",
+  "difficulty": 3,
+  "question": "The alternator fails in IMC at night. Explain your priorities.",
+  "model_answer": "Keep control, confirm on the ammeter or annunciator, try the POH reset once if it allows, then shed load to what I need: one radio, one navigation source, transponder as required, essential flight instruments and lights. Tell ATC now while I have power. Battery life is limited and uncertain, so I aim for the nearest suitable airport with an approach I can fly, keeping flaps, gear and pitot heat demands in mind, with a flashlight ready.",
+  "explanation": "The failure becomes an emergency over time. Early load shedding and early communication preserve the options.",
+  "common_mistakes": [
+   "Continuing to destination",
+   "Keeping everything on",
+   "Relying on an advertised battery duration"
+  ],
+  "dpe_evaluating": "Electrical failure modes and how to minimise their effect.",
+  "real_world": "Carry backup radio, GPS and light, and brief where they live.",
+  "requirement_level": "mixed",
+  "caveats": "Battery capacity, load-shedding items and reset procedures come from the POH/AFM.",
+  "follow_ups": [
+   "ATC is about to lose you. What do you tell them first?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-D-006",
+  "acs": [
+   "IR.VII.D.K2",
+   "IR.VII.D.R2"
+  ],
+  "category": "instrument_failures",
+  "difficulty": 2,
+  "question": "Magnetic compass only for heading: what errors must you allow for, and how do you turn accurately?",
+  "model_answer": "The compass lags or leads on turns through north and south and shows false turns during acceleration on easterly and westerly headings, and is only trustworthy in steady, level, unaccelerated flight. So I use timed standard-rate turns with the turn coordinator, three degrees per second, roll out, stabilise, then read the compass and make small corrections. On approach I ask for no-gyro vectors to reduce the work.",
+  "explanation": "Magnetic dip tilts the compass card, producing errors exactly when you are maneuvering.",
+  "common_mistakes": [
+   "Rolling out on the compass reading mid-turn",
+   "Reading during acceleration",
+   "Steep turns"
+  ],
+  "dpe_evaluating": "Use of secondary instruments while maintaining control.",
+  "real_world": "Ninety degrees takes thirty seconds; counting removes guesswork.",
+  "requirement_level": "recommended",
+  "caveats": "On a radar no-gyro approach, turns are made at standard rate, then at half standard rate after ATC advises you on final.",
+  "follow_ups": [
+   "What does a no-gyro vector sound like, and how do your turns change on final?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 5"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 8"
+   },
+   {
+    "ref": "AIM 5-4-11"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VII-D-007",
+  "acs": [
+   "IR.VII.D.R3"
+  ],
+  "category": "instrument_failures",
+  "difficulty": 3,
+  "question": "An instrument fails during a descent in weather with a new clearance coming in. How do you prioritise?",
+  "model_answer": "Aviate: stabilise on the good instruments and stop the descent or set a safe rate, above minimum altitudes. Navigate: hold a known heading or course. Communicate: brief ATC, ask them to stand by or give vectors and an easier approach. Then troubleshoot with the checklist in small bites between scans. If I feel disoriented, I simplify, level the wings, climb if terrain requires, and declare an emergency rather than hide it.",
+  "explanation": "The failure is rarely what causes the accident; losing control or altitude awareness while dealing with it is.",
+  "common_mistakes": [
+   "Troubleshooting first",
+   "Accepting a complex approach",
+   "Not declaring when capability is reduced"
+  ],
+  "dpe_evaluating": "Distraction management, task prioritisation and situational awareness.",
+  "real_world": "A surveillance or precision radar approach may be available and is worth asking for.",
+  "requirement_level": "recommended",
+  "caveats": "Radar approach availability depends on the facility.",
+  "follow_ups": [
+   "When would you refuse to continue to your destination?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 11"
+   },
+   {
+    "ref": "AIM 5-4-11"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VIII-A-001",
+  "acs": [
+   "IR.VIII.A.K1"
+  ],
+  "category": "postflight",
+  "difficulty": 2,
+  "question": "Something failed in flight. How and where do you document it?",
+  "model_answer": "In flight I report to ATC if it is navigation, approach or communication equipment or affects safety. After landing I write it in the aircraft's squawk or discrepancy record with symptoms, conditions, time and annunciations, and tell the owner or operator. Maintenance records the repair and return to service. Inoperative equipment may only be left that way with the proper procedure, including an MEL or 91.213(d), deactivation or removal, placard and determination.",
+  "explanation": "A precise write-up helps a mechanic reproduce an intermittent fault and stops the next pilot from discovering it in cloud.",
+  "common_mistakes": [
+   "Verbal mention only",
+   "Vague entry such as radio bad",
+   "Assuming the pilot can sign off the repair"
+  ],
+  "dpe_evaluating": "Procedures for documenting in-flight and postflight discrepancies.",
+  "real_world": "Include what you tried and what the outcome was.",
+  "requirement_level": "mixed",
+  "caveats": "Form of the discrepancy record depends on the operator; 91.405 places duties on the owner or operator.",
+  "follow_ups": [
+   "Who may place an Inoperative placard, and when is maintenance involvement needed?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.405"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   },
+   {
+    "ref": "14 CFR 91.187"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VIII-A-002",
+  "acs": [
+   "IR.VIII.A.R1"
+  ],
+  "category": "postflight",
+  "difficulty": 2,
+  "question": "You shut down after a flight with a GPS anomaly and an intermittent attitude indicator. What does your postflight include?",
+  "model_answer": "A walkaround for damage, leaks, tyres and pitot-static openings, securing with pitot cover and control lock, fuel and oil state, switches off so the battery is not drained. Then I write both discrepancies with details, tell whoever schedules the airplane so nobody flies it IFR, and report the GPS anomaly to the FAA reporting site. An attitude indicator fault means it is not airworthy for IFR until corrected or lawfully handled.",
+  "explanation": "Unrecorded intermittent faults are the dangerous ones: the next preflight may look normal.",
+  "common_mistakes": [
+   "Hoping it was a one-off",
+   "Leaving without telling anyone",
+   "Forgetting the airplane's IFR status"
+  ],
+  "dpe_evaluating": "Performance and documentation of postflight inspection and discrepancies.",
+  "real_world": "Your write-up is the next pilot's preflight.",
+  "requirement_level": "mixed",
+  "caveats": "",
+  "follow_ups": [
+   "It works normally on the ground. Do you still write it up?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.205(d)"
+   },
+   {
+    "ref": "14 CFR 91.7(b)"
+   },
+   {
+    "ref": "AIM 1-2-4"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-Q-VIII-A-003",
+  "acs": [
+   "IR.VIII.A.K1",
+   "IR.VIII.A.R1"
+  ],
+  "category": "postflight",
+  "difficulty": 3,
+  "question": "An owner says, 'Don't write up the failed glideslope receiver, the next pilot only flies VFR.' Your response?",
+  "model_answer": "I write it up anyway. An honest record is how the owner meets the duty to have discrepancies handled and how the next pilot knows what is inoperative. Whether the airplane can still fly is a separate question: under 91.213 it depends on the equipment list, the type of operation and required equipment, with deactivation or removal and placarding where applicable. I offer to help determine that correctly, and I do not fly it on an unsupported assumption.",
+  "explanation": "The next flight may not be what anyone expects, and concealment moves the risk to someone who cannot see it.",
+  "common_mistakes": [
+   "Agreeing as a favour",
+   "Thinking VFR use makes it legal without any process"
+  ],
+  "dpe_evaluating": "Judgment in documenting discrepancies.",
+  "real_world": "Professional habit here protects your certificate and other people.",
+  "requirement_level": "regulatory",
+  "caveats": "",
+  "follow_ups": [
+   "The airplane has no MEL. Walk me through the 91.213(d) conditions."
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.405"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   }
+  ]
+ }
+]

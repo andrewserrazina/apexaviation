@@ -1,0 +1,605 @@
+[
+ {
+  "id": "IRA-B-01",
+  "acs": [
+   "IR.I.A.K1",
+   "IR.I.A.K2"
+  ],
+  "title": "Eligibility and paperwork",
+  "part": "Applicant",
+  "items": [
+   {
+    "id": "certificate-id",
+    "label": "Pilot certificate and government photo identification",
+    "tip": "Check names match across documents."
+   },
+   {
+    "id": "medical",
+    "label": "Medical certificate or other medical eligibility that applies to you",
+    "tip": "Confirm with your instructor what the practical test requires."
+   },
+   {
+    "id": "knowledge-test",
+    "label": "Knowledge test report",
+    "tip": "Check the 24 calendar month validity and review missed subject areas."
+   },
+   {
+    "id": "endorsements",
+    "label": "Logbook endorsements, including recent training and test preparation",
+    "tip": "Training within the 2 calendar months before the month of application is required."
+   },
+   {
+    "id": "application",
+    "label": "Completed and signed application",
+    "tip": "Have your instructor review it before test day."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 61.39"
+   },
+   {
+    "ref": "14 CFR 61.65"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-02",
+  "acs": [
+   "IR.I.A.K1",
+   "IR.I.A.R1",
+   "IR.I.A.R2",
+   "IR.I.A.R3"
+  ],
+  "title": "Experience, currency and proficiency",
+  "part": "Applicant",
+  "items": [
+   {
+    "id": "aeronautical-experience",
+    "label": "Tabulated experience showing instrument rating requirements",
+    "tip": "Cross-reference each requirement to logbook lines."
+   },
+   {
+    "id": "instrument-recency",
+    "label": "Explanation of instrument recency and IPC rules",
+    "tip": "Practise saying it with dates."
+   },
+   {
+    "id": "personal-minimums",
+    "label": "Written personal minimums",
+    "tip": "Include weather, fuel, rest and recency."
+   },
+   {
+    "id": "fitness",
+    "label": "Fitness-for-flight self-assessment",
+    "tip": "Be ready to apply it to test day itself."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 61.65"
+   },
+   {
+    "ref": "14 CFR 61.57(c)"
+   },
+   {
+    "ref": "14 CFR 61.57(d)"
+   },
+   {
+    "ref": "AIM 8-1-1"
+   },
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-03",
+  "acs": [
+   "IR.II.C.K2",
+   "IR.II.C.K3",
+   "IR.II.C.R1",
+   "IR.VIII.A.K1"
+  ],
+  "title": "Aircraft records and airworthiness",
+  "part": "Aircraft",
+  "items": [
+   {
+    "id": "inspections",
+    "label": "Annual and, if applicable, 100-hour inspection entries",
+    "tip": "Tab the pages."
+   },
+   {
+    "id": "ifr-tests",
+    "label": "Altimeter, static system and transponder tests",
+    "tip": "Each within 24 calendar months."
+   },
+   {
+    "id": "ads-elt",
+    "label": "Airworthiness directive status and ELT",
+    "tip": "Know where recurring items are tracked."
+   },
+   {
+    "id": "documents",
+    "label": "Required aircraft documents and flight manual",
+    "tip": "Include avionics supplements."
+   },
+   {
+    "id": "inop",
+    "label": "Inoperative equipment handling",
+    "tip": "Be ready to apply 91.213 to an example."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.205(d)"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   },
+   {
+    "ref": "14 CFR 91.411"
+   },
+   {
+    "ref": "14 CFR 91.413"
+   },
+   {
+    "ref": "14 CFR 91.417"
+   },
+   {
+    "ref": "14 CFR 91.207"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-04",
+  "acs": [
+   "IR.II.B.K1a",
+   "IR.II.B.K1b",
+   "IR.II.B.K1c",
+   "IR.II.B.K2a",
+   "IR.II.B.K2b",
+   "IR.II.B.K3",
+   "IR.II.B.R5",
+   "IR.II.C.K1",
+   "IR.V.A.K1",
+   "IR.V.A.K2"
+  ],
+  "title": "Instruments, avionics and navigation data",
+  "part": "Aircraft",
+  "items": [
+   {
+    "id": "vor-check",
+    "label": "VOR check record",
+    "tip": "Within 30 days if VOR is used."
+   },
+   {
+    "id": "database",
+    "label": "Navigation database effective dates",
+    "tip": "Confirm currency for the test date."
+   },
+   {
+    "id": "systems-map",
+    "label": "Sketch of which instruments use vacuum, electric and pitot-static sources",
+    "tip": "Use your airplane, not a generic one."
+   },
+   {
+    "id": "gps-supplement",
+    "label": "GPS or WAAS flight manual supplement",
+    "tip": "Mark approved approach types and limitations."
+   },
+   {
+    "id": "efb",
+    "label": "EFB charts current and backed up",
+    "tip": "Bring power and a backup."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.171"
+   },
+   {
+    "ref": "AIM 1-1-17"
+   },
+   {
+    "ref": "AIM 1-1-18"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 5"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-05",
+  "acs": [
+   "IR.I.B.K1",
+   "IR.I.B.K2a",
+   "IR.I.B.K2c",
+   "IR.I.B.K2d",
+   "IR.I.B.K3i",
+   "IR.I.B.R1b",
+   "IR.I.B.R1c"
+  ],
+  "title": "Weather package",
+  "part": "Flight",
+  "items": [
+   {
+    "id": "observations",
+    "label": "Current observations and pilot reports",
+    "tip": "Note trends."
+   },
+   {
+    "id": "forecasts",
+    "label": "Terminal and area forecasts, winds aloft",
+    "tip": "Annotate the timing at each phase."
+   },
+   {
+    "id": "hazards",
+    "label": "AIRMETs, SIGMETs, convective outlook and icing information",
+    "tip": "State your escape plan."
+   },
+   {
+    "id": "alternate",
+    "label": "Alternate analysis",
+    "tip": "Show the minima used."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.103"
+   },
+   {
+    "ref": "14 CFR 91.169"
+   },
+   {
+    "ref": "FAA-H-8083-28B ch. 27"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-06",
+  "acs": [
+   "IR.I.C.K1a",
+   "IR.I.C.K1g",
+   "IR.I.C.K1h",
+   "IR.I.C.K2",
+   "IR.I.C.K3a",
+   "IR.I.C.K3c",
+   "IR.I.C.K4",
+   "IR.I.C.R7"
+  ],
+  "title": "Cross-country plan and performance",
+  "part": "Flight",
+  "items": [
+   {
+    "id": "navlog",
+    "label": "Navigation log with time, fuel and checkpoints",
+    "tip": "Show how you recompute in flight."
+   },
+   {
+    "id": "fuel",
+    "label": "Fuel plan including alternate and reserve",
+    "tip": "State your minimum landing fuel."
+   },
+   {
+    "id": "performance",
+    "label": "Takeoff, climb, landing and weight and balance",
+    "tip": "Use current weights and density altitude."
+   },
+   {
+    "id": "notams-charts",
+    "label": "NOTAMs, Chart Supplement pages, en route and terminal charts",
+    "tip": "Tab the approaches you might fly."
+   },
+   {
+    "id": "flight-plan",
+    "label": "IFR flight plan form",
+    "tip": "Explain each entry."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.103"
+   },
+   {
+    "ref": "14 CFR 91.167"
+   },
+   {
+    "ref": "FAA Chart Supplement"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-07",
+  "acs": [
+   "IR.IV.A.K1",
+   "IR.IV.B.K1",
+   "IR.VI.A.K4",
+   "IR.VI.B.K1",
+   "IR.VI.C.K1",
+   "IR.VI.D.K1",
+   "IR.VI.E.K3",
+   "IR.VII.D.K2"
+  ],
+  "title": "Approach and flight-portion preparation",
+  "part": "Flight",
+  "items": [
+   {
+    "id": "profiles",
+    "label": "Power, pitch and configuration table for your airplane",
+    "tip": "Include climb, cruise, approach and missed."
+   },
+   {
+    "id": "briefing",
+    "label": "Written approach briefing flow",
+    "tip": "Use the same order every time."
+   },
+   {
+    "id": "partial-panel",
+    "label": "Partial panel and failed-display flows",
+    "tip": "Practise with an instructor."
+   },
+   {
+    "id": "unusual",
+    "label": "Unusual attitude recovery sequence",
+    "tip": "Say it, then fly it."
+   },
+   {
+    "id": "view-limiter",
+    "label": "View-limiting device and safety pilot arrangements",
+    "tip": "Confirm with the evaluator beforehand."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "FAA-H-8083-16B ch. 4"
+   },
+   {
+    "ref": "FAA-S-ACS-8C"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-08",
+  "acs": [
+   "IR.III.A.K1",
+   "IR.III.A.K3",
+   "IR.III.B.K1",
+   "IR.V.B.K2",
+   "IR.VII.A.K1"
+  ],
+  "title": "Clearances, holding and communications",
+  "part": "Oral",
+  "items": [
+   {
+    "id": "copy",
+    "label": "Clearance shorthand sample",
+    "tip": "Practise readback aloud."
+   },
+   {
+    "id": "holding",
+    "label": "Holding entries and speeds sheet",
+    "tip": "Draw from memory."
+   },
+   {
+    "id": "reports",
+    "label": "Required reports list",
+    "tip": "Separate regulatory from AIM items."
+   },
+   {
+    "id": "lost-comm",
+    "label": "Lost communication worksheet with examples",
+    "tip": "Work a route with changing MEAs."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.185"
+   },
+   {
+    "ref": "14 CFR 91.183"
+   },
+   {
+    "ref": "AIM 5-3-3"
+   },
+   {
+    "ref": "AIM 5-3-8"
+   },
+   {
+    "ref": "AIM 6-4-1"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-09",
+  "acs": [
+   "IR.VI.A.K1",
+   "IR.VI.A.K2",
+   "IR.VI.B.K1",
+   "IR.VI.B.K2",
+   "IR.VI.C.K1",
+   "IR.VI.D.K1",
+   "IR.VI.E.K2"
+  ],
+  "title": "Approaches and minimums review",
+  "part": "Oral",
+  "items": [
+   {
+    "id": "charts",
+    "label": "Annotated sample charts for each approach type",
+    "tip": "Explain every symbol you marked."
+   },
+   {
+    "id": "minimums",
+    "label": "Rules for descending below MDA or DA",
+    "tip": "Be able to apply them to a scenario."
+   },
+   {
+    "id": "inop-comp",
+    "label": "Inoperative components table",
+    "tip": "Know where to find it."
+   },
+   {
+    "id": "lighting",
+    "label": "Approach lighting and runway markings notes",
+    "tip": "Link each to what it permits."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.175(c)"
+   },
+   {
+    "ref": "AIM 5-4-5"
+   },
+   {
+    "ref": "AIM 5-4-20"
+   },
+   {
+    "ref": "AIM 2-1-1"
+   },
+   {
+    "ref": "AIM 2-3-3"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-10",
+  "acs": [
+   "IR.I.C.R1",
+   "IR.I.C.R2",
+   "IR.I.C.R3",
+   "IR.I.C.R4",
+   "IR.I.C.R5",
+   "IR.I.C.R6",
+   "IR.IV.B.R1"
+  ],
+  "title": "Risk management and judgment",
+  "part": "Oral",
+  "items": [
+   {
+    "id": "pave",
+    "label": "Worked risk assessment for your planned flight",
+    "tip": "Name mitigations, not only hazards."
+   },
+   {
+    "id": "limits",
+    "label": "Diversion, fuel and approach-attempt limits",
+    "tip": "Decide on the ground."
+   },
+   {
+    "id": "atc-ems",
+    "label": "Limits of ATC services and flight planning apps",
+    "tip": "Give an example of each."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-2A ch. 2"
+   },
+   {
+    "ref": "AIM 5-5-2"
+   },
+   {
+    "ref": "FAA-S-ACS-8C"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-11",
+  "acs": [
+   "IR.I.A.R1",
+   "IR.II.C.R2"
+  ],
+  "title": "Final week checks",
+  "part": "Final Readiness",
+  "items": [
+   {
+    "id": "mock-oral",
+    "label": "Complete a mock oral with your instructor",
+    "tip": "Note hesitations and revisit the source."
+   },
+   {
+    "id": "mock-flight",
+    "label": "Fly a mock check covering approach, holding and partial panel",
+    "tip": "Debrief against ACS tolerances."
+   },
+   {
+    "id": "dates",
+    "label": "Recheck every expiry date",
+    "tip": "Inspections, database, VOR check, endorsements."
+   },
+   {
+    "id": "acs",
+    "label": "Read the current ACS tasks",
+    "tip": "Confirm the edition in effect on test day."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-S-ACS-8C"
+   },
+   {
+    "ref": "14 CFR 61.39"
+   }
+  ]
+ },
+ {
+  "id": "IRA-B-12",
+  "acs": [
+   "IR.I.A.R2",
+   "IR.I.A.R3",
+   "IR.I.B.R1b"
+  ],
+  "title": "Test day",
+  "part": "Final Readiness",
+  "items": [
+   {
+    "id": "sleep-health",
+    "label": "Honest fitness check",
+    "tip": "Rescheduling is a valid decision."
+   },
+   {
+    "id": "go-nogo",
+    "label": "Current weather and go or no-go decision",
+    "tip": "You remain the PIC for the decision."
+   },
+   {
+    "id": "bag",
+    "label": "Documents, charts, headset, view limiter, spare power",
+    "tip": "Pack the night before."
+   },
+   {
+    "id": "postflight",
+    "label": "Postflight inspection and discrepancy write-up habit",
+    "tip": "It is part of the job."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.3(a)"
+   },
+   {
+    "ref": "AIM 8-1-1"
+   },
+   {
+    "ref": "FAA-S-ACS-8C"
+   }
+  ]
+ }
+]

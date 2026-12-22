@@ -1,0 +1,767 @@
+[
+  {
+    "id": "IRA-S-001",
+    "acs": [
+      "IR.I.B.R1c",
+      "IR.I.B.K3i",
+      "IR.II.A.R1",
+      "IR.II.A.R2",
+      "IR.I.C.R4"
+    ],
+    "title": "Winter climb through a forecast icing layer",
+    "difficulty": 3,
+    "situation": "You plan a two-hour IFR flight in a single-engine piston airplane with pitot heat but no airframe ice protection. Graphical AIRMETs show moderate icing from the freezing level upward; tops are uncertain. Your passenger is eager to get home tonight.",
+    "decision_points": [
+      {
+        "prompt": "Do you go, and on what evidence?",
+        "strong_response": "I compare the POH/AFM limitations with the forecast, then look layer by layer: cloud bases and tops, temperatures, freezing level, PIREPs and terrain. If the route requires time in visible moisture at or below freezing, I delay or cancel. I would only go with a route and altitude that stays out of those conditions and a confirmed way out.",
+        "red_flags": [
+          "Relying on pitot heat as ice protection",
+          "Treating no icing PIREPs as proof of no ice"
+        ]
+      },
+      {
+        "prompt": "You went, stayed below the layer, then ATC assigns a climb into cloud at minus 4 Celsius. What now?",
+        "strong_response": "I say unable and give the reason, asking to stay at my altitude, reroute or divert. If ice is already forming I ask for immediate action, declare an emergency if needed and use my emergency authority to stay safe.",
+        "red_flags": [
+          "Accepting the climb to avoid bothering ATC",
+          "Waiting to see how fast ice builds"
+        ]
+      }
+    ],
+    "debrief": "The decision that matters is made on the ground. A go plan is acceptable only if it works when the forecast is right and includes an exit that terrain permits.",
+    "sources": [
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.3(b)"
+      },
+      {
+        "ref": "14 CFR 91.103(a)"
+      },
+      {
+        "ref": "AIM 7-1-20"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 20"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-002",
+    "acs": [
+      "IR.II.A.R1",
+      "IR.VI.B.R4",
+      "IR.VI.E.R4",
+      "IR.II.A.R3"
+    ],
+    "title": "Ice building on the approach",
+    "difficulty": 3,
+    "situation": "On an ILS to a long runway, you notice ice accumulating on the wing leading edges of your non-certified airplane. The autopilot is flying. You are 1,500 feet above the airport in cloud.",
+    "decision_points": [
+      {
+        "prompt": "What do you do with the autopilot and configuration?",
+        "strong_response": "I disconnect and hand-fly so I can feel changing trim and handling, and keep extra airspeed. I avoid abrupt changes and plan a minimum flap setting, as the POH/AFM allows, because flaps can provoke tailplane stall. I tell ATC, request priority and continue to the long runway rather than maneuver for another.",
+        "red_flags": [
+          "Leaving the autopilot engaged until it disconnects",
+          "Extending full flaps on the usual schedule"
+        ]
+      },
+      {
+        "prompt": "The airplane pitches down and the controls buffet as you add flaps. What is your reaction?",
+        "strong_response": "That is consistent with tailplane stall, so I retract flaps to the previous setting, apply appropriate nose-up pressure and increase airspeed for that configuration, using power as the manufacturer advises, and make pitch changes slowly.",
+        "red_flags": [
+          "Pushing forward as in a wing stall",
+          "Adding more flap to slow down"
+        ]
+      }
+    ],
+    "debrief": "Wing stall and tailplane stall call for opposite pitch actions, so link the symptom to the configuration change. A long runway and an early decision to stay on the approach reduce maneuvering with contaminated surfaces.",
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 4"
+      },
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.3(b)"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 13"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-003",
+    "acs": [
+      "IR.I.B.K3h",
+      "IR.I.B.R2a",
+      "IR.I.B.R2c",
+      "IR.I.B.K4",
+      "IR.III.A.R1"
+    ],
+    "title": "Embedded storms along a warm front",
+    "difficulty": 3,
+    "situation": "Your route crosses a warm front with layered cloud and a Convective SIGMET for embedded thunderstorms. You have datalink radar on the panel but no onboard radar.",
+    "decision_points": [
+      {
+        "prompt": "How do you plan this leg?",
+        "strong_response": "I treat embedded cells I cannot see as something I cannot reliably avoid without airborne radar. I look for a route and altitude that stays visual or well clear, a later departure after passage, or I cancel. Datalink is delayed and is only for strategic choices, not for threading gaps.",
+        "red_flags": [
+          "Planning to pick through gaps on the datalink mosaic",
+          "Expecting ATC to guarantee avoidance"
+        ]
+      },
+      {
+        "prompt": "En route ATC offers vectors 'through the weak spot' on their scope. Do you accept?",
+        "strong_response": "I ask what they see and how current it is, state my equipment limits and request a deviation well clear or a return. ATC radar precipitation display has limits, and I remain responsible. If I cannot stay visual or well clear, I turn back early while the air behind me is known.",
+        "red_flags": [
+          "Accepting without question",
+          "Delaying the turnback until already in heavy precipitation"
+        ]
+      }
+    ],
+    "debrief": "A known-good exit behind you is often the best option. Convective hazards near a front can be hidden by stratiform cloud, which removes the visual avoidance that makes scattered storms manageable.",
+    "sources": [
+      {
+        "ref": "AIM 7-1-27"
+      },
+      {
+        "ref": "AIM 7-1-12"
+      },
+      {
+        "ref": "AIM 7-1-9"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 22"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-004",
+    "acs": [
+      "IR.I.C.K1d",
+      "IR.I.C.K3c",
+      "IR.I.C.R7",
+      "IR.I.B.R1a",
+      "IR.III.B.R3"
+    ],
+    "title": "Destination forecast slides below the alternate threshold",
+    "difficulty": 2,
+    "situation": "Before departure the TAF shows your destination with a 2,500-foot ceiling and 5 miles at your ETA, with a TEMPO of 1,200 feet and 2 miles beginning 30 minutes after you arrive. You planned fuel to destination plus 45 minutes only.",
+    "decision_points": [
+      {
+        "prompt": "Do you need an alternate?",
+        "strong_response": "Yes. The no-alternate condition requires at least 2,000 feet ceiling and 3 miles from one hour before to one hour after ETA. The TEMPO falls inside that window, so I file an alternate that meets its alternate minimums and carry fuel to fly there plus 45 minutes.",
+        "red_flags": [
+          "Using only the ETA conditions",
+          "Ignoring TEMPO because it is temporary"
+        ]
+      },
+      {
+        "prompt": "How do you pick the alternate?",
+        "strong_response": "I want a different weather pattern, an approach I am equipped and proficient for, suitable alternate minimums and NOTAMs, fuel and services, and a realistic distance. Then I recompute usable fuel with taxi, climb and expected delays.",
+        "red_flags": [
+          "Choosing the closest airport in the same fog",
+          "Selecting an airport whose approaches are not authorized for alternate use"
+        ]
+      }
+    ],
+    "debrief": "The one-hour-before to one-hour-after window exists to absorb forecast timing error. Treat the legal minimum as a starting point and add margin when a change group is close.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.167"
+      },
+      {
+        "ref": "14 CFR 91.169"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 27"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-005",
+    "acs": [
+      "IR.III.B.R1",
+      "IR.III.B.R2",
+      "IR.III.B.R3",
+      "IR.III.B.K1",
+      "IR.I.C.R7"
+    ],
+    "title": "Unplanned hold with fuel becoming the limit",
+    "difficulty": 3,
+    "situation": "Destination is below minimums and you are waiting for improvement. ATC issues a hold with an EFC 35 minutes away. Your headwinds en route were stronger than forecast and you are 3 gallons behind plan.",
+    "decision_points": [
+      {
+        "prompt": "What calculations do you make before accepting the EFC?",
+        "strong_response": "I note actual fuel and burn, time from the fix to destination including approach and missed approach, time to the alternate and the 45-minute reserve. That gives a latest time to leave. If it is before the EFC, I say so now.",
+        "red_flags": [
+          "Waiting until the EFC to calculate",
+          "Counting on gauges without cross-checking time and flow"
+        ]
+      },
+      {
+        "prompt": "The EFC is extended twice. How do you communicate?",
+        "strong_response": "I tell ATC my leave-by time and divert when it arrives. If I cannot accept delay at destination I say minimum fuel, and if I need priority I declare an emergency with fuel remaining in minutes.",
+        "red_flags": [
+          "Using 'minimum fuel' while needing priority",
+          "Continuing to hold to avoid an emergency call"
+        ]
+      }
+    ],
+    "debrief": "A fuel decision made as a clock time resists wishful thinking. Communicating early gives ATC options and protects the reserve that the rules and your own limits require.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.167(a)"
+      },
+      {
+        "ref": "AIM 5-5-15"
+      },
+      {
+        "ref": "AIM 6-1-2"
+      },
+      {
+        "ref": "AIM 5-3-8"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-006",
+    "acs": [
+      "IR.II.B.R3",
+      "IR.II.B.K1b",
+      "IR.VII.D.K1",
+      "IR.VII.D.R2",
+      "IR.IV.A.K3"
+    ],
+    "title": "Vacuum failure in cloud",
+    "difficulty": 3,
+    "situation": "In solid cloud on a conventional panel, you notice the airplane seems to be turning although the attitude indicator shows level with a slight bank correction. The suction gauge is near zero.",
+    "decision_points": [
+      {
+        "prompt": "How do you identify what failed?",
+        "strong_response": "I cross-check turn coordinator, altimeter, VSI, airspeed and compass. If they agree with each other and disagree with the attitude and heading indicators, the vacuum instruments are bad. I level wings on the turn coordinator, stabilize altitude and airspeed, then cover the failed instruments.",
+        "red_flags": [
+          "Following the attitude indicator because it is the biggest instrument",
+          "Making large corrections before cross-checking"
+        ]
+      },
+      {
+        "prompt": "What do you ask ATC for?",
+        "strong_response": "I report the failure and the effect on my capability, ask for no-gyro vectors, the nearest VMC or the best approach, and use timed standard-rate turns. I consider it urgent or an emergency and say so.",
+        "red_flags": [
+          "Continuing to destination into worsening weather without telling ATC",
+          "Accepting a complex procedure while partial panel"
+        ]
+      }
+    ],
+    "debrief": "Gradual gyro failure is hazardous because it looks like normal flight. Disciplined cross-check and early simplification restore safety margins.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.187"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-007",
+    "acs": [
+      "IR.VII.D.K2",
+      "IR.VII.D.R1",
+      "IR.VII.D.R3",
+      "IR.II.B.K1c",
+      "IR.VI.B.R3"
+    ],
+    "title": "PFD failure on the approach",
+    "difficulty": 3,
+    "situation": "Flying a glass-panel airplane on an ILS in IMC, the primary flight display goes blank about two miles outside the final approach fix.",
+    "decision_points": [
+      {
+        "prompt": "What is your immediate priority?",
+        "strong_response": "Fly the airplane using the standby instruments or reversionary display, hold attitude and a known power setting, and stabilize. If the displays or guidance are not clearly reliable and I am not set up, I go around or request vectors to reconfigure away from the approach.",
+        "red_flags": [
+          "Troubleshooting menus while descending",
+          "Continuing without confirming the source of navigation guidance"
+        ]
+      },
+      {
+        "prompt": "You have the reversionary display working. Do you continue?",
+        "strong_response": "I confirm which data are valid, the CDI source, the autopilot status and remaining capability, and whether I am stable and proficient in that setup. I report the failure to ATC and, unless all is clear, climb, brief again and try with less pressure.",
+        "red_flags": [
+          "Not reporting the malfunction",
+          "Assuming the autopilot still has correct inputs"
+        ]
+      }
+    ],
+    "debrief": "Reversionary modes help only if practised. The choice to discontinue should be available and unembarrassing whenever setup is rushed.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.187"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-008",
+    "acs": [
+      "IR.II.B.K1c",
+      "IR.I.C.R2",
+      "IR.VII.A.R1",
+      "IR.III.A.K2"
+    ],
+    "title": "Alternator failure at night",
+    "difficulty": 3,
+    "situation": "At night in IMC the low voltage annunciator lights and the ammeter shows discharge. The nearest airport with ceilings above 1,500 feet is 40 minutes away; your destination is 55.",
+    "decision_points": [
+      {
+        "prompt": "What do you do first?",
+        "strong_response": "I follow the POH checklist, including the permitted reset, then shed all nonessential load. I tell ATC, declare the appropriate level of urgency, and choose the airport with the best combination of distance, weather and approach, since battery life is limited and uncertain.",
+        "red_flags": [
+          "Pressing on to destination",
+          "Trusting a nominal battery time"
+        ]
+      },
+      {
+        "prompt": "The radios and transponder are about to fail. How do you plan the rest?",
+        "strong_response": "I ask ATC to clear the approach and note my route and arrival time, set up a handheld radio and backup navigation, squawk 7600 if two-way communication is lost and the transponder still works, and use gear and flaps thoughtfully according to their power needs.",
+        "red_flags": [
+          "No plan for loss of radio",
+          "Using high-draw equipment needlessly on final"
+        ]
+      }
+    ],
+    "debrief": "Telling ATC while radios still work converts a future lost-communication situation into a coordinated arrival.",
+    "sources": [
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.185"
+      },
+      {
+        "ref": "14 CFR 91.187"
+      },
+      {
+        "ref": "AIM 6-4-1"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-009",
+    "acs": [
+      "IR.VII.A.K1",
+      "IR.VII.A.R2",
+      "IR.III.A.K3",
+      "IR.I.C.K3b"
+    ],
+    "title": "Lost communications with an expected higher altitude",
+    "difficulty": 2,
+    "situation": "You are cruising in IMC at 7,000 feet. ATC told you to expect 9,000 ten minutes later, and your last clearance limit is the destination airport. Minimum altitude on the current segment is 5,000 and on a later segment 8,000. The radios go silent.",
+    "decision_points": [
+      {
+        "prompt": "What altitudes and route do you fly?",
+        "strong_response": "I squawk 7600 and try other radios and frequencies. Route is the last assigned. Altitude is the highest of assigned, minimum and expected for each segment: I hold 7,000 until the expected-further time, then climb to 9,000. If the 8,000 segment begins before that time, I climb to 8,000 as needed to meet it.",
+        "red_flags": [
+          "Descending to the lower minimum",
+          "Climbing immediately to the highest altitude heard"
+        ]
+      },
+      {
+        "prompt": "You break out into good VFR 30 minutes short. Continue the IFR plan?",
+        "strong_response": "No. In VFR conditions I continue VFR and land as soon as practicable, using judgment about a suitable airport, then notify ATC or Flight Service by phone.",
+        "red_flags": [
+          "Flying back into IMC to follow the filed route",
+          "Failing to close the flight plan after landing"
+        ]
+      }
+    ],
+    "debrief": "The rule builds a predictable path ATC can protect. VMC changes the priority to getting out of the IFR system safely.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.185"
+      },
+      {
+        "ref": "AIM 6-4-1"
+      },
+      {
+        "ref": "AIM 6-4-2"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-010",
+    "acs": [
+      "IR.I.C.K5",
+      "IR.III.A.K1",
+      "IR.V.B.K1",
+      "IR.V.B.R1"
+    ],
+    "title": "Departing a nontowered airport into low ceilings",
+    "difficulty": 2,
+    "situation": "You receive a clearance by phone at a nontowered mountain airport with a 400-foot ceiling and a 1525Z void time. The airport has an obstacle departure procedure with a 350 feet per nautical mile climb gradient.",
+    "decision_points": [
+      {
+        "prompt": "Is it legal and wise to depart?",
+        "strong_response": "Part 91 sets no takeoff minimum for this operation, so wisdom governs. I need a climb gradient my airplane can meet at this weight and density altitude, a planned departure procedure, and a way back or an alternate airport within minimums. If I cannot meet them, I do not go.",
+        "red_flags": [
+          "Going because no takeoff minimum applies",
+          "Not converting the gradient into feet per minute"
+        ]
+      },
+      {
+        "prompt": "Taxi delays put you at 1524 with the run-up incomplete. What next?",
+        "strong_response": "I do not rush. After 1525 I do not take off IFR; I call ATC with intentions before the advised time and request a new release.",
+        "red_flags": [
+          "Rushing the run-up",
+          "Departing late without notifying ATC"
+        ]
+      }
+    ],
+    "debrief": "Departure carries the thinnest margins of the flight: low altitude, high workload and no return approach unless you planned one.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.175(f)"
+      },
+      {
+        "ref": "AIM 5-2-7"
+      },
+      {
+        "ref": "AIM 5-2-9"
+      },
+      {
+        "ref": "14 CFR 91.173"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-011",
+    "acs": [
+      "IR.V.B.K2",
+      "IR.V.B.R2",
+      "IR.V.B.R3",
+      "IR.III.A.R2",
+      "IR.III.A.R4"
+    ],
+    "title": "Vectored off the departure procedure",
+    "difficulty": 2,
+    "situation": "After takeoff in marginal weather you are flying a departure procedure. Approach vectors you toward rising terrain on a heading and assigns an altitude lower than the chart shows for that area, using a call sign similar to yours.",
+    "decision_points": [
+      {
+        "prompt": "How do you respond?",
+        "strong_response": "I question it immediately: confirm the instruction was for my full call sign, state the terrain concern and ask for a higher altitude or a different heading. I keep climbing as needed for safety and tell ATC.",
+        "red_flags": [
+          "Complying because radar must know",
+          "Reading back with only part of the call sign"
+        ]
+      },
+      {
+        "prompt": "In a gap between clouds you see traffic your traffic display does not show. What does this say?",
+        "strong_response": "Traffic equipment has limits and not every aircraft appears, so I look outside whenever conditions permit, maneuver to avoid as needed and tell ATC.",
+        "red_flags": [
+          "Looking only at the screen",
+          "Waiting for ATC to call the traffic"
+        ]
+      }
+    ],
+    "debrief": "Radar vectors do not remove the pilot's responsibility for terrain awareness or for verifying that an instruction was meant for them.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.123"
+      },
+      {
+        "ref": "14 CFR 91.177"
+      },
+      {
+        "ref": "AIM 4-4-1"
+      },
+      {
+        "ref": "AIM 4-4-7"
+      },
+      {
+        "ref": "14 CFR 91.3(b)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-012",
+    "acs": [
+      "IR.VI.A.K4",
+      "IR.VI.A.R5",
+      "IR.VI.A.R7",
+      "IR.VI.C.K1",
+      "IR.VI.C.R4"
+    ],
+    "title": "Unstable nonprecision approach at minimums",
+    "difficulty": 2,
+    "situation": "On an RNAV approach to LNAV minimums with a gusty crosswind you are late descending. At one mile from the missed approach point you see runway lights briefly, high and fast.",
+    "decision_points": [
+      {
+        "prompt": "Do you continue?",
+        "strong_response": "No. Going below MDA requires a position for a normal descent and normal maneuvers, required flight visibility and a required visual reference held. Unstable and high, I execute the missed approach.",
+        "red_flags": [
+          "Diving to the runway",
+          "Accepting a brief glimpse as enough"
+        ]
+      },
+      {
+        "prompt": "How do you fly the missed approach if you decide early?",
+        "strong_response": "I add power, pitch up and configure per the POH, continue along the lateral track to the missed approach point before turning unless ATC directs otherwise, then fly the published procedure and tell ATC.",
+        "red_flags": [
+          "Turning early",
+          "Fixating on the GPS before establishing the climb"
+        ]
+      }
+    ],
+    "debrief": "Stabilized criteria set in advance make the go-around a routine action instead of a debate at low altitude.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.175(c)"
+      },
+      {
+        "ref": "14 CFR 91.175(e)"
+      },
+      {
+        "ref": "AIM 5-4-21"
+      },
+      {
+        "ref": "FAA-H-8083-16B ch. 4"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-013",
+    "acs": [
+      "IR.VI.B.R7",
+      "IR.VI.E.R3",
+      "IR.VI.E.K2",
+      "IR.VI.E.R2",
+      "IR.VI.B.K1"
+    ],
+    "title": "Visual references at decision altitude",
+    "difficulty": 2,
+    "situation": "On an ILS with visibility at minimums you reach DA and see only the approach lights, with rain and darkness.",
+    "decision_points": [
+      {
+        "prompt": "May you continue, and how low?",
+        "strong_response": "If flight visibility meets the chart, I am in position for a normal landing and the approach lights are distinctly visible, I may continue to 100 feet above the touchdown zone elevation. To go lower on lights alone I need the red terminating or side row bars; otherwise another listed reference.",
+        "red_flags": [
+          "Descending to touchdown on approach lights alone",
+          "Looking outside and dropping the glidepath scan"
+        ]
+      },
+      {
+        "prompt": "At 80 feet the runway vanishes in heavy rain. What now?",
+        "strong_response": "I go around immediately and fly the published missed approach, then decide whether to try again, wait or divert.",
+        "red_flags": [
+          "Holding the descent hoping to reacquire",
+          "Flying a visual segment below the glidepath"
+        ]
+      }
+    ],
+    "debrief": "The transition to visual references is where pilots sink below the path. Keep an instrument cross-check until the runway picture is firm.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.175(c)"
+      },
+      {
+        "ref": "14 CFR 91.175(e)"
+      },
+      {
+        "ref": "FAA-H-8083-16B ch. 4"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-014",
+    "acs": [
+      "IR.VI.D.R2",
+      "IR.VI.D.R3",
+      "IR.VI.D.R6",
+      "IR.VI.D.R7",
+      "IR.VI.D.K1"
+    ],
+    "title": "Night circle to land with marginal visibility",
+    "difficulty": 3,
+    "situation": "At night with 1,000 feet and 2 miles you are cleared for an approach with a circle to land on an unfamiliar runway near higher terrain.",
+    "decision_points": [
+      {
+        "prompt": "How do you decide whether to circle?",
+        "strong_response": "I check chart notes and restrictions, category for my maneuvering speed, the circling area and obstacles, and my night proficiency. If margin is thin, I request a straight-in runway, hold or divert.",
+        "red_flags": [
+          "Circling out of habit",
+          "Ignoring a chart note restricting circling"
+        ]
+      },
+      {
+        "prompt": "On downwind a cloud hides the runway. What do you do?",
+        "strong_response": "I start the missed approach at once: climbing turn toward the landing runway, then continue to the published missed approach course, telling ATC.",
+        "red_flags": [
+          "Descending to keep the runway in view",
+          "Turning away from the airport toward unknown terrain"
+        ]
+      }
+    ],
+    "debrief": "Circling combines low altitude, turns and divided attention. Losing sight of the airport ends the maneuver.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.175(e)"
+      },
+      {
+        "ref": "AIM 5-4-7"
+      },
+      {
+        "ref": "AIM 5-4-20"
+      },
+      {
+        "ref": "AIM 5-4-21"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-015",
+    "acs": [
+      "IR.V.A.K2",
+      "IR.V.A.R3",
+      "IR.V.A.R1",
+      "IR.VI.A.K2",
+      "IR.VI.A.R2",
+      "IR.II.B.R2"
+    ],
+    "title": "GPS degradation during an approach",
+    "difficulty": 3,
+    "situation": "Approaching the initial fix on an RNAV approach, your receiver posts an integrity warning and the LPV annunciation disappears. A ground-based approach is available.",
+    "decision_points": [
+      {
+        "prompt": "Do you continue the RNAV approach?",
+        "strong_response": "I act on the annunciation: without the integrity or service level required I do not continue to those minimums. I check what level remains, and if not adequate, tell ATC and request the ground-based approach or vectors.",
+        "red_flags": [
+          "Continuing because the moving map looks right",
+          "Using a tablet for guidance"
+        ]
+      },
+      {
+        "prompt": "How do you set up the ILS or VOR quickly?",
+        "strong_response": "I ask for vectors or a hold, tune and identify the station, set the course and CDI source to the ground radio, check VOR currency if relevant, brief the chart and then accept the approach.",
+        "red_flags": [
+          "Skipping the identifier",
+          "Leaving the CDI on GPS"
+        ]
+      }
+    ],
+    "debrief": "A slower, correctly set up approach is better than a hurried reversion. Practising ground-based navigation keeps this option real.",
+    "sources": [
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "AIM 1-1-18"
+      },
+      {
+        "ref": "AIM 5-3-3"
+      },
+      {
+        "ref": "14 CFR 91.171"
+      },
+      {
+        "ref": "14 CFR 91.187"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-016",
+    "acs": [
+      "IR.IV.B.K1",
+      "IR.IV.B.K2",
+      "IR.IV.B.R1",
+      "IR.IV.B.R5",
+      "IR.IV.A.R2",
+      "IR.IV.B.R9"
+    ],
+    "title": "Upset after a distraction in cloud",
+    "difficulty": 3,
+    "situation": "While programming a reroute in IMC with the autopilot off, you look up to rising airspeed, a steep bank and unwinding altitude, while your body says you are level.",
+    "decision_points": [
+      {
+        "prompt": "How do you recover?",
+        "strong_response": "I trust the instruments over sensation. In a nose-low upset I reduce power, level the wings, then gently raise the nose to level flight, without abrupt loading, then restore power and retrim.",
+        "red_flags": [
+          "Pulling back before leveling the wings",
+          "Following bodily sensation"
+        ]
+      },
+      {
+        "prompt": "What changes afterward to prevent recurrence?",
+        "strong_response": "I tell ATC, ask for vectors or delay the reroute, engage the autopilot if reliable, and program in short glances with the airplane trimmed first.",
+        "red_flags": [
+          "Resuming programming immediately",
+          "Not telling ATC the reroute must wait"
+        ]
+      }
+    ],
+    "debrief": "Most loss of control in instrument conditions starts as a task-priority failure. Aviate first, and ask for time.",
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-017",
+    "acs": [
+      "IR.I.A.R1",
+      "IR.I.A.R2",
+      "IR.I.A.R4",
+      "IR.I.C.R4",
+      "IR.I.C.R3"
+    ],
+    "title": "Current but not proficient",
+    "difficulty": 2,
+    "situation": "You completed your six approaches five months ago, all with autopilot in good weather. A business trip requires an approach near minimums at an unfamiliar airport, in an airplane with different avionics.",
+    "decision_points": [
+      {
+        "prompt": "Are you legal, and are you ready?",
+        "strong_response": "I am current if tasks and logging meet the rule, but recency in actual conditions, hand-flying and these avionics are weak. I would not fly this as planned.",
+        "red_flags": [
+          "Equating currency with proficiency",
+          "Planning to learn the box en route"
+        ]
+      },
+      {
+        "prompt": "The client insists. What options do you present?",
+        "strong_response": "Fly with an instructor or qualified pilot, train beforehand, raise my minimums and add a solid alternate, leave earlier for better weather, or use another way to travel.",
+        "red_flags": [
+          "Lowering minimums for this one trip",
+          "Hiding the doubt"
+        ]
+      }
+    ],
+    "debrief": "Offering alternatives makes a safe answer easier to deliver. Personal minimums only work when set before the pressure arrives.",
+    "sources": [
+      {
+        "ref": "14 CFR 61.57(c)"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      }
+    ]
+  }
+]
