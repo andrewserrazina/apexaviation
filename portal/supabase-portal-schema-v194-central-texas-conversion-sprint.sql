@@ -4,6 +4,8 @@
 -- v190-v193 are reserved by AO-OPS-003 (PR #414); this marketing
 -- migration intentionally uses the next available nonconflicting version.
 -- Adds lead attribution compatibility and exactly-once local conversion identity.
+-- Canonical email identity is lower(trim(email)); this migration does not
+-- rewrite existing lead rows, so production preflight must run first.
 
 begin;
 
@@ -25,7 +27,7 @@ create index if not exists leads_conversion_touch_source_idx
 -- instead of creating two rows. Apply only after the owner verifies that
 -- current production email values are already deduplicated.
 create unique index if not exists leads_normalized_email_unique
-  on public.leads ((lower(email)))
+  on public.leads ((lower(trim(email))))
   where email is not null;
 
 -- The client sends this only after the CRM insert is confirmed and derives

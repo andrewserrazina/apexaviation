@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SITE = path.join(ROOT, '..', 'site')
 const read = (name) => readFileSync(path.join(SITE, name), 'utf8')
+const V194 = readFileSync(path.join(ROOT, 'supabase-portal-schema-v194-central-texas-conversion-sprint.sql'), 'utf8')
+const CAPTURE = readFileSync(path.join(ROOT, 'supabase/functions/capture-waitlist-lead/index.ts'), 'utf8')
 
 function extractBlock(src, marker) {
   const start = src.indexOf(marker)
@@ -71,5 +73,14 @@ describe('Central Texas conversion sprint', () => {
     expect(submit.indexOf('captureWaitlistLead(form)')).toBeLessThan(submit.indexOf("'flight_training_lead_created'"))
     const eventProps = submit.slice(submit.indexOf('const eventProps'), submit.indexOf("'flight_training_lead_created'"))
     expect(eventProps).not.toMatch(/email|full_name|firstName|lastName/i)
+  })
+
+  it('uses lower(trim(email)) consistently without rewriting existing records', () => {
+    expect(V194).toContain('on public.leads ((lower(trim(email))))')
+    expect(V194).not.toContain('on public.leads ((lower(email)))')
+    expect(CAPTURE).toContain('return value.trim().toLowerCase()')
+    expect(CAPTURE).toContain('normalizeEmail(lead.email || \'\') === email')
+    expect(CAPTURE).toContain('email: email,')
+    expect(V194).toContain('does not\n-- rewrite existing lead rows')
   })
 })

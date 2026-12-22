@@ -23,6 +23,20 @@ The AO-OPS-003 v193 identifier remains reserved by PR #414 even though its produ
 
 The migration remains prepared only and was not executed.
 
+## Email normalization correction
+
+The canonical lead email identity is **`lower(trim(email))`** in every layer:
+
+- v194 creates `leads_normalized_email_unique` on `lower(trim(email))`.
+- `capture-waitlist-lead` normalizes submitted email values before validation,
+  deduplication, persistence, and recovery logging.
+- Deduplication normalizes candidate legacy values in memory, so existing rows
+  with case or surrounding whitespace are recognized without rewriting them.
+- The preflight below must use the same `lower(trim(email))` expression before
+  the unique index is created.
+
+No existing lead records are changed by this correction.
+
 ## Duplicate-email preflight (production, read-only)
 
 Executed an aggregate-only query against the production Supabase project. It grouped `public.leads` by `lower(trim(email))` and returned no email values.
@@ -49,7 +63,7 @@ The duplicate preflight passed, so the proposed normalized-email unique index ha
 ### Before execution
 
 1. Confirm the target project and owner approval.
-2. Re-run the aggregate duplicate-email preflight and stop if `conflict_groups > 0` or `excess_rows > 0`.
+2. Re-run the aggregate duplicate-email preflight using `lower(trim(email))` and stop if `conflict_groups > 0` or `excess_rows > 0`.
 3. Capture a schema/row-count baseline for `public.leads` and `public.analytics_events` without exporting PII.
 4. Confirm the remote migration history still has AO-OPS-003 `v190`–`v193` reserved and that no other migration has claimed `v194`.
 5. Review the SQL and rollback statements; do not use a dashboard-generated or renamed copy.
@@ -71,10 +85,19 @@ After a successful commit, verify only schema metadata and aggregate row counts:
 
 ## Verification
 
+- Normalization correction targeted tests: `2` files / `21` tests passed locally.
 - Existing PR test report: targeted/relevant suite `11` files / `872` tests passed; full portal suite `83` files / `2,099` tests passed.
 - Browser checks recorded in the original PR report: desktop page loaded with three visible fields; 390px mobile check had three fields, a 51px submit button, and no horizontal overflow.
 - Mocked success verification recorded CRM persistence before `flight_training_lead_created`; analytics properties contained no email/name.
 - Public-content inspection confirms the launch claims and pricing qualification listed above.
+
+## Final production authorization checkpoint
+
+Production execution is **not authorized by this PR update**. Before anyone
+applies v194, the owner must explicitly approve the exact tracked SQL after a
+fresh `lower(trim(email))` duplicate preflight, schema/row-count baseline, and
+migration-history check. Approval must cover the target project, execution
+operator, rollback readiness, and post-commit metadata/count verification.
 
 ## Scope limits and release gate
 

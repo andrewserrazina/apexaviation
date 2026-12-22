@@ -52,6 +52,11 @@ const buildNotesSrc = extractBlock(source, 'function buildNotes(', 'buildNotes')
     /function buildNotes\(\s*pageSource: string,\s*zip: string,\s*services: string\[\],\s*trainingGoal: string,\s*targetStartMonth: string,\s*ratesWork: string,\s*lessonWindow1: string,\s*lessonWindow2: string,\s*\): string \{/,
     'function buildNotes(pageSource, zip, services, trainingGoal, targetStartMonth, ratesWork, lessonWindow1, lessonWindow2) {'
   )
+const normalizeEmailSrc = extractBlock(source, 'function normalizeEmail(', 'normalizeEmail')
+  .replace(
+    'function normalizeEmail(value: string): string {',
+    'function normalizeEmail(value) {'
+  )
 const emailShapeSrc = extractLine(source, 'const EMAIL_SHAPE', 'EMAIL_SHAPE')
 const shouldUpgradeNameSrc = extractBlock(source, 'function shouldUpgradeName(', 'shouldUpgradeName')
   .replace(
@@ -83,6 +88,12 @@ const shouldUpgradeName = new Function(`
   ${emailShapeSrc}
   ${shouldUpgradeNameSrc}
   return shouldUpgradeName
+`)()
+
+// eslint-disable-next-line no-new-func
+const normalizeEmail = new Function(`
+  ${normalizeEmailSrc}
+  return normalizeEmail
 `)()
 
 // eslint-disable-next-line no-new-func
@@ -190,6 +201,13 @@ describe('shouldUpgradeName() (real shipped source, executed)', () => {
     expect(shouldUpgradeName('andrew@email.com', 'andrew@email.com')).toBe(false)
     expect(shouldUpgradeName('andrew@email.com', '')).toBe(false)
     expect(shouldUpgradeName('andrew@email.com', '   ')).toBe(false)
+  })
+})
+
+describe('normalizeEmail() (real shipped source, executed)', () => {
+  it('uses lower(trim(email)) as the canonical application value', () => {
+    expect(normalizeEmail('  Student@Example.COM  ')).toBe('student@example.com')
+    expect(normalizeEmail('student@example.com')).toBe('student@example.com')
   })
 })
 

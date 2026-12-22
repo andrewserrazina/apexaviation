@@ -63,6 +63,13 @@ function escapeIlike(value: string): string {
   return value.replace(/[\\%_]/g, (c) => '\\' + c)
 }
 
+// Canonical email identity is lower(trim(email)) everywhere this function
+// validates, deduplicates, and persists a lead. Existing rows are not
+// rewritten; the application compares their normalized value in memory.
+function normalizeEmail(value: string): string {
+  return value.trim().toLowerCase()
+}
+
 // The exact service checkbox values home.html's waitlist form submits
 // (site/home.html's #waitlistForm) -- kept here, not trusted from the
 // client, so a lead's location_segment can't be spoofed or drift out
@@ -161,7 +168,7 @@ serve(async (req) => {
 
   try {
     const body = await req.json()
-    const email = typeof body.email === 'string' ? body.email.trim() : ''
+    const email = typeof body.email === 'string' ? normalizeEmail(body.email) : ''
     const firstName = typeof body.firstName === 'string' ? body.firstName.trim() : ''
     const lastName = typeof body.lastName === 'string' ? body.lastName.trim() : ''
     const providedFullName = typeof body.fullName === 'string' ? body.fullName.trim() : ''
@@ -200,11 +207,15 @@ serve(async (req) => {
     // this submission brings a real name where only a placeholder
     // existed, upgrade it (see shouldUpgradeName() above); never send
     // a second admin notification for an already-known lead.
-    const { data: existing } = await supabase
+    const { data: existingRows } = await supabase
       .from('leads')
-      .select('id, full_name, geographic_qualification')
-      .ilike('email', escapeIlike(email))
-      .maybeSingle()
+      .select('id, email, full_name, geographic_qualification')
+      // The broad literal match admits legacy rows with surrounding
+      // whitespace; normalizeEmail() below is the authoritative equality
+      // check and rejects substring false positives.
+      .ilike('email', `%${escapeIlike(email)}%`)
+      .limit(100)
+    const existing = (existingRows || []).find((lead) => normalizeEmail(lead.email || '') === email)
 
     const geoQualification = classifyGeographicQualification(pageSource)
 
@@ -233,7 +244,7 @@ serve(async (req) => {
       .from('leads')
       .insert({
         full_name: fullName,
-        email,
+        email: email,
         stage: 'inquiry',
         referral_source: 'Website',
         geographic_qualification: geoQualification,
@@ -250,11 +261,12 @@ serve(async (req) => {
       // normalized-email uniqueness guard, return the same idempotent
       // success shape as the ordinary duplicate branch.
       if (insertError.code === '23505') {
-        const { data: racedExisting } = await supabase
+        const { data: racedExistingRows } = await supabase
           .from('leads')
-          .select('id')
-          .ilike('email', escapeIlike(email))
-          .maybeSingle()
+          .select('id, email')
+          .ilike('email', `%${escapeIlike(email)}%`)
+          .limit(100)
+        const racedExisting = (racedExistingRows || []).find((lead) => normalizeEmail(lead.email || '') === email)
         if (racedExisting) {
           return new Response(JSON.stringify({ ok: true, duplicate: true, lead_id: racedExisting.id }), {
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },
