@@ -29,7 +29,8 @@ const BOOTSTRAP = `
     select exists (select 1 from public.profiles where id = p_uid and role = 'admin') $$;
   create table public.dpe_categories (id text primary key, label text, exam_type text);
   create table public.dpe_questions (id text primary key, category text, question text, model_answer text,
-    dpe_evaluating text, real_world_application text, sort_order int, exam_type text);
+    dpe_evaluating text, real_world_application text, sort_order int, exam_type text,
+    common_mistakes text, acs_reference text);
   insert into public.dpe_categories values ('wx', 'Weather', 'private_pilot'), ('ifr', 'IFR', 'instrument');
   insert into public.dpe_questions values ('wx-1','wx','pp q','a','e','r',0,'private_pilot'),
     ('ifr-1','ifr','hidden q','a','e','r',0,'instrument');
@@ -235,5 +236,26 @@ describe('rollback', () => {
     await db.exec(ROLLBACK)
     expect(await rows(`select 1 from pg_tables where tablename like 'checkride_%'`)).toEqual([])
     expect(await rows(`select id from public.get_daily_question('instrument')`)).toEqual([])
+  })
+})
+
+describe('publishing approved Private Pilot revisions', () => {
+  const PUBLISH = read('checkride-publish-ppl-revisions.sql')
+  const revision = { revises: 'wx-1', revision_reason: 'r', question: 'new q', model_answer: 'new a', common_mistakes: ['m1', 'm2'], dpe_evaluating: 'e2', real_world: 'r2' }
+
+  it('changes nothing until approved, then updates in place once with a backup', async () => {
+    const id = await seedItem('private_airplane', 'PPL-Q-REV-wx-1', revision)
+    await db.exec(PUBLISH)
+    expect((await rows(`select question from public.dpe_questions where id='wx-1'`))[0].question).toBe('pp q')
+
+    await approve(id)
+    await asSuper()
+    await db.exec(PUBLISH)
+    await db.exec(PUBLISH)
+    expect((await rows(`select question, common_mistakes from public.dpe_questions where id='wx-1'`))[0])
+      .toEqual({ question: 'new q', common_mistakes: 'm1 m2' })
+    const backup = await rows(`select previous->>'question' q from public.dpe_question_revision_backup`)
+    expect(backup).toEqual([{ q: 'pp q' }])
+    expect((await rows(`select question from public.dpe_questions where id='ifr-1'`))[0].question).toBe('hidden q')
   })
 })
