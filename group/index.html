@@ -74,7 +74,7 @@
     .nav__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
     .nav__brand img { height: 30px; width: auto; }
     .nav__brand span { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
-    .nav__links { display: flex; align-items: center; gap: 28px; }
+    .nav__links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .nav__links a {
       font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.75); text-decoration: none;
     }
@@ -84,7 +84,7 @@
       padding: 10px 20px; text-decoration: none; white-space: nowrap;
     }
     .nav__cta:hover { background: #ffc933; }
-    @media (max-width: 1000px) {
+    @media (max-width: 1120px) {
       .nav__inner { flex-wrap: wrap; gap: 12px; }
       .nav__brand span { font-size: 11px; }
       .nav__links { width: 100%; flex-wrap: wrap; gap: 12px 18px; }
@@ -238,7 +238,7 @@
     .footer__brand { display: flex; align-items: center; gap: 12px; }
     .footer__brand img { height: 24px; width: auto; }
     .footer__brand span { font-size: 12px; color: rgba(255,255,255,0.4); }
-    .footer__links { display: flex; gap: 20px; font-size: 13px; }
+    .footer__links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; }
     .footer__links a { color: rgba(255,255,255,0.5); text-decoration: none; }
     .footer__links a:hover { color: var(--gold); }
     .footer__legal { width: 100%; font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 20px; line-height: 1.7; max-width: 900px; }
@@ -279,6 +279,7 @@
         <a href="#services">Available Now</a>
         <a href="#traction">Our Impact</a>
         <a href="#timeline">Our Roadmap</a>
+        <a href="/vision/">Our Vision</a>
         <a href="#aircraft">Partnerships</a>
         <a href="#leadership">About</a>
         <a href="#contact" class="nav__cta">Contact</a>
@@ -639,6 +640,7 @@
         <span>&copy; 2026 Apex Aviation Training Group LLC. All rights reserved.</span>
       </div>
       <div class="footer__links">
+        <a href="/vision/">Our Vision</a>
         <a href="https://apexaviationtx.com" target="_blank" rel="noopener">Apex Aviation Training</a>
         <a href="mailto:info@apexaviationtx.com">Contact</a>
       </div>
