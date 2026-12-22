@@ -23,7 +23,7 @@ const COLLECTIONS = {
   study_recommendations: { code: 'T', required: ['title', 'area', 'read', 'practice'] },
 }
 
-const BANNED = [/pass[- ]rate/i, /guarantee/i, /faa[- ](approved|endorsed)/i, /endorsed by/i, /examiners? (always|never|love)/i, /in my experience/i]
+const BANNED = [/pass[- ]rate/i, /guarantee[ds]? (that )?(you|a student|the applicant)?\s*(will )?(to )?pass/i, /pass(ing)? (is )?guaranteed/i, /(pass|checkride) guarantee/i, /faa[- ](approved|endorsed)/i, /endorsed by/i, /examiners? (always|never|love)/i, /in my experience/i]
 const PLAIN_SOURCES = ['FAA Chart Supplement', "FAA Aeronautical Chart Users' Guide", 'POH/AFM']
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'))
