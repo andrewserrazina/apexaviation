@@ -83,7 +83,7 @@
       },
       {
         "item": "GPS planning",
-        "detail": "Restrictions depend on equipment; plan LNAV or circling (or LNAV/VNAV with baro-VNAV) at the alternate",
+        "detail": "Non-WAAS (TSO-C129/C196): needs FDE and a RAIM prediction, GPS approach at destination or alternate, not both. Plan LNAV or circling (LNAV/VNAV with approved baro-VNAV) at the alternate",
         "source": "AIM 1-1-17"
       }
     ],
@@ -96,6 +96,9 @@
       },
       {
         "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "AIM 1-1-18"
       }
     ]
   },
@@ -134,7 +137,7 @@
       },
       {
         "item": "Clearance limit is not an approach fix",
-        "detail": "Leave at EFC, or on arrival if none; proceed to a fix where an approach begins and arrive as close as possible to ETA",
+        "detail": "Leave at EFC, or on arrival if none; proceed to a fix where an approach begins and commence descent or descent and approach as close as possible to ETA",
         "source": "14 CFR 91.185(c)"
       },
       {

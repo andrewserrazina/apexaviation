@@ -193,7 +193,7 @@
     ],
     "title": "Unplanned hold with fuel becoming the limit",
     "difficulty": 3,
-    "situation": "Destination is below minimums for improvement, and ATC issues a hold with an EFC 35 minutes away. Your headwinds en route were stronger than forecast and you are 3 gallons behind plan.",
+    "situation": "Destination is below minimums and you are waiting for improvement. ATC issues a hold with an EFC 35 minutes away. Your headwinds en route were stronger than forecast and you are 3 gallons behind plan.",
     "decision_points": [
       {
         "prompt": "What calculations do you make before accepting the EFC?",

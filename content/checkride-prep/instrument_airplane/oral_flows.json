@@ -21,7 +21,7 @@
     "prompt": "What must you personally have to act as PIC on this flight under IFR?",
     "expected": "Pilot certificate with instrument rating, the appropriate medical or BasicMed eligibility, a current flight review, instrument recency under 61.57(c) (six approaches, holding, intercepting and tracking within the preceding six calendar months), passenger recency under 61.57(a), and any endorsements the airplane needs.",
     "if_weak": "Ask what happens when instrument recency has lapsed.",
-    "if_strong": "Ask how long the grace period runs before an instrument proficiency check is the only route."
+    "if_strong": "Ask how long after recency lapses it can still be regained without an instrument proficiency check, and whether IFR flight is allowed meanwhile."
    },
    {
     "level": 2,
@@ -69,6 +69,15 @@
    {
     "ref": "14 CFR 61.57(c)"
    },
+      {
+        "ref": "14 CFR 61.57(d)"
+      },
+      {
+        "ref": "14 CFR 61.23"
+      },
+      {
+        "ref": "14 CFR 61.113(i)"
+      },
    {
     "ref": "14 CFR 91.207"
    },
@@ -296,7 +305,7 @@
    {
     "level": 2,
     "prompt": "You are cleared to descend via the arrival, then vectored off. What altitudes apply?",
-    "expected": "Maintain the last assigned altitude on vectors or unpublished routes until established on a published segment; then published altitudes apply unless ATC says otherwise.",
+    "expected": "Being vectored off cancels the STAR and its altitude and speed restrictions; fly the altitude ATC assigns. On an approach clearance, hold the last assigned altitude until established on a published segment; then published altitudes apply unless ATC says otherwise.",
     "if_weak": "Ask what established means.",
     "if_strong": "Ask when a procedure turn is not permitted."
    },
@@ -333,6 +342,9 @@
    {
     "ref": "AIM 5-4-7"
    },
+      {
+        "ref": "AIM 5-4-1"
+      },
    {
     "ref": "AIM 5-4-20"
    },

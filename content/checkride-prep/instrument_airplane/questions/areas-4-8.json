@@ -1457,7 +1457,7 @@
   "dpe_evaluating": "Ground and satellite precision-type guidance and its verification.",
   "real_world": "Having both in your options widens the choice of destinations and alternates.",
   "requirement_level": "recommended",
-  "caveats": "ACS treatment of LPV as a precision approach depends on published DA and task conditions; confirm with the instructor what the evaluator will accept.",
+  "caveats": "FAA-S-ACS-8C defines a precision approach for the practical test as a standard procedure to a published DA using approved vertical guidance, which is broader than the AIM classification of LPV as APV. Confirm with the instructor what will be flown on the test.",
   "follow_ups": [
    "Why might LPV matter when choosing an alternate?"
   ],
@@ -1467,6 +1467,12 @@
    },
    {
     "ref": "AIM 1-1-18"
+   },
+   {
+    "ref": "AIM 5-4-5"
+   },
+   {
+    "ref": "FAA-S-ACS-8C"
    }
   ]
  },
@@ -2103,8 +2109,8 @@
   ],
   "dpe_evaluating": "Risks of an unstable approach and flying below glidepath.",
   "real_world": "Keep cross-checking the glideslope after you look outside.",
-  "requirement_level": "recommended",
-  "caveats": "The 91.129(e) glidepath requirement applies in Class D; staying on the glidepath is good practice elsewhere.",
+  "requirement_level": "mixed",
+  "caveats": "Regulatory part: 14 CFR 91.129(e)(3) requires an airplane landing on a runway with a VASI to stay at or above the glide path until lower is necessary for a safe landing, in Class D and, through 91.130 and 91.131, Class C and B. The illusion and go-around advice is recommended practice, good elsewhere too.",
   "follow_ups": [
    "Which illusion comes with a wider than usual runway?"
   ],
@@ -2488,7 +2494,7 @@
  {
   "id": "IRA-Q-VII-D-006",
   "acs": [
-   "IR.VII.D.R1",
+   "IR.VII.D.K2",
    "IR.VII.D.R2"
   ],
   "category": "instrument_failures",

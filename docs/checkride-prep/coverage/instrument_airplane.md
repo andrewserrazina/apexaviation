@@ -110,7 +110,7 @@ ACS references: 14 CFR part 91; AC 91-74; FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083
 | Element | Type | ACS wording | Covered by |
 |---|---|---|---|
 | IR.II.A.K1 | Knowledge | The general operational characteristics and limitations of applicable anti-icing and deicing systems, including airframe, propeller, intake, fuel, and pitot-static systems. | IRA-Q-II-A-001, IRA-Q-II-A-002 |
-| IR.II.A.K2 | Knowledge | Flight control systems. | IRA-Q-II-A-003, IRA-Q-II-A-005 |
+| IR.II.A.K2 | Knowledge | Flight control systems. | IRA-Q-II-A-003 |
 | IR.II.A.R1 | Risk management | Operations in icing conditions. | IRA-Q-II-A-004, IRA-S-001, IRA-S-002, IRA-F-05 |
 | IR.II.A.R2 | Risk management | Limitations of anti-icing and deicing systems. | IRA-Q-II-A-004, IRA-S-001 |
 | IR.II.A.R3 | Risk management | Use of automated systems in instrument conditions. | IRA-Q-II-A-005, IRA-S-002 |
@@ -427,8 +427,8 @@ ACS references: 14 CFR part 91; FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-15, FAA-H
 | Element | Type | ACS wording | Covered by |
 |---|---|---|---|
 | IR.VII.D.K1 | Knowledge | Recognizing if primary flight instruments are inaccurate or inoperative, and advising ATC or the evaluator. | IRA-Q-VII-D-001, IRA-Q-VII-D-003, IRA-S-006, IRA-F-05 |
-| IR.VII.D.K2 | Knowledge | Possible failure modes of primary instruments and how to correct or minimize the effect of the loss. | IRA-Q-VII-D-002, IRA-Q-VII-D-003, IRA-Q-VII-D-004, IRA-Q-VII-D-005, IRA-S-007, IRA-F-05 |
-| IR.VII.D.R1 | Risk management | Use of secondary flight displays when primary displays have failed. | IRA-Q-VII-D-004, IRA-Q-VII-D-006, IRA-S-007, IRA-F-05 |
+| IR.VII.D.K2 | Knowledge | Possible failure modes of primary instruments and how to correct or minimize the effect of the loss. | IRA-Q-VII-D-002, IRA-Q-VII-D-003, IRA-Q-VII-D-004, IRA-Q-VII-D-005, IRA-Q-VII-D-006, IRA-S-007 +1 |
+| IR.VII.D.R1 | Risk management | Use of secondary flight displays when primary displays have failed. | IRA-Q-VII-D-004, IRA-S-007, IRA-F-05 |
 | IR.VII.D.R2 | Risk management | Maintaining aircraft control. | IRA-Q-VII-D-002, IRA-Q-VII-D-006, IRA-S-006 |
 | IR.VII.D.R3 | Risk management | Distractions, task prioritization, loss of situational awareness, or disorientation. | IRA-Q-VII-D-007, IRA-S-007, IRA-F-05 |
 | IR.VII.D.S1 | Skill | Advise ATC or the evaluator if unable to comply with a clearance. | — |
@@ -452,21 +452,21 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | Reference | Title | Items citing it |
 |---|---|---:|
 | 14 CFR 61.3 | Requirement for certificates, ratings, privileges, and authorizations | 1 |
-| 14 CFR 61.23 | Medical certificates: Requirement and duration | 2 |
+| 14 CFR 61.23 | Medical certificates: Requirement and duration | 3 |
 | 14 CFR 61.39 | Prerequisites for practical tests | 2 |
 | 14 CFR 61.51 | Pilot logbooks | 2 |
 | 14 CFR 61.56 | Flight review | 1 |
 | 14 CFR 61.57 | Recent flight experience: Pilot in command | 9 |
 | 14 CFR 61.65 | Instrument rating requirements | 2 |
-| 14 CFR 61.113 | Private pilot privileges and limitations: Pilot in command | 1 |
+| 14 CFR 61.113 | Private pilot privileges and limitations: Pilot in command | 2 |
 | 14 CFR 68.3 | Medical education course requirements | 1 |
 | 14 CFR 68.9 | Special Issuance process | 1 |
 | 14 CFR 91.3 | Responsibility and authority of the pilot in command | 15 |
 | 14 CFR 91.7 | Civil aircraft airworthiness | 2 |
-| 14 CFR 91.9 | Civil aircraft flight manual, marking, and placard requirements | 1 |
+| 14 CFR 91.9 | Civil aircraft flight manual, marking, and placard requirements | 2 |
 | 14 CFR 91.17 | Alcohol or drugs | 1 |
 | 14 CFR 91.21 | Portable electronic devices | 1 |
-| 14 CFR 91.103 | Preflight action | 16 |
+| 14 CFR 91.103 | Preflight action | 15 |
 | 14 CFR 91.123 | Compliance with ATC clearances and instructions | 12 |
 | 14 CFR 91.126 | Operating on or in the vicinity of an airport in Class G airspace | 1 |
 | 14 CFR 91.129 | Operations in Class D airspace | 1 |
@@ -491,13 +491,14 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | 14 CFR 91.411 | Altimeter system and altitude reporting equipment tests and inspections | 4 |
 | 14 CFR 91.413 | ATC transponder tests and inspections | 4 |
 | 14 CFR 91.417 | Maintenance records | 1 |
+| 14 CFR 91.527 | Operating in icing conditions | 1 |
 | AIM 1-1-3 | VHF Omni−directional Range (VOR) | 2 |
 | AIM 1-1-4 | VOR Receiver Check | 3 |
 | AIM 1-1-7 | Distance Measuring Equipment (DME) | 2 |
 | AIM 1-1-8 | NAVAID Service Volumes | 2 |
 | AIM 1-1-9 | Instrument Landing System (ILS) | 7 |
 | AIM 1-1-17 | Global Positioning System (GPS) | 16 |
-| AIM 1-1-18 | Wide Area Augmentation System (WAAS) | 11 |
+| AIM 1-1-18 | Wide Area Augmentation System (WAAS) | 12 |
 | AIM 1-2-3 | Use of Suitable Area Navigation (RNAV) Systems on Conventional Procedures and | 2 |
 | AIM 1-2-4 | Recognizing, Mitigating, and Adapting to GPS Jamming and/or Spoofing | 3 |
 | AIM 2-1-1 | Approach Light Systems (ALS) | 3 |
@@ -521,8 +522,8 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | AIM 5-3-2 | Position Reporting | 2 |
 | AIM 5-3-3 | Additional Reports | 11 |
 | AIM 5-3-8 | Holding | 11 |
-| AIM 5-4-1 | Standard Terminal Arrival (STAR) Procedures | 2 |
-| AIM 5-4-5 | INSTRUMENT APPROACH PROCEDURE (IAP) CHARTS | 5 |
+| AIM 5-4-1 | Standard Terminal Arrival (STAR) Procedures | 3 |
+| AIM 5-4-5 | INSTRUMENT APPROACH PROCEDURE (IAP) CHARTS | 6 |
 | AIM 5-4-7 | INSTRUMENT APPROACH PROCEDURES | 8 |
 | AIM 5-4-11 | Radar Approaches | 2 |
 | AIM 5-4-20 | Approach and Landing Minimums | 9 |
@@ -552,6 +553,7 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | AIM 7-1-21 | PIREPs Relating to Turbulence | 1 |
 | AIM 7-1-24 | Microbursts | 1 |
 | AIM 7-1-27 | Thunderstorm Flying | 5 |
+| AIM 7-2-3 | Altimeter Errors | 1 |
 | AIM 8-1-1 | Fitness For Flight | 3 |
 | AIM 8-1-5 | Illusions in Flight | 6 |
 | AIM 8-1-6 | Vision in Flight | 1 |
@@ -604,5 +606,5 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | FAA-H-8083-28B ch. 26 | Aviation Weather Handbook | 1 |
 | FAA-H-8083-28B ch. 27 | Aviation Weather Handbook | 7 |
 | FAA-H-8083-28B ch. 28 | Aviation Weather Handbook | 1 |
-| FAA-S-ACS-8C |  | 4 |
+| FAA-S-ACS-8C |  | 5 |
 | POH/AFM |  | 48 |

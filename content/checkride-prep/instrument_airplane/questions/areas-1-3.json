@@ -862,7 +862,10 @@
         "ref": "POH/AFM"
       },
       {
-        "ref": "14 CFR 91.103(b)"
+        "ref": "14 CFR 91.9"
+      },
+      {
+        "ref": "14 CFR 91.527"
       }
     ]
   },
@@ -1178,7 +1181,7 @@
     "category": "cross_country_planning",
     "difficulty": 3,
     "question": "How do you decide whether an airport is legal as an alternate, especially with only GPS approaches?",
-    "model_answer": "Unless the chart lists different alternate minimums, forecast at my ETA must be at least 600 and 2 for a precision approach or 800 and 2 for a nonprecision approach; with no approach, conditions must allow descent from the MEA and landing under basic VFR. I check the chart for nonstandard or not-authorized notes and NOTAMs. With GPS equipment I plan on a GPS approach at either destination or alternate under the conditions for my receiver type, and at the alternate use LNAV or circling minimums.",
+    "model_answer": "Unless the chart lists different alternate minimums, forecast at my ETA must be at least 600 and 2 for a precision approach or 800 and 2 for a nonprecision approach; with no approach, conditions must allow descent from the MEA and landing under basic VFR. I check the chart for nonstandard or not-authorized notes and NOTAMs. With a non-WAAS TSO-C129 or C196 receiver that has fault detection and exclusion, and a preflight RAIM prediction, I may base a GPS approach at the destination or the alternate, not both; WAAS users may plan it at both. At the alternate I plan LNAV or circling, or LNAV/VNAV with approved baro-VNAV.",
     "explanation": "Alternate minimums are for planning; if you actually divert, the published approach minimums apply. Higher planning numbers give a buffer for forecast error, while the approach chart governs what you can actually do when you get there.",
     "common_mistakes": [
       "Using LPV minimums to qualify a WAAS alternate",
@@ -1187,7 +1190,7 @@
     "dpe_evaluating": "Application of alternate requirements to equipment and airport.",
     "real_world": "Pick an alternate in a different weather pattern with a familiar approach and services.",
     "requirement_level": "regulatory",
-    "caveats": "GPS alternate planning rules differ by receiver TSO and WAAS capability and have been revised over time; verify against the current AIM and the AFM supplement.",
+    "caveats": "GPS alternate planning rules differ by receiver TSO and WAAS capability and have been revised over time; verify against the current AIM and the AFM supplement. AIM 1-1-18 says WAAS users apply the Part 91 nonprecision (800 and 2 standard) weather requirements when planning a GPS approach at the alternate.",
     "follow_ups": [
       "What equipment capability lets you choose a GPS approach for both destination and alternate?"
     ],
@@ -1721,8 +1724,7 @@
   {
     "id": "IRA-Q-II-A-005",
     "acs": [
-      "IR.II.A.R3",
-      "IR.II.A.K2"
+      "IR.II.A.R3"
     ],
     "category": "ifr_systems",
     "difficulty": 2,
@@ -2098,7 +2100,7 @@
     "dpe_evaluating": "Purpose of the check and detection of possible defects.",
     "real_world": "Note any discrepancy and get it resolved before launching into cloud.",
     "requirement_level": "recommended",
-    "caveats": "Allowable altimeter error guidance is in FAA handbooks and the AIM altimetry section; instructor should confirm the figure taught (commonly 75 feet).",
+    "caveats": "AIM 7-2-3 and the Instrument Flying Handbook treat an altimeter more than about 75 feet from field elevation as questionable (AIM wording: 75 feet or greater) and to be referred to a repair station. This is FAA guidance, not a Part 91 rule.",
     "follow_ups": [
       "The altimeter is 100 feet off field elevation with the current setting. Are you going?"
     ],
@@ -2108,6 +2110,9 @@
       },
       {
         "ref": "AIM 1-1-4"
+      },
+      {
+        "ref": "AIM 7-2-3"
       }
     ]
   },
@@ -2149,7 +2154,7 @@
     "category": "flight_deck_check",
     "difficulty": 2,
     "question": "Show me that this airplane is airworthy for IFR. Which inspections do you look for?",
-    "model_answer": "I check the annual within 12 calendar months, a 100-hour if carrying persons for hire or giving instruction for hire in a provided aircraft, airworthiness directives complied with, ELT inspection within 12 months and battery status, transponder within 24 calendar months, and altimeter, static pressure and altitude reporting system within 24 calendar months for IFR in controlled airspace. A VOR check within 30 days if using VOR. ARROW documents and required placards must be aboard.",
+    "model_answer": "I check the annual within 12 calendar months, a 100-hour if carrying persons for hire or giving instruction for hire in a provided aircraft, airworthiness directives complied with, ELT inspection within 12 calendar months and battery status, transponder within 24 calendar months, and altimeter, static pressure and altitude reporting system within 24 calendar months for IFR in controlled airspace. A VOR check within 30 days if using VOR. ARROW documents and required placards must be aboard.",
     "explanation": "Each item has its own clock, and opening the static system can require a new test even inside 24 months. Knowing what starts each clock and what resets it lets you confirm the airplane will stay legal for the whole trip.",
     "common_mistakes": [
       "Treating the annual as covering pitot-static and transponder",
@@ -2585,7 +2590,7 @@
     "category": "holding",
     "difficulty": 2,
     "question": "You are approaching a fix and ATC says, 'Hold north on the 360 radial, left turns, expect further clearance at 1845.' Your heading is 090. Which entry, and how do you correct for wind?",
-    "model_answer": "The hold is north of the fix, so the inbound course is 180 and outbound 360, and left turns put the pattern on the east side. Heading 090, I am arriving from the west, which falls in the direct entry sector: I cross the fix, turn left to about 360, fly outbound on the holding side, then turn left to intercept the 180 course inbound. I draw it to confirm. Inbound I find the wind correction that holds the course, then apply about triple that correction outbound.",
+    "model_answer": "The hold is north of the fix, so the inbound course is 180 and outbound 360, and left turns put the pattern on the east side. Heading 090, I am arriving from the west, which falls in the direct entry sector: I cross the fix, turn left to about 360, fly outbound on the holding side, then turn left to intercept the 180 course inbound. I draw it to confirm. Inbound I find the wind correction that holds the course, then triple that correction outbound, as AIM 5-3-8 recommends.",
     "explanation": "The entry keeps you within protected airspace; drawing it beats memorizing clock positions in a busy moment. It also forces you to picture the holding side before the turn, which is where errors usually start.",
     "common_mistakes": [
       "Applying right-turn sectors to a left-turn hold",
@@ -2594,7 +2599,7 @@
     "dpe_evaluating": "Entry selection and wind correction for nonstandard holds.",
     "real_world": "Draw the fix, inbound course and turn direction on your kneeboard before arrival.",
     "requirement_level": "recommended",
-    "caveats": "Instructor should verify the worked entry geometry; the triple-drift figure is a training technique rather than an AIM requirement, and the 5 degree tolerance applies at sector boundaries.",
+    "caveats": "Instructor should verify the worked entry geometry. Tripling the inbound drift correction outbound and allowing plus or minus 5 degrees of heading when choosing the entry are AIM 5-3-8 recommendations, not regulations.",
     "follow_ups": [
       "How would the entry differ if you arrived heading 040, or heading 310?"
     ],
