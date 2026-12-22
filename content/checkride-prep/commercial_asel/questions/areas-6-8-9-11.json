@@ -35,7 +35,7 @@
     "category": "navigation",
     "difficulty": 1,
     "question": "Walk me through the magnetic compass errors you have to manage and when you trust the compass.",
-    "model_answer": "The compass has variation, the difference between true and magnetic north, and deviation from the aircraft's own magnetic fields, shown on the correction card. Magnetic dip causes turning errors: in the Northern Hemisphere it leads on turns through north and lags on turns through south. It causes acceleration errors on east and west headings: accelerate and it shows a turn toward north, decelerate and toward south. I read it in straight, level, unaccelerated flight, and use that to set the heading indicator.",
+    "model_answer": "The compass has variation, the difference between true and magnetic north, and deviation from the aircraft's own magnetic fields, shown on the correction card. Magnetic dip causes turning errors: in the Northern Hemisphere it lags when turning from a northerly heading and leads when turning from a southerly one, so I roll out early on north and late on south. It causes acceleration errors on east and west headings: accelerate and it shows a turn toward north, decelerate and toward south. I read it in straight, level, unaccelerated flight, and use that to set the heading indicator.",
     "explanation": "A pivoted magnet tries to align with a field that dips toward the pole, so banking or changing speed tilts the card and produces false indications. Knowing the direction of each error lets you anticipate it.",
     "common_mistakes": [
       "Reading the compass during a turn or speed change and taking the value literally",

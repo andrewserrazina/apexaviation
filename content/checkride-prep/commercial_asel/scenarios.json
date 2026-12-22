@@ -3,7 +3,6 @@
     "id": "CAS-S-001",
     "acs": [
       "CA.I.A.K2",
-      "CA.I.A.K4",
       "CA.I.D.R4"
     ],
     "title": "The friend with a business trip",
@@ -162,7 +161,6 @@
     "id": "CAS-S-005",
     "acs": [
       "CA.I.B.K1b",
-      "CA.I.B.R1",
       "CA.I.D.R4"
     ],
     "title": "Past the 100 hours",
@@ -200,12 +198,11 @@
     "acs": [
       "CA.I.B.K3a",
       "CA.I.B.K3d",
-      "CA.II.B.R2",
-      "CA.IX.C.R1"
+      "CA.II.B.R2"
     ],
     "title": "The inoperative landing light",
     "difficulty": 3,
-    "situation": "On preflight for a paid flight that will end after sunset, the landing light is dead. The airplane has no approved MEL. Your passenger must be there tonight.",
+    "situation": "On preflight for a paid flight that will end well after dark, the landing light is dead. The airplane has no approved MEL. Your passenger must be there tonight.",
     "decision_points": [
       {
         "prompt": "Can you depart?",
@@ -238,7 +235,6 @@
     "id": "CAS-S-007",
     "acs": [
       "CA.I.B.K3b",
-      "CA.I.B.K3c",
       "CA.I.B.R1"
     ],
     "title": "There is an MEL",
@@ -444,7 +440,6 @@
     "id": "CAS-S-012",
     "acs": [
       "CA.IX.C.K1",
-      "CA.IX.C.R4",
       "CA.IX.B.R1",
       "CA.VI.C.R3"
     ],
@@ -530,7 +525,6 @@
     "acs": [
       "CA.VIII.A.K2b",
       "CA.VIII.A.K3c",
-      "CA.VIII.A.R4",
       "CA.I.H.R1"
     ],
     "title": "Something is off at altitude",
@@ -651,9 +645,7 @@
   {
     "id": "CAS-S-017",
     "acs": [
-      "CA.XI.A.K2",
-      "CA.XI.A.R1",
-      "CA.IX.C.R1"
+      "CA.XI.A.K2"
     ],
     "title": "The squawk nobody wants",
     "difficulty": 2,
@@ -692,7 +684,6 @@
     "id": "CAS-S-018",
     "acs": [
       "CA.I.D.R4",
-      "CA.VI.A.R1",
       "CA.IX.B.R5",
       "CA.IX.B.R1"
     ],

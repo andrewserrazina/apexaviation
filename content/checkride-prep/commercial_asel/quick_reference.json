@@ -51,7 +51,7 @@
       },
       {
         "item": "Local sightseeing for hire",
-        "detail": "Nonstop flights within 25 SM of the departure airport fall under 91.147, including an FAA Letter of Authorization and drug and alcohol testing.",
+        "detail": "Nonstop passenger flights for hire that begin and end at the same airport within a 25 SM radius fall under 91.147 (unless all are 91.146 events): Letter of Authorization, drug and alcohol testing, part 136 safety provisions and applicable part 5 requirements.",
         "source": "14 CFR 91.147"
       }
     ],
@@ -97,7 +97,7 @@
       },
       {
         "item": "Documents aboard",
-        "detail": "Airworthiness certificate and registration as required, plus operating limitations (AFM/POH, markings, placards).",
+        "detail": "Airworthiness certificate and registration (91.203); operating limitations available as AFM/POH, markings and placards (91.9).",
         "source": "14 CFR 91.203"
       },
       {
@@ -149,6 +149,9 @@
         "ref": "14 CFR 91.203"
       },
       {
+        "ref": "14 CFR 91.9"
+      },
+      {
         "ref": "14 CFR 91.409"
       },
       {
@@ -173,8 +176,7 @@
     "acs": [
       "CA.V.A.K1",
       "CA.V.C.K1",
-      "CA.V.D.K1",
-      "CA.VII.A.K1"
+      "CA.V.D.K1"
     ],
     "title": "Performance maneuver and slow flight and stall standards",
     "rows": [
@@ -233,11 +235,9 @@
   {
     "id": "CAS-R-04",
     "acs": [
-      "CA.IV.B.K1",
       "CA.IV.E.K2",
-      "CA.IV.F.K1",
-      "CA.IV.M.K4",
-      "CA.IV.N.K4"
+      "CA.IV.N.K4",
+      "CA.IV.B.K2"
     ],
     "title": "Takeoff, landing and go-around standards",
     "rows": [
@@ -482,6 +482,11 @@
       {
         "item": "Class G, 1,200 AGL or below, day (airplane)",
         "detail": "1 SM, clear of clouds. Night: 3 SM and 500/1,000/2,000, with a traffic-pattern exception.",
+        "source": "14 CFR 91.155"
+      },
+      {
+        "item": "Class G above 1,200 AGL",
+        "detail": "Below 10,000 MSL: day 1 SM, night 3 SM, both 500 below / 1,000 above / 2,000 horizontal. At or above 10,000 MSL: 5 SM; 1,000 below, 1,000 above, 1 SM horizontal.",
         "source": "14 CFR 91.155"
       },
       {

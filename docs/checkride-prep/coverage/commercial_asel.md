@@ -27,10 +27,10 @@ ACS references: 14 CFR parts 61, 68, 91, 119.1(e); AC 68-1; FAA-H-8083-2, FAA-H-
 | CA.I.A.K1 | Knowledge | Certification requirements, recent flight experience, and recordkeeping. | CAS-Q-I-A-001, CAS-Q-I-A-002, CAS-Q-I-A-015, CAS-F-01 |
 | CA.I.A.K2 | Knowledge | Privileges and limitations. | CAS-Q-I-A-003, CAS-Q-I-A-004, CAS-Q-I-A-005, CAS-Q-I-A-006, CAS-Q-I-A-007, CAS-Q-I-A-015 +5 |
 | CA.I.A.K3 | Knowledge | Medical certificates: class, expiration, privileges, temporary disqualifications. | CAS-Q-I-A-008, CAS-Q-I-A-009, CAS-S-004, CAS-F-01 |
-| CA.I.A.K4 | Knowledge | Documents required to exercise commercial pilot privileges. | CAS-Q-I-A-010, CAS-S-001, CAS-F-01 |
+| CA.I.A.K4 | Knowledge | Documents required to exercise commercial pilot privileges. | CAS-Q-I-A-010, CAS-F-01 |
 | CA.I.A.K5 | Knowledge | Part 68 BasicMed privileges and limitations. | CAS-Q-I-A-011, CAS-Q-I-A-012 |
-| CA.I.A.R1 | Risk management | Proficiency versus currency. | CAS-Q-I-A-002, CAS-Q-I-A-013, CAS-F-01 |
-| CA.I.A.R2 | Risk management | Flying unfamiliar aircraft or operating with unfamiliar flight display systems and avionics. | CAS-Q-I-A-014, CAS-F-01 |
+| CA.I.A.R1 | Risk management | Proficiency versus currency. | CAS-Q-I-A-002, CAS-Q-I-A-013 |
+| CA.I.A.R2 | Risk management | Flying unfamiliar aircraft or operating with unfamiliar flight display systems and avionics. | CAS-Q-I-A-014 |
 | CA.I.A.S1 | Skill | Apply requirements to act as pilot-in-command (PIC) under Visual Flight Rules (VFR) in a scenario given by the evaluator. | — |
 
 ## I.B Airworthiness Requirements
@@ -46,10 +46,10 @@ ACS references: 14 CFR parts 39, 43, 91; FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-
 | CA.I.B.K2 | Knowledge | Pilot-performed preventive maintenance. | CAS-Q-I-B-006 |
 | CA.I.B.K3a | Knowledge | a. Flying with inoperative equipment | CAS-Q-I-B-007, CAS-S-006, CAS-F-02 |
 | CA.I.B.K3b | Knowledge | b. Using an approved Minimum Equipment List (MEL) | CAS-Q-I-B-008, CAS-S-007 |
-| CA.I.B.K3c | Knowledge | c. Kinds of Operation Equipment List (KOEL) | CAS-Q-I-B-009, CAS-S-007 |
+| CA.I.B.K3c | Knowledge | c. Kinds of Operation Equipment List (KOEL) | CAS-Q-I-B-009 |
 | CA.I.B.K3d | Knowledge | d. Required discrepancy records or placards | CAS-Q-I-B-007, CAS-S-006, CAS-F-02 |
 | CA.I.B.K4 | Knowledge | Special airworthiness certificate aircraft operating limitations, if applicable. | CAS-Q-I-B-011 |
-| CA.I.B.R1 | Risk management | Inoperative equipment discovered prior to flight. | CAS-Q-I-B-007, CAS-S-005, CAS-S-007, CAS-F-02 |
+| CA.I.B.R1 | Risk management | Inoperative equipment discovered prior to flight. | CAS-Q-I-B-007, CAS-S-007, CAS-F-02 |
 | CA.I.B.S1 | Skill | Locate and describe airplane airworthiness and registration information. | — |
 | CA.I.B.S2 | Skill | Determine the airplane is airworthy in the scenario given by the evaluator. | — |
 | CA.I.B.S3 | Skill | Apply appropriate procedures for operating with inoperative equipment in the scenario given by the evaluator. | — |
@@ -401,8 +401,8 @@ ACS references: AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-23, FAA-H-8083-25; P
 | CA.IV.B.R2c | Risk management | c. Tailwind | CAS-Q-IV-B-007 |
 | CA.IV.B.R2d | Risk management | d. Wake turbulence | CAS-Q-IV-B-008 |
 | CA.IV.B.R2e | Risk management | e. Landing surface/condition | CAS-Q-IV-B-009 |
-| CA.IV.B.R3a | Risk management | a. Rejected landing and go-around | CAS-Q-IV-B-010 |
-| CA.IV.B.R3b | Risk management | b. Land and hold short operations (LAHSO) | CAS-Q-IV-B-011, CAS-F-06 |
+| CA.IV.B.R3a | Risk management | a. Rejected landing and go-around | CAS-Q-IV-B-010, CAS-F-06 |
+| CA.IV.B.R3b | Risk management | b. Land and hold short operations (LAHSO) | CAS-Q-IV-B-011 |
 | CA.IV.B.R4 | Risk management | Collision hazards. | CAS-Q-IV-B-012 |
 | CA.IV.B.R5 | Risk management | Low altitude maneuvering, including stall, spin, or controlled flight into terrain (CFIT). | CAS-Q-IV-B-013 |
 | CA.IV.B.R6 | Risk management | Distractions, task prioritization, loss of situational awareness, or disorientation. | CAS-Q-IV-B-014 |
@@ -535,7 +535,7 @@ ACS references: AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-25; POH/AFM
 |---|---|---|---|
 | CA.IV.F.K1 | Knowledge | A stabilized approach, including energy management concepts. | CAS-Q-IV-B-001, CAS-Q-IV-F-001 |
 | CA.IV.F.K2 | Knowledge | Effects of atmospheric conditions, including wind, on approach and landing performance. | CAS-Q-IV-B-002, CAS-Q-IV-F-001 |
-| CA.IV.F.K3 | Knowledge | Wind correction techniques on approach and landing. | CAS-Q-IV-B-003, CAS-Q-IV-F-002 |
+| CA.IV.F.K3 | Knowledge | Wind correction techniques on approach and landing. | CAS-Q-IV-B-003 |
 | CA.IV.F.R1 | Risk management | Selection of runway based on pilot capability, airplane performance and limitations, available distance, and wind. | CAS-Q-IV-B-004, CAS-Q-IV-F-001 |
 | CA.IV.F.R2a | Risk management | a. Crosswind | CAS-Q-IV-B-005 |
 | CA.IV.F.R2b | Risk management | b. Windshear | CAS-Q-IV-B-006 |
@@ -546,7 +546,7 @@ ACS references: AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-25; POH/AFM
 | CA.IV.F.R3b | Risk management | b. Land and hold short operations (LAHSO) | CAS-Q-IV-B-011 |
 | CA.IV.F.R4 | Risk management | Collision hazards. | CAS-Q-IV-B-012 |
 | CA.IV.F.R5 | Risk management | Low altitude maneuvering, including stall, spin, or controlled flight into terrain (CFIT). | CAS-Q-IV-B-013 |
-| CA.IV.F.R6 | Risk management | Distractions, task prioritization, loss of situational awareness, or disorientation. | CAS-Q-IV-A-015, CAS-Q-IV-B-014 |
+| CA.IV.F.R6 | Risk management | Distractions, task prioritization, loss of situational awareness, or disorientation. | CAS-Q-IV-B-014 |
 | CA.IV.F.S1 | Skill | Complete the appropriate checklist(s). | — |
 | CA.IV.F.S2 | Skill | Make radio calls as appropriate. | — |
 | CA.IV.F.S3 | Skill | Ensure the airplane is aligned with the correct/assigned runway. | — |
@@ -769,7 +769,7 @@ ACS references: FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-25; VFR Navigation Charts
 | CA.VI.A.K5d | Knowledge | d. True airspeed and density altitude | CAS-Q-VI-A-006 |
 | CA.VI.A.K6 | Knowledge | Power setting selection. | CAS-Q-VI-A-006 |
 | CA.VI.A.K7 | Knowledge | Planned calculations versus actual results and required corrections. | CAS-Q-VI-A-001, CAS-Q-VI-A-007 |
-| CA.VI.A.R1 | Risk management | Collision hazards. | CAS-Q-VI-A-008, CAS-S-018 |
+| CA.VI.A.R1 | Risk management | Collision hazards. | CAS-Q-VI-A-008 |
 | CA.VI.A.R2 | Risk management | Distractions, task prioritization, loss of situational awareness, or disorientation. | CAS-Q-VI-A-008 |
 | CA.VI.A.R3 | Risk management | Unplanned fuel/power consumption, if applicable. | CAS-Q-VI-A-007 |
 | CA.VI.A.S1 | Skill | Prepare and use a flight log. | — |
@@ -978,7 +978,7 @@ ACS references: 14 CFR part 91; AC 61-107; AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-
 | CA.VIII.A.R1 | Risk management | High altitude flight. | CAS-Q-VIII-A-002, CAS-Q-VIII-A-003 |
 | CA.VIII.A.R2 | Risk management | Use of supplemental oxygen. | CAS-Q-VIII-A-004, CAS-S-013 |
 | CA.VIII.A.R3 | Risk management | Management of compressed gas containers. | CAS-Q-VIII-A-005 |
-| CA.VIII.A.R4 | Risk management | Combustion hazards in an oxygen-rich environment. | CAS-Q-VIII-A-006, CAS-S-014 |
+| CA.VIII.A.R4 | Risk management | Combustion hazards in an oxygen-rich environment. | CAS-Q-VIII-A-006 |
 | CA.VIII.A.S1 | Skill | Determine the quantity of supplemental oxygen required in a scenario given by the evaluator. | — |
 | CA.VIII.A.S2 | Skill | Operate or simulate operation of the installed or portable oxygen equipment in the airplane, if installed or available. | — |
 | CA.VIII.A.S3 | Skill | Brief passengers on use of supplemental oxygen equipment in a scenario given by the evaluator. | CAS-S-013 |
@@ -1070,10 +1070,10 @@ ACS references: FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-25; POH/AFM
 | CA.IX.C.K3 | Knowledge | Causes and remedies for smoke or fire onboard the aircraft. | CAS-Q-IX-C-008 |
 | CA.IX.C.K4 | Knowledge | Any other system specific to the aircraft (e.g., supplemental oxygen, deicing). | CAS-Q-IX-C-009 |
 | CA.IX.C.K5 | Knowledge | Inadvertent door or window opening. | CAS-Q-IX-C-010 |
-| CA.IX.C.R1 | Risk management | Checklist usage for a system or equipment malfunction. | CAS-Q-IX-C-002, CAS-Q-IX-C-008, CAS-S-006, CAS-S-017 |
+| CA.IX.C.R1 | Risk management | Checklist usage for a system or equipment malfunction. | CAS-Q-IX-C-002, CAS-Q-IX-C-008 |
 | CA.IX.C.R2 | Risk management | Distractions, task prioritization, loss of situational awareness, or disorientation. | CAS-Q-IX-C-003, CAS-Q-IX-C-005 |
 | CA.IX.C.R3 | Risk management | Undesired aircraft state. | CAS-Q-IX-C-004, CAS-Q-IX-C-007, CAS-Q-IX-C-011 |
-| CA.IX.C.R4 | Risk management | Startle response. | CAS-Q-IX-C-010, CAS-Q-IX-C-011, CAS-S-012 |
+| CA.IX.C.R4 | Risk management | Startle response. | CAS-Q-IX-C-010, CAS-Q-IX-C-011 |
 | CA.IX.C.S1 | Skill | Determine appropriate action for simulated emergencies specified by the evaluator, from at least three of the elements or sub-elements listed in K1 through K5. | — |
 | CA.IX.C.S2 | Skill | Complete the appropriate checklist(s). | — |
 
@@ -1105,7 +1105,7 @@ ACS references: FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-25; POH/AFM
 |---|---|---|---|
 | CA.XI.A.K1 | Knowledge | Airplane shutdown, securing, and postflight inspection. | CAS-Q-XI-A-001 |
 | CA.XI.A.K2 | Knowledge | Documenting in-flight/postflight discrepancies. | CAS-Q-XI-A-002, CAS-S-017 |
-| CA.XI.A.R1 | Risk management | Activities and distractions. | CAS-Q-XI-A-001, CAS-S-017 |
+| CA.XI.A.R1 | Risk management | Activities and distractions. | CAS-Q-XI-A-001 |
 | CA.XI.A.R3 | Risk management | Airport specific security procedures. | CAS-Q-XI-A-003 |
 | CA.XI.A.R4 | Risk management | Disembarking passengers safely on the ramp and monitoring passenger movement while on the ramp. | CAS-Q-XI-A-003 |
 | CA.XI.A.S2 | Skill | Park in an appropriate area, considering the safety of nearby persons and property. | — |
@@ -1119,7 +1119,7 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 
 | Reference | Title | Items citing it |
 |---|---|---:|
-| 14 CFR 1.1 | General definitions | 5 |
+| 14 CFR 1.1 | General definitions | 6 |
 | 14 CFR 61.1 | Applicability and definitions | 2 |
 | 14 CFR 61.3 | Requirement for certificates, ratings, privileges, and authorizations | 4 |
 | 14 CFR 61.23 | Medical certificates: Requirement and duration | 8 |
@@ -1138,7 +1138,7 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | 14 CFR 68.9 | Special Issuance process | 1 |
 | 14 CFR 91.3 | Responsibility and authority of the pilot in command | 14 |
 | 14 CFR 91.7 | Civil aircraft airworthiness | 10 |
-| 14 CFR 91.9 | Civil aircraft flight manual, marking, and placard requirements | 10 |
+| 14 CFR 91.9 | Civil aircraft flight manual, marking, and placard requirements | 11 |
 | 14 CFR 91.15 | Dropping objects | 1 |
 | 14 CFR 91.17 | Alcohol or drugs | 1 |
 | 14 CFR 91.19 | Carriage of narcotic drugs, marihuana, and depressant or stimulant drugs or substances | 1 |
@@ -1256,6 +1256,7 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | AIM 7-4-4 | Vortex Behavior | 3 |
 | AIM 7-4-6 | Vortex Avoidance Procedures | 5 |
 | AIM 7-4-8 | Pilot Responsibility | 2 |
+| AIM 7-4-9 | Air Traffic Wake Turbulence Separations | 1 |
 | AIM 7-6-4 | Obstructions To Flight | 1 |
 | AIM 7-6-7 | Mountain Flying | 1 |
 | AIM 8-1-1 | Fitness For Flight | 4 |

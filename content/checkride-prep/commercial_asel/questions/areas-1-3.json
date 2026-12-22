@@ -214,7 +214,7 @@
     "category": "commercial_privileges",
     "difficulty": 2,
     "question": "Name some ways a commercial pilot can be involved in carrying people for money under Part 91, and the catch with each.",
-    "model_answer": "One example is the charitable, nonprofit or community event flight under 91.146: nonstop, same airport, within 25 statute miles, day VFR, with limits on events per year and advance notice to the FAA. Another is local passenger flights for compensation under 91.147, which require the operator to hold a Letter of Authorization and have drug and alcohol testing, and to comply with other stated requirements. In both, the conditions are specific; the certificate alone is not enough. I would read the section and confirm who the operator is before flying.",
+    "model_answer": "One example is the charitable, nonprofit or community event flight under 91.146: nonstop, same airport, within 25 statute miles, day VFR, with limits on events per year and advance notice to the FAA. Another is passenger flights for compensation under 91.147: nonstop, same airport, within 25 statute miles. The operator needs a Letter of Authorization, drug and alcohol testing programs, and compliance with the other listed requirements. In both, the conditions are specific; the certificate alone is not enough. I would read the section and confirm who the operator is before flying.",
     "explanation": "These are narrow exceptions with their own conditions. Stepping outside one condition, such as landing elsewhere, removes the basis for the exception and may put the flight into certificated-operation territory.",
     "common_mistakes": [
       "Treating sightseeing as automatically legal with a commercial certificate",
@@ -230,6 +230,9 @@
     "sources": [
       {
         "ref": "14 CFR 91.146"
+      },
+      {
+        "ref": "14 CFR 91.147(a)"
       },
       {
         "ref": "14 CFR 91.147(b)"
@@ -341,7 +344,7 @@
     "category": "basicmed",
     "difficulty": 2,
     "question": "Can you use BasicMed with your commercial certificate?",
-    "model_answer": "BasicMed lets me act as PIC without a part 67 medical only for private-pilot-level operations under 61.113(i). It does not support commercial privileges: being paid or carrying passengers or property for hire in an airplane requires at least a second-class medical. To use BasicMed I need a valid U.S. driver's license, to have held a medical certificate at some point after July 14, 2006 that was not suspended, revoked or withdrawn and whose latest application was not denied, the course every 24 calendar months, and a physician examination with the FAA checklist every 48 months.",
+    "model_answer": "BasicMed lets me act as PIC without a part 67 medical only for private-pilot-level operations under 61.113(i). It does not support commercial privileges: being paid or carrying passengers or property for hire in an airplane requires at least a second-class medical. To use BasicMed I need a valid U.S. driver's license, to have held a medical certificate at some point after July 14, 2006, with the most recent one not suspended or revoked, no special issuance withdrawn and the latest application not denied, the course every 24 calendar months, and a physician examination with the FAA checklist every 48 months.",
     "explanation": "BasicMed is an alternative for medical qualification at private level. Holding a higher certificate does not carry the alternative upward; the privilege being exercised decides which medical rule applies. So one pilot may be legal on a Saturday family trip and not legal for Monday's paid job.",
     "common_mistakes": [
       "Saying a commercial pilot cannot use BasicMed at all",
@@ -438,7 +441,7 @@
     "category": "risk_management",
     "difficulty": 2,
     "question": "Your employer assigns an airplane with a glass panel and autopilot you have never used. What do you do before flying it?",
-    "model_answer": "Legality comes first: any required endorsements, currency in category and class, and no more than that may be legally required. That does not make me ready. I would read the POH and avionics supplements, get dedicated training with an instructor, practice on the ground with power if permitted, and learn how to disconnect the autopilot and revert to basic instruments. For the first flights I would fly in good day VFR without time pressure, and avoid relying on features I cannot explain.",
+    "model_answer": "Legality comes first: any required endorsements, currency in category and class, and often nothing more is legally required. That does not make me ready. I would read the POH and avionics supplements, get dedicated training with an instructor, practice on the ground with power if permitted, and learn how to disconnect the autopilot and revert to basic instruments. For the first flights I would fly in good day VFR without time pressure, and avoid relying on features I cannot explain.",
     "explanation": "A new display changes where information is, how failures look and how much attention the automation demands. Unfamiliar avionics can absorb attention exactly when you need to look outside. Time spent learning it on the ground buys back that attention in the air.",
     "common_mistakes": [
       "Assuming experience on one GPS transfers to another",
@@ -736,7 +739,7 @@
     "dpe_evaluating": "Ability to identify and manage inoperative equipment discovered before flight.",
     "real_world": "Schedule slips turn a legal day deferral into an illegal night flight.",
     "requirement_level": "regulatory",
-    "caveats": "Applies to a non-turbine airplane without an MEL. POH equipment list and KOEL control for the specific airplane.",
+    "caveats": "Applies to a non-turbine airplane without an MEL. POH equipment list and KOEL control for the specific airplane. For equipment rules, night runs from the end of evening civil twilight to the beginning of morning civil twilight (14 CFR 1.1), which is not the same as sunset or the 1-hour-after-sunset passenger currency window; finishing before sunset is a margin, not the legal line.",
     "follow_ups": [
       "Would a fuel gauge be deferrable?",
       "Who may deactivate it?"
@@ -753,6 +756,9 @@
       },
       {
         "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 1.1"
       }
     ],
     "aircraft_class": "common"
@@ -3497,7 +3503,7 @@
     "category": "equipment_automation",
     "difficulty": 2,
     "question": "How do you manage portable devices, automation and inoperative equipment on the flight deck?",
-    "model_answer": "Before engine start I set up devices, mount them clear of controls and view, charge them, and decide how I will use them. I set the autopilot and avionics while stopped, and keep head up in busy areas. For inoperative equipment, I confirm the deferral is legal and placarded, brief myself on what function is lost and set alternatives. Portable devices are restricted under 91.21 for operations including IFR, where the operator determines no interference.",
+    "model_answer": "Before engine start I set up devices, mount them clear of controls and view, charge them, and decide how I will use them. I set the autopilot and avionics while stopped, and keep head up in busy areas. For inoperative equipment, I confirm the deferral is legal and placarded, brief myself on what function is lost and set alternatives. Under 91.21, portable devices are prohibited under IFR and on certificate-holder aircraft unless it has been determined they will not interfere, apart from the listed exceptions.",
     "explanation": "Setup done on the ground costs nothing; setup done while taxiing costs attention. An inoperative item changes your plan and habits, not just a placard. Deciding in advance what you will not do in busy phases protects your lookout.",
     "common_mistakes": [
       "Programming during taxi",
@@ -3946,7 +3952,7 @@
     "category": "runway_change_wake",
     "difficulty": 3,
     "question": "At the hold short, tower changes your runway to an intersection departure behind a departing jet. What now?",
-    "model_answer": "I do not rush. I copy and read back, check new runway distance and takeoff data, wind, departure path and obstacles, and rebrief. For wake, I note the jet's rotation point and plan to lift off before it and climb above its path, or wait at least 2 minutes or more as appropriate and ask ATC for delay. A light quartering wind keeps vortices near the runway. I can refuse or ask for the full length.",
+    "model_answer": "I do not rush. I copy and read back, check new runway distance and takeoff data, wind, departure path and obstacles, and rebrief. For wake, I note the jet's rotation point and plan to lift off before it and climb above its path, or wait. For a small airplane departing an intersection behind a larger one, ATC applies a 3-minute interval; I accept it rather than request a waiver. A light quartering wind keeps vortices near the runway. I can refuse or ask for the full length.",
     "explanation": "A change resets everything briefed. Wake vortices sink and drift, and accepting a clearance does not remove the pilot's responsibility to avoid them. Taking a minute to recompute is normal and controllers can plan around it.",
     "common_mistakes": [
       "Accepting without recalculating",
@@ -3955,7 +3961,7 @@
     "dpe_evaluating": "Runway changes and wake turbulence.",
     "real_world": "Saying unable is always an option.",
     "requirement_level": "mixed",
-    "caveats": "Avoidance procedures are recommended; separation intervals ATC applies depend on category and are detailed in the AIM.",
+    "caveats": "Avoidance techniques are recommended. ATC intervals depend on aircraft category and geometry; some 3-minute intervals may be waived on pilot request and others may not (AIM 4-3-10, 7-4-9).",
     "follow_ups": [
       "Where do vortices go in a light crosswind?"
     ],
@@ -3968,6 +3974,9 @@
       },
       {
         "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "AIM 7-4-9"
       }
     ],
     "aircraft_class": "common"
@@ -4383,7 +4392,7 @@
     "category": "automated_weather",
     "difficulty": 1,
     "question": "How do you use automated weather and airport information before arriving?",
-    "model_answer": "I listen to ATIS at towered fields or AWOS/ASOS elsewhere on the published frequency or by phone, note wind, altimeter, ceiling, visibility and remarks, and pick a runway. At non-towered fields I listen to CTAF, which may include automated reports, and monitor early enough to plan. Automated reports are limited: a sensor sees only its own spot. Right of way never excuses a collision.",
+    "model_answer": "I listen to ATIS at towered fields or AWOS/ASOS elsewhere on the published frequency or by phone, note wind, altimeter, ceiling, visibility and remarks, and pick a runway. At non-towered fields I listen to CTAF, which may include automated reports, and monitor early enough to plan. Automated reports are limited: a sensor sees only its own spot.",
     "explanation": "A single sensor can miss a shallow cloud layer or localized fog at another end of the field, so verify visually. It informs the runway choice but does not replace your own look or the traffic already in the pattern.",
     "common_mistakes": [
       "Not resetting the altimeter",

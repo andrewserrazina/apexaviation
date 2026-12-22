@@ -25,7 +25,7 @@
       {
         "id": "medical",
         "label": "Medical certificate",
-        "tip": "Commercial privileges need second class; check the duration for your age at examination. Confirm with your examiner what the test itself requires.",
+        "tip": "Commercial privileges need second class; check the duration for your age at examination. The practical test itself requires at least third class, or BasicMed under 61.113(i) (61.23(a)(3)).",
         "aircraft_class": "common"
       },
       {
@@ -770,7 +770,7 @@
     "items": [
       {
         "id": "docs_verified",
-        "label": "Sections 1 to 9 of this binder complete and re-verified",
+        "label": "Sections 1 to 11 of this binder complete and re-verified",
         "tip": "Recheck date-sensitive items: medical, flight review, the 3-hour preparation window, inspections, database.",
         "aircraft_class": "common"
       },

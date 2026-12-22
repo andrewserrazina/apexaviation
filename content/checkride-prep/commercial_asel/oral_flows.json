@@ -5,9 +5,7 @@
       "CA.I.A.K1",
       "CA.I.A.K2",
       "CA.I.A.K3",
-      "CA.I.A.K4",
-      "CA.I.A.R1",
-      "CA.I.A.R2"
+      "CA.I.A.K4"
     ],
     "title": "Privileges, limitations and being offered work",
     "opening": "You passed your commercial checkride last week. Today a local business owner asks what you can do for them and for how much.",
@@ -128,7 +126,7 @@
       {
         "level": 5,
         "prompt": "On the takeoff roll of the next flight the engine sounds rough and RPM is low. What do you consider?",
-        "expected": "Abort on the runway. Then troubleshoot on the ground: fuel selector and mixture, carburetor heat or induction, magnetos and fouled plugs, density altitude leaning, propeller type and expected static RPM. A constant-speed propeller holds RPM, so I would look at manifold pressure and performance instead. No flight until the cause is found.",
+        "expected": "Abort on the runway. Then troubleshoot on the ground: fuel selector and mixture, carburetor heat or induction, magnetos and fouled plugs, density altitude leaning, propeller type and expected static RPM. With a constant-speed propeller, failing to reach rated takeoff RPM is also a warning, and normal RPM does not rule out a power loss, so I check manifold pressure, fuel flow and performance too. No flight until the cause is found.",
         "if_weak": "Ask what static RPM the POH gives and why it matters.",
         "if_strong": "Ask how carburetor icing would appear with fixed-pitch and constant-speed propellers."
       },
@@ -221,7 +219,7 @@
       {
         "level": 5,
         "prompt": "After liftoff the climb is weak. What is happening and what do you do?",
-        "expected": "High density altitude reduces power and thrust. I hold VY or VX precisely, avoid pulling, check mixture and configuration per POH, keep turns shallow and use the planned path to lower terrain, returning if needed. Below minimum-power speed, raising the nose costs climb.",
+        "expected": "High density altitude reduces power and thrust. I hold VY or VX precisely, avoid pulling, check mixture and configuration per POH, keep turns shallow and use the planned path to lower terrain, returning if needed. Raising the nose below VX loses both climb angle and climb rate.",
         "if_weak": "Ask what happens if you raise the nose.",
         "if_strong": "Ask how maneuvering margin changes in a turn back."
       }
@@ -423,10 +421,10 @@
     "acs": [
       "CA.I.H.R2",
       "CA.I.D.R4",
-      "CA.IV.B.R3b",
       "CA.IV.N.R1",
       "CA.VII.A.R4",
-      "CA.VI.C.R3"
+      "CA.VI.C.R3",
+      "CA.IV.B.R3a"
     ],
     "title": "Capstone: the professional decision day",
     "opening": "You are flying two passengers for hire (within your privileges and an appropriately authorized operation) to a short mountain strip. You're running late, they have a meeting, and the afternoon is getting hot and windy.",
@@ -434,7 +432,7 @@
       {
         "level": 1,
         "prompt": "Before departure, what concerns you about this flight and how do you sort it?",
-        "expected": "Pilot: fatigue, currency, pressure. Airplane: inspections, weight, performance. Environment: density altitude, terrain, wind, runway, weather. External: the meeting. I rate each, mitigate, and decide in advance what cancels the flight.",
+        "expected": "Pilot: fatigue, currency, pressure. Airplane: inspections, weight, performance. Environment: density altitude, terrain, wind, runway, weather. External: the meeting. I check myself for hazardous attitudes such as impulsivity or invulnerability, rate each risk, mitigate, and decide in advance what cancels the flight.",
         "if_weak": "Offer PAVE and ask for one example in each.",
         "if_strong": "Ask which risks combine to make each other worse."
       },
