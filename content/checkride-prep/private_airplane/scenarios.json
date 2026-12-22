@@ -1,0 +1,619 @@
+[
+ {
+  "id": "PPL-S-P2-01",
+  "acs": [
+   "PA.IV.E.R1",
+   "PA.IV.A.K1",
+   "PA.IV.E.R3a",
+   "PA.IV.C.K4",
+   "PA.I.F.R3"
+  ],
+  "title": "Warm afternoon, high field",
+  "difficulty": 3,
+  "situation": "You are departing a high-elevation airport at 3 p.m. with two passengers and bags, fuel near full. It is much warmer than forecast. Your morning calculation showed an acceptable margin. The runway has rising terrain beyond the departure end.",
+  "decision_points": [
+   {
+    "prompt": "Before starting, what do you redo?",
+    "strong_response": "Recompute weight and balance, density altitude, takeoff and obstacle distance and expected climb with the current temperature, wind and weight, then compare with the runway and terrain and my preset margin. Morning numbers no longer apply.",
+    "red_flags": [
+     "Using the morning figures",
+     "Ignoring climb gradient over terrain"
+    ]
+   },
+   {
+    "prompt": "The numbers clear the runway but the margin is below your standard. What are your options?",
+    "strong_response": "Reduce fuel to what the flight needs plus reserves, leave weight, wait for evening cooling, pick a longer or better oriented runway, or cancel. Explain the choice to passengers as a normal decision.",
+    "red_flags": [
+     "Going because the book says it fits",
+     "Cutting reserve below requirements"
+    ]
+   },
+   {
+    "prompt": "During the roll acceleration feels slow and you are not airborne at your abort point. What do you do?",
+    "strong_response": "Throttle idle, brake, keep straight, stop. Reassess performance and engine indications before any second attempt.",
+    "red_flags": [
+     "Forcing rotation",
+     "Continuing to see if it gets better"
+    ]
+   },
+   {
+    "prompt": "Suppose instead you lift off but will not climb out of ground effect.",
+    "strong_response": "Lower the nose slightly to accelerate if runway remains, or put it back down and stop if there is room. Do not pull. If committed, fly the best climb speed and steer for the lowest terrain with shallow turns.",
+    "red_flags": [
+     "Raising the nose",
+     "Steep turn near terrain"
+    ]
+   }
+  ],
+  "debrief": "The calculation is only as good as its inputs. Set the margin and abort point while calm, and make the weight or timing change on the ground.",
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 11"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 6"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-02",
+  "acs": [
+   "PA.XI.A.R6",
+   "PA.XI.A.R5",
+   "PA.XI.A.K2",
+   "PA.XI.A.R3"
+  ],
+  "title": "The fog that was not forecast",
+  "difficulty": 3,
+  "situation": "You are returning at night with a friend. At departure the home field reported clear with a 3 degree temperature and dew point spread. Thirty minutes out the spread is 1 degree. Your last night landings were more than three months ago and you have not checked your passenger currency.",
+  "decision_points": [
+   {
+    "prompt": "Before this flight, what should you have verified about carrying your friend at night?",
+    "strong_response": "Three takeoffs and landings to a full stop between one hour after sunset and one hour before sunrise within the preceding 90 days, plus position lights, anticollision system and equipment. If not met, I should not carry the passenger in that window.",
+    "red_flags": [
+     "Assuming day currency covers it",
+     "Mixing the night definitions"
+    ]
+   },
+   {
+    "prompt": "The spread is now 1 degree. What do you do with 30 minutes to go?",
+    "strong_response": "Get current observations for home and nearby airports, check fuel, and pick an alternate with a wider spread now. Set the point where I divert rather than arrive and look.",
+    "red_flags": [
+     "Pressing on to see",
+     "No alternate"
+    ]
+   },
+   {
+    "prompt": "Arriving, lights have halos and you can see the runway only from overhead. Do you descend?",
+    "strong_response": "No. Shallow fog looks transparent from above but not along the approach. I divert while fuel and visibility elsewhere are good, and tell ATC.",
+    "red_flags": [
+     "Trying one approach",
+     "Descending below minimums visually"
+    ]
+   },
+   {
+    "prompt": "At the alternate the runway lights will not come on. What then?",
+    "strong_response": "Verify the frequency and click sequence from the Chart Supplement, try seven clicks, check NOTAMs, ask a facility for help, and choose another lit airport with fuel in mind.",
+    "red_flags": [
+     "Landing unlit",
+     "Circling until fuel is low"
+    ]
+   }
+  ],
+  "debrief": "Night removes the warnings the day gives. Currency, an alternate and a fuel cushion are decided before departure.",
+  "sources": [
+   {
+    "ref": "14 CFR 61.57(b)"
+   },
+   {
+    "ref": "AIM 2-1-8"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 11"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 12"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-03",
+  "acs": [
+   "PA.IV.B.R2a",
+   "PA.IV.B.R2b",
+   "PA.IV.N.R1",
+   "PA.IV.B.R3b",
+   "PA.IV.B.R2c"
+  ],
+  "title": "Gusty arrival and a tempting clearance",
+  "difficulty": 3,
+  "situation": "At a towered airport the active runway has a crosswind near your personal limit, gusting. Another runway is better aligned but shorter. Tower offers land and hold short on the longer one.",
+  "decision_points": [
+   {
+    "prompt": "How do you evaluate the LAHSO offer?",
+    "strong_response": "Compare the available landing distance with my POH distance plus margin in today's wind, consider proficiency, and decline if in doubt. A student or unfamiliar pilot should not participate.",
+    "red_flags": [
+     "Accepting by reflex",
+     "Using full runway length"
+    ]
+   },
+   {
+    "prompt": "You choose the crosswind runway. On final you meet a sharp airspeed loss at 200 feet.",
+    "strong_response": "Go around: full power, protect airspeed, climb, configure in stages, report the shear.",
+    "red_flags": [
+     "Pulling to hold the path",
+     "Adding a little power and continuing"
+    ]
+   },
+   {
+    "prompt": "Second approach is aligned only with nearly full rudder and drift remains.",
+    "strong_response": "Go around and request the into-wind runway, after checking its length against my performance numbers, or divert.",
+    "red_flags": [
+     "Trying a third identical approach",
+     "Landing in a crab"
+    ]
+   },
+   {
+    "prompt": "Tower is busy and tells you to make short approach. You are not ready.",
+    "strong_response": "Say unable and ask for an extension or re-sequence. I am pilot in command.",
+    "red_flags": [
+     "Rushing a low steep turn"
+    ]
+   }
+  ],
+  "debrief": "Each refusal is an ordinary use of authority. Decide limits and alternatives before entering the pattern.",
+  "sources": [
+   {
+    "ref": "AIM 4-3-11"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   },
+   {
+    "ref": "14 CFR 91.3"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-04",
+  "acs": [
+   "PA.IX.B.K1",
+   "PA.IX.B.K2a",
+   "PA.IX.B.K2b",
+   "PA.IX.B.R1"
+  ],
+  "title": "Rough engine over broken hills",
+  "difficulty": 3,
+  "situation": "At 4,500 feet above hilly terrain the engine begins to run rough and loses power. A small airport is 9 miles away upwind; a long pasture is 2 miles to your side.",
+  "decision_points": [
+   {
+    "prompt": "What happens first?",
+    "strong_response": "Fly: pitch for best glide if altitude cannot be held, turn toward a reachable area, then run the POH flow of fuel selector, pump, mixture, carburetor heat and magnetos.",
+    "red_flags": [
+     "Troubleshooting before attitude",
+     "Holding altitude until the airplane is slow"
+    ]
+   },
+   {
+    "prompt": "Airport or pasture?",
+    "strong_response": "Compare realistic glide distance at my height above terrain, with the headwind, against 9 miles, with margin. If the airport needs everything to go right, take the pasture and stay over it.",
+    "red_flags": [
+     "Stretching toward pavement",
+     "Ignoring wind"
+    ]
+   },
+   {
+    "prompt": "A passenger asks why you are not flying slower to stay up longer. Explain.",
+    "strong_response": "Minimum sink keeps me airborne longest; best glide goes farthest. I use best glide to reach a site and could use time once I am over it, within POH guidance and well above stall.",
+    "red_flags": [
+     "Treating them as the same"
+    ]
+   },
+   {
+    "prompt": "Power returns briefly at 1,500 feet.",
+    "strong_response": "Treat it as a bonus. Stay with the field, set up the pattern, declare and complete the forced landing checklist.",
+    "red_flags": [
+     "Departing the field for the airport"
+    ]
+   }
+  ],
+  "debrief": "Keeping a landing option is the decision that matters. Restart attempts happen only inside that option.",
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 11"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-05",
+  "acs": [
+   "PA.IX.C.K2a",
+   "PA.III.A.K5",
+   "PA.IX.C.R1",
+   "PA.IV.M.K4"
+  ],
+  "title": "Dusk, charging failure, towered field",
+  "difficulty": 3,
+  "situation": "Twenty minutes from a towered airport at dusk the low-voltage annunciator lights and the ammeter shows discharge. Your flaps are electric and your radios are on the same battery.",
+  "decision_points": [
+   {
+    "prompt": "What do you do in the first two minutes?",
+    "strong_response": "Fly, confirm with the POH, one reset if the procedure allows, then shed non-essential loads and note the time. Tell ATC now while the radio works and ask for priority.",
+    "red_flags": [
+     "Cycling switches repeatedly",
+     "Saying nothing"
+    ]
+   },
+   {
+    "prompt": "How do you plan flaps and lights?",
+    "strong_response": "Flap motors draw heavily and may drain what is left, so plan a no-flap or early-selection landing per the POH, use a longer runway, and save lighting I need for the legal night period.",
+    "red_flags": [
+     "Extending flaps late on a weak battery"
+    ]
+   },
+   {
+    "prompt": "The radio dies on downwind.",
+    "strong_response": "Squawk 7600 if the transponder still has power, remain in the pattern, watch the tower for light signals, acknowledge by blinking lights at night if possible, and land on a clearance signal.",
+    "red_flags": [
+     "Landing without a signal when one is available",
+     "Departing into airspace blindly"
+    ]
+   },
+   {
+    "prompt": "You are high on final without flaps.",
+    "strong_response": "Use a forward slip if the POH permits, or go around if unstable and runway margin is inadequate.",
+    "red_flags": [
+     "Diving at the runway"
+    ]
+   }
+  ],
+  "debrief": "A small light starts a timed problem. Tell ATC early and spend battery power by priority.",
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "AIM 4-3-13"
+   },
+   {
+    "ref": "AIM 6-4-2"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-06",
+  "acs": [
+   "PA.VIII.E.K3",
+   "PA.VIII.A.R2",
+   "PA.VI.C.R3",
+   "PA.VIII.E.R1"
+  ],
+  "title": "Ceilings dropping along the valley",
+  "difficulty": 3,
+  "situation": "You are VFR under a lowering overcast in a valley. Visibility has gone from good to marginal. Your destination is 25 miles ahead and the last airport is 15 miles behind.",
+  "decision_points": [
+   {
+    "prompt": "What are your decision points now?",
+    "strong_response": "I have already passed my trigger if cloud or visibility is below my minimums. Turn around now while there is room and known weather behind.",
+    "red_flags": [
+     "Waiting for it to get obviously bad",
+     "Descending to stay under"
+    ]
+   },
+   {
+    "prompt": "As you turn, you enter cloud.",
+    "strong_response": "Eyes to instruments, wings level, airspeed stable, confirm terrain clearance, then a shallow turn toward the way I came, using autopilot only if familiar.",
+    "red_flags": [
+     "Looking for the ground",
+     "Steep turn"
+    ]
+   },
+   {
+    "prompt": "You are unsure of terrain and feel disoriented.",
+    "strong_response": "Declare an emergency, climb if terrain requires and control allows, squawk 7700 or follow ATC, and ask for simple vectors.",
+    "red_flags": [
+     "Refusing to admit it",
+     "Following body sensations"
+    ]
+   },
+   {
+    "prompt": "You break out behind the weather. What next?",
+    "strong_response": "Land at the airport behind, debrief the decision chain and close or update the flight plan.",
+    "red_flags": [
+     "Trying another route immediately"
+    ]
+   }
+  ],
+  "debrief": "The valuable turn is the early one. Instrument skill is only for the case where that was missed.",
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 3"
+   },
+   {
+    "ref": "AIM 6-3-2"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-07",
+  "acs": [
+   "PA.IX.A.K1",
+   "PA.IX.A.R1",
+   "PA.IX.C.K3",
+   "PA.IX.A.R3"
+  ],
+  "title": "Electrical smell that becomes smoke",
+  "difficulty": 3,
+  "situation": "At 8,500 feet over mixed farmland and towns you smell hot insulation, and within a minute thin smoke appears behind the panel.",
+  "decision_points": [
+   {
+    "prompt": "Immediate actions?",
+    "strong_response": "Follow the POH electrical smoke checklist: master and electrical loads off as directed, after a brief mayday if it can be sent immediately; extinguisher if there is flame; vents as the checklist directs.",
+    "red_flags": [
+     "Hunting for the source first",
+     "Opening windows onto a flame"
+    ]
+   },
+   {
+    "prompt": "Do you descend, and how?",
+    "strong_response": "Yes, land as soon as possible. Power idle, configuration and speed per POH, bank 30 to 45 degrees to clear below, staying within speed limits.",
+    "red_flags": [
+     "Cruising to the home airport",
+     "Exceeding flap speed"
+    ]
+   },
+   {
+    "prompt": "Smoke stops after the master is off. Restore power for the radio?",
+    "strong_response": "No, unless the procedure allows or it is necessary for immediate safety. Use the transponder before shutdown if possible, a handheld radio if carried, and light signals.",
+    "red_flags": [
+     "Restoring everything to test"
+    ]
+   },
+   {
+    "prompt": "An airport is 8 miles away, a good field is below.",
+    "strong_response": "If smoke is gone and control is good, the airport with margin; if it returns or visibility in the cabin is lost, the field. Say why.",
+    "red_flags": [
+     "Fixed preference without reassessing"
+    ]
+   }
+  ],
+  "debrief": "Isolation and landing solve the problem; diagnosis belongs on the ground.",
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-08",
+  "acs": [
+   "PA.VII.A.K1",
+   "PA.VII.B.K1",
+   "PA.VII.D.K1",
+   "PA.VII.B.R5",
+   "PA.VII.A.R6"
+  ],
+  "title": "Showing a friend the practice area",
+  "difficulty": 2,
+  "situation": "A friend asks to see slow flight and stalls. They are excited and filming. You are loaded near the aft end of the envelope.",
+  "decision_points": [
+   {
+    "prompt": "Do you do it?",
+    "strong_response": "First check weight and balance and any POH limits, maneuver restrictions with passengers per my own minimums, recency in the maneuvers and altitude. With doubt, skip the demonstration.",
+    "red_flags": [
+     "Ignoring aft CG",
+     "Performing to impress"
+    ]
+   },
+   {
+    "prompt": "In slow flight your friend leans to film and the ball slides as the horn sounds.",
+    "strong_response": "Lower the nose, add power, center the ball, level the wings, then re-brief sitting still and quiet.",
+    "red_flags": [
+     "Using aileron to fix a dropping wing"
+    ]
+   },
+   {
+    "prompt": "Why does aft CG matter here?",
+    "strong_response": "Less longitudinal stability and lighter forces make over-rotation easy and recovery harder, especially if yaw leads to a spin.",
+    "red_flags": [
+     "Calling aft CG safer because of lower stall speed"
+    ]
+   },
+   {
+    "prompt": "Later your friend asks for a tight turn over their house.",
+    "strong_response": "Decline low steep turns: load factor raises stall speed and a skid can start a spin with no height.",
+    "red_flags": [
+     "Steep turn at low altitude"
+    ]
+   }
+  ],
+  "debrief": "Passengers add pressure and change the airplane. Coordination and altitude are the protection.",
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 5"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 5"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-09",
+  "acs": [
+   "PA.IV.A.R2d",
+   "PA.IV.A.R7",
+   "PA.III.B.R1",
+   "PA.IV.N.R8"
+  ],
+  "title": "Busy nontowered morning",
+  "difficulty": 2,
+  "situation": "At a nontowered airport a turboprop is doing a departure, two trainers are in the pattern and one aircraft is not talking. You are number one to depart.",
+  "decision_points": [
+   {
+    "prompt": "The turboprop just rolled. When do you go?",
+    "strong_response": "Wait for the vortices: note its rotation point, allow at least a couple of minutes, plan to lift off before that point and stay upwind of its path.",
+    "red_flags": [
+     "Taking off right behind it"
+    ]
+   },
+   {
+    "prompt": "You hear nothing from anyone on final. What do you do before entering?",
+    "strong_response": "Look: full turn or clear view of final and base, ADS-B as a supplement, then announce.",
+    "red_flags": [
+     "Assuming silence means clear"
+    ]
+   },
+   {
+    "prompt": "Halfway down the runway a silent airplane appears landing toward you.",
+    "strong_response": "If slow enough to stop with margin, abort and exit clear; if committed, continue and keep clear laterally, rotate and turn only as safe. State the choice by speed and runway left.",
+    "red_flags": [
+     "Freezing",
+     "Turning at very low speed"
+    ]
+   },
+   {
+    "prompt": "Returning, the runway is occupied on short final.",
+    "strong_response": "Go around early, offset to keep it in sight, and report on CTAF.",
+    "red_flags": [
+     "Landing over the occupant"
+    ]
+   }
+  ],
+  "debrief": "No one separates you here. Sequencing is done with eyes, predictable radio calls and willingness to wait.",
+  "sources": [
+   {
+    "ref": "AIM 7-4-6"
+   },
+   {
+    "ref": "AIM 4-1-9"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-10",
+  "acs": [
+   "PA.IX.D.K4",
+   "PA.IX.D.R1",
+   "PA.IX.D.R2",
+   "PA.IX.B.K6"
+  ],
+  "title": "Winter engine failure in the mountains",
+  "difficulty": 3,
+  "situation": "On a winter flight across sparsely populated mountains in an airplane equipped with a ballistic parachute, the engine stops. You have flight following.",
+  "decision_points": [
+   {
+    "prompt": "Who do you tell, and what can they do?",
+    "strong_response": "Declare to the controller with position and intentions, squawk as directed or 7700. ATC can give vectors, nearest airports and terrain information within its capability and alert rescue.",
+    "red_flags": [
+     "Delaying the call",
+     "Expecting ATC to fly the airplane"
+    ]
+   },
+   {
+    "prompt": "No airport is reachable and only steep slopes and trees lie below. Do you use the parachute?",
+    "strong_response": "Follow the manufacturer's deployment envelope and my pre-briefed criteria. Over terrain with no survivable field, deploy while still within limits rather than waiting too low.",
+    "red_flags": [
+     "Deciding for the first time now",
+     "Waiting below minimum height"
+    ]
+   },
+   {
+    "prompt": "What do you tell the passenger?",
+    "strong_response": "Belts tight, brace as the manufacturer directs, what the deployment sounds like, stay seated until stopped, exit upwind and away from the canopy and fuel.",
+    "red_flags": [
+     "No briefing"
+    ]
+   },
+   {
+    "prompt": "You are down, uninjured, at dusk. Priorities?",
+    "strong_response": "Confirm ELT is transmitting and switch it on manually if needed, get clear of fire risk, add layers and shelter, stay with the airplane, signal with PLB and light.",
+    "red_flags": [
+     "Walking out at night",
+     "Leaving the airplane"
+    ]
+   }
+  ],
+  "debrief": "The outcome was largely set before departure by equipment, route and a deployment decision made in advance.",
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "AIM 6-2-4"
+   },
+   {
+    "ref": "AIM 6-2-6"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-S-P2-11",
+  "acs": [
+   "PA.IX.C.K2b",
+   "PA.VIII.A.R6",
+   "PA.VIII.E.R5"
+  ],
+  "title": "Haze and a quiet gyro failure",
+  "difficulty": 2,
+  "situation": "On a hazy VFR day over water-edged terrain the attitude indicator slowly shows a bank that the turn coordinator and compass do not.",
+  "decision_points": [
+   {
+    "prompt": "How do you decide which is wrong?",
+    "strong_response": "Compare the independent turn coordinator, compass trend, altimeter and airspeed with any outside horizon, and check the vacuum gauge.",
+    "red_flags": [
+     "Following the attitude indicator"
+    ]
+   },
+   {
+    "prompt": "You confirm a vacuum failure. What do you do with the instruments?",
+    "strong_response": "Cover the failed gyros, fly by the turn coordinator, airspeed, altimeter and compass, and stay visual.",
+    "red_flags": [
+     "Leaving failed displays uncovered"
+    ]
+   },
+   {
+    "prompt": "The horizon is fading. Continue?",
+    "strong_response": "No. Turn toward better visibility with shallow banks, tell ATC, and land.",
+    "red_flags": [
+     "Continuing to destination"
+    ]
+   }
+  ],
+  "debrief": "A silent failure is found by disagreement between sources with different power.",
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 8"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   }
+  ]
+ }
+]

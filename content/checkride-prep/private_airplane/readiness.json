@@ -1,0 +1,309 @@
+[
+ {
+  "id": "PPL-C-P2-I",
+  "acs": [
+   "PA.I.A.K2",
+   "PA.I.C.R1b",
+   "PA.I.D.K3c",
+   "PA.I.H.K4"
+  ],
+  "area": "I",
+  "title": "Preflight preparation",
+  "ready_when": [
+   "Explains certificate, medical, currency and privilege limits for a specific proposed flight",
+   "Builds a go or no-go from actual weather, performance, weight and balance and personal minimums",
+   "Shows the source for each limit in the FAR, POH or records"
+  ],
+  "not_ready_signs": [
+   "Recites rules but cannot apply them to the planned flight",
+   "Cannot say what would change the decision"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 61.3"
+   },
+   {
+    "ref": "14 CFR 91.103"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-II",
+  "acs": [
+   "PA.II.A.K3",
+   "PA.II.B.K1",
+   "PA.II.D.R4",
+   "PA.II.F.R4"
+  ],
+  "area": "II",
+  "title": "Preflight procedures",
+  "ready_when": [
+   "Preflights with a reason for each item and can describe what a defect looks like",
+   "Briefs passengers and the taxi route before moving",
+   "States abort and engine-failure plans at the run-up"
+  ],
+  "not_ready_signs": [
+   "Checklist read without verification",
+   "Programs avionics while taxiing"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.107"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 2"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-III",
+  "acs": [
+   "PA.III.A.K3",
+   "PA.III.A.K5",
+   "PA.III.B.K2",
+   "PA.III.B.R1"
+  ],
+  "area": "III",
+  "title": "Airport operations",
+  "ready_when": [
+   "Recalls light signals and lost-communication actions for ground and flight",
+   "Chooses pattern direction and altitude from current data",
+   "Handles an unclear clearance by stopping and asking"
+  ],
+  "not_ready_signs": [
+   "Guesses signal meanings",
+   "Treats radio calls as separation"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 4-3-13"
+   },
+   {
+    "ref": "AIM 4-3-3"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-IV",
+  "acs": [
+   "PA.IV.A.K2",
+   "PA.IV.B.K1",
+   "PA.IV.N.R1",
+   "PA.IV.E.R1"
+  ],
+  "area": "IV",
+  "title": "Takeoffs, landings and go-arounds",
+  "ready_when": [
+   "Computes distances and states an abort point and stabilized-approach gate",
+   "Explains short, soft and crosswind technique by purpose",
+   "Goes around without prompting when criteria are met"
+  ],
+  "not_ready_signs": [
+   "Cannot state configuration or speeds from the POH",
+   "Tries to save unstable approaches"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-V",
+  "acs": [
+   "PA.V.A.K1",
+   "PA.V.A.K2d",
+   "PA.V.B.K2",
+   "PA.V.B.R3"
+  ],
+  "area": "V",
+  "title": "Performance and ground reference maneuvers",
+  "ready_when": [
+   "Explains load factor, stall speed and overbanking and picks a safe entry speed",
+   "Predicts bank and wind correction before each turn",
+   "Clears the area and names a forced-landing option"
+  ],
+  "not_ready_signs": [
+   "Chases altitude with pitch only",
+   "Uses rudder to hurry turns"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 7"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 10"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-VI",
+  "acs": [
+   "PA.VI.A.K5b",
+   "PA.VI.B.K1",
+   "PA.VI.C.R4",
+   "PA.VI.D.K2"
+  ],
+  "area": "VI",
+  "title": "Navigation",
+  "ready_when": [
+   "Defends route, altitude and checkpoints and updates fuel from observed groundspeed",
+   "Diverts with a heading, time and fuel estimate quickly",
+   "Recovers position with a method independent of GPS"
+  ],
+  "not_ready_signs": [
+   "Depends on one device",
+   "Delays asking ATC for help"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.151"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 16"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-VII",
+  "acs": [
+   "PA.VII.A.K1",
+   "PA.VII.B.R4",
+   "PA.VII.C.R1",
+   "PA.VII.D.R3"
+  ],
+  "area": "VII",
+  "title": "Slow flight, stalls and spin awareness",
+  "ready_when": [
+   "Explains stalls by angle of attack and load factor",
+   "States recovery order and reasons from the POH",
+   "Names real situations for each stall type and how to prevent them"
+  ],
+  "not_ready_signs": [
+   "Defines a stall as flying too slow",
+   "Picks up a dropped wing with aileron first"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 5"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-VIII",
+  "acs": [
+   "PA.VIII.A.K1d",
+   "PA.VIII.E.K2",
+   "PA.VIII.E.K3",
+   "PA.VIII.F.R1"
+  ],
+  "area": "VIII",
+  "title": "Basic instrument maneuvers",
+  "ready_when": [
+   "Describes a scan and how each instrument can fail",
+   "Recovers nose-high and nose-low attitudes in the right order",
+   "Declares early and has a plan to regain visual conditions"
+  ],
+  "not_ready_signs": [
+   "Fixates on one instrument",
+   "Treats hood time as cloud capability"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 6"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-IX",
+  "acs": [
+   "PA.IX.B.K1",
+   "PA.IX.B.K2a",
+   "PA.IX.C.K2a",
+   "PA.IX.D.K1"
+  ],
+  "area": "IX",
+  "title": "Emergency operations",
+  "ready_when": [
+   "Performs memory items then confirms with the checklist",
+   "Selects a landing area early using wind and height",
+   "Explains ELT, extinguisher and survival choices for the route"
+  ],
+  "not_ready_signs": [
+   "Troubleshoots while losing control",
+   "Cannot say best glide speed"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-XI",
+  "acs": [
+   "PA.XI.A.K3",
+   "PA.XI.A.K8",
+   "PA.XI.A.R5",
+   "PA.XI.A.R6"
+  ],
+  "area": "XI",
+  "title": "Night operations",
+  "ready_when": [
+   "Separates the night definitions for lights, logging and passenger currency",
+   "Explains vision, illusions and objective defenses",
+   "Has night minimums including dew point spread and alternate"
+  ],
+  "not_ready_signs": [
+   "Equates currency with proficiency",
+   "No flashlight or lighting plan"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.209"
+   },
+   {
+    "ref": "14 CFR 61.57(b)"
+   }
+  ]
+ },
+ {
+  "id": "PPL-C-P2-XII",
+  "acs": [
+   "PA.XII.A.K1",
+   "PA.XII.A.K2",
+   "PA.XII.A.R4"
+  ],
+  "area": "XII",
+  "title": "Postflight procedures",
+  "ready_when": [
+   "Shuts down and secures by checklist, then walks around",
+   "Writes clear discrepancy entries and tells the right person",
+   "Keeps passengers safe on the ramp"
+  ],
+  "not_ready_signs": [
+   "Leaves keys or control locks unattended to",
+   "Reports problems only verbally"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 2"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   }
+  ]
+ }
+]

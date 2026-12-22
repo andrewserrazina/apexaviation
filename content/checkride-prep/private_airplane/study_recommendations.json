@@ -1,0 +1,334 @@
+[
+ {
+  "id": "PPL-T-P2-I",
+  "acs": [
+   "PA.I.A.K2",
+   "PA.I.C.R1b",
+   "PA.I.D.K3c",
+   "PA.I.H.K4"
+  ],
+  "area": "I",
+  "title": "Preflight preparation: study plan",
+  "read": [
+   "FAA-H-8083-25C ch. 2",
+   "FAA-H-8083-25C ch. 11",
+   "FAA-H-8083-28B ch. 13"
+  ],
+  "practice": [
+   "Change one input to your planned flight and re-decide aloud",
+   "Run a mock airworthiness determination from the logbooks"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 2"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 11"
+   },
+   {
+    "ref": "FAA-H-8083-28B ch. 13"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-II",
+  "acs": [
+   "PA.II.A.K3",
+   "PA.II.B.K1",
+   "PA.II.D.R4",
+   "PA.II.F.R4"
+  ],
+  "area": "II",
+  "title": "Preflight procedures: study plan",
+  "read": [
+   "FAA-H-8083-3C ch. 2",
+   "FAA-H-8083-25C ch. 14"
+  ],
+  "practice": [
+   "Narrate a preflight to a non-pilot",
+   "Brief taxi routes from an airport diagram of an unfamiliar field"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 2"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 14"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-III",
+  "acs": [
+   "PA.III.A.K3",
+   "PA.III.A.K5",
+   "PA.III.B.K2",
+   "PA.III.B.R1"
+  ],
+  "area": "III",
+  "title": "Airport operations: study plan",
+  "read": [
+   "AIM 4-3-13",
+   "AIM 4-3-3",
+   "FAA-H-8083-25C ch. 14"
+  ],
+  "practice": [
+   "Flash-drill light signals by phase",
+   "Plan arrivals at a towered and nontowered field"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 4-3-13"
+   },
+   {
+    "ref": "AIM 4-3-3"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 14"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-IV",
+  "acs": [
+   "PA.IV.A.K2",
+   "PA.IV.B.K1",
+   "PA.IV.N.R1",
+   "PA.IV.E.R1"
+  ],
+  "area": "IV",
+  "title": "Takeoffs, landings and go-arounds: study plan",
+  "read": [
+   "FAA-H-8083-3C ch. 6",
+   "FAA-H-8083-3C ch. 9",
+   "FAA-H-8083-25C ch. 11"
+  ],
+  "practice": [
+   "Chair-fly each takeoff and landing type with callouts",
+   "Set and use a go-around gate on every approach"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 11"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-V",
+  "acs": [
+   "PA.V.A.K1",
+   "PA.V.A.K2d",
+   "PA.V.B.K2",
+   "PA.V.B.R3"
+  ],
+  "area": "V",
+  "title": "Performance and ground reference maneuvers: study plan",
+  "read": [
+   "FAA-H-8083-3C ch. 7",
+   "FAA-H-8083-3C ch. 10",
+   "FAA-H-8083-25C ch. 5"
+  ],
+  "practice": [
+   "Draw bank changes around a turn about a point for a given wind",
+   "Talk through a steep turn entry, hold and rollout"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 7"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 10"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 5"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-VI",
+  "acs": [
+   "PA.VI.A.K5b",
+   "PA.VI.B.K1",
+   "PA.VI.C.R4",
+   "PA.VI.D.K2"
+  ],
+  "area": "VI",
+  "title": "Navigation: study plan",
+  "read": [
+   "FAA-H-8083-25C ch. 16",
+   "FAA-H-8083-3C ch. 18"
+  ],
+  "practice": [
+   "Practise a diversion on paper with a two-minute limit",
+   "Navigate a leg with the GPS covered"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 16"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-VII",
+  "acs": [
+   "PA.VII.A.K1",
+   "PA.VII.B.R4",
+   "PA.VII.C.R1",
+   "PA.VII.D.R3"
+  ],
+  "area": "VII",
+  "title": "Slow flight, stalls and spin awareness: study plan",
+  "read": [
+   "FAA-H-8083-3C ch. 5",
+   "FAA-H-8083-25C ch. 5"
+  ],
+  "practice": [
+   "Recite and mime recovery from memory, then check the POH",
+   "Map stall setups onto the traffic pattern"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 5"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 5"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-VIII",
+  "acs": [
+   "PA.VIII.A.K1d",
+   "PA.VIII.E.K2",
+   "PA.VIII.E.K3",
+   "PA.VIII.F.R1"
+  ],
+  "area": "VIII",
+  "title": "Basic instrument maneuvers: study plan",
+  "read": [
+   "FAA-H-8083-15B ch. 6",
+   "FAA-H-8083-15B ch. 7",
+   "FAA-H-8083-3C ch. 18",
+   "FAA-H-8083-25C ch. 8"
+  ],
+  "practice": [
+   "Fly scan and recovery drills with an instructor and safety pilot",
+   "Explain each instrument's power source in your airplane"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-15B ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 8"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-IX",
+  "acs": [
+   "PA.IX.B.K1",
+   "PA.IX.B.K2a",
+   "PA.IX.C.K2a",
+   "PA.IX.D.K1"
+  ],
+  "area": "IX",
+  "title": "Emergency operations: study plan",
+  "read": [
+   "FAA-H-8083-3C ch. 18",
+   "AIM 6-3-2",
+   "FAA-H-8083-25C ch. 7"
+  ],
+  "practice": [
+   "Chair-fly engine failure at three altitudes",
+   "Pack and justify a kit for your own route"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "AIM 6-3-2"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 7"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-XI",
+  "acs": [
+   "PA.XI.A.K3",
+   "PA.XI.A.K8",
+   "PA.XI.A.R5",
+   "PA.XI.A.R6"
+  ],
+  "area": "XI",
+  "title": "Night operations: study plan",
+  "read": [
+   "FAA-H-8083-3C ch. 11",
+   "AIM 8-1-6",
+   "AIM 2-1-8"
+  ],
+  "practice": [
+   "Plan a night leg with lit checkpoints",
+   "Brief a panel-light failure and a dark go-around"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 11"
+   },
+   {
+    "ref": "AIM 8-1-6"
+   },
+   {
+    "ref": "AIM 2-1-8"
+   }
+  ]
+ },
+ {
+  "id": "PPL-T-P2-XII",
+  "acs": [
+   "PA.XII.A.K1",
+   "PA.XII.A.K2",
+   "PA.XII.A.R4"
+  ],
+  "area": "XII",
+  "title": "Postflight procedures: study plan",
+  "read": [
+   "FAA-H-8083-3C ch. 2",
+   "AIM 2-3-15",
+   "FAA-H-8083-25C ch. 9"
+  ],
+  "practice": [
+   "Narrate a shutdown and postflight",
+   "Write a squawk for three sample faults"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 2"
+   },
+   {
+    "ref": "AIM 2-3-15"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 9"
+   }
+  ]
+ }
+]
