@@ -22,6 +22,7 @@ type EdgeFunctionName =
   | 'mobile-training-report'
   | 'mobile-iap-verify-purchase'
   | 'mobile-dpe-library'
+  | 'checkride-prep'
 
 export interface InvokeErrorLike {
   message?: string
