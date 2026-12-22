@@ -1,0 +1,1117 @@
+[
+  {
+    "id": "PPL-Q-REV-elig-1",
+    "acs": [
+      "PA.I.A.K1"
+    ],
+    "category": "eligibility",
+    "difficulty": 1,
+    "question": "What must you have, and have done, to be eligible for a Private Pilot Certificate with an airplane single-engine land rating?",
+    "model_answer": "I must be at least 17, able to read, speak, write and understand English, and already hold a student, sport or recreational pilot certificate. I need an instructor's endorsement for the knowledge test and a passing result, flight training and an endorsement for the practical test, the aeronautical experience in 61.109 before I apply, and then a passing practical test. Medical qualification is handled separately from this eligibility list.",
+    "explanation": "Eligibility is a set of independent conditions. Holding a lower-level pilot certificate is one of them and is easy to leave out because it was obtained long ago. Checking each one against your own records before scheduling is how a gap is found while there is still time to fix it.",
+    "common_mistakes": [
+      "Leaving out the requirement to already hold a student, sport or recreational certificate",
+      "Treating the medical certificate as the whole eligibility test"
+    ],
+    "dpe_evaluating": "Whether the applicant can state the certification requirements completely.",
+    "real_world": "A missing certificate or endorsement is found during the document review and can stop the test before it starts.",
+    "requirement_level": "regulatory",
+    "caveats": "An English-language limitation for medical reasons is possible under 61.103(c). A medical certificate or other qualification is still needed to act as PIC and, for the practical test, as described in 61.23 and 61.39.",
+    "follow_ups": [
+      "Which endorsements must be in your logbook on test day?",
+      "How recent must your practical-test preparation be?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.103"
+      },
+      {
+        "ref": "14 CFR 61.39(a)"
+      },
+      {
+        "ref": "14 CFR 61.109(a)"
+      }
+    ],
+    "revises": "elig-1",
+    "revision_reason": "The old answer omits the 61.103(j) requirement to hold a U.S. student, sport or recreational pilot certificate."
+  },
+  {
+    "id": "PPL-Q-REV-elig-3",
+    "acs": [
+      "PA.I.A.K3",
+      "PA.I.A.K5"
+    ],
+    "category": "eligibility",
+    "difficulty": 2,
+    "question": "You are exercising private pilot privileges. Which medical qualification do you need, how long does it last, and what is the BasicMed alternative?",
+    "model_answer": "For private privileges I need at least a third-class medical unless I operate under BasicMed. For those privileges a medical of any class lasts through the end of the 60th month after the exam month if I was under 40 on the exam date, or the 24th month if I was 40 or older. BasicMed needs a U.S. driver's license, a medical certificate held after July 14, 2006, a physician's exam within 48 calendar months and the online course within 24 calendar months, with operating limits.",
+    "explanation": "Duration depends on age on the day of the exam and on the privilege being used, not only on the class printed on the certificate. A pilot who changes roles or passes 40 should recalculate from the examination date rather than rely on memory.",
+    "common_mistakes": [
+      "Using age at expiry rather than age on the examination date",
+      "Treating BasicMed as having no prior-medical requirement or operating limits"
+    ],
+    "dpe_evaluating": "Whether the applicant can determine the actual expiration that applies to them.",
+    "real_world": "Work out your own expiration date and write it down; do not rely on the class shown on the certificate.",
+    "requirement_level": "regulatory",
+    "caveats": "A most recent medical that was suspended, revoked or denied, or a withdrawn special issuance, affects BasicMed eligibility; some conditions need a special issuance first (68.9).",
+    "follow_ups": [
+      "Your last medical expired. What must be true before you can use BasicMed?",
+      "What are the BasicMed aircraft and operating limits?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.23(d)"
+      },
+      {
+        "ref": "14 CFR 61.23(c)"
+      },
+      {
+        "ref": "14 CFR 61.113(i)"
+      },
+      {
+        "ref": "14 CFR 68.9"
+      }
+    ],
+    "revises": "elig-3",
+    "revision_reason": "The old answer says each class has a different duration but gives no durations or BasicMed intervals, which ACS K3 and K5 ask for."
+  },
+  {
+    "id": "PPL-Q-REV-elig-9",
+    "acs": [
+      "PA.I.A.K1"
+    ],
+    "category": "eligibility",
+    "difficulty": 1,
+    "question": "You are 16 and have finished every training requirement for Private Pilot ASEL. Can you take the practical test today?",
+    "model_answer": "No. To be eligible for the practical test itself I must meet the age requirement for the certificate, which is 17 for an airplane rating. Finishing the training early does not change that. I would use the time to keep proficiency, watch that my knowledge test stays within 24 calendar months and make sure my logged practical-test preparation falls within the 2 calendar months before the month of application.",
+    "explanation": "The age limit is written into the practical-test prerequisites, so it is not a matter of examiner preference. An applicant who is not yet eligible cannot be tested, however ready the flying may be, so scheduling has to respect it.",
+    "common_mistakes": [
+      "Believing the test can be taken early and the certificate issued later",
+      "Forgetting that other time limits keep running while you wait"
+    ],
+    "dpe_evaluating": "Whether the applicant knows that eligibility conditions apply to the test itself.",
+    "real_world": "Plan the knowledge test and final preparation around your birthday.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "At what age can a student solo an airplane?",
+      "When would your knowledge test expire?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.39(a)"
+      },
+      {
+        "ref": "14 CFR 61.103(a)"
+      }
+    ],
+    "revises": "elig-9",
+    "revision_reason": "The old answer presents the age limit as only an issuance rule enforced in practice by the examiner; 61.39(a)(5) makes it a practical-test prerequisite."
+  },
+  {
+    "id": "PPL-Q-REV-aw-11",
+    "acs": [
+      "PA.I.B.K1b",
+      "PA.I.B.K3a"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "The logbooks show the transponder was last tested 30 months ago. You planned a VFR flight that stays outside all airspace requiring a transponder. Can you just leave it on 1200 and go?",
+    "model_answer": "No. An ATC transponder may not be used unless it was tested and inspected within the preceding 24 calendar months, so I cannot operate it, regardless of airspace. Once it is current, an operable transponder must also be on in controlled airspace. I would get it tested, or before flying treat it as inoperative equipment under 91.213, confirm no required airspace is involved, and coordinate any needed ATC authorization.",
+    "explanation": "The 24-month test in 91.413 attaches to using the transponder. The separate 91.411 static and altimeter test applies to IFR operations in controlled airspace. So the airspace question and the equipment-use question are separate, and both need an answer before departure.",
+    "common_mistakes": [
+      "Thinking the lapse matters only in Class B or C",
+      "Treating the 91.411 and 91.413 checks as one inspection"
+    ],
+    "dpe_evaluating": "Whether the applicant applies the correct rule to VFR use of an out-of-date transponder.",
+    "real_world": "Check the date before dispatch; a lapsed test can change your route and requires more than avoiding a shelf.",
+    "requirement_level": "regulatory",
+    "caveats": "Whether and how the unit can be deactivated and placarded depends on the airplane and 91.213(d); involve maintenance. If ADS-B Out depends on the transponder, turning it off affects that requirement too.",
+    "follow_ups": [
+      "Which airspace requires a transponder and ADS-B Out?",
+      "What does 91.411 require and for whom?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.413"
+      },
+      {
+        "ref": "14 CFR 91.411"
+      },
+      {
+        "ref": "14 CFR 91.215(c)"
+      },
+      {
+        "ref": "14 CFR 91.213(d)"
+      }
+    ],
+    "revises": "aw-11",
+    "revision_reason": "The old answer ties the lapse only to airspace requiring a transponder and merges the 91.411 and 91.413 tests; 91.413 prohibits using the untested unit anywhere."
+  },
+  {
+    "id": "PPL-Q-REV-aw-16",
+    "acs": [
+      "PA.I.B.K1b",
+      "PA.I.B.K1e"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "How do you tell whether a modification is a major alteration, and what paperwork should you expect?",
+    "model_answer": "A major alteration is one not listed in the aircraft, engine or propeller specifications that either might appreciably affect weight, balance, structural strength, performance, powerplant operation, flight characteristics or other airworthiness qualities, or is not done by accepted practices or elementary operations. Either branch is enough. I would expect properly approved data, commonly recorded on FAA Form 337, a maintenance record entry, and any revised weight and balance, equipment list or flight manual supplement.",
+    "explanation": "The definition is 'not in the specifications' plus either an airworthiness effect or a non-elementary method, so a skillfully done change can still be major. The label matters because it decides what approval data and records must exist before the airplane is returned to service.",
+    "common_mistakes": [
+      "Requiring both an airworthiness effect and unusual methods before calling it major",
+      "Assuming good workmanship makes approval paperwork unnecessary"
+    ],
+    "dpe_evaluating": "Whether the applicant can connect alterations to the records that show the airplane remains airworthy.",
+    "real_world": "Before flying a newly modified rental, look for the approval and the new weight and balance.",
+    "requirement_level": "regulatory",
+    "caveats": "Classification is a maintenance determination; a pilot's role is to check that records and supplements exist.",
+    "follow_ups": [
+      "What is a supplemental type certificate?",
+      "Why might the POH now have a supplement?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 1.1"
+      },
+      {
+        "ref": "14 CFR 91.417(a)"
+      },
+      {
+        "ref": "14 CFR 91.9(a)"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 9"
+      }
+    ],
+    "revises": "aw-16",
+    "revision_reason": "The old definition joins the two branches with 'and'; 14 CFR 1.1 makes either one sufficient."
+  },
+  {
+    "id": "PPL-Q-REV-aw-19",
+    "acs": [
+      "PA.I.B.K1e",
+      "PA.I.B.R1"
+    ],
+    "category": "airworthiness",
+    "difficulty": 3,
+    "question": "On preflight you find a small crease in the wing skin that nobody has written up. How do you decide whether to go?",
+    "model_answer": "I do not decide from size alone, and a POH normally is not where structural damage limits are published. As PIC I must determine the airplane is safe for flight, so I would not depart on my own estimate. I would photograph it, record the discrepancy through the operator, and have an appropriately rated mechanic evaluate it against maintenance data. If it needs repair away from base, a special flight permit may be an option.",
+    "explanation": "Airworthiness means conforming to the approved design and being in condition for safe operation; a pilot usually cannot judge structural damage against that standard alone. The responsible choice is to get the judgment of someone qualified to compare the damage with maintenance data.",
+    "common_mistakes": [
+      "Looking for a go/no-go size in the POH that may not exist",
+      "Accepting that it flew yesterday as proof it is fine"
+    ],
+    "dpe_evaluating": "Whether the applicant manages a discovered defect conservatively and uses qualified help.",
+    "real_world": "The schedule pressure is highest right before a lesson or trip; the write-up protects the next pilot too.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: the PIC's airworthiness responsibility. Recommended: the reporting and documentation practice.",
+    "follow_ups": [
+      "Who is primarily responsible for maintenance?",
+      "Who issues a special flight permit and what does it allow?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.3(a)"
+      },
+      {
+        "ref": "14 CFR 91.403(a)"
+      },
+      {
+        "ref": "14 CFR 91.213(e)"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 9"
+      }
+    ],
+    "revises": "aw-19",
+    "revision_reason": "The old question assumes the POH publishes wing-skin damage limits, which teaches applicants to self-approve structural damage."
+  },
+  {
+    "id": "PPL-Q-REV-priv-1",
+    "acs": [
+      "PA.I.A.K1",
+      "PA.I.A.R1"
+    ],
+    "category": "privileges",
+    "difficulty": 2,
+    "question": "Are you legal to carry a passenger today? Walk me through day, night and tailwheel requirements.",
+    "model_answer": "First I need a flight review or a qualifying substitute within 24 calendar months. For passengers I need three takeoffs and three landings within 90 days, as sole manipulator, in the same category, class and type if required. Touch-and-goes can count by day in a tricycle-gear airplane, but in a tailwheel airplane the landings must be full stop. From one hour after sunset to one hour before sunrise, I need three full-stop takeoffs and landings made in that period.",
+    "explanation": "The flight review and passenger recency are separate clocks. Legal currency is a minimum and does not show I am proficient for today's conditions. A pilot can satisfy one and fail the other, so each is checked separately before every flight with passengers.",
+    "common_mistakes": [
+      "Saying all day landings may be touch-and-go, including tailwheel",
+      "Counting the 90-day window in calendar months"
+    ],
+    "dpe_evaluating": "Whether the applicant can apply each recency rule and distinguish currency from proficiency.",
+    "real_world": "Check dates in your logbook before inviting anyone, not at the airplane.",
+    "requirement_level": "regulatory",
+    "caveats": "61.57(e) lists exceptions, including certain training with an authorized instructor.",
+    "follow_ups": [
+      "Can you regain currency with a friend aboard?",
+      "What would make you not proficient even though current?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.56(c)"
+      },
+      {
+        "ref": "14 CFR 61.57(a)"
+      },
+      {
+        "ref": "14 CFR 61.57(b)"
+      }
+    ],
+    "revises": "priv-1",
+    "revision_reason": "The old answer says day currency accepts touch-and-go without the tailwheel full-stop requirement."
+  },
+  {
+    "id": "PPL-Q-REV-priv-11",
+    "acs": [
+      "PA.I.A.K2",
+      "PA.VI.A.K4b"
+    ],
+    "category": "privileges",
+    "difficulty": 2,
+    "question": "What minimum altitudes apply when you are not taking off or landing?",
+    "model_answer": "Everywhere, I must be high enough to make an emergency landing after power failure without undue hazard to people or property. Over a congested area or open-air assembly, 1,000 feet above the highest obstacle within 2,000 feet horizontally. Elsewhere, 500 feet above the surface, except over open water or sparsely populated areas, where I stay at least 500 feet from any person, vessel, vehicle or structure. I treat these as floors and normally fly higher.",
+    "explanation": "The anywhere rule can require more height than the numbers, for instance over a city with no landing sites. The numeric floors protect people on the ground; they do not by themselves give the pilot a safe place to land.",
+    "common_mistakes": [
+      "Omitting the emergency-landing requirement",
+      "Treating 1,000 and 500 as recommended cruise altitudes"
+    ],
+    "dpe_evaluating": "Whether the applicant knows all three parts of the rule and applies them to route altitude.",
+    "real_world": "When choosing cruise altitude, ask where you would land from here.",
+    "requirement_level": "regulatory",
+    "caveats": "Takeoff and landing are excepted; wildlife areas and other local advisories may ask for more altitude.",
+    "follow_ups": [
+      "How high over a lake with one boat?",
+      "How does this affect your planned route over a city?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.119"
+      }
+    ],
+    "revises": "priv-11",
+    "revision_reason": "The old answer omits 91.119(a), the anywhere rule, and cites no ACS element."
+  },
+  {
+    "id": "PPL-Q-REV-priv-12",
+    "acs": [
+      "PA.I.E.K1"
+    ],
+    "category": "privileges",
+    "difficulty": 2,
+    "question": "What indicated airspeed limits might apply to you below 10,000 feet around busy airspace?",
+    "model_answer": "Below 10,000 feet MSL the general limit is 250 knots. At or below 2,500 feet above the surface within 4 nautical miles of the primary airport of a Class C or D area, it is 200 knots unless ATC authorizes or requires otherwise. That provision does not apply inside Class B. Under a Class B shelf or in a VFR corridor through Class B, the limit is 200 knots. My trainer's own limits are usually far lower.",
+    "explanation": "The limits manage closure rates where traffic is dense and pilots are looking outside. Knowing which limit applies where also tells you how quickly other traffic can close on you, which shapes your lookout and position reports.",
+    "common_mistakes": [
+      "Applying the 200-knot Class C/D rule inside Class B",
+      "Forgetting the 200-knot limit under a Class B shelf or in a corridor"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the limits associated with each airspace.",
+    "real_world": "Even if your airplane cannot reach these speeds, faster traffic around you is bound by them.",
+    "requirement_level": "regulatory",
+    "caveats": "If minimum safe airspeed exceeds a limit, 91.117(d) permits the minimum safe airspeed.",
+    "follow_ups": [
+      "Who is faster traffic you may meet under a Bravo shelf?",
+      "What is a VFR corridor?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.117"
+      }
+    ],
+    "revises": "priv-12",
+    "revision_reason": "The old answer omits the 200-knot limit under Class B and in VFR corridors and does not say the C/D limit does not apply inside Class B."
+  },
+  {
+    "id": "PPL-Q-REV-priv-19",
+    "acs": [
+      "PA.II.B.K1"
+    ],
+    "category": "privileges",
+    "difficulty": 1,
+    "question": "What must you do about seat belts and shoulder harnesses for your passengers and yourself?",
+    "model_answer": "Before takeoff I make sure everyone has been briefed on how to fasten and unfasten belts and harnesses. I notify each person to fasten them before moving on the surface, taking off or landing, and each person on board must have the belt and, if installed, the shoulder harness secured during taxi, takeoff and landing. As a required crewmember I keep my belt fastened while at my station and wear my harness for takeoff and landing unless it would prevent required duties.",
+    "explanation": "The passenger requirement covers shoulder harnesses too, not only the required crew. Briefing and notification are separate duties: passengers need to know how the restraint works and when to use it, especially on a first flight.",
+    "common_mistakes": [
+      "Saying harnesses are mandatory only for the pilot",
+      "Skipping the briefing with a familiar passenger"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the briefing and use requirements for safety restraints.",
+    "real_world": "Demonstrate the latch and release; a passenger may need it in an emergency without your help.",
+    "requirement_level": "regulatory",
+    "caveats": "91.107 includes exceptions, for example a child under two held by an adult.",
+    "follow_ups": [
+      "What else belongs in your passenger briefing?",
+      "May a two-year-old sit on a lap?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.107(a)"
+      },
+      {
+        "ref": "14 CFR 91.105"
+      }
+    ],
+    "revises": "priv-19",
+    "revision_reason": "The old answer limits shoulder-harness use to required crew; 91.107(a) applies it to every occupant during movement, takeoff and landing."
+  },
+  {
+    "id": "PPL-Q-REV-priv-20",
+    "acs": [
+      "PA.II.B.R1"
+    ],
+    "category": "privileges",
+    "difficulty": 2,
+    "question": "May your passenger use a phone or tablet during your VFR flight? Does the rule differ if you are IFR?",
+    "model_answer": "The portable electronic device prohibition in 91.21 applies to aircraft operated by air carrier or operating certificate holders and to other aircraft operated under IFR. Under it, a device may be used if the operator or PIC has determined it will not interfere with navigation or communication. So 91.21 does not restrict my private VFR flight, but as PIC I would still stop any device that causes interference or distraction. Under IFR I must make that determination.",
+    "explanation": "Knowing when a rule applies matters as much as knowing what it says. A strong answer separates what the regulation requires from what a careful PIC does anyway, and does not invent a prohibition to be safe.",
+    "common_mistakes": [
+      "Stating 91.21 applies to every private VFR flight",
+      "Ignoring distraction because no rule prohibits the device"
+    ],
+    "dpe_evaluating": "Whether the applicant manages portable devices with both the rule and sound judgment.",
+    "real_world": "Audible interference in the headset or a magnetic compass swinging near a tablet are reasons to act.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: 91.21 applicability. Recommended: VFR management. Communications regulators may separately restrict airborne cellular use; that is outside FAA rules and should be checked.",
+    "follow_ups": [
+      "Where would you place an EFB so it does not disturb the compass?",
+      "How do you manage a distracting passenger?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.21"
+      },
+      {
+        "ref": "14 CFR 91.3(a)"
+      }
+    ],
+    "revises": "priv-20",
+    "revision_reason": "The old answer applies 91.21 to every flight; it covers certificate holders and IFR operations."
+  },
+  {
+    "id": "PPL-Q-REV-priv-35",
+    "acs": [
+      "PA.I.A.K1"
+    ],
+    "category": "privileges",
+    "difficulty": 2,
+    "question": "You hold Private Pilot ASEL. What is needed to add a multiengine class rating, and how is adding a new category different?",
+    "model_answer": "For an added class rating I need an instructor's endorsement that I am competent and proficient, and I must pass the practical test. I generally need not meet the certificate's specified training-time requirements, and as an airplane-rated private pilot I need no additional knowledge test. Adding a category, such as rotorcraft, does require the applicable training time and aeronautical experience as well as endorsement and practical test, with knowledge-test relief as the regulation provides.",
+    "explanation": "Class sits inside category, so prior airplane experience counts for more than it would for a different category. That is why the regulation relieves training-time minimums for a class addition but not for a new category, where the flying differs more.",
+    "common_mistakes": [
+      "Saying every added rating needs the full experience minimums",
+      "Saying every added rating needs a new knowledge test"
+    ],
+    "dpe_evaluating": "Whether the applicant understands how privileges are extended.",
+    "real_world": "Insurance and school requirements may ask for more time than the regulation does.",
+    "requirement_level": "regulatory",
+    "caveats": "Balloon-to-airship and other special cases differ; check 61.63 for the exact path.",
+    "follow_ups": [
+      "Do you need a type rating for a light twin?",
+      "Who may you carry before you hold the class rating?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.63"
+      },
+      {
+        "ref": "14 CFR 61.31"
+      }
+    ],
+    "revises": "priv-35",
+    "revision_reason": "The old answer says added class ratings need category-specific aeronautical experience; 61.63(c) says they generally need not meet the training-time requirements."
+  },
+  {
+    "id": "PPL-Q-REV-asp-3",
+    "acs": [
+      "PA.I.E.K1",
+      "PA.I.E.R1"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "Approach says, 'Cessna 345AB, standby,' as you near Class C. May you enter? What if they say only 'aircraft calling, standby'?",
+    "model_answer": "With my call sign, two-way communication is established, so I may enter Class C unless told to remain outside. 'Aircraft calling, standby' does not use my identification, so communication is not established and I remain outside. I also need an operating transponder with altitude reporting and ADS-B Out in Class C. If workload is high the controller may tell me to remain clear, and I plan where I will orbit or route before I call.",
+    "explanation": "The test for Class C is established two-way communication, which the controller can still override with an instruction to remain outside. The call sign is what shows the controller has identified who is calling, which is why a generic reply does not count.",
+    "common_mistakes": [
+      "Treating any reply as permission",
+      "Applying the Class C standby rule to Class B"
+    ],
+    "dpe_evaluating": "Whether the applicant can tell when communication is established.",
+    "real_world": "Call early and have a turn-away plan so a busy controller does not push you into a violation.",
+    "requirement_level": "regulatory",
+    "caveats": "Class B needs an explicit clearance; 'standby' there does not authorize entry.",
+    "follow_ups": [
+      "What equipment does Class C require?",
+      "How does departing a satellite airport inside Class C work?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 3-2-4"
+      },
+      {
+        "ref": "14 CFR 91.215(b)"
+      },
+      {
+        "ref": "14 CFR 91.225(d)"
+      }
+    ],
+    "revises": "asp-3",
+    "revision_reason": "Duplicates asp-10 in substance; replaced with the call-sign acknowledgment case."
+  },
+  {
+    "id": "PPL-Q-REV-asp-11",
+    "acs": [
+      "PA.I.E.K1",
+      "PA.I.E.K2"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "A tower closes at night. What airspace is the surface area then, and where do you find out?",
+    "model_answer": "While the tower is open, Class D typically runs from the surface to about 2,500 feet above the airport, with the actual shape charted. After closing it does not follow one rule. A part-time Class D surface area changes to either a Class E surface area or Class G, and the airport's Chart Supplement entry states 'other times Class E' or 'other times Class G'. I check that entry and NOTAMs. If it becomes Class E, surface-area arrival extensions remain; if it becomes Class G, they change with it. Weather minimums and communication practice follow from the class then in effect.",
+    "explanation": "The chart depicts the tower-open airspace; the after-hours class comes from the Chart Supplement. Because surface areas and their extensions change differently, the same airport can carry different requirements by day and by night, so verify the published entry.",
+    "common_mistakes": [
+      "Assuming it always becomes Class G",
+      "Assuming the 700-foot transition area disappears when the tower closes"
+    ],
+    "dpe_evaluating": "Whether the applicant can determine airspace that changes with time.",
+    "real_world": "An evening return can put you in different weather minimums than your morning departure.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "Which weather minimums apply in a Class E surface area at night?",
+      "How do you announce your position after the tower closes?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 3-2-6"
+      },
+      {
+        "ref": "14 CFR 91.155"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ],
+    "revises": "asp-11",
+    "revision_reason": "The old answer implies the after-hours class is charted; the AIM directs pilots to the Chart Supplement, and extensions behave differently by class."
+  },
+  {
+    "id": "PPL-Q-REV-asp-12",
+    "acs": [
+      "PA.I.E.K3",
+      "PA.I.E.R1"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "Your route crosses a charted restricted area that you believe is not active. How do you verify that before flying through it?",
+    "model_answer": "The chart shows the area's altitudes, times of use and controlling agency, but not whether it is active right now. I check NOTAMs and the briefing, and contact the controlling agency or ATC or Flight Service for current status before entering. If I cannot positively confirm it is inactive or get permission, I remain clear. If I find myself inside unexpectedly, I contact ATC and exit by the safest way.",
+    "explanation": "Restricted areas can hold invisible hazards such as firing, so status must be confirmed rather than assumed. The chart tells you that a hazard can exist there and whom to ask; only a current source tells you whether it exists now.",
+    "common_mistakes": [
+      "Reading published hours as proof of current status",
+      "Assuming silence from a frequency means cold"
+    ],
+    "dpe_evaluating": "Whether the applicant manages special use airspace status before and during flight.",
+    "real_world": "Plan a route around it first, then shorten it only if status is confirmed.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "Where do you find the controlling agency?",
+      "How is a MOA different?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 3-4-3"
+      },
+      {
+        "ref": "AIM 3-4-9"
+      },
+      {
+        "ref": "14 CFR 91.133"
+      }
+    ],
+    "revises": "asp-12",
+    "revision_reason": "The old question assumes a chart shows a restricted area as 'cold'; charts do not show current status."
+  },
+  {
+    "id": "PPL-Q-REV-asp-14",
+    "acs": [
+      "PA.I.E.K1",
+      "PA.I.E.R1"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "You plan to overfly a Class C area at 6,500 feet MSL, above its ceiling, without talking to the facility. What must the airplane have, and is it wise?",
+    "model_answer": "I need no communication to overfly above the ceiling, but I still need an operating transponder with altitude reporting and ADS-B Out: both are required above the ceiling and within the lateral boundaries of a Class C area up to 10,000 feet MSL. I confirm the ceiling on the chart for that airport. Because climbing and arriving traffic is concentrated there, I would use flight following if available and keep scanning.",
+    "explanation": "Communication and equipment requirements are separate; being above the airspace removes one and not the other. The equipment rule exists so controllers can see aircraft crossing above the busy area where arrivals and departures climb and descend.",
+    "common_mistakes": [
+      "Saying no requirements apply above the ceiling",
+      "Assuming every Class C tops out at the same MSL altitude"
+    ],
+    "dpe_evaluating": "Whether the applicant separates equipment, communication and collision-risk questions.",
+    "real_world": "An inoperative transponder can change your route even when you never intended to enter Class C.",
+    "requirement_level": "regulatory",
+    "caveats": "ATC authorizations and the no-electrical-system exceptions in 91.215 and 91.225 may apply.",
+    "follow_ups": [
+      "What is different inside a Mode C veil?",
+      "How do you request a deviation for an inoperative transponder?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.215(b)"
+      },
+      {
+        "ref": "14 CFR 91.225(d)"
+      },
+      {
+        "ref": "AIM 3-2-4"
+      }
+    ],
+    "revises": "asp-14",
+    "revision_reason": "The old answer omits the transponder and ADS-B Out requirement above a Class C ceiling."
+  },
+  {
+    "id": "PPL-Q-REV-asp-19",
+    "acs": [
+      "PA.I.E.K1"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "You are 600 feet above the ground where the Class E floor is 700 feet AGL. What airspace are you in and what VFR minimums apply?",
+    "model_answer": "I am in Class G. In an airplane at or below 1,200 feet AGL, by day I need 1 statute mile flight visibility and must remain clear of clouds. At night I need 3 miles and 500 below, 1,000 above and 2,000 horizontal, except in the traffic pattern within half a mile of the runway where 1 mile and clear of clouds is allowed. If I climb above 700 feet, E minimums above that floor apply.",
+    "explanation": "Airspace class follows altitude, so minimums can change during a climb over the same spot. Naming the class at the altitude actually flown is the only reliable way to pick the correct visibility and cloud distances.",
+    "common_mistakes": [
+      "Using Class E minimums below the floor",
+      "Treating legal minimums as acceptable personal minimums"
+    ],
+    "dpe_evaluating": "Whether the applicant can name the airspace and apply its minimums.",
+    "real_world": "One-mile day flying near terrain is legal and often unsafe.",
+    "requirement_level": "regulatory",
+    "caveats": "An aircraft at the base altitude of Class E is treated as in the airspace below (91.155(e)).",
+    "follow_ups": [
+      "How does the magenta vignette show the floor?",
+      "What changes above 1,200 AGL at night?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.155"
+      },
+      {
+        "ref": "AIM 3-2-6"
+      }
+    ],
+    "revises": "asp-19",
+    "revision_reason": "The old answer says minimums vary but never states them."
+  },
+  {
+    "id": "PPL-Q-REV-asp-23",
+    "acs": [
+      "PA.I.E.K3"
+    ],
+    "category": "airspace",
+    "difficulty": 1,
+    "question": "What is a warning area, and how should you treat one on a coastal flight?",
+    "model_answer": "A warning area is airspace of defined dimensions, extending from three nautical miles outward from the U.S. coast, containing activity that may be hazardous to nonparticipating aircraft. It may be over domestic or international waters or both. It warns rather than regulating entry the way a restricted area does, so I check its activity and altitudes, contact the controlling agency or ATC, and avoid it when active unless I have good information and a reason to be there.",
+    "explanation": "The hazard can be identical to a restricted area even though the legal mechanism differs. Where regulatory authority is limited, the pilot's own risk management has to do the work that an entry rule would otherwise do.",
+    "common_mistakes": [
+      "Saying it exists only over international waters",
+      "Treating the lack of a clearance requirement as absence of hazard"
+    ],
+    "dpe_evaluating": "Whether the applicant understands the status and hazard of warning areas.",
+    "real_world": "Coastal shortcuts can cross live military activity.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "How do you find its hours?",
+      "How does it differ from an alert area?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 3-4-4"
+      },
+      {
+        "ref": "AIM 3-4-9"
+      }
+    ],
+    "revises": "asp-23",
+    "revision_reason": "The old answer says warning areas are typically established over international waters; the AIM defines them from 3 NM off the coast, over domestic or international waters or both."
+  },
+  {
+    "id": "PPL-Q-REV-asp-27",
+    "acs": [
+      "PA.I.E.K1",
+      "PA.I.E.K3"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "What is the difference between a VFR flyway, a VFR corridor and a VFR transition route around Class B?",
+    "model_answer": "A flyway is a suggested general path to stay out of Class B; no ATC clearance is needed. A corridor is a defined passage through Class B, with set lateral and vertical limits, where no clearance or ATC communication is needed; few exist. A transition route is a charted course through the airspace where I must be in contact with ATC and have a Class B clearance. Equipment rules and the 200-knot limit under or in corridors still apply.",
+    "explanation": "The names sound alike but only the transition route puts you inside Class B under ATC clearance. Confusing them can put an airplane inside Class B without a clearance, so identify which one is charted before planning to use it.",
+    "common_mistakes": [
+      "Treating a transition route as automatic permission",
+      "Forgetting the corridor's limits and equipment requirements"
+    ],
+    "dpe_evaluating": "Whether the applicant can use charted VFR routes without committing an incursion.",
+    "real_world": "Check the Terminal Area Chart for the route and frequency before departure.",
+    "requirement_level": "regulatory",
+    "caveats": "Procedures differ by location and some former corridors are now special flight rules areas.",
+    "follow_ups": [
+      "What do you say on initial call for a transition?",
+      "What if ATC never clears you?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 3-5-5"
+      },
+      {
+        "ref": "14 CFR 91.117(c)"
+      }
+    ],
+    "revises": "asp-27",
+    "revision_reason": "The old answer describes a corridor as unrestricted laterally and vertically and omits flyways."
+  },
+  {
+    "id": "PPL-Q-REV-asp-30",
+    "acs": [
+      "PA.I.E.K1"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "Where is ADS-B Out required for your airplane?",
+    "model_answer": "Class A, B and C; within 30 nautical miles of the airports in Appendix D section 1, from the surface to 10,000 feet MSL; above Class B and C ceilings within their lateral limits up to 10,000 feet MSL; Class E over the 48 states and D.C. at and above 10,000 feet MSL, excluding at and below 2,500 feet above the surface; and Class E at and above 3,000 feet MSL over the Gulf of America out to 12 nautical miles. ATC authorizations and listed exceptions apply.",
+    "explanation": "ADS-B Out airspace is close to, but not identical to, transponder airspace; the Gulf area is an example. Planning a route means checking each segment against both rules, since a flight can leave one requirement behind and still be inside the other.",
+    "common_mistakes": [
+      "Assuming ADS-B and transponder rules match exactly",
+      "Forgetting the area above Class B and C ceilings"
+    ],
+    "dpe_evaluating": "Whether the applicant knows where the equipment is required.",
+    "real_world": "If installed, ADS-B Out must be transmitting even outside required airspace.",
+    "requirement_level": "regulatory",
+    "caveats": "91.225 carries amendments as recent as November 2026; confirm the current text. Exceptions cover certain aircraft never certificated with an engine-driven electrical system.",
+    "follow_ups": [
+      "What do you do if ADS-B Out is inoperative before departure?",
+      "Which part differs from the transponder rule?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.225"
+      },
+      {
+        "ref": "AIM 3-2-6"
+      }
+    ],
+    "revises": "asp-30",
+    "revision_reason": "The regulation now names the Gulf of America; the old answer uses the former name."
+  },
+  {
+    "id": "PPL-Q-REV-asp-37",
+    "acs": [
+      "PA.I.E.K2"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "On your sectional, show me how you identify the floors and types of airspace around an airport.",
+    "model_answer": "I use the chart legend and work from the ground up. A blue segmented line marks Class D, with its ceiling shown inside. A magenta vignette shows Class E beginning 700 feet AGL and a blue vignette 1,200 feet AGL. For Class B and C, I read the ring symbols from the legend and each sector's ceiling and floor figures. Then I confirm surface-area status and operating hours in the Chart Supplement and state the class at my planned altitude.",
+    "explanation": "The skill is converting symbols into the class and minimums at a particular height. Memorised descriptions fail when two symbols overlap; working upward from the ground on a real chart keeps the floors and ceilings in order.",
+    "common_mistakes": [
+      "Reading Class B or C floor and ceiling numbers in the wrong units",
+      "Confusing a transition-area vignette with a surface area"
+    ],
+    "dpe_evaluating": "Whether the applicant can interpret airspace symbology on an actual chart.",
+    "real_world": "Trace your route and name the airspace at every altitude change before departure.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What airspace is here at 800 feet AGL?",
+      "Where would you find the tower's hours?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 3-2-5"
+      },
+      {
+        "ref": "AIM 3-2-6"
+      },
+      {
+        "ref": "FAA Aeronautical Chart Users' Guide"
+      }
+    ],
+    "revises": "asp-37",
+    "revision_reason": "The old answer contains no symbology and only says that practice is needed."
+  },
+  {
+    "id": "PPL-Q-REV-wx-2",
+    "acs": [
+      "PA.I.C.K2c"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "How is a TAF different from a METAR, and how do you read the change groups?",
+    "model_answer": "A METAR is an observation at a time. A TAF is a forecast for the area within 5 statute miles of the airport's runway complex, usually valid 24 hours, 30 at some major airports. FM starts a new, complete set of conditions that replaces what came before. TEMPO describes temporary fluctuations during a period, and PROB30 a 30 percent chance of thunderstorms or precipitation. I compare my arrival time against each group and use METARs to see whether it is verifying.",
+    "explanation": "Because FM replaces and TEMPO overlays, misreading them changes what you think the weather will be. Knowing the forecast's small geographic scope also explains why the en route portion needs other products such as GFA and advisories.",
+    "common_mistakes": [
+      "Applying a TAF to the whole route or region",
+      "Dismissing TEMPO conditions when planning arrival"
+    ],
+    "dpe_evaluating": "Whether the applicant can use a TAF for a timing decision.",
+    "real_world": "Plan for the TEMPO weather if it would be unacceptable when you arrive.",
+    "requirement_level": "regulatory",
+    "caveats": "Military and international TAFs may use other groups, such as PROB40.",
+    "follow_ups": [
+      "What does a missing TAF at your destination mean for planning?",
+      "What do you use for the en route segment?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 27"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 24"
+      }
+    ],
+    "revises": "wx-2",
+    "revision_reason": "The old answer gives 24-30 hours loosely and teaches BECMG while omitting FM and PROB30 used in NWS TAFs."
+  },
+  {
+    "id": "PPL-Q-REV-wx-8",
+    "acs": [
+      "PA.I.C.K2e",
+      "PA.VI.A.K5c"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "How do you use a winds and temperatures aloft (FB) forecast in planning?",
+    "model_answer": "I pick stations near my route and the valid period covering my flight. Direction is in degrees true in tens, speed in knots, temperature in Celsius. 9900 means light and variable. Winds are not forecast within 1,500 feet of station elevation and temperatures not within 2,500 feet. I interpolate to my altitude, compute wind correction, groundspeed and fuel, then look at temperature for icing and density-altitude implications.",
+    "explanation": "The forecast drives several planning numbers at once, so an error carries into fuel. Knowing where no value is forecast also stops a pilot from inventing a low-level wind, and comparing actual groundspeed early catches errors while fuel remains.",
+    "common_mistakes": [
+      "Reading wind direction as magnetic",
+      "Expecting a value near the surface where none is forecast"
+    ],
+    "dpe_evaluating": "Whether the applicant can turn the forecast into planning figures.",
+    "real_world": "Compare with your actual groundspeed early in the flight and revise fuel.",
+    "requirement_level": "regulatory",
+    "caveats": "Negative temperatures above 24,000 feet omit the minus sign; graphical presentations also exist.",
+    "follow_ups": [
+      "Decode 2361-30.",
+      "What if your actual headwind is double the forecast?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 27"
+      }
+    ],
+    "revises": "wx-8",
+    "revision_reason": "The old item cites Area IX, which is Emergency Operations, and omits decoding limits."
+  },
+  {
+    "id": "PPL-Q-REV-wx-30",
+    "acs": [
+      "PA.I.C.K3c",
+      "PA.I.C.K3d"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "The surface temperature is 24 C and the dew point 14 C. Estimate the cumulus cloud base and say how much you trust it.",
+    "model_answer": "The spread is 10 C. Rising unsaturated air cools about 3 C per 1,000 feet while the dew point falls about 0.5 C, so they converge about 2.5 C per 1,000 feet. 10 divided by 2.5 gives roughly 4,000 feet AGL. This fits surface-heated cumulus. It does not apply well to stratus, frontal or advected cloud, so I compare it with METARs, TAFs and PIREPs.",
+    "explanation": "The number used is the convergence of temperature and dew point, not the 2 C standard atmosphere lapse rate. Seeing where the figure comes from shows why it fails when the cloud is not formed by air rising from the local surface.",
+    "common_mistakes": [
+      "Dividing by the standard lapse rate of 2 C",
+      "Treating the estimate as an observation or a forecast"
+    ],
+    "dpe_evaluating": "Whether the applicant understands why the estimate works and its limits.",
+    "real_world": "A shrinking spread in the evening points to fog rather than a higher base.",
+    "requirement_level": "recommended",
+    "caveats": "A rule of thumb for convective cloud only.",
+    "follow_ups": [
+      "What happens if the air is stable?",
+      "What does a 1 C spread at sunset suggest?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      }
+    ],
+    "revises": "wx-30",
+    "revision_reason": "The old answer mixes the standard lapse rate with the convergence rate and duplicates wx-31."
+  },
+  {
+    "id": "PPL-Q-REV-perf-13",
+    "acs": [
+      "PA.I.F.K2a",
+      "PA.I.F.R1"
+    ],
+    "category": "performance",
+    "difficulty": 3,
+    "question": "Field elevation is 5,000 feet, it is a warm afternoon and density altitude is over 7,000 feet. How do you plan the departure?",
+    "model_answer": "I expect longer takeoff roll and weaker climb. I enter the manufacturer's charts with the inputs they specify, often pressure altitude and temperature, not density altitude, and apply weight, wind, slope and surface. I check obstacle clearance and climb beyond the chart, follow the POH leaning procedure, and compare the numbers with the runway and terrain. If margins are thin I reduce weight, wait for cooler air or do not go.",
+    "explanation": "Density altitude describes the handicap; the chart's own inputs produce the numbers. Mixing them up gives a confident but wrong distance, which is most dangerous on the days when the margin is smallest.",
+    "common_mistakes": [
+      "Entering density altitude into a chart that asks for pressure altitude and temperature",
+      "Planning from field elevation"
+    ],
+    "dpe_evaluating": "Whether the applicant uses performance data correctly and adds judgment.",
+    "real_world": "A mid-morning departure can turn a marginal takeoff into a comfortable one.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Chart inputs and leaning procedure are specific to the airplane; use its POH/AFM.",
+    "follow_ups": [
+      "How would you find pressure altitude?",
+      "Where is your abort point?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ],
+    "revises": "perf-13",
+    "revision_reason": "The old evaluator note says to use density altitude as the chart input, contradicting its own common-mistake line."
+  },
+  {
+    "id": "PPL-Q-REV-perf-14",
+    "acs": [
+      "PA.I.F.K2b",
+      "PA.I.F.R3"
+    ],
+    "category": "performance",
+    "difficulty": 3,
+    "question": "Before takeoff on a short runway in your single-engine trainer, how do you decide where you will abort?",
+    "model_answer": "I take the computed ground roll and pick a visible point by which the airplane should be airborne, or should have reached a chosen fraction of rotation speed, with enough runway left to stop. I brief it aloud: if engine indications are abnormal, acceleration is sluggish, or I reach the point without the expected speed or liftoff, I close the throttle and brake. I set it conservatively because actual performance differs from the chart.",
+    "explanation": "A decision made before the roll removes hesitation when runway is disappearing. It also turns a vague sense that the takeoff feels slow into a specific test, checked at a known place while stopping is still possible.",
+    "common_mistakes": [
+      "Deciding only when the fence is close",
+      "Assuming the airplane will perform exactly as charted"
+    ],
+    "dpe_evaluating": "Whether the applicant plans for actual performance being worse than calculated.",
+    "real_world": "Grass, heat and tired engines lengthen the roll; the abort point catches it.",
+    "requirement_level": "recommended",
+    "caveats": "Single-engine airplanes generally have no published accelerate-stop data; any speed or distance gate is a personal technique unless the POH gives one.",
+    "follow_ups": [
+      "What landing distance is left at your abort point?",
+      "What changes for a wet runway?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ],
+    "revises": "perf-14",
+    "revision_reason": "The old question covers accelerate-stop/accelerate-go, a multiengine topic outside ASEL scope; replaced with the single-engine abort decision."
+  },
+  {
+    "id": "PPL-Q-REV-perf-28",
+    "acs": [
+      "PA.I.F.R3",
+      "PA.I.F.K2b"
+    ],
+    "category": "performance",
+    "difficulty": 3,
+    "question": "Why might your actual short-field distance be longer than the POH number, and what do you do about it?",
+    "model_answer": "Published figures assume stated weight, configuration, surface, wind and technique. My airplane may have a worn engine or propeller, the runway may have slope, soft ground or wet grass, the wind may differ and my technique is not a test pilot's. I apply only the corrections the POH publishes, then add a personal margin I set in advance with my instructor. If I cannot support the departure with that margin, I wait, lighten or choose another runway.",
+    "explanation": "The chart is a starting point obtained under controlled conditions, and the gap is the pilot's to manage. Corrections and margins address different things: published corrections cover known conditions, while the personal margin covers what cannot be measured.",
+    "common_mistakes": [
+      "Using one multiplier as if it were published data",
+      "Treating the chart number as achievable on any day"
+    ],
+    "dpe_evaluating": "Whether the applicant recognizes and manages differences between calculated and actual performance.",
+    "real_world": "Practice measuring your own takeoffs to learn how you compare with the book.",
+    "requirement_level": "recommended",
+    "caveats": "Any margin factor is a personal or school minimum, not a regulation or POH value.",
+    "follow_ups": [
+      "What margin do you use and why?",
+      "Which assumptions are printed on your chart?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ],
+    "revises": "perf-28",
+    "revision_reason": "The old real-world note recommends a 1.5x multiplier that contradicts the item's own warning against universal multipliers and is unsourced."
+  },
+  {
+    "id": "PPL-Q-REV-aeromed-1",
+    "acs": [
+      "PA.I.H.K1a",
+      "PA.I.H.R1"
+    ],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "What is hypoxia, what kinds are there, and when should you suspect it?",
+    "model_answer": "Hypoxia is too little oxygen at the tissues to function normally. Hypoxic hypoxia comes from altitude; hypemic from blood that cannot carry it, as with carbon monoxide or anemia; stagnant from poor circulation; histotoxic from cells that cannot use it, as with alcohol or drugs. Signs include poor judgment, euphoria, headache and drowsiness, and night vision degrades around 5,000 feet. I use oxygen or descend at the first suspicion.",
+    "explanation": "It impairs the judgment needed to notice it, so prevention and early action matter more than self-diagnosis. The type of hypoxia also points to the fix: altitude calls for oxygen or descent, while carbon monoxide also requires ending the exposure.",
+    "common_mistakes": [
+      "Thinking it cannot occur below the oxygen-rule altitudes",
+      "Waiting for obvious symptoms"
+    ],
+    "dpe_evaluating": "Whether the applicant recognizes causes and acts promptly.",
+    "real_world": "A night cross-country or a smoker's cabin raises risk well below 12,500 feet.",
+    "requirement_level": "recommended",
+    "caveats": "The AIM encourages supplemental oxygen above 10,000 feet by day and 5,000 feet at night; the 91.211 minimums are regulatory.",
+    "follow_ups": [
+      "What are your personal symptoms?",
+      "What are the legal oxygen requirements?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-2"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      },
+      {
+        "ref": "14 CFR 91.211"
+      }
+    ],
+    "revises": "aeromed-1",
+    "revision_reason": "The old question asks for stages the answer never gives and omits the types of hypoxia."
+  },
+  {
+    "id": "PPL-Q-REV-aeromed-5",
+    "acs": [
+      "PA.I.H.K2",
+      "PA.I.H.K3"
+    ],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "What are the rules on alcohol and drugs, for you and for your passengers?",
+    "model_answer": "I may not act as a crewmember within 8 hours of drinking, while under the influence, with an alcohol concentration of 0.04 or greater, or while using any drug that affects my faculties contrary to safety. Except in an emergency, I may not carry a person who appears intoxicated or drugged, other than a medical patient under proper care. Meeting 8 hours does not prove I am fit; the AIM suggests 12 to 24 hours and hangover still impairs.",
+    "explanation": "Each limit stands alone, so passing the clock does not satisfy the others. The regulation sets a floor; individual recovery varies, so a pilot who only counts hours can still be impaired by hangover or medication.",
+    "common_mistakes": [
+      "Quoting only eight hours and 0.04",
+      "Forgetting drugs and intoxicated passengers"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the regulation and applies a safer margin.",
+    "real_world": "Decline the early flight after a late evening rather than counting hours.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: 91.17. Recommended: longer waiting periods.",
+    "follow_ups": [
+      "How does alcohol interact with altitude?",
+      "What about a legal prescription?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.17"
+      },
+      {
+        "ref": "AIM 8-1-1"
+      }
+    ],
+    "revises": "aeromed-5",
+    "revision_reason": "The old answer omits the drug and passenger provisions and attributes a 24-hour guideline to operators and the FAA loosely."
+  },
+  {
+    "id": "PPL-Q-REV-aeromed-8",
+    "acs": [
+      "PA.I.H.R1",
+      "PA.I.H.R3"
+    ],
+    "category": "aeromedical",
+    "difficulty": 3,
+    "question": "Halfway to your destination you realize you are far more tired than at departure and have missed two radio calls. What do you do?",
+    "model_answer": "I treat the missed calls as evidence of impairment, not bad luck. I reduce workload: hold a safe altitude, use the autopilot if I know it well, ask ATC to repeat and tell them if I need help. I check for causes such as carbon monoxide, hypoxia or dehydration and correct them. Then I divert to a nearby suitable airport and do not continue just because the destination is close. I would not fly home until rested.",
+    "explanation": "Self-assessment continues in flight, and the best response to degrading performance is to shorten the exposure. Missed radio calls are an observable sign that others can notice too, and acting early keeps more airports and more help available.",
+    "common_mistakes": [
+      "Pushing on because little distance remains",
+      "Assuming fatigue without considering carbon monoxide or hypoxia"
+    ],
+    "dpe_evaluating": "Whether the applicant acts on their own deteriorating performance.",
+    "real_world": "Set a limit on duty hours before a long day so the decision is not made while tired.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you brief a passenger to help?",
+      "When would you declare an emergency?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-1"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      }
+    ],
+    "revises": "aeromed-8",
+    "revision_reason": "The old question is about the exam section itself and tests no knowledge or judgment."
+  },
+  {
+    "id": "PPL-Q-REV-aeromed-10",
+    "acs": [
+      "PA.I.H.K1l"
+    ],
+    "category": "aeromedical",
+    "difficulty": 1,
+    "question": "Your passenger was scuba diving yesterday. How long must you wait before flying, and does altitude matter?",
+    "model_answer": "Recommended waits depend on the dive and the flight altitude. Up to 8,000 feet MSL, wait at least 12 hours after a dive that did not require a controlled ascent and at least 24 hours after one that did. For flight above 8,000 feet, wait at least 24 hours after any scuba dive. These are actual flight altitudes, even in a pressurized cabin. I ask passengers about diving in advance.",
+    "explanation": "Lower pressure lets dissolved nitrogen form bubbles, causing decompression sickness. Higher flight altitude means a larger pressure drop, which is why the recommended wait grows with altitude and with a more demanding dive.",
+    "common_mistakes": [
+      "Using 12 hours for any non-decompression dive regardless of altitude",
+      "Asking only about yourself and not passengers"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the risk of dissolved nitrogen and plans around it.",
+    "real_world": "Vacation trips often pair diving with a flight home.",
+    "requirement_level": "recommended",
+    "caveats": "Recommendations, not a regulation; follow medical or dive advice that is more restrictive.",
+    "follow_ups": [
+      "What symptoms would suggest decompression sickness?",
+      "What would you do if they appeared?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-2"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      }
+    ],
+    "revises": "aeromed-10",
+    "revision_reason": "The old answer omits the 8,000-foot threshold and the 24-hour wait after any dive above it."
+  },
+  {
+    "id": "PPL-Q-REV-aeromed-16",
+    "acs": [
+      "PA.I.H.R1",
+      "PA.I.A.K3"
+    ],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "Your medical certificate is valid for another year but you have a new condition. May you fly? Does your answer change under BasicMed?",
+    "model_answer": "Holding a certificate under 61.53(a), I may not act as PIC or a required crewmember while I know or have reason to know of a condition that would make me unable to meet the standards for that medical, or while medication or treatment does so. Under 61.53(b) and (c), a pilot using a driver's license, such as under BasicMed, may not fly while knowing of a condition that makes them unable to operate safely. Either way, a valid date does not clear me.",
+    "explanation": "Grounding is self-enforced between exams, and the test differs by how you are medically qualified. A date on a certificate records a past examination; it says nothing about a condition that began afterwards, so the pilot must apply the standard.",
+    "common_mistakes": [
+      "Flying until the next exam because the certificate has not expired",
+      "Giving one identical standard for every pilot"
+    ],
+    "dpe_evaluating": "Whether the applicant understands the continuing duty to ground themselves.",
+    "real_world": "Ask an aviation medical examiner before the next flight when unsure.",
+    "requirement_level": "regulatory",
+    "caveats": "Return-to-flight questions after a significant condition should go to an AME; BasicMed has added conditions for certain diagnoses (68.9).",
+    "follow_ups": [
+      "What conditions need special issuance under BasicMed?",
+      "How does a short illness differ from a chronic one?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.53"
+      },
+      {
+        "ref": "14 CFR 68.9"
+      }
+    ],
+    "revises": "aeromed-16",
+    "revision_reason": "The old answer applies the 'unable to safely operate' test to medical-certificate holders; 61.53(a) uses the certificate standard."
+  }
+]

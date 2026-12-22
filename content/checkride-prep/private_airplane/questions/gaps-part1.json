@@ -1,0 +1,2036 @@
+[
+  {
+    "id": "PPL-Q-I-A-001",
+    "acs": [
+      "PA.I.A.K4"
+    ],
+    "category": "eligibility",
+    "difficulty": 1,
+    "question": "You are stopped on the ramp by an inspector. What must you have with you to act as PIC?",
+    "model_answer": "My pilot certificate, or a valid temporary document, and a government-issued or otherwise acceptable photo ID, in my physical possession or readily accessible in the aircraft. For medical qualification, my medical certificate, or under BasicMed my driver's license with the course certificate and exam checklist available in my logbook. A student pilot also carries the applicable certificate and solo endorsements where required. A logbook is not otherwise required aboard for a private pilot.",
+    "explanation": "Certificate, identification and medical qualification are three separate things, each checked on its own. A pilot can be fully trained and current and still not be legal to act as PIC because one of these is at home or expired.",
+    "common_mistakes": [
+      "Forgetting photo identification",
+      "Assuming a phone picture of the certificate is enough"
+    ],
+    "dpe_evaluating": "Whether the applicant can produce every document that authorizes the flight.",
+    "real_world": "Check your wallet as part of preflight, especially after travel.",
+    "requirement_level": "regulatory",
+    "caveats": "Who may inspect and when is set out in 61.3(l). Student solo cross-country carriage requirements are in 61.51(i).",
+    "follow_ups": [
+      "What if you lost your certificate yesterday?",
+      "Which documents belong to the airplane instead?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.3"
+      },
+      {
+        "ref": "14 CFR 61.29"
+      },
+      {
+        "ref": "14 CFR 61.113(i)"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-A-002",
+    "acs": [
+      "PA.I.A.R2",
+      "PA.I.G.K1g"
+    ],
+    "category": "eligibility",
+    "difficulty": 3,
+    "question": "You have only flown round gauges and are offered an airplane with a glass display and autopilot. What is the risk and what do you do before flying it?",
+    "model_answer": "I may be legal in category and class yet unable to find information, reconfigure after a failure or stop the autopilot. Before carrying anyone I would study the avionics supplements, learn what data source feeds each display and what fails together, practice on ground power, and fly with an instructor familiar with that installation, including reversionary mode and autopilot disconnect. I set higher personal minimums until it is routine and look outside.",
+    "explanation": "Unfamiliar automation consumes attention at exactly the moments that need it, regardless of total flight time. The hazard is not the technology itself but a pilot's incomplete mental model of it, which shows up when something fails or behaves unexpectedly.",
+    "common_mistakes": [
+      "Treating a regulatory checkout as proficiency",
+      "Learning the buttons in flight with passengers"
+    ],
+    "dpe_evaluating": "Whether the applicant mitigates the risk of unfamiliar displays and avionics.",
+    "real_world": "Two airplanes of one model may have entirely different panels.",
+    "requirement_level": "recommended",
+    "caveats": "Specific failure modes and controls depend on the installed equipment and its flight manual supplement.",
+    "follow_ups": [
+      "How do you disconnect the autopilot three ways?",
+      "What do you lose if the air data computer fails?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-B-001",
+    "acs": [
+      "PA.I.B.K1c"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "How is a Special Airworthiness Information Bulletin different from an Airworthiness Directive, and why would you read one?",
+    "model_answer": "An AD is a regulation: if it applies, I may not operate the aircraft unless it is complied with. A SAIB is information the FAA publishes to alert owners and pilots to an airworthiness concern and recommend action, but it is not mandatory. I read applicable SAIBs because they can change what I look for on preflight or how I operate, and I ask maintenance whether the recommendation has been considered. Both are searchable by make and model.",
+    "explanation": "Not mandatory does not mean irrelevant; the concern is real even where no AD exists. Owners and pilots benefit because a bulletin often describes early service experience, including symptoms worth looking for, before any mandatory action exists.",
+    "common_mistakes": [
+      "Calling a SAIB a minor AD",
+      "Assuming AD compliance covers every known issue"
+    ],
+    "dpe_evaluating": "Whether the applicant distinguishes mandatory action from safety information.",
+    "real_world": "A SAIB on fuel caps or propeller behavior can shape your next preflight.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: ADs (part 39). Advisory: SAIBs.",
+    "follow_ups": [
+      "Who keeps AD records?",
+      "What if a recurring AD comes due mid-trip?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.403(a)"
+      },
+      {
+        "ref": "14 CFR 91.417(a)"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-B-002",
+    "acs": [
+      "PA.I.B.K1d",
+      "PA.I.B.K3a"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "Your airplane's annual expired while away from the maintenance base. How can it legally get there?",
+    "model_answer": "With a special flight permit, sometimes called a ferry permit, obtained before the flight through the FSDO. It can authorize an aircraft that does not currently meet airworthiness requirements but is safe for that specific flight. The FAA may require inspection by a mechanic or repair station, recorded in the aircraft records, and issues limitations. I carry the permit and comply with it, verify due ADs are addressed and do not treat it as permission for a normal trip.",
+    "explanation": "The permit moves an aircraft that is safe to fly but not currently in compliance. It does not restore airworthiness; it grants limited authority for one purpose, which is why its conditions must be read and followed.",
+    "common_mistakes": [
+      "Flying it home first and fixing the paperwork later",
+      "Assuming the permit waives limitations or ADs"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the purpose and procedure for a special flight permit.",
+    "real_world": "Plan inspections ahead so you do not need one.",
+    "requirement_level": "regulatory",
+    "caveats": "Passengers and other conditions depend on the limitations issued.",
+    "follow_ups": [
+      "Who decides the airplane is safe for the flight?",
+      "What else can a permit be used for?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.409(a)"
+      },
+      {
+        "ref": "14 CFR 91.213(e)"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-B-003",
+    "acs": [
+      "PA.I.B.K3b",
+      "PA.I.B.K3c",
+      "PA.I.B.K3d"
+    ],
+    "category": "airworthiness",
+    "difficulty": 3,
+    "question": "What is the difference between an MEL and a KOEL, and how does each affect dispatch with something inoperative?",
+    "model_answer": "A KOEL is the manufacturer's list in the POH or AFM of equipment required for each kind of operation, such as day or night VFR. If an item is required there, it must work. An MEL is a specific approval for one aircraft, used with a letter of authorization, that allows operation with listed items inoperative under its conditions; records must show the discrepancy, and I follow any placard or procedure. Without an MEL I use 91.213(d).",
+    "explanation": "A KOEL tells you what must work; an MEL tells you what may be inoperative and how. Neither one replaces the rest of the rules: equipment required by regulation or an airworthiness directive still has to operate for the flight planned.",
+    "common_mistakes": [
+      "Treating a master MEL as usable by itself",
+      "Ignoring the records entry and conditions under an MEL"
+    ],
+    "dpe_evaluating": "Whether the applicant can apply both lists and record the discrepancy.",
+    "real_world": "Ask which system your flight school uses before your first squawk.",
+    "requirement_level": "regulatory",
+    "caveats": "Most light training airplanes have no MEL; content of a KOEL is airplane specific.",
+    "follow_ups": [
+      "What goes in the logbook when you deactivate an item?",
+      "Can an MEL defer an AD-required item?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-B-004",
+    "acs": [
+      "PA.I.B.K4"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "What is the difference between a standard and a special airworthiness certificate, and why does it matter to you as pilot?",
+    "model_answer": "Standard certificates are issued for categories such as normal, utility, acrobatic, commuter and transport. Special certificates cover primary, restricted, limited, light-sport, provisional, experimental and special flight permit cases. Special categories usually carry operating limitations; for example experimental aircraft are limited in purpose and compensation and by default fly day VFR, with passengers told of the experimental status. I check the certificate in the airplane and its limitations before assuming I can fly a mission.",
+    "explanation": "The certificate type tells you which operating rules and limitations attach to the airframe. It matters to a renter or borrower because the airplane may look ordinary while carrying limits on who and what can be flown.",
+    "common_mistakes": [
+      "Assuming all airplanes may carry passengers anywhere",
+      "Believing a special certificate means unsafe"
+    ],
+    "dpe_evaluating": "Whether the applicant links certificate type to operating limitations.",
+    "real_world": "A friend's experimental airplane may not allow the trip you have in mind.",
+    "requirement_level": "regulatory",
+    "caveats": "91.319, 91.327 and aircraft-specific limitations differ; recent amendments affect light-sport aircraft, so confirm current text.",
+    "follow_ups": [
+      "Where is the certificate displayed?",
+      "Does a standard certificate expire?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.319"
+      },
+      {
+        "ref": "14 CFR 91.327"
+      },
+      {
+        "ref": "14 CFR 91.203"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-001",
+    "acs": [
+      "PA.I.C.K1",
+      "PA.I.C.R2b"
+    ],
+    "category": "weather",
+    "difficulty": 1,
+    "question": "Where do you get weather for a VFR cross-country, and how do you know it is suitable?",
+    "model_answer": "I use Flight Service for a standard briefing by phone or online, and National Weather Service products from aviationweather.gov, including METARs, TAFs, GFA and inflight advisories. Automated airport broadcasts and ATC add current data. I check each product's issue and valid time, coverage area and limitations, favor aviation sources over a general phone app, and get an update before departure.",
+    "explanation": "Sources differ in what they cover and how old they are; a briefing is only as useful as its timing and relevance. Using official aviation sources and recording when each was obtained lets you judge what may have changed since the briefing.",
+    "common_mistakes": [
+      "Relying on a consumer weather app",
+      "Ignoring issue and valid times"
+    ],
+    "dpe_evaluating": "Whether the applicant knows sources and checks their currency.",
+    "real_world": "A standard briefing also surfaces NOTAMs and advisories you might not look for.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What is the difference between a standard, abbreviated and outlook briefing?",
+      "What can Flight Service add in flight?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-2"
+      },
+      {
+        "ref": "AIM 7-1-5"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-002",
+    "acs": [
+      "PA.I.C.K2b"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Use a surface analysis chart and a ceiling-and-visibility analysis. What does each tell you?",
+    "model_answer": "The surface analysis shows observed pressure systems, isobars, fronts and station plots at a stated time; tight isobars suggest stronger wind, and fronts mark changing weather. A ceiling and visibility view, such as the GFA observation layer, shows where reports and analysis indicate VFR, MVFR or IFR categories now. I combine them: the chart explains why, the ceiling and visibility picture shows where it is bad, and METARs confirm specific airports.",
+    "explanation": "Analysis is not forecast, and areas between stations are interpolated. Reading both together guards against trusting a picture without understanding whether the weather that produced it is moving toward your route.",
+    "common_mistakes": [
+      "Reading an analysis as a forecast",
+      "Assuming a green area between stations has no low cloud"
+    ],
+    "dpe_evaluating": "Whether the applicant can interpret analysis products and their limits.",
+    "real_world": "Valley fog can sit between reporting points that look fine.",
+    "requirement_level": "recommended",
+    "caveats": "The ACS names a Ceiling and Visibility Analysis chart; the current presentation is within the GFA tool. Confirm the product your students see.",
+    "follow_ups": [
+      "What does MVFR mean?",
+      "How old is the chart you are reading?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 25"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 28"
+      },
+      {
+        "ref": "AIM 7-1-4"
+      },
+      {
+        "ref": "AIM 7-1-7"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-003",
+    "acs": [
+      "PA.I.C.K2f",
+      "PA.I.C.R1c"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "What is a Convective Outlook and how would you use it the day before a flight?",
+    "model_answer": "It is a Storm Prediction Center forecast, in text and graphics, of general and severe thunderstorm potential over the contiguous U.S. for several days, with categorical risk levels from marginal through high. The day before, I use it to judge whether storms threaten my route and time, then decide what to watch: TAFs, GFA, watches and later Convective SIGMETs. A low category does not mean no thunderstorms; general thunderstorm areas alone are a hazard to me.",
+    "explanation": "Severe criteria describe unusual intensity, but any thunderstorm is dangerous to a light airplane. Early awareness changes decisions while they are still cheap, such as moving a departure time or warning a passenger, and it is refined as the flight nears.",
+    "common_mistakes": [
+      "Treating 'marginal' or unlabeled areas as safe",
+      "Using the outlook as a real-time picture"
+    ],
+    "dpe_evaluating": "Whether the applicant uses outlooks for early planning.",
+    "real_world": "It lets you warn passengers a day ahead that the trip may move.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What is the difference between a watch and a Convective SIGMET?",
+      "What would trigger a delay?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 27"
+      },
+      {
+        "ref": "AIM 7-1-6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-004",
+    "acs": [
+      "PA.I.C.K2e"
+    ],
+    "category": "weather",
+    "difficulty": 1,
+    "question": "An FB winds forecast at 6,000 feet shows 1709+06, and another station shows 9900. Decode them.",
+    "model_answer": "1709+06 means wind from 170 degrees true at 9 knots with a temperature of plus 6 Celsius at 6,000 feet MSL. 9900 means light and variable, less than 5 knots. Direction is true, so I apply magnetic variation before using it with a magnetic heading. I also note the valid time and the period for use printed on the forecast.",
+    "explanation": "The format compresses direction in tens of degrees and speed in knots, so a misread digit changes the whole heading. Applying variation and the valid period correctly matters because these figures feed heading, groundspeed, time and fuel for the whole leg.",
+    "common_mistakes": [
+      "Reading 1709 as a time",
+      "Using the true direction as magnetic"
+    ],
+    "dpe_evaluating": "Whether the applicant can decode the forecast without software.",
+    "real_world": "Cross-check your EFB's winds against the raw forecast once in a while.",
+    "requirement_level": "regulatory",
+    "caveats": "Speeds of 100 knots or more are coded by adding 50 to the direction figures.",
+    "follow_ups": [
+      "Why might 3,000 feet be blank?",
+      "Decode 7545."
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 27"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-005",
+    "acs": [
+      "PA.I.C.K3b"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Why does the wind a few thousand feet up usually differ from the wind on the runway?",
+    "model_answer": "Wind starts as the pressure gradient force pushing from high toward low pressure. Aloft, Coriolis force turns it so it blows nearly parallel to the isobars, and closer isobars mean stronger wind. Near the surface, friction slows it, which weakens Coriolis and lets it cross the isobars toward lower pressure. So on climb I often see speed increase and, in the Northern Hemisphere, direction veer. Terrain and heating add local winds.",
+    "explanation": "The balance of forces changes with friction, which fades with height. Understanding the cause lets a pilot anticipate changes in groundspeed and drift on climb and descent instead of being surprised on final.",
+    "common_mistakes": [
+      "Assuming surface wind is valid aloft",
+      "Saying wind blows directly from high to low at altitude"
+    ],
+    "dpe_evaluating": "Whether the applicant understands the factors that shape wind.",
+    "real_world": "Expect a change in drift and crosswind correction as you descend into the pattern.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What is a sea breeze?",
+      "Which way does air circulate around a low?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-006",
+    "acs": [
+      "PA.I.C.K3c",
+      "PA.I.C.K3d",
+      "PA.I.C.K3a"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "How do surface heating and moisture combine to make a given day bumpy, cloudy or foggy?",
+    "model_answer": "The sun heats the ground unevenly, and the ground transfers heat to the air by conduction; warm parcels rise by convection. If the air is unstable they keep rising, bringing bumps, and with enough moisture they reach saturation and form cumulus or showers. At night the ground radiates heat, the air cools from below and becomes stable, and with a small temperature-dew point spread fog can form.",
+    "explanation": "Temperature drives the motion, moisture decides whether it becomes visible, and stability decides how far it goes. Seeing the chain lets you predict how a morning will change through the day, instead of memorising separate facts about bumps, clouds and fog.",
+    "common_mistakes": [
+      "Treating moisture and stability as the same thing",
+      "Thinking warm air cannot hold fog risk later"
+    ],
+    "dpe_evaluating": "Whether the applicant connects heat exchange, moisture and stability.",
+    "real_world": "Early flights are often smoother, but check the fog risk.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What is latent heat doing in a building cumulus?",
+      "Why is over-water air different?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-007",
+    "acs": [
+      "PA.I.C.K3e"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Compare what you expect when a cold front and a warm front pass along your route.",
+    "model_answer": "A front is the boundary between air masses, which take their temperature and moisture from their source regions. A fast cold front lifts air abruptly, giving a narrower band of cumuliform weather, possible thunderstorms, gusts, then a wind shift, falling temperature and clearing. A warm front slopes gently, so cloud and precipitation extend far ahead, ceilings and visibility lower gradually, and fog or icing may occur. Actual weather depends on moisture and stability.",
+    "explanation": "Slope and speed of the boundary control how wide and how violent the weather is. Knowing the structure also tells you which direction to turn for better weather and whether waiting is likely to help.",
+    "common_mistakes": [
+      "Memorizing one weather picture without considering moisture",
+      "Forgetting wind shift and pressure change"
+    ],
+    "dpe_evaluating": "Whether the applicant can predict route weather from fronts.",
+    "real_world": "A warm front can trap you gradually; decide on a turnaround ceiling early.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What is an occluded front?",
+      "How does pressure behave as a front passes?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-008",
+    "acs": [
+      "PA.I.C.K3f"
+    ],
+    "category": "weather",
+    "difficulty": 1,
+    "question": "What can cloud types tell you from the cockpit?",
+    "model_answer": "Clouds show what the air is doing. Layered stratiform cloud suggests stable air, smooth ride and possibly widespread low ceilings and poor visibility. Cumuliform cloud shows vertical motion: fair-weather cumulus means bumps below, towering cumulus is a warning to deviate, and cumulonimbus is a thunderstorm. High cirrus can precede a warm front. Lens-shaped clouds over mountains indicate wave and turbulence, even if the air looks calm.",
+    "explanation": "Cloud shape is real-time evidence of stability and lift that forecasts cannot show as locally. Watching how a cloud changes over a few minutes tells you more than its name, especially whether vertical growth is accelerating along your route.",
+    "common_mistakes": [
+      "Naming clouds without linking them to a decision",
+      "Waiting for towering cumulus to mature"
+    ],
+    "dpe_evaluating": "Whether the applicant reads clouds as hazard indicators.",
+    "real_world": "Look back and to the sides, not only ahead.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What do the prefixes nimbo and alto mean?",
+      "What is virga?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 12"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-009",
+    "acs": [
+      "PA.I.C.K3k",
+      "PA.I.C.R1c"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "How does frost form on the airplane, and may you take off with a thin layer?",
+    "model_answer": "Frost forms when a surface cools below the dew point and the dew point is below freezing, so water vapor deposits as ice, often on clear, calm nights. I do not take off with it. Even a thin, rough layer disturbs airflow, increasing drag and reducing lift, and can stop the airplane from flying at the expected speed. I remove all frost from wings, tail, control surfaces and vents using an approved method and check that nothing refreezes.",
+    "explanation": "Roughness, not weight, is the main problem, so thin frost is not harmless. A rough surface disrupts the smooth flow over the wing, so the airplane may need more speed than it can gain on the available runway.",
+    "common_mistakes": [
+      "Believing frost will blow off on the roll",
+      "Polishing instead of removing it"
+    ],
+    "dpe_evaluating": "Whether the applicant will not depart with contaminated surfaces.",
+    "real_world": "A shaded wing may still be frosted after the sunny one is clear.",
+    "requirement_level": "recommended",
+    "caveats": "Follow the POH/AFM for removal methods and any contamination prohibition.",
+    "follow_ups": [
+      "Why can the air temperature be above freezing and frost still exist?",
+      "What else should you check after deicing?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-010",
+    "acs": [
+      "PA.I.C.K3l"
+    ],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Which obstructions to visibility besides fog concern you, and why is haze deceptive?",
+    "model_answer": "Haze, smoke, dust, sand, precipitation and volcanic ash. Haze and smoke can give a legal reported visibility yet hide the horizon, terrain and traffic, especially looking into the sun or over water, and visibility from altitude at a slant can be worse than the surface report. I check reports, pilot reports and advisories, set a higher personal minimum, use instruments to back up attitude, and turn back early. I never fly into ash.",
+    "explanation": "The risk is loss of horizon and outside references while still nominally VFR. A visual pilot controls attitude by outside references, so losing them can lead to disorientation even while official visibility remains above minimums.",
+    "common_mistakes": [
+      "Trusting surface visibility for slant visibility",
+      "Treating smoke as harmless"
+    ],
+    "dpe_evaluating": "Whether the applicant recognizes non-fog visibility hazards.",
+    "real_world": "Wildfire smoke can cover hundreds of miles with no cloud on the chart.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How is smoke coded in a METAR?",
+      "What would you do if the horizon disappeared?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-C-011",
+    "acs": [
+      "PA.I.C.K4",
+      "PA.I.C.R2a",
+      "PA.I.C.R2c"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "Your display shows radar returns with a gap in a line of storms. How do you use it?",
+    "model_answer": "Datalink radar is a delayed mosaic showing where weather was; it may be 15 to 20 minutes older than the displayed time suggests. I use it to stay far away and plan strategically, never to thread a gap. Onboard sensors, where installed, have their own limits. I compare with what I see outside, METARs, advisories and ATC or Flight Service, and divert early. A missing return may be a coverage limit, not clear air.",
+    "explanation": "Moving cells can close a gap before the picture updates. The picture is useful for deciding early which side of an area to pass, and unsuitable for judging distances to individual cells.",
+    "common_mistakes": [
+      "Penetrating a gap seen on datalink",
+      "Reading the image age as the data age"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the limits of installed and inflight weather resources.",
+    "real_world": "Check the product timestamp, then assume the storm has moved and grown.",
+    "requirement_level": "recommended",
+    "caveats": "Equipment capability differs; see the equipment guide.",
+    "follow_ups": [
+      "What else comes over FIS-B?",
+      "What can ATC tell you about precipitation?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-9"
+      },
+      {
+        "ref": "AIM 7-1-11"
+      },
+      {
+        "ref": "AIM 7-1-27"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 3"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-D-001",
+    "acs": [
+      "PA.I.D.K2",
+      "PA.I.D.R3"
+    ],
+    "category": "crosscountry",
+    "difficulty": 3,
+    "question": "Your direct route crosses 12 miles of water and then ridges. How do you choose an altitude?",
+    "model_answer": "I start with obstacles and terrain plus a margin, then the VFR hemispheric altitude when more than 3,000 feet AGL, airspace and clouds. Then I ask where I could glide after engine failure, using the POH glide chart and wind: if the far shore or a landing area is out of reach, I climb, change the route or accept a longer way around. I weigh headwind and tailwind by altitude, climb fuel and oxygen effects.",
+    "explanation": "Altitude is a trade among legal direction, terrain, gliding options, wind and performance. No single factor decides it, so a strong applicant states which one is limiting on this route and what was traded to satisfy it.",
+    "common_mistakes": [
+      "Choosing only by tailwind",
+      "Assuming still-air glide distance into wind"
+    ],
+    "dpe_evaluating": "Whether the applicant accounts for glide distance with the other factors.",
+    "real_world": "A few extra miles along the shore can remove the worst segment.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: 91.159 and 91.119. Glide figures are aircraft specific.",
+    "follow_ups": [
+      "How far can you glide from 6,500 feet?",
+      "How does wind change it?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.159"
+      },
+      {
+        "ref": "14 CFR 91.119"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-D-002",
+    "acs": [
+      "PA.I.D.K3b"
+    ],
+    "category": "crosscountry",
+    "difficulty": 1,
+    "question": "You will depart at 1:40 p.m. Central Daylight Time with 2 hours 35 minutes en route. Give the ETA in UTC.",
+    "model_answer": "Central Standard Time converts by adding 6 hours, and daylight time means one hour less, so CDT plus 5 hours. 13:40 CDT is 1840Z. Adding 2 hours 35 minutes gives an ETA of 2115Z. I keep the whole log in UTC, and convert once for passengers at the end, noting if the destination is in another time zone, where local arrival would differ.",
+    "explanation": "Flight plans and weather use UTC, so one conversion error shifts the search-and-rescue clock and the forecast you read. Converting once at the start, with the daylight adjustment checked, removes repeated mental arithmetic in flight when workload is higher.",
+    "common_mistakes": [
+      "Applying the standard time offset during daylight time",
+      "Adding the time-zone change to UTC arrival"
+    ],
+    "dpe_evaluating": "Whether the applicant can produce a correct UTC estimate.",
+    "real_world": "Check which TAF group covers 2115Z, not 4:15 local.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What is that in Eastern local time?",
+      "What time goes in the flight plan?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-2-12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-D-003",
+    "acs": [
+      "PA.I.D.K4"
+    ],
+    "category": "crosscountry",
+    "difficulty": 1,
+    "question": "What information goes on a VFR flight plan, and which items matter if you go missing?",
+    "model_answer": "The form asks for aircraft identification, flight rules, type and equipment, departure and time, cruise speed, level, route, destination and estimated elapsed time, alternates if wanted, and supplementary information. For a domestic flight the required supplementary items include endurance, persons on board, pilot name and contact, and aircraft color. Those tell searchers how long I could have been airborne, how many to look for and what to look for.",
+    "explanation": "A flight plan is mainly a search-and-rescue description, so accuracy matters more than filling boxes. Each item shortens a search: endurance bounds the area, people aboard sets the rescue need, and color helps someone recognise the airplane from above.",
+    "common_mistakes": [
+      "Guessing endurance",
+      "Leaving old color or phone information in a saved profile"
+    ],
+    "dpe_evaluating": "Whether the applicant understands the elements and their purpose.",
+    "real_world": "Update a filing app's saved profile when you change airplanes.",
+    "requirement_level": "regulatory",
+    "caveats": "VFR flight plans are generally optional, with exceptions such as ADIZ penetrations and certain special areas; an ICAO-format form is used.",
+    "follow_ups": [
+      "When is a DVFR plan required?",
+      "What happens if you are 30 minutes late?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-1-5"
+      },
+      {
+        "ref": "AIM 5-1-14"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-D-004",
+    "acs": [
+      "PA.I.D.K6"
+    ],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "A military aircraft appears off your left wing and rocks its wings. What do you do?",
+    "model_answer": "I comply immediately. I follow the visual signals and any radio instructions, try to contact the appropriate ATC facility or the interceptor on 121.5 with my identity, position and nature of the flight, and set 7700 on the transponder unless ATC says otherwise. I avoid abrupt moves, acknowledge by rocking my wings, and keep following until positively released. If instructions conflict, I seek immediate clarification.",
+    "explanation": "The interceptor cannot verify your intentions except by your response; delay looks like refusal. Complying first and sorting out the cause afterwards keeps everyone safe, since the intercept may stem from an airspace error you have not noticed.",
+    "common_mistakes": [
+      "Continuing on course while working out why",
+      "Turning away from the interceptor"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the immediate actions when intercepted.",
+    "real_world": "Carry the intercept signal card, and check TFRs before every flight.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What does a sharp breakaway maneuver mean?",
+      "Why monitor 121.5?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 5-6-13"
+      },
+      {
+        "ref": "AIM 5-6-14"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-E-001",
+    "acs": [
+      "PA.I.E.K3"
+    ],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "What is a Special Flight Rules Area, and what applies to VFR flight near Washington, D.C.?",
+    "model_answer": "An SFRA is airspace where special rules apply on top of the normal class rules. Around Washington there is an SFRA with an inner flight restricted zone, with its own entry, communication, transponder and flight plan procedures. Separately, anyone flying VFR within 60 nautical miles of the DCA VOR/DME must first complete the FAA's special awareness training. I read the current rules and NOTAMs and complete the course before planning.",
+    "explanation": "The training requirement reaches farther than the SFRA itself. These areas exist for security, so an error can have serious consequences even on a clear day with light traffic, and rules change by NOTAM.",
+    "common_mistakes": [
+      "Treating it as ordinary Class B rules",
+      "Missing the 60-mile training requirement"
+    ],
+    "dpe_evaluating": "Whether the applicant knows SFRAs exist and how to find their rules.",
+    "real_world": "A route that only passes nearby can still require the training.",
+    "requirement_level": "regulatory",
+    "caveats": "Other SFRAs exist; procedures are in part 93, which should be read for the specific area.",
+    "follow_ups": [
+      "Where do you find the current procedures?",
+      "What happens if you bust the zone?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.161"
+      },
+      {
+        "ref": "AIM 3-5-7"
+      },
+      {
+        "ref": "AIM 3-5-8"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-G-001",
+    "acs": [
+      "PA.I.G.K1d",
+      "PA.I.G.K1e"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 1,
+    "question": "Describe your airplane's landing gear and brakes and how you would detect a problem before flight.",
+    "model_answer": "Using my trainer as the example I describe gear type, how the nosewheel or tailwheel is steered, how shock is absorbed, and that each main wheel has a disc brake applied hydraulically by toe or heel pedals. On preflight I check tire wear and inflation, strut extension if oleo, brake lines and fittings for leaks, pad and disc condition and security. In taxi I test brakes early; a soft or one-sided pedal means stop and get maintenance.",
+    "explanation": "A small leak or worn pad shows up first on the ground, where it is easy to act. The ACS asks about your airplane's systems, so the useful answer names what is actually installed and what a failure would look like.",
+    "common_mistakes": [
+      "Describing a generic airplane instead of the one flown",
+      "Testing brakes only when already moving fast"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the actual system and its failure signs.",
+    "real_world": "Test brakes as soon as the airplane rolls.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Gear design, fluids and limits come from the POH/AFM.",
+    "follow_ups": [
+      "What would you do with a failed brake on landing?",
+      "How do you know the strut is serviced?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-G-003",
+    "acs": [
+      "PA.I.G.K1j"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "What deicing or anti-icing equipment does your airplane have, and does pitot heat make it legal for icing?",
+    "model_answer": "Anti-icing prevents ice from forming; deicing removes it, for example with pneumatic boots. A typical light trainer has pitot heat, carburetor heat if carbureted, and windshield defrost. None of these makes it approved for flight into known icing. If I encounter ice I exit promptly, apply the POH procedure and tell ATC. Only an airplane certificated and equipped for icing may be flown there within its limitations.",
+    "explanation": "Partial protection protects a sensor or the engine intake, not the wing and tail. Ice on unprotected surfaces raises drag and reduces lift quickly, so the safe plan is avoidance and early escape, not endurance.",
+    "common_mistakes": [
+      "Calling carburetor heat airframe protection",
+      "Believing installed equipment alone gives icing approval"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the installed equipment and its limits.",
+    "real_world": "Plan around visible moisture near freezing rather than relying on equipment.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: operating limitations under 91.9. Equipment is aircraft specific.",
+    "follow_ups": [
+      "When would you turn pitot heat on?",
+      "What is a tailplane stall?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "14 CFR 91.9(a)"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-G-004",
+    "acs": [
+      "PA.I.G.K1l"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "You carry a portable oxygen bottle. How does the system work and what do you check?",
+    "model_answer": "It has a pressurized cylinder, a regulator, and masks or cannulas, with a gauge and often flow indicators. Before flight I check quantity for the planned time and all occupants, the cylinder is secure, masks and tubing are sound, flow works and everyone knows how to use it. Aviator's breathing oxygen only, no oil or grease near fittings and no smoking. A colder cylinder reads lower pressure. I shut off valves afterward.",
+    "explanation": "Oxygen makes nearly fireproof materials burn readily, and a system that is not tested may not flow when needed. Because hypoxia degrades judgment, problems with quantity or fit must be found on the ground, before the user is less able to notice them.",
+    "common_mistakes": [
+      "Ignoring the fire hazard from oils and lip products",
+      "Bringing a cannula above the altitude it is suited for"
+    ],
+    "dpe_evaluating": "Whether the applicant can operate and check an oxygen system safely.",
+    "real_world": "Calculate duration before departure, with a reserve.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: 91.211 use altitudes. Equipment limits, including cannula altitude limits, depend on the system.",
+    "follow_ups": [
+      "When must passengers be provided oxygen?",
+      "What would you do if flow stopped?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-I-H-001",
+    "acs": [
+      "PA.I.H.K1k",
+      "PA.I.H.R1"
+    ],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "You are landing at an unfamiliar airport with a narrow, upsloping runway. What illusion do you expect and how do you counter it?",
+    "model_answer": "A narrower than usual runway and an upslope can both make me think I am higher than I am, so I would tend to fly a low approach and risk obstacles or landing short. I review runway width and slope beforehand, use a PAPI or VASI if available, hold a stabilized approach with a fixed aim point, cross-check altitude against distance, and go around if unsure. Wide or downsloping runways tend to produce the opposite error.",
+    "explanation": "The brain compares the view with runways it knows, so preparation beats in-the-moment perception. Illusions work below awareness, so planning a reference such as a glidepath indicator or aim point gives something to check against perception.",
+    "common_mistakes": [
+      "Reversing the direction of the error",
+      "Trusting the sight picture over available guidance"
+    ],
+    "dpe_evaluating": "Whether the applicant anticipates optical illusions and uses references.",
+    "real_world": "Look up dimensions in the Chart Supplement before your descent.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What can rain on the windshield do?",
+      "What is black-hole approach risk?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-A-001",
+    "acs": [
+      "PA.II.A.K3a",
+      "PA.II.A.K3b",
+      "PA.II.A.K3c"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "Pick three items on your preflight and tell me why you check them and what a defect looks like.",
+    "model_answer": "For example: the propeller, for nicks, cracks and security, since damage can start blade failure; the fuel, sampled from each drain for water, sediment and correct grade, plus visual quantity and caps, to prevent engine stoppage; and flight controls, for free and correct movement, secure hinges and hardware, because a jammed or misrigged control can make the airplane uncontrollable. I follow the POH checklist and write up anything doubtful.",
+    "explanation": "Knowing the failure each item prevents makes the inspection a search rather than a ritual. It also makes unfamiliar damage recognisable, because you are comparing what you see with what would make that part fail.",
+    "common_mistakes": [
+      "Touching items without knowing what is being looked for",
+      "Checking from memory and skipping the checklist"
+    ],
+    "dpe_evaluating": "Whether the applicant can explain why and how, not only recite the walk-around.",
+    "real_world": "Interruptions cause skipped items; restart the section.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Items and limits are specific to the airplane's POH/AFM.",
+    "follow_ups": [
+      "What does a white stain near the exhaust mean?",
+      "What do you do if fuel samples keep showing water?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-A-002",
+    "acs": [
+      "PA.II.A.K3d",
+      "PA.II.A.K2"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "Which regulations make the preflight your responsibility, and what do you verify besides the walk-around?",
+    "model_answer": "The PIC is the final authority and responsible for the operation, and may not fly the airplane unless it is in a condition for safe flight. So besides the walk-around I verify required documents aboard, current inspections, ADs and ELT status, equipment required for this operation and any inoperative items under 91.213, plus that the airplane suits the flight in performance, weight and balance and equipment. I discontinue the flight if it becomes unairworthy in flight.",
+    "explanation": "A signed logbook shows past compliance; only preflight shows today's condition. The regulations put the final decision on the person about to fly, so records and walk-around are two parts of one judgment.",
+    "common_mistakes": [
+      "Saying the mechanic is responsible for airworthiness",
+      "Checking condition but not suitability"
+    ],
+    "dpe_evaluating": "Whether the applicant links the inspection to the governing rules.",
+    "real_world": "An airworthy airplane may still be the wrong airplane for a high, hot, loaded trip.",
+    "requirement_level": "regulatory",
+    "caveats": "91.7 contains the airworthiness rule; it is summarized here.",
+    "follow_ups": [
+      "Who is primarily responsible for maintenance?",
+      "What if the tach shows a 100-hour overrun?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.3(a)"
+      },
+      {
+        "ref": "14 CFR 91.7"
+      },
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.403(a)"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-A-003",
+    "acs": [
+      "PA.II.A.K4",
+      "PA.II.A.R3",
+      "PA.II.A.R1"
+    ],
+    "category": "crosscountry",
+    "difficulty": 3,
+    "question": "At preflight the wind is gusting across the runway and your destination sits below rising terrain. How do you assess it?",
+    "model_answer": "I look at the whole route: crosswind against my demonstrated value and my own limit at both ends, gusts, ceilings against terrain, mountain wind effects, alternate runways and airports, and escape routes. I then ask how current and rested I am, since my limit today may be lower. If any part has no workable option, I change the route, time or destination before engine start.",
+    "explanation": "Environmental hazards multiply when terrain removes alternatives, and pilot state changes the margin. Looking at them together before departure is easier than discovering in flight that the only way out depends on skill or light you lack.",
+    "common_mistakes": [
+      "Assessing only the departure airport",
+      "Treating demonstrated crosswind as a personal entitlement"
+    ],
+    "dpe_evaluating": "Whether the applicant weighs environment and pilot together.",
+    "real_world": "Draw your turnaround points on the chart before you go.",
+    "requirement_level": "recommended",
+    "caveats": "Demonstrated crosswind is in the POH/AFM and is not itself a limitation unless stated.",
+    "follow_ups": [
+      "What would make you delay an hour?",
+      "Which alternate has a better runway?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-2A ch. 2"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-A-004",
+    "acs": [
+      "PA.II.A.R5"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "What security concerns belong in your preflight, and what do you do if something looks wrong?",
+    "model_answer": "I watch for tampered locks, caps or panels, unfamiliar items in or on the aircraft, someone without reason to be on the ramp, and escorted access for passengers. I follow airport access rules and display identification where required. If something looks suspicious I do not start the airplane or confront anyone; I leave items untouched and report to airport management or police, and use the general aviation reporting line. Afterward I secure the airplane.",
+    "explanation": "Preventing misuse is part of being PIC, and unexplained changes may also affect airworthiness. Noticing what is different from normal is the practical skill, and reporting it lets people with authority decide what it means.",
+    "common_mistakes": [
+      "Assuming a locked hangar removes the concern",
+      "Removing an unknown object yourself"
+    ],
+    "dpe_evaluating": "Whether the applicant recognizes security risks and responds appropriately.",
+    "real_world": "Lock doors, controls and hangar; do not leave keys aboard.",
+    "requirement_level": "recommended",
+    "caveats": "AIM lists a reporting number through the AOPA Airport Watch program; local procedures and emergencies (911) come first.",
+    "follow_ups": [
+      "What is a SIDA?",
+      "How would you handle an unknown passenger bag?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 2-3-15"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-B-001",
+    "acs": [
+      "PA.II.B.K2"
+    ],
+    "category": "airworthiness",
+    "difficulty": 1,
+    "question": "How do you use checklists, and when is a memory flow appropriate?",
+    "model_answer": "I use the manufacturer's procedures for each phase. In normal operations I may configure with a flow and then verify with the written checklist, reading each item and confirming the actual switch or indication. Emergency immediate-action items are learned from memory and then confirmed with the checklist when time and aircraft control allow. If interrupted, I restart at a known point. The checklist is kept accessible.",
+    "explanation": "A checklist guards against the omissions that familiarity produces. Flows save time and checklists verify; relying on either memory or paper alone leaves a different kind of gap when workload or interruptions rise.",
+    "common_mistakes": [
+      "Reciting a checklist without looking at the item",
+      "Reading a list during a critical moment instead of flying"
+    ],
+    "dpe_evaluating": "Whether the applicant uses checklists appropriately for the situation.",
+    "real_world": "Pause the list to taxi or look outside, then resume deliberately.",
+    "requirement_level": "recommended",
+    "caveats": "Follow the airplane's and school's approved procedures.",
+    "follow_ups": [
+      "Which of your emergency items are memory items?",
+      "What is the risk after a long interruption?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-B-002",
+    "acs": [
+      "PA.II.B.K4"
+    ],
+    "category": "performance",
+    "difficulty": 2,
+    "question": "Your passenger brings loose camera gear and a heavy duffel. What do you do with it?",
+    "model_answer": "I weigh it, place it only where the POH allows, within the compartment limit, and recompute weight and balance. I secure heavy items with tie-downs or the baggage net so they cannot shift in turbulence or a hard stop. Nothing may block controls, fuel selector, doors or exits, and small items go in closed bags. I ask about hazardous contents such as fuel or compressed gas and leave them behind.",
+    "explanation": "Loose objects become projectiles and can jam controls; shifted weight can move the center of gravity. Weight and balance assumes each item stays where it was placed, so securing is part of the loading calculation as well as cabin safety.",
+    "common_mistakes": [
+      "Holding a heavy bag on a lap during takeoff",
+      "Exceeding a baggage area limit while under gross weight"
+    ],
+    "dpe_evaluating": "Whether the applicant secures cargo for safety and loading limits.",
+    "real_world": "A phone under the rudder pedals is a control problem.",
+    "requirement_level": "mixed",
+    "caveats": "Compartment limits and approved tie-down points are aircraft specific.",
+    "follow_ups": [
+      "What if the bag exceeds the compartment limit?",
+      "Which items are hazardous materials?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-B-003",
+    "acs": [
+      "PA.II.B.K1",
+      "PA.II.B.R3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Give your passenger briefing as you would to someone who has never flown in a small airplane.",
+    "model_answer": "Fasten and release your belt and shoulder harness; keep them on for taxi, takeoff and landing and as I ask. Here is how the doors and exits work and where the fire extinguisher and any survival gear are. No smoking. Keep feet and hands off controls. During taxi, takeoff, approach and landing please hold conversation unless you see traffic or something wrong. Tell me if you feel unwell. In an emergency follow my instructions.",
+    "explanation": "A briefed passenger is a safety resource and less of a distraction. Explaining exits and when to stay quiet before the noise starts gives the passenger a way to help in an emergency instead of guessing.",
+    "common_mistakes": [
+      "Briefing only seat belts",
+      "Using jargon or rushing with engine noise"
+    ],
+    "dpe_evaluating": "Whether the applicant meets the restraint briefing requirement and manages passengers.",
+    "real_world": "Brief before engine start while they can hear you.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: restraint briefing and notification (91.107). Recommended: the other items.",
+    "follow_ups": [
+      "How do you brief sterile cockpit periods?",
+      "What if a passenger panics?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.107(a)"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-C-001",
+    "acs": [
+      "PA.II.C.K1",
+      "PA.II.C.K3"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "How does engine starting differ on a cold morning and on a hot restart, and what limits apply?",
+    "model_answer": "I use the POH procedure for each. Cold, oil is thick and fuel vaporizes poorly, so preheat and priming may be needed, without over-priming. Hot, fuel may boil in injected lines or the engine floods easily, so the mixture and throttle technique differs. In all cases I respect starter cranking and cooling limits, then confirm oil pressure rises within the stated time, commonly about 30 seconds, or shut down.",
+    "explanation": "Starting problems come from fuel and oil behaving differently with temperature. Cold thickens oil and hinders vaporising, while heat soak can boil fuel, so one technique cannot suit both and the POH separates them.",
+    "common_mistakes": [
+      "Cranking continuously until it catches",
+      "Using one priming habit for every temperature"
+    ],
+    "dpe_evaluating": "Whether the applicant can adapt starting technique within limits.",
+    "real_world": "Repeated failed starts call for help, not a weaker battery.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Priming, cranking and oil-pressure limits vary; the AFH values are general practice.",
+    "follow_ups": [
+      "How do you clear a flooded engine?",
+      "When is preheat needed?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-C-002",
+    "acs": [
+      "PA.II.C.K2"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "Your battery is flat and someone offers external power. What do you consider?",
+    "model_answer": "I check the POH: whether the airplane has an external power receptacle, the correct voltage and polarity, and the required switch positions, then use qualified help with chocks and a person monitoring the propeller area. I also ask why the battery died. A depleted battery may not be able to back up the electrical system after an alternator failure, so I would have it checked or charged before a flight that depends on it.",
+    "explanation": "Starting the engine does not restore a healthy battery. The alternator may recharge it only partly in flight, and the battery is the reserve you would depend on after an electrical failure.",
+    "common_mistakes": [
+      "Connecting the wrong voltage",
+      "Departing on a cross-country with a deeply discharged battery"
+    ],
+    "dpe_evaluating": "Whether the applicant handles external power safely and judges the battery afterward.",
+    "real_world": "A master switch left on overnight is common; the trip can wait.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Procedures and approval for external power are aircraft specific.",
+    "follow_ups": [
+      "Would you hand prop instead?",
+      "What would an alternator failure then mean?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-C-003",
+    "acs": [
+      "PA.II.C.K4"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "When would you abort a start, and how?",
+    "model_answer": "I stop for no oil pressure within the time the POH gives, a starter that stays engaged, a fire, unusual noise or vibration, anyone moving into the propeller area, or the airplane moving. I follow the POH: typically mixture to idle cutoff, magnetos and master off, fuel off if required, and for a fire during start the specific checklist, which may call for continued cranking to draw flames into the engine. Then I evacuate if needed.",
+    "explanation": "Shutting down early avoids engine damage and injury that continuing would make worse. Deciding the abort triggers beforehand matters because alarming sounds and smells invite hesitation, and damage or fire can progress within seconds.",
+    "common_mistakes": [
+      "Waiting to see if oil pressure eventually comes up",
+      "Improvising the engine-fire-on-start steps"
+    ],
+    "dpe_evaluating": "Whether the applicant recognizes abort conditions and applies the procedure.",
+    "real_world": "Keep a hand near the mixture during start.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Fire and abort steps differ by airplane; memorize your POH items.",
+    "follow_ups": [
+      "What does a continuous high ammeter reading mean?",
+      "Where is your extinguisher?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-C-004",
+    "acs": [
+      "PA.II.C.R1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "How do you protect people from the propeller before and during start?",
+    "model_answer": "Treat every propeller as live. Before starting I check the area all around and behind, have passengers seated or well clear, turn on the anti-collision light, hold the brakes, call 'clear' from the window and wait for a response. Nobody approaches with the engine running; I shut down to load or unload. Hand propping is only for trained people with the airplane secured and a qualified person at the controls.",
+    "explanation": "A broken ignition ground lead can leave a magneto live even with the switch off. People underestimate a stationary or slowly turning blade, and a spinning one is nearly invisible, especially at night or to a new passenger.",
+    "common_mistakes": [
+      "Calling clear and engaging immediately",
+      "Letting a passenger board with the engine running"
+    ],
+    "dpe_evaluating": "Whether the applicant manages propeller hazards deliberately.",
+    "real_world": "At night, check with a light before start.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why not pull a propeller through casually?",
+      "How do you position for blast behind you?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-D-001",
+    "acs": [
+      "PA.II.D.K3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "What do the main airport sign colors tell you while taxiing?",
+    "model_answer": "Red background with white letters is mandatory: a runway holding position or an area where entry is prohibited, and I stop unless cleared. Black background with yellow letters shows my location. Yellow background with black signs gives direction or destination. Signs with numbers along the runway show distance remaining. I match signs with markings and the airport diagram, and ask ATC if they do not agree with my clearance.",
+    "explanation": "Color lets you grasp whether a sign commands, locates or directs before reading it. Signs confirm the markings and diagram; when the three disagree with the clearance, that conflict is the warning to stop and ask.",
+    "common_mistakes": [
+      "Confusing location and direction signs",
+      "Passing a red sign without a clearance"
+    ],
+    "dpe_evaluating": "Whether the applicant can interpret signs to taxi safely.",
+    "real_world": "Stop if you are unsure; a stopped airplane rarely creates an incursion on a taxiway.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What does a runway holding position marking look like?",
+      "What do blue and green taxiway lights mark?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 2-3-8"
+      },
+      {
+        "ref": "AIM 2-3-9"
+      },
+      {
+        "ref": "AIM 2-3-10"
+      },
+      {
+        "ref": "AIM 2-1-10"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-D-002",
+    "acs": [
+      "PA.II.D.K4",
+      "PA.III.B.K2"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "At a non-towered field, how do you determine wind and landing direction from visual indicators?",
+    "model_answer": "A wind sock or cone's large end points into the wind, as does a wind tee's cross bar. A tetrahedron's small end points in the landing direction and is not a reliable wind indicator. In a segmented circle, the pattern indicators show any right traffic. I compare with AWOS or ASOS if available, smoke or water ripples, and what other traffic is doing, and pick the runway most into the wind that suits my performance.",
+    "explanation": "The indicator at the field reflects the runway end better than a forecast. Choosing a runway from actual wind protects takeoff and landing performance and crosswind limits, and prevents joining against other traffic by assumption.",
+    "common_mistakes": [
+      "Using a tetrahedron as a wind vane",
+      "Reading the wrong end of the sock"
+    ],
+    "dpe_evaluating": "Whether the applicant can use visual wind indicators.",
+    "real_world": "Overfly well above pattern altitude if you need to read them.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What if the wind is calm?",
+      "Where do you find the calm-wind runway?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-4"
+      },
+      {
+        "ref": "AIM 4-1-9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-D-003",
+    "acs": [
+      "PA.II.D.K5",
+      "PA.II.D.K6d"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Which aircraft lights do you use during night taxi, and why?",
+    "model_answer": "Position lights are required from sunset to sunrise, and an anti-collision light system, if installed, is used unless I judge it hazardous to safety. Before taxi I turn on position and anti-collision lights, use the taxi light when moving, turn it off when holding or facing others, avoid strobes where they blind people, and consider all exterior lights when crossing a runway. I taxi slowly with the diagram out and verify signs.",
+    "explanation": "Lights tell others where you are and whether you are moving, without destroying their night vision. Used well they reduce collision risk on the ground; used carelessly they blind the very people who need to see you.",
+    "common_mistakes": [
+      "Leaving strobes and landing light aimed at others",
+      "Taxiing fast beyond the lit distance"
+    ],
+    "dpe_evaluating": "Whether the applicant uses lighting and night taxi procedures appropriately.",
+    "real_world": "Night depth perception is poor; stop if the next sign is not clear.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: 91.209. Recommended: AIM light-use practices.",
+    "follow_ups": [
+      "What do red, green and white position lights tell you about another aircraft?",
+      "What if a position light fails?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.209"
+      },
+      {
+        "ref": "AIM 4-3-24"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-D-004",
+    "acs": [
+      "PA.II.D.K6a",
+      "PA.II.D.R4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Before you release the brakes at a busy unfamiliar airport, what do you brief?",
+    "model_answer": "I review the airport diagram and NOTAMs, find hot spots, which are locations with a history or risk of confusion or incursion, note runway crossings and where I will hold short, identify closed taxiways and the likely route, set frequencies, and have checklists done while stopped. I write down the taxi clearance and read back runway assignment and hold-short instructions. Heads stay outside while moving.",
+    "explanation": "Planning while parked keeps attention free at the places where mistakes happen. A runway incursion usually starts with uncertainty about position or clearance, both of which preparation and a written clearance reduce.",
+    "common_mistakes": [
+      "Looking up the route while rolling",
+      "Not knowing where hot spots are"
+    ],
+    "dpe_evaluating": "Whether the applicant prepares for taxi to prevent incursions.",
+    "real_world": "A request for progressive taxi is normal and welcome.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where are hot spots shown?",
+      "What do you do if you miss a turn?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-18"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 14"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-D-005",
+    "acs": [
+      "PA.II.D.K6e",
+      "PA.II.D.K6d"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Visibility drops in fog while you are taxiing and the tower cannot see you. What changes?",
+    "model_answer": "I slow down, give taxiing my full attention, hold checklists and nonessential talk until stopped with brakes set, and use the diagram, signs, markings and heading indicator to confirm position. I report difficulty or disorientation to ATC immediately and stop rather than guess. I also ask whether departure makes sense at all, since legal VFR may not exist.",
+    "explanation": "Controllers may be unable to verify your position, so your report is the safeguard. Fog removes the visual cues used to confirm runway and taxiway position, so slowing and speaking up buys time to verify before committing.",
+    "common_mistakes": [
+      "Continuing while unsure of position",
+      "Doing heads-down programming while moving"
+    ],
+    "dpe_evaluating": "Whether the applicant adapts taxi procedures to low visibility.",
+    "real_world": "At a non-towered field, announce position before entering or crossing any runway.",
+    "requirement_level": "recommended",
+    "caveats": "Airports may have special low-visibility plans at very low RVR.",
+    "follow_ups": [
+      "How would you verify which runway you are holding short of?",
+      "What if you find yourself on a runway?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-19"
+      },
+      {
+        "ref": "AIM 4-3-18"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-D-006",
+    "acs": [
+      "PA.II.D.R1",
+      "PA.II.D.R2",
+      "PA.II.D.R4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "Ground gives an unfamiliar route that differs from what you usually receive. What errors are you guarding against?",
+    "model_answer": "Expectation bias: hearing or following the usual route rather than the one issued, and distraction from radios, checklists or passengers. I write it down, read back the runway, hold-short and crossing instructions, trace it on the diagram before moving, and at each runway stop and confirm the specific clearance with eyes left, right and up the approach. If anything does not match, I hold short and ask.",
+    "explanation": "The mind fills gaps with the familiar, which feels like certainty. Writing and tracing the route forces a comparison between what was issued and what was expected before the airplane is moving.",
+    "common_mistakes": [
+      "Accepting a partial readback",
+      "Assuming a crossing clearance from the taxi route"
+    ],
+    "dpe_evaluating": "Whether the applicant manages bias and distraction on the ground.",
+    "real_world": "Ask passengers for silence until you are airborne.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What exactly must be read back?",
+      "What if ATC does not correct a wrong readback?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-18"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-F-001",
+    "acs": [
+      "PA.II.F.K1a",
+      "PA.II.F.K1b",
+      "PA.II.F.K1c"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "What is the before-takeoff check for, and give examples of a malfunction each step can reveal.",
+    "model_answer": "It confirms the engine, controls, systems and instruments are safe before committing to flight. A magneto check can show a fouled plug or ignition fault; carburetor heat should cause an RPM change; engine gauges reveal oil or temperature problems; a free and correct control check catches rigging or interference; trim set wrong causes heavy forces on rotation. I compare results with POH limits and do not take off if anything is outside them.",
+    "explanation": "Each item is a test with an expected result; without knowing it you cannot detect failure. That is why limits are checked against the POH: a reading that merely looks familiar may already be outside what the manufacturer accepts.",
+    "common_mistakes": [
+      "Moving switches without watching the response",
+      "Accepting an out-of-limit reading because it was fine last flight"
+    ],
+    "dpe_evaluating": "Whether the applicant understands why each check is done.",
+    "real_world": "Run-up is the last cheap place to find a problem.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Items and limits come from the POH/AFM.",
+    "follow_ups": [
+      "What if carburetor heat produces no change?",
+      "What would you do with persistent magneto roughness?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-F-002",
+    "acs": [
+      "PA.II.F.R1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "Where is your attention during the run-up?",
+    "model_answer": "Divided between inside and outside. I position the airplane into wind where practical, on firm ground clear of debris with nothing vulnerable behind, hold the brakes, and alternate one item inside with a look outside, because a slipping parking brake or weak toe pressure can let the airplane creep. I watch cylinder temperatures and do not linger at high power. I pause the check for radio calls and resume at a known point.",
+    "explanation": "The airplane is under power and able to move while the pilot is head-down. A habit of alternating inside and outside catches creeping early and also notices aircraft or people who have moved close since positioning.",
+    "common_mistakes": [
+      "Staring at the engine gauges for the whole check",
+      "Running up with the tail toward people or aircraft"
+    ],
+    "dpe_evaluating": "Whether the applicant divides attention during the check.",
+    "real_world": "Notice reference points outside before adding power.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why face into the wind?",
+      "What if the airplane starts moving?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-II-F-003",
+    "acs": [
+      "PA.II.F.R4"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "Brief me an engine failure on this takeoff. What operational factors change your plan?",
+    "model_answer": "Before the hold line I brief: any problem while still on the runway with room, throttle closed and stop; airborne with runway left, land on it; after that, land ahead within a modest arc onto the best area; a return only above an altitude established and practiced for this airplane and conditions. The plan changes with runway length, surface, density altitude, wind, weight, obstacles and terrain, so I brief this runway, not a generic one.",
+    "explanation": "Deciding in advance replaces startle with execution and counters the urge to turn back. The useful briefing is specific: it names the runway, the terrain ahead and the decision points, so it can be acted on without invention.",
+    "common_mistakes": [
+      "Using the same briefing for every runway",
+      "Committing to a turnback at a height never practiced"
+    ],
+    "dpe_evaluating": "Whether the applicant plans for power loss using actual conditions.",
+    "real_world": "Know what lies off each departure end before you go.",
+    "requirement_level": "recommended",
+    "caveats": "Turnback altitude is not a published universal value.",
+    "follow_ups": [
+      "What is your best glide speed?",
+      "How does a crosswind affect which way you would turn?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-III-A-001",
+    "acs": [
+      "PA.III.A.K1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "Where do you find the frequencies you need for a flight?",
+    "model_answer": "The sectional chart shows tower, CTAF, weather broadcast and Flight Service information near airports and navaids. The Chart Supplement gives ground, tower, approach, UNICOM, automated weather and hours, and terminal charts add Class B and C frequencies. ATC gives handoff frequencies, and 121.5 is for emergencies. I list them in order on the nav log and check NOTAMs for changes.",
+    "explanation": "Planning frequencies in advance keeps heads out of the chart near busy airports. Having them ready also means the right weather, traffic information and help can be reached without delay when plans change.",
+    "common_mistakes": [
+      "Using a tower frequency after it has closed",
+      "Confusing CTAF with UNICOM where they differ"
+    ],
+    "dpe_evaluating": "Whether the applicant can locate appropriate frequencies.",
+    "real_world": "Preload the next frequency in standby.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What is CTAF at a part-time towered field after hours?",
+      "How do you reach Flight Service in flight?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA Chart Supplement"
+      },
+      {
+        "ref": "AIM 4-1-9"
+      },
+      {
+        "ref": "AIM 4-2-14"
+      },
+      {
+        "ref": "FAA Aeronautical Chart Users' Guide"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-III-A-002",
+    "acs": [
+      "PA.III.A.K2",
+      "PA.III.A.R4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "Make your first call to approach for flight following, and tell me why phraseology matters.",
+    "model_answer": "I listen first, then: 'Centerville Approach, Skyhawk three four five alpha bravo, request.' When answered I give type, position, altitude, destination and request VFR flight following. I use standard words, read back headings, altitudes and runway instructions, and say 'unable' or 'say again' when needed. Slang or casual phrases can be misheard or mean something unintended, so I use plain clear English when no standard phrase fits.",
+    "explanation": "Shared wording lets both sides detect errors on a crowded frequency. Predictable order and wording let a busy controller capture the information once, and readbacks give a chance to correct a mistake before it matters.",
+    "common_mistakes": [
+      "Delivering everything before the controller answers",
+      "Saying 'roger' where a readback is needed"
+    ],
+    "dpe_evaluating": "Whether the applicant communicates clearly and avoids non-standard phrases.",
+    "real_world": "Rehearse the call before keying.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What does 'wilco' mean?",
+      "What if you did not understand the instruction?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-2-2"
+      },
+      {
+        "ref": "AIM 4-2-3"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-III-A-003",
+    "acs": [
+      "PA.III.A.K4",
+      "PA.VI.B.K4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "How do you use your transponder on a VFR flight, including special codes, and what is the difference among Modes A, C and S?",
+    "model_answer": "Mode A replies with the four-digit code, Mode C adds pressure altitude, and Mode S adds selective, data-capable interrogation; ADS-B Out broadcasts position from the aircraft. I keep it in altitude-reporting mode on the airport movement area and in flight, squawk 1200 VFR unless assigned, press ident only when asked, and use 7700 emergency, 7600 lost communication, 7500 hijack. I avoid passing through those codes when changing.",
+    "explanation": "ATC and collision-avoidance systems depend on altitude data, so the mode matters as much as the code. Squawking correctly also makes traffic advisories and collision-avoidance warnings work for others, including pilots who are not talking to anyone.",
+    "common_mistakes": [
+      "Leaving it in standby after departure",
+      "Sweeping through 7500 or 7700 while tuning"
+    ],
+    "dpe_evaluating": "Whether the applicant uses the transponder correctly.",
+    "real_world": "If ATC reports a wrong altitude, check the altimeter setting and reporting equipment.",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "What does 'stop altitude squawk' mean?",
+      "What must an aircraft with ADS-B Out do?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-1-20"
+      },
+      {
+        "ref": "14 CFR 91.215(c)"
+      },
+      {
+        "ref": "14 CFR 91.225(f)"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-III-A-004",
+    "acs": [
+      "PA.III.A.R1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "ATC issues a fast, multi-part instruction and you only catch half. What is the risk and what do you do?",
+    "model_answer": "The risk is acting on a guess, taking another aircraft's clearance, or filling in what I expected. I fly the airplane first, then say I need it repeated or slower, read back what I did understand, and confirm altitude, heading and runway items before acting. If it is unsafe or beyond me I say unable and why. Telling ATC I am a student pilot is also appropriate.",
+    "explanation": "A readback only protects if the pilot is willing to admit uncertainty. Most communication errors become hazardous only when acted on, so stopping to clarify breaks the chain at the cheapest point.",
+    "common_mistakes": [
+      "Reading back a guess",
+      "Staying silent hoping it becomes clear"
+    ],
+    "dpe_evaluating": "Whether the applicant manages communication errors.",
+    "real_world": "A short 'say again' costs seconds; a wrong turn costs much more.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How do similar call signs add risk?",
+      "What if the frequency is too busy?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-2-2"
+      },
+      {
+        "ref": "14 CFR 91.123(a)"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-III-B-001",
+    "acs": [
+      "PA.III.B.K2",
+      "PA.III.B.K1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Arriving at a non-towered airport, how do you choose the runway and pattern?",
+    "model_answer": "I get wind from automated weather, the wind indicator or other traffic, and check the Chart Supplement for right traffic, calm-wind runway, pattern altitude and noise procedures. I pick the runway most into the wind that is long enough, considering slope, surface and obstacles, and join the flow already in use when it is safe. All turns are left unless indicators or publications specify right. I announce my position on CTAF.",
+    "explanation": "Wind, performance, local rules and existing traffic all bear on the choice. A good choice is explained aloud from evidence, and remains open to change when the wind shifts or traffic is already established otherwise.",
+    "common_mistakes": [
+      "Using straight-in habit without listening for traffic",
+      "Choosing only by runway length or convenience"
+    ],
+    "dpe_evaluating": "Whether the applicant selects a pattern suited to current conditions.",
+    "real_world": "If traffic is using an unsuitable runway, communicate and do not force the flow.",
+    "requirement_level": "mixed",
+    "caveats": "Regulatory: turn direction under 91.126. Recommended: AIM pattern entries and altitudes.",
+    "follow_ups": [
+      "How do you enter from the opposite side of the field?",
+      "What if winds favor no runway?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.126(b)"
+      },
+      {
+        "ref": "AIM 4-3-3"
+      },
+      {
+        "ref": "AIM 4-3-4"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-III-B-002",
+    "acs": [
+      "PA.III.B.K4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "What do ATIS, AWOS and ASOS give you, and when do you listen?",
+    "model_answer": "ATIS is a recorded broadcast at towered airports with weather, runway in use and notices, identified by a code letter I report on first contact. AWOS and ASOS broadcast automated observations from sensors, updated frequently. I listen before taxi and before arriving, far enough out to plan runway and pattern. Automated sensors sample one point, so I also look outside for showers, fog or wind shifts and set the altimeter from the report.",
+    "explanation": "Getting data early moves decisions out of the busy part of the arrival. It also allows altimeter, runway and frequency setup to be completed while attention is free, leaving the pattern for flying and looking.",
+    "common_mistakes": [
+      "Calling in without the current ATIS code",
+      "Treating automated data as covering the whole area"
+    ],
+    "dpe_evaluating": "Whether the applicant uses automated weather and airport information.",
+    "real_world": "A changing ATIS letter means something changed.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What does a missing ceiling in an automated report mean?",
+      "Where do you find the frequency?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-1-13"
+      },
+      {
+        "ref": "AIM 7-1-10"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-III-B-003",
+    "acs": [
+      "PA.III.B.R1",
+      "PA.III.B.R2"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "You are on downwind with a talkative passenger, several position calls, and you have lost sight of the airplane ahead. What now?",
+    "model_answer": "Aircraft control and traffic come first. I ask for quiet, do not turn base until I find the traffic or have a safe alternative, ask on CTAF or tower for its position, keep scanning, and if spacing or orientation is uncertain I leave the pattern or go around and re-enter. I complete checklists early to keep the workload low on final. A displayed traffic target helps but does not replace looking.",
+    "explanation": "Collisions concentrate near airports, where workload pulls attention inside. Keeping an exit, such as leaving the pattern or going around, is safer than pressing on with an unknown aircraft somewhere ahead.",
+    "common_mistakes": [
+      "Continuing the turn and hoping to spot the traffic",
+      "Relying only on the traffic display or radio calls"
+    ],
+    "dpe_evaluating": "Whether the applicant manages collision risk and distraction.",
+    "real_world": "Some aircraft have no radio at all.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where are your blind spots?",
+      "How do you rejoin safely?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-3"
+      },
+      {
+        "ref": "AIM 4-1-9"
+      },
+      {
+        "ref": "AIM 8-1-8"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-VI-A-001",
+    "acs": [
+      "PA.VI.A.K2"
+    ],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "What errors affect the magnetic compass in turns and acceleration, and when do you trust it?",
+    "model_answer": "Besides variation and deviation, magnetic dip causes errors. In the Northern Hemisphere, turning from north the compass lags, and from south it leads, so I roll out early toward north and late toward south. Accelerating on east or west headings shows a turn toward north, decelerating toward south. I read it in level, unaccelerated flight, and use it to set the heading indicator.",
+    "explanation": "The card tilts to follow the Earth's field, so inertia and dip produce false turns. Knowing the errors tells you when a reading is meaningless, which matters most after a heading indicator failure or when resetting it.",
+    "common_mistakes": [
+      "Reversing lead and lag",
+      "Setting the heading indicator while turning or accelerating"
+    ],
+    "dpe_evaluating": "Whether the applicant understands compass errors well enough to navigate with it.",
+    "real_world": "After a gyro failure you may have only the compass; practice timed turns.",
+    "requirement_level": "regulatory",
+    "caveats": "Rules of thumb for rollout depend on latitude; hemisphere reverses the effects.",
+    "follow_ups": [
+      "How often do you reset the heading indicator?",
+      "Where is deviation recorded?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-VI-A-002",
+    "acs": [
+      "PA.VI.A.K5c",
+      "PA.VI.A.K6"
+    ],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "A leg is 84 nautical miles and your groundspeed is 112 knots. Give time and fuel at your planned power, and explain how you chose the power setting.",
+    "model_answer": "Time is 84 divided by 112, 0.75 hour or 45 minutes. I multiply by the fuel flow from the POH cruise table for that pressure altitude, temperature and power, for example 9 gallons per hour gives about 6.8 gallons, plus taxi, climb and reserve. Power choice balances speed, range, endurance and engine limits; lower power usually burns less per mile but takes longer and is more exposed to headwind.",
+    "explanation": "Power setting fixes both true airspeed and fuel flow, so every later number depends on it. A wrong assumption about power or leaning changes both arrival time and fuel remaining, so compare planned and actual figures early.",
+    "common_mistakes": [
+      "Using a remembered fuel burn without setting power and leaning as the table assumes",
+      "Omitting climb and reserve"
+    ],
+    "dpe_evaluating": "Whether the applicant computes time and fuel and selects power deliberately.",
+    "real_world": "Verify burn against the gauges and clock during the flight.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "The 9 gallons per hour is illustrative; use your POH.",
+    "follow_ups": [
+      "What changes with a 25 knot headwind?",
+      "How does leaning affect the table values?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-VI-A-003",
+    "acs": [
+      "PA.VI.A.R1",
+      "PA.VI.A.R2"
+    ],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "How do you keep a traffic scan going while navigating en route?",
+    "model_answer": "I scan in small sectors, pausing briefly in each, looking outside for most of the time and dipping inside for short, planned glances. I move my head around structure, clear before turns and altitude changes, use lights and radar advisories, and fly correct VFR altitudes. Navigation tasks are prepared on the ground and done in small pieces. Something with no relative motion that grows is on a collision course.",
+    "explanation": "The eye detects little while moving, and a converging target may barely move in the window. Deliberate pauses let the eye fix and detect, and planned head-down time keeps navigation from quietly consuming the whole scan.",
+    "common_mistakes": [
+      "Sweeping continuously without pausing",
+      "Programming the GPS for long stretches"
+    ],
+    "dpe_evaluating": "Whether the applicant manages collision risk during navigation.",
+    "real_world": "VOR stations and airports concentrate traffic.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where is traffic concentrated near your route?",
+      "What is empty-field myopia?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-6"
+      },
+      {
+        "ref": "AIM 8-1-8"
+      },
+      {
+        "ref": "14 CFR 91.113(b)"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-VI-B-001",
+    "acs": [
+      "PA.VI.B.K2",
+      "PA.VI.B.R3"
+    ],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "What is RAIM, and does your VFR GPS provide it?",
+    "model_answer": "Receiver Autonomous Integrity Monitoring lets a GPS receiver check whether satellite signals are consistent enough to trust, warning when it cannot. It needs at least five satellites, or four with barometric aiding. VFR panel-mounted and handheld units may have no RAIM alerting at all, so they can show a wrong position without warning. I check the equipment's documentation, keep the database current and cross-check with landmarks and radios.",
+    "explanation": "A confident moving map is not proof of integrity. Integrity means knowing when not to believe the position; without that warning, only independent cross-checks against landmarks or radios reveal an error.",
+    "common_mistakes": [
+      "Believing every GPS warns of bad data",
+      "Confusing database currency with signal integrity"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the integrity limits of satellite navigation.",
+    "real_world": "Jamming and spoofing NOTAMs deserve a plan without GPS.",
+    "requirement_level": "regulatory",
+    "caveats": "Approved IFR equipment has requirements beyond this question.",
+    "follow_ups": [
+      "What would tell you GPS is wrong?",
+      "What is your non-GPS backup?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "AIM 1-2-4"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-VI-C-001",
+    "acs": [
+      "PA.VI.C.K2"
+    ],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "When might you depart from your flight plan or from an ATC instruction, and how do you do it?",
+    "model_answer": "Weather, a mechanical or medical problem, fuel, a closed runway or a new restriction can change the plan. With a VFR plan I can change route or destination but should notify Flight Service so search and rescue looks in the right place. With ATC, I ask for an amendment first; I deviate from a clearance or instruction only in an emergency or for a resolution advisory, only as needed, and tell ATC as soon as possible.",
+    "explanation": "A flight plan is a notification I can amend; a clearance or instruction is binding until changed. Telling someone matters because controllers and search services act on what they believe you are doing, not on what you decided privately.",
+    "common_mistakes": [
+      "Treating a VFR flight plan as a clearance",
+      "Silently deviating from an instruction"
+    ],
+    "dpe_evaluating": "Whether the applicant recognizes and communicates necessary deviations.",
+    "real_world": "Say what you need early: 'unable, request heading to remain VFR.'",
+    "requirement_level": "regulatory",
+    "caveats": "",
+    "follow_ups": [
+      "Who must get a report if you use emergency authority?",
+      "What if a vector would take you into cloud?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.123"
+      },
+      {
+        "ref": "14 CFR 91.3(b)"
+      },
+      {
+        "ref": "AIM 5-1-12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-VI-C-002",
+    "acs": [
+      "PA.VI.C.R1",
+      "PA.VI.C.R2",
+      "PA.VI.C.R5"
+    ],
+    "category": "crosscountry",
+    "difficulty": 3,
+    "question": "You have decided to divert in a busy area. How do you keep control and lookout while replanning?",
+    "model_answer": "Turn toward the alternate using a landmark or direct-to, then refine. I keep trimmed level flight, use the autopilot if proficient, and break tasks into short glances: heading, distance, time, fuel, frequencies, runway. I ask ATC for vectors or information, use the EFB or a nearest function, and keep scanning. New airspace and traffic along the new track get checked before I reach them.",
+    "explanation": "A diversion adds workload exactly when the route is unplanned. Using an approximate heading first buys time, and tasks can then be completed one at a time without giving up aircraft control.",
+    "common_mistakes": [
+      "Calculating exact figures before turning",
+      "Fixating on the tablet and losing altitude"
+    ],
+    "dpe_evaluating": "Whether the applicant prioritizes and uses resources during diversion.",
+    "real_world": "Practice with rough numbers: clock and thumb distances are enough to start.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What could you ask ATC for?",
+      "How would you check airspace along the new track?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 8"
+      },
+      {
+        "ref": "AIM 4-1-17"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-VI-D-001",
+    "acs": [
+      "PA.VI.D.K1",
+      "PA.VI.D.R3"
+    ],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "How do you work out where you are, and why record times over checkpoints?",
+    "model_answer": "I use the last positively identified point, heading, groundspeed and elapsed time to estimate a dead-reckoning position, then confirm with several ground features read from ground to chart, cross-radials from two VORs, GPS or ATC radar. Writing the time over each checkpoint gives me actual groundspeed, updates the next estimate and fuel, and leaves a fresh starting point if I become unsure.",
+    "explanation": "Without a time reference, dead reckoning has no starting point. Comparing estimate and observation at each checkpoint limits how far an error can grow before it is noticed and corrected.",
+    "common_mistakes": [
+      "Matching one feature to the chart and accepting it",
+      "Stopping the log once the flight seems to be going well"
+    ],
+    "dpe_evaluating": "Whether the applicant can determine position by several methods.",
+    "real_world": "A missed checkpoint time is an early warning.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How far could you be from your estimate after 10 minutes?",
+      "How do two VOR radials fix a position?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-VI-D-002",
+    "acs": [
+      "PA.VI.D.R1",
+      "PA.VI.D.R2",
+      "PA.VI.D.R4"
+    ],
+    "category": "crosscountry",
+    "difficulty": 3,
+    "question": "You are unsure of your position near dusk and catch yourself head-down searching the chart. What do you do?",
+    "model_answer": "Stop and fly the airplane: wings level or a planned turn, safe altitude, note heading, time and fuel, and keep looking outside for traffic and terrain. Then use one tool at a time and call ATC or Flight Service early. If fuel, light or weather is running out and I cannot resolve it quickly, I declare an emergency, use 121.5 and 7700, and accept help. Asking early is good judgment.",
+    "explanation": "Task fixation turns a navigation problem into a control or collision problem. Restoring control and lookout first, then asking for help early, keeps fuel, daylight and attention available to solve the problem.",
+    "common_mistakes": [
+      "Delaying the call out of embarrassment",
+      "Wandering on changing headings while searching"
+    ],
+    "dpe_evaluating": "Whether the applicant manages distraction and seeks help in time.",
+    "real_world": "Set a time or fuel trigger for asking before you are stressed.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would you say in the first call?",
+      "What fuel state makes this an emergency?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 6-2-1"
+      },
+      {
+        "ref": "AIM 4-1-17"
+      },
+      {
+        "ref": "14 CFR 91.3(b)"
+      }
+    ]
+  }
+]

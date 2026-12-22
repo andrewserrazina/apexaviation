@@ -1,0 +1,3913 @@
+[
+  {
+    "id": "PPL-Q-GAP2-IV-01",
+    "acs": [
+      "PA.IV.A.K1",
+      "PA.IV.C.K1",
+      "PA.IV.E.K1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "The afternoon is hot, the field is high and the wind is light. How does each of those affect takeoff and initial climb?",
+    "model_answer": "Heat and elevation lower air density, so the engine makes less power, the propeller less thrust and the wing needs a higher true airspeed. The ground roll lengthens and climb rate and angle drop. Light wind gives little headwind, so groundspeed and distance increase further. Humidity and a low pressure setting make it slightly worse. I compute performance for the actual conditions and weight, lean for takeoff if the POH directs it, and consider a cooler hour or less weight.",
+    "explanation": "The effects stack. Indicated speeds stay the same while the runway used and terrain cleared per mile both get worse. Recomputing for the actual hour is what reveals a margin that has quietly disappeared.",
+    "common_mistakes": [
+      "Raising the rotation speed to make up for density altitude",
+      "Leaving the mixture full rich at high density altitude against POH guidance",
+      "Using yesterday's numbers"
+    ],
+    "dpe_evaluating": "Whether you can connect the atmosphere to specific performance changes and decisions.",
+    "real_world": "A runway used every morning can be marginal on a summer afternoon.",
+    "requirement_level": "mixed",
+    "caveats": "Leaning procedure is aircraft-specific.",
+    "follow_ups": [
+      "Which would you change first: fuel, baggage or departure time?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-02",
+    "acs": [
+      "PA.IV.A.K2",
+      "PA.IV.C.K2",
+      "PA.IV.E.K2"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "You will clear trees after takeoff and then climb to cruise from a high field. Which speeds do you use, and how do they change with altitude?",
+    "model_answer": "Until the obstacle is cleared I use the POH obstacle-climb speed, normally near VX, which gains the most height per distance over the ground. Once clear I accelerate to VY, the most height per minute, then to a cruise climb for visibility and cooling if appropriate. As density altitude rises, VX increases and VY decreases in indicated terms until they meet at the absolute ceiling, where no excess power remains. I use the POH values for my weight and configuration.",
+    "explanation": "VX depends on excess thrust and VY on excess power. Both kinds of surplus shrink with altitude, so the two speeds converge. Choosing the speed by objective also protects engine cooling and forward visibility.",
+    "common_mistakes": [
+      "Holding VX long after obstacles are cleared",
+      "Assuming one VY at every altitude",
+      "Pitching above VX to clear a late obstacle"
+    ],
+    "dpe_evaluating": "Whether you choose a climb speed for the objective and know the trend.",
+    "real_world": "Extended VX climbs run the engine hot and hide traffic behind the nose.",
+    "requirement_level": "mixed",
+    "caveats": "Speeds and cooling guidance are aircraft-specific.",
+    "follow_ups": [
+      "What happens to obstacle clearance if you climb 5 knots slow?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-03",
+    "acs": [
+      "PA.IV.A.K3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "How do you decide the configuration for a normal takeoff?",
+    "model_answer": "I use the POH normal takeoff procedure: flap setting, trim in the takeoff position, mixture as directed for the density altitude, carburetor heat cold, fuel selector and pump as listed, and propeller control full forward if fitted. I confirm it on the before-takeoff checklist, set flaps visually as well as by the switch, and verify flight controls are free and correct. If flaps were left from the preflight or a go-around, the checklist should catch it.",
+    "explanation": "Configuration sets both the lift-off speed and the drag in climb. A trim or flap setting left from landing changes control forces exactly when workload is high.",
+    "common_mistakes": [
+      "Using flaps from habit in another airplane",
+      "Leaving landing trim set",
+      "Ticking the item without looking"
+    ],
+    "dpe_evaluating": "Whether your takeoff configuration comes from the airplane's documents and a verified check.",
+    "real_world": "Interrupted checklists are a common way to depart misconfigured.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Normal flap setting differs between types.",
+    "follow_ups": [
+      "What would you notice if trim were full nose-up at takeoff?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-04",
+    "acs": [
+      "PA.IV.C.K3",
+      "PA.IV.E.K3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "How does your configuration and lift-off differ between a soft-field and a short-field takeoff?",
+    "model_answer": "Each comes from the POH. For a soft field the aim is to get weight off the wheels early: recommended flaps, keep rolling onto the runway, hold back pressure, lift off at low speed, then stay in ground effect while accelerating to VX or VY. For a short field with firm surface the aim is maximum acceleration and climb angle: use all the runway, recommended flaps, lift off at the published speed and climb at the obstacle speed until clear. Flaps come up only when safe, in stages.",
+    "explanation": "One technique fights surface drag, the other fights distance and obstacles. Applying the wrong one can lengthen the roll or leave you slow near trees.",
+    "common_mistakes": [
+      "Holding a short-field airplane on the ground too long",
+      "Climbing out of ground effect too soon on a soft field",
+      "Raising flaps before obstacles are cleared"
+    ],
+    "dpe_evaluating": "Whether you understand the purpose behind each configuration.",
+    "real_world": "A strip can be both soft and short, and that may be a reason not to go.",
+    "requirement_level": "mixed",
+    "caveats": "Some POHs combine or restrict these procedures.",
+    "follow_ups": [
+      "The strip is short, wet grass with trees. What changes your answer to no?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-05",
+    "acs": [
+      "PA.IV.C.K4",
+      "PA.IV.C.K5"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "In a soft-field takeoff, why do you want the weight on the wings early, and what does ground effect do for you and to you?",
+    "model_answer": "On grass, mud or snow the wheels create drag that can stop the airplane reaching flying speed. Holding a nose-high attitude lets the wings carry more weight as speed builds, reducing that drag. In ground effect, within about a wingspan of the surface, induced drag is lower, so the airplane can lift off slow. That is borrowed performance: climbing out of it before reaching a safe climb speed adds induced drag and the airplane can settle. So I level just above the surface and accelerate first.",
+    "explanation": "Downwash and wingtip vortices are restricted near the ground, and the benefit fades as height increases. The wing needs more angle of attack once out of it.",
+    "common_mistakes": [
+      "Pulling up as soon as the wheels leave",
+      "Letting the nose touch again",
+      "Thinking ground effect adds engine power"
+    ],
+    "dpe_evaluating": "Whether you understand weight transfer and the ground effect trap.",
+    "real_world": "Overweight and hot, an airplane may leave the ground yet be unable to leave ground effect.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How will the pitch feel as you climb out of ground effect?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-06",
+    "acs": [
+      "PA.IV.C.K6"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "Why are left-turning tendencies especially noticeable during a soft-field takeoff, and how do you manage them?",
+    "model_answer": "I use full power with a high nose attitude at low airspeed, early in the roll. P-factor is strong at high angle of attack, the slipstream strikes the fin with little airflow to counter it, torque is present, and weight coming off the wheels reduces their steering grip. So I expect to need more right rudder, progressively, and keep the eyes far down the runway. After lift-off in ground effect I hold coordination while accelerating.",
+    "explanation": "Low speed weakens rudder effectiveness just when yawing forces are large, so the input must be early and bigger than in a normal takeoff.",
+    "common_mistakes": [
+      "Steering with aileron",
+      "Relaxing rudder at lift-off",
+      "Reacting only after a large heading error"
+    ],
+    "dpe_evaluating": "Whether you anticipate yaw from the aerodynamics.",
+    "real_world": "A drift off a soft strip can put a wheel into worse ground.",
+    "requirement_level": "recommended",
+    "caveats": "Direction assumes a clockwise-turning propeller seen from behind.",
+    "follow_ups": [
+      "What changes with a crosswind from the left?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-07",
+    "acs": [
+      "PA.IV.A.R1",
+      "PA.IV.C.R1",
+      "PA.IV.E.R1"
+    ],
+    "category": "performance",
+    "difficulty": 3,
+    "question": "Two runways are available: a longer one with a crosswind and a tailwind component, and a shorter one straight into the wind with trees. How do you choose?",
+    "model_answer": "I compute takeoff and obstacle distance for both with today's weight and density altitude, including wind and surface corrections. Then I compare margins, crosswind against my proficiency and the airplane's demonstrated value, obstacle height, slope, and where I could land if the engine quit. The longer runway is not automatically better. If neither gives the margin I set in advance, I reduce weight, wait for better conditions or cancel. I state my rotation and abort points.",
+    "explanation": "Choosing a runway is a trade among distance, wind, terrain and escape options. A personal margin prevents accepting numbers that only work on paper.",
+    "common_mistakes": [
+      "Picking by length alone",
+      "Taking the runway others are using without checking",
+      "Having no abort point"
+    ],
+    "dpe_evaluating": "Whether you decide from performance data, pilot capability and alternatives.",
+    "real_world": "Book numbers assume a new airplane and correct technique.",
+    "requirement_level": "mixed",
+    "caveats": "Demonstrated crosswind is not necessarily a limitation; check how your POH states it.",
+    "follow_ups": [
+      "What margin do you add to the book distance?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-08",
+    "acs": [
+      "PA.IV.A.R2a",
+      "PA.IV.C.R2a",
+      "PA.IV.E.R2a"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Talk me through control inputs for a takeoff in a strong left crosswind.",
+    "model_answer": "I start with full aileron into the wind, left, and hold the centerline with rudder. As speed builds the ailerons become effective and I reduce the deflection, keeping enough to keep the upwind wing down. I hold the airplane on a little longer and lift off cleanly so it does not skip sideways; the downwind wheel may leave first. Once airborne I turn into the wind to a crab, level the wings and coordinate. On a soft field I keep the correction while lifting off early, watching for drift.",
+    "explanation": "Aileron effectiveness rises with airspeed, so the input is largest when slow. Side-skipping puts heavy side loads on the gear. Progressive control keeps the wheels tracking until the wing can fully take over.",
+    "common_mistakes": [
+      "Neutral ailerons at the start",
+      "Lifting off early and settling while drifting",
+      "Keeping full deflection at lift-off"
+    ],
+    "dpe_evaluating": "Whether you manage crosswind progressively and recognize when to stop.",
+    "real_world": "If full aileron and rudder cannot hold the centerline, reject the takeoff early.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What is your personal crosswind limit and how did you choose it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-09",
+    "acs": [
+      "PA.IV.A.R2b",
+      "PA.IV.C.R2b",
+      "PA.IV.E.R2b"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "Thunderstorms are building nearby and the windsock is swinging. A departing pilot reports a 15 knot airspeed loss at 300 feet. What do you do?",
+    "model_answer": "I delay. A loss of that size low down can exceed what my airplane can recover from, particularly heavy or at high density altitude, and a nearby storm can produce a microburst. I wait for the cell to move away and for reports to improve. If I ever meet shear after takeoff, I use full power, hold the best climb attitude the airplane will tolerate without stalling, keep the configuration unless the POH says otherwise, and avoid turns.",
+    "explanation": "Wind shear changes airspeed faster than a light airplane can accelerate. Avoidance is the only reliable defense. A delay costs minutes; an unrecoverable airspeed loss near the ground has no second attempt.",
+    "common_mistakes": [
+      "Rotating faster and going anyway",
+      "Treating the report as applying only to large aircraft",
+      "Chasing airspeed into a stall"
+    ],
+    "dpe_evaluating": "Whether you recognize warning signs and decline the departure.",
+    "real_world": "Waiting twenty minutes often removes the problem.",
+    "requirement_level": "recommended",
+    "caveats": "Gentler gusty conditions may be flown with extra speed per POH guidance.",
+    "follow_ups": [
+      "What clouds or signs on the field would worry you?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-22"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-10",
+    "acs": [
+      "PA.IV.A.R2c",
+      "PA.IV.C.R2c",
+      "PA.IV.E.R2c"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "The tower offers a departure with a 6 knot tailwind to save taxi time. How do you evaluate it?",
+    "model_answer": "A tailwind raises the groundspeed needed to reach the same airspeed, so the ground roll is longer, the climb angle over the ground is shallower and an abort takes more room. I check the POH tailwind correction and limit, which can add significant distance. On a short, soft or obstructed runway I ask for the runway into the wind. Accepting is reasonable only if the computed margin is still comfortable.",
+    "explanation": "Distance grows faster than the wind number suggests because the effect works on groundspeed, which enters stopping and acceleration energy. The same penalty reappears if you have to abort, because you are stopping from a higher groundspeed.",
+    "common_mistakes": [
+      "Assuming a small tailwind is negligible",
+      "Using half the headwind benefit as the penalty",
+      "Feeling obliged to accept the offered runway"
+    ],
+    "dpe_evaluating": "Whether you quantify the penalty and use your authority to decline.",
+    "real_world": "An obstacle that was comfortable into wind can become a problem downwind.",
+    "requirement_level": "mixed",
+    "caveats": "Tailwind corrections are aircraft-specific.",
+    "follow_ups": [
+      "What do you say to the tower?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-11",
+    "acs": [
+      "PA.IV.A.R2d",
+      "PA.IV.C.R2d",
+      "PA.IV.E.R2d"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "A large airplane has just made a low approach and go-around on your departure runway, and there is a light quartering wind. You are cleared for an intersection takeoff. What concerns you?",
+    "model_answer": "Vortices from the low approach may lie along the runway and in my climb path, and a light quartering wind can hold one over it. From an intersection I may have less runway and may cross its path. I ask for more time, at least two minutes, or decline the clearance, and I avoid headings that take me below and behind a larger aircraft. For any large departure I want to lift off before its rotation point and stay above and upwind of its path.",
+    "explanation": "Vortices are produced whenever the wing is making lift, including low approaches. A light-airplane roll authority can be overwhelmed. Time, position above the other path, and willingness to decline are the protections you control.",
+    "common_mistakes": [
+      "Assuming wake exists only after takeoffs and landings",
+      "Accepting because a clearance was issued",
+      "Waiting only until the noise stops"
+    ],
+    "dpe_evaluating": "Whether you recognize less obvious wake situations and act.",
+    "real_world": "ATC cautions; avoidance is still the pilot's job.",
+    "requirement_level": "recommended",
+    "caveats": "AIM guidance, not a regulation; more time may be prudent.",
+    "follow_ups": [
+      "Where does the upwind vortex go in a light crosswind?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-4-6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-12",
+    "acs": [
+      "PA.IV.A.R2e",
+      "PA.IV.C.R2e",
+      "PA.IV.E.R2e"
+    ],
+    "category": "performance",
+    "difficulty": 2,
+    "question": "It rained overnight and your departure strip is grass. How do you judge whether the surface is usable?",
+    "model_answer": "I ask the operator about its condition, walk or drive it for standing water, soft spots, ruts and grass height, and check NOTAMs. Then I apply POH corrections for grass and add margin for wet and soft ground, which can increase the roll greatly. I consider slope and wheel fairings. I set a point where I must have lifted off or I stop. If the ground holds a footprint deeply or I cannot quantify it, I wait.",
+    "explanation": "Surface drag reduces acceleration and can prevent reaching lift-off speed at all, and wet grass also lengthens the stopping distance if you abort.",
+    "common_mistakes": [
+      "Using paved-runway numbers",
+      "Assuming it is firm because the ramp is",
+      "No abort point"
+    ],
+    "dpe_evaluating": "Whether you gather surface information and apply it to performance.",
+    "real_world": "Soft areas are often at the runway ends and are invisible from the cockpit.",
+    "requirement_level": "mixed",
+    "caveats": "Corrections are aircraft-specific; POH data may not cover soft ground.",
+    "follow_ups": [
+      "Where would you place your abort point?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-13",
+    "acs": [
+      "PA.IV.A.R3a",
+      "PA.IV.C.R3a",
+      "PA.IV.E.R3a"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "What would make you reject a takeoff, and how do you do it?",
+    "model_answer": "Before rolling I decide: rough running or low RPM, abnormal engine indications, no airspeed movement, a door or control problem, an incursion, or not airborne by my abort point. If any occurs on the ground I close the throttle promptly, brake firmly without skidding, keep it straight with rudder, hold the ailerons for wind, and tell ATC or traffic when stopped or clear. If there is fire I follow the POH shutdown. I do not try to diagnose while rolling.",
+    "explanation": "A decision made in advance is executed without debate. Runway behind you cannot be used to stop. Setting criteria beforehand also reduces the temptation to wait and see.",
+    "common_mistakes": [
+      "Continuing with an airspeed indicator that is not moving",
+      "Locking the brakes",
+      "Deciding the abort point during the roll"
+    ],
+    "dpe_evaluating": "Whether you have preset criteria and a practiced action.",
+    "real_world": "A rejected takeoff with runway remaining is a routine event; a late one is not.",
+    "requirement_level": "mixed",
+    "caveats": "The sum of POH takeoff and landing ground rolls is a useful estimate of runway needed to accelerate and stop.",
+    "follow_ups": [
+      "Why check engine gauges and airspeed early in the roll?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-14",
+    "acs": [
+      "PA.IV.A.R3b",
+      "PA.IV.C.R3b",
+      "PA.IV.E.R3b"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "Give me your takeoff emergency briefing for a runway with houses off the departure end.",
+    "model_answer": "On the runway, any problem means idle, brake and stop. Airborne with runway left, I lower the nose and land ahead. Above that and below a height I have chosen for this airplane and conditions, I lower the nose, pick the best area within a shallow turn, here the open ground to one side of the houses, and fly under control to touchdown. A turn back is considered only above a practiced, aircraft-specific height with wind favoring it. I say this aloud before every takeoff.",
+    "explanation": "At low altitude there is no time to build a plan. Briefing specific landmarks turns a startle into an action. Saying it aloud each time keeps the plan current for the runway actually in use.",
+    "common_mistakes": [
+      "A generic briefing with no landmarks",
+      "Assuming a turn back will work",
+      "Not lowering the nose immediately"
+    ],
+    "dpe_evaluating": "Whether your plan accounts for this runway, obstructions and your airplane.",
+    "real_world": "A controlled landing into an unattractive spot is usually more survivable than a stall.",
+    "requirement_level": "mixed",
+    "caveats": "No universal safe turn-back height exists.",
+    "follow_ups": [
+      "How would the plan differ on the opposite runway?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-15",
+    "acs": [
+      "PA.IV.A.R4",
+      "PA.IV.A.R7",
+      "PA.IV.C.R4",
+      "PA.IV.E.R4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Before taking the runway at a nontowered airport, how do you make sure you will not conflict with anyone?",
+    "model_answer": "I hold short and make a full 360 turn or otherwise look at final, base, downwind and the other runway ends, including straight-in traffic. I listen and check ADS-B if I have it, knowing some aircraft have neither radio nor transponder. I confirm I am on the correct runway with the sign and compass, turn on lights and announce. I do not line up to wait. In the climb I lower the nose periodically to see ahead.",
+    "explanation": "No clearance protects you at a nontowered field, and the nose blocks forward view in a climb, especially at obstacle speed. Active looking covers the aircraft that cannot or will not announce themselves.",
+    "common_mistakes": [
+      "Relying on radio calls",
+      "Checking only the final for your runway",
+      "Taxiing into position and then programming avionics"
+    ],
+    "dpe_evaluating": "Whether you clear the area and the runway actively.",
+    "real_world": "A straight-in arrival or a crossing-runway takeoff is easy to miss.",
+    "requirement_level": "recommended",
+    "caveats": "At towered fields the same scan applies even with a clearance.",
+    "follow_ups": [
+      "What if your runway crosses another?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-1-9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 8"
+      },
+      {
+        "ref": "14 CFR 91.113"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-16",
+    "acs": [
+      "PA.IV.A.R5",
+      "PA.IV.C.R5",
+      "PA.IV.E.R5"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "On an obstacle climb you see the trees may be closer than planned. What are the traps, and what do you do?",
+    "model_answer": "The trap is pulling the nose higher, which puts me below VX, reduces climb and leads toward a stall at full power with no height to recover, possibly with yaw that starts a spin. I hold the best angle speed, keep the ball centered and confirm full power and correct configuration. A gentle turn toward lower ground may help if safe; steep turns raise stall speed. The real fix is earlier: an abort point and a go or no-go based on numbers.",
+    "explanation": "Climb angle peaks at VX. Any other pitch, higher or lower, gives less height at the obstacle. The instinct to pull is strong precisely when it makes the problem worse.",
+    "common_mistakes": [
+      "Pulling harder",
+      "Banking steeply to dodge",
+      "Glancing down to reconfigure"
+    ],
+    "dpe_evaluating": "Whether you resist instinct and manage energy near terrain.",
+    "real_world": "Controlled flight into terrain and departure stalls often start this way.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "At what point before this should you have stopped?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-17",
+    "acs": [
+      "PA.IV.A.R6",
+      "PA.IV.C.R6",
+      "PA.IV.E.R6"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "During climbout the tower calls, a door rattles and your passenger asks a question. How do you handle it?",
+    "model_answer": "I fly first: attitude, airspeed, coordination and traffic. The passenger gets nothing until we are at a safe height; I will have briefed quiet for takeoff. The radio can wait a few seconds or gets \"stand by\". The rattle is noted and left until I have altitude, then handled by checklist. If the distraction is threatening control, I return to the basic picture: horizon, speed, ball.",
+    "explanation": "Attention is limited and the first few hundred feet leave no spare altitude. Deliberately ordering tasks prevents the least important from winning. A fixed order means you do not have to invent priorities while busy.",
+    "common_mistakes": [
+      "Reaching for the door at low height",
+      "Answering the radio while the airspeed decays",
+      "Not briefing the passenger beforehand"
+    ],
+    "dpe_evaluating": "Whether you prioritize under distraction.",
+    "real_world": "A sterile-cockpit briefing costs one sentence.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What goes into your passenger briefing about takeoff?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-18",
+    "acs": [
+      "PA.IV.B.K1",
+      "PA.IV.D.K1",
+      "PA.IV.F.K1",
+      "PA.IV.N.K1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "What does a stabilized approach mean in your airplane, and how do pitch and power manage energy on it?",
+    "model_answer": "By a chosen height, commonly 500 feet in visual conditions, I am on the aim point, on glide path, at the target speed with small corrections only, landing configuration set, trimmed and coordinated. Pitch and power work together: together they set speed and path, so if I am low and slow I add power and adjust pitch, not pitch alone. If it is not stable, I go around. That applies to normal, soft and short field approaches.",
+    "explanation": "A constant path and speed makes the flare predictable. Big late corrections mean energy is wrong and will show up as float, hard landing or a stall.",
+    "common_mistakes": [
+      "Pitching up to stretch the glide",
+      "Continuing while still correcting at 100 feet",
+      "Having no gate"
+    ],
+    "dpe_evaluating": "Whether you define stability and act on it.",
+    "real_world": "The go-around decision is easy when the criteria were set in advance.",
+    "requirement_level": "recommended",
+    "caveats": "The handbook gives 500 feet as typical and calls for immediate go-around if unstable below 300 feet AGL.",
+    "follow_ups": [
+      "You are fast at 200 feet but the runway is long. Continue?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-19",
+    "acs": [
+      "PA.IV.B.K2",
+      "PA.IV.D.K2",
+      "PA.IV.F.K2",
+      "PA.IV.M.K2"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Wind is down the runway at 12 gusting 22, and it is a warm day. How does that change your approach and landing?",
+    "model_answer": "I add about half the gust factor, here about 5 knots, to the normal approach speed unless the POH says otherwise, and I expect airspeed and sink changes. I may use less flap if the POH allows. The headwind shortens the ground roll but may die near the surface, so I keep power available. Warm air raises true airspeed and groundspeed for the same indicated speed, lengthening landing distance. A slip for height works the same, with gusts making airspeed control harder.",
+    "explanation": "The extra margin covers a lull that would otherwise drop airspeed toward the stall. More than needed only adds float. Judging the addition from the gust spread, not the whole wind, keeps energy appropriate.",
+    "common_mistakes": [
+      "Adding the full gust value or more",
+      "Counting the steady headwind as guaranteed",
+      "Ignoring density effects on distance"
+    ],
+    "dpe_evaluating": "Whether you adjust technique and distance planning to the actual atmosphere.",
+    "real_world": "Gradient close to the ground often takes away wind you expected.",
+    "requirement_level": "mixed",
+    "caveats": "Gust additive is handbook guidance; POH takes precedence.",
+    "follow_ups": [
+      "What would the numbers be at 18 gusting 30, and would you still go?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-20",
+    "acs": [
+      "PA.IV.B.K3",
+      "PA.IV.D.K3",
+      "PA.IV.F.K3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Compare the crab and wing-low methods for a crosswind landing, and tell me what you do after touchdown.",
+    "model_answer": "In the crab I point into the wind with wings level to track the centerline, then align with rudder just before touchdown, which needs precise timing. In the wing-low method I align the nose with rudder and bank into the wind just enough to stop drift, holding it through the flare and touching on the upwind wheel first. Many pilots crab on final and transition. After touchdown I keep increasing aileron into the wind as speed falls and steer with rudder.",
+    "explanation": "The gear is built for loads along the fuselage, so alignment at touchdown matters more than which method was used to get there.",
+    "common_mistakes": [
+      "Neutralizing controls at touchdown",
+      "Kicking out the crab too early and drifting",
+      "Landing with drift"
+    ],
+    "dpe_evaluating": "Whether you can keep alignment and track separately.",
+    "real_world": "The landing is not over until the airplane is slow.",
+    "requirement_level": "recommended",
+    "caveats": "On soft fields hold the nosewheel off while keeping the crosswind inputs.",
+    "follow_ups": [
+      "The upwind wing starts to lift during rollout. What now?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-21",
+    "acs": [
+      "PA.IV.B.R1",
+      "PA.IV.D.R1",
+      "PA.IV.F.R1",
+      "PA.IV.M.R1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "You arrive at a short turf strip, higher than planned, with obstacles on one end and a slight crosswind. How do you choose your runway, path and touchdown point?",
+    "model_answer": "I overfly or check published data, confirm length, slope, surface and obstacles, and compare POH landing distance with margin for turf, wet and slope. I choose the end that gives headwind and the friendlier approach, pick an aim point beyond obstacles with a touchdown zone that leaves room to stop, and set the point where I go around if not down. A forward slip can fix height if the POH allows. If the margin is not there, I go elsewhere.",
+    "explanation": "Each choice constrains the next. Deciding the touchdown zone and go-around point early prevents forcing a landing from a bad position. A firm plan also makes it obvious early when the approach is not going to work.",
+    "common_mistakes": [
+      "Accepting a long touchdown",
+      "Choosing the end by habit",
+      "No alternative airport in mind"
+    ],
+    "dpe_evaluating": "Whether you plan the whole arrival around performance and ability.",
+    "real_world": "Arriving high is a cue to go around and set up again, not to dive.",
+    "requirement_level": "mixed",
+    "caveats": "Corrections for surface and slope are aircraft-specific.",
+    "follow_ups": [
+      "Where exactly is your go-around point?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-22",
+    "acs": [
+      "PA.IV.B.R2a",
+      "PA.IV.D.R2a",
+      "PA.IV.F.R2a",
+      "PA.IV.M.R2a"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "On final you need full rudder to stay aligned and are still drifting. What is your decision?",
+    "model_answer": "The wind exceeds what the airplane, or I, can handle on this runway. I go around early, then find a runway more into the wind here or at my alternate, and tell ATC what I need. I will not accept a drifting or crabbed touchdown. Before departure I compare forecast crosswind components with the demonstrated value and my own limit, and keep an alternate with a suitable runway. A forward slip uses the same rudder, so it offers no extra margin.",
+    "explanation": "Running out of rudder is a physical limit on the sideslip. Trying harder does not create more control authority. Accepting that early preserves fuel, altitude and options for a better runway.",
+    "common_mistakes": [
+      "Continuing and hoping the wind drops",
+      "Landing in a crab",
+      "Not knowing the alternatives nearby"
+    ],
+    "dpe_evaluating": "Whether you recognize a control limit and divert.",
+    "real_world": "Fuel reserve is what makes this decision easy.",
+    "requirement_level": "recommended",
+    "caveats": "Demonstrated crosswind is often not a limitation but exceeding it is test-pilot territory.",
+    "follow_ups": [
+      "How do you work out the crosswind component from the tower wind?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-23",
+    "acs": [
+      "PA.IV.B.R2b",
+      "PA.IV.D.R2b",
+      "PA.IV.F.R2b",
+      "PA.IV.M.R2b"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "On short final the airspeed suddenly drops 15 knots and the airplane starts to sink. What happened and what do you do?",
+    "model_answer": "I have probably lost headwind through shear, so airspeed fell and lift with it. I go around: full power, lower the nose as needed to protect airspeed, then climb, without raising the nose just to stop the sink. I retract flaps in stages only as the POH directs. I report the shear. In a slip I would remove it at once to shed drag. If conditions persist, I wait or divert.",
+    "explanation": "Airplane inertia keeps the ground speed up while the air changes, so airspeed takes the hit. Power restores energy; pitch alone trades it away.",
+    "common_mistakes": [
+      "Pulling back to hold the path",
+      "Continuing with a small power addition",
+      "Not reporting it"
+    ],
+    "dpe_evaluating": "Whether you recognize shear and give priority to energy.",
+    "real_world": "Shear is likely near storms, fronts, hills and buildings.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would a shear that adds headwind look like, and why is it also a trap?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-22"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-24",
+    "acs": [
+      "PA.IV.B.R2c",
+      "PA.IV.D.R2c",
+      "PA.IV.F.R2c",
+      "PA.IV.M.R2c"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "You notice on base that the windsock now favors the other runway, giving you an 8 knot tailwind. Continue?",
+    "model_answer": "I go around or break off and re-enter for the into-wind runway, with position calls and attention to traffic. A tailwind raises groundspeed, flattens the glide over the ground, pushes the touchdown long and lengthens the roll, which is worse on short, soft or wet surfaces. In a slip it also means more height to lose per distance. Continuing is only defensible on a very long runway with computed margin and no conflicting traffic.",
+    "explanation": "Landing distance depends on touchdown groundspeed squared more than on what the airspeed indicator says. A small tailwind therefore costs far more distance than its number suggests, especially on short runways.",
+    "common_mistakes": [
+      "Forcing the airplane on",
+      "Reducing airspeed below target to compensate",
+      "Switching direction without announcing"
+    ],
+    "dpe_evaluating": "Whether you catch a changed wind and act early.",
+    "real_world": "Look at the windsock again on downwind, even if you checked it arriving.",
+    "requirement_level": "recommended",
+    "caveats": "Some airports designate calm-wind runways; check the Chart Supplement.",
+    "follow_ups": [
+      "How do you re-enter safely with others in the pattern?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "AIM 4-3-3"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-25",
+    "acs": [
+      "PA.IV.B.R2d",
+      "PA.IV.D.R2d",
+      "PA.IV.F.R2d",
+      "PA.IV.M.R2d"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "You are number two to land behind a larger airplane, and ATC says follow it. How do you protect yourself?",
+    "model_answer": "Accepting a visual follow makes wake avoidance my job. I stay at or above its approach path, note where it touches down and land beyond that point, and add spacing if I can. Behind a departing large aircraft I land well before its rotation point. A light quartering or crosswind can keep a vortex over my runway. A forward slip must not take me below its path. If I cannot stay clear, I tell ATC and go around.",
+    "explanation": "Vortices sink below the flight path and begin when the aircraft is producing lift, ending when the weight is on the wheels. Knowing where they form and drift tells you which paths and touchdown points stay clear.",
+    "common_mistakes": [
+      "Flying a normal low path behind it",
+      "Landing short of its touchdown point",
+      "Assuming the tower guarantees separation"
+    ],
+    "dpe_evaluating": "Whether you know the geometry of avoidance.",
+    "real_world": "Ask for the spacing or a different runway; controllers can accommodate.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "The larger airplane landed on a crossing runway. Where do you fly?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-4-6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-26",
+    "acs": [
+      "PA.IV.B.R2e",
+      "PA.IV.D.R2e",
+      "PA.IV.F.R2e",
+      "PA.IV.M.R2e"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "How do the condition and type of landing surface change your technique and distance planning?",
+    "model_answer": "Wet, grass, snow or slush change braking and drag. On a paved wet or contaminated runway I expect much longer stopping distance and weaker crosswind control, and use gentle braking. On soft or rough turf I touch down as slowly as practical with power, hold the nosewheel off, avoid brakes and keep moving. On a short firm runway I aim precisely, touch at minimum speed and brake firmly. I check field condition NOTAMs and apply POH corrections plus margin.",
+    "explanation": "The surface decides how weight should be transferred to the wheels and how much braking you can count on. Choosing technique and numbers together avoids solving one problem while creating another.",
+    "common_mistakes": [
+      "Braking hard on a soft field",
+      "Using dry-pavement distance for wet grass",
+      "Ignoring condition reports"
+    ],
+    "dpe_evaluating": "Whether you adapt technique and numbers to the surface.",
+    "real_world": "A forward slip does not fix a surface that cannot stop you.",
+    "requirement_level": "mixed",
+    "caveats": "Corrections are aircraft-specific.",
+    "follow_ups": [
+      "What would make you refuse a surface altogether?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-27",
+    "acs": [
+      "PA.IV.D.K1",
+      "PA.IV.D.K2",
+      "PA.IV.D.K3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Walk me through a soft-field approach and touchdown with a light crosswind.",
+    "model_answer": "I fly a stabilized approach at the short-field or recommended speed, with flaps as the POH advises, correcting for wind with a sideslip into it. In the flare I keep some power and fly just above the surface, letting speed bleed off, then touch as softly and slowly as possible, upwind wheel first. I keep the nosewheel off with back pressure and power, hold aileron into the wind, stay off the brakes and add power if needed to keep moving.",
+    "explanation": "Power and attitude let the wings carry weight while the wheels meet the ground, reducing nose-over forces and sinking. A gentle, slow touchdown also keeps the option of going around longer.",
+    "common_mistakes": [
+      "Flaring high and dropping in",
+      "Too much speed, causing a long float",
+      "Stopping in soft ground"
+    ],
+    "dpe_evaluating": "Whether you understand why the technique differs from a normal landing.",
+    "real_world": "Plan where the next firm spot is before you touch.",
+    "requirement_level": "recommended",
+    "caveats": "Headwind and density effects still apply to distance.",
+    "follow_ups": [
+      "Can you still go around after the mains touch?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-28",
+    "acs": [
+      "PA.IV.B.R3a",
+      "PA.IV.D.R3a",
+      "PA.IV.F.R3a",
+      "PA.IV.M.R3a"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "How do you plan for a rejected landing before you start the approach?",
+    "model_answer": "I decide the gate and the reasons: unstable at my chosen height, not down in the touchdown zone, traffic or animals on the runway, shear, or a bounce I cannot control. I brief the actions from the POH, the direction of climb, obstacles beyond the runway and what density altitude does to climb. From a slip, I first return to coordinated flight as I add power. On a soft or short strip I note the last point from which a go-around still clears the obstacles.",
+    "explanation": "Some strips have a point after which a go-around is no longer possible. Knowing it beforehand is part of the landing decision. A planned escape also lowers the pressure to force a poor landing.",
+    "common_mistakes": [
+      "Planning only the landing",
+      "Not knowing terrain beyond the runway",
+      "Staying crossed-controlled while adding power"
+    ],
+    "dpe_evaluating": "Whether the go-around is a planned option.",
+    "real_world": "Expecting every approach to be able to end in a climb removes hesitation.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "When is it too late to go around at your home field?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-29",
+    "acs": [
+      "PA.IV.B.R3b",
+      "PA.IV.D.R3b",
+      "PA.IV.F.R3b",
+      "PA.IV.M.R3b"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Tower clears you to land and hold short of a crossing runway. What do you consider before accepting?",
+    "model_answer": "I need to know the available landing distance from the Chart Supplement or ATC and compare it with my POH landing distance plus margin, with today's wind, weight, surface and my proficiency. Student pilots and those unfamiliar should not participate, and I may decline any LAHSO clearance. If I accept, I read it back including \"hold short of\", and stop or exit before that point. A rejected landing is still allowed: I keep separation and tell ATC promptly.",
+    "explanation": "An accepted clearance binds you like any other, so the time to say no is before accepting it. Comparing distances in advance turns a time-pressured radio call into a simple yes or no.",
+    "common_mistakes": [
+      "Accepting by reflex",
+      "Using runway length instead of available landing distance",
+      "Slipping or floating past the point"
+    ],
+    "dpe_evaluating": "Whether you know your authority and the performance check.",
+    "real_world": "Know your answer before the frequency gets busy.",
+    "requirement_level": "mixed",
+    "caveats": "AIM guidance also expects basic VFR weather for LAHSO.",
+    "follow_ups": [
+      "You float long after accepting. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-11"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-30",
+    "acs": [
+      "PA.IV.B.R4",
+      "PA.IV.D.R4",
+      "PA.IV.F.R4",
+      "PA.IV.M.R4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "What collision threats exist on final, and how do you look for them?",
+    "model_answer": "Straight-in traffic, aircraft flying a different pattern size or direction, a faster airplane above or a low-wing pilot below me, departing or taxiing aircraft, and wildlife. Before turning base to final I look along the extended final. I keep lights on, make position calls, use ADS-B as a supplement and keep eyes outside, moving in small sectors. In a slip the nose and wing may block part of the view, so I look before entering.",
+    "explanation": "A target on a collision course has little relative motion and is easy to miss unless the eyes pause in each sector.",
+    "common_mistakes": [
+      "Fixating on the aim point",
+      "Trusting that everyone is talking",
+      "Not clearing final before turning"
+    ],
+    "dpe_evaluating": "Whether you keep scanning during a high-workload phase.",
+    "real_world": "A go-around is available if the picture is uncertain.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Who has the right of way between two aircraft on final?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 8-1-6"
+      },
+      {
+        "ref": "14 CFR 91.113"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-31",
+    "acs": [
+      "PA.IV.B.R5",
+      "PA.IV.D.R5",
+      "PA.IV.F.R5",
+      "PA.IV.M.R5"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "You are low on a short final over rising ground, and the runway looks far. What is the risk, and what do you do?",
+    "model_answer": "The temptation is to raise the nose to stretch the approach. That slows me, increases sink behind the power curve and brings me toward a stall or a terrain strike, often with yaw from uncorrected power. I add power first, set the attitude for the target speed, climb back to the path or go around. In a slip I take it out. At night or with illusions I check the altimeter and visual glide path.",
+    "explanation": "At low speed, more pitch adds more drag than lift. Only power can supply the missing energy. Recognizing the stretch impulse is the first step to replacing it with power or a go-around.",
+    "common_mistakes": [
+      "Pitch alone",
+      "Waiting to see if it works out",
+      "Banking steeply close to the ground"
+    ],
+    "dpe_evaluating": "Whether you protect airspeed and terrain clearance together.",
+    "real_world": "Low approaches over rising terrain can look normal until late.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why might rising terrain make you feel high?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 4"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-32",
+    "acs": [
+      "PA.IV.B.R6",
+      "PA.IV.D.R6",
+      "PA.IV.F.R6",
+      "PA.IV.M.R6"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Late on base ATC changes your runway and your passenger is pointing out their house. What now?",
+    "model_answer": "I protect the airplane first: airspeed, coordination, altitude. I tell the passenger we will look later, and I tell ATC \"unable\" or ask to extend or go around if the change leaves no time to brief the new runway, its length and pattern, and reconfigure. I never accept a rushed low-altitude turn to satisfy a clearance. Once stable and briefed, I continue.",
+    "explanation": "A runway change resets the plan. A go-around buys the time to reset it properly. Priorities protect the airplane while the new information is being absorbed.",
+    "common_mistakes": [
+      "Accepting and improvising at low altitude",
+      "Letting conversation continue on final",
+      "Forgetting the before-landing check"
+    ],
+    "dpe_evaluating": "Whether you manage workload and use available authority.",
+    "real_world": "Controllers can almost always offer another option.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What items do you re-brief for a new runway?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-33",
+    "acs": [
+      "PA.IV.M.K1",
+      "PA.IV.M.K4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "When would you use a forward slip to a landing, and what is it doing with your energy?",
+    "model_answer": "I use it when I am high on an approach, for example over an obstacle, with inoperative flaps, or in an engine failure where I have excess height. Presenting the side of the fuselage adds drag and tilting the lift vector increases sink, so I lose height without gaining speed. Power is normally idle. It can be adjusted by bank, and removed at once if I get low. If flaps are inoperative it is especially useful.",
+    "explanation": "Drag converts excess height into heat and turbulence, not into airspeed that would later cause float. Because it can be removed quickly, the slip gives a reversible way to adjust a high approach.",
+    "common_mistakes": [
+      "Using power while slipping to lose height",
+      "Diving instead of slipping",
+      "Slipping when a go-around is the better choice"
+    ],
+    "dpe_evaluating": "Whether you understand why and when the maneuver helps.",
+    "real_world": "In a real engine-out, a slip is quickly reversible; extending full flaps is not as easily undone.",
+    "requirement_level": "recommended",
+    "caveats": "Flap-slip restrictions are aircraft-specific.",
+    "follow_ups": [
+      "Why keep a slip in reserve when gliding to a field?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-34",
+    "acs": [
+      "PA.IV.M.K3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "You are slipping to lose height in a left crosswind. Which way do you slip, and how do you finish?",
+    "model_answer": "I lower the left wing, into the wind, and use right rudder, which makes it easier to stay on the extended centerline. Bank sets the rate of descent and I adjust aileron and rudder together to hold the ground track, with pitch holding airspeed. Approaching the flare I take out the forward slip and transition to the sideslip needed for the crosswind: nose aligned with the runway, left wing slightly down.",
+    "explanation": "Slipping into the wind lets the bank oppose drift. Slipping downwind adds the wind to the sideward movement. The finish matters as much as the entry, since drift control must continue to touchdown.",
+    "common_mistakes": [
+      "Slipping in the same direction as the wind",
+      "Leaving the nose crooked to touchdown",
+      "Switching late near the ground"
+    ],
+    "dpe_evaluating": "Whether you combine slip and wind correction correctly.",
+    "real_world": "Practise the transition at a height that leaves time.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What if the wind is straight down the runway?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-35",
+    "acs": [
+      "PA.IV.M.R7"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "What limits and hazards do you check before slipping with flaps down or with low fuel?",
+    "model_answer": "I check the POH and placards. Some airplanes limit or caution against slips with flaps extended because of pitch oscillation or changes in tail airflow, and some limit slip duration or minimum fuel because fuel can flow away from a tank pickup in uncoordinated flight. Airspeed indication may also be wrong in a slip because of pitot and static position, so I fly attitude, sound and feel and keep a margin. In a genuine engine-out I still respect what keeps the engine fed.",
+    "explanation": "The same crossed-control attitude affects fuel, airflow over the tail and pressure sensing, so a legal maneuver in one type may be restricted in another.",
+    "common_mistakes": [
+      "Assuming all airplanes slip alike",
+      "Trusting airspeed exactly in a slip",
+      "Long slips with a nearly empty tank"
+    ],
+    "dpe_evaluating": "Whether you know the operating limits that apply to the maneuver.",
+    "real_world": "Look up your airplane's wording; examiners and instructors will ask where it is.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Restrictions and their wording are aircraft-specific.",
+    "follow_ups": [
+      "Where in your POH would this appear?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-36",
+    "acs": [
+      "PA.IV.M.R8",
+      "PA.IV.M.R9"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "At 100 feet your slip is still in, speed is wandering and you are not sure you will be aligned at touchdown. What do you do?",
+    "model_answer": "I go around: full power, coordinate, set the climb attitude and configure per the POH. A landing with the nose off the track loads the gear sideways and can cause a ground loop or gear damage, and an approach with unsteady speed is unstable. On the next circuit I start the descent correction earlier so the slip is finished and the approach settled before the flare.",
+    "explanation": "A slip fixes height, not instability. If it has not settled the approach by the gate, its job was not done. Judging the whole approach, not only altitude, keeps the decision honest.",
+    "common_mistakes": [
+      "Removing rudder abruptly at the last moment",
+      "Accepting a crooked touchdown",
+      "Treating a go-around as a failure"
+    ],
+    "dpe_evaluating": "Whether you apply stability criteria to a slip approach.",
+    "real_world": "A second circuit is cheap compared with side-loaded gear.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What does releasing rudder pressure abruptly do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-37",
+    "acs": [
+      "PA.IV.N.K2",
+      "PA.IV.N.K3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "How do wind and density altitude affect a go-around, and what wind correction do you apply in it?",
+    "model_answer": "High density altitude cuts power and climb, so the airplane may sink further before climbing and obstacles get closer; I decide earlier. A headwind improves climb angle over the ground, a tailwind flattens it and shear can erase it. In a crosswind I transition from the landing sideslip to a coordinated crab as I climb, tracking the runway centerline or its parallel side, with right rudder for power. The same correction applies from takeoff through departure.",
+    "explanation": "The go-around starts with low energy and high drag, so whatever the atmosphere takes away is felt at once. Planning for the actual day tells you how early the decision must be made.",
+    "common_mistakes": [
+      "Assuming a go-around always climbs well",
+      "Staying crossed-controlled",
+      "Drifting over a parallel runway"
+    ],
+    "dpe_evaluating": "Whether you account for conditions in the climb-away.",
+    "real_world": "At a hot high field, a short strip may not allow a go-around from the flare.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "When would density altitude change your gate?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-38",
+    "acs": [
+      "PA.IV.N.R1",
+      "PA.IV.N.R2"
+    ],
+    "category": "adm",
+    "difficulty": 3,
+    "question": "Why do pilots go around too late, and how do you defend against it?",
+    "model_answer": "The main traps are expecting to land, so warning signs are explained away, and pride, feeling a go-around is failure. Plan continuation and passenger or ATC pressure add to it. A late go-around starts low, slow, with full flaps and little room. My defense is a fixed gate with objective criteria, a touchdown-zone limit, saying \"go around\" aloud when a criterion is met, and practising it so it is routine.",
+    "explanation": "The decision deteriorates as height decreases, because options shrink while commitment grows. Criteria set on the ground are not subject to the pressure felt on short final.",
+    "common_mistakes": [
+      "Waiting to see one more second",
+      "Treating the gate as advisory",
+      "Never practising go-arounds"
+    ],
+    "dpe_evaluating": "Whether you can name the psychological causes and a concrete defense.",
+    "real_world": "Nobody needs a reason accepted by anyone else to go around.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Would you go around after a bounce?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-39",
+    "acs": [
+      "PA.IV.N.R3",
+      "PA.IV.N.R4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Describe the order of actions in a go-around and why it matters.",
+    "model_answer": "Power first: smooth, prompt full power, carburetor heat off. Then attitude: stop the sink and hold a safe climb pitch, with forward pressure against the landing trim and right rudder for the yaw. Then configuration: flaps retracted partly and in stages as the POH directs, gear after a positive climb if retractable. Trim as speed builds. Radio last. I do not rush the flaps.",
+    "explanation": "Power supplies energy, pitch protects airspeed, and only then can drag be removed without settling. Full power with landing trim can pitch the nose up sharply.",
+    "common_mistakes": [
+      "Retracting all flaps at once",
+      "Letting the trim pitch the airplane into a stall",
+      "Radio before control"
+    ],
+    "dpe_evaluating": "Whether you perform the maneuver in a safe sequence.",
+    "real_world": "An elevator trim stall is a real hazard here.",
+    "requirement_level": "mixed",
+    "caveats": "Exact flap and speed schedule is aircraft-specific.",
+    "follow_ups": [
+      "Why does the nose want to rise?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-40",
+    "acs": [
+      "PA.IV.N.R5",
+      "PA.IV.N.R8"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "You go around because a vehicle entered the runway. What new hazards do you manage during the climb?",
+    "model_answer": "Traffic: the departing or crossing aircraft, others in the pattern and whatever the vehicle was avoiding. I offset to keep sight of traffic below, on the side the tower or pattern calls for, and do not turn low across the pattern. I report the incursion to the tower or on CTAF. On the next approach I confirm the runway is clear and that my landing clearance is still valid or reissued.",
+    "explanation": "A go-around solves one conflict and can create another, especially if the other aircraft cannot see you. Keeping eyes outside and speaking briefly lets others help keep separation.",
+    "common_mistakes": [
+      "Climbing directly over traffic out of sight",
+      "Turning early without looking",
+      "Assuming the earlier clearance still applies"
+    ],
+    "dpe_evaluating": "Whether you maintain situational awareness after the maneuver starts.",
+    "real_world": "A short, clear call helps others separate from you.",
+    "requirement_level": "recommended",
+    "caveats": "Report afterwards if a collision hazard existed.",
+    "follow_ups": [
+      "Which side do you offset and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "AIM 4-3-3"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-41",
+    "acs": [
+      "PA.IV.N.R6",
+      "PA.IV.N.R7"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "During a go-around the tower gives a long instruction. Where can this go wrong, and how do you stop it?",
+    "model_answer": "At low height with full power, nose-up trim and flaps down, looking inside or writing things down lets pitch rise and speed decay toward a stall, possibly uncoordinated. I keep flying: attitude, airspeed, ball, terrain. I say \"stand by\" or \"say again when able\" and answer once climbing safely with flaps managed. If I drift toward a stall warning I lower the nose immediately.",
+    "explanation": "Divided attention in a high-power, low-speed configuration is a classic setup for loss of control. Postponing a reply costs nothing, while a distracted stall near the ground cannot be undone.",
+    "common_mistakes": [
+      "Reading back immediately regardless of workload",
+      "Fixating on traffic and losing speed",
+      "Turning steeply while configuring"
+    ],
+    "dpe_evaluating": "Whether you hold priorities under a late workload spike.",
+    "real_world": "ATC expects aircraft control first.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What exterior or instrument cue tells you the pitch is creeping up?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IV-42",
+    "acs": [
+      "PA.IV.N.R9"
+    ],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "You accepted a LAHSO clearance and then have to go around. What changes?",
+    "model_answer": "The rejected landing is still mine to make. The crossing traffic may be operating on the assumption I will stop short, so I keep safe separation from it, avoid overflying it low, and tell ATC immediately that I am going around so they can act. I follow any instruction consistent with safety. Then I reconsider whether to accept LAHSO again or ask for the full length or another runway.",
+    "explanation": "The protection built into LAHSO assumed a stop. Once you continue past the point, only awareness and communication replace it. Prompt notification gives the controller the chance to stop or move the conflicting aircraft.",
+    "common_mistakes": [
+      "Believing a go-around is prohibited after accepting",
+      "Saying nothing",
+      "Re-accepting without thinking about why it failed"
+    ],
+    "dpe_evaluating": "Whether you understand the conflict a rejected LAHSO landing creates.",
+    "real_world": "Think about the crossing runway before you accept, not during the climb.",
+    "requirement_level": "mixed",
+    "caveats": "AIM guidance.",
+    "follow_ups": [
+      "Would you climb straight ahead over the intersection if the other aircraft is rolling?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-11"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-V-01",
+    "acs": [
+      "PA.V.A.K1",
+      "PA.V.A.K2a"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "Talk me through how you fly a level steep turn and keep it coordinated.",
+    "model_answer": "I clear the area, pick an altitude that allows recovery, set entry speed at or below VA, note heading and a horizon reference, and roll smoothly to 45 degrees. As bank passes about 30 degrees I add back pressure and power, then trim if I use it. I keep the ball centered with rudder, hold bank with slight opposite aileron if it wants to steepen, and scan horizon, altimeter and bank. I lead the rollout by about half the bank angle and release the pressure and power.",
+    "explanation": "Every control is linked: lift demand raises drag, so power rises; coordination keeps both wings at similar angle of attack. Smooth, early inputs avoid chasing altitude once the load has already built.",
+    "common_mistakes": [
+      "Staring at the altimeter",
+      "Correcting altitude with pitch alone when bank is too steep",
+      "Not removing back pressure on rollout"
+    ],
+    "dpe_evaluating": "Whether you understand the technique and why each input is needed.",
+    "real_world": "The same scan and energy sense helps in any turn near terrain.",
+    "requirement_level": "mixed",
+    "caveats": "Entry speed and power come from the POH or your instructor's procedure.",
+    "follow_ups": [
+      "You are losing altitude at 45 degrees. What do you fix first?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-V-02",
+    "acs": [
+      "PA.V.A.R1",
+      "PA.V.A.R2",
+      "PA.V.A.R4"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "What can go wrong with attention during a steep turn, and how do you manage it?",
+    "model_answer": "The turn pulls eyes inside to the altimeter or attitude. I then miss traffic, lose orientation on the heading and let bank drift. Before entry I make clearing turns and pick a prominent reference for rollout. During it I look mainly outside, with brief instrument glances, and scan in the direction of the turn and above and below. If I become disoriented or get distracted, I roll level and start again.",
+    "explanation": "The horizon gives pitch and bank at once while also showing traffic. Instruments confirm; they should not take over. A planned exit is part of the maneuver, not an admission that it failed.",
+    "common_mistakes": [
+      "Skipping clearing turns",
+      "Fixating inside",
+      "Continuing after losing the reference"
+    ],
+    "dpe_evaluating": "Whether you divide attention and know when to abandon the maneuver.",
+    "real_world": "Traffic you did not see before rolling may be hidden by the raised wing.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which wing hides traffic in your airplane during this turn?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "AIM 8-1-6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-V-03",
+    "acs": [
+      "PA.V.A.R3",
+      "PA.V.A.R5"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 3,
+    "question": "Why is an uncoordinated steep turn at low altitude so dangerous?",
+    "model_answer": "Bank raises load factor and stall speed, about 40 percent higher at 60 degrees. If I add rudder to hurry the turn, the airplane skids; a stall then has yaw, which can produce a spin with no height to recover. A slip is more forgiving but still costs altitude. Low down, the temptation to tighten a turn for a runway or a landmark is strong. I keep turns coordinated and shallow near the ground and go around or widen out instead.",
+    "explanation": "A spin needs a stall plus yaw. Steep low turns supply the first and careless rudder supplies the second. Shallow coordinated turns near terrain keep both ingredients apart.",
+    "common_mistakes": [
+      "Tightening with rudder",
+      "Practising steep turns low",
+      "Assuming airspeed above the 1 G stall speed is safe"
+    ],
+    "dpe_evaluating": "Whether you link load factor, coordination and terrain.",
+    "real_world": "Sightseeing turns around a house are a common trap.",
+    "requirement_level": "recommended",
+    "caveats": "Practise at altitudes your instructor and the ACS call for.",
+    "follow_ups": [
+      "What is stall speed at 45 degrees if it is 50 knots level?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-V-04",
+    "acs": [
+      "PA.V.B.K1",
+      "PA.V.B.K4"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 1,
+    "question": "Why do we practise ground reference maneuvers, and how does a rectangular course relate to the traffic pattern?",
+    "model_answer": "They teach me to control a ground track while keeping altitude, speed and coordination and watching outside. The rectangular course copies the traffic pattern: each leg needs its own wind correction angle, the turns need different bank and sometimes more or less than 90 degrees of heading change, and the legs correspond to downwind, base, final, departure and crosswind. Flying it well means I can fly a consistent pattern in wind without overshooting or drifting.",
+    "explanation": "The airplane moves with the air mass, so holding a shape over the ground means continually correcting for that movement. The same skill is what keeps a real pattern consistent on a windy day.",
+    "common_mistakes": [
+      "Saying the maneuver is only for the checkride",
+      "Flying equal bank on every turn",
+      "Looking only at instruments"
+    ],
+    "dpe_evaluating": "Whether you connect the exercise to real flying.",
+    "real_world": "A tailwind on base is the classic cause of overshooting final.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which pattern leg has the highest groundspeed on your home runway today?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 8"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-V-05",
+    "acs": [
+      "PA.V.B.K2",
+      "PA.V.B.K3"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "Flying a constant-radius turn around a point in a steady wind, where is your bank steepest and why?",
+    "model_answer": "Where groundspeed is highest, on the downwind side, because more ground is covered each second and a higher turn rate is needed to hold the radius; that takes more bank. Where headwind makes groundspeed lowest, bank is shallowest. Between them I vary bank smoothly and also hold a wind correction angle, crabbing toward the inside or outside as required. I plan entry downwind so the first bank is the steepest I will need.",
+    "explanation": "Radius depends on groundspeed and bank. To hold radius as groundspeed changes, bank must change with it. Anticipating the change keeps the correction smooth and coordinated instead of abrupt.",
+    "common_mistakes": [
+      "Steepest on the upwind side",
+      "Fixed bank all the way round",
+      "Entering upwind and needing more bank than planned"
+    ],
+    "dpe_evaluating": "Whether you can predict the correction before it is needed.",
+    "real_world": "The same logic explains why base to final feels hurried with a tailwind on base.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What bank limit would you set, and why enter downwind?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-V-06",
+    "acs": [
+      "PA.V.B.R1",
+      "PA.V.B.R2",
+      "PA.V.B.R4"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "What hazards do you plan for before starting ground reference maneuvers?",
+    "model_answer": "I pick an area with no people, structures or towers where I can meet minimum altitudes, with a forced landing option. I clear for traffic, including aircraft doing the same training and helicopters, and watch for birds. I divide attention: mostly outside, with short checks of altitude, airspeed and engine instruments. If I lose orientation or get absorbed in the reference point, I level off, climb if needed and restart.",
+    "explanation": "The maneuvers are flown low, so a distraction or engine problem leaves less time than during other training. Choosing the area and the exit beforehand removes decisions from the busiest moment.",
+    "common_mistakes": [
+      "Fixating on the point",
+      "Choosing a site by a house",
+      "No emergency landing area in mind"
+    ],
+    "dpe_evaluating": "Whether you manage low-altitude risk deliberately.",
+    "real_world": "Site selection is most of the safety work.",
+    "requirement_level": "mixed",
+    "caveats": "Minimum safe altitude rules apply.",
+    "follow_ups": [
+      "Which regulation sets your minimum altitude here?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      },
+      {
+        "ref": "14 CFR 91.119"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-V-07",
+    "acs": [
+      "PA.V.B.R3",
+      "PA.V.B.R5"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 3,
+    "question": "On the downwind-to-base turn of a rectangular course you are drifting wide. What must you not do?",
+    "model_answer": "I must not push the nose around with extra rudder or pull hard with a steep bank at low height. That skids the airplane or raises load factor near stall speed, the combination that leads to a spin. I hold coordinated flight, accept the wider track, and adjust bank within limits, then correct gently on the next leg and plan the next turn earlier. In a real pattern the answer to a bad overshoot is a go-around.",
+    "explanation": "Corrections made with rudder alone create yaw without the matching bank, which is what turns a stall into a spin. Accepting an imperfect track is always better than distorting coordination at low height.",
+    "common_mistakes": [
+      "Skidding the turn",
+      "Yanking to tighten",
+      "Forgetting terrain while fixing the shape"
+    ],
+    "dpe_evaluating": "Whether you protect the airplane ahead of a perfect ground track.",
+    "real_world": "This is the training version of the base-to-final accident.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you set up the turn earlier next time?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-01",
+    "acs": [
+      "PA.VII.A.R2",
+      "PA.VII.B.R2",
+      "PA.VII.C.R2",
+      "PA.VII.D.R2"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "What cues warn you of an approaching stall, and when can they fail you?",
+    "model_answer": "The horn or light, airframe or control buffet, soft and less effective controls, a high nose attitude, falling airspeed and quieter airflow, or a high sink rate. Any of these can be weak or missing: a horn can be inoperative or iced over at the port, buffet depends on design and may be slight in a power-off stall, and in a skid or accelerated entry the stall can arrive with little notice. I treat the first cue as the time to act and never rely on one.",
+    "explanation": "Warnings are calibrated for particular conditions. Contamination and abrupt maneuvering can bring the stall before or without the expected signal. Using several cues together gives earlier and more reliable recognition than any one.",
+    "common_mistakes": [
+      "Waiting for buffet after the horn",
+      "Assuming the horn gives the same margin always",
+      "Relying on airspeed alone"
+    ],
+    "dpe_evaluating": "Whether you know the limits of each indication.",
+    "real_world": "Test the warning on preflight as your POH describes.",
+    "requirement_level": "mixed",
+    "caveats": "Warning type and margin are aircraft-specific.",
+    "follow_ups": [
+      "Which cue is usually first in your trainer?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-02",
+    "acs": [
+      "PA.VII.B.K4",
+      "PA.VII.B.R4",
+      "PA.VII.C.K4",
+      "PA.VII.C.R4"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "Walk me through stall recovery for your trainer, and tell me why the order matters.",
+    "model_answer": "I follow the POH. Generically: reduce angle of attack first, pushing until the stall warning stops; roll wings level while controlling yaw with rudder; add power as needed, smoothly, with right rudder; adjust flaps as the POH directs; then climb back to the desired path without pulling so hard that I stall again. In a power-on stall the power may already be set, so the pitch reduction does the work.",
+    "explanation": "Power reduces height loss but cannot unstall a wing held above the critical angle of attack. Aileron before unloading can deepen the stall on the low wing.",
+    "common_mistakes": [
+      "Adding power and holding pitch",
+      "Picking up the wing with aileron first",
+      "Pulling abruptly after the break"
+    ],
+    "dpe_evaluating": "Whether your actions are in the right order and for the right reason.",
+    "real_world": "At pattern altitude, a brisk and correct first move saves the most height.",
+    "requirement_level": "mixed",
+    "caveats": "Flap retraction schedule is aircraft-specific.",
+    "follow_ups": [
+      "How much pitch-down is enough?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-03",
+    "acs": [
+      "PA.VII.B.K2",
+      "PA.VII.C.K2"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "How does wing design affect the way your airplane stalls, and how do you recognize the difference between impending and full stall?",
+    "model_answer": "Most trainers are built so the stall starts at the wing root, using washout or similar, so buffet may come early and ailerons keep some effectiveness at first. Shape, CG and flaps also change behavior, including the tendency to drop a wing. Impending means warning signs before the critical angle is passed: horn, soft controls, light buffet. A full stall brings a pitch break or heavy buffet with high sink, elevator near its stop and possibly a wing drop.",
+    "explanation": "Root-first stalling is a design choice to keep warning and roll control; it does not make aileron use in a stall wise. Knowing your own airplane's behavior lets you recognize an abnormal break immediately.",
+    "common_mistakes": [
+      "Saying all airplanes stall alike",
+      "Thinking washout prevents spins",
+      "Ignoring sink rate as a cue in power-off stalls"
+    ],
+    "dpe_evaluating": "Whether you connect design to what you sense.",
+    "real_world": "Power-off stalls often give weaker cues than power-on stalls.",
+    "requirement_level": "mixed",
+    "caveats": "Behavior differs by type and loading.",
+    "follow_ups": [
+      "What tells you the wing drop is about yaw?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-04",
+    "acs": [
+      "PA.VII.B.K3",
+      "PA.VII.B.R1"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "Which situations lead to an inadvertent power-off stall, and how do you prevent them?",
+    "model_answer": "Stretching a glide after an engine failure, raising the nose on a low final, a slow overshooting base-to-final turn with bottom rudder, and slowing while distracted by traffic or checklists. Prevention is a stabilized approach at target speed, coordinated turns with bank limits, going around instead of stretching, trimming correctly and treating the warning as a command to lower the nose. After an engine failure I fly best glide and accept the landing area it can reach.",
+    "explanation": "Each case involves asking the wing for more lift when there is little power or height to fix it. Prevention is mostly energy planning done before the situation becomes tight.",
+    "common_mistakes": [
+      "Pulling to reach the field",
+      "Steepening a skidding turn",
+      "Ignoring the horn on short final"
+    ],
+    "dpe_evaluating": "Whether you can name real situations and prevention.",
+    "real_world": "Most stall accidents start as ordinary approaches that drifted.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "You are short of the field in a glide. What now?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-05",
+    "acs": [
+      "PA.VII.C.K3",
+      "PA.VII.C.R1"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "When are you most likely to stall with high power, and how do you avoid it?",
+    "model_answer": "On takeoff and climb-out, especially obstacle climbs, in climbing turns, during a go-around with landing trim, and when pitching to clear terrain. Left-turning tendencies add yaw, so a wing may drop. I avoid it by flying the target climb speed with a known pitch attitude, keeping the ball centered with right rudder, limiting bank in climbs, trimming and watching the airspeed when distracted. On a go-around I expect the nose to rise and push.",
+    "explanation": "Full power allows very high pitch attitudes, so the nose position alone can feel normal while speed decays. Trimming and checking airspeed against a known pitch picture exposes the decay early.",
+    "common_mistakes": [
+      "Watching only outside at a blind high attitude",
+      "Relaxing right rudder",
+      "Climbing steeply to impress"
+    ],
+    "dpe_evaluating": "Whether you recognize the departure-stall setups.",
+    "real_world": "A departure stall happens close to the ground with little time.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How does high density altitude change the pitch you can sustain?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-06",
+    "acs": [
+      "PA.VII.B.R5",
+      "PA.VII.C.R5"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 3,
+    "question": "Explain secondary, accelerated, elevator trim and cross-control stalls.",
+    "model_answer": "A secondary stall follows a recovery when I pull up too hard or before unstalling. An accelerated stall happens above 1 G, so at a higher airspeed, in a steep turn or abrupt pull. An elevator trim stall comes when full power is added with strong nose-up trim and I do not push. A cross-control stall occurs with aileron one way and rudder the other, especially skidding base to final, and can roll toward inverted. All are cured first by reducing angle of attack.",
+    "explanation": "They share one cause, exceeding the critical angle of attack, reached by different routes that each feel unlike the practised entry. Recognizing the setup is more useful than memorizing names.",
+    "common_mistakes": [
+      "Thinking these happen only at low speed",
+      "Pulling to stop the sink after recovery",
+      "Countering a roll with aileron first"
+    ],
+    "dpe_evaluating": "Whether you can recognize each setup.",
+    "real_world": "Three of the four are typical near the ground.",
+    "requirement_level": "recommended",
+    "caveats": "These are demonstration items for instructors; you are expected to understand and avoid them.",
+    "follow_ups": [
+      "Which is most likely on your next go-around?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-07",
+    "acs": [
+      "PA.VII.A.R1",
+      "PA.VII.B.R3",
+      "PA.VII.C.R3"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "The stall horn chirps as you turn base. What does that mean and what do you do?",
+    "model_answer": "Outside a training maneuver or the last moment of the flare, a stall warning means my margin is nearly gone. I immediately lower the nose, keep the turn coordinated, shallow the bank and add power, then reassess and go around if the approach is not stable. I do not silence it mentally because airspeed looks right: bank, gusts or a skid can raise the stall speed. Then I ask how I got slow.",
+    "explanation": "The warning senses angle of attack, so it reflects the actual loading, which the airspeed number does not. Acting on the first sound costs little compared with verifying it against the airspeed indicator.",
+    "common_mistakes": [
+      "Ignoring a short chirp",
+      "Adding power but keeping the pitch",
+      "Continuing the approach unchanged"
+    ],
+    "dpe_evaluating": "Whether you treat warnings in normal operations as action items.",
+    "real_world": "A chirp on a gusty day is data about your speed margin.",
+    "requirement_level": "recommended",
+    "caveats": "The horn normally sounds in the flare on many airplanes; context matters.",
+    "follow_ups": [
+      "How is this different from a chirp during slow flight practice?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-08",
+    "acs": [
+      "PA.VII.D.K2"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "What causes a spin, and what are its phases?",
+    "model_answer": "A stall with yaw, from rudder misuse, adverse yaw, engine and propeller effects or turbulence. Entry is where the stall and yaw come together. Incipient runs from the start of rotation until the motion stabilizes, often a couple of turns, with the flight path still changing. Developed is a steady rotation on a near-vertical path with low, steady airspeed. Recovery begins when control inputs stop rotation and unstall the wing. I aim to act in the entry or earlier.",
+    "explanation": "Recovery is easiest before aerodynamic and inertial forces settle into equilibrium. Some airplanes never recover from a developed spin. Recognizing the entry is therefore the most valuable part of spin knowledge.",
+    "common_mistakes": [
+      "Calling it a spiral",
+      "Thinking it needs full rudder to start",
+      "Waiting for a developed spin before acting"
+    ],
+    "dpe_evaluating": "Whether you can identify a spin and its stage.",
+    "real_world": "At pattern height even an incipient spin may not be recoverable.",
+    "requirement_level": "mixed",
+    "caveats": "Phase duration and spin approval vary; see the POH and placards.",
+    "follow_ups": [
+      "How can you tell which way you are spinning?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-09",
+    "acs": [
+      "PA.VII.D.K3",
+      "PA.VII.D.R3"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 3,
+    "question": "You find yourself in a spin. What do you do?",
+    "model_answer": "Follow the POH spin recovery for this airplane. If none is given, the handbook generic is: power idle, ailerons neutral, full rudder opposite the rotation and hold it, briskly move the elevator forward to break the stall, then neutralize the rudder when rotation stops and ease out of the dive without exceeding limits or stalling again. Flaps up as soon as practicable. I use the turn coordinator, not the ball, to confirm direction.",
+    "explanation": "Power and aileron can worsen a spin, rudder stops the yaw and forward elevator unstalls the wing. Both conditions must be removed.",
+    "common_mistakes": [
+      "Using aileron against the roll",
+      "Slow, partial rudder",
+      "Pulling hard out of the dive"
+    ],
+    "dpe_evaluating": "Whether you know the sequence and that the POH governs.",
+    "real_world": "Prevention matters most, since many airplanes are not approved for spins.",
+    "requirement_level": "mixed",
+    "caveats": "Intentional spins only in approved airplanes; follow the POH and required parachute rules.",
+    "follow_ups": [
+      "Why not wait for rotation to stop before moving the elevator?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-10",
+    "acs": [
+      "PA.VII.A.R4",
+      "PA.VII.B.R6",
+      "PA.VII.C.R6",
+      "PA.VII.D.R4"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 3,
+    "question": "How can turbulence, a microburst and high density altitude affect slow flight, stalls and spin risk?",
+    "model_answer": "Gusts change angle of attack suddenly and can stall me above the usual speed or drop a wing, adding yaw. A microburst turns a headwind into a downdraft and tailwind, taking airspeed and height faster than power can restore. At high density altitude the engine and propeller give less power, true airspeed is higher, turn radius is larger and recovery costs more height. So I add margin, practise higher and avoid convective weather entirely.",
+    "explanation": "Indicated stall speed is unchanged by density, but everything used to recover is weaker or bigger. Planning practice height and avoiding convective weather restore the lost margin.",
+    "common_mistakes": [
+      "Saying stall IAS rises greatly with altitude",
+      "Practising near storms",
+      "Using sea-level recovery heights"
+    ],
+    "dpe_evaluating": "Whether you include the environment in stall and spin risk.",
+    "real_world": "Terrain that is easy to clear on a cool day may not be in summer.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you change your practice altitude at a high field?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-11",
+    "acs": [
+      "PA.VII.A.R5",
+      "PA.VII.B.R7",
+      "PA.VII.C.R7",
+      "PA.VII.D.R5"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 1,
+    "question": "Before slow flight or stalls, how do you protect against a collision?",
+    "model_answer": "I choose an area away from airways, pattern traffic and known training congestion, at an altitude allowing recovery, generally no lower than 1,500 feet AGL for single-engine airplanes or higher if the POH says. I make clearing turns looking above, level and especially below, since I will lose height. I announce on the practice area frequency or use flight following, check ADS-B as a supplement and repeat clearing turns between maneuvers.",
+    "explanation": "The nose-high attitude blocks forward view and the maneuver changes altitude, so the space has to be checked before entry. Repeating the checks between maneuvers accounts for traffic that has arrived since.",
+    "common_mistakes": [
+      "One quick glance",
+      "Not looking below",
+      "Relying on ADS-B"
+    ],
+    "dpe_evaluating": "Whether your clearing is real and repeated.",
+    "real_world": "Flight schools concentrate in the same practice areas.",
+    "requirement_level": "recommended",
+    "caveats": "Follow local practice area procedures.",
+    "follow_ups": [
+      "What is your entry altitude and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "AIM 8-1-6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-12",
+    "acs": [
+      "PA.VII.A.R6",
+      "PA.VII.B.R8",
+      "PA.VII.C.R8",
+      "PA.VII.D.R6"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "You are in slow flight when the engine gauges catch your eye and ATC calls. What is the hazard and your response?",
+    "model_answer": "Near the stall, a few seconds of attention elsewhere lets pitch, bank or coordination drift into a stall, and the unusual sensations can disorient. I recover to a safe speed first: lower the nose, add power, wings level. Then I look at the gauge and answer the radio. If disoriented during a stall or incipient spin, I refer to the horizon and turn coordinator and follow the recovery in order.",
+    "explanation": "Slow flight leaves no spare margin, so the safest way to handle a second task is to leave the edge of the envelope first.",
+    "common_mistakes": [
+      "Troubleshooting while holding slow flight",
+      "Fixating on the gauge",
+      "Answering before controlling"
+    ],
+    "dpe_evaluating": "Whether you can set aside a task and prioritize.",
+    "real_world": "Ending a maneuver early is always allowed.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would make you end the training session?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VII-13",
+    "acs": [
+      "PA.VII.A.R3",
+      "PA.VII.D.R1"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "Why is coordination so important in slow flight, and which habits could turn slow flight into a spin?",
+    "model_answer": "At low speed with high power, yaw forces are large and the rudder less effective, so the ball drifts easily. If the wing reaches critical angle of attack while yawed, one wing stalls more than the other and a spin can begin. Risky habits are steering with rudder in a slow turn, holding up a low wing with aileron, letting right rudder relax and banking steeply to fix a heading. I keep the ball centered and recover at the first warning.",
+    "explanation": "Spin entry needs stall plus yaw. In slow flight the stall is already close, so yaw is the part to control. Keeping the ball centered removes it, which is why coordination is checked continuously.",
+    "common_mistakes": [
+      "Flat-turning with rudder",
+      "Picking up a wing with aileron near the stall",
+      "Ignoring the ball"
+    ],
+    "dpe_evaluating": "Whether you see the link between coordination and loss of control.",
+    "real_world": "Slow, distracted pattern flying is where this happens.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which rudder do you expect to need in a slow climbing turn and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-01",
+    "acs": [
+      "PA.VIII.A.K1a",
+      "PA.VIII.D.K1a"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "You are turning to headings by instruments. What errors can your magnetic compass and heading indicator show?",
+    "model_answer": "In the northern hemisphere the magnetic compass lags or even shows a turn the wrong way when turning from north, and leads when turning from south. On east or west headings, accelerating shows a turn north and decelerating a turn south. So I read it only in steady, level, unaccelerated flight. The gyro heading indicator has no such turning error but drifts from precession, so I realign it with the compass periodically, about every 15 minutes, and check it before relying on it.",
+    "explanation": "Magnetic dip tilts the compass card in turns and speed changes. A gyro holds direction but slowly wanders. Using each to cover the other's weakness gives a reliable heading.",
+    "common_mistakes": [
+      "Setting the heading indicator during a turn",
+      "Trusting the compass while accelerating",
+      "Never realigning"
+    ],
+    "dpe_evaluating": "Whether you know which indication to trust, and when.",
+    "real_world": "An unreset heading indicator can be many degrees off after an hour.",
+    "requirement_level": "mixed",
+    "caveats": "Glass-panel heading sources behave differently; see the avionics guide.",
+    "follow_ups": [
+      "Heading indicator has failed: how do you roll out on 360?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-02",
+    "acs": [
+      "PA.VIII.B.K1a",
+      "PA.VIII.C.K1a"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "In a constant-airspeed climb or descent by instruments, what instrument limitations matter?",
+    "model_answer": "The VSI lags, so chasing it causes oscillation; I use it for trend and let it settle. Airspeed responds with a delay after pitch changes, so I set an attitude, wait, then adjust. The altimeter must have the current setting. The attitude indicator can show small errors after acceleration and can fail without obvious warning if its power source does. A blocked static port would make altimeter and VSI wrong together.",
+    "explanation": "Performance instruments follow the attitude; they do not lead it. Small, patient changes avoid chasing lagging needles. Knowing which needle lags keeps you from correcting an error that no longer exists.",
+    "common_mistakes": [
+      "Chasing the VSI",
+      "Large pitch inputs",
+      "Ignoring a disagreement among instruments"
+    ],
+    "dpe_evaluating": "Whether you understand lag and cross-check accordingly.",
+    "real_world": "The smoother correction is nearly always the smaller one.",
+    "requirement_level": "mixed",
+    "caveats": "Instant VSIs and glass trend vectors behave differently.",
+    "follow_ups": [
+      "Which instrument gives the first sign of a pitch change?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-03",
+    "acs": [
+      "PA.VIII.A.K1c",
+      "PA.VIII.B.K1c",
+      "PA.VIII.C.K1c",
+      "PA.VIII.D.K1c"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "How do your main flight instruments work, and what powers them?",
+    "model_answer": "The airspeed indicator compares pitot and static pressure. The altimeter and VSI use static pressure. In a conventional panel the attitude and heading indicators are gyros, often vacuum-driven, the turn coordinator a usually electric gyro, and the compass is magnetic and self-contained. A glass panel uses an air data computer and an attitude and heading reference system on electrical power. I can say which fail together in my airplane and what backup remains.",
+    "explanation": "Knowing the source predicts the failure: one blocked port or one failed pump takes a specific set of instruments. It also tells you which instruments remain trustworthy for recovery.",
+    "common_mistakes": [
+      "Assuming all gyros share power",
+      "Thinking the compass needs electricity to work",
+      "Not knowing the standby instruments"
+    ],
+    "dpe_evaluating": "Whether you connect each instrument to its operating principle.",
+    "real_world": "Instrument failures are diagnosed faster when power sources are already known.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Installations vary; check the POH and supplements.",
+    "follow_ups": [
+      "Alternator fails: which of your instruments are affected, and when?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-04",
+    "acs": [
+      "PA.VIII.A.K1b",
+      "PA.VIII.B.K1b",
+      "PA.VIII.C.K1b",
+      "PA.VIII.D.K1b"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "What does the attitude indicator tell you in straight flight, a climb, a descent and a turn, and what confirms it?",
+    "model_answer": "It shows pitch and bank against an artificial horizon. Level flight: miniature airplane on the horizon for that speed and load, confirmed by steady altimeter and near-zero VSI. A climb or descent: nose above or below by a small, known amount, confirmed by altimeter, VSI and airspeed. A turn: bank pointer, confirmed by heading movement and the turn coordinator. It shows attitude, not flight path, so pitch for level flight changes with speed and weight.",
+    "explanation": "One instrument gives an immediate picture, but only agreement with others proves it is telling the truth. The habit of confirming it is what catches a gradual failure early.",
+    "common_mistakes": [
+      "Treating it as proof of altitude",
+      "Using large bank",
+      "Never checking it against other instruments"
+    ],
+    "dpe_evaluating": "Whether you read attitude and verify it.",
+    "real_world": "A slowly failing gyro can lead a pilot into a turn while looking level.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What bank would you use for a heading change by instruments as a VFR pilot?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 6"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-05",
+    "acs": [
+      "PA.VIII.A.K1d",
+      "PA.VIII.B.K1d",
+      "PA.VIII.C.K1d",
+      "PA.VIII.D.K1d"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "Describe your instrument cross-check for straight flight, climbs, descents and turns.",
+    "model_answer": "The attitude indicator is the center. From it I look to one instrument and come back: heading and altimeter in level flight, airspeed and heading in climbs and descents, turn coordinator, heading and altimeter in turns. I watch which instrument matters most for the goal without staring at it. I make a small correction on the attitude indicator, wait, and confirm. Engine gauges and the radio get brief scheduled looks, then back.",
+    "explanation": "A hub-and-spoke scan prevents fixation and keeps the control instrument in view while checking results. The pattern matters less than returning to the control instrument every time.",
+    "common_mistakes": [
+      "Reading instruments in a row without returning",
+      "Fixating on the altimeter",
+      "Correcting without checking the result"
+    ],
+    "dpe_evaluating": "Whether you have a deliberate scan that fits the task.",
+    "real_world": "Scan quality degrades quickly under stress, so a simple pattern is valuable.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What does your scan look like leveling off from a climb?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-06",
+    "acs": [
+      "PA.VIII.A.R1",
+      "PA.VIII.B.R1",
+      "PA.VIII.C.R1",
+      "PA.VIII.D.R1"
+    ],
+    "category": "adm",
+    "difficulty": 3,
+    "question": "Your instrument training is three hours. Why is it not permission to fly in cloud, and what hazards follow if you end up there?",
+    "model_answer": "It is emergency skill, not proficiency. Flying into cloud breaks VFR rules and, without the horizon, inner-ear sensations mislead me into spatial disorientation and loss of control, often a tightening spiral. Fatigue and stress speed the decline, and an engine problem could force an off-airport landing I cannot see to make. My plan is avoidance: set minimums, watch dew point spread and ceilings, and turn back early.",
+    "explanation": "Disorientation is a normal physiological response, not a lack of skill, and it degrades quickly in an untrained pilot. That is why the training aims at escape, not at completing a flight in cloud.",
+    "common_mistakes": [
+      "Believing GPS and attitude indicator make cloud safe",
+      "Scud running",
+      "Delaying the turn back"
+    ],
+    "dpe_evaluating": "Whether you respect the limits of the training.",
+    "real_world": "Night over unlit terrain can remove the horizon in legal VFR.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What conditions would end your flight before reaching cloud?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 3"
+      },
+      {
+        "ref": "14 CFR 91.155"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-07",
+    "acs": [
+      "PA.VIII.A.R2",
+      "PA.VIII.B.R2",
+      "PA.VIII.C.R2",
+      "PA.VIII.D.R2"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "You are flying by instruments in haze that has erased the horizon. When do you ask for help or declare an emergency?",
+    "model_answer": "At once. If I cannot keep control or positive visual reference, or weather is closing, fuel or terrain is a concern, I call ATC or 121.5, say I am a VFR pilot in instrument conditions and declare an emergency. I squawk 7700 if not already in contact. I ask for simple headings, small turns and time. Waiting to see if it gets better uses fuel, altitude and composure, and help is most useful while the airplane is still under control.",
+    "explanation": "Controllers can give vectors to better weather, but only if they know the problem and its urgency. Asking early also leaves time to try a second option if the first fails.",
+    "common_mistakes": [
+      "Hiding the situation",
+      "Accepting a rushed instruction",
+      "Changing frequencies unnecessarily"
+    ],
+    "dpe_evaluating": "Whether you know when to speak up and what to say.",
+    "real_world": "Plain words get the right help quickly.",
+    "requirement_level": "mixed",
+    "caveats": "91.3(b) authority applies in an emergency.",
+    "follow_ups": [
+      "What exactly would you transmit?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "AIM 6-3-2"
+      },
+      {
+        "ref": "14 CFR 91.3(b)"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-08",
+    "acs": [
+      "PA.VIII.A.R3",
+      "PA.VIII.B.R3",
+      "PA.VIII.C.R3",
+      "PA.VIII.D.R3"
+    ],
+    "category": "adm",
+    "difficulty": 1,
+    "question": "During hood work, who watches for traffic, and what else reduces collision risk?",
+    "model_answer": "A qualified safety pilot, appropriately rated and able to see where I cannot, is required when I use a view-limiting device for simulated instrument flight, or an instructor. I brief who has control, how to transfer it, and what the safety pilot calls out. We pick a practice area, do clearing turns before climbs and descents, use flight following and lights, and I remove the hood if asked. In actual haze I keep looking outside as much as control allows.",
+    "explanation": "A pilot under the hood cannot see and avoid, so the responsibility has to be assigned explicitly. Agreeing on wording and control transfer before flight prevents confusion when traffic appears.",
+    "common_mistakes": [
+      "Assuming ADS-B replaces eyes",
+      "Unqualified observer",
+      "No positive exchange of controls"
+    ],
+    "dpe_evaluating": "Whether you manage see-and-avoid when your own view is restricted.",
+    "real_world": "Settle who is PIC before the hood goes on.",
+    "requirement_level": "regulatory",
+    "caveats": "Safety pilot qualification and seating requirements are in 91.109.",
+    "follow_ups": [
+      "Does your safety pilot need a medical?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.109"
+      },
+      {
+        "ref": "14 CFR 91.113"
+      },
+      {
+        "ref": "AIM 8-1-6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-09",
+    "acs": [
+      "PA.VIII.A.R4",
+      "PA.VIII.B.R4",
+      "PA.VIII.C.R4",
+      "PA.VIII.D.R4"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "You are on instruments and need to copy a new frequency and heading. How do you avoid losing control?",
+    "model_answer": "I keep the airplane trimmed and level before doing anything, fly the attitude indicator, and take the task in small pieces: acknowledge, set one thing, scan, set the next. I ask ATC to repeat or to give one instruction at a time. I avoid head-down positions and sudden head movements, which can provoke disorientation, and I use a passenger or automation only if I know how it behaves. Writing can wait.",
+    "explanation": "Every look away is time the airplane is unsupervised. Trim and short glances limit how far it can drift. Breaking a task into short steps keeps the scan alive between them.",
+    "common_mistakes": [
+      "Bending to retrieve charts",
+      "Programming at length",
+      "Reading back while ignoring the scan"
+    ],
+    "dpe_evaluating": "Whether you prioritize tasks and protect the scan.",
+    "real_world": "The airplane drifts most while the pilot is reading.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why are abrupt head movements a problem?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-10",
+    "acs": [
+      "PA.VIII.A.R5",
+      "PA.VIII.B.R5",
+      "PA.VIII.C.R5",
+      "PA.VIII.D.R5"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "What are fixation and omission in instrument flight, and how do you catch yourself?",
+    "model_answer": "Fixation is staring at one instrument, such as the altimeter, while bank and heading drift. Omission is leaving an instrument out of the scan, so a change goes unnoticed, for example never checking airspeed in a climb. I catch it by noticing I am correcting the same thing repeatedly or being surprised by another reading. I return to the attitude indicator, restart the scan and relax my grip.",
+    "explanation": "Under stress attention narrows. A rhythm that returns to the center instrument counters that narrowing. Noticing your own tendency is the first defense against it.",
+    "common_mistakes": [
+      "Correcting altitude while banking unnoticed",
+      "Gripping the yoke",
+      "Assuming untouched instruments are unchanged"
+    ],
+    "dpe_evaluating": "Whether you recognize your own scan errors.",
+    "real_world": "Surprise at a reading is the warning sign.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which do you tend toward, and how has your instructor shown you?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-11",
+    "acs": [
+      "PA.VIII.A.R6",
+      "PA.VIII.B.R6",
+      "PA.VIII.C.R6",
+      "PA.VIII.D.R6"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 3,
+    "question": "The attitude indicator shows level, the turn coordinator shows a left turn and heading is decreasing. What do you believe?",
+    "model_answer": "Two independent sources agree on a left turn, so I suspect the attitude indicator, likely a vacuum or AHRS problem. I confirm with the compass trend and vacuum gauge or failure flags, then level using the turn coordinator, keep the ball centered and control pitch with altimeter, VSI and airspeed. I cover the failed instrument, tell ATC if in trouble and get to visual conditions. I do not average the readings.",
+    "explanation": "Cross-checking instruments with different power sources is how a silent failure is found. Averaging or guessing would follow the failed instrument partway into an upset.",
+    "common_mistakes": [
+      "Trusting the largest instrument by habit",
+      "Following body sensation",
+      "Leaving the failed display uncovered"
+    ],
+    "dpe_evaluating": "Whether you interpret conflicting indications correctly.",
+    "real_world": "Gyro failures can be gradual and show no flag.",
+    "requirement_level": "mixed",
+    "caveats": "Failure modes of glass displays differ; know your equipment.",
+    "follow_ups": [
+      "Now the airspeed is also increasing. What is happening?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 8"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-12",
+    "acs": [
+      "PA.VIII.A.R7",
+      "PA.VIII.B.R7",
+      "PA.VIII.C.R7",
+      "PA.VIII.D.R7"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "How should your control inputs differ when flying only by instruments?",
+    "model_answer": "Small, smooth and deliberate. A light fingertip hold on a trimmed airplane, bank no more than a gentle turn, pitch changes of about a bar width, and power changes in modest steps. One change at a time where possible: finish the turn before climbing. I lead level-offs and rollouts and let lagging instruments catch up. If the picture gets confusing I return to wings level and let the trimmed airplane stabilize.",
+    "explanation": "The airplane is stable if left alone. Overcontrolling is what usually creates the upset in an untrained pilot. Gentle inputs also reduce the false sensations that abrupt movements produce.",
+    "common_mistakes": [
+      "Tight grip",
+      "Steep turns",
+      "Combining climb and turn under stress"
+    ],
+    "dpe_evaluating": "Whether your handling suits the reduced references.",
+    "real_world": "Telling ATC to slow down is acceptable.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you make a 180 degree turn in cloud as a VFR pilot?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-13",
+    "acs": [
+      "PA.VIII.A.R8",
+      "PA.VIII.B.R8",
+      "PA.VIII.C.R8",
+      "PA.VIII.D.R8"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "Why does trim matter so much for instrument flight, and how do you use it in climbs, descents and turns?",
+    "model_answer": "A trimmed airplane holds its attitude and speed with little input, freeing attention for the scan and reducing unnoticed pressure on the controls. I set attitude and power, let speed stabilize, then trim off the pressure; I never fly the airplane with the trim wheel. In a climb or descent I trim for the target speed, and retrim at level-off. In shallow turns I normally hold the small extra pressure rather than retrim.",
+    "explanation": "Untrimmed forces get relaxed or increased without the pilot noticing while looking elsewhere, causing altitude and attitude drift. Trim turns a continuous physical task into an occasional correction, freeing attention.",
+    "common_mistakes": [
+      "Trimming to change attitude",
+      "Never retrimming after power changes",
+      "Holding heavy pressure"
+    ],
+    "dpe_evaluating": "Whether you use trim to reduce workload.",
+    "real_world": "A well-trimmed airplane can almost fly itself while you talk to ATC.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What tells you the airplane is out of trim?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-14",
+    "acs": [
+      "PA.VIII.E.K2",
+      "PA.VIII.E.R9",
+      "PA.VIII.E.R10"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 3,
+    "question": "How do you assess and recover from a nose-high and a nose-low unusual attitude by instruments?",
+    "model_answer": "First I read airspeed, altimeter and VSI trend with the attitude indicator and turn coordinator. Nose-high, speed falling: add power, apply forward pressure to lower the nose, then roll level, all nearly together. Nose-low, speed rising: reduce power, level the wings, then gently raise the nose, unloading first if in a tight spiral. I use smooth coordinated inputs, stop the pitch at level as the needles reverse, then restore power and climb if needed. The POH procedure takes priority.",
+    "explanation": "The order protects against the nearer limit: stall when slow, overstress when fast. Reading the airspeed trend is what tells you which limit is closer.",
+    "common_mistakes": [
+      "Pulling before leveling in a dive",
+      "Reacting to body feel",
+      "Snatching at the controls"
+    ],
+    "dpe_evaluating": "Whether you diagnose first and apply the correct sequence.",
+    "real_world": "Checking the airspeed trend takes a second and decides everything after.",
+    "requirement_level": "mixed",
+    "caveats": "An attitude indicator may tumble or be wrong; cross-check.",
+    "follow_ups": [
+      "What if the attitude indicator has failed?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-15",
+    "acs": [
+      "PA.VIII.E.K3",
+      "PA.VIII.E.K4"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "You have flown into cloud accidentally. How do you get back to visual conditions, and where does the autopilot fit?",
+    "model_answer": "Control first: eyes on instruments, wings level, stable speed. Then decide where the good weather is, usually where I came from, confirm terrain clearance, and make a shallow level turn, about 10 degrees of bank or standard-rate at most as trained. Tell ATC early and accept help. If the airplane has an autopilot or wing leveler I know well, engaging it in heading and altitude hold can reduce workload, but I monitor it and can disconnect it.",
+    "explanation": "A shallow, planned turn keeps vertical lift and avoids the overbank that turns into a spiral. Early help adds resources while control, fuel and altitude are still in hand.",
+    "common_mistakes": [
+      "Steep turn back",
+      "Descending to find ground",
+      "Engaging an unfamiliar autopilot mode"
+    ],
+    "dpe_evaluating": "Whether your escape plan considers control, terrain, weather and automation.",
+    "real_world": "Terrain may make climbing or a different heading safer than turning back.",
+    "requirement_level": "mixed",
+    "caveats": "Automation capability and limits vary by installation.",
+    "follow_ups": [
+      "Behind you has closed too. What now?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-16",
+    "acs": [
+      "PA.VIII.E.R1",
+      "PA.VIII.E.R3",
+      "PA.VIII.E.R4"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "What leads to loss of control in flight, and what do you do to keep it from starting?",
+    "model_answer": "Disorientation, task saturation, stress, a broken scan, distraction by avionics or passengers, turbulence, wake, and instrument or system failure. Each lets the attitude change unnoticed. I keep a hand-flying priority, a simple scan, trim, slow the task list, avoid head-down work near terrain or traffic and say no to instructions that overload me. Traffic is part of it: a sudden avoidance maneuver can itself upset the airplane, so I keep scanning.",
+    "explanation": "Upsets usually begin small and unnoticed; early detection needs far less control than late recovery. Protecting attention is therefore the most effective prevention a pilot has.",
+    "common_mistakes": [
+      "Assuming automation prevents upsets",
+      "Continuing to troubleshoot while banking",
+      "Not asking for time"
+    ],
+    "dpe_evaluating": "Whether you identify causes and prevention, including collision risk.",
+    "real_world": "An early call of unable is a control input too.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which of these are you most exposed to and how do you counter it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-17",
+    "acs": [
+      "PA.VIII.E.R5",
+      "PA.VIII.E.R7",
+      "PA.VIII.E.R8"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 3,
+    "question": "During a nose-low recovery, what limits and control errors can turn an upset into structural damage?",
+    "model_answer": "Speed may be near or beyond VNE and load factor builds quickly. Pulling while banked, rolling and pulling together, or abrupt full inputs, especially above maneuvering speed, can exceed design limits. Flaps extended have lower load limits. I reduce power, unload, roll level, then pitch up gently, reading the airspeed and attitude carefully, since a tumbled or misread display can prompt a control input in the wrong direction and deepen the upset.",
+    "explanation": "Maneuvering speed does not protect against combined or repeated inputs, and a rolling pullout loads one wing more than the other. Calm, ordered inputs matter more than recovering with the least altitude.",
+    "common_mistakes": [
+      "Yanking back at high speed",
+      "Using full aileron while pulling",
+      "Misreading bank direction"
+    ],
+    "dpe_evaluating": "Whether you respect the envelope while recovering.",
+    "real_world": "Losing extra altitude is acceptable; breaking the airplane is not.",
+    "requirement_level": "mixed",
+    "caveats": "Limit values are in the POH.",
+    "follow_ups": [
+      "What is your airplane's flaps-up load limit?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-18",
+    "acs": [
+      "PA.VIII.F.K1",
+      "PA.VIII.F.K3"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 1,
+    "question": "You are under the hood and need help. Which ATC facilities could you use, and how do you find and set the frequency?",
+    "model_answer": "Approach or departure control for radar service near busy areas, center en route, a tower near an airport, and Flight Service for weather and flight plans; 121.5 if nothing else. Frequencies are on the chart, Chart Supplement, avionics database or from the last controller. I set it in standby, verify, swap, listen, then call with who I am and what I need, and follow instructions I can safely comply with, reading back headings and altitudes.",
+    "explanation": "Knowing the facility's role gets the right help faster and reduces time spent searching while the airplane needs attention. A clear first call saves a second exchange when your hands are busy.",
+    "common_mistakes": [
+      "Hunting through menus while flying",
+      "Not listening before transmitting",
+      "Reading back nothing"
+    ],
+    "dpe_evaluating": "Whether you can operate the radios and use the right service.",
+    "real_world": "Pre-load likely frequencies before the flight.",
+    "requirement_level": "recommended",
+    "caveats": "Radar service depends on coverage and workload.",
+    "follow_ups": [
+      "What would you say in the first transmission?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-2-14"
+      },
+      {
+        "ref": "AIM 4-1-9"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-19",
+    "acs": [
+      "PA.VIII.F.K2"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "By reference to instruments, how would you intercept and follow a course using your navigation equipment?",
+    "model_answer": "I identify and select the source, confirm the CDI is driven by it, set the desired course and note TO or FROM or the active waypoint. I turn to an intercept heading, often 30 to 45 degrees, using shallow banks, and as the needle moves toward center I turn to the course, then make small heading corrections for wind and hold the heading that keeps it centered. I keep the attitude scan primary and the navigation display secondary.",
+    "explanation": "The needle shows position, not heading. Chasing it with bank creates oscillation; correcting heading in small steps converges. Holding a heading and watching the trend is what reveals the needed wind correction.",
+    "common_mistakes": [
+      "Wrong source selected",
+      "Large heading changes near center",
+      "Fixating on the needle"
+    ],
+    "dpe_evaluating": "Whether you can operate the equipment without losing control.",
+    "real_world": "A GPS set to the wrong waypoint looks perfectly centered.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Displays and mode logic vary by installation.",
+    "follow_ups": [
+      "How can you tell whether the CDI is showing GPS or VOR?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA-H-8083-15B ch. 9"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-VIII-20",
+    "acs": [
+      "PA.VIII.F.R1",
+      "PA.VIII.F.R2"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Your GPS and one radio fail in deteriorating visibility. What resources remain, and when do you declare?",
+    "model_answer": "The remaining radio, VOR, chart and clock, a tablet as a cross-check, ATC radar vectors, a passenger to hold charts or look outside, and the autopilot if independent and working. I tell ATC early what failed and what I need. I declare an emergency when safety is in doubt: I cannot stay visual, I am unsure of position, fuel is becoming limited or workload exceeds what I can manage.",
+    "explanation": "Resource management means using outside help before capacity runs out, not after every gadget has been tried. Declaring is a way of getting more resources, not an admission of failure.",
+    "common_mistakes": [
+      "Troubleshooting alone for too long",
+      "Relying on a device with the same failed source",
+      "Waiting for certainty before asking"
+    ],
+    "dpe_evaluating": "Whether you use available resources and escalate in time.",
+    "real_world": "One sentence to ATC can replace ten minutes of guessing.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which of your backups are truly independent?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      },
+      {
+        "ref": "AIM 6-3-1"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-01",
+    "acs": [
+      "PA.IX.A.K1",
+      "PA.IX.A.K2"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "What would make you start an emergency descent, and what are your first actions?",
+    "model_answer": "An engine or cabin fire, heavy smoke or fumes, a passenger or pilot medical emergency, or loss of pressurization or oxygen at altitude. I recognize it, do the POH immediate actions for that emergency, then the descent: typically power idle, propeller full forward if fitted, mixture as directed, configuration and speed per the POH, rolling into about 30 to 45 degrees of bank to keep positive load and see below. Then I squawk 7700 or tell ATC.",
+    "explanation": "The reason for descending dictates the technique; a structural, fire or medical case may each change the speed or configuration. Naming the cause first also tells you whether descent is even the right answer.",
+    "common_mistakes": [
+      "Diving straight ahead",
+      "Using one configuration for every case",
+      "Forgetting the cause of the emergency"
+    ],
+    "dpe_evaluating": "Whether you link the situation to the right immediate actions.",
+    "real_world": "Smoke in the cabin makes a practiced memory flow essential.",
+    "requirement_level": "mixed",
+    "caveats": "Procedure is aircraft-specific.",
+    "follow_ups": [
+      "Which items in your POH are memory items?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-02",
+    "acs": [
+      "PA.IX.A.K3",
+      "PA.IX.A.K4"
+    ],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "What airspeeds and limits bound your emergency descent?",
+    "model_answer": "I must not exceed VNE, the flap extended speed with flaps, or the gear extended speed if retractable, and in turbulence I respect maneuvering speed. Within those limits I use the POH speed for the fastest safe descent. High speed may help blow out an engine fire but adds structural stress, so structural damage or turbulence argues for slower. I also consider engine cooling and the recovery altitude needed to level off without overload.",
+    "explanation": "Drag and speed set descent rate, but the airframe limits and any damage set the ceiling on how fast is safe. Knowing these before the event avoids reading placards during it.",
+    "common_mistakes": [
+      "Exceeding flap speed",
+      "Forgetting turbulence",
+      "Pulling out sharply at the bottom"
+    ],
+    "dpe_evaluating": "Whether you know the numbers and their reasons for your airplane.",
+    "real_world": "Know where the airspeed indicator arcs stop you.",
+    "requirement_level": "mixed",
+    "caveats": "Values come from the POH and markings.",
+    "follow_ups": [
+      "What changes if you suspect the wing is damaged?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-03",
+    "acs": [
+      "PA.IX.A.R1",
+      "PA.IX.A.R3"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "You start an emergency descent over hills. What do you weigh as you go down?",
+    "model_answer": "Height above terrain rather than sea level, obstacles, wind, and where I will end up: a suitable field or runway within reach, with enough length, and a plan to level off and set up for it. A steep descent over the wrong spot can leave me nowhere to land. I configure per the POH, avoid extending anything beyond its speed, and clean up or change configuration in time for the landing or the go-ahead level-off.",
+    "explanation": "The descent is a means to a landing or safe altitude, so the landing site is chosen first and the descent built around it.",
+    "common_mistakes": [
+      "Descending without a destination",
+      "Forgetting terrain elevation",
+      "Leaving an inappropriate configuration for landing"
+    ],
+    "dpe_evaluating": "Whether you plan the outcome, not only the rate of descent.",
+    "real_world": "Spiralling over a chosen field keeps it in reach.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Where would you level off and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-04",
+    "acs": [
+      "PA.IX.A.R2",
+      "PA.IX.A.R4"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "What keeps an emergency descent from causing a second emergency?",
+    "model_answer": "Traffic: I roll into a bank to look below, make a radio call, squawk 7700 if not talking to ATC and turn lights on. Workload: aviate first, then checklist, then communicate. I watch altitude, airspeed and attitude, not only the fire or the passenger, and I announce my level-off altitude to myself. If disoriented, especially in smoke, I go to wings level and reference instruments.",
+    "explanation": "Fixation in a startling event can lead into terrain or overspeed just when the original problem is manageable. A spoken level-off target and a bank that reveals the ground counter both.",
+    "common_mistakes": [
+      "Looking only at the smoke",
+      "Forgetting to clear below",
+      "Skipping the level-off target"
+    ],
+    "dpe_evaluating": "Whether you keep situational awareness under stress.",
+    "real_world": "Say the plan aloud; it helps passengers too.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What would you tell your passenger?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "AIM 6-3-2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-05",
+    "acs": [
+      "PA.IX.B.K2c"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Gliding toward a field, how does wind change what you can reach?",
+    "model_answer": "Best glide gives the best distance through the air, but the wind moves that air. A headwind shortens the ground distance, a tailwind lengthens it. In a strong headwind a little above best glide speed can improve ground distance, and in a tailwind a little below, within POH and practiced limits, never near stall. So I favor a downwind field to reach it but plan the final approach into wind if height allows.",
+    "explanation": "Time aloft is what the wind acts on. More time helps with a tailwind and hurts with a headwind. The airplane's glide through the air is unchanged; only the ground it covers moves.",
+    "common_mistakes": [
+      "Drawing a circular glide range in wind",
+      "Stretching into a headwind",
+      "Planning a downwind touchdown without need"
+    ],
+    "dpe_evaluating": "Whether you adjust the reachable area for wind.",
+    "real_world": "The reachable footprint is shifted downwind.",
+    "requirement_level": "mixed",
+    "caveats": "Published glide figures usually assume no wind and a windmilling propeller in a set configuration.",
+    "follow_ups": [
+      "Two equal fields, one upwind and one downwind: which and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-06",
+    "acs": [
+      "PA.IX.B.K3"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "How do density altitude, wind near the ground and surface conditions change an emergency approach?",
+    "model_answer": "High density altitude raises true airspeed and groundspeed for the same indicated speed, so turns are wider and the ground roll longer; glide distance in calm air changes little. Surface wind tells me the landing direction and may be shown by smoke, dust or water ripples; gusts and shear near trees argue for a slightly faster approach. Wet, snow or ploughed ground alters stopping and tipping risk, and poor visibility shrinks my choices.",
+    "explanation": "The approach must be judged by ground track and groundspeed, both of which the atmosphere alters. Reading the wind early gives time to set up the better direction.",
+    "common_mistakes": [
+      "Ignoring wind indicators",
+      "Landing across furrows",
+      "Using the normal pattern sight picture at high altitude"
+    ],
+    "dpe_evaluating": "Whether you factor conditions into field choice and approach.",
+    "real_world": "Check for wind clues on the way down, not on final.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How do you find the wind with no windsock?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-07",
+    "acs": [
+      "PA.IX.B.K4",
+      "PA.IX.B.R4"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "How do you manage height, speed and configuration to arrive at your forced landing field?",
+    "model_answer": "I aim to arrive high enough to be sure, over a known key position, flying a pattern with best glide until committed. Then I lose excess with S-turns, wider or closer legs, flaps and slips as the POH allows. Flaps and gear come only when the field is made, since they cannot easily be undone. Final is stable at the approach speed, touching as slowly as possible under control, with fuel, mixture and electrics secured per checklist.",
+    "explanation": "Height is reversible in one direction only, so keep a surplus and spend it late and deliberately. Drag devices added late can be planned; missing height cannot be bought back.",
+    "common_mistakes": [
+      "Extending full flaps too early",
+      "Aiming at the near end and landing short",
+      "S-turning low behind the field"
+    ],
+    "dpe_evaluating": "Whether you manage energy to the touchdown.",
+    "real_world": "Aim a third into the field if length allows, then adjust.",
+    "requirement_level": "mixed",
+    "caveats": "Flap, gear and door settings are aircraft-specific.",
+    "follow_ups": [
+      "When is the field \"made\"?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-08",
+    "acs": [
+      "PA.IX.B.K5",
+      "PA.IX.D.K1"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "Tell me about your ELT: what does the regulation require, how does it work, and how may you test it?",
+    "model_answer": "Most airplanes need an operable automatic or personal type ELT; there are exceptions, such as training within 50 NM of the departure airport. It is inspected every 12 calendar months, and the battery replaced after one hour of cumulative use or half its useful life. It activates on impact or manually; 406 MHz units are registered and tracked by satellite. I test per the manufacturer; an analog 121.5 test is only in the first five minutes after the hour, three sweeps maximum.",
+    "explanation": "Satellites no longer monitor 121.5 MHz, so older units depend on someone listening. Testing outside the rules triggers false searches.",
+    "common_mistakes": [
+      "Testing at any time",
+      "Testing airborne",
+      "Assuming activation is automatic and certain"
+    ],
+    "dpe_evaluating": "Whether you know the requirement, operation and limits.",
+    "real_world": "Monitoring 121.5 before shutdown catches an accidental activation.",
+    "requirement_level": "mixed",
+    "caveats": "406 MHz testing follows the unit's instructions only.",
+    "follow_ups": [
+      "Where is the ELT switch and what is the battery date on your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.207"
+      },
+      {
+        "ref": "AIM 6-2-4"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-09",
+    "acs": [
+      "PA.IX.B.R2",
+      "PA.IX.B.R5"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "At 600 feet on a forced approach you see wires across your chosen field and a better one behind you. What now?",
+    "model_answer": "At that height I do not turn back toward a field I have not planned. I adjust within the current one: aim to clear or go under only if clearly safer, shift the aim point, or take an adjacent open area that needs only a small heading change. I keep the speed, keep bank shallow and coordinated, and touch down under control. Had I seen it higher, changing would be reasonable.",
+    "explanation": "Late changes trade a manageable obstacle for a low-altitude stall or an unaligned arrival. A controlled touchdown, even on a poorer surface, is usually the better outcome.",
+    "common_mistakes": [
+      "Steep low turn to the better field",
+      "Slowing to stretch",
+      "Freezing on the original aim point"
+    ],
+    "dpe_evaluating": "Whether you know when to commit and how to adapt safely.",
+    "real_world": "Scan the chosen field for wires and poles from higher up.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "At what height do you stop changing your mind, and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-10",
+    "acs": [
+      "PA.IX.B.R3",
+      "PA.IX.B.R6"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "During a simulated engine failure, what other threats and distractions must you manage?",
+    "model_answer": "Other traffic, especially if I drift toward an airport pattern, birds and drones, obstacles and terrain, and the training hazard of forgetting to clear the engine periodically and going too low. I divide attention: fly, look, checklist, radio, in that order, and keep the field in view. My instructor and I agree on the recovery altitude and who handles the throttle. If anything is unclear, we go around.",
+    "explanation": "Practice creates real hazards if attention goes entirely to the imagined failure. Agreeing limits beforehand keeps the exercise from turning into the emergency it simulates.",
+    "common_mistakes": [
+      "Head down in the checklist",
+      "No clearing for traffic",
+      "Descending below a safe altitude in practice"
+    ],
+    "dpe_evaluating": "Whether you stay aware while working an emergency.",
+    "real_world": "Real emergencies invite even more tunnel vision.",
+    "requirement_level": "recommended",
+    "caveats": "Low-altitude practice must respect 91.119.",
+    "follow_ups": [
+      "Who announces the go-around?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "14 CFR 91.119"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-11",
+    "acs": [
+      "PA.IX.C.K2d"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "Your electronic primary flight display goes blank. What do you do?",
+    "model_answer": "I keep control using outside references and the standby instruments, then follow the POH or supplement: check for reversionary mode on the other screen, check the circuit protection once if the procedure allows, and note which data are lost: attitude, air data, heading, engine or navigation. I tell ATC if I need help, simplify the flight and land. In cloud it is an emergency.",
+    "explanation": "One failed screen may leave the sensors working, while a failed sensor unit can leave the screen lit with missing data. Knowing which box does what tells you which information to distrust.",
+    "common_mistakes": [
+      "Repeatedly resetting breakers",
+      "Head-down troubleshooting",
+      "Not knowing the standby instruments' power source"
+    ],
+    "dpe_evaluating": "Whether you know your display failure modes.",
+    "real_world": "Practise flying on the standbys with an instructor.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Failure indications and reversion are equipment-specific.",
+    "follow_ups": [
+      "Red X on airspeed but the screen works. What might it be?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-12",
+    "acs": [
+      "PA.IX.C.K2e"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "The flaps will not extend on approach. How do you manage it?",
+    "model_answer": "I go around or break off, reset nothing until safe, then follow the POH: check the switch, breaker once if permitted and power. If they stay up I plan a no-flap landing: higher approach speed per the POH, flatter and longer pattern, nose-high sight picture, much longer float and roll, up to about half again. I pick a long runway, avoid forcing it on or flaring high enough to strike the tail, and consider a slip if allowed. A retractable gear fault follows its own checklist.",
+    "explanation": "Without flaps there is less drag and a higher stall speed, so the distance and attitude both change. Deciding on runway and speed early keeps the unusual picture from forcing late changes.",
+    "common_mistakes": [
+      "Using normal speed",
+      "Forcing the airplane down",
+      "Accepting a short runway"
+    ],
+    "dpe_evaluating": "Whether you adapt performance planning to the malfunction.",
+    "real_world": "Check runway length against the no-flap figure before committing.",
+    "requirement_level": "mixed",
+    "caveats": "Figures and procedures are aircraft-specific.",
+    "follow_ups": [
+      "And if only one flap moves?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-13",
+    "acs": [
+      "PA.IX.C.K2f"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "Your elevator trim jams in a nose-down or nose-up position in cruise. What do you do?",
+    "model_answer": "I hold the pressure needed, keep control, check for a runaway if it is electric and follow the disconnect procedure. Then I find a speed and power combination where forces are lightest and control is comfortable, plan a long stable approach, brief a passenger not to interfere, and choose a long runway with light wind. I practice the feel at altitude before configuring, since flaps and power will change the force.",
+    "explanation": "Trim only relieves force; the elevator normally still works. The task is managing effort and fatigue through configuration changes. Testing at height shows whether the landing configuration is controllable before you need it.",
+    "common_mistakes": [
+      "Fighting with one hand while troubleshooting",
+      "Configuring late",
+      "Not testing controllability at altitude"
+    ],
+    "dpe_evaluating": "Whether you handle an inoperative trim without losing control.",
+    "real_world": "Forces that are mild now may be large in the flare.",
+    "requirement_level": "mixed",
+    "caveats": "Procedure and forces vary by type.",
+    "follow_ups": [
+      "Which way will flap extension change the force in your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-14",
+    "acs": [
+      "PA.IX.C.K3"
+    ],
+    "category": "emergency",
+    "difficulty": 3,
+    "question": "Smoke appears in the cabin and you cannot tell the source. Walk me through your response.",
+    "model_answer": "Follow the POH smoke checklist. I consider electrical, engine compartment and heater sources: close cabin heat, identify and shut down the suspected system, turn off the master if electrical, use the extinguisher on an accessible flame, then open vents or windows to clear smoke, closing them if it gets worse. I declare an emergency before losing power to the radio if I can, descend and land as soon as possible.",
+    "explanation": "Air clears smoke but can feed a fire. The extinguisher goes first and ventilation is judged by its effect. Landing remains the goal even if the smoke appears to stop.",
+    "common_mistakes": [
+      "Opening vents before fighting flame",
+      "Restoring power to test",
+      "Continuing to a preferred airport"
+    ],
+    "dpe_evaluating": "Whether you weigh causes and remedies and prioritize landing.",
+    "real_world": "Heater-source smoke may carry carbon monoxide.",
+    "requirement_level": "mixed",
+    "caveats": "Steps and extinguisher type are aircraft-specific.",
+    "follow_ups": [
+      "Smoke stops after the master is off. What do you do about the radios?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-15",
+    "acs": [
+      "PA.IX.C.K4"
+    ],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "One brake pedal goes soft as you taxi in. What is the system problem and your response?",
+    "model_answer": "Likely a hydraulic leak, air in the line or a worn brake on that side. I reduce power to idle early, use nosewheel steering and the good brake carefully, stay away from obstacles, stop, shut down and secure, and do not taxi further under power. I write up the discrepancy and have maintenance inspect it. Before flight, firm pedals and no fluid at the wheels are part of the preflight and first roll check.",
+    "explanation": "Braking is independent on each side in most trainers, so one failure produces a turn under braking. Stopping early prevents a small leak or worn part from becoming a collision.",
+    "common_mistakes": [
+      "Pumping and continuing to fly",
+      "Taxiing on into a tight ramp",
+      "Not reporting it"
+    ],
+    "dpe_evaluating": "Whether you know other systems on your airplane and handle their failure.",
+    "real_world": "Test brakes as soon as you start rolling, while there is room.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Applies to typical hydraulic toe brakes; oxygen or deicing systems need their own POH answer if installed.",
+    "follow_ups": [
+      "You are on landing rollout when it happens. What changes?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-16",
+    "acs": [
+      "PA.IX.C.R1",
+      "PA.IX.C.R4"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "Something loud happens and you feel your mind go blank. How do you use checklists and handle startle?",
+    "model_answer": "I pause one breath and fly: attitude, airspeed, path. I say aloud what I see. Then I do the few memory items for the most likely problem, and confirm them with the printed or electronic checklist, not from recollection. If none fits, I keep control, pick a landing and work what I can. I prepare by chair-flying so hands know the first moves.",
+    "explanation": "Startle briefly narrows thinking; a fixed first action gets the pilot moving without guessing. The checklist then catches anything missed or done wrongly under stress.",
+    "common_mistakes": [
+      "Snatching at switches",
+      "Reading a long checklist before flying",
+      "Skipping the confirmation"
+    ],
+    "dpe_evaluating": "Whether you manage surprise and use checklists correctly.",
+    "real_world": "A wrong switch in the first five seconds can cause the worse problem.",
+    "requirement_level": "recommended",
+    "caveats": "Memory items are aircraft-specific.",
+    "follow_ups": [
+      "Which items do you do from memory in your airplane?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-17",
+    "acs": [
+      "PA.IX.C.R2",
+      "PA.IX.C.R3"
+    ],
+    "category": "adm",
+    "difficulty": 3,
+    "question": "While chasing an alternator warning you look up to find a 30 degree bank and the speed climbing. What happened and what do you do?",
+    "model_answer": "Fixation let the airplane reach an undesired state. I stop troubleshooting, reduce power if speed is high, roll level, then ease the nose up gently, and confirm altitude, terrain and traffic. Once stable and trimmed I return to the checklist in short steps, flying between each. If possible I engage a familiar autopilot or ask a passenger to watch a single instrument.",
+    "explanation": "A minor malfunction becomes dangerous when it takes the pilot off flying. Short task steps limit how far the airplane can drift. Recovering first costs seconds; continuing to troubleshoot can cost control.",
+    "common_mistakes": [
+      "Finishing the item before recovering",
+      "Abrupt pull",
+      "Returning to the same long head-down work"
+    ],
+    "dpe_evaluating": "Whether you recover the airplane first and change your method.",
+    "real_world": "The electrical problem can wait 20 seconds; the spiral cannot.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you have prevented it?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-18",
+    "acs": [
+      "PA.IX.D.K2"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "What fire extinguisher do you carry, and what are its limits in a cabin?",
+    "model_answer": "I check what is actually fitted: its labeled type and rating, gauge or weight, mounting and that I can reach it belted. Its limits are real: a small bottle discharges quickly, has short reach and may not suit every fire. In flight I follow the POH and the label, aim at the source, identify and shut down what is feeding the fire, ventilate only as the checklist directs and then land, because a fire can flare again.",
+    "explanation": "One small bottle buys time rather than guaranteeing the fire is out. Knowing its reach and duration before flight helps you use it once, correctly, while still planning to land.",
+    "common_mistakes": [
+      "Never checking the gauge",
+      "Opening vents before attacking the fire",
+      "Continuing the flight after it seems out"
+    ],
+    "dpe_evaluating": "Whether you know operation and limitations of your extinguisher.",
+    "real_world": "Practise reaching it with your seat belt on.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Types vary. Agent-specific properties and hazards are not covered by the sources cited here; read the label and manufacturer data.",
+    "follow_ups": [
+      "Can you reach it from the pilot seat?"
+    ],
+    "sources": [
+      {
+        "ref": "POH/AFM"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-19",
+    "acs": [
+      "PA.IX.D.K3a"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "How does your survival kit differ for a summer desert leg and a winter leg?",
+    "model_answer": "Desert heat: plenty of water, sun protection, shade, light covering clothing, signaling gear. Winter: insulated layers, hats and gloves, a shelter or blanket, fire starting, high-energy food and water that will not freeze. Both: first aid, locator or PLB, flashlight, knife, and items reachable if I must leave quickly. I wear what I would need, because baggage may be lost in the landing, and include its weight in weight and balance.",
+    "explanation": "Rescue may take many hours, and exposure is often a bigger threat than injury. Planning around the environment on the ground decides what you will have after touchdown.",
+    "common_mistakes": [
+      "Dressing for the heated cabin",
+      "One generic kit",
+      "Kit buried in a locked baggage area"
+    ],
+    "dpe_evaluating": "Whether you match equipment to climate and keep it accessible.",
+    "real_world": "Clothing you are wearing is equipment you will not lose.",
+    "requirement_level": "recommended",
+    "caveats": "Some regions or states add their own requirements.",
+    "follow_ups": [
+      "What would you add for a passenger who brought nothing?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 6-2-6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-20",
+    "acs": [
+      "PA.IX.D.K3b",
+      "PA.IX.D.K3c"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "What do you add for mountainous terrain and for a flight beyond gliding distance from shore?",
+    "model_answer": "Mountains: warm clothing even in summer, shelter, signaling, a PLB, and a plan for poor radio coverage, with a flight plan or flight following. Over water: a life vest worn by each occupant, a raft for longer crossings or cold water, waterproof signaling and locator, and a briefed exit plan. For-hire overwater operations have specific flotation requirements; as a private flight the choice is mine but the risk is the same.",
+    "explanation": "Cold water and thin mountain air shorten survival time, and searchers need both a location and a signal. Equipment worn or within reach is the only equipment likely to leave the airplane with you.",
+    "common_mistakes": [
+      "Vests stowed out of reach",
+      "No flight plan",
+      "Assuming a cell phone works"
+    ],
+    "dpe_evaluating": "Whether you choose equipment for terrain and water risks.",
+    "real_world": "A vest in the baggage compartment is not equipment.",
+    "requirement_level": "mixed",
+    "caveats": "91.509 applies to large and turbine multiengine overwater operations; 91.205(b) flotation applies for hire.",
+    "follow_ups": [
+      "How long can you expect to function in cold water?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.205(b)"
+      },
+      {
+        "ref": "AIM 6-2-6"
+      },
+      {
+        "ref": "AIM 6-3-3"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-IX-21",
+    "acs": [
+      "PA.IX.D.K5",
+      "PA.IX.D.R3"
+    ],
+    "category": "emergency",
+    "difficulty": 2,
+    "question": "If your airplane has an emergency autoland system, when would it be used and what do you tell a passenger?",
+    "model_answer": "It is for situations like pilot incapacitation. It can be activated manually, or automatically by some systems, then picks a suitable airport, flies there, broadcasts on the radio, squawks 7700 and lands. It does not see other traffic, obey ATC instructions or avoid restricted airspace. I brief the passenger when to press it, to leave the controls and pedals alone, what will happen and how to get out after it stops.",
+    "explanation": "It is a last resort with real limits, so both the trigger and the hands-off behaviour need briefing. A passenger may be the one who has to use it, with no chance to ask you questions.",
+    "common_mistakes": [
+      "Briefing only the button",
+      "Passenger fighting the controls",
+      "Treating it as an autopilot for bad weather"
+    ],
+    "dpe_evaluating": "Whether you understand an installed system and its passenger briefing.",
+    "real_world": "A passenger who knows what to expect will not interrupt it.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Applies only if installed; capability and activation differ by manufacturer.",
+    "follow_ups": [
+      "How can it be cancelled if activated by mistake?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-01",
+    "acs": [
+      "PA.XI.A.K2"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "At night, how do you identify an airport and its runways and taxiways, and how does pilot-controlled lighting work?",
+    "model_answer": "A rotating beacon showing white and green marks a lighted civil land airport. Runway edge lights are white, sometimes amber near the far end; threshold lights are green approaching and red at the end. Taxiway edges are blue, centerlines green. Obstructions show red or flashing white lights. For pilot-controlled lighting I key the mic on the listed frequency, often seven times then five or three for lower settings; it stays on about 15 minutes, so I rekey on final.",
+    "explanation": "Color tells you what surface you are looking at; a taxiway mistaken for a runway is a serious night error. Reading the system correctly also confirms you are at the intended runway end.",
+    "common_mistakes": [
+      "Landing on a taxiway",
+      "Not rekeying before the lights time out",
+      "Not checking lighting NOTAMs"
+    ],
+    "dpe_evaluating": "Whether you can read airport lighting and operate it.",
+    "real_world": "Look up intensity steps and frequency before departure.",
+    "requirement_level": "mixed",
+    "caveats": "Systems vary; see the Chart Supplement.",
+    "follow_ups": [
+      "The lights go out on short final. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 2-1-8"
+      },
+      {
+        "ref": "AIM 2-1-9"
+      },
+      {
+        "ref": "AIM 2-1-10"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-02",
+    "acs": [
+      "PA.XI.A.K3",
+      "PA.XI.A.R7"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Before a night VFR flight, what equipment is required, and what do you do if the landing light or a position light is out?",
+    "model_answer": "Day VFR equipment plus position lights, an anticollision light system, an adequate electrical source and spare fuses if used. An electric landing light is required only for hire. For an inoperative item I apply 91.213: MEL if there is one; otherwise check the type data, KOEL, 91.205 and ADs, then remove or deactivate and placard. A position light is required at night, so that stops the night flight. A landing light on a private flight may be deferrable, but I judge the risk.",
+    "explanation": "Legal to defer is not the same as wise to fly without. Work through legality first, then ask whether today's flight is still acceptable without it.",
+    "common_mistakes": [
+      "Saying a landing light is always required",
+      "Skipping the placard",
+      "Ignoring the KOEL or POH"
+    ],
+    "dpe_evaluating": "Whether you determine legality and then assess risk.",
+    "real_world": "Check lights in the daytime preflight if a night return is possible.",
+    "requirement_level": "regulatory",
+    "caveats": "Operating limitations or an AD may require more than 91.205.",
+    "follow_ups": [
+      "Can you still fly in daylight with the dead position light?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.205(c)"
+      },
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.209"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-03",
+    "acs": [
+      "PA.XI.A.K4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "What personal equipment do you carry at night, and why?",
+    "model_answer": "At least one reliable flashlight, and I carry two with spare batteries, including a white light for preflight and a red or dim option for the cockpit. Current charts including adjacent ones, checklist and frequencies, organized within reach. An EFB with dimmed brightness and backup power, and a headset. Warm clothing in case of an off-airport landing. Red light can hide red or magenta chart features, so dim white must be available.",
+    "explanation": "At night a lost pencil or dead light is a real problem because you cannot find things or read by ambient light.",
+    "common_mistakes": [
+      "One flashlight with old batteries",
+      "Bright tablet ruining night vision",
+      "Charts in the back seat"
+    ],
+    "dpe_evaluating": "Whether you prepare equipment that supports night operations and failures.",
+    "real_world": "Put the light where you can find it blind.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Your panel lights fail. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-04",
+    "acs": [
+      "PA.XI.A.K1",
+      "PA.XI.A.K5"
+    ],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "How do your eyes work at night, and how do you keep your night vision while navigating?",
+    "model_answer": "Rods provide low-light vision but are absent at the center of the retina, so I look slightly off a dim object and scan in short steps with pauses. Full adaptation takes about 30 minutes and is lost quickly by bright light. I avoid bright lights, dim the cockpit and EFB, close one eye if exposed, and use oxygen at altitude. For navigation I use lit features such as cities, highways and beacons, plus radio navigation, times and headings, since terrain detail disappears.",
+    "explanation": "Night vision is slow to gain and fast to lose, and hypoxia and carbon monoxide degrade it early. Scanning technique and lit checkpoints work around those limits.",
+    "common_mistakes": [
+      "Staring directly at traffic",
+      "Bright white light before takeoff",
+      "Planning daytime checkpoints"
+    ],
+    "dpe_evaluating": "Whether you connect physiology to scanning and navigation technique.",
+    "real_world": "Choose checkpoints that are lit.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Why does altitude matter for night vision?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 11"
+      },
+      {
+        "ref": "AIM 8-1-6"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-05",
+    "acs": [
+      "PA.XI.A.K6",
+      "PA.XI.A.R4"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "How do you taxi at night at an unfamiliar airport without a runway incursion?",
+    "model_answer": "I study the diagram and hot spots before moving, brief the route, turn on position and anticollision lights, use the taxi light when moving, and go slowly. I follow signs and blue edge or green centerline lights, stop at hold lines and at runway guard lights, confirm runway numbers against the compass, and ask for progressive taxi if unsure. When crossing or entering a runway I look both ways and at final, with all lights on as appropriate.",
+    "explanation": "Darkness removes peripheral cues, so position errors happen easily and look convincing. Slow speed, a briefed route and a willingness to stop give time to catch an error.",
+    "common_mistakes": [
+      "Taxiing while programming",
+      "Crossing without a positive clearance",
+      "Blinding others with strobes"
+    ],
+    "dpe_evaluating": "Whether you manage night surface operations deliberately.",
+    "real_world": "A flashlight does not replace lights and signs; stop if unsure.",
+    "requirement_level": "recommended",
+    "caveats": "At towered fields a specific clearance is required for every runway crossing.",
+    "follow_ups": [
+      "You are not sure you have passed the hold line. What do you say?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-24"
+      },
+      {
+        "ref": "AIM 2-3-5"
+      },
+      {
+        "ref": "AIM 2-1-10"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-06",
+    "acs": [
+      "PA.XI.A.K7",
+      "PA.XI.A.R1"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "You see a red light and a green light ahead at your altitude, red on your right and green on your left. What is it doing?",
+    "model_answer": "Red is on an aircraft's left wingtip and green on its right. Seeing green on my left and red on my right means I am seeing it head-on, coming toward me, so there is a collision hazard. I turn right, keep watching and adjust altitude if needed. If red were on the left and green on the right I would be looking at its tail side, moving the same way. A light that stays fixed in the windscreen and grows is on a collision course.",
+    "explanation": "Position lights show aspect, not distance; steady bearing with increasing size is the warning. Interpreting the colors quickly tells you which way to move and how urgent it is.",
+    "common_mistakes": [
+      "Reversing the colors",
+      "Turning left head-on",
+      "Waiting to be sure"
+    ],
+    "dpe_evaluating": "Whether you can interpret lights and act.",
+    "real_world": "City lights can hide traffic.",
+    "requirement_level": "mixed",
+    "caveats": "Head-on right of way: each alters course to the right. The red/green interpretation follows AFH ch. 11. Position-light coverage faces forward, so from directly behind you would normally see the white tail light.",
+    "follow_ups": [
+      "You see only a white light. What might it be?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 11"
+      },
+      {
+        "ref": "14 CFR 91.113"
+      },
+      {
+        "ref": "14 CFR 91.209"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-07",
+    "acs": [
+      "PA.XI.A.K8"
+    ],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "Name night visual illusions and how you counter them.",
+    "model_answer": "Autokinesis: a single light seems to move if stared at. False horizon: ground lights and stars or sloping cloud tilt my sense of level. Black-hole approach over dark ground: I fly low. Bright runway lights can seem closer, and runway width or slope distorts height. Countermeasures: keep eyes moving, cross-check attitude indicator and altimeter, use VASI or PAPI, fly known pattern numbers, study the airport first and go around if unsure.",
+    "explanation": "With few references the brain fills in a picture. Instruments supply what the scene cannot. Deciding in advance what you will trust removes the argument with your own eyes.",
+    "common_mistakes": [
+      "Trusting the sight picture",
+      "Staring at one light",
+      "Descending early toward a lit runway"
+    ],
+    "dpe_evaluating": "Whether you recognize illusions and have objective defenses.",
+    "real_world": "Unfamiliar airports on clear dark nights deserve the most suspicion.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "Which illusion fits a narrow runway?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 11"
+      },
+      {
+        "ref": "AIM 8-1-5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-08",
+    "acs": [
+      "PA.XI.A.R2"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "At night you are setting up for an airport you cannot yet pick out, with radio calls and a passenger talking. How do you keep from getting disoriented?",
+    "model_answer": "I hold altitude and heading first, stay well above terrain, and ask for quiet. I find the beacon and use GPS or VOR to confirm position and runway orientation, set the heading bug to the runway, activate lighting and brief the pattern. If I cannot make sense of the lights, I stay at pattern altitude or higher and circle away from terrain, or ask ATC for help, rather than descend into an unclear picture.",
+    "explanation": "Altitude and a known heading buy time to solve the orientation puzzle safely. Descending before you understand the picture removes the margin that protects you from terrain.",
+    "common_mistakes": [
+      "Descending while searching",
+      "Head down programming",
+      "Guessing which lights are the runway"
+    ],
+    "dpe_evaluating": "Whether you control workload and maintain orientation.",
+    "real_world": "Use the runway heading to confirm you are lined up on the right surface.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How would you verify it is the correct airport?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-09",
+    "acs": [
+      "PA.XI.A.R3"
+    ],
+    "category": "aeromedical",
+    "difficulty": 3,
+    "question": "How does dark adaptation and illusion affect each phase of a night flight, from ramp to shutdown?",
+    "model_answer": "On the ramp my eyes are still adapting, so I use a flashlight and walk carefully around propellers. On takeoff, lights ahead may vanish into blackness, so I go to instruments and keep a positive climb. Cruise brings false horizons and unnoticed cloud. Descent and approach bring black-hole and brightness illusions, so I use altimeter, glide path lights and target speeds. In the flare depth judgment is poor, and taxi-in looks different again after bright runway lights.",
+    "explanation": "Each phase removes different cues, so each needs its own cross-check. Thinking through the flight phase by phase puts the countermeasure in place before the cue disappears.",
+    "common_mistakes": [
+      "Thinking illusions happen only on final",
+      "Looking at a bright light before departure",
+      "Flaring by day habit"
+    ],
+    "dpe_evaluating": "Whether you anticipate risks across the whole flight.",
+    "real_world": "The dark takeoff over water is as demanding as the landing.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "What instrument tells you most just after liftoff on a dark night?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 11"
+      },
+      {
+        "ref": "AIM 8-1-6"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-10",
+    "acs": [
+      "PA.XI.A.R5"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "You meet night passenger currency. Are you proficient?",
+    "model_answer": "Not necessarily. Three full-stop takeoffs and landings in the window within 90 days prove only the legal minimum. I ask when I last flew a night cross-country, landed at an unlit or unfamiliar field, or practiced a panel-light failure or go-around in the dark. I set personal night minimums for visibility, ceiling, wind, moonlight and terrain, and fly with an instructor before expanding them.",
+    "explanation": "Night skill is perishable, and the currency maneuvers do not exercise navigation, weather judgment or emergencies. Legal recency is the start of the assessment, not the end of it.",
+    "common_mistakes": [
+      "Treating currency as competence",
+      "Taking passengers on the first flight after meeting currency",
+      "No night minimums"
+    ],
+    "dpe_evaluating": "Whether you assess your own night capability honestly.",
+    "real_world": "Refresh at a familiar airport on a bright night first.",
+    "requirement_level": "mixed",
+    "caveats": "Currency is regulatory (61.57(b)); proficiency standards are your own.",
+    "follow_ups": [
+      "What are your night minimums?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 61.57(b)"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 11"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XI-11",
+    "acs": [
+      "PA.XI.A.R6"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "The evening is clear, temperature 8, dew point 6, winds light. You plan a night return. What concerns you?",
+    "model_answer": "A two degree spread with cooling, clear sky and light wind favors radiation fog, which can form quickly and cover the airport by my return. At night I may not see cloud or fog until in it; halos around lights are a clue. I check trends and forecasts, choose an alternate with a wider spread, carry extra fuel, set a turn-back spread and time, and consider going another day. I also check winds and turbulence over terrain.",
+    "explanation": "Night cooling drives temperature toward the dew point, and darkness removes the visual warning. A diversion decided before departure is far easier than one made over a fogged-in field.",
+    "common_mistakes": [
+      "Judging by current visibility only",
+      "No alternate",
+      "Descending through a thin layer to land"
+    ],
+    "dpe_evaluating": "Whether you weigh night-specific weather risk.",
+    "real_world": "Fog can close a field within minutes of looking fine.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "You see lights with halos ahead. What is your action?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 11"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 12"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XII-01",
+    "acs": [
+      "PA.XII.A.K1"
+    ],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "Walk me through shutting down, securing and the postflight inspection.",
+    "model_answer": "Using the POH checklist: parking brake as appropriate, avionics off, check 121.5 for an ELT signal, magneto ground check at idle if the POH calls for it, mixture idle cutoff, magnetos off, key out, master off. Then chocks, control lock, tie-downs, pitot cover and fuel selector as directed. I walk around for leaks, oil, tire and brake condition, damage and bird remains, record times and note any discrepancy.",
+    "explanation": "The postflight is the earliest chance to find damage, giving time to fix it before the next pilot. Securing controls and the airplane also prevents wind damage while it sits.",
+    "common_mistakes": [
+      "Skipping the walk-around",
+      "Leaving magnetos or master on",
+      "No control lock in wind"
+    ],
+    "dpe_evaluating": "Whether you finish the flight methodically.",
+    "real_world": "A live magneto makes the propeller dangerous even with the engine off.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Items and order are aircraft-specific.",
+    "follow_ups": [
+      "Why do you treat every propeller as live?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "AIM 6-2-4"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XII-02",
+    "acs": [
+      "PA.XII.A.K2"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "On postflight you find a nicked propeller, and in flight the radio was intermittent. How do you document them?",
+    "model_answer": "I record both clearly in the squawk sheet or discrepancy log the operator uses: what, when, conditions and what I did. I tell the owner or maintenance and do not leave it verbal. A propeller nick needs a mechanic's assessment before the next flight. The radio entry prompts troubleshooting and, if left inoperative, proper deferral under 91.213 with placard and record. I also tell the next scheduled pilot.",
+    "explanation": "Written entries reach the people who were not there, and airworthiness depends on the record. A clear record lets the next pilot decide whether the airplane can be flown.",
+    "common_mistakes": [
+      "Telling a friend and not writing it",
+      "Vague entry such as radio bad",
+      "Assuming someone else will report it"
+    ],
+    "dpe_evaluating": "Whether you make discrepancies visible and actionable.",
+    "real_world": "Specific symptoms save maintenance time and repeat failures.",
+    "requirement_level": "mixed",
+    "caveats": "Maintenance entries are made by authorized persons; pilot squawks are not return-to-service entries.",
+    "follow_ups": [
+      "Who may sign off the propeller repair?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.405"
+      },
+      {
+        "ref": "14 CFR 91.7"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XII-03",
+    "acs": [
+      "PA.XII.A.R1"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "What distractions after landing lead to mistakes, and how do you manage them?",
+    "model_answer": "Cleaning up flaps or typing into the GPS while still on or near the runway, chatting passengers, phone messages, an open door and relief that the flight is over. I keep eyes outside, clear the runway fully, stop, then do the after-landing checklist. Taxi with the diagram and brief passengers to hold questions. The flight ends only after the airplane is secured and the flight plan closed.",
+    "explanation": "Workload feels low after touchdown, which is exactly when attention drifts. Holding routine items until stopped removes the chance to move the wrong control or drift.",
+    "common_mistakes": [
+      "Retracting flaps during rollout",
+      "Grabbing the wrong lever",
+      "Forgetting to close the flight plan"
+    ],
+    "dpe_evaluating": "Whether you keep discipline through the end of the flight.",
+    "real_world": "Grabbing the gear handle instead of flaps in a retractable is a real hazard.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "How do you make sure a VFR flight plan gets closed?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 4-3-21"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XII-04",
+    "acs": [
+      "PA.XII.A.R3"
+    ],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "What security practices apply at the airport where you park?",
+    "model_answer": "I learn the local rules: badge and gate procedures, vehicle access, and where unescorted persons may go. Some airports have a Security Identification Display Area with strict ID requirements; entering one without authorization can bring penalties, so I brief passengers. I lock the airplane, remove the key, use control and prop locks as appropriate, do not let others tailgate through gates and report suspicious activity to airport staff, police or the reporting line in the AIM.",
+    "explanation": "General aviation security relies on pilots noticing and controlling access. Procedures differ by field, so finding the local rules is part of preflight planning.",
+    "common_mistakes": [
+      "Leaving keys in the airplane",
+      "Propping a gate open",
+      "Wandering into restricted ramp areas"
+    ],
+    "dpe_evaluating": "Whether you know airport-specific procedures and your part in security.",
+    "real_world": "Look up transient procedures before arriving.",
+    "requirement_level": "mixed",
+    "caveats": "Requirements differ by airport.",
+    "follow_ups": [
+      "Where would you find the rules for a transient ramp?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 2-3-15"
+      },
+      {
+        "ref": "FAA Chart Supplement"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-GAP2-XII-05",
+    "acs": [
+      "PA.XII.A.R4"
+    ],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "How do you get passengers safely from the airplane across the ramp?",
+    "model_answer": "I brief before shutdown: stay belted until the engine stops and I say so. I shut down before anyone leaves. Then I point out the propeller as dangerous even stopped, the wing struts and pitot, fueling trucks and moving aircraft. I get out first or direct the exit side, walk them behind the wing toward the terminal, keep children by the hand, and keep watching them until they are off the ramp.",
+    "explanation": "Passengers do not know where the hazards are and will take the shortest path, often past the propeller. Staying responsible until they are clear of the ramp closes the flight safely.",
+    "common_mistakes": [
+      "Letting passengers out with the engine running",
+      "Assuming they know the route",
+      "Turning away to do paperwork"
+    ],
+    "dpe_evaluating": "Whether you keep responsibility for passengers until they are clear.",
+    "real_world": "Jet or prop blast from others can knock people over.",
+    "requirement_level": "recommended",
+    "caveats": "",
+    "follow_ups": [
+      "A passenger opens the door while the engine runs. What do you do?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 2"
+      },
+      {
+        "ref": "AIM 4-3-24"
+      }
+    ]
+  }
+]

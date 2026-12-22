@@ -1,0 +1,365 @@
+[
+ {
+  "id": "PPL-B-P2-01",
+  "acs": [
+   "PA.III.A.K3",
+   "PA.III.A.K5",
+   "PA.III.A.K8",
+   "PA.III.A.K9",
+   "PA.III.B.K3"
+  ],
+  "title": "Airport Operations and Communications",
+  "part": "Oral",
+  "items": [
+   {
+    "id": "light-signals",
+    "label": "ATC light signals, ground and flight",
+    "tip": "Practise by phase of flight; know how to acknowledge by day and night."
+   },
+   {
+    "id": "lost-comm",
+    "label": "Lost-communication plan",
+    "tip": "Include transponder 7600, troubleshooting and arrival at a towered field."
+   },
+   {
+    "id": "runway-safety",
+    "label": "Hot spots, hold lines and runway status lights",
+    "tip": "Point to each on your home airport diagram."
+   },
+   {
+    "id": "row-wake",
+    "label": "Right-of-way and wake avoidance",
+    "tip": "Explain with a sketch."
+   },
+   {
+    "id": "ntsb",
+    "label": "When NTSB notification applies",
+    "tip": "Find 49 CFR Part 830 quickly."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "AIM 4-3-13"
+   },
+   {
+    "ref": "AIM 6-4-2"
+   },
+   {
+    "ref": "AIM 2-1-6"
+   },
+   {
+    "ref": "49 CFR 830.5"
+   },
+   {
+    "ref": "14 CFR 91.113"
+   }
+  ]
+ },
+ {
+  "id": "PPL-B-P2-02",
+  "acs": [
+   "PA.IX.B.K1",
+   "PA.IX.C.K3",
+   "PA.IX.C.R1",
+   "PA.IX.A.K2"
+  ],
+  "title": "Abnormal and Emergency Procedures",
+  "part": "Aircraft",
+  "items": [
+   {
+    "id": "memory-items",
+    "label": "POH memory items identified",
+    "tip": "List only what your POH designates."
+   },
+   {
+    "id": "speeds",
+    "label": "Best glide and other emergency speeds",
+    "tip": "Record from the POH with the weight they apply to."
+   },
+   {
+    "id": "flows",
+    "label": "Engine failure, fire and electrical flows rehearsed",
+    "tip": "Chair-fly, then check against the checklist."
+   },
+   {
+    "id": "malfunctions",
+    "label": "Flap, trim, door and display abnormalities reviewed",
+    "tip": "Note supplement page numbers."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-B-P2-03",
+  "acs": [
+   "PA.IX.D.K1",
+   "PA.IX.D.K2",
+   "PA.IX.D.K3a",
+   "PA.IX.D.R1"
+  ],
+  "title": "Emergency Equipment and Survival Gear",
+  "part": "Aircraft",
+  "items": [
+   {
+    "id": "elt",
+    "label": "ELT type, location, switch, inspection and battery dates",
+    "tip": "Show the record entry."
+   },
+   {
+    "id": "extinguisher",
+    "label": "Extinguisher location, type and gauge",
+    "tip": "Check mounting and that you can reach it."
+   },
+   {
+    "id": "kit",
+    "label": "Survival kit matched to route and season",
+    "tip": "Plan for 48 to 72 hours."
+   },
+   {
+    "id": "installed-systems",
+    "label": "Parachute or autoland, if installed",
+    "tip": "Write your deployment criteria and passenger briefing."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.207"
+   },
+   {
+    "ref": "AIM 6-2-4"
+   },
+   {
+    "ref": "AIM 6-2-6"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-B-P2-04",
+  "acs": [
+   "PA.IV.A.K3",
+   "PA.V.A.K1",
+   "PA.VII.B.K4",
+   "PA.V.B.K1"
+  ],
+  "title": "Flight Test Maneuver Preparation",
+  "part": "Flight",
+  "items": [
+   {
+    "id": "acs-tolerances",
+    "label": "Skill tolerances reviewed in the current ACS",
+    "tip": "Copy them from the ACS yourself so you know where they are."
+   },
+   {
+    "id": "configs",
+    "label": "Entry altitude, speed, power and configuration per maneuver",
+    "tip": "Take values from the POH and your instructor."
+   },
+   {
+    "id": "takeoff-landing",
+    "label": "Normal, soft, short and slip technique notes",
+    "tip": "Write the purpose of each step."
+   },
+   {
+    "id": "clearing",
+    "label": "Clearing and recovery-altitude habits",
+    "tip": "Say them aloud on every practice."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-S-ACS-6C"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 6"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-B-P2-05",
+  "acs": [
+   "PA.XI.A.K3",
+   "PA.XI.A.K4",
+   "PA.XI.A.K5",
+   "PA.XI.A.R5"
+  ],
+  "title": "Night Operations Readiness",
+  "part": "Flight",
+  "items": [
+   {
+    "id": "currency",
+    "label": "Night currency and proficiency assessed",
+    "tip": "Record the last night flight and what it included."
+   },
+   {
+    "id": "equipment",
+    "label": "Night equipment and lights checked",
+    "tip": "Know what 91.205(c) lists."
+   },
+   {
+    "id": "gear",
+    "label": "Flashlights, batteries, charts and dimmed EFB",
+    "tip": "Pack two light sources."
+   },
+   {
+    "id": "lighting",
+    "label": "Destination lighting and activation frequency",
+    "tip": "Check the Chart Supplement and NOTAMs."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.205(c)"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 11"
+   },
+   {
+    "ref": "AIM 2-1-8"
+   }
+  ]
+ },
+ {
+  "id": "PPL-B-P2-06",
+  "acs": [
+   "PA.VIII.E.K3",
+   "PA.VIII.A.R2",
+   "PA.VIII.F.K1"
+  ],
+  "title": "Instrument Reference and Inadvertent IMC",
+  "part": "Oral",
+  "items": [
+   {
+    "id": "sources",
+    "label": "Instrument power sources and failure signs",
+    "tip": "Use your own panel."
+   },
+   {
+    "id": "recovery",
+    "label": "Nose-high and nose-low recovery order",
+    "tip": "Explain why the orders differ."
+   },
+   {
+    "id": "escape",
+    "label": "Plan to regain visual conditions",
+    "tip": "Include terrain and automation."
+   },
+   {
+    "id": "help",
+    "label": "Words and frequencies for help",
+    "tip": "Rehearse the first transmission."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "AIM 6-3-2"
+   }
+  ]
+ },
+ {
+  "id": "PPL-B-P2-07",
+  "acs": [
+   "PA.VI.B.K1",
+   "PA.VI.B.K2",
+   "PA.VI.B.K4",
+   "PA.I.D.K6"
+  ],
+  "title": "Navigation Equipment, Radar Services and Intercepts",
+  "part": "Flight",
+  "items": [
+   {
+    "id": "database",
+    "label": "GPS database currency and limitations",
+    "tip": "Know what your equipment supplement requires."
+   },
+   {
+    "id": "vor",
+    "label": "VOR orientation and receiver check",
+    "tip": "Explain FROM and TO."
+   },
+   {
+    "id": "transponder",
+    "label": "Transponder codes and ADS-B use",
+    "tip": "Include emergency codes and ground operation."
+   },
+   {
+    "id": "intercept",
+    "label": "Intercept procedures and 121.5",
+    "tip": "Carry the signal table."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "AIM 4-1-20"
+   },
+   {
+    "ref": "AIM 1-1-4"
+   },
+   {
+    "ref": "AIM 5-6-13"
+   }
+  ]
+ },
+ {
+  "id": "PPL-B-P2-08",
+  "acs": [
+   "PA.XII.A.K1",
+   "PA.XII.A.K2",
+   "PA.XII.A.R3",
+   "PA.XII.A.R4"
+  ],
+  "title": "Postflight, Securing and Discrepancies",
+  "part": "Final Readiness",
+  "items": [
+   {
+    "id": "shutdown",
+    "label": "Shutdown and securing checklist",
+    "tip": "Use the aircraft checklist."
+   },
+   {
+    "id": "walkaround",
+    "label": "Postflight inspection habit",
+    "tip": "Leaks, tires, brakes, propeller, damage."
+   },
+   {
+    "id": "squawks",
+    "label": "How and where discrepancies are recorded",
+    "tip": "Know who is told and who may clear them."
+   },
+   {
+    "id": "ramp",
+    "label": "Passenger ramp safety and airport security rules",
+    "tip": "Brief before shutdown."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 2"
+   },
+   {
+    "ref": "AIM 2-3-15"
+   },
+   {
+    "ref": "14 CFR 91.213"
+   }
+  ]
+ }
+]

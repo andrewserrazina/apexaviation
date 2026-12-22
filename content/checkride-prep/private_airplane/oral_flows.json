@@ -1,0 +1,275 @@
+[
+ {
+  "id": "PPL-F-P2-01",
+  "acs": [
+   "PA.IX.B.K1",
+   "PA.IX.B.K2a",
+   "PA.IX.B.K2b",
+   "PA.IX.B.K2c",
+   "PA.IX.B.R1",
+   "PA.IX.C.K2a"
+  ],
+  "title": "From engine failure to the ground",
+  "opening": "You are level on your cross-country and the engine goes quiet.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "What are your first actions?",
+    "expected": "Control, best glide, landing area, restart flow, then declare.",
+    "if_weak": "Ask what the airplane needs before anything else.",
+    "if_strong": "Ask which items are memory items in the POH."
+   },
+   {
+    "level": 2,
+    "prompt": "Why best glide and not minimum sink?",
+    "expected": "Best glide is most distance per height; minimum sink is most time.",
+    "if_weak": "Ask what each speed maximizes.",
+    "if_strong": "Ask how weight changes best glide speed."
+   },
+   {
+    "level": 3,
+    "prompt": "A 25 knot wind is on your nose toward the only airport. What changes?",
+    "expected": "Ground range shrinks; a slightly faster glide may help; choose a downwind site and land into wind if possible.",
+    "if_weak": "Draw the glide circle and move it.",
+    "if_strong": "Ask for the height at which the choice is final."
+   },
+   {
+    "level": 4,
+    "prompt": "Your alternator had also failed earlier. What does that change?",
+    "expected": "Battery-limited radios and flaps; declare early, use flaps late only if power allows.",
+    "if_weak": "Ask what runs on the battery.",
+    "if_strong": "Ask how to get help if the radio is dead."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 11"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-F-P2-02",
+  "acs": [
+   "PA.VII.A.K1",
+   "PA.VII.B.K1",
+   "PA.VII.C.K1",
+   "PA.VII.D.K1",
+   "PA.V.A.K2d",
+   "PA.V.A.K2b"
+  ],
+  "title": "Angle of attack to spin",
+  "opening": "We are going to talk about why airplanes stall.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "What makes a wing stall?",
+    "expected": "Exceeding the critical angle of attack, at any speed or attitude.",
+    "if_weak": "Ask whether a nose-down airplane can stall.",
+    "if_strong": "Ask how weight changes stall speed."
+   },
+   {
+    "level": 2,
+    "prompt": "What happens in a 45 degree level turn?",
+    "expected": "Load factor about 1.4, stall speed about 19 percent higher, more drag, overbanking tendency.",
+    "if_weak": "Ask what lift must do in a turn.",
+    "if_strong": "Ask for the figure at 60 degrees."
+   },
+   {
+    "level": 3,
+    "prompt": "Compare power-on and power-off stall behavior.",
+    "expected": "Power-on: higher nose, stronger left yaw, often sharper break; power-off: subtler cues, high sink.",
+    "if_weak": "Ask which needs more rudder.",
+    "if_strong": "Ask why a trim stall can follow a go-around."
+   },
+   {
+    "level": 4,
+    "prompt": "Now add rudder into the turn at the stall.",
+    "expected": "Yaw plus stall gives spin entry; recognize, recover with POH procedure, prevention first.",
+    "if_weak": "Ask for the two spin ingredients.",
+    "if_strong": "Ask why some airplanes must never be spun."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 5"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 10"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 5"
+   }
+  ]
+ },
+ {
+  "id": "PPL-F-P2-03",
+  "acs": [
+   "PA.IV.A.K2",
+   "PA.IV.E.R1",
+   "PA.IV.B.K1",
+   "PA.IV.N.R1",
+   "PA.V.A.K2e"
+  ],
+  "title": "Performance and technique in the pattern",
+  "opening": "You have a short paved strip with trees at one end.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "Which takeoff technique and speeds do you use?",
+    "expected": "Short-field per POH, obstacle speed until clear then VY.",
+    "if_weak": "Ask what VX maximizes.",
+    "if_strong": "Ask how VX and VY move with altitude."
+   },
+   {
+    "level": 2,
+    "prompt": "How do you know the runway is long enough?",
+    "expected": "POH distance at actual weight and density altitude plus margin, abort point.",
+    "if_weak": "Ask for the inputs to the chart.",
+    "if_strong": "Ask what margin and why."
+   },
+   {
+    "level": 3,
+    "prompt": "Describe your approach and go-around gate.",
+    "expected": "Stable by a chosen height at target speed, otherwise go around.",
+    "if_weak": "Ask what stable means.",
+    "if_strong": "Ask where a go-around stops being possible."
+   },
+   {
+    "level": 4,
+    "prompt": "You overshoot final with a tailwind on base. Explain the geometry.",
+    "expected": "Higher groundspeed increases radius; do not skid or steepen; go around.",
+    "if_weak": "Ask what radius depends on.",
+    "if_strong": "Ask how to plan the turn earlier."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 11"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ]
+ },
+ {
+  "id": "PPL-F-P2-04",
+  "acs": [
+   "PA.XI.A.K1",
+   "PA.XI.A.K3",
+   "PA.XI.A.K8",
+   "PA.XI.A.K7",
+   "PA.XI.A.R5"
+  ],
+  "title": "Night operations",
+  "opening": "Plan a short night flight with one passenger.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "What must be true before you take the passenger?",
+    "expected": "Night passenger currency, equipment, position lights, flight review.",
+    "if_weak": "Ask for the currency window.",
+    "if_strong": "Ask for all three night definitions."
+   },
+   {
+    "level": 2,
+    "prompt": "How do you protect night vision and see traffic?",
+    "expected": "Adaptation, dim lights, off-center viewing, scan.",
+    "if_weak": "Ask where rods are.",
+    "if_strong": "Ask why altitude matters."
+   },
+   {
+    "level": 3,
+    "prompt": "Red light on your right, green on your left, ahead.",
+    "expected": "Head-on; turn right.",
+    "if_weak": "Ask which wing carries which color.",
+    "if_strong": "Ask about a steady light that grows."
+   },
+   {
+    "level": 4,
+    "prompt": "A dark approach over water: what do you expect to see and do?",
+    "expected": "Feel high, fly low; use altimeter, VASI, stable numbers, go around.",
+    "if_weak": "Ask what cues are missing.",
+    "if_strong": "Ask how runway width affects the picture."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 61.57(b)"
+   },
+   {
+    "ref": "14 CFR 91.209"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 11"
+   },
+   {
+    "ref": "AIM 8-1-6"
+   }
+  ]
+ },
+ {
+  "id": "PPL-F-P2-05",
+  "acs": [
+   "PA.VIII.E.K2",
+   "PA.VIII.E.K3",
+   "PA.VIII.A.K1d",
+   "PA.VIII.A.R2",
+   "PA.VIII.F.R2"
+  ],
+  "title": "Inadvertent cloud and recovery",
+  "opening": "You are a VFR pilot and the horizon has just disappeared.",
+  "stages": [
+   {
+    "level": 1,
+    "prompt": "What is your first priority and scan?",
+    "expected": "Control by attitude indicator with supporting instruments; small inputs.",
+    "if_weak": "Ask what tells bank and speed.",
+    "if_strong": "Ask what to do if two instruments disagree."
+   },
+   {
+    "level": 2,
+    "prompt": "How do you get out?",
+    "expected": "Shallow planned turn to known better weather with terrain checked.",
+    "if_weak": "Ask where the good weather was.",
+    "if_strong": "Ask when climbing is better than turning."
+   },
+   {
+    "level": 3,
+    "prompt": "Speed is rising and the altimeter unwinding.",
+    "expected": "Power idle, unload, level wings, ease up.",
+    "if_weak": "Ask which comes first and why.",
+    "if_strong": "Ask about VNE and rolling pullouts."
+   },
+   {
+    "level": 4,
+    "prompt": "What do you say to ATC?",
+    "expected": "VFR pilot in instrument conditions, emergency, position, altitude, request assistance.",
+    "if_weak": "Ask which frequency if unsure.",
+    "if_strong": "Ask what to do with an instruction too hard to fly."
+   }
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "FAA-H-8083-15B ch. 7"
+   },
+   {
+    "ref": "AIM 6-3-2"
+   }
+  ]
+ }
+]
