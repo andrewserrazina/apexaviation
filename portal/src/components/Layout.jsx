@@ -63,6 +63,8 @@ const navGroups = [
       { to: '/logbook',          label: 'Logbook',           roles: ['admin', 'instructor', 'student'] },
       { to: '/endorsements',     label: 'Endorsements',      roles: ['admin', 'instructor', 'student'] },
       { to: '/dpe-content',      label: 'DPE Question Bank', roles: ['admin'] },
+      { to: '/checkride-content', label: 'Checkride Review',  roles: ['admin'] },
+      { to: '/checkride-prep',    label: 'Checkride Preview', roles: ['admin'] },
       { to: '/xp-ledger',        label: 'XP Ledger',         roles: ['admin'] },
       { to: '/pilot-journey',    label: 'Pilot Journey',     roles: ['admin', 'instructor'] },
     ],

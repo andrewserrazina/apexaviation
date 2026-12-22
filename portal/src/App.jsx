@@ -33,6 +33,8 @@ const Announcements = lazy(() => import('./pages/Announcements'))
 const Broadcast = lazy(() => import('./pages/Broadcast'))
 const Nonbuyers = lazy(() => import('./pages/Nonbuyers'))
 const DpeContent = lazy(() => import('./pages/DpeContent'))
+const CheckrideContentReview = lazy(() => import('./pages/CheckrideContentReview'))
+const CheckridePrep = lazy(() => import('./pages/CheckridePrep'))
 const Reports = lazy(() => import('./pages/Reports'))
 const Payroll = lazy(() => import('./pages/Payroll'))
 const FinancialDashboard = lazy(() => import('./pages/FinancialDashboard'))
@@ -102,6 +104,9 @@ export default function App() {
                 <Route path="/broadcast"       element={<ProtectedRoute adminOnly><Broadcast /></ProtectedRoute>} />
                 <Route path="/nonbuyers"       element={<ProtectedRoute adminOnly><Nonbuyers /></ProtectedRoute>} />
                 <Route path="/dpe-content"     element={<ProtectedRoute adminOnly><DpeContent /></ProtectedRoute>} />
+                <Route path="/checkride-content" element={<ProtectedRoute adminOnly><CheckrideContentReview /></ProtectedRoute>} />
+                {/* Admin-only until the products are approved for release. */}
+                <Route path="/checkride-prep"  element={<ProtectedRoute adminOnly><CheckridePrep /></ProtectedRoute>} />
                 <Route path="/reports"         element={<ProtectedRoute adminOnly><Reports /></ProtectedRoute>} />
                 <Route path="/payroll"         element={<ProtectedRoute adminOnly><Payroll /></ProtectedRoute>} />
                 <Route path="/financial-dashboard" element={<ProtectedRoute adminOnly><FinancialDashboard /></ProtectedRoute>} />
