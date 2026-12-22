@@ -174,7 +174,7 @@ function SimulatedOral({ certificateKey }) {
         <>
           <h3 className="card__title">Practice debrief</h3>
           <p>{debrief.summary}</p>
-          <ul>{debrief.perDomain?.map((d, i) => <li key={i}>{d.domain}: {d.verdict}. {d.note}</li>)}</ul>
+          <ul style={{ paddingLeft: 20 }}>{debrief.perDomain?.map((d, i) => <li key={i}>{d.domain}: {d.verdict}. {d.note}</li>)}</ul>
         </>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); if (answer.trim()) send('oral_message', { sessionId, message: answer }, answer) }}>

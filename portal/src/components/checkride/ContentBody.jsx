@@ -10,7 +10,7 @@ function Block({ label, children }) {
   )
 }
 
-const list = (items) => (items?.length ? <ul>{items.map((t, i) => <li key={i}>{t}</li>)}</ul> : null)
+const list = (items) => (items?.length ? <ul style={{ paddingLeft: 20 }}>{items.map((t, i) => <li key={i}>{t}</li>)}</ul> : null)
 
 export function Sources({ sources }) {
   return (

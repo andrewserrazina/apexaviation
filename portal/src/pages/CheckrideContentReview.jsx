@@ -103,7 +103,7 @@ export default function CheckrideContentReview() {
           {error && <div className="form-error" role="alert">{error}</div>}
           <div className="form-group">
             <label htmlFor="review-notes">Review notes (required to request changes)</label>
-            <textarea id="review-notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <textarea id="review-notes" rows={3} style={{ width: '100%' }} value={notes} onChange={(e) => setNotes(e.target.value)} />
           </div>
           <div className="modal-form__actions">
             {['draft', 'changes_requested'].includes(open.status) && (
