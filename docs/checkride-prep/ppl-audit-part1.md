@@ -11,13 +11,13 @@ Scope: categories eligibility, airworthiness, privileges, airspace, weather, per
 | eligibility | 28 | 17 | 11 |
 | airworthiness | 28 | 22 | 6 |
 | privileges | 38 | 26 | 12 |
-| airspace | 38 | 23 | 15 |
-| weather | 38 | 27 | 11 |
+| airspace | 38 | 24 | 14 |
+| weather | 38 | 29 | 9 |
 | performance | 28 | 23 | 5 |
 | aeromedical | 24 | 15 | 9 |
-| **All** | **222** | **153** | **69** |
+| **All** | **222** | **156** | **66** |
 
-Findings by severity: incorrect 14, outdated 2, unclear 29, duplicate 24. 36 replacement items are in `content/checkride-prep/private_airplane/questions/revisions-part1.json`; 61 new gap items are in `gaps-part1.json`.
+Findings by severity: incorrect 13, outdated 2, unclear 28, duplicate 23. 32 replacement items are in `content/checkride-prep/private_airplane/questions/revisions-part1.json`; 61 new gap items are in `gaps-part1.json`.
 
 "No finding" means the item was read and no material problem was identified. It is not a line-by-line verification of every sentence against a cited passage.
 
@@ -55,13 +55,13 @@ Findings by severity: incorrect 14, outdated 2, unclear 29, duplicate 24. 36 rep
 | priv-34 | duplicate | Substantially repeats priv-22 (safety pilot). | 14 CFR 91.109(c) |
 | priv-35 | incorrect | The old answer says added class ratings need category-specific aeronautical experience; 61.63(c) says they generally need not meet the training-time requirements. **Revised.** | 14 CFR 61.63; 14 CFR 61.31 |
 | asp-3 | duplicate | Duplicates asp-10 in substance; replaced with the call-sign acknowledgment case. **Revised.** | AIM 3-2-4; 14 CFR 91.215(b); 14 CFR 91.225(d) |
-| asp-4 | duplicate | Duplicates asp-11 in substance and tests only recall; replaced with the satellite-airport departure case. **Revised.** | 14 CFR 91.129; 14 CFR 91.117(b); FAA-H-8083-25C ch. 15 |
+| asp-4 | no finding | Reviewer correction: asp-11 does not cover the Class D entry requirement, so asp-4 is not a duplicate of it. Replacement withdrawn. | 14 CFR 91.129 |
 | asp-7 | unclear | Lists special use airspace without National Security Areas or controlled firing areas. | AIM 3-4-1 through 3-4-8 |
 | asp-11 | unclear | The old answer implies the after-hours class is charted; the AIM directs pilots to the Chart Supplement, and extensions behave differently by class. **Revised.** | AIM 3-2-6; 14 CFR 91.155; FAA Chart Supplement |
 | asp-12 | incorrect | The old question assumes a chart shows a restricted area as 'cold'; charts do not show current status. **Revised.** | AIM 3-4-3; AIM 3-4-9; 14 CFR 91.133 |
 | asp-14 | incorrect | The old answer omits the transponder and ADS-B Out requirement above a Class C ceiling. **Revised.** | 14 CFR 91.215(b); 14 CFR 91.225(d); AIM 3-2-4 |
 | asp-19 | unclear | The old answer says minimums vary but never states them. **Revised.** | 14 CFR 91.155; AIM 3-2-6 |
-| asp-23 | incorrect | The old answer says warning areas are typically over international waters only; the AIM places them from 3 NM off the coast, over domestic or international waters or both. **Revised.** | AIM 3-4-4; AIM 3-4-9 |
+| asp-23 | unclear | The old answer says warning areas are typically over international waters; the AIM defines them from 3 NM off the coast, over domestic or international waters or both. **Revised.** | AIM 3-4-4; AIM 3-4-9 |
 | asp-27 | unclear | The old answer describes a corridor as unrestricted laterally and vertically and omits flyways. **Revised.** | AIM 3-5-5; 14 CFR 91.117(c) |
 | asp-28 | duplicate | asp-6 covers the same Class G minimums. | 14 CFR 91.155 |
 | asp-30 | outdated | The regulation now names the Gulf of America; the old answer uses the former name. **Revised.** | 14 CFR 91.225; AIM 3-2-6 |
@@ -70,10 +70,10 @@ Findings by severity: incorrect 14, outdated 2, unclear 29, duplicate 24. 36 rep
 | asp-36 | duplicate | Repeats asp-22 and asp-23; also says restricted areas require permission without the 'when active' qualifier. Retire. | AIM 3-4-3; 14 CFR 91.133 |
 | asp-37 | unclear | The old answer contains no symbology and only says that practice is needed. **Revised.** | AIM 3-2-5; AIM 3-2-6; FAA Aeronautical Chart Users' Guide |
 | wx-2 | outdated | The old answer gives 24-30 hours loosely and teaches BECMG while omitting FM and PROB30 used in NWS TAFs. **Revised.** | FAA-H-8083-28B ch. 27; FAA-H-8083-28B ch. 24 |
-| wx-4 | unclear | The old answer states textual CONUS AIRMETs were discontinued in January 2025, which the current AIM and handbook text do not support. **Revised.** | AIM 7-1-6; FAA-H-8083-28B ch. 26 |
+| wx-4 | no finding | Reviewer correction: CONUS text AIRMETs were retired on or about 27 January 2025 (NWS SCN 24-92), so the old answer is correct. The AIM and handbook text is stale. Replacement withdrawn. | NWS SCN 24-92 |
 | wx-8 | incorrect | The old item cites Area IX, which is Emergency Operations, and omits decoding limits. **Revised.** | FAA-H-8083-28B ch. 27 |
-| wx-20 | unclear | The old answer assigns 'chance' and 'likely' percentage ranges to aviation forecasts with no supporting aviation source. **Revised.** | FAA-H-8083-28B ch. 27 |
-| wx-24 | unclear | The old answer relies on an announcement that cannot be verified here and mixes criteria; AIM and handbook differ, now stated as a caveat. **Revised.** | AIM 7-1-6; FAA-H-8083-28B ch. 26 |
+| wx-20 | unclear | The chance/likely percentages are public-forecast (precipitation probability) usage, not TAF usage. The old answer was not shown to be wrong. Replacement withdrawn; instructor decision. | FAA-H-8083-28B ch. 27 |
+| wx-24 | no finding | Reviewer correction: the announced change is real (NWS SCN 26-85, 1-hour validity from about 1 December 2026) and the listed criteria match the handbook. Replacement withdrawn. | NWS SCN 26-85; FAA-H-8083-28B ch. 26 |
 | wx-30 | unclear | The old answer mixes the standard lapse rate with the convergence rate and duplicates wx-31. **Revised.** | FAA-H-8083-25C ch. 12 |
 | wx-31 | duplicate | Lapse-rate portion overlaps wx-30; the stability content is unique, keep it. | FAA-H-8083-25C ch. 12 |
 | wx-33 | duplicate | Same as wx-29 (ceiling definition). | FAA-H-8083-28B ch. 24 |
@@ -101,7 +101,7 @@ Findings by severity: incorrect 14, outdated 2, unclear 29, duplicate 24. 36 rep
 - **Misfiled references.** wx-8 cites Area IX for navigation planning and aw-24 cross-references Area IX for VOR checks; Area IX is Emergency Operations. Several privilege items use "Related Area ..." rather than an element.
 - **No sources on items.** Production rows have no source field; regulation numbers appear only sometimes, inside the answer or reference string.
 - **Rules stated without their limits.** Typical errors drop a qualifier (tailwheel full stop, shoulder harness for all occupants, 91.21 applicability, equipment above a Class C ceiling, the 8,000-foot scuba threshold).
-- **Duplicates.** Later-numbered items often repeat earlier ones, mostly in airspace, weather and aeromedical. The brief flagged asp-3/asp-4 and perf-5/perf-6: asp-3 and asp-4 overlap asp-10 and asp-11 and are replaced; perf-5 and perf-6 (takeoff versus landing factors) share a template but test different things, so they were kept.
+- **Duplicates.** Later-numbered items often repeat earlier ones, mostly in airspace, weather and aeromedical. The brief flagged asp-3/asp-4 and perf-5/perf-6: asp-3 overlaps asp-10 and is replaced; asp-4 is kept; perf-5 and perf-6 (takeoff versus landing factors) share a template but test different things, so they were kept.
 - **Recall-only items.** Some items have no judgment content (asp-37 and aeromed-8, both replaced).
 - **Claims about examiners.** Several evaluator and real-world notes describe what examiners "frequently" or "favorite" do (for example aw-1, aw-3, aw-24, wx-1). These are unsupported under the editorial rules and should be removed in a copy edit; they were not treated as findings above.
 
@@ -109,8 +109,8 @@ Findings by severity: incorrect 14, outdated 2, unclear 29, duplicate 24. 36 rep
 
 - BasicMed (14 CFR 61.113(i), Part 68): priv-3 matches the current weight, occupant, passenger, speed and altitude limits.
 - Medical durations (61.23(d)) and recency (61.56, 61.57) were checked against the current eCFR text.
-- Convective SIGMET validity: the AIM text says up to 1 hour, the Aviation Weather Handbook says 2 hours. Both are noted in the wx-24 replacement.
-- AIRMET text bulletins: the current AIM and handbook still refer to them, contrary to wx-4.
+- Convective SIGMET validity is 1 hour from about 1 December 2026 (NWS SCN 26-85). The downloaded Aviation Weather Handbook still says 2 hours.
+- CONUS text AIRMETs were retired in January 2025 (NWS SCN 24-92), although the downloaded AIM and handbook still mention them. wx-4 is correct.
 - 14 CFR 91.225 was amended in November 2026 and now names the Gulf of America.
 - The eCFR text for 91.403 and 91.409 carries a notice of an amendment published at 91 FR 72405 (November 10, 2026) whose content was not reviewed. Recheck aw-3, aw-4, aw-5 and aw-26 before approval.
 

@@ -83,7 +83,7 @@
     "category": "eligibility",
     "difficulty": 1,
     "question": "You are 16 and have finished every training requirement for Private Pilot ASEL. Can you take the practical test today?",
-    "model_answer": "No. To be eligible for the practical test itself I must meet the age requirement for the certificate, which is 17 for an airplane rating. Finishing the training early does not change that. I would use the time to keep proficiency, watch that my knowledge test stays within 24 calendar months and keep my preparation endorsement inside 2 calendar months of the test.",
+    "model_answer": "No. To be eligible for the practical test itself I must meet the age requirement for the certificate, which is 17 for an airplane rating. Finishing the training early does not change that. I would use the time to keep proficiency, watch that my knowledge test stays within 24 calendar months and make sure my logged practical-test preparation falls within the 2 calendar months before the month of application.",
     "explanation": "The age limit is written into the practical-test prerequisites, so it is not a matter of examiner preference. An applicant who is not yet eligible cannot be tested, however ready the flying may be, so scheduling has to respect it.",
     "common_mistakes": [
       "Believing the test can be taken early and the certificate issued later",
@@ -117,7 +117,7 @@
     "category": "airworthiness",
     "difficulty": 2,
     "question": "The logbooks show the transponder was last tested 30 months ago. You planned a VFR flight that stays outside all airspace requiring a transponder. Can you just leave it on 1200 and go?",
-    "model_answer": "No. An ATC transponder may not be used unless it was tested and inspected within the preceding 24 calendar months, so I cannot operate it, regardless of airspace. But with an operable, maintained transponder I must use it in controlled airspace. I would get it tested, or before flying treat it as inoperative equipment under 91.213, confirm no required airspace is involved, and coordinate any needed ATC authorization.",
+    "model_answer": "No. An ATC transponder may not be used unless it was tested and inspected within the preceding 24 calendar months, so I cannot operate it, regardless of airspace. Once it is current, an operable transponder must also be on in controlled airspace. I would get it tested, or before flying treat it as inoperative equipment under 91.213, confirm no required airspace is involved, and coordinate any needed ATC authorization.",
     "explanation": "The 24-month test in 91.413 attaches to using the transponder. The separate 91.411 static and altimeter test applies to IFR operations in controlled airspace. So the airspace question and the equipment-use question are separate, and both need an answer before departure.",
     "common_mistakes": [
       "Thinking the lapse matters only in Class B or C",
@@ -126,7 +126,7 @@
     "dpe_evaluating": "Whether the applicant applies the correct rule to VFR use of an out-of-date transponder.",
     "real_world": "Check the date before dispatch; a lapsed test can change your route and requires more than avoiding a shelf.",
     "requirement_level": "regulatory",
-    "caveats": "Whether and how the unit can be deactivated and placarded depends on the airplane and 91.213(d); involve maintenance.",
+    "caveats": "Whether and how the unit can be deactivated and placarded depends on the airplane and 91.213(d); involve maintenance. If ADS-B Out depends on the transponder, turning it off affects that requirement too.",
     "follow_ups": [
       "Which airspace requires a transponder and ADS-B Out?",
       "What does 91.411 require and for whom?"
@@ -172,6 +172,9 @@
       "Why might the POH now have a supplement?"
     ],
     "sources": [
+      {
+        "ref": "14 CFR 1.1"
+      },
       {
         "ref": "14 CFR 91.417(a)"
       },
@@ -238,7 +241,7 @@
     "explanation": "The flight review and passenger recency are separate clocks. Legal currency is a minimum and does not show I am proficient for today's conditions. A pilot can satisfy one and fail the other, so each is checked separately before every flight with passengers.",
     "common_mistakes": [
       "Saying all day landings may be touch-and-go, including tailwheel",
-      "Confusing 90 days with 90 calendar days of a month-end window"
+      "Counting the 90-day window in calendar months"
     ],
     "dpe_evaluating": "Whether the applicant can apply each recency rule and distinguish currency from proficiency.",
     "real_world": "Check dates in your logbook before inviting anyone, not at the airplane.",
@@ -460,43 +463,6 @@
     "revision_reason": "Duplicates asp-10 in substance; replaced with the call-sign acknowledgment case."
   },
   {
-    "id": "PPL-Q-REV-asp-4",
-    "acs": [
-      "PA.I.E.K1",
-      "PA.III.A.K2"
-    ],
-    "category": "airspace",
-    "difficulty": 2,
-    "question": "You depart a satellite airport without a tower that lies inside a Class D surface area. What communication is required?",
-    "model_answer": "When departing a non-towered satellite airport within Class D, I must establish two-way radio communication with the ATC facility having jurisdiction as soon as practicable after departure and maintain it while in the airspace. I would know the tower frequency before taxi, comply with published traffic patterns and avoid the primary airport's traffic. From a towered field, I talk to that tower before moving. Near the primary airport at or below 2,500 feet AGL the 200-knot limit applies.",
-    "explanation": "Departing inside the airspace means I cannot call before entering it, so the rule asks for contact promptly after takeoff. Knowing the frequency beforehand matters because the first minutes after takeoff are busy and close to the primary airport's traffic.",
-    "common_mistakes": [
-      "Waiting until clear of the area without calling",
-      "Assuming Class D equipment rules require a transponder by themselves"
-    ],
-    "dpe_evaluating": "Whether the applicant knows Class D operating requirements beyond the arrival case.",
-    "real_world": "Find the frequency in the Chart Supplement before startup.",
-    "requirement_level": "regulatory",
-    "caveats": "91.129 governs; transponder and ADS-B needs depend on surrounding airspace such as a Mode C veil.",
-    "follow_ups": [
-      "How does this differ when the tower is closed?",
-      "What if your radio fails after takeoff?"
-    ],
-    "sources": [
-      {
-        "ref": "14 CFR 91.129"
-      },
-      {
-        "ref": "14 CFR 91.117(b)"
-      },
-      {
-        "ref": "FAA-H-8083-25C ch. 15"
-      }
-    ],
-    "revises": "asp-4",
-    "revision_reason": "Duplicates asp-11 in substance and tests only recall; replaced with the satellite-airport departure case."
-  },
-  {
     "id": "PPL-Q-REV-asp-11",
     "acs": [
       "PA.I.E.K1",
@@ -505,7 +471,7 @@
     "category": "airspace",
     "difficulty": 2,
     "question": "A tower closes at night. What airspace is the surface area then, and where do you find out?",
-    "model_answer": "It does not follow one rule. A part-time Class D surface area changes to either a Class E surface area or Class G, and the airport's Chart Supplement entry states 'other times Class E' or 'other times Class G'. I check that entry and NOTAMs. If it becomes Class E, surface-area arrival extensions remain; if it becomes Class G, they change with it. Weather minimums and communication practice follow from the class then in effect.",
+    "model_answer": "While the tower is open, Class D typically runs from the surface to about 2,500 feet above the airport, with the actual shape charted. After closing it does not follow one rule. A part-time Class D surface area changes to either a Class E surface area or Class G, and the airport's Chart Supplement entry states 'other times Class E' or 'other times Class G'. I check that entry and NOTAMs. If it becomes Class E, surface-area arrival extensions remain; if it becomes Class G, they change with it. Weather minimums and communication practice follow from the class then in effect.",
     "explanation": "The chart depicts the tower-open airspace; the after-hours class comes from the Chart Supplement. Because surface areas and their extensions change differently, the same airport can carry different requirements by day and by night, so verify the published entry.",
     "common_mistakes": [
       "Assuming it always becomes Class G",
@@ -615,7 +581,7 @@
     "category": "airspace",
     "difficulty": 2,
     "question": "You are 600 feet above the ground where the Class E floor is 700 feet AGL. What airspace are you in and what VFR minimums apply?",
-    "model_answer": "I am in Class G. In an airplane at or below 1,200 feet AGL, by day I need 1 statute mile flight visibility and must remain clear of clouds. At night I need 3 miles and 500 below, 1,000 above and 2,000 horizontal, except in the traffic pattern within half a mile of the runway where 1 mile and clear of clouds is allowed. If I climb to 700 feet, E minimums above that floor apply.",
+    "model_answer": "I am in Class G. In an airplane at or below 1,200 feet AGL, by day I need 1 statute mile flight visibility and must remain clear of clouds. At night I need 3 miles and 500 below, 1,000 above and 2,000 horizontal, except in the traffic pattern within half a mile of the runway where 1 mile and clear of clouds is allowed. If I climb above 700 feet, E minimums above that floor apply.",
     "explanation": "Airspace class follows altitude, so minimums can change during a climb over the same spot. Naming the class at the altitude actually flown is the only reliable way to pick the correct visibility and cloud distances.",
     "common_mistakes": [
       "Using Class E minimums below the floor",
@@ -671,7 +637,7 @@
       }
     ],
     "revises": "asp-23",
-    "revision_reason": "The old answer says warning areas are typically over international waters only; the AIM places them from 3 NM off the coast, over domestic or international waters or both."
+    "revision_reason": "The old answer says warning areas are typically established over international waters; the AIM defines them from 3 NM off the coast, over domestic or international waters or both."
   },
   {
     "id": "PPL-Q-REV-asp-27",
@@ -810,39 +776,6 @@
     "revision_reason": "The old answer gives 24-30 hours loosely and teaches BECMG while omitting FM and PROB30 used in NWS TAFs."
   },
   {
-    "id": "PPL-Q-REV-wx-4",
-    "acs": [
-      "PA.I.C.K2g"
-    ],
-    "category": "weather",
-    "difficulty": 2,
-    "question": "What is the difference between an AIRMET and a SIGMET, and how do you use each?",
-    "model_answer": "AIRMETs warn of hazards below SIGMET intensity that matter greatly to light aircraft: IFR conditions, mountain obscuration, moderate icing and turbulence, freezing levels, low-level wind shear and sustained surface winds over 30 knots. Over the contiguous U.S. they are displayed graphically as snapshots. A SIGMET covers severe or extreme turbulence, severe icing, dust or sandstorms and volcanic ash and is valid up to 4 hours. Thunderstorm hazards come as Convective SIGMETs.",
-    "explanation": "Lower severity does not mean low risk for a trainer. Between graphical AIRMET times, assume the hazard exists unless a start or end is stated. The names describe intensity and type, so choose the response by what the hazard would do to your airplane, not by the label.",
-    "common_mistakes": [
-      "Ignoring AIRMETs as advisory only",
-      "Assuming no hazard between two snapshot times"
-    ],
-    "dpe_evaluating": "Whether the applicant applies inflight advisories to a light-airplane decision.",
-    "real_world": "IFR and mountain obscuration AIRMETs are often the reason a VFR flight is delayed.",
-    "requirement_level": "regulatory",
-    "caveats": "The AIM and Aviation Weather Handbook still refer to text AIRMET bulletins; product formats have been changing, so check what your weather source currently issues. Alaska and Hawaii differ.",
-    "follow_ups": [
-      "What does G-AIRMET interpolation mean for your ETA?",
-      "Which advisories appear over FIS-B?"
-    ],
-    "sources": [
-      {
-        "ref": "AIM 7-1-6"
-      },
-      {
-        "ref": "FAA-H-8083-28B ch. 26"
-      }
-    ],
-    "revises": "wx-4",
-    "revision_reason": "The old answer states textual CONUS AIRMETs were discontinued in January 2025, which the current AIM and handbook text do not support."
-  },
-  {
     "id": "PPL-Q-REV-wx-8",
     "acs": [
       "PA.I.C.K2e",
@@ -872,71 +805,6 @@
     ],
     "revises": "wx-8",
     "revision_reason": "The old item cites Area IX, which is Emergency Operations, and omits decoding limits."
-  },
-  {
-    "id": "PPL-Q-REV-wx-20",
-    "acs": [
-      "PA.I.C.K2c",
-      "PA.I.C.R2b"
-    ],
-    "category": "weather",
-    "difficulty": 2,
-    "question": "A TAF shows PROB30 with thunderstorms around your arrival time. What does that mean for your plan?",
-    "model_answer": "In an NWS TAF, PROB30 is the forecaster's assessment of a 30 percent chance of a thunderstorm or precipitation event, with its conditions, during that period. It is the only PROB group NWS TAFs use. I do not treat it as unlikely to matter: if a thunderstorm at arrival would be unacceptable, I need a way out, such as arriving earlier, carrying fuel for a delay or an alternate, or not going. I update the forecast close to departure.",
-    "explanation": "Probability and consequence are separate; a low chance of a severe hazard still needs a plan. Forecast uncertainty is information: it tells you to carry options, such as fuel and an alternate, rather than to guess which outcome will occur.",
-    "common_mistakes": [
-      "Reading 30 percent as 'it will not happen'",
-      "Borrowing public-forecast percentage words for a TAF"
-    ],
-    "dpe_evaluating": "Whether the applicant adjusts plans to forecast uncertainty.",
-    "real_world": "Decide your diversion trigger before takeoff, not when the cell is in view.",
-    "requirement_level": "mixed",
-    "caveats": "Regulatory: none specific. The product definition is from the handbook; the planning response is recommended practice. Military and international TAFs may use PROB40.",
-    "follow_ups": [
-      "What would make you cancel?",
-      "What inflight sources would you monitor?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-28B ch. 27"
-      }
-    ],
-    "revises": "wx-20",
-    "revision_reason": "The old answer assigns 'chance' and 'likely' percentage ranges to aviation forecasts with no supporting aviation source."
-  },
-  {
-    "id": "PPL-Q-REV-wx-24",
-    "acs": [
-      "PA.I.C.K2g",
-      "PA.I.C.K3h"
-    ],
-    "category": "weather",
-    "difficulty": 2,
-    "question": "What prompts a Convective SIGMET, and how long should you regard it as current?",
-    "model_answer": "Convective SIGMETs cover significant thunderstorm hazards in the contiguous U.S.: severe thunderstorms, including surface winds of 50 knots or more, hail of 3/4 inch or more or tornadoes; embedded thunderstorms; lines of thunderstorms; and widespread heavy precipitation. Any one implies severe or greater turbulence, severe icing and low-level wind shear. Bulletins are issued hourly at 55 past. I use the valid-until time printed on the bulletin and look for the newer one.",
-    "explanation": "The advisory implies several hazards at once, so avoidance is the only sensible response for a trainer. Short validity reflects how quickly convection changes, so an older bulletin can understate both the location and the extent of the hazard.",
-    "common_mistakes": [
-      "Believing no advisory means no convective hazard",
-      "Assuming a fixed validity instead of reading the bulletin"
-    ],
-    "dpe_evaluating": "Whether the applicant uses convective advisories strategically.",
-    "real_world": "Give the area wide berth and watch trends, not only the polygon edge.",
-    "requirement_level": "regulatory",
-    "caveats": "Sources differ: the AIM change incorporated in the current text says forecasts are valid up to 1 hour, while the Aviation Weather Handbook still says 2 hours, and the two list criteria thresholds differently (the handbook gives a 60-mile line and 40 percent coverage). Verify against the current product.",
-    "follow_ups": [
-      "Which hazards come with any Convective SIGMET?",
-      "What would you do if one covered your destination?"
-    ],
-    "sources": [
-      {
-        "ref": "AIM 7-1-6"
-      },
-      {
-        "ref": "FAA-H-8083-28B ch. 26"
-      }
-    ],
-    "revises": "wx-24",
-    "revision_reason": "The old answer relies on an announcement that cannot be verified here and mixes criteria; AIM and handbook differ, now stated as a caveat."
   },
   {
     "id": "PPL-Q-REV-wx-30",
@@ -1012,7 +880,7 @@
     "category": "performance",
     "difficulty": 3,
     "question": "Before takeoff on a short runway in your single-engine trainer, how do you decide where you will abort?",
-    "model_answer": "I take the computed ground roll and pick a visible point by which the airplane should be airborne, or at a chosen fraction of rotation speed, with enough runway left to stop. I brief it aloud: if engine indications are abnormal, acceleration is sluggish, or I reach the point without the expected speed or liftoff, I close the throttle and brake. I set it conservatively because actual performance differs from the chart.",
+    "model_answer": "I take the computed ground roll and pick a visible point by which the airplane should be airborne, or should have reached a chosen fraction of rotation speed, with enough runway left to stop. I brief it aloud: if engine indications are abnormal, acceleration is sluggish, or I reach the point without the expected speed or liftoff, I close the throttle and brake. I set it conservatively because actual performance differs from the chart.",
     "explanation": "A decision made before the roll removes hesitation when runway is disappearing. It also turns a vague sense that the takeoff feels slow into a specific test, checked at a known place while stopping is still possible.",
     "common_mistakes": [
       "Deciding only when the fence is close",

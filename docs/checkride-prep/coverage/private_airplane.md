@@ -7,7 +7,7 @@ flight; their coverage is shown for information and is not a target.
 
 | Area | Title | Knowledge | Risk | Skill |
 |---|---|---:|---:|---:|
-| I | Preflight Preparation | 53/85 | 15/27 | 0/21 |
+| I | Preflight Preparation | 51/85 | 15/27 | 0/21 |
 | II | Preflight Procedures | 22/28 | 11/17 | 0/23 |
 | III | Airport and Seaplane Base Operations | 7/13 | 4/6 | 0/9 |
 | IV | Takeoffs, Landings, and Go-Arounds | 28/28 | 90/90 | 0/99 |
@@ -65,11 +65,11 @@ ACS references: 14 CFR part 91; AC 91-92; AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-H
 | PA.I.C.K1 | Knowledge | Sources of weather data (e.g., National Weather Service, Flight Service) for flight planning purposes. | PPL-Q-I-C-001 |
 | PA.I.C.K2a | Knowledge | a. Airport Observations (METAR and SPECI) and Pilot Observations (PIREP) | — |
 | PA.I.C.K2b | Knowledge | b. Surface Analysis Chart, Ceiling and Visibility Chart (CVA) | PPL-Q-I-C-002 |
-| PA.I.C.K2c | Knowledge | c. Terminal Aerodrome Forecasts (TAF) | PPL-Q-REV-wx-2, PPL-Q-REV-wx-20 |
+| PA.I.C.K2c | Knowledge | c. Terminal Aerodrome Forecasts (TAF) | PPL-Q-REV-wx-2 |
 | PA.I.C.K2d | Knowledge | d. Graphical Forecasts for Aviation (GFA) | — |
 | PA.I.C.K2e | Knowledge | e. Wind and Temperature Aloft Forecast (FB) | PPL-Q-I-C-004, PPL-Q-REV-wx-8 |
 | PA.I.C.K2f | Knowledge | f. Convective Outlook (AC) | PPL-Q-I-C-003 |
-| PA.I.C.K2g | Knowledge | g. Inflight Aviation Weather Advisories including Airmen's Meteorological Information (AIRMET), Significant Meteorological Information (SIGMET), and Convective SIGMET | PPL-Q-REV-wx-4, PPL-Q-REV-wx-24 |
+| PA.I.C.K2g | Knowledge | g. Inflight Aviation Weather Advisories including Airmen's Meteorological Information (AIRMET), Significant Meteorological Information (SIGMET), and Convective SIGMET | — |
 | PA.I.C.K3a | Knowledge | a. Atmospheric composition and stability | PPL-Q-I-C-006 |
 | PA.I.C.K3b | Knowledge | b. Wind (e.g., windshear, mountain wave, factors affecting wind, etc.) | PPL-Q-I-C-005 |
 | PA.I.C.K3c | Knowledge | c. Temperature and heat exchange | PPL-Q-I-C-006, PPL-Q-REV-wx-30 |
@@ -77,7 +77,7 @@ ACS references: 14 CFR part 91; AC 91-92; AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-H
 | PA.I.C.K3e | Knowledge | e. Weather system formation, including air masses and fronts | PPL-Q-I-C-007 |
 | PA.I.C.K3f | Knowledge | f. Clouds | PPL-Q-I-C-008 |
 | PA.I.C.K3g | Knowledge | g. Turbulence | — |
-| PA.I.C.K3h | Knowledge | h. Thunderstorms and microbursts | PPL-Q-REV-wx-24 |
+| PA.I.C.K3h | Knowledge | h. Thunderstorms and microbursts | — |
 | PA.I.C.K3i | Knowledge | i. Icing and freezing level information | — |
 | PA.I.C.K3j | Knowledge | j. Fog/mist | — |
 | PA.I.C.K3k | Knowledge | k. Frost | PPL-Q-I-C-009 |
@@ -87,7 +87,7 @@ ACS references: 14 CFR part 91; AC 91-92; AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-H
 | PA.I.C.R1b | Risk management | b. Personal weather minimums | — |
 | PA.I.C.R1c | Risk management | c. Hazardous weather conditions, including known or forecast icing or turbulence aloft | PPL-Q-I-C-003, PPL-Q-I-C-009 |
 | PA.I.C.R2a | Risk management | a. Installed onboard weather equipment | PPL-Q-I-C-011 |
-| PA.I.C.R2b | Risk management | b. Aviation weather reports and forecasts | PPL-Q-I-C-001, PPL-Q-REV-wx-20 |
+| PA.I.C.R2b | Risk management | b. Aviation weather reports and forecasts | PPL-Q-I-C-001 |
 | PA.I.C.R2c | Risk management | c. Inflight weather resources | PPL-Q-I-C-011 |
 | PA.I.C.S1 | Skill | Use available aviation weather resources to obtain an adequate weather briefing. | — |
 | PA.I.C.S2 | Skill | Analyze the implications of at least three of the conditions listed in K3a through K3l, using actual weather or weather conditions provided by the evaluator. | — |
@@ -126,7 +126,7 @@ ACS references: 14 CFR parts 71, 91, 93; AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-H-
 
 | Element | Type | ACS wording | Covered by |
 |---|---|---|---|
-| PA.I.E.K1 | Knowledge | Airspace classes and associated requirements and limitations. | PPL-Q-REV-priv-12, PPL-Q-REV-asp-3, PPL-Q-REV-asp-4, PPL-Q-REV-asp-11, PPL-Q-REV-asp-14, PPL-Q-REV-asp-19 +2 |
+| PA.I.E.K1 | Knowledge | Airspace classes and associated requirements and limitations. | PPL-Q-REV-priv-12, PPL-Q-REV-asp-3, PPL-Q-REV-asp-11, PPL-Q-REV-asp-14, PPL-Q-REV-asp-19, PPL-Q-REV-asp-27 +1 |
 | PA.I.E.K2 | Knowledge | Chart symbols. | PPL-Q-REV-asp-11, PPL-Q-REV-asp-37 |
 | PA.I.E.K3 | Knowledge | Special use airspace (SUA), special flight rules areas (SFRA), temporary flight restrictions (TFR), and other airspace areas. | PPL-Q-I-E-001, PPL-Q-REV-asp-12, PPL-Q-REV-asp-23, PPL-Q-REV-asp-27, PPL-Q-REV-xc-14 |
 | PA.I.E.K4 | Knowledge | Special visual flight rules (VFR) requirements. | — |
@@ -318,7 +318,7 @@ ACS references: 14 CFR part 91; AIM; FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-25
 | Element | Type | ACS wording | Covered by |
 |---|---|---|---|
 | PA.III.A.K1 | Knowledge | How to obtain appropriate radio frequencies. | PPL-Q-III-A-001 |
-| PA.III.A.K2 | Knowledge | Proper radio communication procedures and air traffic control (ATC) phraseology. | PPL-Q-III-A-002, PPL-Q-REV-asp-4 |
+| PA.III.A.K2 | Knowledge | Proper radio communication procedures and air traffic control (ATC) phraseology. | PPL-Q-III-A-002 |
 | PA.III.A.K3 | Knowledge | ATC light signal recognition. | — |
 | PA.III.A.K4 | Knowledge | Appropriate use of transponder(s). | PPL-Q-III-A-003 |
 | PA.III.A.K5 | Knowledge | Lost communication procedures. | PPL-S-P2-05 |
@@ -1122,7 +1122,7 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 
 | Reference | Title | Items citing it |
 |---|---|---:|
-| 14 CFR 1.1 | General definitions | 1 |
+| 14 CFR 1.1 | General definitions | 2 |
 | 14 CFR 61.3 | Requirement for certificates, ratings, privileges, and authorizations | 2 |
 | 14 CFR 61.23 | Medical certificates: Requirement and duration | 1 |
 | 14 CFR 61.29 | Replacement of a lost or destroyed airman or medical certificate or knowledge test report | 1 |
@@ -1147,11 +1147,10 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | 14 CFR 91.107 | Use of safety belts, shoulder harnesses, and child restraint systems | 3 |
 | 14 CFR 91.109 | Flight instruction; Simulated instrument flight and certain flight tests | 1 |
 | 14 CFR 91.113 | Right-of-way rules: Except water operations | 6 |
-| 14 CFR 91.117 | Aircraft speed | 3 |
+| 14 CFR 91.117 | Aircraft speed | 2 |
 | 14 CFR 91.119 | Minimum safe altitudes: General | 4 |
 | 14 CFR 91.123 | Compliance with ATC clearances and instructions | 2 |
 | 14 CFR 91.126 | Operating on or in the vicinity of an airport in Class G airspace | 1 |
-| 14 CFR 91.129 | Operations in Class D airspace | 1 |
 | 14 CFR 91.133 | Restricted and prohibited areas | 1 |
 | 14 CFR 91.137 | Temporary flight restrictions in the vicinity of disaster/hazard areas | 1 |
 | 14 CFR 91.141 | Flight restrictions in the proximity of the Presidential and other parties | 1 |
@@ -1231,7 +1230,7 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | AIM 7-1-2 | FAA WEATHER SERVICES | 1 |
 | AIM 7-1-4 | Graphical Forecasts for Aviation (GFA) | 1 |
 | AIM 7-1-5 | Preflight Briefing | 1 |
-| AIM 7-1-6 | Inflight Aviation Weather Advisories | 3 |
+| AIM 7-1-6 | Inflight Aviation Weather Advisories | 1 |
 | AIM 7-1-7 | Categorical Ceiling and Visibility Conditions | 1 |
 | AIM 7-1-9 | FLIGHT INFORMATION SERVICES (FIS) | 1 |
 | AIM 7-1-10 | Weather Observing Programs | 1 |
@@ -1277,7 +1276,6 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | FAA-H-8083-25C ch. 11 | Pilot's Handbook of Aeronautical Knowledge | 21 |
 | FAA-H-8083-25C ch. 12 | Pilot's Handbook of Aeronautical Knowledge | 10 |
 | FAA-H-8083-25C ch. 14 | Pilot's Handbook of Aeronautical Knowledge | 3 |
-| FAA-H-8083-25C ch. 15 | Pilot's Handbook of Aeronautical Knowledge | 1 |
 | FAA-H-8083-25C ch. 16 | Pilot's Handbook of Aeronautical Knowledge | 10 |
 | FAA-H-8083-25C ch. 17 | Pilot's Handbook of Aeronautical Knowledge | 4 |
 | FAA-H-8083-28B ch. 3 | Aviation Weather Handbook | 2 |
@@ -1290,8 +1288,7 @@ Editions: 14 CFR as issued 2026-12-11; AIM basic with Changes 1-3, dated July 9,
 | FAA-H-8083-28B ch. 18 | Aviation Weather Handbook | 1 |
 | FAA-H-8083-28B ch. 24 | Aviation Weather Handbook | 1 |
 | FAA-H-8083-28B ch. 25 | Aviation Weather Handbook | 1 |
-| FAA-H-8083-28B ch. 26 | Aviation Weather Handbook | 2 |
-| FAA-H-8083-28B ch. 27 | Aviation Weather Handbook | 5 |
+| FAA-H-8083-28B ch. 27 | Aviation Weather Handbook | 4 |
 | FAA-H-8083-28B ch. 28 | Aviation Weather Handbook | 1 |
 | FAA-S-ACS-6C |  | 2 |
 | POH/AFM |  | 86 |
