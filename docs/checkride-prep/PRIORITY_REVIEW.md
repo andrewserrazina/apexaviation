@@ -1,7 +1,11 @@
 # Live Private Pilot answers to fix first
 
 Current paying students see the "Live" text. Each was confirmed against a source by a second reviewer.
-Nothing has been changed in production. The "Proposed" text needs your approval.
+**Applied to production 2026-12-22** at the owner's request (migration
+`20261222210301_correct_fifteen_private_pilot_answers`). The text now live differs slightly from
+"Proposed" below: original questions were kept except asp-12, and short additions were made to
+priv-19, priv-20, aeromed-16, asp-30 and wx-2. The migration file holds the exact text.
+"Live answer" below is the previous text, also saved in `dpe_question_revision_backup`.
 
 ## elig-1
 

@@ -1,963 +1,963 @@
 [
-  {
-    "id": "PPL-Q-REV-ppl-aero-06",
-    "acs": [
-      "PA.VII.D.K2",
-      "PA.VII.D.R1"
-    ],
-    "category": "aerodynamics",
-    "difficulty": 3,
-    "question": "How would you tell a spin from a spiral dive, and why does the difference change what you do first?",
-    "model_answer": "In a spin the wing is stalled and yawing, so the airplane autorotates while indicated airspeed stays low and fairly steady. In a spiral dive the wing is not stalled: airspeed and load factor build quickly in a steep, tightening turn. For a spiral dive I reduce power to idle, apply enough forward pressure to unload the wing, roll level, then ease out of the dive gently and restore power. For a spin I follow the POH recovery, generically power idle, ailerons neutral, full opposite rudder, briskly forward elevator, then neutralize rudder and recover from the dive.",
-    "explanation": "Airspeed trend is the quickest clue. Pulling in a spiral dive tightens it and can overstress the airframe, while a spin needs the angle of attack reduced and the rotation stopped.",
-    "common_mistakes": [
-      "Judging by nose-low attitude alone",
-      "Pulling back first in a spiral dive",
-      "Rolling and pulling at the same time during the pullout"
-    ],
-    "dpe_evaluating": "Whether you can diagnose the aerodynamic state before choosing a control input.",
-    "real_world": "Spiral dives often follow disorientation or distraction, where the sound of rising airspeed may be the first cue.",
-    "requirement_level": "mixed",
-    "caveats": "The POH/AFM spin procedure overrides the generic sequence. Some airplanes transition from an incipient spin into a spiral dive.",
-    "follow_ups": [
-      "Why unload the wing before rolling level?",
-      "Why is the ball a poor guide to spin direction?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-3C ch. 5"
-      }
-    ],
-    "revises": "ppl-aero-06",
-    "revision_reason": "Used \"steep spiral\" (a commercial performance maneuver) for the unintended spiral dive, and gave no recovery sequence."
-  },
-  {
-    "id": "PPL-Q-REV-ppl-aero-14",
-    "acs": [
-      "PA.V.A.K2c"
-    ],
-    "category": "aerodynamics",
-    "difficulty": 2,
-    "question": "Why does maneuvering speed get lower as the airplane gets lighter?",
-    "model_answer": "At or below VA, a single full control input or gust should make the wing stall before it reaches the limit load factor. A lighter airplane has a lower 1 G stall speed, and it needs less lift to reach any given load factor, because load factor is lift divided by weight. So the speed at which the wing can just generate limit load is lower. VA falls roughly with the square root of the weight ratio. I use the POH value for my actual weight, or its stated method, not only the maximum-gross placard number.",
-    "explanation": "Maximum lift at a given airspeed does not depend on how heavy the airplane is. Divide that same lift by a smaller weight and the G load is higher, so the lighter airplane must be slower to stay protected.",
-    "common_mistakes": [
-      "Saying a light airplane can tolerate more speed",
-      "Treating VA as one fixed number",
-      "Assuming VA protects against repeated or combined inputs"
-    ],
-    "dpe_evaluating": "Whether you understand why the speed moves, not only that it does.",
-    "real_world": "A lightly loaded solo flight in turbulence may call for a noticeably slower speed than the placard.",
-    "requirement_level": "mixed",
-    "caveats": "Some airplanes publish an operating maneuvering speed (VO) instead; follow the POH.",
-    "follow_ups": [
-      "Your POH gives VA at maximum gross weight. How would you estimate it at your weight today?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 5"
-      },
-      {
-        "ref": "FAA-H-8083-3C ch. 10"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "ppl-aero-14",
-    "revision_reason": "The model answer did not explain the mechanism: the stall protecting the structure and the relationship between stall speed, weight and maneuvering speed."
-  },
-  {
-    "id": "PPL-Q-REV-ppl-aero-23",
-    "acs": [
-      "PA.IV.M.K1",
-      "PA.VII.B.R5"
-    ],
-    "category": "aerodynamics",
-    "difficulty": 2,
-    "question": "Explain the difference between a slip and a skid. Which do you use on purpose, and which is especially dangerous near a stall?",
-    "model_answer": "In a slip there is too much bank for the rate of turn; in a skid there is too much rate of turn for the bank. Intentional slips cross the controls, aileron one way and opposite rudder, to lose height without gaining speed or to hold the centerline in a crosswind. In a skid, usually excess inside rudder, the nose is pushed toward the inside of the turn while the airplane slides toward the outside, often with opposite aileron holding the bank. A stall from a skid can roll abruptly into a spin, so I never skid to fix an overshoot.",
-    "explanation": "A stall in a slip shows comparatively little yawing tendency. A skidding stall already has the yaw needed for autorotation and often gives little warning.",
-    "common_mistakes": [
-      "Calling all crossed controls a skid",
-      "Saying any slip will spin",
-      "Tightening a base-to-final turn with rudder"
-    ],
-    "dpe_evaluating": "Whether you understand coordination and the different risks of slips and skids.",
-    "real_world": "The skidding base-to-final turn happens low, where there is little altitude to recover.",
-    "requirement_level": "recommended",
-    "caveats": "Some airplanes restrict slips with flaps or with low fuel; check the POH.",
-    "follow_ups": [
-      "What does the inclinometer show in each?",
-      "What do you do instead of skidding on an overshoot?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-3C ch. 9"
-      },
-      {
-        "ref": "FAA-H-8083-3C ch. 5"
-      }
-    ],
-    "revises": "ppl-aero-23",
-    "revision_reason": "The description of a skid was wrong or confusing (\"yaws outward\"): excess inside rudder yaws the nose toward the inside of the turn while the airplane slides to the outside."
-  },
-  {
-    "id": "PPL-Q-REV-ppl-airport-01",
-    "acs": [
-      "PA.II.D.K4"
-    ],
-    "category": "airport-operations",
-    "difficulty": 2,
-    "question": "You are taxiing a tricycle-gear airplane with a strong wind from ahead and to the left. Where do you hold the controls, and what changes if the wind moves behind you?",
-    "model_answer": "With a quartering headwind from the left I hold the yoke left, which raises the left aileron and reduces the lift on the upwind wing, and keep the elevator about neutral. With a quartering tailwind from the left, I hold the upwind aileron down, so yoke to the right, and hold the elevator down, yoke forward, so the wind cannot get under the wing and tail. I check the windsock as I turn, keep taxi speed slow and use rudder for steering. I also follow any POH guidance.",
-    "explanation": "Picture the wind striking each surface. The control position is chosen so the wind pushes that surface down instead of lifting it. Taxiing is flying the wings at low speed, so the same reasoning follows every turn.",
-    "common_mistakes": [
-      "Memorizing \"climb into, dive away\" without picturing the surfaces",
-      "Forgetting to change inputs when the taxiway turns",
-      "Riding brakes instead of slowing with power"
-    ],
-    "dpe_evaluating": "Whether you can position controls correctly for any wind direction.",
-    "real_world": "A gust during a turn on the ramp can lift a wing if the controls are still set for the previous heading.",
-    "requirement_level": "recommended",
-    "caveats": "Tailwheel airplanes hold the elevator up in a headwind.",
-    "follow_ups": [
-      "You turn 180 degrees on the taxiway. Talk me through the control movements."
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-3C ch. 2"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "ppl-airport-01",
-    "revision_reason": "The model answer avoided the elevator position, the second half of crosswind taxi technique, and did not cover the quartering tailwind."
-  },
-  {
-    "id": "PPL-Q-REV-ppl-airport-10",
-    "acs": [
-      "PA.IV.N.R1",
-      "PA.IV.N.R2",
-      "PA.IV.N.R8"
-    ],
-    "category": "airport-operations",
-    "difficulty": 2,
-    "question": "You are on short final and the airplane ahead still has not cleared the runway. What do you do?",
-    "model_answer": "I go around, and I decide early rather than hoping it will exit. I add full power smoothly, set the climb attitude, carburetor heat cold if equipped, retract flaps in the increments the POH calls for, and climb at the proper speed. I offset slightly if needed to keep the other airplane in sight, without turning into pattern traffic. Once the airplane is under control I tell the tower I am going around, or announce it on CTAF. I do not need permission first.",
-    "explanation": "Aircraft control comes before the radio. The later the decision, the less speed, height and runway remain to absorb the configuration change. Deciding early turns a rushed recovery into a routine climb.",
-    "common_mistakes": [
-      "Waiting for ATC to instruct the go-around",
-      "Retracting all flaps at once",
-      "Turning low and slow to get out of the way"
-    ],
-    "dpe_evaluating": "Whether you discontinue promptly and fly the go-around in the right order.",
-    "real_world": "A go-around costs a few minutes; a late one can put two airplanes on the same pavement.",
-    "requirement_level": "recommended",
-    "caveats": "If the other airplane is departing, account for its climb path and wake. Follow any tower instruction consistent with safety.",
-    "follow_ups": [
-      "The other aircraft takes off as you go around. Where do you position yourself?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-3C ch. 9"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "ppl-airport-10",
-    "revision_reason": "The model answer made the go-around conditional on whether a landing could be \"assured\" and on ATC permission. A go-around for an occupied runway is the expected decision and needs no prior clearance."
-  },
-  {
-    "id": "PPL-Q-REV-ppl-airport-12",
-    "acs": [
-      "PA.IV.B.K1",
-      "PA.XI.A.K2"
-    ],
-    "category": "airport-operations",
-    "difficulty": 1,
-    "question": "What do the PAPI or VASI colors tell you, and what do they not guarantee?",
-    "model_answer": "On a two-bar VASI, red over red means low, red over white means on the glide path, and white over white means high. On a four-light PAPI, two white and two red is on path; three or four red means increasingly low; three or four white means increasingly high. The guidance is vertical only. It does not give alignment, confirm there is enough runway, or make an unstable approach acceptable, and obstacle protection is limited to a defined area near the extended centerline.",
-    "explanation": "A VASI glide path, usually 3 degrees, provides obstacle clearance within 10 degrees of the centerline out to 4 NM (a PAPI typically to 3.4 NM), so be aligned before descending on it.",
-    "common_mistakes": [
-      "Reversing high and low",
-      "Following the lights far off centerline",
-      "Ignoring NOTAMs or Chart Supplement notes about a narrowed or offset system"
-    ],
-    "dpe_evaluating": "Whether you can read the lights and keep them in context.",
-    "real_world": "At an unfamiliar or dark airport the lights are an objective check against visual illusion.",
-    "requirement_level": "recommended",
-    "caveats": "Glide angles and installations vary; some locations restrict the usable area.",
-    "follow_ups": [
-      "Where would you learn that a PAPI is offset or restricted?"
-    ],
-    "sources": [
-      {
-        "ref": "AIM 2-1-2"
-      },
-      {
-        "ref": "FAA Chart Supplement"
-      }
-    ],
-    "revises": "ppl-airport-12",
-    "revision_reason": "The model answer never stated what the light colors mean, which is the core of the question."
-  },
-  {
-    "id": "PPL-Q-REV-emerg-11",
-    "acs": [
-      "PA.IX.C.K5",
-      "PA.IX.C.R2"
-    ],
-    "category": "emergency",
-    "difficulty": 1,
-    "question": "A cabin door pops open just after liftoff. What do you do?",
-    "model_answer": "I fly the airplane first. A door opening in a light airplane seldom prevents it from flying, although there can be noise, buffeting and some roll or yaw. I do not reach for it or loosen my belt. I climb to pattern altitude, fly a normal pattern, complete the before-landing checklist and land normally, then close it on the ground. If I am still on the runway with room to stop, I reject the takeoff. I follow any POH procedure and brief the passenger to leave the door alone.",
-    "explanation": "The usual hazard is the pilot reaction: rushing into a steep low-altitude turn or losing speed control while focused on the door. Settling this in advance keeps a startling noise from becoming a loss of control.",
-    "common_mistakes": [
-      "Trying to latch it during the climb",
-      "Hurrying back with steep turns",
-      "Unfastening a harness to reach across"
-    ],
-    "dpe_evaluating": "Whether your first instinct is control of the airplane rather than the distraction.",
-    "real_world": "The noise is startling, so deciding in advance keeps the response calm.",
-    "requirement_level": "recommended",
-    "caveats": "Door and canopy effects differ greatly by design; some canopies or baggage doors are more serious. The POH governs.",
-    "follow_ups": [
-      "What if it is a baggage door?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-3C ch. 18"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "emerg-11",
-    "revision_reason": "The model answer warns against assuming an open door is negligible, while the real-world note called it \"mostly a non-event\". Added the handbook actions for a door that opens after liftoff."
-  },
-  {
-    "id": "PPL-Q-REV-emerg-16",
-    "acs": [
-      "PA.III.B.R1"
-    ],
-    "category": "emergency",
-    "difficulty": 1,
-    "question": "You had to maneuver hard to miss another airplane. What should you do about reporting it?",
-    "model_answer": "First I regain control and keep scanning. A near midair collision is proximity of less than 500 feet, or a situation a crew member says was a collision hazard. If I judge it was one, I report it promptly by radio or telephone to ATC or Flight Service, or in writing to the FSDO, and I say clearly that I wish to report a near midair collision, because ATC will not treat a casual remark as a report. I note time, position, altitude and what each aircraft did. I may also file a NASA ASRS report, which is a separate program.",
-    "explanation": "The NMAC program exists to find and reduce collision risks. Reports are investigated, so give accurate facts. Separately check whether NTSB Part 830 applies.",
-    "common_mistakes": [
-      "Assuming ATC logged it automatically",
-      "Confusing an NMAC report with an ASRS report",
-      "Guessing distances and presenting them as exact"
-    ],
-    "dpe_evaluating": "Whether you know how a near miss is reported and what it is not.",
-    "real_world": "Recording facts immediately gives a far more useful report than memory the next day.",
-    "requirement_level": "recommended",
-    "caveats": "An actual collision is a different matter and falls under NTSB notification rules.",
-    "follow_ups": [
-      "What would make this an immediate NTSB notification?"
-    ],
-    "sources": [
-      {
-        "ref": "AIM 7-7-3"
-      },
-      {
-        "ref": "49 CFR 830.5"
-      }
-    ],
-    "revises": "emerg-16",
-    "revision_reason": "Claimed the report is \"not a punitive process\"; the AIM says every NMAC report is investigated. Added the definition and the phrase to use."
-  },
-  {
-    "id": "PPL-Q-REV-acsys-6",
-    "acs": [
-      "PA.I.G.K1c"
-    ],
-    "category": "aircraft-systems",
-    "difficulty": 2,
-    "question": "How do a fixed-pitch and a constant-speed propeller differ for you as the pilot, and in what order do you change power with a constant-speed propeller?",
-    "model_answer": "A fixed-pitch propeller has one blade angle, so the throttle sets RPM, which also varies with airspeed. With a constant-speed propeller a governor changes blade angle to hold the RPM I select: the propeller control sets RPM and the throttle sets manifold pressure. To increase power I generally increase RPM first and then manifold pressure. To reduce power I reduce manifold pressure first and then RPM. I stay within the combinations and limits in the POH.",
-    "explanation": "The order avoids a high manifold pressure at too low an RPM, which can stress the engine. It is a way of staying within approved combinations.",
-    "common_mistakes": [
-      "Reversing the order",
-      "Claiming every high manifold pressure and low RPM setting is prohibited",
-      "Expecting RPM to show power loss on a governed propeller"
-    ],
-    "dpe_evaluating": "Whether you understand the system well enough to manage it, including recognizing symptoms on a different gauge.",
-    "real_world": "With a governed propeller, carburetor ice or power loss shows first on manifold pressure, not RPM.",
-    "requirement_level": "mixed",
-    "caveats": "Only relevant in detail if your airplane has this propeller; approved power settings come from the POH.",
-    "follow_ups": [
-      "How would carburetor ice appear with a constant-speed propeller?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 7"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "acsys-6",
-    "revision_reason": "The question and DPE note test power-change sequencing, but the model answer never gave it."
-  },
-  {
-    "id": "PPL-Q-REV-acsys-9",
-    "acs": [
-      "PA.IX.C.R1",
-      "PA.IX.C.R3"
-    ],
-    "category": "aircraft-systems",
-    "difficulty": 2,
-    "question": "In cruise on the left tank the engine starts running rough. Talk me through what you do.",
-    "model_answer": "I keep control, set a safe airspeed and pick a landing area while I still have options. Then I work the POH checklist flow: fuel selector to the fuller or other tank, auxiliary fuel pump on if the airplane calls for it, mixture adjusted, carburetor heat or alternate air on, magnetos checked, primer locked. I give each change a moment and note what improves it. If it smooths out, I still plan to land and have it inspected. If not, I declare as needed and land while power remains.",
-    "explanation": "Fuel, air and spark cover most causes, and the items quickest to fix come first. Carburetor heat on ice may make it run worse briefly before improving.",
-    "common_mistakes": [
-      "Troubleshooting before maintaining control",
-      "Removing carburetor heat because roughness briefly increased",
-      "Continuing to destination after it clears"
-    ],
-    "dpe_evaluating": "Whether you have an ordered, checklist-based response that keeps a landing option.",
-    "real_world": "Intermittent roughness that \"fixes itself\" is still a reason to get on the ground and find the cause.",
-    "requirement_level": "mixed",
-    "caveats": "Exact items and order are aircraft-specific.",
-    "follow_ups": [
-      "It smooths out after the tank change. Do you continue?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-3C ch. 18"
-      },
-      {
-        "ref": "FAA-H-8083-25C ch. 7"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "acsys-9",
-    "revision_reason": "The troubleshooting sequence omitted flying the airplane, choosing a landing area, switching tanks and the fuel pump."
-  },
-  {
-    "id": "PPL-Q-REV-acsys-11",
-    "acs": [
-      "PA.I.G.K1h",
-      "PA.IX.C.K2c"
-    ],
-    "category": "aircraft-systems",
-    "difficulty": 2,
-    "question": "You open the alternate static source inside the cabin. What do you expect the altimeter, airspeed indicator and VSI to do?",
-    "model_answer": "In a typical unpressurized light airplane, cabin pressure is a little lower than outside static pressure. So the altimeter reads slightly higher than actual, the airspeed indicator reads higher than actual, and the VSI shows a momentary climb and then settles. I use the POH correction figures for my airplane, since vents, windows and heater position can change the error. Knowing the direction matters: my real altitude and speed are lower than shown, so I add margin.",
-    "explanation": "Airflow around the fuselage creates a venturi effect that lowers cabin pressure. All three instruments read that lower reference. Because the error direction is predictable, you can plan margins before reading the exact correction.",
-    "common_mistakes": [
-      "Saying nothing changes",
-      "Saying the errors read low",
-      "Forgetting that the real airspeed is slower than indicated"
-    ],
-    "dpe_evaluating": "Whether you can predict the error direction and know where the numbers are.",
-    "real_world": "On approach, indicated numbers that read high mean less real margin over stall and terrain than they suggest.",
-    "requirement_level": "mixed",
-    "caveats": "Magnitude and even behaviour depend on the installation; the POH governs.",
-    "follow_ups": [
-      "Without an alternate source, what else might you do? What does it cost you?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 8"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "acsys-11",
-    "revision_reason": "Left the airspeed error direction vague; the PHAK states the typical direction of all three errors."
-  },
-  {
-    "id": "PPL-Q-REV-acsys-14",
-    "acs": [
-      "PA.I.G.K1b"
-    ],
-    "category": "aircraft-systems",
-    "difficulty": 1,
-    "question": "What is the difference between a plain flap and a Fowler flap, and which does your airplane have?",
-    "model_answer": "A plain flap is a hinged part of the trailing edge. Lowering it increases camber, which raises lift coefficient significantly, but drag also rises quickly, and the nose tends to pitch down. A Fowler flap moves aft as well as down, adding wing area as well as camber, so it gives a large lift increase, with little extra drag at small settings. I would then name my airplane's flap type, how it is actuated, its extension limit speed and what the POH says for takeoff, landing and failure.",
-    "explanation": "Area and camber are two separate ways to make more lift. Knowing which your wing uses explains how the airplane behaves as flaps move.",
-    "common_mistakes": [
-      "Saying flaps only add drag or only add lift",
-      "Claiming flaps raise the critical angle of attack",
-      "Not knowing your own flap system"
-    ],
-    "dpe_evaluating": "Whether you connect flap design to handling and to your airplane.",
-    "real_world": "Expect pitch and trim changes as flaps move, especially on a go-around.",
-    "requirement_level": "mixed",
-    "caveats": "Many trainers use slotted flaps; describe the one actually installed. Pitch effects vary by design.",
-    "follow_ups": [
-      "What happens if the flap motor fails with a partly discharged battery?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 6"
-      },
-      {
-        "ref": "FAA-H-8083-3C ch. 12"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "acsys-14",
-    "revision_reason": "Described a plain flap as mainly adding drag with a modest lift increase; the PHAK describes a significant lift increase along with much drag."
-  },
-  {
-    "id": "PPL-Q-REV-acsys-21",
-    "acs": [
-      "PA.I.G.K1c"
-    ],
-    "category": "aircraft-systems",
-    "difficulty": 2,
-    "question": "You pull carburetor heat on in a fixed-pitch airplane. What should RPM do with no ice, and what with ice?",
-    "model_answer": "With no ice, RPM drops and stays at the lower value while the heat is on, because the warm air is less dense and the mixture becomes richer. With ice, RPM drops, the engine may run rough as the melted water goes through, and then RPM gradually rises as the ice clears. So the rise after the initial drop is the clue that ice was there. I apply full heat, not partial, unless the POH and instrumentation say otherwise, and lean as appropriate if the heat stays on.",
-    "explanation": "Carburetor heat costs power. Recognizing the two patterns prevents turning the heat off just as it is doing its job. The lower steady value with no ice comes from the warmer, thinner air itself.",
-    "common_mistakes": [
-      "Expecting RPM to recover with no ice",
-      "Removing heat when roughness appears",
-      "Treating any drop as proof of ice"
-    ],
-    "dpe_evaluating": "Whether you can interpret the indication and not just operate the knob.",
-    "real_world": "Roughness in the first seconds is a common reason pilots wrongly push the knob back in.",
-    "requirement_level": "mixed",
-    "caveats": "With a constant-speed propeller, watch manifold pressure instead. Follow the POH.",
-    "follow_ups": [
-      "Why is carburetor heat air often a concern during taxi?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 7"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "acsys-21",
-    "revision_reason": "Called the RPM drop with no ice \"temporary\"; the PHAK says RPM decreases and remains lower while heat stays on. With ice it drops further, then rises."
-  },
-  {
-    "id": "PPL-Q-REV-acsys-24",
-    "acs": [
-      "PA.I.G.K1e",
-      "PA.VI.A.R3"
-    ],
-    "category": "aircraft-systems",
-    "difficulty": 2,
-    "question": "How do you know how much fuel is on board before and during a flight, and how much do you trust the gauges?",
-    "model_answer": "Before flight I confirm usable fuel visually or with a calibrated dipstick for that airplane, compare it with the gauges and with the fueling record, and check the caps. In flight I track time on each tank and planned against actual burn, using a fuel totalizer if fitted. The gauges are required equipment showing quantity in each tank, but they can be imprecise, especially in turbulence or uncoordinated flight, so I use them as a cross-check. If any source says less than expected, I believe the lower figure and land for fuel.",
-    "explanation": "No single source is enough: calculation cannot see a leak or a loose cap, and a gauge cannot be trusted as a precise measurement.",
-    "common_mistakes": [
-      "Relying only on gauges",
-      "Relying only on calculation",
-      "Explaining away a low reading"
-    ],
-    "dpe_evaluating": "Whether you use independent cross-checks and act conservatively on a disagreement.",
-    "real_world": "A rising gap between calculated and indicated fuel is a reason to land early.",
-    "requirement_level": "mixed",
-    "caveats": "An inoperative required fuel gauge is an airworthiness question under 91.205 and 91.213.",
-    "follow_ups": [
-      "The left gauge reads empty an hour early. What are the possibilities?"
-    ],
-    "sources": [
-      {
-        "ref": "14 CFR 91.205(b)"
-      },
-      {
-        "ref": "14 CFR 91.151"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "acsys-24",
-    "revision_reason": "The model answer began by rebutting a statement the question never made and leaned on a certification rule not in the current sources reviewed."
-  },
-  {
-    "id": "PPL-Q-REV-acsys-25",
-    "acs": [
-      "PA.I.G.K1j",
-      "PA.IX.C.K4"
-    ],
-    "category": "aircraft-systems",
-    "difficulty": 2,
-    "question": "What is alternate induction air on a fuel-injected engine, and when does it matter?",
-    "model_answer": "If the normal air filter or intake is blocked, for example by impact ice or snow, alternate air supplies the engine from another source, usually inside the cowling, bypassing the filter. Some installations open automatically; others are operated manually, so I know which mine is. If I see manifold pressure or power falling in conditions that could block the intake, I select it per the POH and leave icing conditions. The air is warmer, so I may not get full power back.",
-    "explanation": "Fuel injection removes the carburetor venturi, not the need for air. Intake blockage is still possible. Recognizing that power loss can come from blocked air, not only fuel or spark, widens your troubleshooting.",
-    "common_mistakes": [
-      "Saying injected engines cannot ice",
-      "Expecting full power to return",
-      "Staying in icing because alternate air worked"
-    ],
-    "dpe_evaluating": "Whether you know your induction system and its backup.",
-    "real_world": "Alternate air buys time to leave; it does not make the airplane approved for icing.",
-    "requirement_level": "aircraft_specific",
-    "caveats": "Operation and indications vary by installation.",
-    "follow_ups": [
-      "Where is the control in your airplane, and how would you know it opened by itself?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 7"
-      },
-      {
-        "ref": "POH/AFM"
-      }
-    ],
-    "revises": "acsys-25",
-    "revision_reason": "Overpromised that alternate air \"should restore normal operation\" and described the source as possibly filtered differently; many installations open automatically."
-  },
-  {
-    "id": "PPL-Q-REV-xc-1",
-    "acs": [
-      "PA.I.D.R2",
-      "PA.I.D.R3"
-    ],
-    "category": "crosscountry",
-    "difficulty": 2,
-    "question": "Walk me through everything that goes into planning a VFR cross-country.",
-    "model_answer": "I start with the route and altitude from terrain, obstacles, airspace and checkpoints. I get a weather briefing and NOTAMs and TFRs. For airports I check runway lengths, lighting, frequencies and services in the Chart Supplement. I compute weight and balance and takeoff and landing distances, then a navigation log with headings, groundspeeds, times and fuel, including reserve. I pick alternates and decide what would turn me around. A VFR flight plan and flight following are added layers. Finally I refresh anything that changed before departure.",
-    "explanation": "91.103 requires all available information, including runway lengths and takeoff and landing distances, and for flights away from the airport weather, fuel, alternatives and known delays.",
-    "common_mistakes": [
-      "Presenting only the navigation log",
-      "Leaving out NOTAMs and TFRs",
-      "Choosing no alternate"
-    ],
-    "dpe_evaluating": "Whether you integrate the pieces into one decision.",
-    "real_world": "The examiner can change one input, such as wind, and you should be able to say what else it changes.",
-    "requirement_level": "mixed",
-    "caveats": "Filing a VFR flight plan is recommended, not required.",
-    "follow_ups": [
-      "Which of these items does the regulation name?"
-    ],
-    "sources": [
-      {
-        "ref": "14 CFR 91.103"
-      },
-      {
-        "ref": "FAA-H-8083-25C ch. 16"
-      }
-    ],
-    "revises": "xc-1",
-    "revision_reason": "The list omitted NOTAMs, airspace, alternates and other items 91.103 names, and blurred the navigation log with the whole plan."
-  },
-  {
-    "id": "PPL-Q-REV-xc-6",
-    "acs": [
-      "PA.VI.B.K1"
-    ],
-    "category": "crosscountry",
-    "difficulty": 2,
-    "question": "How do you find your position with a VOR, and how is the receiver checked?",
-    "model_answer": "I tune and identify the station, then turn the OBS until the needle centers. With FROM showing, the number is the radial I am on. With TO showing, it is the course to the station, the reciprocal of my radial. Two stations give a fix. The check required for IFR use within the preceding 30 days allows plus or minus 4 degrees with a VOT or ground checkpoint and plus or minus 6 degrees airborne. That rule is for IFR, but I would not trust an unchecked receiver VFR without cross-checking.",
-    "explanation": "The CDI shows position relative to the selected course, independent of airplane heading. That is why radial is always measured from the station.",
-    "common_mistakes": [
-      "Calling the TO reading your radial",
-      "Skipping identification",
-      "Saying the 30-day check is required for VFR"
-    ],
-    "dpe_evaluating": "Whether you can orient yourself and know the difference between a requirement and good practice.",
-    "real_world": "An unidentified or out-of-service station can give a believable but wrong position.",
-    "requirement_level": "mixed",
-    "caveats": "A VOR may be out of service; check NOTAMs.",
-    "follow_ups": [
-      "You center the needle on 270 with a TO flag. Which side of the station are you on?"
-    ],
-    "sources": [
-      {
-        "ref": "14 CFR 91.171"
-      },
-      {
-        "ref": "AIM 1-1-4"
-      },
-      {
-        "ref": "FAA-H-8083-25C ch. 16"
-      }
-    ],
-    "revises": "xc-6",
-    "revision_reason": "Blurred FROM radials with TO courses and gave no accuracy tolerances."
-  },
-  {
-    "id": "PPL-Q-REV-xc-13",
-    "acs": [
-      "PA.I.D.K2",
-      "PA.VI.A.K3"
-    ],
-    "category": "crosscountry",
-    "difficulty": 1,
-    "question": "What is the Maximum Elevation Figure on a sectional, and how do you use it?",
-    "model_answer": "It is the large number in each latitude and longitude quadrangle showing, in hundreds of feet MSL, the highest known terrain or obstacle in that block, adjusted upward by the charting method. It is not a minimum safe altitude. I use it as a quick floor to check my plan against, then add my own clearance, particularly over mountains, at night, in wind or in reduced visibility, and I also check individual obstacles near the route and airports.",
-    "explanation": "The adjustment covers uncertainty in survey and obstacle data, not your altimeter error, downdrafts or climb performance, so your buffer is added on top.",
-    "common_mistakes": [
-      "Treating MEF as a safe altitude",
-      "Reading it as AGL",
-      "Reducing your own margin because the figure is rounded up"
-    ],
-    "dpe_evaluating": "Whether you use chart elevation data with sound judgment.",
-    "real_world": "When your route crosses a quadrangle boundary, the number can change sharply.",
-    "requirement_level": "mixed",
-    "caveats": "The exact charting allowance is described in the FAA Chart Users' Guide.",
-    "follow_ups": [
-      "What altitude would you choose over a block showing 8 superscript 7 westbound?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA Aeronautical Chart Users' Guide"
-      },
-      {
-        "ref": "FAA-H-8083-25C ch. 16"
-      }
-    ],
-    "revises": "xc-13",
-    "revision_reason": "The model answer said MEF is no clearance margin while the examiner and real-world notes told the student to reduce their own buffer because one is built in."
-  },
-  {
-    "id": "PPL-Q-REV-xc-14",
-    "acs": [
-      "PA.I.E.K3",
-      "PA.VI.C.K2"
-    ],
-    "category": "crosscountry",
-    "difficulty": 2,
-    "question": "Airborne, you learn that a TFR you missed covers part of your route ahead. What do you do?",
-    "model_answer": "First I make sure I will not enter it: I hold outside, turn away or divert with a generous margin. I ask ATC or Flight Service for the boundaries, altitudes and times. If I might already be inside, I contact ATC or 121.5 at once, follow instructions and leave as directed. I route around only when I know the exact limits and have fuel and weather for it; otherwise I land and sort it out. I watch for intercept signals and afterwards consider filing an ASRS report.",
-    "explanation": "Pilots are responsible for TFR compliance. Buying time outside the area is safe; guessing the edge is not.",
-    "common_mistakes": [
-      "Continuing while looking it up",
-      "Assuming flight following clears you through",
-      "Guessing the radius"
-    ],
-    "dpe_evaluating": "Whether you protect the airspace first and then solve the problem.",
-    "real_world": "Briefing TFRs again just before departure prevents most of these.",
-    "requirement_level": "mixed",
-    "caveats": "TFR types differ in what, if anything, is allowed inside.",
-    "follow_ups": [
-      "You see a military aircraft alongside. What do you do?"
-    ],
-    "sources": [
-      {
-        "ref": "14 CFR 91.137"
-      },
-      {
-        "ref": "14 CFR 91.141"
-      },
-      {
-        "ref": "AIM 3-5-3"
-      },
-      {
-        "ref": "AIM 5-6-13"
-      }
-    ],
-    "revises": "xc-14",
-    "revision_reason": "Omitted the first priority: stay clear of the restricted area (or exit it) and contact ATC; \"land to research it\" alone could mean flying into it."
-  },
-  {
-    "id": "PPL-Q-REV-xc-18",
-    "acs": [
-      "PA.XI.A.K3",
-      "PA.XI.A.R5"
-    ],
-    "category": "crosscountry",
-    "difficulty": 2,
-    "question": "Your cross-country is planned to arrive right around sunset. What does that change?",
-    "model_answer": "I plan for a night arrival, since any delay makes it one. Position lights are required from sunset, and night VFR equipment must be operable, including anticollision lights and spare fuses if used. My fuel reserve becomes 45 minutes. If I carry passengers from one hour after sunset, I need three takeoffs and landings to a full stop in that window in the past 90 days. I check runway lighting and how to activate it, bring flashlights, and ask whether I am proficient, not just current.",
-    "explanation": "Three different night definitions apply to lighting, logging and passenger currency, so one clock time does not answer all of them. Treating them separately prevents a legal gap you only discover after landing.",
-    "common_mistakes": [
-      "Keeping the 30-minute reserve",
-      "Mixing up the three night definitions",
-      "Not checking destination lighting"
-    ],
-    "dpe_evaluating": "Whether you plan ahead for the transition instead of meeting it in the air.",
-    "real_world": "Headwinds and a slow fuel stop commonly turn a day flight into a night arrival.",
-    "requirement_level": "mixed",
-    "caveats": "Which reserve applies follows whether the flight is at night; plan the larger one when in doubt.",
-    "follow_ups": [
-      "When can you start logging night time?"
-    ],
-    "sources": [
-      {
-        "ref": "14 CFR 91.151"
-      },
-      {
-        "ref": "14 CFR 91.205(c)"
-      },
-      {
-        "ref": "14 CFR 91.209"
-      },
-      {
-        "ref": "14 CFR 61.57(b)"
-      },
-      {
-        "ref": "14 CFR 1.1"
-      }
-    ],
-    "revises": "xc-18",
-    "revision_reason": "Omitted the 45-minute night fuel reserve, position lights at sunset and the separate passenger currency window."
-  },
-  {
-    "id": "PPL-Q-REV-xc-25",
-    "acs": [
-      "PA.VI.C.K1",
-      "PA.VI.C.R4"
-    ],
-    "category": "crosscountry",
-    "difficulty": 2,
-    "question": "What makes an airport a good alternate on your VFR cross-country?",
-    "model_answer": "It has to be reachable with my fuel and reserve from the point where I would decide, in weather I can fly VFR, without crossing worse weather or terrain. It needs a runway long enough for my performance numbers, a manageable crosswind and a suitable surface. I check NOTAMs, lighting if it may be dark, fuel availability and hours, services and airspace. An instrument approach does not help a VFR-only pilot, although a towered or well-equipped field can offer assistance.",
-    "explanation": "An alternate is only useful if it solves the problem that caused the diversion, so weather in a different direction or away from the system matters.",
-    "common_mistakes": [
-      "Choosing by distance only",
-      "Counting on an instrument approach",
-      "Not checking fuel availability and hours"
-    ],
-    "dpe_evaluating": "Whether you choose alternates by suitability for your pilot and airplane limits.",
-    "real_world": "Mark a few along the route before departure so the decision in flight is quick.",
-    "requirement_level": "recommended",
-    "caveats": "",
-    "follow_ups": [
-      "Why might the airport behind you be the best alternate?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 16"
-      },
-      {
-        "ref": "14 CFR 91.103"
-      }
-    ],
-    "revises": "xc-25",
-    "revision_reason": "Suggested an instrument approach as a desirable feature of a VFR alternate, which a non-instrument-rated pilot cannot use."
-  },
-  {
-    "id": "PPL-Q-REV-adm-7",
-    "acs": [
-      "PA.I.H.R3"
-    ],
-    "category": "adm",
-    "difficulty": 2,
-    "question": "You have flown this route dozens of times. What risk does that familiarity create today, and how do you counter it?",
-    "model_answer": "Familiarity invites complacency. I may skim the briefing, skip NOTAMs, run checklists from memory and see what I expect to see. Today might have a runway closure, a new obstacle, a TFR or different winds. I counter it by briefing as if the route were new, reading the checklist, setting decision points and asking what is different today, including about me. I am especially wary when I catch myself saying that it is always fine.",
-    "explanation": "Expectation shapes perception. Deliberately looking for differences turns routine into an active check. The habit matters most on flights that feel too familiar to need it.",
-    "common_mistakes": [
-      "Claiming familiarity has no downside",
-      "Relying on memory for checklists",
-      "Skipping NOTAMs for the home airport"
-    ],
-    "dpe_evaluating": "Whether you can name the hazard and a concrete countermeasure.",
-    "real_world": "A closed runway at your home field is easy to miss if you never read the NOTAMs there.",
-    "requirement_level": "recommended",
-    "caveats": "",
-    "follow_ups": [
-      "Name one thing about your home airport that could have changed this week."
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 2"
-      }
-    ],
-    "revises": "adm-7",
-    "revision_reason": "Asserted an unsupported accident statistic (\"a disproportionate number\") about familiar routes."
-  },
-  {
-    "id": "PPL-Q-REV-adm-10",
-    "acs": [
-      "PA.I.H.K4"
-    ],
-    "category": "adm",
-    "difficulty": 2,
-    "question": "What is the 5 P check, and when do you run it?",
-    "model_answer": "It reviews the Plan, the Plane, the Pilot, the Passengers and the Programming at decision points: preflight, before takeoff, about midflight or hourly on longer flights, before descent, and just before entering the traffic pattern. At each I ask what has changed, for example weather, fuel, fatigue, a nervous passenger or an avionics setting, and whether the plan still holds. PAVE is how I identify risk areas; the 5 Ps put that review on a schedule.",
-    "explanation": "Decision points force a fresh look before options disappear, especially late in a long flight when it is easy to just accept the situation.",
-    "common_mistakes": [
-      "Running it once on the ground",
-      "Forgetting the programming item",
-      "Listing the letters without asking what changed"
-    ],
-    "dpe_evaluating": "Whether you reassess during the flight, not only before it.",
-    "real_world": "The descent check is where a tired pilot can still choose a different runway or airport without rushing.",
-    "requirement_level": "recommended",
-    "caveats": "The schedule is guidance, not a rule; add checks when something changes.",
-    "follow_ups": [
-      "Give me a change in each P that would alter your plan."
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 2"
-      }
-    ],
-    "revises": "adm-10",
-    "revision_reason": "Listed the decision points incompletely, leaving out pre-descent and before pattern entry."
-  },
-  {
-    "id": "PPL-Q-REV-adm-18",
-    "acs": [
-      "PA.I.H.R2"
-    ],
-    "category": "adm",
-    "difficulty": 2,
-    "question": "Your personal minimum is a 5 knot crosswind for solo flight and today it is 12. You think, \"Those limits are for people who cannot fly; nobody tells me what I can handle,\" and you go. Which hazardous attitude is this, and what is the antidote?",
-    "model_answer": "This is anti-authority: rejecting a limit because it is a limit. The antidote is \"Follow the rules. They are usually right.\" My limit was set calmly, often with my instructor, and may also be part of a solo endorsement, which would make it more than a preference. The right response is to wait or cancel. If I think the limit is too low, I change it later, on the ground, after dual instruction in stronger wind.",
-    "explanation": "Naming the thought helps you catch it. Limits are meant to be revised through training, not overridden in the moment. An attitude you can recognize in your own words is one you can answer before acting.",
-    "common_mistakes": [
-      "Calling it macho without looking at the thought",
-      "Treating instructor limitations as optional",
-      "Raising minimums on the day of the flight"
-    ],
-    "dpe_evaluating": "Whether you can match a thought to the attitude and apply the antidote.",
-    "real_world": "The moment you argue with your own limit is the moment it is doing its job.",
-    "requirement_level": "mixed",
-    "caveats": "A student pilot's instructor limitations are binding under the endorsement; a certificated pilot's personal minimums are self-imposed.",
-    "follow_ups": [
-      "How is this different from invulnerability?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 2"
-      },
-      {
-        "ref": "14 CFR 61.89(a)"
-      }
-    ],
-    "revises": "adm-18",
-    "revision_reason": "The scenario did not clearly show anti-authority; acting on a peer's advice could be several attitudes."
-  },
-  {
-    "id": "PPL-Q-REV-adm-24",
-    "acs": [
-      "PA.I.H.K4",
-      "PA.I.A.R1"
-    ],
-    "category": "adm",
-    "difficulty": 2,
-    "question": "You are very smooth in the pattern. Does that tell us anything about your readiness for a marginal-weather cross-country?",
-    "model_answer": "Not much. Handling skill and weather judgment, navigation and diversion planning are different abilities, and confidence in one can spill into the others without evidence. I assess each separately: recent experience with this kind of weather and terrain, instrument reference practice, avionics familiarity and personal minimums. Where I lack recent evidence, I treat it as a risk and mitigate it with an instructor, a better day or a shorter route.",
-    "explanation": "Feeling capable is not data. Specific, recent performance in the specific task is. Separating skills shows exactly which one needs practice or a safeguard.",
-    "common_mistakes": [
-      "Equating hours with judgment",
-      "Treating currency as proficiency",
-      "Judging readiness by how confident you feel"
-    ],
-    "dpe_evaluating": "Whether you assess proficiency honestly, task by task.",
-    "real_world": "Many good stick-and-rudder pilots have little practice turning back early.",
-    "requirement_level": "recommended",
-    "caveats": "",
-    "follow_ups": [
-      "Which of your skills is least recently demonstrated?"
-    ],
-    "sources": [
-      {
-        "ref": "FAA-H-8083-25C ch. 2"
-      }
-    ],
-    "revises": "adm-24",
-    "revision_reason": "Applied the \"halo effect\", a bias about judging other people, to self-assessment; it is not an FAA ADM concept."
-  },
-  {
-    "id": "PPL-Q-REV-adm-30",
-    "acs": [
-      "PA.I.H.K4"
-    ],
-    "category": "adm",
-    "difficulty": 2,
-    "question": "A much more experienced pilot riding with you suggests something you are not comfortable with. You are the PIC. What do you do?",
-    "model_answer": "I thank them, ask for their reasoning, and decide on my own assessment. If I am PIC, I have final authority and responsibility for the flight, whatever their hours and whichever seat either of us is in. Before takeoff we should agree who is PIC, who flies and how a transfer of controls is announced. If I am uncomfortable I decline and use the more conservative option. If they see a real hazard I have missed, I listen; using them as a resource is good SRM.",
-    "explanation": "PIC status comes from who is designated and qualified to be responsible for the flight, not from seating. Ambiguity about control is itself a hazard.",
-    "common_mistakes": [
-      "Saying the left seat decides",
-      "Deferring because of hours",
-      "Ignoring a valid warning to assert authority"
-    ],
-    "dpe_evaluating": "Whether you keep authority while using available resources.",
-    "real_world": "Settle roles on the ground, not during a disagreement on final.",
-    "requirement_level": "regulatory",
-    "caveats": "An instructor giving dual may be acting as PIC; clarify it beforehand.",
-    "follow_ups": [
-      "How do you exchange flight controls?"
-    ],
-    "sources": [
-      {
-        "ref": "14 CFR 91.3(a)"
-      },
-      {
-        "ref": "FAA-H-8083-25C ch. 2"
-      }
-    ],
-    "revises": "adm-30",
-    "revision_reason": "Stated that the person in the left seat is legally responsible; PIC responsibility does not depend on the seat."
-  },
-  {
-    "id": "PPL-Q-REV-adm-33",
-    "acs": [
-      "PA.I.A.R1"
-    ],
-    "category": "adm",
-    "difficulty": 2,
-    "question": "What is the difference between being current and being proficient?",
-    "model_answer": "Current means I meet the legal recency rules for what I want to do. As a private pilot that includes a flight review within the preceding 24 calendar months to act as PIC, and, to carry passengers, three takeoffs and landings in the preceding 90 days in the same category and class, with a separate full-stop requirement at night. Proficient means I can actually do this flight well today. I can be legal and still rusty in crosswinds, night or unfamiliar avionics, so I set my own recency standard and fly with an instructor when I fall short.",
-    "explanation": "Regulations set a floor across all pilots and conditions; they cannot know what you have practiced lately. Your own standard has to cover the gap between the legal floor and today's conditions.",
-    "common_mistakes": [
-      "Saying 90-day landings are needed to fly solo",
-      "Equating legal with safe",
-      "Forgetting the flight review"
-    ],
-    "dpe_evaluating": "Whether you know the legal requirement and judge readiness beyond it.",
-    "real_world": "After a long break, a lesson before taking friends costs little.",
-    "requirement_level": "mixed",
-    "caveats": "Tailwheel airplanes require full-stop landings. Other exceptions exist in 61.56 and 61.57.",
-    "follow_ups": [
-      "Legal today, last flew four months ago: what would you do before taking a passenger?"
-    ],
-    "sources": [
-      {
-        "ref": "14 CFR 61.56"
-      },
-      {
-        "ref": "14 CFR 61.57"
-      },
-      {
-        "ref": "FAA-H-8083-25C ch. 2"
-      }
-    ],
-    "revises": "adm-33",
-    "revision_reason": "Presented three takeoffs and landings in 90 days as currency in general; it is the passenger-carrying requirement, alongside the flight review."
-  },
-  {
-    "id": "PPL-Q-REV-adm-37",
-    "acs": [
-      "PA.I.H.K4",
-      "PA.I.H.R3"
-    ],
-    "category": "adm",
-    "difficulty": 1,
-    "question": "Where does risk management appear on your practical test?",
-    "model_answer": "Throughout it. The ACS builds risk management elements into the Tasks alongside knowledge and skill, not only into the Human Factors Task. So for any topic I should be able to say what could go wrong, how likely and how serious it is in this situation, and what I would do to reduce it. For weather that might be my turn-around trigger; for stalls, the situations that lead to one; for taxiing, how I avoid a runway incursion.",
-    "explanation": "Judgment is applied to a task, not recited apart from it. Practising a hazard, mitigation and trigger for every subject prepares you to fly, not only to test.",
-    "common_mistakes": [
-      "Studying ADM only as acronyms",
-      "Answering with rules and no decision",
-      "Naming hazards without mitigations"
-    ],
-    "dpe_evaluating": "Whether you connect risk management to each subject.",
-    "real_world": "The same habit of hazard, mitigation and trigger works on every flight.",
-    "requirement_level": "recommended",
-    "caveats": "",
-    "follow_ups": [
-      "Pick any topic and give a hazard, a mitigation and your trigger."
-    ],
-    "sources": [
-      {
-        "ref": "FAA-S-ACS-6C"
-      }
-    ],
-    "revises": "adm-37",
-    "revision_reason": "Was a claim about how examiners conduct oral exams; restated around what the ACS itself contains."
-  }
+ {
+  "id": "PPL-Q-REV-ppl-aero-06",
+  "acs": [
+   "PA.VII.D.K2",
+   "PA.VII.D.R1"
+  ],
+  "category": "aerodynamics",
+  "difficulty": 3,
+  "question": "How would you tell a spin from a spiral dive, and why does the difference change what you do first?",
+  "model_answer": "In a spin the wing is stalled and yawing, so the airplane autorotates while indicated airspeed stays low and fairly steady. In a spiral dive the wing is not stalled: airspeed and load factor build quickly in a steep, tightening turn. For a spiral dive I reduce power to idle, apply enough forward pressure to unload the wing, roll level, then ease out of the dive gently and restore power. For a spin I follow the POH recovery, generically power idle, ailerons neutral, full opposite rudder, briskly forward elevator, then neutralize rudder and recover from the dive.",
+  "explanation": "Airspeed trend is the quickest clue. Pulling in a spiral dive tightens it and can overstress the airframe, while a spin needs the angle of attack reduced and the rotation stopped.",
+  "common_mistakes": [
+   "Judging by nose-low attitude alone",
+   "Pulling back first in a spiral dive",
+   "Rolling and pulling at the same time during the pullout"
+  ],
+  "dpe_evaluating": "Whether you can diagnose the aerodynamic state before choosing a control input.",
+  "real_world": "Spiral dives often follow disorientation or distraction, where the sound of rising airspeed may be the first cue.",
+  "requirement_level": "mixed",
+  "caveats": "The POH/AFM spin procedure overrides the generic sequence. Some airplanes transition from an incipient spin into a spiral dive.",
+  "follow_ups": [
+   "Why unload the wing before rolling level?",
+   "Why is the ball a poor guide to spin direction?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 5"
+   }
+  ],
+  "revises": "ppl-aero-06",
+  "revision_reason": "Used \"steep spiral\" (a commercial performance maneuver) for the unintended spiral dive, and gave no recovery sequence."
+ },
+ {
+  "id": "PPL-Q-REV-ppl-aero-14",
+  "acs": [
+   "PA.V.A.K2c"
+  ],
+  "category": "aerodynamics",
+  "difficulty": 2,
+  "question": "Why does maneuvering speed get lower as the airplane gets lighter?",
+  "model_answer": "At or below VA, a single full control input or gust should make the wing stall before it reaches the limit load factor. A lighter airplane has a lower 1 G stall speed, and it needs less lift to reach any given load factor, because load factor is lift divided by weight. So the speed at which the wing can just generate limit load is lower. VA falls roughly with the square root of the weight ratio. I use the POH value for my actual weight, or its stated method, not only the maximum-gross placard number.",
+  "explanation": "Maximum lift at a given airspeed does not depend on how heavy the airplane is. Divide that same lift by a smaller weight and the G load is higher, so the lighter airplane must be slower to stay protected.",
+  "common_mistakes": [
+   "Saying a light airplane can tolerate more speed",
+   "Treating VA as one fixed number",
+   "Assuming VA protects against repeated or combined inputs"
+  ],
+  "dpe_evaluating": "Whether you understand why the speed moves, not only that it does.",
+  "real_world": "A lightly loaded solo flight in turbulence may call for a noticeably slower speed than the placard.",
+  "requirement_level": "mixed",
+  "caveats": "Some airplanes publish an operating maneuvering speed (VO) instead; follow the POH.",
+  "follow_ups": [
+   "Your POH gives VA at maximum gross weight. How would you estimate it at your weight today?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 5"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 10"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "ppl-aero-14",
+  "revision_reason": "The model answer did not explain the mechanism: the stall protecting the structure and the relationship between stall speed, weight and maneuvering speed."
+ },
+ {
+  "id": "PPL-Q-REV-ppl-aero-23",
+  "acs": [
+   "PA.IV.M.K1",
+   "PA.VII.B.R5"
+  ],
+  "category": "aerodynamics",
+  "difficulty": 2,
+  "question": "Explain the aerodynamic difference between a forward slip and a skid. Which one is commonly used intentionally, and which one is especially dangerous near a stall?",
+  "model_answer": "In a slip there is too much bank for the rate of turn; in a skid there is too much rate of turn for the bank. Intentional slips cross the controls, aileron one way and opposite rudder, to lose height without gaining speed or to hold the centerline in a crosswind. In a skid, usually excess inside rudder, the nose is pushed toward the inside of the turn while the airplane slides toward the outside, often with opposite aileron holding the bank. A stall from a skid can roll abruptly into a spin, so I never skid to fix an overshoot.",
+  "explanation": "A stall in a slip shows comparatively little yawing tendency. A skidding stall already has the yaw needed for autorotation and often gives little warning.",
+  "common_mistakes": [
+   "Calling all crossed controls a skid",
+   "Saying any slip will spin",
+   "Tightening a base-to-final turn with rudder"
+  ],
+  "dpe_evaluating": "Whether you understand coordination and the different risks of slips and skids.",
+  "real_world": "The skidding base-to-final turn happens low, where there is little altitude to recover.",
+  "requirement_level": "recommended",
+  "caveats": "Some airplanes restrict slips with flaps or with low fuel; check the POH.",
+  "follow_ups": [
+   "What does the inclinometer show in each?",
+   "What do you do instead of skidding on an overshoot?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 5"
+   }
+  ],
+  "revises": "ppl-aero-23",
+  "revision_reason": "The description of a skid was wrong or confusing (\"yaws outward\"): excess inside rudder yaws the nose toward the inside of the turn while the airplane slides to the outside."
+ },
+ {
+  "id": "PPL-Q-REV-ppl-airport-01",
+  "acs": [
+   "PA.II.D.K4"
+  ],
+  "category": "airport-operations",
+  "difficulty": 2,
+  "question": "You are taxiing a tricycle-gear airplane with a strong wind from ahead and to the left. Where do you hold the controls, and what changes if the wind moves behind you?",
+  "model_answer": "With a quartering headwind from the left I hold the yoke left, which raises the left aileron and reduces the lift on the upwind wing, and keep the elevator about neutral. With a quartering tailwind from the left, I hold the upwind aileron down, so yoke to the right, and hold the elevator down, yoke forward, so the wind cannot get under the wing and tail. I check the windsock as I turn, keep taxi speed slow and use rudder for steering. I also follow any POH guidance.",
+  "explanation": "Picture the wind striking each surface. The control position is chosen so the wind pushes that surface down instead of lifting it. Taxiing is flying the wings at low speed, so the same reasoning follows every turn.",
+  "common_mistakes": [
+   "Memorizing \"climb into, dive away\" without picturing the surfaces",
+   "Forgetting to change inputs when the taxiway turns",
+   "Riding brakes instead of slowing with power"
+  ],
+  "dpe_evaluating": "Whether you can position controls correctly for any wind direction.",
+  "real_world": "A gust during a turn on the ramp can lift a wing if the controls are still set for the previous heading.",
+  "requirement_level": "recommended",
+  "caveats": "Tailwheel airplanes hold the elevator up in a headwind.",
+  "follow_ups": [
+   "You turn 180 degrees on the taxiway. Talk me through the control movements."
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 2"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "ppl-airport-01",
+  "revision_reason": "The model answer avoided the elevator position, the second half of crosswind taxi technique, and did not cover the quartering tailwind."
+ },
+ {
+  "id": "PPL-Q-REV-ppl-airport-10",
+  "acs": [
+   "PA.IV.N.R1",
+   "PA.IV.N.R2",
+   "PA.IV.N.R8"
+  ],
+  "category": "airport-operations",
+  "difficulty": 2,
+  "question": "You are on short final and the airplane ahead still has not cleared the runway. What do you do?",
+  "model_answer": "I go around, and I decide early rather than hoping it will exit. I add full power smoothly, set the climb attitude, carburetor heat cold if equipped, retract flaps in the increments the POH calls for, and climb at the proper speed. I offset slightly if needed to keep the other airplane in sight, without turning into pattern traffic. Once the airplane is under control I tell the tower I am going around, or announce it on CTAF. I do not need permission first.",
+  "explanation": "Aircraft control comes before the radio. The later the decision, the less speed, height and runway remain to absorb the configuration change. Deciding early turns a rushed recovery into a routine climb.",
+  "common_mistakes": [
+   "Waiting for ATC to instruct the go-around",
+   "Retracting all flaps at once",
+   "Turning low and slow to get out of the way"
+  ],
+  "dpe_evaluating": "Whether you discontinue promptly and fly the go-around in the right order.",
+  "real_world": "A go-around costs a few minutes; a late one can put two airplanes on the same pavement.",
+  "requirement_level": "recommended",
+  "caveats": "If the other airplane is departing, account for its climb path and wake. Follow any tower instruction consistent with safety.",
+  "follow_ups": [
+   "The other aircraft takes off as you go around. Where do you position yourself?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 9"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "ppl-airport-10",
+  "revision_reason": "The model answer made the go-around conditional on whether a landing could be \"assured\" and on ATC permission. A go-around for an occupied runway is the expected decision and needs no prior clearance."
+ },
+ {
+  "id": "PPL-Q-REV-ppl-airport-12",
+  "acs": [
+   "PA.IV.B.K1",
+   "PA.XI.A.K2"
+  ],
+  "category": "airport-operations",
+  "difficulty": 1,
+  "question": "What do the PAPI or VASI colors tell you, and what do they not guarantee?",
+  "model_answer": "On a two-bar VASI, red over red means low, red over white means on the glide path, and white over white means high. On a four-light PAPI, two white and two red is on path; three or four red means increasingly low; three or four white means increasingly high. The guidance is vertical only. It does not give alignment, confirm there is enough runway, or make an unstable approach acceptable, and obstacle protection is limited to a defined area near the extended centerline.",
+  "explanation": "A VASI glide path, usually 3 degrees, provides obstacle clearance within 10 degrees of the centerline out to 4 NM (a PAPI typically to 3.4 NM), so be aligned before descending on it.",
+  "common_mistakes": [
+   "Reversing high and low",
+   "Following the lights far off centerline",
+   "Ignoring NOTAMs or Chart Supplement notes about a narrowed or offset system"
+  ],
+  "dpe_evaluating": "Whether you can read the lights and keep them in context.",
+  "real_world": "At an unfamiliar or dark airport the lights are an objective check against visual illusion.",
+  "requirement_level": "recommended",
+  "caveats": "Glide angles and installations vary; some locations restrict the usable area.",
+  "follow_ups": [
+   "Where would you learn that a PAPI is offset or restricted?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 2-1-2"
+   },
+   {
+    "ref": "FAA Chart Supplement"
+   }
+  ],
+  "revises": "ppl-airport-12",
+  "revision_reason": "The model answer never stated what the light colors mean, which is the core of the question."
+ },
+ {
+  "id": "PPL-Q-REV-emerg-11",
+  "acs": [
+   "PA.IX.C.K5",
+   "PA.IX.C.R2"
+  ],
+  "category": "emergency",
+  "difficulty": 1,
+  "question": "A cabin door pops open just after liftoff. What do you do?",
+  "model_answer": "I fly the airplane first. A door opening in a light airplane seldom prevents it from flying, although there can be noise, buffeting and some roll or yaw. I do not reach for it or loosen my belt. I climb to pattern altitude, fly a normal pattern, complete the before-landing checklist and land normally, then close it on the ground. If I am still on the runway with room to stop, I reject the takeoff. I follow any POH procedure and brief the passenger to leave the door alone.",
+  "explanation": "The usual hazard is the pilot reaction: rushing into a steep low-altitude turn or losing speed control while focused on the door. Settling this in advance keeps a startling noise from becoming a loss of control.",
+  "common_mistakes": [
+   "Trying to latch it during the climb",
+   "Hurrying back with steep turns",
+   "Unfastening a harness to reach across"
+  ],
+  "dpe_evaluating": "Whether your first instinct is control of the airplane rather than the distraction.",
+  "real_world": "The noise is startling, so deciding in advance keeps the response calm.",
+  "requirement_level": "recommended",
+  "caveats": "Door and canopy effects differ greatly by design; some canopies or baggage doors are more serious. The POH governs.",
+  "follow_ups": [
+   "What if it is a baggage door?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "emerg-11",
+  "revision_reason": "The model answer warns against assuming an open door is negligible, while the real-world note called it \"mostly a non-event\". Added the handbook actions for a door that opens after liftoff."
+ },
+ {
+  "id": "PPL-Q-REV-emerg-16",
+  "acs": [
+   "PA.III.B.R1"
+  ],
+  "category": "emergency",
+  "difficulty": 1,
+  "question": "You had to maneuver hard to miss another airplane. What should you do about reporting it?",
+  "model_answer": "First I regain control and keep scanning. A near midair collision is proximity of less than 500 feet, or a situation a crew member says was a collision hazard. If I judge it was one, I report it promptly by radio or telephone to ATC or Flight Service, or in writing to the FSDO, and I say clearly that I wish to report a near midair collision, because ATC will not treat a casual remark as a report. I note time, position, altitude and what each aircraft did. I may also file a NASA ASRS report, which is a separate program.",
+  "explanation": "The NMAC program exists to find and reduce collision risks. Reports are investigated, so give accurate facts. Separately check whether NTSB Part 830 applies.",
+  "common_mistakes": [
+   "Assuming ATC logged it automatically",
+   "Confusing an NMAC report with an ASRS report",
+   "Guessing distances and presenting them as exact"
+  ],
+  "dpe_evaluating": "Whether you know how a near miss is reported and what it is not.",
+  "real_world": "Recording facts immediately gives a far more useful report than memory the next day.",
+  "requirement_level": "recommended",
+  "caveats": "An actual collision is a different matter and falls under NTSB notification rules.",
+  "follow_ups": [
+   "What would make this an immediate NTSB notification?"
+  ],
+  "sources": [
+   {
+    "ref": "AIM 7-7-3"
+   },
+   {
+    "ref": "49 CFR 830.5"
+   }
+  ],
+  "revises": "emerg-16",
+  "revision_reason": "Claimed the report is \"not a punitive process\"; the AIM says every NMAC report is investigated. Added the definition and the phrase to use."
+ },
+ {
+  "id": "PPL-Q-REV-acsys-6",
+  "acs": [
+   "PA.I.G.K1c"
+  ],
+  "category": "aircraft-systems",
+  "difficulty": 2,
+  "question": "How do a fixed-pitch and a constant-speed propeller differ for you as the pilot, and in what order do you change power with a constant-speed propeller?",
+  "model_answer": "A fixed-pitch propeller has one blade angle, so the throttle sets RPM, which also varies with airspeed. With a constant-speed propeller a governor changes blade angle to hold the RPM I select: the propeller control sets RPM and the throttle sets manifold pressure. To increase power I generally increase RPM first and then manifold pressure. To reduce power I reduce manifold pressure first and then RPM. I stay within the combinations and limits in the POH.",
+  "explanation": "The order avoids a high manifold pressure at too low an RPM, which can stress the engine. It is a way of staying within approved combinations.",
+  "common_mistakes": [
+   "Reversing the order",
+   "Claiming every high manifold pressure and low RPM setting is prohibited",
+   "Expecting RPM to show power loss on a governed propeller"
+  ],
+  "dpe_evaluating": "Whether you understand the system well enough to manage it, including recognizing symptoms on a different gauge.",
+  "real_world": "With a governed propeller, carburetor ice or power loss shows first on manifold pressure, not RPM.",
+  "requirement_level": "mixed",
+  "caveats": "Only relevant in detail if your airplane has this propeller; approved power settings come from the POH.",
+  "follow_ups": [
+   "How would carburetor ice appear with a constant-speed propeller?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 7"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "acsys-6",
+  "revision_reason": "The question and DPE note test power-change sequencing, but the model answer never gave it."
+ },
+ {
+  "id": "PPL-Q-REV-acsys-9",
+  "acs": [
+   "PA.IX.C.R1",
+   "PA.IX.C.R3"
+  ],
+  "category": "aircraft-systems",
+  "difficulty": 2,
+  "question": "In cruise on the left tank the engine starts running rough. Talk me through what you do.",
+  "model_answer": "I keep control, set a safe airspeed and pick a landing area while I still have options. Then I work the POH checklist flow: fuel selector to the fuller or other tank, auxiliary fuel pump on if the airplane calls for it, mixture adjusted, carburetor heat or alternate air on, magnetos checked, primer locked. I give each change a moment and note what improves it. If it smooths out, I still plan to land and have it inspected. If not, I declare as needed and land while power remains.",
+  "explanation": "Fuel, air and spark cover most causes, and the items quickest to fix come first. Carburetor heat on ice may make it run worse briefly before improving.",
+  "common_mistakes": [
+   "Troubleshooting before maintaining control",
+   "Removing carburetor heat because roughness briefly increased",
+   "Continuing to destination after it clears"
+  ],
+  "dpe_evaluating": "Whether you have an ordered, checklist-based response that keeps a landing option.",
+  "real_world": "Intermittent roughness that \"fixes itself\" is still a reason to get on the ground and find the cause.",
+  "requirement_level": "mixed",
+  "caveats": "Exact items and order are aircraft-specific.",
+  "follow_ups": [
+   "It smooths out after the tank change. Do you continue?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-3C ch. 18"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 7"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "acsys-9",
+  "revision_reason": "The troubleshooting sequence omitted flying the airplane, choosing a landing area, switching tanks and the fuel pump."
+ },
+ {
+  "id": "PPL-Q-REV-acsys-11",
+  "acs": [
+   "PA.I.G.K1h",
+   "PA.IX.C.K2c"
+  ],
+  "category": "aircraft-systems",
+  "difficulty": 2,
+  "question": "You open the alternate static source inside the cabin. What do you expect the altimeter, airspeed indicator and VSI to do?",
+  "model_answer": "In a typical unpressurized light airplane, cabin pressure is a little lower than outside static pressure. So the altimeter reads slightly higher than actual, the airspeed indicator reads higher than actual, and the VSI shows a momentary climb and then settles. I use the POH correction figures for my airplane, since vents, windows and heater position can change the error. Knowing the direction matters: my real altitude and speed are lower than shown, so I add margin.",
+  "explanation": "Airflow around the fuselage creates a venturi effect that lowers cabin pressure. All three instruments read that lower reference. Because the error direction is predictable, you can plan margins before reading the exact correction.",
+  "common_mistakes": [
+   "Saying nothing changes",
+   "Saying the errors read low",
+   "Forgetting that the real airspeed is slower than indicated"
+  ],
+  "dpe_evaluating": "Whether you can predict the error direction and know where the numbers are.",
+  "real_world": "On approach, indicated numbers that read high mean less real margin over stall and terrain than they suggest.",
+  "requirement_level": "mixed",
+  "caveats": "Magnitude and even behaviour depend on the installation; the POH governs.",
+  "follow_ups": [
+   "Without an alternate source, what else might you do? What does it cost you?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 8"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "acsys-11",
+  "revision_reason": "Left the airspeed error direction vague; the PHAK states the typical direction of all three errors."
+ },
+ {
+  "id": "PPL-Q-REV-acsys-14",
+  "acs": [
+   "PA.I.G.K1b"
+  ],
+  "category": "aircraft-systems",
+  "difficulty": 1,
+  "question": "What is the difference between a plain flap and a Fowler flap, and which does your airplane have?",
+  "model_answer": "A plain flap is a hinged part of the trailing edge. Lowering it increases camber, which raises lift coefficient significantly, but drag also rises quickly, and the nose tends to pitch down. A Fowler flap moves aft as well as down, adding wing area as well as camber, so it gives a large lift increase, with little extra drag at small settings. I would then name my airplane's flap type, how it is actuated, its extension limit speed and what the POH says for takeoff, landing and failure.",
+  "explanation": "Area and camber are two separate ways to make more lift. Knowing which your wing uses explains how the airplane behaves as flaps move.",
+  "common_mistakes": [
+   "Saying flaps only add drag or only add lift",
+   "Claiming flaps raise the critical angle of attack",
+   "Not knowing your own flap system"
+  ],
+  "dpe_evaluating": "Whether you connect flap design to handling and to your airplane.",
+  "real_world": "Expect pitch and trim changes as flaps move, especially on a go-around.",
+  "requirement_level": "mixed",
+  "caveats": "Many trainers use slotted flaps; describe the one actually installed. Pitch effects vary by design.",
+  "follow_ups": [
+   "What happens if the flap motor fails with a partly discharged battery?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 6"
+   },
+   {
+    "ref": "FAA-H-8083-3C ch. 12"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "acsys-14",
+  "revision_reason": "Described a plain flap as mainly adding drag with a modest lift increase; the PHAK describes a significant lift increase along with much drag."
+ },
+ {
+  "id": "PPL-Q-REV-acsys-21",
+  "acs": [
+   "PA.I.G.K1c"
+  ],
+  "category": "aircraft-systems",
+  "difficulty": 2,
+  "question": "You pull carburetor heat on in a fixed-pitch airplane. What should RPM do with no ice, and what with ice?",
+  "model_answer": "With no ice, RPM drops and stays at the lower value while the heat is on, because the warm air is less dense and the mixture becomes richer. With ice, RPM drops, the engine may run rough as the melted water goes through, and then RPM gradually rises as the ice clears. So the rise after the initial drop is the clue that ice was there. I apply full heat, not partial, unless the POH and instrumentation say otherwise, and lean as appropriate if the heat stays on.",
+  "explanation": "Carburetor heat costs power. Recognizing the two patterns prevents turning the heat off just as it is doing its job. The lower steady value with no ice comes from the warmer, thinner air itself.",
+  "common_mistakes": [
+   "Expecting RPM to recover with no ice",
+   "Removing heat when roughness appears",
+   "Treating any drop as proof of ice"
+  ],
+  "dpe_evaluating": "Whether you can interpret the indication and not just operate the knob.",
+  "real_world": "Roughness in the first seconds is a common reason pilots wrongly push the knob back in.",
+  "requirement_level": "mixed",
+  "caveats": "With a constant-speed propeller, watch manifold pressure instead. Follow the POH.",
+  "follow_ups": [
+   "Why is carburetor heat air often a concern during taxi?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 7"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "acsys-21",
+  "revision_reason": "Called the RPM drop with no ice \"temporary\"; the PHAK says RPM decreases and remains lower while heat stays on. With ice it drops further, then rises."
+ },
+ {
+  "id": "PPL-Q-REV-acsys-24",
+  "acs": [
+   "PA.I.G.K1e",
+   "PA.VI.A.R3"
+  ],
+  "category": "aircraft-systems",
+  "difficulty": 2,
+  "question": "How do you know how much fuel is on board before and during a flight, and how much do you trust the gauges?",
+  "model_answer": "Before flight I confirm usable fuel visually or with a calibrated dipstick for that airplane, compare it with the gauges and with the fueling record, and check the caps. In flight I track time on each tank and planned against actual burn, using a fuel totalizer if fitted. The gauges are required equipment showing quantity in each tank, but they can be imprecise, especially in turbulence or uncoordinated flight, so I use them as a cross-check. If any source says less than expected, I believe the lower figure and land for fuel.",
+  "explanation": "No single source is enough: calculation cannot see a leak or a loose cap, and a gauge cannot be trusted as a precise measurement.",
+  "common_mistakes": [
+   "Relying only on gauges",
+   "Relying only on calculation",
+   "Explaining away a low reading"
+  ],
+  "dpe_evaluating": "Whether you use independent cross-checks and act conservatively on a disagreement.",
+  "real_world": "A rising gap between calculated and indicated fuel is a reason to land early.",
+  "requirement_level": "mixed",
+  "caveats": "An inoperative required fuel gauge is an airworthiness question under 91.205 and 91.213.",
+  "follow_ups": [
+   "The left gauge reads empty an hour early. What are the possibilities?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.205(b)"
+   },
+   {
+    "ref": "14 CFR 91.151"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "acsys-24",
+  "revision_reason": "The model answer began by rebutting a statement the question never made and leaned on a certification rule not in the current sources reviewed."
+ },
+ {
+  "id": "PPL-Q-REV-acsys-25",
+  "acs": [
+   "PA.I.G.K1j",
+   "PA.IX.C.K4"
+  ],
+  "category": "aircraft-systems",
+  "difficulty": 2,
+  "question": "What is alternate induction air on a fuel-injected engine, and when does it matter?",
+  "model_answer": "If the normal air filter or intake is blocked, for example by impact ice or snow, alternate air supplies the engine from another source, usually inside the cowling, bypassing the filter. Some installations open automatically; others are operated manually, so I know which mine is. If I see manifold pressure or power falling in conditions that could block the intake, I select it per the POH and leave icing conditions. The air is warmer, so I may not get full power back.",
+  "explanation": "Fuel injection removes the carburetor venturi, not the need for air. Intake blockage is still possible. Recognizing that power loss can come from blocked air, not only fuel or spark, widens your troubleshooting.",
+  "common_mistakes": [
+   "Saying injected engines cannot ice",
+   "Expecting full power to return",
+   "Staying in icing because alternate air worked"
+  ],
+  "dpe_evaluating": "Whether you know your induction system and its backup.",
+  "real_world": "Alternate air buys time to leave; it does not make the airplane approved for icing.",
+  "requirement_level": "aircraft_specific",
+  "caveats": "Operation and indications vary by installation.",
+  "follow_ups": [
+   "Where is the control in your airplane, and how would you know it opened by itself?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 7"
+   },
+   {
+    "ref": "POH/AFM"
+   }
+  ],
+  "revises": "acsys-25",
+  "revision_reason": "Overpromised that alternate air \"should restore normal operation\" and described the source as possibly filtered differently; many installations open automatically."
+ },
+ {
+  "id": "PPL-Q-REV-xc-1",
+  "acs": [
+   "PA.I.D.R2",
+   "PA.I.D.R3"
+  ],
+  "category": "crosscountry",
+  "difficulty": 2,
+  "question": "Walk me through everything that goes into planning a VFR cross-country.",
+  "model_answer": "I start with the route and altitude from terrain, obstacles, airspace and checkpoints. I get a weather briefing and NOTAMs and TFRs. For airports I check runway lengths, lighting, frequencies and services in the Chart Supplement. I compute weight and balance and takeoff and landing distances, then a navigation log with headings, groundspeeds, times and fuel, including reserve. I pick alternates and decide what would turn me around. A VFR flight plan and flight following are added layers. Finally I refresh anything that changed before departure.",
+  "explanation": "91.103 requires all available information, including runway lengths and takeoff and landing distances, and for flights away from the airport weather, fuel, alternatives and known delays.",
+  "common_mistakes": [
+   "Presenting only the navigation log",
+   "Leaving out NOTAMs and TFRs",
+   "Choosing no alternate"
+  ],
+  "dpe_evaluating": "Whether you integrate the pieces into one decision.",
+  "real_world": "The examiner can change one input, such as wind, and you should be able to say what else it changes.",
+  "requirement_level": "mixed",
+  "caveats": "Filing a VFR flight plan is recommended, not required.",
+  "follow_ups": [
+   "Which of these items does the regulation name?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.103"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 16"
+   }
+  ],
+  "revises": "xc-1",
+  "revision_reason": "The list omitted NOTAMs, airspace, alternates and other items 91.103 names, and blurred the navigation log with the whole plan."
+ },
+ {
+  "id": "PPL-Q-REV-xc-6",
+  "acs": [
+   "PA.VI.B.K1"
+  ],
+  "category": "crosscountry",
+  "difficulty": 2,
+  "question": "How do you find your position with a VOR, and how is the receiver checked?",
+  "model_answer": "I tune and identify the station, then turn the OBS until the needle centers. With FROM showing, the number is the radial I am on. With TO showing, it is the course to the station, the reciprocal of my radial. Two stations give a fix. The check required for IFR use within the preceding 30 days allows plus or minus 4 degrees with a VOT or ground checkpoint and plus or minus 6 degrees airborne. That rule is for IFR, but I would not trust an unchecked receiver VFR without cross-checking.",
+  "explanation": "The CDI shows position relative to the selected course, independent of airplane heading. That is why radial is always measured from the station.",
+  "common_mistakes": [
+   "Calling the TO reading your radial",
+   "Skipping identification",
+   "Saying the 30-day check is required for VFR"
+  ],
+  "dpe_evaluating": "Whether you can orient yourself and know the difference between a requirement and good practice.",
+  "real_world": "An unidentified or out-of-service station can give a believable but wrong position.",
+  "requirement_level": "mixed",
+  "caveats": "A VOR may be out of service; check NOTAMs.",
+  "follow_ups": [
+   "You center the needle on 270 with a TO flag. Which side of the station are you on?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.171"
+   },
+   {
+    "ref": "AIM 1-1-4"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 16"
+   }
+  ],
+  "revises": "xc-6",
+  "revision_reason": "Blurred FROM radials with TO courses and gave no accuracy tolerances."
+ },
+ {
+  "id": "PPL-Q-REV-xc-13",
+  "acs": [
+   "PA.I.D.K2",
+   "PA.VI.A.K3"
+  ],
+  "category": "crosscountry",
+  "difficulty": 1,
+  "question": "What is the Maximum Elevation Figure on a sectional, and how do you use it?",
+  "model_answer": "It is the large number in each latitude and longitude quadrangle showing, in hundreds of feet MSL, the highest known terrain or obstacle in that block, adjusted upward by the charting method. It is not a minimum safe altitude. I use it as a quick floor to check my plan against, then add my own clearance, particularly over mountains, at night, in wind or in reduced visibility, and I also check individual obstacles near the route and airports.",
+  "explanation": "The adjustment covers uncertainty in survey and obstacle data, not your altimeter error, downdrafts or climb performance, so your buffer is added on top.",
+  "common_mistakes": [
+   "Treating MEF as a safe altitude",
+   "Reading it as AGL",
+   "Reducing your own margin because the figure is rounded up"
+  ],
+  "dpe_evaluating": "Whether you use chart elevation data with sound judgment.",
+  "real_world": "When your route crosses a quadrangle boundary, the number can change sharply.",
+  "requirement_level": "mixed",
+  "caveats": "The exact charting allowance is described in the FAA Chart Users' Guide.",
+  "follow_ups": [
+   "What altitude would you choose over a block showing 8 superscript 7 westbound?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA Aeronautical Chart Users' Guide"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 16"
+   }
+  ],
+  "revises": "xc-13",
+  "revision_reason": "The model answer said MEF is no clearance margin while the examiner and real-world notes told the student to reduce their own buffer because one is built in."
+ },
+ {
+  "id": "PPL-Q-REV-xc-14",
+  "acs": [
+   "PA.I.E.K3",
+   "PA.VI.C.K2"
+  ],
+  "category": "crosscountry",
+  "difficulty": 2,
+  "question": "You're 40 miles into a cross-country and notice a NOTAM you missed during planning: a large TFR has gone into effect over the second half of your route. What do you do?",
+  "model_answer": "First I make sure I will not enter it: I hold outside, turn away or divert with a generous margin. I ask ATC or Flight Service for the boundaries, altitudes and times. If I might already be inside, I contact ATC or 121.5 at once, follow instructions and leave as directed. I route around only when I know the exact limits and have fuel and weather for it; otherwise I land and sort it out. I watch for intercept signals and afterwards consider filing an ASRS report.",
+  "explanation": "Pilots are responsible for TFR compliance. Buying time outside the area is safe; guessing the edge is not.",
+  "common_mistakes": [
+   "Continuing while looking it up",
+   "Assuming flight following clears you through",
+   "Guessing the radius"
+  ],
+  "dpe_evaluating": "Whether you protect the airspace first and then solve the problem.",
+  "real_world": "Briefing TFRs again just before departure prevents most of these.",
+  "requirement_level": "mixed",
+  "caveats": "TFR types differ in what, if anything, is allowed inside.",
+  "follow_ups": [
+   "You see a military aircraft alongside. What do you do?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.137"
+   },
+   {
+    "ref": "14 CFR 91.141"
+   },
+   {
+    "ref": "AIM 3-5-3"
+   },
+   {
+    "ref": "AIM 5-6-13"
+   }
+  ],
+  "revises": "xc-14",
+  "revision_reason": "Omitted the first priority: stay clear of the restricted area (or exit it) and contact ATC; \"land to research it\" alone could mean flying into it."
+ },
+ {
+  "id": "PPL-Q-REV-xc-18",
+  "acs": [
+   "PA.XI.A.K3",
+   "PA.XI.A.R5"
+  ],
+  "category": "crosscountry",
+  "difficulty": 2,
+  "question": "Your cross-country is planned to arrive right around sunset. What does that change?",
+  "model_answer": "I plan for a night arrival, since any delay makes it one. Position lights are required from sunset, and night VFR equipment must be operable, including anticollision lights and spare fuses if used. My fuel reserve becomes 45 minutes. If I carry passengers from one hour after sunset, I need three takeoffs and landings to a full stop in that window in the past 90 days. I check runway lighting and how to activate it, bring flashlights, and ask whether I am proficient, not just current.",
+  "explanation": "Three different night definitions apply to lighting, logging and passenger currency, so one clock time does not answer all of them. Treating them separately prevents a legal gap you only discover after landing.",
+  "common_mistakes": [
+   "Keeping the 30-minute reserve",
+   "Mixing up the three night definitions",
+   "Not checking destination lighting"
+  ],
+  "dpe_evaluating": "Whether you plan ahead for the transition instead of meeting it in the air.",
+  "real_world": "Headwinds and a slow fuel stop commonly turn a day flight into a night arrival.",
+  "requirement_level": "mixed",
+  "caveats": "Which reserve applies follows whether the flight is at night; plan the larger one when in doubt.",
+  "follow_ups": [
+   "When can you start logging night time?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.151"
+   },
+   {
+    "ref": "14 CFR 91.205(c)"
+   },
+   {
+    "ref": "14 CFR 91.209"
+   },
+   {
+    "ref": "14 CFR 61.57(b)"
+   },
+   {
+    "ref": "14 CFR 1.1"
+   }
+  ],
+  "revises": "xc-18",
+  "revision_reason": "Omitted the 45-minute night fuel reserve, position lights at sunset and the separate passenger currency window."
+ },
+ {
+  "id": "PPL-Q-REV-xc-25",
+  "acs": [
+   "PA.VI.C.K1",
+   "PA.VI.C.R4"
+  ],
+  "category": "crosscountry",
+  "difficulty": 2,
+  "question": "What makes an airport a good alternate on your VFR cross-country?",
+  "model_answer": "It has to be reachable with my fuel and reserve from the point where I would decide, in weather I can fly VFR, without crossing worse weather or terrain. It needs a runway long enough for my performance numbers, a manageable crosswind and a suitable surface. I check NOTAMs, lighting if it may be dark, fuel availability and hours, services and airspace. An instrument approach does not help a VFR-only pilot, although a towered or well-equipped field can offer assistance.",
+  "explanation": "An alternate is only useful if it solves the problem that caused the diversion, so weather in a different direction or away from the system matters.",
+  "common_mistakes": [
+   "Choosing by distance only",
+   "Counting on an instrument approach",
+   "Not checking fuel availability and hours"
+  ],
+  "dpe_evaluating": "Whether you choose alternates by suitability for your pilot and airplane limits.",
+  "real_world": "Mark a few along the route before departure so the decision in flight is quick.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "Why might the airport behind you be the best alternate?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 16"
+   },
+   {
+    "ref": "14 CFR 91.103"
+   }
+  ],
+  "revises": "xc-25",
+  "revision_reason": "Suggested an instrument approach as a desirable feature of a VFR alternate, which a non-instrument-rated pilot cannot use."
+ },
+ {
+  "id": "PPL-Q-REV-adm-7",
+  "acs": [
+   "PA.I.H.R3"
+  ],
+  "category": "adm",
+  "difficulty": 2,
+  "question": "You have flown this route dozens of times. What risk does that familiarity create today, and how do you counter it?",
+  "model_answer": "Familiarity invites complacency. I may skim the briefing, skip NOTAMs, run checklists from memory and see what I expect to see. Today might have a runway closure, a new obstacle, a TFR or different winds. I counter it by briefing as if the route were new, reading the checklist, setting decision points and asking what is different today, including about me. I am especially wary when I catch myself saying that it is always fine.",
+  "explanation": "Expectation shapes perception. Deliberately looking for differences turns routine into an active check. The habit matters most on flights that feel too familiar to need it.",
+  "common_mistakes": [
+   "Claiming familiarity has no downside",
+   "Relying on memory for checklists",
+   "Skipping NOTAMs for the home airport"
+  ],
+  "dpe_evaluating": "Whether you can name the hazard and a concrete countermeasure.",
+  "real_world": "A closed runway at your home field is easy to miss if you never read the NOTAMs there.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "Name one thing about your home airport that could have changed this week."
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 2"
+   }
+  ],
+  "revises": "adm-7",
+  "revision_reason": "Asserted an unsupported accident statistic (\"a disproportionate number\") about familiar routes."
+ },
+ {
+  "id": "PPL-Q-REV-adm-10",
+  "acs": [
+   "PA.I.H.K4"
+  ],
+  "category": "adm",
+  "difficulty": 2,
+  "question": "What is the 5 P check, and when do you run it?",
+  "model_answer": "It reviews the Plan, the Plane, the Pilot, the Passengers and the Programming at decision points: preflight, before takeoff, about midflight or hourly on longer flights, before descent, and just before entering the traffic pattern. At each I ask what has changed, for example weather, fuel, fatigue, a nervous passenger or an avionics setting, and whether the plan still holds. PAVE is how I identify risk areas; the 5 Ps put that review on a schedule.",
+  "explanation": "Decision points force a fresh look before options disappear, especially late in a long flight when it is easy to just accept the situation.",
+  "common_mistakes": [
+   "Running it once on the ground",
+   "Forgetting the programming item",
+   "Listing the letters without asking what changed"
+  ],
+  "dpe_evaluating": "Whether you reassess during the flight, not only before it.",
+  "real_world": "The descent check is where a tired pilot can still choose a different runway or airport without rushing.",
+  "requirement_level": "recommended",
+  "caveats": "The schedule is guidance, not a rule; add checks when something changes.",
+  "follow_ups": [
+   "Give me a change in each P that would alter your plan."
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 2"
+   }
+  ],
+  "revises": "adm-10",
+  "revision_reason": "Listed the decision points incompletely, leaving out pre-descent and before pattern entry."
+ },
+ {
+  "id": "PPL-Q-REV-adm-18",
+  "acs": [
+   "PA.I.H.R2"
+  ],
+  "category": "adm",
+  "difficulty": 2,
+  "question": "Your personal minimum is a 5 knot crosswind for solo flight and today it is 12. You think, \"Those limits are for people who cannot fly; nobody tells me what I can handle,\" and you go. Which hazardous attitude is this, and what is the antidote?",
+  "model_answer": "This is anti-authority: rejecting a limit because it is a limit. The antidote is \"Follow the rules. They are usually right.\" My limit was set calmly, often with my instructor, and may also be part of a solo endorsement, which would make it more than a preference. The right response is to wait or cancel. If I think the limit is too low, I change it later, on the ground, after dual instruction in stronger wind.",
+  "explanation": "Naming the thought helps you catch it. Limits are meant to be revised through training, not overridden in the moment. An attitude you can recognize in your own words is one you can answer before acting.",
+  "common_mistakes": [
+   "Calling it macho without looking at the thought",
+   "Treating instructor limitations as optional",
+   "Raising minimums on the day of the flight"
+  ],
+  "dpe_evaluating": "Whether you can match a thought to the attitude and apply the antidote.",
+  "real_world": "The moment you argue with your own limit is the moment it is doing its job.",
+  "requirement_level": "mixed",
+  "caveats": "A student pilot's instructor limitations are binding under the endorsement; a certificated pilot's personal minimums are self-imposed.",
+  "follow_ups": [
+   "How is this different from invulnerability?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 2"
+   },
+   {
+    "ref": "14 CFR 61.89(a)"
+   }
+  ],
+  "revises": "adm-18",
+  "revision_reason": "The scenario did not clearly show anti-authority; acting on a peer's advice could be several attitudes."
+ },
+ {
+  "id": "PPL-Q-REV-adm-24",
+  "acs": [
+   "PA.I.H.K4",
+   "PA.I.A.R1"
+  ],
+  "category": "adm",
+  "difficulty": 2,
+  "question": "You are very smooth in the pattern. Does that tell us anything about your readiness for a marginal-weather cross-country?",
+  "model_answer": "Not much. Handling skill and weather judgment, navigation and diversion planning are different abilities, and confidence in one can spill into the others without evidence. I assess each separately: recent experience with this kind of weather and terrain, instrument reference practice, avionics familiarity and personal minimums. Where I lack recent evidence, I treat it as a risk and mitigate it with an instructor, a better day or a shorter route.",
+  "explanation": "Feeling capable is not data. Specific, recent performance in the specific task is. Separating skills shows exactly which one needs practice or a safeguard.",
+  "common_mistakes": [
+   "Equating hours with judgment",
+   "Treating currency as proficiency",
+   "Judging readiness by how confident you feel"
+  ],
+  "dpe_evaluating": "Whether you assess proficiency honestly, task by task.",
+  "real_world": "Many good stick-and-rudder pilots have little practice turning back early.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "Which of your skills is least recently demonstrated?"
+  ],
+  "sources": [
+   {
+    "ref": "FAA-H-8083-25C ch. 2"
+   }
+  ],
+  "revises": "adm-24",
+  "revision_reason": "Applied the \"halo effect\", a bias about judging other people, to self-assessment; it is not an FAA ADM concept."
+ },
+ {
+  "id": "PPL-Q-REV-adm-30",
+  "acs": [
+   "PA.I.H.K4"
+  ],
+  "category": "adm",
+  "difficulty": 2,
+  "question": "You're flying with a more experienced, higher-time pilot friend in the right seat as a passenger, and they suggest a course of action you're not fully comfortable with. How do you handle this while remaining PIC?",
+  "model_answer": "I thank them, ask for their reasoning, and decide on my own assessment. If I am PIC, I have final authority and responsibility for the flight, whatever their hours and whichever seat either of us is in. Before takeoff we should agree who is PIC, who flies and how a transfer of controls is announced. If I am uncomfortable I decline and use the more conservative option. If they see a real hazard I have missed, I listen; using them as a resource is good SRM.",
+  "explanation": "PIC status comes from who is designated and qualified to be responsible for the flight, not from seating. Ambiguity about control is itself a hazard.",
+  "common_mistakes": [
+   "Saying the left seat decides",
+   "Deferring because of hours",
+   "Ignoring a valid warning to assert authority"
+  ],
+  "dpe_evaluating": "Whether you keep authority while using available resources.",
+  "real_world": "Settle roles on the ground, not during a disagreement on final.",
+  "requirement_level": "regulatory",
+  "caveats": "An instructor giving dual may be acting as PIC; clarify it beforehand.",
+  "follow_ups": [
+   "How do you exchange flight controls?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 91.3(a)"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 2"
+   }
+  ],
+  "revises": "adm-30",
+  "revision_reason": "Stated that the person in the left seat is legally responsible; PIC responsibility does not depend on the seat."
+ },
+ {
+  "id": "PPL-Q-REV-adm-33",
+  "acs": [
+   "PA.I.A.R1"
+  ],
+  "category": "adm",
+  "difficulty": 2,
+  "question": "What is the difference between being current and being proficient?",
+  "model_answer": "Current means I meet the legal recency rules for what I want to do. As a private pilot that includes a flight review within the preceding 24 calendar months to act as PIC, and, to carry passengers, three takeoffs and landings in the preceding 90 days in the same category and class, with a separate full-stop requirement at night. Proficient means I can actually do this flight well today. I can be legal and still rusty in crosswinds, night or unfamiliar avionics, so I set my own recency standard and fly with an instructor when I fall short.",
+  "explanation": "Regulations set a floor across all pilots and conditions; they cannot know what you have practiced lately. Your own standard has to cover the gap between the legal floor and today's conditions.",
+  "common_mistakes": [
+   "Saying 90-day landings are needed to fly solo",
+   "Equating legal with safe",
+   "Forgetting the flight review"
+  ],
+  "dpe_evaluating": "Whether you know the legal requirement and judge readiness beyond it.",
+  "real_world": "After a long break, a lesson before taking friends costs little.",
+  "requirement_level": "mixed",
+  "caveats": "Tailwheel airplanes require full-stop landings. Other exceptions exist in 61.56 and 61.57.",
+  "follow_ups": [
+   "Legal today, last flew four months ago: what would you do before taking a passenger?"
+  ],
+  "sources": [
+   {
+    "ref": "14 CFR 61.56"
+   },
+   {
+    "ref": "14 CFR 61.57"
+   },
+   {
+    "ref": "FAA-H-8083-25C ch. 2"
+   }
+  ],
+  "revises": "adm-33",
+  "revision_reason": "Presented three takeoffs and landings in 90 days as currency in general; it is the passenger-carrying requirement, alongside the flight review."
+ },
+ {
+  "id": "PPL-Q-REV-adm-37",
+  "acs": [
+   "PA.I.H.K4",
+   "PA.I.H.R3"
+  ],
+  "category": "adm",
+  "difficulty": 1,
+  "question": "Where does risk management appear on your practical test?",
+  "model_answer": "Throughout it. The ACS builds risk management elements into the Tasks alongside knowledge and skill, not only into the Human Factors Task. So for any topic I should be able to say what could go wrong, how likely and how serious it is in this situation, and what I would do to reduce it. For weather that might be my turn-around trigger; for stalls, the situations that lead to one; for taxiing, how I avoid a runway incursion.",
+  "explanation": "Judgment is applied to a task, not recited apart from it. Practising a hazard, mitigation and trigger for every subject prepares you to fly, not only to test.",
+  "common_mistakes": [
+   "Studying ADM only as acronyms",
+   "Answering with rules and no decision",
+   "Naming hazards without mitigations"
+  ],
+  "dpe_evaluating": "Whether you connect risk management to each subject.",
+  "real_world": "The same habit of hazard, mitigation and trigger works on every flight.",
+  "requirement_level": "recommended",
+  "caveats": "",
+  "follow_ups": [
+   "Pick any topic and give a hazard, a mitigation and your trigger."
+  ],
+  "sources": [
+   {
+    "ref": "FAA-S-ACS-6C"
+   }
+  ],
+  "revises": "adm-37",
+  "revision_reason": "Was a claim about how examiners conduct oral exams; restated around what the ACS itself contains."
+ }
 ]
