@@ -136,14 +136,14 @@ describe('Austin flagship page: status, metadata and structured data', () => {
   })
 })
 
-describe('Geographic consolidation: seven markets, 22 retired pages 301 to /service-areas', () => {
+describe('Geographic consolidation: seven markets plus the Central Texas launch page, 22 retired pages 301 to /service-areas', () => {
   const KEPT = ['austin', 'taylor', 'hutto', 'round-rock', 'georgetown', 'pflugerville', 'elgin']
   const redirects = read('_redirects')
   const retired = [...redirects.matchAll(/^\/flight-training-([a-z-]+)\s+\/service-areas\s+301$/gm)].map((m) => m[1])
 
   it('the training prefix contains exactly seven priority markets and the calculator', () => {
     const files = readdirSync(SITE_DIR).filter((f) => /^flight-training-.*\.html$/.test(f)).map((f) => f.slice(16, -5)).sort()
-    expect(files).toEqual([...KEPT, 'cost-calculator'].sort())
+    expect(files).toEqual([...KEPT, 'central-texas', 'cost-calculator'].sort())
   })
 
   it('22 retired slugs redirect (clean and .html) and none still exists as a file', () => {
