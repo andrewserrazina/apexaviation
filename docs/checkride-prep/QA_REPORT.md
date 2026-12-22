@@ -1,9 +1,9 @@
 # Checkride Prep: implementation and QA report
 
 Date: 2026-12-22. **Not a release candidate for students.** It is a reviewable, unreleased
-build whose content is entirely draft. Nothing was applied, deployed, published or pushed.
+build whose content is entirely draft. Nothing was applied or deployed.
 
-## Branches (local; one per intended draft PR)
+## Branches (one per draft PR)
 
 | Branch | Contents | Base |
 |---|---|---|
@@ -13,12 +13,12 @@ build whose content is entirely draft. Nothing was applied, deployed, published 
 | `claude/checkride-prep-instrument` | Instrument content and review record | foundation |
 | `claude/checkride-prep-commercial` | Commercial ASEL content and review records | foundation |
 
-## Why nothing is pushed
+## Publication note
 
-The GitHub repository is **public**. Pushing would publish the unreleased products, their
-content and the unfixed exposure described in the audit. Related: the public `main` branch
-already contains 222 of the 400 paid Private Pilot model answers and all 64 hidden Instrument
-answers in SQL seed files.
+This repository is public. The owner chose on 2026-12-22 to push these branches anyway, so the
+draft content and these notes are publicly readable. Nothing is deployed or visible in the
+product. The public `main` branch already contained Private Pilot and Instrument model answers
+in SQL seed files before this work.
 
 ## Act on first
 
@@ -26,7 +26,7 @@ answers in SQL seed files.
    `PRIORITY_REVIEW.md` on the private branch.
 2. **`get_daily_question('instrument')` returns hidden content to anonymous callers**
    (`DEPLOYMENT_PLAN.md`, stage 0).
-3. **Repository visibility.**
+3. **Repository visibility**, if the draft content should not stay public.
 
 ## Content delivered (all draft)
 
