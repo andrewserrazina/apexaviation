@@ -34,7 +34,7 @@ Phase 3 implementation blockers that are independently executable offline are ad
 3. **No deployed-function verification.** Deno runtime, Supabase service-role behavior, RLS behavior, and hosted Checkout completion remain unverified.
 4. **Reconciliation scheduling is not implemented.** Current reconciliation remains manual and must be scheduled/operated separately.
 5. **ACS release remains gated.** Instrument and Commercial resources are not marked released; ACS Explorer work must complete its own review/publication path before catalog eligibility changes.
-6. **Owner decisions remain open:** full membership-invoice refund semantics and whether a won dispute should restore access while keeping cancellation scheduled.
+6. **Owner refund/dispute decisions are resolved in Phase 4.** Provider validation and hosted verification remain blocked until the authorized test-mode account and release gates are available.
 
 ## Release boundary
 
