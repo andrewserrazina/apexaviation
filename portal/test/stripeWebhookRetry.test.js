@@ -349,7 +349,6 @@ describe('stripe-webhook purpose handlers: idempotency guards against a genuine 
     ['handleUnlockStudyPack', 'study_pack'],
     ['handleMockOralBooking', 'mock_oral'],
     ['handleMockOralBookingV2', 'mock_oral_v2'],
-    ['handleJoinMembership', 'membership'],
   ])('%s writes an invoices row tagged product: %s, with its own stripe_session_id', (handlerName, product) => {
     const body = extractHandler(handlerName)
     const inserts = extractInvoicesInsertsIn(body)
@@ -358,17 +357,9 @@ describe('stripe-webhook purpose handlers: idempotency guards against a genuine 
     expect(inserts[0]).toContain('stripe_session_id: session.id')
   })
 
-  it('handleJoinMembership guards its invoices insert with its own stripe_session_id conflict check -- member_subscriptions.upsert() does not protect it', () => {
-    const body = extractHandler('handleJoinMembership')
-    // Unlike every other handler here, member_subscriptions is upserted
-    // on stripe_subscription_id, which a retry of the SAME checkout
-    // session reaches again without error -- so this invoices insert is
-    // the only thing standing between a retry and a double-counted sale.
-    const insertIdx = body.indexOf("from('invoices').insert(")
-    expect(insertIdx).toBeGreaterThan(-1)
-    const after = body.slice(insertIdx)
-    expect(after).toContain("invoiceError.code === '23505'")
-    expect(after).toContain("invoiceError.message?.includes('stripe_session_id')")
+  it('retired legacy membership fulfillment is rejected by the outer webhook', () => {
+    expect(webhookSource).toContain("purpose === 'join-membership'")
+    expect(webhookSource).toContain('Retired legacy membership checkout')
   })
 
   it('every other invoices-writing handler relies on an earlier guard, not a 23505 check of its own, to stay idempotent on retry', () => {

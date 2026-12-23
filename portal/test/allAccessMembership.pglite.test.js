@@ -160,10 +160,10 @@ describe('catalog-driven member access and RLS', () => {
 
   it('hides unreleased catalog rows from students but not admins, and blocks client writes', async () => {
     await as(ids.member)
-    expect((await rows(`select resource_key from public.capability_catalog`)).map((r) => r.resource_key).sort()).toEqual(['eligible', 'not_eligible'])
+    expect((await rows(`select resource_key from public.capability_catalog`)).map((r) => r.resource_key).sort()).toEqual(['checkride:private_airplane', 'eligible', 'not_eligible'])
     await expect(db.query(`update public.capability_catalog set member_eligible = true`)).rejects.toThrow(/permission denied/)
     await as(ids.admin)
-    expect((await rows(`select count(*)::int n from public.capability_catalog`))[0].n).toBe(3)
+    expect((await rows(`select count(*)::int n from public.capability_catalog`))[0].n).toBe(4)
     await db.exec('reset role')
   })
 
