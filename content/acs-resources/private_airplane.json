@@ -298,6 +298,34 @@
         "PA.I.G"
       ],
       "mappingSource": "site/systems-lab/content/labs.json acs_reference (task level)"
+    },
+    {
+      "id": "readiness-assessment:private-pilot",
+      "type": "readiness_assessment",
+      "title": "Checkride Readiness Assessment (Private Pilot, free 20-question sample)",
+      "host": "site",
+      "href": "/readiness-assessment.html",
+      "access": "public",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.A",
+        "PA.I.B",
+        "PA.I.C",
+        "PA.I.D",
+        "PA.I.E",
+        "PA.I.F",
+        "PA.I.H",
+        "PA.VI.A",
+        "PA.VI.B",
+        "PA.VI.C",
+        "PA.VI.D",
+        "PA.IX.A",
+        "PA.IX.B",
+        "PA.IX.C",
+        "PA.IX.D"
+      ],
+      "mappingSource": "acs_tasks.dpe_category rows in portal/supabase-portal-schema-v126-acs-display-category.sql (human-vetted). Only ASEL tasks are listed; the assessment has no systems category and its privileges category has no mapped task in that migration, so neither is mapped here.",
+      "includes": ["20 multiple-choice questions", "Category scores", "Study focus suggestions"]
     }
   ]
 }

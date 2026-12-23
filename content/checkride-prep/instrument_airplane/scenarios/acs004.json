@@ -1,0 +1,108 @@
+[
+  {
+    "id": "IRA-S-A4-01",
+    "acs": [
+      "IR.VI.D.R2",
+      "IR.VI.D.R3",
+      "IR.VI.D.R7"
+    ],
+    "title": "Circling at night with a ragged ceiling",
+    "difficulty": 3,
+    "situation": "You are cleared for an approach with only circling minimums to a runway that is not aligned with the final approach course. It is night. The airport reports a broken layer near the circling minimum and visibility just above the approach minimum. You break out at the MDA but only see the runway lights intermittently as scattered cloud passes.",
+    "decision_points": [
+      {
+        "prompt": "What do you have to see, and what has to be true, before you leave the MDA to circle?",
+        "strong_response": "Explain the 91.175(c) conditions: a position to descend normally, flight visibility at least that of the approach, and a listed visual reference distinctly visible and identifiable. If not met, do not descend or maneuver below the MDA.",
+        "red_flags": [
+          "Treating intermittent lights as enough",
+          "Descending below MDA to keep the lights in sight"
+        ]
+      },
+      {
+        "prompt": "Midway through the circle the lights disappear. What now?",
+        "strong_response": "Begin the missed approach immediately under 91.175(e), climb with an initial turn toward the landing runway (AIM 5-4-21), continue to the missed approach course, tell ATC, then decide whether to try again or divert.",
+        "red_flags": [
+          "Flying a wider circle to find the runway",
+          "Delaying the climb to look"
+        ]
+      },
+      {
+        "prompt": "Afterwards, how do you decide about another approach?",
+        "strong_response": "Compare weather trend, fuel, and the alternate, and consider that the same conditions are likely to persist. Divert if the conditions or fuel do not support another attempt.",
+        "red_flags": [
+          "Repeating the approach without changing the plan"
+        ]
+      }
+    ],
+    "debrief": "The legal decision is binary at each moment: conditions met or missed approach. The risk-management decision is made earlier, when the pilot chooses whether a circling approach at night in marginal conditions is a sensible plan at all.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.175(c)"
+      },
+      {
+        "ref": "14 CFR 91.175(e)"
+      },
+      {
+        "ref": "14 CFR 91.169"
+      },
+      {
+        "ref": "AIM 5-4-20"
+      },
+      {
+        "ref": "AIM 5-4-21"
+      }
+    ]
+  },
+  {
+    "id": "IRA-S-A4-02",
+    "acs": [
+      "IR.VI.A.R6",
+      "IR.I.C.R7"
+    ],
+    "title": "The non-precision approach that was forecast to be fine",
+    "difficulty": 3,
+    "situation": "You file IFR to an airport with a single non-precision approach. The forecast is 1,500 feet and 4 miles. Close to your ETA, the reported ceiling falls to 700 feet and visibility to 1.5 miles, both below the approach minimums. Fuel on board matches your plan.",
+    "decision_points": [
+      {
+        "prompt": "At filing, did you need an alternate?",
+        "strong_response": "Apply 91.169(a) and (b): the 1-hour before and after 2,000-and-3 test is not met by a 1,500-foot forecast, so an alternate was required, along with 91.167 fuel including 45 minutes reserve.",
+        "red_flags": [
+          "Assuming forecast above approach minimums removes the alternate requirement"
+        ]
+      },
+      {
+        "prompt": "The weather is below minimums. What are your options?",
+        "strong_response": "Do not descend below the minimums. 91.175(c) conditions will not be met, so plan to hold, divert, or fly the approach only as far as the rules allow and be ready to fly the missed approach. Use remaining fuel to choose the alternate early.",
+        "red_flags": [
+          "Descending to see if the weather is better",
+          "Using up fuel before choosing a plan"
+        ]
+      },
+      {
+        "prompt": "Which alternate do you choose and how do you know it is acceptable?",
+        "strong_response": "Check the alternate meets the 91.169(c) minimums at ETA and that fuel covers the trip and reserve.",
+        "red_flags": [
+          "Choosing an alternate by convenience without checking minimums"
+        ]
+      }
+    ],
+    "debrief": "The safest outcome is created before departure by a realistic alternate and fuel plan and by a decision point on the approach that is set in advance.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.167"
+      },
+      {
+        "ref": "14 CFR 91.169"
+      },
+      {
+        "ref": "14 CFR 91.175(c)"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "AIM 5-4-20"
+      }
+    ]
+  }
+]

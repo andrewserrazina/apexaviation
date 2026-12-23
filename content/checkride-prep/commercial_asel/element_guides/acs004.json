@@ -1,0 +1,191 @@
+[
+  {
+    "id": "CAS-G-I-B-K2",
+    "acs": [
+      "CA.I.B.K2"
+    ],
+    "acs_document": "FAA-S-ACS-7B",
+    "provenance": "ai_draft",
+    "content_version": 1,
+    "learning_objective": "Apply the pilot-performed preventive maintenance rule as a commercial pilot, including when the airplane is used for hire.",
+    "plain_language": "The authority in 43.3(g) belongs to the holder of a Part 61 pilot certificate and covers an aircraft that pilot owns or operates, as long as the aircraft is not used under Part 121, 129 or 135. The work must be on the appendix A(c) list and not involve complex assembly. A commercial certificate adds no maintenance privileges. What it changes is the setting: a pilot flying someone else’s airplane for pay may find that the operator, not the pilot, controls the maintenance program, and an airplane used in a Part 135 operation is outside the exception. The record entry required by 43.9(a) and the return-to-service approval under 43.7(f) still apply.",
+    "expectation": "State what the rule allows, what it does not, and how paid operations can take an aircraft outside it.",
+    "why_it_matters": "A commercial pilot is expected to understand the line between a pilot task and a maintenance task, because being wrong affects passengers and operators.",
+    "evaluation_methods": [
+      {
+        "method": "oral",
+        "example": "You are hired to fly a customer’s airplane and find a worn tire. May you change it? What decides the answer?"
+      },
+      {
+        "method": "scenario",
+        "example": "The airplane is on a Part 135 certificate. Does 43.3(g) apply?"
+      },
+      {
+        "method": "document_interpretation",
+        "example": "Show where appendix A(c) lists what a pilot may do and what limit applies to every item."
+      }
+    ],
+    "common_misconceptions": [
+      {
+        "misconception": "A commercial certificate gives me more maintenance authority.",
+        "correction": "43.3(g) is available to a holder of a pilot certificate under Part 61 and does not change with the certificate level, other than for sport pilots.",
+        "remediation": "Write one sentence on what a commercial certificate does change."
+      },
+      {
+        "misconception": "If the owner asks me to do it, it is allowed.",
+        "correction": "The authority comes from the rule and the list, not from the owner’s permission.",
+        "remediation": "Sort five requested tasks into listed and not listed."
+      }
+    ],
+    "important_distinctions": [
+      "The aircraft must be owned or operated by the pilot for 43.3(g) to apply."
+    ],
+    "risk_management": [
+      "Pilot: stay inside the list.",
+      "Operation: who holds the operating certificate and who controls maintenance?",
+      "External pressure: an owner or customer’s schedule is not a reason to exceed authority."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      {
+        "ref": "14 CFR 43.3(g)"
+      },
+      {
+        "ref": "14 CFR 43.7(f)"
+      },
+      {
+        "ref": "14 CFR 43.9(a)"
+      },
+      {
+        "ref": "14 CFR 121.1"
+      },
+      {
+        "ref": "14 CFR 135.1"
+      }
+    ]
+  },
+  {
+    "id": "CAS-G-VII-D-K3",
+    "acs": [
+      "CA.VII.D.K3"
+    ],
+    "acs_document": "FAA-S-ACS-7B",
+    "provenance": "ai_draft",
+    "content_version": 1,
+    "learning_objective": "Identify the factors that lead to an accelerated stall and describe how to prevent one.",
+    "plain_language": "An accelerated stall occurs when the critical angle of attack is exceeded at a speed above the 1-G stall speed because the wing is carrying a higher load factor. In a level, coordinated turn, load factor is 1 divided by the cosine of the bank angle, and stall speed rises with its square root: roughly 19 percent higher at 45 degrees and 41 percent higher at 60 degrees. Abrupt control inputs, turbulence, steep banks and pulling to correct altitude loss can each raise load factor. Prevention is airspeed and angle of attack awareness, smooth control, and adequate margin above the stall speed for the load factor.",
+    "expectation": "Explain how load factor, bank and abrupt inputs raise stall speed, and name two prevention actions.",
+    "why_it_matters": "Commercial maneuvers such as chandelles, lazy eights and steep turns operate close to the edge of the envelope, so the safety margin is smaller and stalls happen without a speed warning that looks unusual.",
+    "evaluation_methods": [
+      {
+        "method": "oral",
+        "example": "Why can an airplane stall at 100 knots when its 1-G stall speed is 55?"
+      },
+      {
+        "method": "demonstration",
+        "example": "Demonstrate recognition and recovery from an accelerated stall at a safe altitude."
+      },
+      {
+        "method": "follow_up",
+        "example": "How does turbulence change your margin?"
+      }
+    ],
+    "common_misconceptions": [
+      {
+        "misconception": "A stall always comes with a low airspeed and a nose-high attitude.",
+        "correction": "An accelerated stall can occur at any airspeed and attitude when the critical angle of attack is exceeded.",
+        "remediation": "Describe the stall warning cues you would expect in a steep turn."
+      },
+      {
+        "misconception": "Maneuvering speed is a stall speed.",
+        "correction": "Maneuvering speed is a structural reference related to weight and abrupt loading, not the same thing as a stall speed. The POH/AFM gives the value for the airplane.",
+        "remediation": "State the effect of weight on maneuvering speed using your POH."
+      }
+    ],
+    "important_distinctions": [
+      "Practice altitude requirements and recovery criteria come from the ACS Skill elements, which are flight assessed."
+    ],
+    "risk_management": [
+      "Environment: turbulence adds load factor.",
+      "Pilot: fixation on the ground track instead of angle of attack.",
+      "Aircraft: observe POH/AFM limits and recovery guidance."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 10"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "CAS-G-VIII-A-R1",
+    "acs": [
+      "CA.VIII.A.R1"
+    ],
+    "acs_document": "FAA-S-ACS-7B",
+    "provenance": "ai_draft",
+    "content_version": 1,
+    "learning_objective": "Plan a high-altitude flight with the oxygen requirements of 91.211 and the risk of hypoxia in mind.",
+    "plain_language": "91.211(a) sets three thresholds for unpressurized flight by cabin pressure altitude: above 12,500 feet up to and including 14,000 feet, the required minimum flight crew must use supplemental oxygen for the part of the flight longer than 30 minutes at those altitudes; above 14,000 feet, the required crew must use oxygen for the entire time at those altitudes; and above 15,000 feet each occupant must be provided with oxygen. These are legal minimums. They do not describe when hypoxia begins to impair judgment, which happens lower and varies by person.",
+    "expectation": "State the three thresholds, say who must be provided with oxygen at each, and describe a personal margin below them.",
+    "why_it_matters": "Hypoxia impairs the very judgment needed to notice it. A pilot who plans for oxygen before the climb has a defense that does not depend on feeling unwell.",
+    "evaluation_methods": [
+      {
+        "method": "oral",
+        "example": "You plan to cruise at 13,000 feet for two hours. What does 91.211 require?"
+      },
+      {
+        "method": "scenario",
+        "example": "You are at 15,500 feet with two passengers and your oxygen supply is lower than expected. What are your options?"
+      },
+      {
+        "method": "follow_up",
+        "example": "Why might you use oxygen below the legal minimums?"
+      }
+    ],
+    "common_misconceptions": [
+      {
+        "misconception": "If I feel fine I do not need oxygen at 13,000 feet.",
+        "correction": "The regulation is based on altitude and time, and hypoxia can impair judgment without obvious symptoms.",
+        "remediation": "Plan an oxygen use altitude lower than the legal threshold and explain it."
+      },
+      {
+        "misconception": "The same rules apply to passengers and crew.",
+        "correction": "91.211(a)(3) requires oxygen to be provided to each occupant above 15,000 feet; the earlier thresholds apply to the required minimum flight crew.",
+        "remediation": "Read 91.211(a) aloud and mark who each paragraph covers."
+      }
+    ],
+    "important_distinctions": [
+      "Pressurized-cabin rules in 91.211(b) are separate."
+    ],
+    "risk_management": [
+      "Pilot: fatigue, illness and tobacco reduce tolerance.",
+      "Aircraft: check the oxygen system, supply and mask fit before departure.",
+      "Environment: plan a descent route and decision point if the system fails."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "AIM 8-1-1"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      }
+    ]
+  }
+]

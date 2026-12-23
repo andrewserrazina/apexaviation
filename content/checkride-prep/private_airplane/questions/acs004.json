@@ -1,0 +1,41 @@
+[
+  {
+    "id": "PPL-Q-A4-MX-01",
+    "acs": [
+      "PA.I.B.K2"
+    ],
+    "category": "airworthiness",
+    "difficulty": 2,
+    "question": "You own your airplane and find a worn main tire before a trip. May you change it yourself, and what must you do afterwards?",
+    "model_answer": "Yes, if I hold a pilot certificate issued under Part 61, the airplane is not used under Part 121, 129 or 135, and the task is on the Part 43 appendix A(c) preventive maintenance list, which includes removal, installation and repair of landing gear tires, without complex assembly. Afterwards I make a maintenance record entry describing the work, the date, who did it, and my signature, certificate number and kind of certificate, and as a private pilot or higher I may approve the airplane for return to service for that work.",
+    "explanation": "Pilot preventive maintenance is a short, specific list, not a general permission. The list and the conditions in 43.3(g) are the whole authority, and the record is what makes the work visible to the next person who relies on the airplane.",
+    "common_mistakes": [
+      "Treating any simple task as preventive maintenance",
+      "Doing the work and not writing the entry",
+      "Assuming the rule covers a rented or club airplane without checking who operates it"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the limits of pilot-performed maintenance and the record and return-to-service steps.",
+    "real_world": "A tire change at a remote airport is a common reason this comes up. Knowing the list avoids an unauthorized repair or a missing record.",
+    "requirement_level": "regulatory",
+    "caveats": "The authority is for an aircraft owned or operated by the pilot. Brake pad replacement and many other tasks are not on the list. Always check the airplane's maintenance manual for the right procedure.",
+    "follow_ups": [
+      "Is replacing brake pads on the list?",
+      "Can you do this on a club airplane you rent?",
+      "What if the tire change involves removing the wheel assembly from a complex system?"
+    ],
+    "sources": [
+      {
+        "ref": "14 CFR 43.3(g)"
+      },
+      {
+        "ref": "14 CFR 43.7(f)"
+      },
+      {
+        "ref": "14 CFR 43.9(a)"
+      },
+      {
+        "ref": "14 CFR 121.1"
+      }
+    ]
+  }
+]

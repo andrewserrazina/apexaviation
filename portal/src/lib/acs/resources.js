@@ -11,6 +11,7 @@ export const RESOURCE_TYPES = {
   ground_school_lesson: 'Ground School lesson',
   systems_lab_module: 'Systems Lab',
   apex_explains_video: 'Apex Explains',
+  readiness_assessment: 'Readiness Assessment',
   reference: 'Reference resource',
 }
 
