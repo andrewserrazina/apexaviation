@@ -1,0 +1,39 @@
+[
+  {
+    "id": "PPL-F-A3-01",
+    "acs": ["PA.I.C.K2a", "PA.I.C.K2d", "PA.I.C.K2g", "PA.I.C.K3g", "PA.I.C.K3i"],
+    "title": "From weather briefing to decision",
+    "opening": "You are planning a VFR flight for tomorrow afternoon over rolling terrain with a ridge on the route. Walk me through how you build the weather picture and what would make you stay home.",
+    "stages": [
+      {
+        "level": 1,
+        "prompt": "Which products do you look at the day before, and which on the morning of the flight?",
+        "expected": "A broad view first, such as the Graphical Forecasts for Aviation and advisories, then point products: METAR and SPECI, TAF and pilot reports, refreshed before departure.",
+        "if_weak": "Ask where an observation comes from and how old it can be before it stops being useful.",
+        "if_strong": "Ask how the GFA differs from a TAF and why you need both."
+      },
+      {
+        "level": 2,
+        "prompt": "The advisories show a Tango and a Zulu AIRMET along your route. What does each warn of?",
+        "expected": "Tango covers moderate turbulence, strong sustained surface winds and low-level wind shear; Zulu covers moderate icing and freezing levels. Both matter to a VFR flight.",
+        "if_weak": "Ask which letter covers IFR conditions and mountain obscuration.",
+        "if_strong": "Ask what a SIGMET or Convective SIGMET would change."
+      },
+      {
+        "level": 3,
+        "prompt": "A pilot report says light rime ice at 6,000 feet and bumpy air near the ridge. What do you do?",
+        "expected": "Treat it as confirmation of the forecast. Avoid visible moisture at or below freezing, give the ridge extra margin, and delay or reroute.",
+        "if_weak": "Ask what the airplane's AFM says about flight into known icing.",
+        "if_strong": "Ask how you would decide between the delay and the reroute."
+      },
+      {
+        "level": 4,
+        "prompt": "You are 30 minutes into the flight and the ride gets rough. What do you do?",
+        "expected": "Slow to the maneuvering or turbulence penetration speed, secure the cabin, hold attitude, and leave the area if it exceeds comfort or limits.",
+        "if_weak": "Ask why chasing altitude is a problem.",
+        "if_strong": "Ask how maneuvering speed changes as fuel burns off."
+      }
+    ],
+    "sources": [{ "ref": "AIM 7-1-4" }, { "ref": "AIM 7-1-6" }, { "ref": "AIM 7-1-18" }, { "ref": "FAA-H-8083-28B ch. 19" }, { "ref": "FAA-H-8083-28B ch. 20" }, { "ref": "FAA-H-8083-28B ch. 26" }]
+  }
+]

@@ -1,0 +1,730 @@
+[
+  {
+    "id": "PPL-S-A3-01",
+    "acs": [
+      "PA.I.C.R1a",
+      "PA.I.C.R1b",
+      "PA.I.D.R4",
+      "PA.II.A.R4",
+      "PA.I.D.R6",
+      "PA.I.D.K3c",
+      "PA.I.C.K2a"
+    ],
+    "title": "A passenger deadline, lowering ceilings and a thin fuel plan",
+    "difficulty": 3,
+    "situation": "You offered a friend a ride to a meeting 140 nautical miles away. The forecast shows ceilings lowering through the afternoon. Your friend says the meeting matters and that they can rent a car if you cancel. You planned the trip with the legal day reserve and no more. Midway, the destination reports a ceiling that is dropping toward your personal minimum.",
+    "decision_points": [
+      {
+        "prompt": "The night before, how do you decide whether to go and how do you set up the trip?",
+        "strong_response": "Decide on weather and personal minimums, not on the meeting. Say plainly that the trip is conditional, accept the car as the backup, and set a decision point such as turning back or diverting if the ceiling or visibility falls below your numbers.",
+        "red_flags": [
+          "Treating the passenger's deadline as a weather input",
+          "Planning to adjust minimums if the trip is going well"
+        ]
+      },
+      {
+        "prompt": "How much fuel do you plan to have, and what changes it?",
+        "strong_response": "91.151 is only the floor: fly to the first point of intended landing plus 30 minutes by day. Plan from POH usable fuel and realistic burn, add allowances for taxi, climb and a headwind, and a personal reserve. Add a fuel stop as a planned option.",
+        "red_flags": [
+          "Planning to land with only the legal reserve",
+          "Using total instead of usable fuel"
+        ]
+      },
+      {
+        "prompt": "At the midpoint a SPECI shows the ceiling falling toward your minimum, and fuel at the checkpoint is below plan. What now?",
+        "strong_response": "Read the SPECI and any pilot reports for the real trend, compare with the forecast, and act now while options remain: divert to a fuel airport with good weather behind you or beside you, tell flight following, and update the flight plan.",
+        "red_flags": [
+          "Waiting to see whether the destination improves",
+          "Comparing the ceiling with the legal minimum and not your own"
+        ]
+      },
+      {
+        "prompt": "After landing, the passenger asks if you can still make the meeting. How do you answer?",
+        "strong_response": "Refuel, re-brief and re-check the weather as if it were a new flight, and fly on only if the numbers and the passenger's alternatives still support it. A late meeting is acceptable; the same decision made under pressure is not.",
+        "red_flags": [
+          "Hurrying the turnaround",
+          "Skipping a fresh weather check"
+        ]
+      }
+    ],
+    "debrief": "The decision was made before the trip, on written limits. External pressure was handled by giving the passenger an alternative and by setting the decision point in advance. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.151"
+      },
+      {
+        "ref": "14 CFR 91.155"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      },
+      {
+        "ref": "AIM 7-1-18"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 5"
+      }
+    ]
+  },
+  {
+    "id": "PPL-S-A3-02",
+    "acs": [
+      "PA.I.C.K2g",
+      "PA.I.C.K2d",
+      "PA.I.C.K3g",
+      "PA.I.C.K3i",
+      "PA.I.C.K2a"
+    ],
+    "title": "A cold, wet afternoon over the ridges",
+    "difficulty": 3,
+    "situation": "Your route crosses a ridge line at 6,500 feet. The GFA shows layered cloud and precipitation along the route. A Sierra AIRMET covers mountain obscuration, a Zulu AIRMET puts the freezing level at 5,000 feet, and a Tango AIRMET covers moderate turbulence. A pilot report from earlier mentions light rime ice at 6,000 feet and bumpy air on the lee side of the ridge. Your airplane is not approved for flight into known icing.",
+    "decision_points": [
+      {
+        "prompt": "What do these products tell you together, and what is your decision?",
+        "strong_response": "Visible moisture above the freezing level on the planned altitude means ice risk, mountain obscuration means the ridge may be hidden, and moderate turbulence on the lee side adds load and altitude loss. Delay or choose a different route that avoids all three, and do not plan to climb through the layer.",
+        "red_flags": [
+          "Treating AIRMETs as advice for instrument pilots only",
+          "Planning to go and watch for ice"
+        ]
+      },
+      {
+        "prompt": "How much do you trust the pilot report?",
+        "strong_response": "Weigh its age, location and altitude and who made it, confirm it against the advisories, and treat it as evidence that the forecast is verifying, not as a one-off. Look for more reports and update later.",
+        "red_flags": [
+          "Ignoring it because it came from a different airplane type",
+          "Using it to justify a go decision when it says ice"
+        ]
+      },
+      {
+        "prompt": "You went anyway on a lower route and see rime beginning on the leading edge. What do you do?",
+        "strong_response": "Act early. Leave the visible moisture, turn back or descend toward warmer air only if terrain and the freezing level allow, keep airspeed up, tell ATC, and land at the nearest suitable airport. Do not rely on the pitot heat as ice protection.",
+        "red_flags": [
+          "Waiting to see if it gets worse",
+          "Descending into terrain to find warm air"
+        ]
+      },
+      {
+        "prompt": "Turbulence builds on the lee side. How do you fly?",
+        "strong_response": "Slow to the POH maneuvering or turbulence penetration speed, belts tight, hold attitude and avoid chasing altitude, and give the ridge more clearance than usual.",
+        "red_flags": [
+          "Flying faster to get out of it",
+          "Large control inputs"
+        ]
+      }
+    ],
+    "debrief": "Each advisory covers a different hazard and they stack. The best decision was the first one. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "AIM 7-1-4"
+      },
+      {
+        "ref": "AIM 7-1-6"
+      },
+      {
+        "ref": "AIM 7-1-18"
+      },
+      {
+        "ref": "AIM 7-1-19"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 19"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 20"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-S-A3-03",
+    "acs": [
+      "PA.II.F.R2",
+      "PA.II.D.K2",
+      "PA.II.D.K6b",
+      "PA.II.D.K6c",
+      "PA.III.A.K9",
+      "PA.I.H.R4"
+    ],
+    "title": "A changed runway at a busy towered airport",
+    "difficulty": 3,
+    "situation": "You expect your usual taxi route and runway. Ground says, 'Taxi to runway 27 via Alpha.' Taxiway Alpha crosses runway 18. As you reach the hold-short line, the in-pavement red lights ahead are lit. Moments later the tower changes your departure to an intersection takeoff.",
+    "decision_points": [
+      {
+        "prompt": "How do you handle the taxi instruction?",
+        "strong_response": "Write it down, read back the runway and every hold-short instruction, trace it on the diagram, and treat it as the instruction you were given. A taxi clearance does not authorize crossing runway 18, so stop at its hold-short line and ask.",
+        "red_flags": [
+          "Following the route you expected",
+          "Crossing without an explicit clearance"
+        ]
+      },
+      {
+        "prompt": "The red lights are on at the hold line. What do you do?",
+        "strong_response": "Stop, or stay stopped, and tell ATC. Red Runway Entrance Lights mean the runway is unsafe to enter or cross. If they are dark, that is still not a clearance.",
+        "red_flags": [
+          "Continuing because ground already cleared you",
+          "Assuming the lights are a malfunction"
+        ]
+      },
+      {
+        "prompt": "Tower changes your departure to an intersection takeoff. How do you respond?",
+        "strong_response": "Do not rush. Read back, then check the shorter runway against takeoff distance for today's weight, temperature and wind, plus margin, and rebrief the departure path and abort point. Say unable or ask for the full length if the numbers or time do not work.",
+        "red_flags": [
+          "Accepting to avoid delaying traffic",
+          "No new performance check"
+        ]
+      },
+      {
+        "prompt": "What would you do on the CTAF if this were a nontowered field?",
+        "strong_response": "Announce taxi position and intentions, listen, look both ways before entering or crossing, and keep the lights on. No one clears me, so my lookout is the only barrier.",
+        "red_flags": [
+          "Silence on the CTAF",
+          "Entering the runway without looking at final"
+        ]
+      }
+    ],
+    "debrief": "Expectation bias, a runway crossing and a late runway change stacked into one short taxi. The control is to follow the instruction actually received and to stop whenever the picture does not match. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "AIM 4-3-18"
+      },
+      {
+        "ref": "AIM 4-3-10"
+      },
+      {
+        "ref": "AIM 2-1-6"
+      },
+      {
+        "ref": "AIM 2-3-5"
+      },
+      {
+        "ref": "AIM 4-1-9"
+      },
+      {
+        "ref": "14 CFR 91.3"
+      }
+    ]
+  },
+  {
+    "id": "PPL-S-A3-04",
+    "acs": [
+      "PA.I.G.K1i",
+      "PA.I.H.K1f",
+      "PA.I.H.K1b",
+      "PA.I.G.R1"
+    ],
+    "title": "A headache on a cold flight",
+    "difficulty": 3,
+    "situation": "Forty minutes into a cold winter flight with the cabin heat on, you develop a headache and feel drowsy. Your passenger, who was nervous at takeoff, is breathing fast and says their hands are tingling.",
+    "decision_points": [
+      {
+        "prompt": "What could be causing your symptoms and your passenger's?",
+        "strong_response": "Carbon monoxide from an exhaust leak into the heater air is the first suspect because it is odorless and looks like hypoxia. Hyperventilation from anxiety can explain the passenger's tingling and fast breathing, but it must not be assumed to be the only cause while the heater is on.",
+        "red_flags": [
+          "Assuming it is only anxiety",
+          "Waiting to see whether symptoms pass"
+        ]
+      },
+      {
+        "prompt": "What are your immediate actions?",
+        "strong_response": "Turn the heater off, open the fresh air vents, use oxygen if available, keep flying the airplane, and tell ATC. Calm the passenger and ask them to slow and deepen their breathing.",
+        "red_flags": [
+          "Closing vents because it is cold",
+          "Taking time to troubleshoot instead of acting"
+        ]
+      },
+      {
+        "prompt": "Do you continue to the destination?",
+        "strong_response": "No. Land at the nearest suitable airport. My judgment may already be impaired, so I take the simpler option. Seek medical attention if symptoms persist.",
+        "red_flags": [
+          "Continuing because the destination is close"
+        ]
+      },
+      {
+        "prompt": "What happens to the airplane afterward?",
+        "strong_response": "Maintenance inspects the exhaust and heater system before any further flight, and I record the discrepancy.",
+        "red_flags": [
+          "Flying again the next day without an inspection"
+        ]
+      }
+    ],
+    "debrief": "Two overlapping conditions, one of which can be fatal. The correct plan covers both and does not need the diagnosis to be certain. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "AIM 8-1-3"
+      },
+      {
+        "ref": "AIM 8-1-4"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 7"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-S-A3-05",
+    "acs": [
+      "PA.I.D.K1a",
+      "PA.I.D.R7",
+      "PA.VI.B.R5",
+      "PA.II.B.K3",
+      "PA.VI.A.K4a",
+      "PA.VI.A.K4c"
+    ],
+    "title": "A dead tablet and an old database",
+    "difficulty": 2,
+    "situation": "Your EFB shows a database that expired last cycle, the tablet is at 20 percent battery and you left the charging cable at home. You plan a 90-minute VFR leg and normally navigate by the moving map. In flight, the tablet overheats in the sun and goes dark.",
+    "decision_points": [
+      {
+        "prompt": "What do you do before departure?",
+        "strong_response": "Update the data if possible, charge the tablet or find a power source, and carry current paper charts as a backup. Choose route and checkpoints on the chart as if the tablet might not work.",
+        "red_flags": [
+          "Departing with no backup",
+          "Trusting the old database near airspace boundaries"
+        ]
+      },
+      {
+        "prompt": "How do you choose the route and checkpoints?",
+        "strong_response": "Pick distinct, well-spaced features along a route that avoids airspace and terrain problems and keeps landing options, and prepare headings and times so I can navigate without the display.",
+        "red_flags": [
+          "Choosing look-alike checkpoints",
+          "Relying on a straight line only"
+        ]
+      },
+      {
+        "prompt": "The screen goes dark in flight. What now?",
+        "strong_response": "Fly the airplane first. Use the paper chart, heading, time and last known position to navigate by pilotage and dead reckoning, cool the device out of the sun, and re-check airspace manually. Use ATC or flight following if unsure.",
+        "red_flags": [
+          "Heads-down time fixing the tablet",
+          "Continuing without checking airspace"
+        ]
+      },
+      {
+        "prompt": "What do you change next time?",
+        "strong_response": "Check data currency and battery as part of preflight, mount the device out of direct sun, and keep the backup within reach.",
+        "red_flags": [
+          "No change"
+        ]
+      }
+    ],
+    "debrief": "An EFB is a convenience with a failure mode. Preparing for the failure on the ground made it a non-event in the air. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 91.21"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 16"
+      },
+      {
+        "ref": "FAA-H-8083-2A ch. 7"
+      }
+    ]
+  },
+  {
+    "id": "PPL-S-A3-06",
+    "acs": [
+      "PA.IV.A.R1",
+      "PA.IV.A.R2a",
+      "PA.IV.A.R2b",
+      "PA.IV.A.R2c",
+      "PA.IV.A.R2d",
+      "PA.IV.A.R2e",
+      "PA.IV.A.R3a",
+      "PA.IV.A.R3b",
+      "PA.IV.A.R4",
+      "PA.IV.A.R5",
+      "PA.IV.A.R6",
+      "PA.IV.C.R1",
+      "PA.IV.C.R2a",
+      "PA.IV.C.R2b",
+      "PA.IV.C.R2c",
+      "PA.IV.C.R2d",
+      "PA.IV.C.R2e",
+      "PA.IV.C.R3a",
+      "PA.IV.C.R3b",
+      "PA.IV.C.R4",
+      "PA.IV.C.R5",
+      "PA.IV.C.R6",
+      "PA.IV.E.R1",
+      "PA.IV.E.R2a",
+      "PA.IV.E.R2b",
+      "PA.IV.E.R2c",
+      "PA.IV.E.R2d",
+      "PA.IV.E.R2e",
+      "PA.IV.E.R3a",
+      "PA.IV.E.R3b",
+      "PA.IV.E.R4",
+      "PA.IV.E.R5",
+      "PA.IV.E.R6",
+      "PA.IV.A.R7"
+    ],
+    "title": "A takeoff with a tailwind, wet grass and a thunderstorm nearby",
+    "difficulty": 3,
+    "situation": "You are departing a grass airport on a warm afternoon. One runway has a light quartering crosswind and a paved surface; the other is longer, grass, still wet from overnight rain, with a light tailwind. A larger airplane just made a low approach on the paved runway. Thunderstorms are building to the west, and trees stand at the end of the grass runway.",
+    "decision_points": [
+      {
+        "prompt": "Which runway and takeoff technique do you choose, and what do you compute first?",
+        "strong_response": "Compare performance numbers for each option from the POH, corrected for weight, density altitude, surface, slope and wind, against the available distance and the trees. Accept a crosswind within my skill before a tailwind or a soft wet surface that lengthens the roll. If neither works with margin, wait, lighten the load or go elsewhere.",
+        "red_flags": [
+          "Choosing the longer runway without computing the tailwind and wet-grass penalty",
+          "Using the chart value with no margin"
+        ]
+      },
+      {
+        "prompt": "The large airplane just flew a low approach on the paved runway. What changes?",
+        "strong_response": "Wake turbulence can remain along the runway, especially in a light quartering wind. Wait the appropriate time, plan to lift off beyond its touchdown or rotation point as applicable, and stay above its path. I may decline a clearance that does not allow it.",
+        "red_flags": [
+          "Accepting an immediate takeoff to keep a schedule"
+        ]
+      },
+      {
+        "prompt": "Thunderstorms are building and the windsock swings. What do you do about shear and the departure?",
+        "strong_response": "Delay until the cell has moved on. Low-level shear from outflow can exceed what the airplane can handle at low altitude. If I ever encounter it after takeoff, apply full power, hold the best attitude without stalling and avoid turns.",
+        "red_flags": [
+          "Departing between cells",
+          "Planning to turn away from the storm right after liftoff"
+        ]
+      },
+      {
+        "prompt": "What is your plan for an aborted takeoff and for an engine failure after liftoff?",
+        "strong_response": "Pick an abort point on the runway and a go or no-go speed or position I can see; brief that I stop straight ahead below it. After liftoff with no runway left, I lower the nose, land roughly straight ahead, and do not turn back at low altitude. I brief this before lining up.",
+        "red_flags": [
+          "No abort point",
+          "Planning to return to the runway at low altitude"
+        ]
+      },
+      {
+        "prompt": "While lining up, the passenger asks a question and traffic calls on the radio. How do you keep control of attention and confirm the runway is clear?",
+        "strong_response": "Stop talking, look at final and the runway, confirm the runway and heading, and only then advance the throttle. I prioritize flying and lookout over conversation and keep the climb-out altitude margin with obstacles and terrain in mind.",
+        "red_flags": [
+          "Entering the runway without looking",
+          "Leaving the checklist half done"
+        ]
+      }
+    ],
+    "debrief": "Each hazard reduces margin on its own, and together they make the decision to wait the right one. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "AIM 7-4-6"
+      },
+      {
+        "ref": "AIM 4-3-7"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 11"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-S-A3-07",
+    "acs": [
+      "PA.IV.B.R1",
+      "PA.IV.B.R2a",
+      "PA.IV.B.R2b",
+      "PA.IV.B.R2d",
+      "PA.IV.B.R2e",
+      "PA.IV.B.R3a",
+      "PA.IV.B.R3b",
+      "PA.IV.B.R4",
+      "PA.IV.B.R5",
+      "PA.IV.B.R6",
+      "PA.IV.D.R1",
+      "PA.IV.D.R2a",
+      "PA.IV.D.R2b",
+      "PA.IV.D.R2d",
+      "PA.IV.D.R2e",
+      "PA.IV.D.R3a",
+      "PA.IV.D.R3b",
+      "PA.IV.D.R4",
+      "PA.IV.D.R5",
+      "PA.IV.D.R6",
+      "PA.IV.F.R1",
+      "PA.IV.F.R2a",
+      "PA.IV.F.R2b",
+      "PA.IV.F.R2d",
+      "PA.IV.F.R2e",
+      "PA.IV.F.R3a",
+      "PA.IV.F.R3b",
+      "PA.IV.F.R4",
+      "PA.IV.F.R5",
+      "PA.IV.F.R6",
+      "PA.IV.N.R1",
+      "PA.IV.N.R2",
+      "PA.IV.N.R3",
+      "PA.IV.N.R4",
+      "PA.IV.N.R5",
+      "PA.IV.N.R6",
+      "PA.IV.N.R7",
+      "PA.IV.N.R8",
+      "PA.IV.N.R9",
+      "PA.IV.M.R7",
+      "PA.IV.M.R9"
+    ],
+    "title": "An approach with gusts, a larger airplane ahead and a hold-short clearance",
+    "difficulty": 3,
+    "situation": "You approach a towered airport with a gusting crosswind. A larger airplane is landing ahead of you. The tower clears you to land on the runway and hold short of a crossing runway. You are slightly high, an 8 knot headwind has turned to a gust on short final, and you are not stabilized at 200 feet above the ground.",
+    "decision_points": [
+      {
+        "prompt": "Before accepting the hold-short clearance, what do you consider?",
+        "strong_response": "I am PIC and may decline. Compare the available landing distance with the distance I need for wind, weight and surface, know where the hold point is from the diagram, and be ready to go around. If I accept, I read it back and comply.",
+        "red_flags": [
+          "Accepting without checking available distance",
+          "Not reading back the hold-short"
+        ]
+      },
+      {
+        "prompt": "How do you handle the larger airplane ahead and the gusts?",
+        "strong_response": "Stay at or above its approach path, land beyond its touchdown point, allow spacing, add airspeed margin for gusts per the POH, and use the technique I can control for the crosswind. If I cannot stay clear of the wake or the shear, I go around.",
+        "red_flags": [
+          "Following it low",
+          "Adding large amounts of speed"
+        ]
+      },
+      {
+        "prompt": "You are high and fast at 200 feet and not stabilized. What do you do?",
+        "strong_response": "Go around. Apply full power promptly, control pitch and trim, retract flaps in the sequence the POH gives, climb straight ahead and avoid low-altitude turns, and tell the tower. A slip may help lose height only if the POH allows it with the flap setting and fuel state, and only if I will be stable before touchdown.",
+        "red_flags": [
+          "Continuing the approach to save face",
+          "Diving at the runway",
+          "Retracting flaps all at once"
+        ]
+      },
+      {
+        "prompt": "During the go-around, you are still under the hold-short clearance. What changes?",
+        "strong_response": "I tell the tower I am going around, follow the instructions I am given, and watch for traffic on the crossing runway and the larger airplane ahead. I manage low-altitude maneuvering and collision hazards while keeping the airplane flying.",
+        "red_flags": [
+          "Silence to ATC",
+          "Turning before a safe altitude"
+        ]
+      },
+      {
+        "prompt": "What distractions could have set this up, and how do you prevent them?",
+        "strong_response": "Task saturation from radio, wind and wake planning. I brief the approach early, complete checklists high, set a decision altitude for a stabilized approach, and ask the passenger for quiet.",
+        "red_flags": [
+          "No stabilized criteria"
+        ]
+      }
+    ],
+    "debrief": "A go-around is a planned maneuver, not an admission of failure. The earlier the decision, the more room there is to make it. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "AIM 4-3-11"
+      },
+      {
+        "ref": "AIM 7-4-6"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 9"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-S-A3-08",
+    "acs": [
+      "PA.VII.B.R1",
+      "PA.VII.B.R2",
+      "PA.VII.B.R3",
+      "PA.VII.B.R4",
+      "PA.VII.B.R5",
+      "PA.VII.B.R6",
+      "PA.VII.B.R7",
+      "PA.VII.B.R8",
+      "PA.VII.C.R1",
+      "PA.VII.C.R2",
+      "PA.VII.C.R3",
+      "PA.VII.C.R4",
+      "PA.VII.C.R5",
+      "PA.VII.C.R6",
+      "PA.VII.C.R7",
+      "PA.VII.C.R8"
+    ],
+    "title": "Stall practice in haze with a thermal-bumpy afternoon",
+    "difficulty": 3,
+    "situation": "You are practicing stalls at a hot, hazy altitude with thermal turbulence. Visibility is reduced. Your instructor is quiet, and you are alone in the practice area for the first time after a long break.",
+    "decision_points": [
+      {
+        "prompt": "What do you do before starting, to protect against a collision?",
+        "strong_response": "Choose an altitude that gives margin for recovery, perform clearing turns, look for traffic in the haze, and abandon the maneuver if visibility is too poor to see and avoid.",
+        "red_flags": [
+          "Skipping clearing turns",
+          "Starting in poor visibility"
+        ]
+      },
+      {
+        "prompt": "What can lead to an inadvertent stall during the practice, and how do you recognize it?",
+        "strong_response": "Turbulence and gusts change angle of attack, and a skidding or slipping turn, high power at low speed, or task fixation can lead to a stall at an unexpected speed. I use the stall horn, buffet and control feel, but I remember that these cues have a range and can be masked or absent.",
+        "red_flags": [
+          "Relying only on the stall horn",
+          "Watching only the airspeed indicator"
+        ]
+      },
+      {
+        "prompt": "The stall horn sounds and a wing starts to drop. How do you recover?",
+        "strong_response": "Reduce angle of attack first, level the wings with coordinated control inputs, add power as the POH says, and retract flaps in stages. Then return to the planned altitude without causing a secondary stall.",
+        "red_flags": [
+          "Pulling back to save altitude",
+          "Aileron-only wing pickup"
+        ]
+      },
+      {
+        "prompt": "During recovery the ride gets bumpy and you ease back to stop the descent. What is the risk?",
+        "strong_response": "A secondary stall or an accelerated stall is possible if I pull too soon or too hard, especially in turbulence. I recover smoothly, keep the wing flying and avoid abrupt pitch changes.",
+        "red_flags": [
+          "Abrupt back pressure",
+          "Ignoring the buffet"
+        ]
+      },
+      {
+        "prompt": "How does density altitude and turbulence change your plan today?",
+        "strong_response": "Reduced engine performance and larger altitude loss argue for more altitude and a gentler technique, and strong thermals argue for postponing the practice. If it is too rough, I cancel the exercise.",
+        "red_flags": [
+          "Same altitude and technique regardless of conditions"
+        ]
+      }
+    ],
+    "debrief": "The maneuver is the same, but each condition adds a way for it to go wrong. Altitude and a clear lookout are the margin. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "FAA-H-8083-3C ch. 4"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 5"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 5"
+      },
+      {
+        "ref": "POH/AFM"
+      }
+    ]
+  },
+  {
+    "id": "PPL-S-A3-09",
+    "acs": [
+      "PA.VIII.A.R1",
+      "PA.VIII.A.R2",
+      "PA.VIII.A.R3",
+      "PA.VIII.A.R4",
+      "PA.VIII.A.R5",
+      "PA.VIII.A.R6",
+      "PA.VIII.A.R7",
+      "PA.VIII.A.R8",
+      "PA.VIII.B.R1",
+      "PA.VIII.B.R2",
+      "PA.VIII.B.R3",
+      "PA.VIII.B.R4",
+      "PA.VIII.B.R5",
+      "PA.VIII.B.R6",
+      "PA.VIII.B.R7",
+      "PA.VIII.B.R8",
+      "PA.VIII.C.R1",
+      "PA.VIII.C.R2",
+      "PA.VIII.C.R3",
+      "PA.VIII.C.R4",
+      "PA.VIII.C.R5",
+      "PA.VIII.C.R6",
+      "PA.VIII.C.R7",
+      "PA.VIII.C.R8",
+      "PA.VIII.D.R1",
+      "PA.VIII.D.R2",
+      "PA.VIII.D.R3",
+      "PA.VIII.D.R4",
+      "PA.VIII.D.R5",
+      "PA.VIII.D.R6",
+      "PA.VIII.D.R7",
+      "PA.VIII.D.R8"
+    ],
+    "title": "Hood practice that becomes real when the haze closes in",
+    "difficulty": 3,
+    "situation": "You are practicing attitude instrument flying under the hood with a safety pilot in a hazy afternoon. Outside visibility is already marginal. You are climbing, descending and turning to headings by instruments, and your safety pilot gets a radio call from approach.",
+    "decision_points": [
+      {
+        "prompt": "Before starting, what hazards do you consider, and what stops the practice?",
+        "strong_response": "Haze can erase the horizon and turn a practice session into actual loss of VFR. The safety pilot must keep visual watch for traffic, and we stop and return to visual conditions if visibility is inadequate, if either of us is fatigued or stressed, or if we are unsure of position.",
+        "red_flags": [
+          "Starting in haze",
+          "No safety pilot lookout plan"
+        ]
+      },
+      {
+        "prompt": "Your scan has stuck on the airspeed indicator during a descent. What is happening and what do you do?",
+        "strong_response": "That is fixation, with omission of other instruments. I return to a full cross-check including attitude, heading and altitude, and use pitch and power for the descent rate and airspeed I want.",
+        "red_flags": [
+          "Chasing the airspeed with large inputs"
+        ]
+      },
+      {
+        "prompt": "The attitude indicator shows level, the turn coordinator shows a turn and the heading is changing. What do you believe?",
+        "strong_response": "Interpret all the instruments together, find the one that disagrees, and trust the cross-check, not one instrument. If I cannot resolve it, I ask for help and return to visual flight.",
+        "red_flags": [
+          "Trusting one instrument",
+          "Trusting body sensations"
+        ]
+      },
+      {
+        "prompt": "How do you apply control and trim, and what changes when you are talking on the radio?",
+        "strong_response": "Use small, smooth inputs by reference to the instruments, trim to remove pressure, and fly the airplane first and talk second. Write down or ask for a repeat of any instruction rather than losing control.",
+        "red_flags": [
+          "Large inputs",
+          "Heads-down writing while out of trim"
+        ]
+      },
+      {
+        "prompt": "When do you stop practicing and ask for help or declare an emergency?",
+        "strong_response": "As soon as the safety pilot or I lose confidence in the situation: no horizon, lost position, unusual attitude, or equipment doubt. Asking early is correct, and the emergency declaration is available if safety is at risk.",
+        "red_flags": [
+          "Waiting until the situation is critical"
+        ]
+      }
+    ],
+    "debrief": "Instrument practice has the same hazards as real instrument flight, and the safety pilot is part of the risk control. Draft content: not reviewed by a qualified instructor.",
+    "sources": [
+      {
+        "ref": "FAA-H-8083-15B ch. 3"
+      },
+      {
+        "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "14 CFR 91.109"
+      },
+      {
+        "ref": "AIM 8-1-5"
+      }
+    ]
+  }
+]
