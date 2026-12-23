@@ -64,7 +64,8 @@ knowledge elements are archived, seaplane-only or unsupported by the downloaded 
 
 - No run against a real Supabase project. PGlite stands in for Postgres; RLS and grants were
   tested there with Supabase's default grants simulated.
-- The Edge Function has not been executed under Deno.
+- The deployed Edge Function starts and rejects callers without a valid login (checked
+  2026-12-23). No signed-in request has been run against it.
 - No simulated oral has been run against the model (paid API). Prompt quality, grading and
   cost per session are untested.
 - iOS app not built or run; it has a client but no screens.

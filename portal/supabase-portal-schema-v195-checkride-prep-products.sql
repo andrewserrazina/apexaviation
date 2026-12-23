@@ -1,6 +1,6 @@
 -- V195: multi-certificate Checkride Prep (Private, Instrument, Commercial ASEL).
 --
--- NOT APPLIED TO PRODUCTION. Requires owner approval (see
+-- Applied to production 2026-12-23 as migration 20261223015721 (see
 -- docs/checkride-prep/DEPLOYMENT_PLAN.md).
 --
 -- Isolation by construction: new and revised content lives in new tables
