@@ -279,7 +279,11 @@ export async function handleStripeEvent(
 
 // ----------------------------------------------------------- reconciliation
 
-/** Repairs missed webhooks from provider state. Does not detect refunds or disputes. */
+/**
+ * Repairs missed webhooks from provider state. When the Stripe test client
+ * exposes list APIs, it also discovers full refunds and disputes attached to
+ * invoices; standalone charges are ignored because they have no subscription.
+ */
 export async function reconcile(
   deps: { stripe: StripeLike; store: BillingStore; now?: Date },
 ) {
@@ -289,6 +293,33 @@ export async function reconcile(
     const id = row.stripe_subscription_id
     const sub = await stripe.subscriptions.retrieve(id, { expand: ['latest_invoice'] })
     const end = periodEndOf(sub)
+
+    // Webhook delivery can miss a refund/dispute even when the subscription
+    // itself still looks active. Discover only charges reachable through this
+    // subscription's invoices, never arbitrary customer charges.
+    if (stripe.invoices?.list && stripe.charges?.list) {
+      const invoices = await stripe.invoices.list({ subscription: id, limit: 100 })
+      for (const invoice of invoices.data ?? []) {
+        const charges = await stripe.charges.list({ invoice: invoice.id, limit: 100 })
+        for (const charge of charges.data ?? []) {
+          let exceptionType: MembershipEventType | null = charge.refunded ? 'payment_refunded' : null
+          const dispute = charge.dispute && typeof charge.dispute === 'object' ? charge.dispute : null
+          const disputeStatus = dispute?.status
+          if (!exceptionType && disputeStatus === 'won') exceptionType = 'dispute_won'
+          else if (!exceptionType && dispute) exceptionType = 'dispute_opened'
+          if (!exceptionType) continue
+          const outcome = await apply(store, id, {
+            id: `reconcile_${id}_${charge.id}_${exceptionType}`,
+            type: exceptionType,
+            occurredAt: now.toISOString(),
+          })
+          results.push({ subscriptionId: id, type: exceptionType, outcome })
+          if (exceptionType !== 'dispute_won' && !sub.cancel_at_period_end && sub.status !== 'canceled') {
+            await stripe.subscriptions.update(id, { cancel_at_period_end: true })
+          }
+        }
+      }
+    }
     const canceling = !!(sub.cancel_at_period_end || sub.cancel_at)
     let type: MembershipEventType | null = null
     if (sub.status === 'canceled') type = 'subscription_ended'

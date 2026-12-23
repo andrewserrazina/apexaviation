@@ -1214,65 +1214,6 @@ function mapStripeStatus(status: Stripe.Subscription.Status): string {
   return status // active | trialing | past_due | canceled | incomplete
 }
 
-async function handleJoinMembership(supabase: any, session: Stripe.Checkout.Session) {
-  const profileId = session.metadata?.profile_id as string
-  const tier = (session.metadata?.tier as string) === 'annual' ? 'annual' : 'monthly'
-  if (!profileId) throw new Error('No profile_id on checkout session metadata')
-  if (!session.subscription) throw new Error('No subscription id on checkout session')
-
-  const subscription = await stripe.subscriptions.retrieve(session.subscription as string)
-  const price = subscription.items.data[0]?.price
-  const amountCents = session.amount_total ?? price?.unit_amount ?? 0
-
-  const { error: subError } = await supabase.from('member_subscriptions').upsert({
-    profile_id: profileId,
-    tier,
-    status: mapStripeStatus(subscription.status),
-    stripe_customer_id: subscription.customer as string,
-    stripe_subscription_id: subscription.id,
-    stripe_price_id: price?.id ?? null,
-    current_period_start: new Date(subscription.current_period_start * 1000).toISOString(),
-    current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
-    cancel_at_period_end: subscription.cancel_at_period_end,
-    last_webhook_event: 'checkout.session.completed',
-    updated_at: new Date().toISOString(),
-  }, { onConflict: 'stripe_subscription_id' })
-  if (subError) console.error('stripe-webhook: member_subscriptions upsert failed', subError)
-
-  // Financial Reporting Accuracy fix (v153) -- membership revenue (new
-  // signup charge) had NO server-side dollar record anywhere -- not in
-  // invoices, not in member_subscriptions (which only tracks status/
-  // period dates, never an amount). Unlike every other purpose handler in
-  // this file, member_subscriptions.upsert() above is keyed on
-  // stripe_subscription_id, not stripe_session_id, and genuinely does not
-  // protect against a retry of this same checkout.session.completed event
-  // re-running this far -- so, uniquely among the invoices.insert() calls
-  // in this file, this one needs its own stripe_session_id conflict check
-  // rather than relying on an earlier table's guard to prevent ever
-  // reaching it twice.
-  const { error: invoiceError } = await supabase.from('invoices').insert({
-    student_id: profileId,
-    description: `Apex Advantage Membership — ${tier} (new)`,
-    amount_cents: amountCents,
-    status: 'paid',
-    product: 'membership',
-    stripe_session_id: session.id,
-  })
-  if (invoiceError && !(invoiceError.code === '23505' && invoiceError.message?.includes('stripe_session_id'))) {
-    console.error('stripe-webhook: membership invoice insert failed', invoiceError)
-  }
-
-  const email = session.customer_details?.email || session.customer_email
-  if (email) {
-    await sendEmail(supabase, email, "You're in — Apex Advantage Membership",
-      template(`
-        <h2 style="color:#0B1F3A;margin:0 0 12px;font-size:22px;line-height:1.3;">Welcome to Apex Advantage Membership!</h2>
-        <p style="color:#1F2937;font-size:15px;line-height:1.7;">Your ${tier} membership is active. You can manage or cancel it anytime from Account Management in your portal.</p>
-        <a href="${purchaseCtaUrl('membership_signup', '#account')}" style="display:inline-block;margin-top:8px;background:#F4B400;color:#0B1F3A;border-radius:0;padding:12px 22px;text-decoration:none;font-weight:700;font-size:14px;">View Your Account →</a>
-      `))
-  }
-}
-
 async function handleSubscriptionUpdated(supabase: any, subscription: Stripe.Subscription, eventType: string) {
   const { error } = await supabase.from('member_subscriptions').update({
     status: mapStripeStatus(subscription.status),
@@ -1461,7 +1402,9 @@ serve(async (req) => {
       } else if (purpose === 'unlock-study-pack') {
         await handleUnlockStudyPack(supabase, session)
       } else if (purpose === 'join-membership') {
-        await handleJoinMembership(supabase, session)
+        // Retired legacy membership checkout. Standalone checkout purposes
+        // above remain supported; new memberships use membership-stripe-webhook.
+        throw new PermanentWebhookError('Retired legacy membership checkout')
       } else if (purpose === 'unlock-ground-school-pack') {
         await handleUnlockGroundSchoolPack(supabase, session)
       } else if (purpose === 'upgrade-ground-school-pack') {

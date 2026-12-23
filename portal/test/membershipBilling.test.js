@@ -33,8 +33,14 @@ function fakeStripe() {
       retrieve: get(state.subs),
       update: async (id, patch) => { state.updates.push([id, patch]); Object.assign(state.subs[id], patch); return state.subs[id] },
     },
-    invoices: { retrieve: get(state.invoices) },
-    charges: { retrieve: get(state.charges) },
+    invoices: {
+      retrieve: get(state.invoices),
+      list: async ({ subscription }) => ({ data: Object.values(state.invoices).filter((invoice) => invoice.subscription === subscription) }),
+    },
+    charges: {
+      retrieve: get(state.charges),
+      list: async ({ invoice }) => ({ data: Object.values(state.charges).filter((charge) => charge.invoice === invoice) }),
+    },
   }
 }
 
@@ -231,5 +237,16 @@ describe('lifecycle', () => {
     expect(await reconcile(deps)).toMatchObject([{ type: 'subscription_ended', outcome: 'applied' }])
     expect(await reconcile(deps)).toEqual([])
     expect((await access(buyer)).membership).toBe('expired')
+  })
+
+
+  it('reconciliation discovers a missed full refund and leaves standalone access intact', async () => {
+    deps.config = { ...config, testerIds: [student] }
+    await activate(student)
+    stripe.state.charges.ch_sub_1.refunded = true
+    expect(await reconcile(deps)).toMatchObject([{ type: 'payment_refunded', outcome: 'applied' }])
+    expect((await access(student)).membership).toBe('revoked')
+    expect((await access(student)).has('private_checkride_pack')).toBe(true)
+    expect(stripe.state.subs.sub_1.cancel_at_period_end).toBe(true)
   })
 })

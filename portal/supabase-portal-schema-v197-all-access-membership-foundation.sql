@@ -57,10 +57,13 @@ revoke all on public.membership_events from anon, authenticated;
 -- 3 ---------------------------------------------------------------------
 -- Catalog configuration: member access to a resource is a row here, not a row
 -- per subscriber. Releasing a resource or marking it member_eligible makes it
--- available to every active member with no per-user write. Ships EMPTY.
+-- available to every active member with no per-user write. Only verified
+-- released resources are seeded below; unreleased ACS work remains closed.
 create table if not exists public.capability_catalog (
   resource_key          text primary key,
   resource_kind         text not null default 'content',
+  title                 text not null default '',
+  description           text not null default '',
   released_at           timestamptz,           -- null = unreleased
   member_eligible       boolean not null default false,
   standalone_capability text,                  -- capability that opens it by purchase
@@ -82,10 +85,25 @@ create policy "Admins read the whole catalog"
 -- the service role.
 revoke insert, update, delete on public.capability_catalog from anon, authenticated;
 
+-- Verified released resource: the existing Private Pilot Checkride Prep
+-- purchase path is already live. Instrument and Commercial ACS content is
+-- intentionally not claimed here until its separate review/release gate.
+insert into public.capability_catalog
+  (resource_key, resource_kind, title, description, released_at, member_eligible, standalone_capability)
+values
+  ('checkride:private_airplane', 'checkride_prep', 'Private Pilot Checkride Prep',
+   'The released Private Pilot Checkride Prep resource.', now(), true, 'private_checkride_pack')
+on conflict (resource_key) do update set
+  resource_kind = excluded.resource_kind, title = excluded.title,
+  description = excluded.description, released_at = excluded.released_at,
+  member_eligible = excluded.member_eligible,
+  standalone_capability = excluded.standalone_capability, updated_at = now();
+
 -- 4 ---------------------------------------------------------------------
 -- Same signature and return type as v51. Differences: a revoked (refunded /
 -- disputed) row never grants; past_due grants only inside grace_until; an
--- active row past its paid period does not grant.
+-- active rows may remain open for at most 24 hours after period end while
+-- Stripe finalizes a successful renewal; cancellation is explicitly excluded.
 create or replace function public.member_has_active_membership(p_profile_id uuid)
 returns boolean
 language sql
@@ -98,7 +116,10 @@ as $$
       and revoked_at is null
       and (
         (status in ('active', 'trialing')
-          and (current_period_end is null or current_period_end > now()))
+          and (current_period_end is null
+            or current_period_end > now()
+            or (not cancel_at_period_end
+              and current_period_end + interval '24 hours' > now())))
         or (status = 'past_due' and grace_until is not null and grace_until > now())
       )
   )
@@ -174,14 +195,22 @@ begin
 
   if v_outcome = 'applied' then
     update public.member_subscriptions set
-      status = p_status,
-      current_period_end = p_current_period_end,
-      cancel_at_period_end = p_cancel_at_period_end,
-      grace_until = p_grace_until,
-      -- Only a won dispute lifts a revocation. The caller's state may predate a
-      -- concurrent refund, so a null from any other event must not erase it.
-      revoked_at = case when p_event_type = 'dispute_won' then p_revoked_at else coalesce(p_revoked_at, revoked_at) end,
-      revoked_reason = case when p_event_type = 'dispute_won' then p_revoked_reason else coalesce(p_revoked_reason, revoked_reason) end,
+      -- Apply only fields owned by this event. The row lock serializes events,
+      -- so a renewal computed before a concurrent refund cannot overwrite the
+      -- refund's revocation or a cancellation event's flag.
+      status = case when p_event_type in ('subscription_activated', 'subscription_renewed', 'payment_recovered', 'payment_failed', 'subscription_ended') then p_status else status end,
+      current_period_end = case when p_event_type in ('subscription_activated', 'subscription_renewed', 'payment_recovered') then p_current_period_end else current_period_end end,
+      cancel_at_period_end = case when p_event_type in ('subscription_activated', 'subscription_renewed', 'payment_recovered', 'cancellation_scheduled', 'cancellation_reverted') then p_cancel_at_period_end else cancel_at_period_end end,
+      grace_until = case when p_event_type in ('subscription_activated', 'subscription_renewed', 'payment_recovered', 'payment_failed', 'subscription_ended') then p_grace_until else grace_until end,
+      -- Only a won dispute lifts a dispute revocation. A refund is permanent.
+      revoked_at = case
+        when p_event_type = 'dispute_won' and revoked_reason = 'disputed' then p_revoked_at
+        when p_event_type in ('payment_refunded', 'dispute_opened') then coalesce(p_revoked_at, revoked_at)
+        else revoked_at end,
+      revoked_reason = case
+        when p_event_type = 'dispute_won' and revoked_reason = 'disputed' then p_revoked_reason
+        when p_event_type in ('payment_refunded', 'dispute_opened') then coalesce(p_revoked_reason, revoked_reason)
+        else revoked_reason end,
       last_event_at = p_occurred_at,
       last_webhook_event = p_event_type,
       updated_at = now()

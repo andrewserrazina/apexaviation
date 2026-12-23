@@ -1,6 +1,6 @@
 # APEX-MEM-001: Stripe test-mode integration
 
-**Status: built and tested offline. Not yet run against Stripe. Not deployed. Not release-ready.**
+**Status: Phase 3 blockers implemented offline. Not run against Stripe. Not deployed. Not release-ready.**
 
 ## What exists
 
@@ -21,7 +21,7 @@ The existing `stripe-webhook`, `create-checkout-session` and billing portal func
 - Live events (`livemode` not false) are rejected.
 - While in test mode only admins and `MEMBERSHIP_TEST_PROFILE_IDS` can subscribe or be granted
   access, so a test card cannot unlock a real student account.
-- The price must be test-mode, USD 19.99, monthly, no trial.
+- The only membership checkout is the dedicated test-mode path: USD 19.99/month, no trial. The legacy `$19`/`$190 annual` inline checkout now returns 410; standalone checkout purposes remain supported.
 - Events are recorded once (`membership_events`); a redelivery is a no-op.
 - Full refund or dispute removes member access and sets the subscription to cancel at period
   end, so a member without access is not billed again. Standalone purchases are untouched.
@@ -50,22 +50,35 @@ syntax-checked, so expect to adjust timings or steps on the first run.
 
 ## Release blockers
 
-1. **Members lose access for about an hour at each renewal.** Stripe finalizes a renewal invoice
-   roughly an hour after the period ends, and both the resolver and `v197` treat `active` past
-   `current_period_end` as expired. Proposed: a 24-hour tolerance for `active` rows that are not
-   canceling, in `membershipState` and `member_has_active_membership`. Needs agreement because it
-   changes the access rule.
+1. **Resolved in code, pending migration/release approval.** Active, non-canceling rows retain access
+   for a bounded 24-hour renewal-finalization tolerance. The tolerance does not apply to cancellation,
+   refund, dispute, or failed-payment grace. Covered by resolver tests and encoded in unapplied `v197`.
 2. **The real Stripe run has not happened.**
-3. **Old checkout still offers $19 and $190 annual** (`create-checkout-session`, `join-membership`,
-   admin-only) and `stripe-webhook` still writes memberships directly. Remove both paths before
-   any live use.
-4. **Access checks not yet on the resolver:** `checkride-prep`, `mobile-bootstrap` and direct
-   `checkride_prep_unlocked` reads.
-5. `capability_catalog` is empty and has no title or description columns, so the library shows keys.
+3. **Resolved in code.** `create-checkout-session` rejects `join-membership` with 410, and the
+   legacy `stripe-webhook` fulfillment branch is retired. Standalone checkout/webhook purposes are
+   unchanged. The dedicated membership function remains test-mode only.
+4. **Resolved in code, pending deployment.** `checkride-prep`, the binder content read,
+   `mobile-bootstrap`, and the shared premium gate use `loadResolvedAccess`; standalone flags and
+   purchases remain unioned with membership. The direct mobile bootstrap field now reports the
+   resolved entitlement rather than trusting a client-visible flag.
+5. **Resolved in the unapplied schema/fixture.** `capability_catalog` now has title/description
+   columns and seeds only the verified released Private Pilot Checkride Prep resource. Instrument
+   and Commercial ACS resources are explicitly unreleased and ineligible in
+   `docs/mem-001/capability_catalog.fixture.json`; no publication is claimed.
 6. Concurrent events for one subscription are computed outside the row lock. A revocation can no
    longer be erased; other fields can lag until the next event or a reconciliation run.
-7. Reconciliation is manual (header `x-reconcile-secret`), not scheduled, and does not find missed
-   refunds or disputes.
+7. **Partially resolved in code.** Reconciliation still requires the existing manual secret and
+   is not scheduled, but when Stripe list APIs are available it discovers full refunds/disputes
+   through subscription invoices and applies the same locked reducer. Scheduling remains a release
+   operations blocker.
+
+
+## Phase 3 implementation notes
+
+- No Stripe connector operation was used. The only connected account reports `livemode=true`; no authorized test-mode account or verified `sk_test_` credential is available. Therefore no Stripe objects were created and the real lifecycle runner remains unexecuted.
+- No production migration was applied. `portal/supabase-portal-schema-v197-all-access-membership-foundation.sql` remains unapplied and v196 remains reserved by APEX-ACS-002.
+- Renewal tolerance is intentionally bounded at 24 hours and only applies to `active`/`trialing` rows that are not canceling and not revoked. Failed payments still use the separate seven-day grace window.
+- ACS Explorer integration is limited to the clean resolver boundary. Unreleased Instrument and Commercial resources remain closed until ACS review/publication is complete.
 
 ## Owner decisions
 
