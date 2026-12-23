@@ -1,7 +1,7 @@
 # APEX-MEM-001 Phase 4 release-readiness report
 
 **Branch:** `feature/apex-mem-001-all-access`  
-**Base implementation:** `4baac41ff46b4c0a74d38e2a8fed43a987ff3f25`  
+**Base implementation:** `034d80484e5b3122980d60f1e0cf20a73dba37e1`  
 **Mode:** isolated development, test-mode-only design, default-off release gate
 
 ## Phase 4 outcome
@@ -43,7 +43,7 @@ The available connector list exposes only **Apex Aviation with `livemode=true`**
 
 ## Verification
 
-- PR #432 CI at the inspected base commit: `lint-test-build` passed; Cloudflare Pages checks passed; Workers Builds passed; Supabase Preview skipped by provider configuration.
+- PR #432 final CI at `034d80484e5b3122980d60f1e0cf20a73dba37e1`: `lint-test-build` passed; Cloudflare Pages checks passed; Workers Builds passed; Supabase Preview skipped by provider configuration.
 - Focused portal tests: `npm test -- --run test/membershipBilling.test.js test/allAccessEntitlements.test.js test/allAccessMembership.pglite.test.js test/entitlementsLoader.test.js test/checkrideBinderGating.test.js test/membershipReconciliation.test.js` — **94 passed across 6 files**.
 - Full portal suite: **2,258 passed, 1 pre-existing failure** in `test/centralTexasConversionSprint.test.js` because its CRLF-sensitive assertion does not match the v194 SQL line ending; this is the known Phase 3 baseline documented in `STRIPE_TEST_MODE.md` and is outside this diff.
 - Portal lint: passed with existing warnings; no new lint error.
