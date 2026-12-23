@@ -36,8 +36,9 @@ function useLegacyBank(programKey) {
 const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '—')
 
 function CoverageBody() {
-  const { model, index, resources, programKey, contentMode } = useAcs()
-  const report = useMemo(() => coverageReport(model, index, { registry: resources }), [model, index, resources])
+  const { model, index, resources, ledger, programKey, contentMode } = useAcs()
+  const blocked = useMemo(() => Object.fromEntries((ledger?.blocked ?? []).map((b) => [b.code, b.reason])), [ledger])
+  const report = useMemo(() => coverageReport(model, index, { registry: resources, blocked }), [model, index, resources, blocked])
   const legacy = useLegacyBank(programKey)
   const legacyRevised = new Set(report.legacyCrosswalk.map((c) => c.legacyId)).size
 
@@ -91,6 +92,25 @@ function CoverageBody() {
           <ul>{report.lowDiversity.slice(0, 80).map((r) => <li key={r.code}><CodeLink programKey={programKey} code={r.code} /> {r.practice} · {r.collections.join(', ')}</li>)}</ul>
         </section>
       </div>
+
+      {(report.excluded.length > 0 || (ledger?.ambiguous?.length ?? 0) > 0) && (
+        <div className="acs-two-col">
+          <section className="acs-section" aria-labelledby="cov-excluded">
+            <h3 className="acs-section__title" id="cov-excluded">Not treated as content gaps ({report.excluded.length})</h3>
+            <p className="acs-section__note">No practice item, but not an authoring target: FAA-archived or non-ASEL wording, or blocked until a source exists.</p>
+            <ul>{report.excluded.map((e) => (
+              <li key={e.code}><CodeLink programKey={programKey} code={e.code} /> {{ archived: 'FAA text is [Archived]', not_asel: 'Not an ASEL element', blocked: e.reason }[e.kind]}</li>
+            ))}</ul>
+          </section>
+          <section className="acs-section" aria-labelledby="cov-ambiguous">
+            <h3 className="acs-section__title" id="cov-ambiguous">Candidate mappings awaiting an instructor ({ledger?.ambiguous?.length ?? 0})</h3>
+            <p className="acs-section__note">Not applied and not counted as coverage. Accept or reject each in the content review.</p>
+            <ul>{(ledger?.ambiguous ?? []).map((a) => (
+              <li key={`${a.item}-${a.candidates.join()}`}><span className="acs-code">{a.item}</span> → {a.candidates.join(', ')}: {a.reason}</li>
+            ))}</ul>
+          </section>
+        </div>
+      )}
 
       <section className="acs-section" aria-labelledby="cov-flags">
         <h3 className="acs-section__title" id="cov-flags">Mappings to check ({report.flagged.length})</h3>

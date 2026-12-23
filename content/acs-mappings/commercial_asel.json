@@ -1,0 +1,12 @@
+{
+  "schema": "apex.acs-mapping-ledger/1",
+  "certificateKey": "commercial_asel",
+  "publication": "FAA-S-ACS-7B",
+  "note": "APEX-ACS-003 decision record for Commercial Pilot (ASEL) K/R elements with no practice item. Of the 7 in the ACS-002 baseline, CA.I.F.K2f and CA.IX.C.K1a-d are marked [Archived] in the FAA text and CA.I.G.K1k is a seaplane-only sub-element; coverage classifies those from the official wording. CA.I.H.K1j is the only element blocked on a source. Nothing here is technical approval.",
+  "reuse": [],
+  "ambiguous": [],
+  "blocked": [
+    { "code": "CA.I.H.K1j", "reason": "Hypothermia has no cited source in the indexed FAA references. Needs a source the validator can verify before an item is written." }
+  ],
+  "adaptedFrom": {}
+}

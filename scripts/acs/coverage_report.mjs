@@ -2,7 +2,7 @@
 // APEX-ACS-002 coverage and mapping-quality report for one program, from the
 // committed content files (all draft until instructor review).
 // Usage: node scripts/acs/coverage_report.mjs private_airplane > docs/acs-002/coverage/private_airplane.md
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadCertificate } from '../checkride/validate.mjs'
@@ -23,7 +23,11 @@ const model = buildAcsModel(readJson(`content/checkride-prep/acs/${FILES[key]}.j
 let registry = null
 try { registry = buildResourceRegistry(readJson(`content/acs-resources/${key}.json`), model) } catch { /* no registry yet */ }
 const items = loadCertificate(key).map(({ collection, item }) => ({ collection, key: item.id, status: 'draft', body: item }))
-const r = coverageReport(model, buildContentIndex(items, model), { registry })
+// APEX-ACS-003 mapping ledger (optional): records blocked elements and unapplied candidate mappings.
+const ledgerPath = join(ROOT, `content/acs-mappings/${key}.json`)
+const ledger = existsSync(ledgerPath) ? readJson(`content/acs-mappings/${key}.json`) : null
+const blocked = Object.fromEntries((ledger?.blocked ?? []).map((b) => [b.code, b.reason]))
+const r = coverageReport(model, buildContentIndex(items, model), { registry, blocked })
 
 const out = [
   `# ${model.title} (${model.publication.id}): ACS-002 coverage report`,
@@ -49,12 +53,30 @@ const out = [
   '',
   r.withoutPractice.join(' ') || 'None.',
   '',
+  `## K/R elements not treated as content gaps (${r.excluded.length})`,
+  '',
+  'These have no practice item but are not authoring targets. FAA-archived and non-ASEL elements are',
+  'identified from the official wording. Blocked elements need a source or decision first.',
+  '',
+  ...(r.excluded.length ? r.excluded.map((e) => `- ${e.code}: ${{ archived: 'FAA text is [Archived]', not_asel: 'not an ASEL element (aircraft-class marker in FAA text)', blocked: e.reason }[e.kind]}`) : ['None.']),
+  '',
   `## Low content diversity (${r.lowDiversity.length})`,
   '',
   'Fewer than two practice items, or only one kind of item.',
   '',
   r.lowDiversity.map((x) => `${x.code} (${x.practice}: ${x.collections.join('+')})`).join(', ') || 'None.',
   '',
+  ...(ledger
+    ? [
+        `## Reuse mapping ledger (${ledger.reuse.length} applied rows, ${ledger.ambiguous.length} ambiguous rows not applied)`,
+        '',
+        'Applied rows added a code to an existing item because the item genuinely tests the element.',
+        'Ambiguous rows are candidates only and do not count toward coverage until an instructor accepts them.',
+        '',
+        ...ledger.ambiguous.map((a) => `- ${a.item} -> ${a.candidates.join(', ')}: ${a.reason}`),
+        '',
+      ]
+    : []),
   `## Mappings flagged for instructor review (${r.flagged.length})`,
   '',
   ...(r.flagged.length ? r.flagged.map((f) => `- ${f.key}: ${f.reason}`) : ['None.']),

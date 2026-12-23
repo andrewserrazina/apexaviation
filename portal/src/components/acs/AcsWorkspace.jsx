@@ -109,6 +109,7 @@ export function AcsWorkspaceProvider({ programKey, userId, services = client, ch
     reload: () => setReloadKey((k) => k + 1),
     model: program?.model ?? null,
     resources: program?.resources ?? null,
+    ledger: program?.ledger ?? null,
     contentMode: content.mode,
     items: content.items,
     records,

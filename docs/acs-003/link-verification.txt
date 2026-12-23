@@ -1,0 +1,7 @@
+private_airplane: 15 resources, 0 findings
+  note: No apex_explains_video resources: the repository has no Apex Explains library to map.
+  note: Readiness Assessment scope is stored as database flags across several migrations and corrections, so it is not derivable from the repository alone.
+instrument_airplane: 0 resources, 0 findings
+  note: No resource registry exists for this program; none was invented. Registry rows need a curated source first.
+commercial_asel: 0 resources, 0 findings
+  note: No resource registry exists for this program; none was invented. Registry rows need a curated source first.

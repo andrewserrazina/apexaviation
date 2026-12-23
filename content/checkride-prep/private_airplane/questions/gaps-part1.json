@@ -37,7 +37,9 @@
     "id": "PPL-Q-I-A-002",
     "acs": [
       "PA.I.A.R2",
-      "PA.I.G.K1g"
+      "PA.I.G.K1g",
+      "PA.I.G.R3",
+      "PA.VI.B.R1"
     ],
     "category": "eligibility",
     "difficulty": 3,
@@ -145,7 +147,8 @@
     "acs": [
       "PA.I.B.K3b",
       "PA.I.B.K3c",
-      "PA.I.B.K3d"
+      "PA.I.B.K3d",
+      "PA.II.B.R2"
     ],
     "category": "airworthiness",
     "difficulty": 3,
@@ -378,7 +381,8 @@
     "acs": [
       "PA.I.C.K3c",
       "PA.I.C.K3d",
-      "PA.I.C.K3a"
+      "PA.I.C.K3a",
+      "PA.I.C.K3j"
     ],
     "category": "weather",
     "difficulty": 2,
@@ -1406,7 +1410,9 @@
     "acs": [
       "PA.II.D.R1",
       "PA.II.D.R2",
-      "PA.II.D.R4"
+      "PA.II.D.R4",
+      "PA.II.D.R3",
+      "PA.I.H.R4"
     ],
     "category": "airport-operations",
     "difficulty": 3,
@@ -1800,7 +1806,8 @@
     "id": "PPL-Q-VI-A-002",
     "acs": [
       "PA.VI.A.K5c",
-      "PA.VI.A.K6"
+      "PA.VI.A.K6",
+      "PA.VI.A.K1"
     ],
     "category": "crosscountry",
     "difficulty": 2,
@@ -1972,7 +1979,9 @@
     "id": "PPL-Q-VI-D-001",
     "acs": [
       "PA.VI.D.K1",
-      "PA.VI.D.R3"
+      "PA.VI.D.R3",
+      "PA.VI.A.K7",
+      "PA.VI.A.K1"
     ],
     "category": "crosscountry",
     "difficulty": 2,
@@ -2002,7 +2011,10 @@
     "acs": [
       "PA.VI.D.R1",
       "PA.VI.D.R2",
-      "PA.VI.D.R4"
+      "PA.VI.D.R4",
+      "PA.VI.B.R2",
+      "PA.VI.D.K2",
+      "PA.III.A.R2"
     ],
     "category": "crosscountry",
     "difficulty": 3,

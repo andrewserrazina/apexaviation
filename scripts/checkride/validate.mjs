@@ -52,8 +52,11 @@ export function loadCertificate(certificateKey) {
     if (collection === 'questions') {
       const qdir = join(dir, 'questions')
       if (existsSync(qdir)) for (const f of readdirSync(qdir).sort()) if (f.endsWith('.json')) files.push(join(qdir, f))
-    } else if (existsSync(join(dir, `${collection}.json`))) {
-      files.push(join(dir, `${collection}.json`))
+    } else {
+      // APEX-ACS-003: a collection may also live in a <collection>/ directory of files.
+      if (existsSync(join(dir, `${collection}.json`))) files.push(join(dir, `${collection}.json`))
+      const cdir = join(dir, collection)
+      if (existsSync(cdir)) for (const f of readdirSync(cdir).sort()) if (f.endsWith('.json')) files.push(join(cdir, f))
     }
     for (const file of files) for (const item of readJson(file)) out.push({ certificateKey, collection, file, item })
   }

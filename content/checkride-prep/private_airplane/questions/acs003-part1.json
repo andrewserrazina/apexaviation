@@ -1,0 +1,416 @@
+[
+  {
+    "id": "PPL-Q-A3-WX-01",
+    "acs": ["PA.I.C.K2a"],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Your destination METAR is 50 minutes old, a SPECI was issued 10 minutes ago, and a pilot report came in from someone who flew your route. How does each one change your VFR decision?",
+    "model_answer": "A METAR is the routine observation, normally hourly. A SPECI is an unscheduled observation issued when conditions change by defined criteria, so a SPECI tells me something important moved after the last routine report and I read it first. Both describe conditions at the station at observation time, not along my route. A pilot report, or PIREP, describes what a pilot actually found aloft: cloud bases and tops, visibility, turbulence, icing and temperature. An urgent report is coded UUA and a routine one UA. I weigh age, location, altitude and the reporting aircraft type, and I use the PIREP to check whether the forecast is verifying. If the SPECI shows ceiling or visibility dropping toward my personal minimums, I re-evaluate before departure.",
+    "explanation": "Observations are facts about a place and time; forecasts are estimates. PIREPs are the only source of in-flight conditions between reporting stations, which is why the system asks pilots to file them.",
+    "common_mistakes": [
+      "Treating an hour-old METAR as current",
+      "Ignoring a SPECI because the last routine report looked fine",
+      "Dismissing a PIREP because it came from a different type of airplane"
+    ],
+    "dpe_evaluating": "Whether the applicant can distinguish observations, special observations and pilot reports and use them together.",
+    "real_world": "When weather is marginal, the newest SPECI and any PIREP often matter more than the forecast you read at breakfast.",
+    "requirement_level": "recommended",
+    "caveats": "Reporting criteria for SPECIs and PIREP formats are defined in the AIM and the Aviation Weather Handbook; confirm current criteria there.",
+    "follow_ups": [
+      "What would make you file a PIREP yourself?",
+      "How old is too old for an observation at your destination?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-28B ch. 24" }, { "ref": "AIM 7-1-18" }, { "ref": "AIM 7-1-28" }]
+  },
+  {
+    "id": "PPL-Q-A3-WX-02",
+    "acs": ["PA.I.C.K2d"],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "How do you use the Graphical Forecasts for Aviation when planning a VFR cross-country, and what are its limits?",
+    "model_answer": "The GFA presents forecasts and observations for the contiguous U.S. as a map: clouds, ceiling and visibility, precipitation and weather, thunderstorms, winds, and turbulence and icing at selectable altitudes. I step through times before and after my departure, overlay my route and look for where ceiling or visibility drops below my minimums, where thunderstorms or strong winds appear, and where better weather lies for an escape. It fills the space between TAF locations. It is model-based guidance and a summary, so I confirm what it shows with METARs, TAFs, PIREPs and advisories at the points that matter, and a smooth map is not a promise for any one spot.",
+    "explanation": "A graphic is quick to read, which is its value and its risk. It shows the shape of the weather, while point products supply detail.",
+    "common_mistakes": [
+      "Treating the picture as the whole briefing",
+      "Looking at one time slice only",
+      "Forgetting to select the altitude for winds, turbulence or icing"
+    ],
+    "dpe_evaluating": "Whether the applicant can use a graphical product to find route weather problems and knows it needs confirmation.",
+    "real_world": "The GFA is a good first look the day before, then you re-check with current observations before you go.",
+    "requirement_level": "recommended",
+    "caveats": "Available layers and update schedules change; use the current AIM and product documentation.",
+    "follow_ups": [
+      "What would you check next if the GFA showed ceilings lowering along your route in the afternoon?",
+      "Where would you find a TAF for an airport that has none?"
+    ],
+    "sources": [{ "ref": "AIM 7-1-4" }, { "ref": "FAA-H-8083-28B ch. 28" }]
+  },
+  {
+    "id": "PPL-Q-A3-WX-03",
+    "acs": ["PA.I.C.K2g"],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Compare AIRMETs, SIGMETs and Convective SIGMETs. Which ones keep a VFR pilot on the ground?",
+    "model_answer": "AIRMETs cover widespread moderate hazards. Over the contiguous states they are graphical snapshots: Sierra for IFR conditions and mountain obscuration, Tango for moderate turbulence, strong sustained surface winds and low-level wind shear, and Zulu for moderate icing and freezing levels. SIGMETs are unscheduled advisories for severe hazards not tied to thunderstorms, such as severe icing, severe or extreme turbulence, dust or sand lowering visibility, and volcanic ash. Convective SIGMETs cover severe thunderstorms, lines and embedded thunderstorms, and imply severe turbulence, severe icing and low-level wind shear; they are issued hourly. For VFR, a Sierra area along my route is a reason to reconsider, and a SIGMET or Convective SIGMET is a reason to stay out of that area.",
+    "explanation": "The advisories escalate by severity and by who they apply to. Knowing the category tells you whether the product is a caution or a stop sign.",
+    "common_mistakes": [
+      "Thinking AIRMETs only matter to instrument pilots",
+      "Assuming a Convective SIGMET covers only the thunderstorm cell itself",
+      "Not checking the valid time"
+    ],
+    "dpe_evaluating": "Whether the applicant can name each advisory, say what it warns of and connect it to a go or no-go decision.",
+    "real_world": "Mountain obscuration in a Sierra AIRMET can be VFR-legal at the airport and a trap ten miles into a valley.",
+    "requirement_level": "recommended",
+    "caveats": "Advisory content, issue times and validity are set in the AIM and may change; verify against the current edition.",
+    "follow_ups": [
+      "What does a Tango AIRMET change about your passenger briefing?",
+      "How would you check for advisories in flight?"
+    ],
+    "sources": [{ "ref": "AIM 7-1-6" }, { "ref": "FAA-H-8083-28B ch. 26" }]
+  },
+  {
+    "id": "PPL-Q-A3-WX-04",
+    "acs": ["PA.I.C.K3g"],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "What causes turbulence, how would you expect to meet it on a VFR flight, and what do you do when you are in it?",
+    "model_answer": "Convective turbulence comes from rising and sinking air under heating and near building cumulus. Mechanical turbulence comes from wind flowing over terrain and obstructions, and is worst on the lee side and near the surface in strong wind. Mountain waves and rotors, low-level wind shear, wake turbulence and clear-air turbulence are other sources. In the airplane I slow to the maneuvering or turbulence penetration speed in the POH, tighten belts and secure loose items, hold a level attitude instead of chasing altitude, avoid abrupt control inputs, and consider a different altitude or a turn away from the source. If it exceeds what the airplane or passengers can handle, I leave the area and land.",
+    "explanation": "Turbulence matters for structure, control and the people aboard. The pilot's job is to predict it, avoid the worst of it and fly the airplane in a way that limits load factor.",
+    "common_mistakes": [
+      "Holding altitude with large control inputs",
+      "Flying faster to get through it",
+      "Ignoring the lee side of ridges and the surface wind"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the types and causes of turbulence and the correct airspeed and attitude technique.",
+    "real_world": "Check the forecast winds aloft and the terrain under them. Strong wind over a ridge is a turbulence forecast whether or not anyone wrote one.",
+    "requirement_level": "mixed",
+    "caveats": "Maneuvering speed and turbulence penetration speed come from the POH for your airplane and change with weight.",
+    "follow_ups": [
+      "Why is maneuvering speed lower at lighter weights?",
+      "What clouds suggest mountain wave activity?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-28B ch. 19" }, { "ref": "AIM 7-1-21" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-WX-05",
+    "acs": ["PA.I.C.K3i"],
+    "category": "weather",
+    "difficulty": 2,
+    "question": "Where do you find icing and freezing level information, and what do you do with it on a VFR flight in an airplane without ice protection?",
+    "model_answer": "Structural icing needs visible moisture and a surface at or below freezing. I look at the graphical AIRMET for icing and freezing levels, GFA icing layers, winds and temperatures aloft, icing PIREPs and SIGMETs, then compare the freezing level and cloud tops with my route altitude and terrain. Rime is rough and opaque; clear ice is heavier and harder to see. My airplane is not approved for flight into known icing unless the AFM says it is, so I avoid visible moisture where the temperature is near or below freezing. Pitot heat only protects the pitot tube. If I pick up ice, I turn back or change altitude toward warmer air only if terrain and the freezing level allow, then land.",
+    "explanation": "Ice changes lift, drag, weight and control at the same time. Knowing where the freezing level sits tells you whether cloud is merely wet or dangerous.",
+    "common_mistakes": [
+      "Assuming a heated pitot tube means the airplane can fly in ice",
+      "Looking only at surface temperature",
+      "Planning an escape that needs altitude the terrain does not allow"
+    ],
+    "dpe_evaluating": "Whether the applicant can locate icing information and turn it into a route or altitude decision.",
+    "real_world": "On a cold day with a low freezing level, a legal VFR layer can still hold icing. The plan is to not be there.",
+    "requirement_level": "mixed",
+    "caveats": "Whether an airplane may fly in icing conditions is set by its certification and AFM, not by this answer.",
+    "follow_ups": [
+      "How is carburetor ice different from structural ice?",
+      "What does a pilot report of light rime tell you?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-28B ch. 20" }, { "ref": "AIM 7-1-19" }, { "ref": "AIM 7-1-20" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-WX-06",
+    "acs": ["PA.I.C.R1b", "PA.I.D.R1"],
+    "category": "adm",
+    "difficulty": 3,
+    "question": "How do you set personal weather minimums, and when are you allowed to change them?",
+    "model_answer": "The regulations in 91.155 are only the legal floor. I write my own numbers for ceiling, visibility, wind, gusts and crosswind, with extra margin for terrain, night, and anything I have not flown recently. The numbers reflect my experience and recent practice, so I make them tighter when I am rusty and relax them in steps, with an instructor, as I gain experience in that kind of weather. I decide them on the ground, calmly, ahead of time. I do not change a limit in flight because the trip is almost over or someone is waiting. If today's weather is outside my numbers, the answer is to delay, divert or cancel.",
+    "explanation": "A personal minimum is a decision made before pressure exists. It is only useful if it is written down and honored.",
+    "common_mistakes": [
+      "Using the legal minimum as the personal minimum",
+      "Raising limits only after an incident",
+      "Relaxing a limit mid-flight"
+    ],
+    "dpe_evaluating": "Whether the applicant has a concrete, self-assessed set of limits and understands why they are fixed in advance.",
+    "real_world": "Examiners cannot choose your numbers for you. What matters is that you have them and that they come from honest self-assessment.",
+    "requirement_level": "recommended",
+    "caveats": "Specific personal minimum values are individual and are not FAA numbers; this answer does not provide any.",
+    "follow_ups": [
+      "What would you do if the destination were below your minimums but above legal minimums?",
+      "How do your minimums change at night?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.155" }, { "ref": "FAA-H-8083-2A ch. 2" }]
+  },
+  {
+    "id": "PPL-Q-A3-XC-01",
+    "acs": ["PA.I.D.K1a", "PA.I.D.R7", "PA.VI.B.R5"],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "You plan a VFR cross-country using a tablet as your electronic flight bag. How do you set it up and what are the risks?",
+    "model_answer": "Before the flight I update charts and databases and confirm their effective dates, charge the device and carry a power source, and mount it where it does not block the controls, the view outside or the compass. I load the route, airports and weather in advance and keep paper charts or a second device as a backup, because screens overheat, glare and fail. In flight I do set-up before busy phases, keep my head up and limit heads-down time. The moving map is supplemental awareness, not a replacement for lookout, charts and checking airspace. Portable electronic devices are not prohibited on a Part 91 VFR flight, but they are prohibited under IFR except for listed exceptions, which matters if I am ever unexpectedly in cloud.",
+    "explanation": "An EFB reduces workload and adds new failure modes. Treat it like any other system: know what it does, what feeds it and what you do without it.",
+    "common_mistakes": [
+      "No backup if the tablet dies",
+      "Heads-down programming in the pattern",
+      "Trusting a stale database"
+    ],
+    "dpe_evaluating": "Whether the applicant uses an EFB deliberately and can fly and navigate without it.",
+    "real_world": "Practice a mid-flight EFB failure on the ground so a dead screen is an inconvenience and not a crisis.",
+    "requirement_level": "mixed",
+    "caveats": "Check 91.21 for the portable-device rule and your AFM or operator rules for any installation or mounting limits.",
+    "follow_ups": [
+      "What do you do if the tablet shows you somewhere you did not expect?",
+      "How do you verify an airspace boundary the EFB displays?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.21" }, { "ref": "14 CFR 91.103" }, { "ref": "FAA-H-8083-2A ch. 7" }, { "ref": "FAA-H-8083-25C ch. 16" }]
+  },
+  {
+    "id": "PPL-Q-A3-XC-02",
+    "acs": ["PA.I.D.K3a", "PA.VI.A.K5a", "PA.VI.A.K5b"],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "Your true course is 090, true airspeed 110 knots, and the forecast wind at your altitude is from 040 at 20 knots. The leg is 60 nautical miles. Find heading, groundspeed and time, and tell me what you would add.",
+    "model_answer": "The wind is 50 degrees off my course from the left. With a wind-correction calculation the angle is about 8 degrees, so I correct into the wind, to the left: true heading about 082. The headwind component reduces groundspeed to about 96 knots. 60 nautical miles at 96 knots is about 37 and a half minutes. With a variation of 5 degrees east, magnetic heading is true minus east variation, about 077, and I then apply compass deviation from the card. I add taxi, climb and descent time and fuel from the POH, compare my actual groundspeed at checkpoints with this estimate, and redo the numbers if the wind differs from the forecast.",
+    "explanation": "Course is where I want to go, heading is where I point, and the wind angle and strength decide the difference. A plotter or flight computer gives the same answer faster than mental math, but the pilot should know whether the answer is reasonable.",
+    "common_mistakes": [
+      "Correcting away from the wind",
+      "Forgetting to convert true to magnetic",
+      "Using wind direction as magnetic when forecasts are true"
+    ],
+    "dpe_evaluating": "Whether the applicant can work a wind triangle and sanity-check the result.",
+    "real_world": "If the airplane drifts right of course with this heading, the actual wind is stronger or more northerly than forecast, and you correct.",
+    "requirement_level": "recommended",
+    "caveats": "The 5 degree variation is an invented teaching value, not a chart value; read variation from the chart for a real flight.",
+    "follow_ups": [
+      "What happens to groundspeed if the same wind comes from 140?",
+      "Which direction do you correct if the wind comes from the right?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 16" }, { "ref": "FAA-H-8083-25C ch. 11" }]
+  },
+  {
+    "id": "PPL-Q-A3-XC-03",
+    "acs": ["PA.VI.A.K5d"],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "Your cruise indicated airspeed is 105 knots at 8,500 feet. Why does your true airspeed differ, and how do you find density altitude?",
+    "model_answer": "Indicated airspeed reads dynamic pressure, which falls as the air gets thinner, so at altitude the airplane is moving faster through the air than the indicator suggests. Calibrated airspeed corrects the instrument and installation error, and true airspeed corrects for altitude and temperature, roughly 2 percent more per thousand feet as a rule of thumb. I use the flight computer or the POH cruise table with pressure altitude and outside air temperature for the real value. Density altitude is pressure altitude corrected for non-standard temperature: set 29.92, read pressure altitude, compare outside air temperature with the standard temperature for that altitude, and use the computer or chart. Both numbers matter for planning groundspeed, fuel and, at the departure and arrival fields, performance.",
+    "explanation": "True airspeed is what navigation uses and indicated airspeed is what aerodynamics uses. Mixing them up gives wrong times and wrong performance expectations.",
+    "common_mistakes": [
+      "Using indicated airspeed in a wind triangle",
+      "Using field elevation as density altitude",
+      "Forgetting temperature"
+    ],
+    "dpe_evaluating": "Whether the applicant knows which airspeed to use for which job and can find density altitude.",
+    "real_world": "On a hot day at a high field the true airspeed at lift-off is higher than indicated, and the airplane needs more runway.",
+    "requirement_level": "recommended",
+    "caveats": "The 2 percent per thousand feet figure is an approximation; use the computer or POH for planning values.",
+    "follow_ups": [
+      "At what altitude does your airplane use the most fuel per mile?",
+      "How does density altitude affect the climb you planned?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 11" }, { "ref": "FAA-H-8083-25C ch. 8" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-XC-04",
+    "acs": ["PA.I.D.K3c", "PA.I.D.R6"],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "How much fuel must you have for a daytime VFR flight, and how much do you plan to have?",
+    "model_answer": "Under 91.151, in an airplane I must be able to fly to the first point of intended landing and then, at normal cruising speed, for at least 30 minutes by day or 45 minutes at night. That is a legal minimum, not a plan. I take usable fuel from the POH, not total capacity, work trip time at my planned power and fuel flow, and add taxi, climb and wind or route allowances. Then I add a personal reserve I set in advance, because forecast winds, a diversion or a missed approach to a busy airport use fuel. If actual fuel at a checkpoint is less than planned, I stop at a fuel airport early rather than hoping. Two hours of flight at 9 gallons per hour, for example, needs 18 gallons plus reserve and allowances.",
+    "explanation": "Fuel is the one resource that cannot be recovered in flight. Planning for the legal minimum alone leaves no room for being wrong.",
+    "common_mistakes": [
+      "Planning to land with the legal reserve",
+      "Using total instead of usable fuel",
+      "Not rechecking fuel at each leg"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the regulation and plans realistic fuel with margin and decision points.",
+    "real_world": "Fuel exhaustion is a preventable accident type. Setting a fuel stop as a decision point is cheap.",
+    "requirement_level": "mixed",
+    "caveats": "Nine gallons per hour is a teaching value; use your airplane's POH for real planning.",
+    "follow_ups": [
+      "What reserve do you use at night?",
+      "A headwind is double the forecast. When do you divert for fuel?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.151" }, { "ref": "14 CFR 91.103" }, { "ref": "FAA-H-8083-25C ch. 16" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-XC-05",
+    "acs": ["PA.I.D.K5"],
+    "category": "crosscountry",
+    "difficulty": 1,
+    "question": "Is a VFR flight plan required, and how do you file, activate and close one?",
+    "model_answer": "For most domestic VFR flights it is not required, but it is strongly recommended because it starts a search if I am overdue; 91.153 lists the information a VFR flight plan must contain when one is filed. I file with Flight Service, online or by phone, with aircraft identification and type, departure point and time, route, altitude, true airspeed, destination and time en route, fuel on board in hours, persons aboard, and contact information. A VFR flight plan is not activated automatically, so after takeoff I contact Flight Service by radio or phone to open it. Control towers do not close it for me. After landing I close it with Flight Service by radio or phone. I amend it if my route or destination changes.",
+    "explanation": "A flight plan only helps searchers if it is accurate and closed. An unclosed plan is a false alarm, and an unfiled one is no help.",
+    "common_mistakes": [
+      "Thinking the tower closes the plan",
+      "Forgetting to activate after takeoff",
+      "Not updating destination when plans change"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the full lifecycle of a VFR flight plan.",
+    "real_world": "Set a reminder to close the plan before shutting down, because everyone forgets once.",
+    "requirement_level": "mixed",
+    "caveats": "A flight plan is required for some operations, such as a defense VFR flight; check the AIM.",
+    "follow_ups": [
+      "What changes if you land at a different airport?",
+      "When does a DVFR flight plan apply?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.153" }, { "ref": "AIM 5-1-5" }, { "ref": "AIM 5-1-14" }, { "ref": "AIM 5-1-12" }]
+  },
+  {
+    "id": "PPL-Q-A3-XC-06",
+    "acs": ["PA.I.D.R4", "PA.II.A.R4"],
+    "category": "adm",
+    "difficulty": 3,
+    "question": "Your passenger has a meeting tomorrow morning, tonight's weather is marginal, and they say they will rent a car if you say no. How do you handle the pressure?",
+    "model_answer": "External pressure comes from schedules, passengers, money and the wish to avoid disappointing someone. I make the go or no-go decision on the weather and on my own limits, before I talk about the trip. I explain in advance that a flight is conditional and that I may cancel, and I offer a backup such as a car, an airline ticket or a later departure. I set decision points, such as turning back if the ceiling or visibility falls below my minimums, and agree on them while we are on the ground. Their willingness to rent a car helps: it removes the pressure to go. As PIC I have final authority, and I would rather explain a delay than an accident.",
+    "explanation": "The decision is easier to make before the passenger is in the airplane. Telling people up front that the trip is conditional takes most of the pressure away.",
+    "common_mistakes": [
+      "Deciding to go because the passenger will be upset",
+      "Using the passenger's confidence as a weather reason",
+      "Changing personal minimums to meet the schedule"
+    ],
+    "dpe_evaluating": "Whether the applicant recognizes external pressure and has a plan that separates it from the decision.",
+    "real_world": "The best time to disappoint a passenger is on the ramp. The worst is over terrain.",
+    "requirement_level": "recommended",
+    "caveats": "This answer applies the risk-management framework, not a regulatory rule; 91.3 gives the PIC final authority.",
+    "follow_ups": [
+      "What would be your decision point en route?",
+      "How does an instructor or friend in the right seat change the pressure?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-2A ch. 3" }, { "ref": "FAA-H-8083-2A ch. 5" }, { "ref": "FAA-H-8083-25C ch. 2" }, { "ref": "14 CFR 91.3" }]
+  },
+  {
+    "id": "PPL-Q-A3-XC-07",
+    "acs": ["PA.I.D.R5", "PA.III.A.K7", "PA.VI.B.K3"],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "What radar assistance can ATC give a VFR pilot, and what are the limits of those services?",
+    "model_answer": "On request, and workload permitting, a radar facility can provide VFR flight following with traffic advisories, basic radar service near busy airspace, and sequencing and separation services in a TRSA, in Class C and in Class B. In an emergency or when I am lost, I can ask for vectors, a position fix, or help finding an airport. I need a working transponder to be identified, and I give position, altitude and destination. The limits matter: service depends on controller workload and radar coverage, which is poor at low altitude and in mountains. Traffic advisories can be incomplete. The controller may not see every aircraft, and vectors and advice do not authorize me to enter cloud or violate rules. I remain responsible for seeing and avoiding, for terrain and for weather.",
+    "explanation": "Flight following is an extra pair of eyes, not a replacement. The pilot who understands what it does not do is safer using it.",
+    "common_mistakes": [
+      "Relaxing lookout because ATC is watching",
+      "Assuming radar coverage everywhere",
+      "Not telling ATC when you are in trouble"
+    ],
+    "dpe_evaluating": "Whether the applicant knows what radar services exist and keeps responsibility for see-and-avoid.",
+    "real_world": "When the controller says radar contact lost, the flight is still yours. You continue as before and update them when you can.",
+    "requirement_level": "mixed",
+    "caveats": "Which services are available varies by facility and airspace; the AIM describes the general rules.",
+    "follow_ups": [
+      "Which services apply in Class C and which in a TRSA?",
+      "What do you do if flight following is terminated?"
+    ],
+    "sources": [{ "ref": "AIM 4-1-15" }, { "ref": "AIM 4-1-17" }, { "ref": "AIM 4-1-18" }, { "ref": "14 CFR 91.113" }]
+  },
+  {
+    "id": "PPL-Q-A3-AS-01",
+    "acs": ["PA.I.E.K4"],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "What is a Special VFR clearance, when might you use one and what are its requirements?",
+    "model_answer": "A special VFR clearance lets me operate within the surface area of Class B, C, D or E airspace when the weather is below basic VFR minimums. I request it from ATC, and ATC issues it only if traffic permits. Under 91.157 I stay clear of clouds, keep at least 1 statute mile of flight visibility, and for takeoff or landing, ground visibility must be at least 1 mile where reported. At night, special VFR requires an instrument-rated pilot in an airplane equipped for IFR. Some busy airports do not allow it for fixed-wing aircraft and are marked on the chart. Special VFR gives little margin for terrain and traffic, so I treat it as a limited tool for a short transit, not a way to continue a trip in poor weather.",
+    "explanation": "Special VFR exists for short operations in or near the airport. It is a clearance, not a weather minimum I may choose to fly.",
+    "common_mistakes": [
+      "Using it outside a surface area",
+      "Assuming it is available day or night",
+      "Treating it as permission for cross-country flight in poor weather"
+    ],
+    "dpe_evaluating": "Whether the applicant knows where and under what conditions special VFR applies and its risks.",
+    "real_world": "Fog burning off at your home airport may allow a special VFR departure, but the weather beyond the airport may not be flyable.",
+    "requirement_level": "regulatory",
+    "caveats": "Student and recreational pilot privileges and specific airport restrictions are in other regulations; confirm them before use.",
+    "follow_ups": [
+      "How do you request special VFR?",
+      "What does NO SVFR on a chart mean?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.157" }, { "ref": "AIM 4-4-6" }, { "ref": "FAA Aeronautical Chart Users' Guide" }]
+  },
+  {
+    "id": "PPL-Q-A3-PF-01",
+    "acs": ["PA.I.F.K2e", "PA.I.F.K2f"],
+    "category": "performance",
+    "difficulty": 2,
+    "question": "Explain weight and balance for your airplane and what happens in flight when the center of gravity is near the forward or aft limit.",
+    "model_answer": "I start with the empty weight and moment from the current weight and balance record, add pilot, passengers, baggage and fuel at their arms, multiply weight by arm to get moments, add up weights and moments, and divide total moment by total weight to find the center of gravity. Then I check it against the limits in the POH, for takeoff and also for landing after fuel burn. Both total weight and CG must be inside the envelope, since one can be within limits while the other is not. A forward CG raises stability and stall speed and increases the control force needed, and may prevent a proper flare. An aft CG reduces stability and pitch forces, can make stall and spin recovery difficult and is the more dangerous side. If a load is out of limits, I move baggage or seating or leave something behind.",
+    "explanation": "Weight sets how hard the wing works. CG sets how stable the airplane is and how much pitch control remains. Both are limits from the manufacturer.",
+    "common_mistakes": [
+      "Checking weight but not CG",
+      "Using a typical empty weight instead of the airplane's record",
+      "Ignoring fuel burn shift"
+    ],
+    "dpe_evaluating": "Whether the applicant can calculate weight and balance and explain its effects on flight.",
+    "real_world": "Heavy baggage in the aft compartment with a light pilot is a common way to find the aft limit.",
+    "requirement_level": "regulatory",
+    "caveats": "Arm values, limits and envelope shape are specific to the airplane; this answer gives no aircraft data.",
+    "follow_ups": [
+      "If you move 50 pounds forward, which way does the CG shift?",
+      "What do you do if the load is within weight but out of CG?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.9" }, { "ref": "FAA-H-8083-25C ch. 10" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-PF-02",
+    "acs": ["PA.I.F.K2c", "PA.I.F.K2d"],
+    "category": "performance",
+    "difficulty": 2,
+    "question": "A short, upslope grass strip at 4,000 feet has trees at the end. How do the airplane's configuration and the airport environment change your takeoff performance?",
+    "model_answer": "Configuration changes lift and drag: the takeoff flap setting in the POH shortens the ground roll but adds drag in the climb, a cowl flap or mixture setting affects engine cooling and power, and a dirty airplane takes more distance. The airport environment matters just as much: elevation raises density altitude, an upslope slows acceleration, tall grass or a soft or wet surface adds rolling resistance, a tailwind lengthens the roll and a headwind shortens it, and the trees set the obstacle clearance needed. I use the POH takeoff distance chart, enter it with the conditions it asks for, apply the manufacturer's corrections, add a margin and compare with the length available. If margin is thin, I reduce load, wait for cooler air or choose another airport.",
+    "explanation": "Published numbers are for specific conditions. The more your day differs from those conditions, the more margin you need.",
+    "common_mistakes": [
+      "Using a flap setting the POH does not support",
+      "Ignoring the surface and slope",
+      "Planning to the exact chart number"
+    ],
+    "dpe_evaluating": "Whether the applicant can identify the configuration and airport factors and apply them to planning.",
+    "real_world": "The chart does not include a skill factor. Practice at a long runway before you need performance at a short one.",
+    "requirement_level": "mixed",
+    "caveats": "Corrections for slope, surface and grass vary by manufacturer; use the POH procedure.",
+    "follow_ups": [
+      "How does a wet grass surface change your acceleration?",
+      "Where is your abort point on this strip?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 11" }, { "ref": "FAA-H-8083-3C ch. 5" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-PF-03",
+    "acs": ["PA.I.F.R2"],
+    "category": "performance",
+    "difficulty": 2,
+    "question": "Which numbers in your POH are limitations you may not exceed, and which are only recommendations or demonstrated values?",
+    "model_answer": "Limitations are listed in the airplane flight manual or POH and are binding: maximum weights, center of gravity range, airspeed limits such as never-exceed, maneuvering and flap speeds, load factors, engine limits and approved operations. Under 91.9 I operate within them. Other numbers are not limits: performance charts are values achieved by a test pilot in new conditions, and the demonstrated crosswind component is the strongest wind in which the airplane was shown to be controllable on test, not a legal or structural limit. Speeds such as the best glide are recommendations. I treat limitations as hard stops and performance and demonstrated values as inputs to my own margin and personal minimums.",
+    "explanation": "Pilots who confuse a demonstrated number with a limit may either break a rule or give up a safe flight. Knowing which one is which prevents both.",
+    "common_mistakes": [
+      "Treating the demonstrated crosswind as a legal limit",
+      "Treating performance charts as guaranteed",
+      "Not knowing which speed is a limitation"
+    ],
+    "dpe_evaluating": "Whether the applicant can find the airplane's limitations and tell them apart from other POH information.",
+    "real_world": "Knowing the difference lets you set a more conservative personal number than the demonstrated crosswind.",
+    "requirement_level": "regulatory",
+    "caveats": "Section layout and wording are specific to each manufacturer's manual.",
+    "follow_ups": [
+      "Where in the POH do you find the limitations section?",
+      "Which colored arc marks the flap operating range?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.9" }, { "ref": "FAA-H-8083-25C ch. 9" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-PF-04",
+    "acs": ["PA.I.F.K3"],
+    "category": "aerodynamics",
+    "difficulty": 2,
+    "question": "Explain how weight, load factor and bank change the speed at which the airplane stalls.",
+    "model_answer": "The wing stalls at a critical angle of attack, not at a fixed speed. A heavier airplane needs more lift, so it reaches that angle at a higher speed. In a coordinated level turn, load factor depends only on bank: about 1.4 at 45 degrees and 2 at 60 degrees. Stall speed rises with the square root of load factor, so at 60 degrees it is about 41 percent higher than level flight, and an airplane that stalls at 50 knots stalls near 70. Abrupt pulls and turbulence also raise the load factor. That is why I keep bank moderate and speed up when maneuvering near the ground, and why maneuvering speed is lower at lighter weights.",
+    "explanation": "The wing does not know what speed it is flying. Whenever the load increases, the angle at which lift runs out comes at a higher speed.",
+    "common_mistakes": [
+      "Thinking stall speed is constant",
+      "Thinking load factor depends on speed in a coordinated level turn",
+      "Forgetting the effect in a pull-up"
+    ],
+    "dpe_evaluating": "Whether the applicant understands angle of attack, load factor and their effect on stall speed.",
+    "real_world": "A skidding or overbanked turn from base to final is the classic way to stall at normal-looking speed.",
+    "requirement_level": "mixed",
+    "caveats": "The 50 knot example is illustrative; use your airplane's POH stall speeds.",
+    "follow_ups": [
+      "How do flaps change stall speed and why?",
+      "What bank would double the stall-speed margin you need?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 5" }, { "ref": "FAA-H-8083-3C ch. 4" }, { "ref": "POH/AFM" }]
+  }
+]

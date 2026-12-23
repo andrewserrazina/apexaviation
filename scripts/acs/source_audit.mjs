@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+// APEX-ACS-003 source audit. validate.mjs proves every cited source exists in
+// the source index. This asks the reverse question: does the item's own text
+// lean on a rule that its sources do not cite, or on a rule the index cannot
+// verify at all? Findings are prompts for a technical reviewer, not errors.
+// Usage: node scripts/acs/source_audit.mjs [program ...] [--json]
+import { readFileSync } from 'node:fs'
+import { join, resolve, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { CERTIFICATES, loadCertificate } from '../checkride/validate.mjs'
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const INDEX = JSON.parse(readFileSync(join(ROOT, 'content/checkride-prep/sources/index.json'), 'utf8'))
+const INDEXED_PARTS = new Set([...new Set(Object.keys(INDEX.cfr).map((k) => k.replace(/^\d+ CFR /, '').split('.')[0]))])
+
+const SECTION = /\b(61|68|71|91|830)\.(\d{1,3}[a-z]?)\b(?!\s*(?:percent|degrees|knots|nm|miles))/g
+const AIM = /\bAIM (\d{1,2}-\d{1,2}-\d{1,2})\b/g
+const PART = /\b[Pp]arts? (\d{2,3})\b/g
+
+export function textOf(item) {
+  const { sources, id, acs, ...rest } = item
+  const parts = []
+  const walk = (v) => {
+    if (typeof v === 'string') parts.push(v)
+    else if (Array.isArray(v)) v.forEach(walk)
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk)
+  }
+  walk(rest)
+  return parts.join('\n')
+}
+
+export function auditItem(item) {
+  const text = textOf(item)
+  const cited = (item.sources ?? []).map((s) => s.ref)
+  const findings = []
+  for (const m of text.matchAll(SECTION)) {
+    const sec = `${m[1]}.${m[2].replace(/[a-z]$/, '')}`
+    if (!cited.some((c) => c.includes(`CFR ${sec}`))) findings.push({ kind: 'rule_not_cited', detail: `text mentions ${m[1]}.${m[2]}` })
+  }
+  for (const m of text.matchAll(AIM)) if (!cited.includes(`AIM ${m[1]}`)) findings.push({ kind: 'aim_not_cited', detail: `text mentions AIM ${m[1]}` })
+  for (const m of text.matchAll(PART)) if (!INDEXED_PARTS.has(m[1])) findings.push({ kind: 'unindexed_part', detail: `text relies on part ${m[1]}, which the source index does not contain` })
+  const seen = new Set()
+  return findings.filter((f) => (seen.has(f.detail) ? false : seen.add(f.detail)))
+}
+
+export function auditProgram(key) {
+  return loadCertificate(key).flatMap(({ collection, item }) => auditItem(item).map((f) => ({ program: key, id: item.id, collection, ...f })))
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const keys = process.argv.slice(2).filter((a) => a in CERTIFICATES)
+  const rows = (keys.length ? keys : Object.keys(CERTIFICATES)).flatMap(auditProgram)
+  if (process.argv.includes('--json')) console.log(JSON.stringify(rows, null, 2))
+  else {
+    const kinds = rows.reduce((c, r) => ({ ...c, [r.kind]: (c[r.kind] || 0) + 1 }), {})
+    console.log(`source audit findings: ${rows.length}`, JSON.stringify(kinds))
+    for (const r of rows) console.log(`${r.id}\t${r.kind}\t${r.detail}`)
+  }
+}

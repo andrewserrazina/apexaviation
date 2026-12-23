@@ -1,0 +1,485 @@
+[
+  {
+    "id": "PPL-Q-A3-SYS-01",
+    "acs": ["PA.I.G.K1a"],
+    "category": "aircraft-systems",
+    "difficulty": 1,
+    "question": "Describe the primary flight controls on your airplane and how you check them before flight.",
+    "model_answer": "The ailerons roll the airplane about its longitudinal axis, the elevator or stabilator pitches it, and the rudder yaws it. Rudder and ailerons are used together to keep the turn coordinated, since the down-going aileron adds drag and causes adverse yaw. Pedals, yoke and cables connect to the surfaces. On preflight I confirm that control locks are removed, that each surface moves freely and fully in the correct direction when I move the control, that hinges, pushrods, cables, pins and cotter keys are secure, and that there is no excessive play, damage or binding. I also check trim for correct movement and position. Any defect I cannot explain means a mechanic before flight.",
+    "explanation": "A control that moves the wrong way or binds is a flight-ending problem on the runway. A thorough check takes a minute.",
+    "common_mistakes": [
+      "Forgetting to check that the controls move in the correct sense",
+      "Not seeing a missing cotter key",
+      "Leaving a control lock installed"
+    ],
+    "dpe_evaluating": "Whether the applicant understands how the controls work and what a defect looks like.",
+    "real_world": "After maintenance on a control system, an independent check of control direction is a good habit.",
+    "requirement_level": "recommended",
+    "caveats": "Control system layout and the preflight sequence are specific to the airplane; use the POH checklist.",
+    "follow_ups": [
+      "What does a stabilator change about your elevator check?",
+      "What would you do if one aileron had more play than the other?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 6" }, { "ref": "FAA-H-8083-3C ch. 2" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-SYS-02",
+    "acs": ["PA.I.G.K1f"],
+    "category": "aircraft-systems",
+    "difficulty": 2,
+    "question": "Explain your airplane's electrical system and what you would expect to see if the alternator failed.",
+    "model_answer": "A battery stores energy and starts the engine, and an alternator or generator driven by the engine supplies the bus and recharges the battery. The master switch connects the system, and circuit breakers or fuses protect the circuits. The ammeter, load meter or voltage indicator and a warning light show whether the alternator is carrying the load. If it fails, the battery alone supplies everything, for a limited time that depends on its condition and load. I confirm the indication, follow the POH including a reset only as it allows, shed nonessential loads, keep the radios, lights and instruments I need, tell ATC early and land at a suitable airport soon. The engine keeps running because the magnetos do not depend on the electrical system.",
+    "explanation": "Knowing what the electrical system powers tells you what you lose and in what order. The magnetos are separate, so an electrical failure is not an engine failure.",
+    "common_mistakes": [
+      "Not knowing which items are electrically powered",
+      "Assuming the engine will quit",
+      "Delaying the call to ATC until the radio is dead"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the components of the electrical system and the correct response to a charging failure.",
+    "real_world": "Electric flaps, landing gear and fuel pumps will not work with a dead battery, and you should plan the landing around that.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Bus layout, breakers and load shedding order depend on the airplane's POH.",
+    "follow_ups": [
+      "Which instruments in your airplane depend on electricity?",
+      "How do you load shed and why?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 7" }, { "ref": "FAA-H-8083-3C ch. 18" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-SYS-03",
+    "acs": ["PA.I.G.K1i", "PA.I.H.K1f"],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "How does the cabin heater work in a typical piston single, and what hazard comes with it? How would carbon monoxide show up?",
+    "model_answer": "In many piston singles, outside air is warmed by passing around the exhaust system, then ducted to the cabin, with separate vents for fresh air. A cracked muffler or shroud can send carbon monoxide into the cabin. It is colorless and odorless and reduces the blood's ability to carry oxygen, so the effects look like hypoxia: headache, drowsiness, dizziness, poor judgment, even at low altitude. I use a working CO detector, and if I suspect carbon monoxide I turn the heat off, open the fresh air vents, use oxygen if I have it, land as soon as practical and seek medical care if symptoms persist. Maintenance must find and fix the exhaust leak before the next flight.",
+    "explanation": "The same system that keeps passengers warm can also poison them. The pilot is often the first to lose judgment, so detection by equipment matters.",
+    "common_mistakes": [
+      "Relying on smell",
+      "Closing the vents because it is cold",
+      "Continuing to the destination with a headache"
+    ],
+    "dpe_evaluating": "Whether the applicant understands the heater, the hazard and the correct response.",
+    "real_world": "A headache on a cold flight with the heater on is carbon monoxide until shown otherwise.",
+    "requirement_level": "mixed",
+    "caveats": "Heating and cooling systems vary; follow the POH for your airplane.",
+    "follow_ups": [
+      "Why might passengers be affected differently?",
+      "What would you check on the ground afterwards?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 7" }, { "ref": "AIM 8-1-4" }, { "ref": "FAA-H-8083-25C ch. 17" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-SYS-04",
+    "acs": ["PA.I.G.R1"],
+    "category": "aircraft-systems",
+    "difficulty": 3,
+    "question": "In cruise your oil pressure drops but the oil temperature is normal. How do you decide whether it is the gauge or the engine?",
+    "model_answer": "I do not assume either. I keep flying the airplane and check what else changed: other engine indications, engine sound and smoothness, and any oil on the windshield or cowl. A pressure fall with a steady temperature may be a gauge or sensor fault, but a true oil loss usually shows rising temperature after a delay, so I watch the trend. Both indications together matter more than either alone. I cross-check against other cues, follow the POH, reduce power if the procedure allows, and plan to land at the nearest suitable airport while I still have options. I do not continue to the destination on the theory that it is only a gauge.",
+    "explanation": "Detecting a failure early depends on knowing what normal looks like and how related indications change together.",
+    "common_mistakes": [
+      "Assuming a gauge fault without cross-checking",
+      "Waiting to see if it gets worse",
+      "Not noting the time and trend"
+    ],
+    "dpe_evaluating": "Whether the applicant cross-checks indications to detect and decide on a possible system failure.",
+    "real_world": "Learn your engine's normal oil pressure and temperature range at each phase so a small change stands out.",
+    "requirement_level": "aircraft_specific",
+    "caveats": "Normal ranges and limits come from the POH and engine manual.",
+    "follow_ups": [
+      "What if the oil temperature starts climbing?",
+      "What would you tell ATC?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 7" }, { "ref": "FAA-H-8083-2A ch. 6" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-HF-01",
+    "acs": ["PA.I.H.K1b"],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "A nervous passenger is breathing fast, feels tingling and lightheaded at 6,500 feet. What is happening and what do you do?",
+    "model_answer": "This looks like hyperventilation: breathing off too much carbon dioxide, often brought on by stress or fear. Symptoms include lightheadedness, tingling, coolness and muscle spasms, and they can resemble hypoxia. I calm the person, ask them to slow and deepen their breathing, and talk with them. If supplemental oxygen is in use, I check it because both conditions can occur together, and at higher altitude I treat for hypoxia first. If symptoms persist or anything suggests a medical problem, I land. I would also manage my own workload, because a stressed passenger can raise my own stress.",
+    "explanation": "Hyperventilation is a breathing pattern problem, not a lack of oxygen, so it responds to controlled breathing. Hypoxia looks similar and must not be missed.",
+    "common_mistakes": [
+      "Assuming it is always hypoxia or always anxiety",
+      "Ignoring a passenger's symptoms",
+      "Not considering the pilot's own risk"
+    ],
+    "dpe_evaluating": "Whether the applicant can recognize hyperventilation and manage it without losing sight of hypoxia.",
+    "real_world": "Briefing passengers before the flight and telling them what to expect lowers the chance of panic breathing.",
+    "requirement_level": "recommended",
+    "caveats": "This is general aeromedical education, not medical advice.",
+    "follow_ups": [
+      "How would you tell the two apart in the cockpit?",
+      "What would you do if you were the one breathing fast?"
+    ],
+    "sources": [{ "ref": "AIM 8-1-3" }, { "ref": "FAA-H-8083-25C ch. 17" }]
+  },
+  {
+    "id": "PPL-Q-A3-HF-02",
+    "acs": ["PA.I.H.K1c"],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "You have a head cold and a flight is planned. What can happen and what do you do?",
+    "model_answer": "Congestion can block the Eustachian tube or sinus openings so pressure cannot equalize, most often during descent. That causes severe pain, hearing loss, a possible ruptured eardrum or tooth and facial pain with a sinus block, and distraction at a critical time. I do not fly with a cold or congestion. Decongestants may not protect and can impair performance, and 61.53 makes me responsible for not flying with a condition that makes me unsafe. If a block begins in flight, I slow the descent, try swallowing, yawning or a gentle Valsalva maneuver, climb to a more comfortable altitude if needed and then descend more slowly, and see a doctor if the problem persists.",
+    "explanation": "Pressure changes happen faster in an airplane than the body can sometimes adjust, and descents are the worst case.",
+    "common_mistakes": [
+      "Flying on decongestants",
+      "Descending quickly with a blocked ear",
+      "Treating a cold as fit for flight"
+    ],
+    "dpe_evaluating": "Whether the applicant understands why congestion is a flight risk and responds correctly if it develops.",
+    "real_world": "A single painful descent is a reason to cancel the next flight with a cold.",
+    "requirement_level": "mixed",
+    "caveats": "Medication use is a medical-certificate and safety question; ask an aviation medical examiner about specific drugs.",
+    "follow_ups": [
+      "Which phase of flight is worst for ear pain?",
+      "How does the fitness-for-flight rule apply to you?"
+    ],
+    "sources": [{ "ref": "AIM 8-1-2" }, { "ref": "FAA-H-8083-25C ch. 17" }, { "ref": "14 CFR 61.53" }]
+  },
+  {
+    "id": "PPL-Q-A3-HF-03",
+    "acs": ["PA.I.H.K1d"],
+    "category": "aeromedical",
+    "difficulty": 3,
+    "question": "Flying over dark water at night, how can your senses mislead you, and how do you defend against it?",
+    "model_answer": "Spatial disorientation happens when the inner ear and body sensations disagree with the true attitude. Without a clear horizon, I could feel level in a slowly tightening bank, get the leans after a slow roll-in, feel a climb during acceleration and push the nose down, or feel a turn stopped in a descending spiral that I cannot detect. These sensations can feel convincing. The defense is to trust the flight instruments over feelings, keep a disciplined scan, avoid abrupt head movements, brief and fly takeoffs using instruments at night, and not continue VFR into conditions without an horizon. If I lose reference, I transition to instruments immediately and ask for help early.",
+    "explanation": "The body is a poor attitude indicator without visual references. Training teaches pilots to believe the instruments when their senses disagree.",
+    "common_mistakes": [
+      "Trusting body sensations",
+      "Making large control inputs to correct a feeling",
+      "Continuing into darkness without instruments"
+    ],
+    "dpe_evaluating": "Whether the applicant understands spatial disorientation and has a specific plan to avoid and recover from it.",
+    "real_world": "Over water or sparse terrain on a moonless night, the horizon can disappear without any cloud.",
+    "requirement_level": "recommended",
+    "caveats": "This is educational; instrument currency and training are separate from this answer.",
+    "follow_ups": [
+      "What are the leans?",
+      "What will you do if your inner ear and the attitude indicator disagree?"
+    ],
+    "sources": [{ "ref": "AIM 8-1-5" }, { "ref": "FAA-H-8083-25C ch. 17" }]
+  },
+  {
+    "id": "PPL-Q-A3-HF-04",
+    "acs": ["PA.I.H.K1e"],
+    "category": "aeromedical",
+    "difficulty": 1,
+    "question": "A passenger becomes airsick on a scenic flight. What causes it and what do you do?",
+    "model_answer": "Motion sickness comes from conflicting signals between the eyes and the inner ear, and is worsened by anxiety, turbulence, heat and fumes. Signs include nausea, pallor, sweating and dizziness. I fly smoothly, avoid steep turns and abrupt maneuvers, open fresh air vents, ask the passenger to look at the horizon and keep head movement small, provide a bag, and return early if needed. I also brief passengers beforehand about what to expect. If I feel it myself I land while I can still perform, since it reduces my ability to fly.",
+    "explanation": "Airsickness is common in passengers and uncomfortable but usually not dangerous. The pilot's concern is the distraction and the risk of becoming ill themselves.",
+    "common_mistakes": [
+      "Continuing the same maneuvers",
+      "Not having a bag ready",
+      "Ignoring own symptoms"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the cause and manages a sick passenger or own symptoms.",
+    "real_world": "Keep a few bags in the pocket and show passengers where they are before the flight starts.",
+    "requirement_level": "recommended",
+    "caveats": "Medication for motion sickness may impair performance; discuss with a medical examiner before use.",
+    "follow_ups": [
+      "What changes for you if a student is airsick?",
+      "How would you plan a flight with a passenger prone to sickness?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 17" }]
+  },
+  {
+    "id": "PPL-Q-A3-HF-05",
+    "acs": ["PA.I.H.K1g"],
+    "category": "adm",
+    "difficulty": 2,
+    "question": "How does stress affect your flying, and how do you recognize and manage it before a flight?",
+    "model_answer": "A small amount of stress can sharpen attention, but acute stress, such as an emergency or a rushed departure, and chronic stress from work, finances, relationships or health narrow attention, increase errors, and make it harder to prioritize. Signs include tunnel vision, irritability, forgetting checklist steps and rushing. Before a flight I do an honest self-check of illness, medication, stress, alcohol, fatigue and eating. If life stress is high, I fly a simpler profile, add margin, or postpone. In flight, I slow down, breathe, simplify, use checklists, and fly the airplane first. A pilot with high stress who knows it can plan for it; one who ignores it is more likely to make mistakes.",
+    "explanation": "Stress reduces working capacity just when the workload may rise. Acknowledging it is a form of risk management.",
+    "common_mistakes": [
+      "Treating personal stress as unrelated to flying",
+      "Taking on a demanding flight on a bad day",
+      "Not using the checklist under pressure"
+    ],
+    "dpe_evaluating": "Whether the applicant understands stress as a risk factor and has a practical self-assessment habit.",
+    "real_world": "Telling your instructor that you had a bad week is a normal reason to change the lesson plan.",
+    "requirement_level": "recommended",
+    "caveats": "This is not medical advice; seek professional help for sustained stress or health concerns.",
+    "follow_ups": [
+      "What is your personal checklist before a flight?",
+      "How can stress change the way you read a checklist?"
+    ],
+    "sources": [{ "ref": "AIM 8-1-1" }, { "ref": "FAA-H-8083-25C ch. 17" }, { "ref": "FAA-H-8083-2A ch. 2" }]
+  },
+  {
+    "id": "PPL-Q-A3-HF-06",
+    "acs": ["PA.I.H.K1i"],
+    "category": "aeromedical",
+    "difficulty": 1,
+    "question": "It is a long, hot day with several short flights. What can dehydration and skipped meals do to you, and how do you prevent it?",
+    "model_answer": "Dehydration shows as headache, fatigue, cramps, sleepiness and dizziness, and performance falls before I notice. Caffeine and alcohol add to it, and low food intake reduces concentration. In a warm cockpit the effects can come sooner. I drink water regularly, eat real meals, plan restroom stops, use shade and ventilation, and stop flying if symptoms appear. I also watch passengers for signs of heat illness. Waiting until I am thirsty means I am already behind.",
+    "explanation": "A pilot who is hungry and dehydrated has less attention for the same flight, and the effect can feel like fatigue or lack of focus.",
+    "common_mistakes": [
+      "Relying on coffee to stay sharp",
+      "Skipping lunch on a long day of flights",
+      "Not drinking because of restroom access"
+    ],
+    "dpe_evaluating": "Whether the applicant understands dehydration and nutrition as flight safety factors and plans for them.",
+    "real_world": "Bring water and a snack in the airplane the way you bring a chart.",
+    "requirement_level": "recommended",
+    "caveats": "General education only; individual medical needs differ.",
+    "follow_ups": [
+      "How would you know you are not hydrated enough?",
+      "Would you fly after missing a meal and drinking only coffee?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 17" }, { "ref": "AIM 8-1-1" }]
+  },
+  {
+    "id": "PPL-Q-A3-NAV-01",
+    "acs": ["PA.II.B.K3"],
+    "category": "crosscountry",
+    "difficulty": 2,
+    "question": "Your GPS database is out of date. May you use it for a VFR flight, and what else must be current?",
+    "model_answer": "For VFR there is generally no regulatory requirement that a GPS database be current, though it should be, and the AFM supplement for my installation may impose its own limits. If I use an out-of-date database, I verify waypoints, frequencies and airspace against current charts and the Chart Supplement, and I do not rely on a moving map near critical airspace. Charts, the Chart Supplement and any electronic flight bag data should be current too, and I look at NOTAMs for changes since the data was produced. Under 91.103 I must become familiar with all available information for the flight, and current data is part of that. If I cannot confirm the data, I fly with paper charts and pilotage.",
+    "explanation": "Navigation data changes on a cycle, and a stale database can show wrong frequencies, boundaries or obstacles. Currency is a risk control even where the rule is silent.",
+    "common_mistakes": [
+      "Assuming a database is a legal substitute for current charts",
+      "Not checking AFM supplement limits",
+      "Believing a moving map without cross-checking"
+    ],
+    "dpe_evaluating": "Whether the applicant understands the currency of navigation data and cross-checks when it is not current.",
+    "real_world": "Check the database date as part of preflight, the way you check the oil.",
+    "requirement_level": "mixed",
+    "caveats": "Requirements are stricter under IFR and for specific approvals; this answer covers VFR use only.",
+    "follow_ups": [
+      "What would be different if the flight were IFR?",
+      "How do you check whether your chart is current?"
+    ],
+    "sources": [{ "ref": "AIM 1-1-17" }, { "ref": "14 CFR 91.103" }, { "ref": "POH/AFM" }]
+  },
+  {
+    "id": "PPL-Q-A3-AP-01",
+    "acs": ["PA.II.D.K1"],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "Which sources do you check for airport information before a cross-country, and what do you look for in each?",
+    "model_answer": "The Chart Supplement lists runways, lengths, surface, lighting, frequencies, services, fuel, hours, remarks and local procedures. The airport diagram shows runways, taxiways, hold-short lines, hot spots and the layout I will taxi on. NOTAMs tell me about closures, construction, lighting outages, changed services and temporary hazards that the Supplement may not show yet. I also look at the sectional chart for airspace and terrain around the airport and at the frequency boxes. I check that each source is current, and I compare them: a mismatch is a reason to ask. I do this during planning and again before departure.",
+    "explanation": "No single source is complete. The Supplement is stable, the diagram is geographic, and NOTAMs are the latest changes.",
+    "common_mistakes": [
+      "Using only the sectional chart",
+      "Not reading NOTAMs",
+      "Using an old Chart Supplement"
+    ],
+    "dpe_evaluating": "Whether the applicant uses the standard aeronautical references and knows what each one provides.",
+    "real_world": "A closed taxiway is a surprise at night and a non-event if you read the NOTAM at the kitchen table.",
+    "requirement_level": "recommended",
+    "caveats": "Preflight action under 91.103 requires becoming familiar with available information; specifics depend on the flight.",
+    "follow_ups": [
+      "Where is a hot spot shown?",
+      "What would you do if the Supplement and the NOTAM disagree?"
+    ],
+    "sources": [{ "ref": "FAA Chart Supplement" }, { "ref": "AIM 5-1-3" }, { "ref": "14 CFR 91.103" }, { "ref": "FAA-H-8083-25C ch. 14" }]
+  },
+  {
+    "id": "PPL-Q-A3-AP-02",
+    "acs": ["PA.II.D.K2", "PA.II.D.K6b"],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Ground gives you a taxi route you did not expect. How do you handle the instruction and who do you talk to at towered and nontowered airports?",
+    "model_answer": "At a towered airport I contact ground control, say who I am, where I am and what I intend, then copy the taxi clearance, including the runway and any hold-short instructions, and read back the runway assignment and hold short items. I compare the route with the airport diagram before moving. If something does not match or is unclear, I stop and ask. At a nontowered airport I do not need a clearance. I use the CTAF to announce my taxi, listen for other traffic and take responsibility for separation by looking. In either case, the instruction I received is the one I follow, not the one I expected, and I do not fill in the missing parts of the route.",
+    "explanation": "Taxi errors often come from expectation. Writing it down and reading it back are the barriers against misheard or assumed routes.",
+    "common_mistakes": [
+      "Assuming the usual route",
+      "Not reading back hold-short instructions",
+      "Using the wrong frequency at a nontowered field"
+    ],
+    "dpe_evaluating": "Whether the applicant handles taxi instructions and radio communications correctly in both airport types.",
+    "real_world": "If you are lost on the airport, stop and tell ground. Asking for progressive taxi is routine.",
+    "requirement_level": "mixed",
+    "caveats": "Phraseology and local procedures vary; use the AIM and Chart Supplement.",
+    "follow_ups": [
+      "What items must be read back?",
+      "What do you do if you miss a turn?"
+    ],
+    "sources": [{ "ref": "AIM 4-3-18" }, { "ref": "AIM 4-2-3" }, { "ref": "AIM 4-1-9" }, { "ref": "FAA-H-8083-3C ch. 1" }]
+  },
+  {
+    "id": "PPL-Q-A3-AP-03",
+    "acs": ["PA.II.D.K6c"],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "Ground says, 'Taxi to runway 27 via Alpha.' Taxiway Alpha crosses runway 18. May you cross it?",
+    "model_answer": "No. A taxi clearance to a runway does not by itself authorize me to cross any other runway on the route. At a towered airport I need an explicit clearance to cross each runway, and I read back every hold-short instruction and every crossing. I stop at the hold-short markings, look both ways and up the final approach path even when cleared, and use lights as appropriate. At a nontowered airport I announce on the CTAF, check for traffic, and cross only when clear. If I am unsure which runway I am at, I stop and ask. I do not enter or cross until I am sure of the clearance and the traffic.",
+    "explanation": "Runway incursions are a leading ground hazard. The explicit crossing clearance and read back make sure both pilot and controller agree on where the airplane is.",
+    "common_mistakes": [
+      "Treating a taxi clearance as permission to cross",
+      "Crossing hold lines without looking",
+      "Not reading back hold short instructions"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the clearance needed to enter or cross a runway and the cross-check they use.",
+    "real_world": "If you get a new instruction while holding short, finish the current action, then rebrief the new route.",
+    "requirement_level": "regulatory",
+    "caveats": "Airport procedures can add requirements at specific airports.",
+    "follow_ups": [
+      "What do the holding position markings look like from the taxiway side?",
+      "What would you do if the tower says cleared for takeoff while you are still short of the runway?"
+    ],
+    "sources": [{ "ref": "AIM 4-3-18" }, { "ref": "AIM 2-3-5" }, { "ref": "FAA-H-8083-3C ch. 1" }]
+  },
+  {
+    "id": "PPL-Q-A3-AP-04",
+    "acs": ["PA.II.F.R2"],
+    "category": "airport-operations",
+    "difficulty": 3,
+    "question": "At the hold-short line, tower changes your departure runway and offers an intersection takeoff. What do you do?",
+    "model_answer": "I do not rush. I copy the new instruction, read back the runway and hold-short items, and stop to rebrief. I check the new runway's length from the intersection against my takeoff distance for today's weight, temperature, wind and surface, plus margin, and I review the departure path, obstacles and new abort point. If wake turbulence is a concern I wait for the required time. If I cannot do this safely, I tell the tower I am unable and ask for the full length or my original runway, or I stay put until I am ready. A change in plan can turn a briefed takeoff into an unbriefed one, and the checklist is where I catch that.",
+    "explanation": "ATC is allowed to change instructions. The pilot is allowed to decline or ask for time when the change affects safety.",
+    "common_mistakes": [
+      "Accepting without computing the shorter runway",
+      "Rushing so as not to hold up traffic",
+      "Not reading back the change"
+    ],
+    "dpe_evaluating": "Whether the applicant resists time pressure from a changed clearance and reassesses performance and procedures.",
+    "real_world": "It is common to be told to expedite. Saying unable is not a failure of airmanship.",
+    "requirement_level": "mixed",
+    "caveats": "ATC separation intervals and wake rules are in the AIM and ATC procedures.",
+    "follow_ups": [
+      "Which items do you brief again after a runway change?",
+      "What would you say to tower if you need more time?"
+    ],
+    "sources": [{ "ref": "AIM 4-3-10" }, { "ref": "AIM 4-3-18" }, { "ref": "14 CFR 91.3" }, { "ref": "FAA-H-8083-25C ch. 14" }]
+  },
+  {
+    "id": "PPL-Q-A3-COM-01",
+    "acs": ["PA.III.A.K3"],
+    "category": "airport-operations",
+    "difficulty": 1,
+    "question": "Your radio fails in the traffic pattern at a towered airport. What light signals might the tower send, and how do you acknowledge?",
+    "model_answer": "In flight: a steady green means cleared to land, a flashing green means return for landing, steady red means give way to other aircraft and continue circling, flashing red means the airport is unsafe and I should not land, and alternating red and green means exercise extreme caution. On the ground: steady green means cleared for takeoff, flashing green cleared to taxi, steady red stop, flashing red taxi clear of the runway in use, and flashing white return to the starting point. In daylight I acknowledge by rocking the wings in flight or moving the aileron or rudder on the ground, and at night by blinking the landing or navigation lights. I squawk 7600 if the transponder works.",
+    "explanation": "Light signals are the tower's way to reach an airplane with a dead radio. They are in the regulation because every pilot is expected to know them.",
+    "common_mistakes": [
+      "Mixing up flashing green and steady green",
+      "Landing without a signal",
+      "Not acknowledging"
+    ],
+    "dpe_evaluating": "Whether the applicant can recognize and respond to ATC light signals.",
+    "real_world": "Carry a light-gun card or memory aid. Practice them rather than learning them in the emergency.",
+    "requirement_level": "regulatory",
+    "caveats": "Acknowledgment techniques are recommended practice in the AIM.",
+    "follow_ups": [
+      "What does steady red mean in flight?",
+      "Which transponder code means lost communications?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.125" }, { "ref": "AIM 4-3-13" }, { "ref": "AIM 6-4-2" }]
+  },
+  {
+    "id": "PPL-Q-A3-COM-02",
+    "acs": ["PA.III.A.K8"],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "After a hard landing bends the propeller and a wheel, what must be reported to the NTSB, and what must you do?",
+    "model_answer": "I look at the definitions in Part 830. An accident involves death, serious injury or substantial damage, and certain listed incidents, such as an in-flight fire, a flight control system malfunction, or inability of a required crewmember to perform duties because of injury or illness, require immediate notification to the nearest NTSB office. An overdue aircraft believed to have been in an accident requires it too. A written report is due within 10 days after an accident, and for an incident only if requested. I preserve the wreckage and the aircraft records except as needed to protect people and property or to remove the airplane. A bent propeller and wheel might meet the damage definition, so I would check and when in doubt, call.",
+    "explanation": "The notification rules decide who looks into an event. The pilot or operator is responsible for knowing when the threshold is met.",
+    "common_mistakes": [
+      "Assuming no injuries means no accident",
+      "Moving the wreckage",
+      "Waiting before notifying"
+    ],
+    "dpe_evaluating": "Whether the applicant knows when NTSB notification is required and the pilot's obligations afterward.",
+    "real_world": "Asking an FSDO or the NTSB if an event qualifies is allowed, and is better than guessing.",
+    "requirement_level": "regulatory",
+    "caveats": "Definitions of substantial damage and serious injury are in 830.2; confirm against the current rule.",
+    "follow_ups": [
+      "What is substantial damage?",
+      "Who else do you notify, such as your insurer or the FAA?"
+    ],
+    "sources": [{ "ref": "49 CFR 830.2" }, { "ref": "49 CFR 830.5" }, { "ref": "49 CFR 830.10" }, { "ref": "49 CFR 830.15" }]
+  },
+  {
+    "id": "PPL-Q-A3-COM-03",
+    "acs": ["PA.III.A.K9"],
+    "category": "airport-operations",
+    "difficulty": 2,
+    "question": "What do Runway Status Lights tell you, and what do they not tell you?",
+    "model_answer": "Runway Status Lights are automatic red in-pavement lights at some airports. Runway Entrance Lights at taxiway entrances show that the runway ahead is unsafe to enter or cross because of traffic, and Takeoff Hold Lights show a departing airplane that the runway is occupied. If I see red lights, I stop or stay stopped and tell ATC. When the lights are off, that is not a clearance: I still need the ATC clearance to enter, cross or take off. The system supplements my own lookout and ATC. It does not replace either, and it may not be installed at the airport I am using.",
+    "explanation": "The lights give a direct, visible warning where the pilot is, but they only react to what the surveillance sees.",
+    "common_mistakes": [
+      "Treating dark lights as permission",
+      "Continuing past red lights after a clearance",
+      "Not reporting the conflict"
+    ],
+    "dpe_evaluating": "Whether the applicant understands what the lights mean and their limits.",
+    "real_world": "If your clearance and the lights disagree, stop and ask. Do not resolve it by moving.",
+    "requirement_level": "mixed",
+    "caveats": "Only some airports have the system; see the AIM for equipment and operation.",
+    "follow_ups": [
+      "What color are the lights?",
+      "Where do you find out whether your airport has them?"
+    ],
+    "sources": [{ "ref": "AIM 2-1-6" }]
+  },
+  {
+    "id": "PPL-Q-A3-TP-01",
+    "acs": ["PA.III.B.K3"],
+    "category": "airspace",
+    "difficulty": 2,
+    "question": "What are the right-of-way rules for converging aircraft, head-on traffic, overtaking and landing?",
+    "model_answer": "Under 91.113 an aircraft in distress has the right-of-way over all others, and I always remain responsible for seeing and avoiding other aircraft. When two aircraft of the same category converge at about the same altitude, the one to the other's right has the right-of-way. Different categories have their own order: balloons yield to nothing but distress, then gliders, airships, and then airplanes and rotorcraft; an aircraft towing or refueling another has priority. Head-on, both alter course to the right. When overtaking, the aircraft being overtaken has the right-of-way and the overtaking aircraft alters course to the right. Aircraft on final approach or landing have priority over those in flight or on the surface, and if two are approaching to land the lower one has priority but must not cut in front or overtake.",
+    "explanation": "The rules reduce conflict only when everyone applies them. A pilot with right-of-way still avoids a collision.",
+    "common_mistakes": [
+      "Forgetting the lower-aircraft rule on final",
+      "Turning left to avoid a head-on conflict",
+      "Assuming the other pilot has seen you"
+    ],
+    "dpe_evaluating": "Whether the applicant knows the right-of-way rules and keeps the see-and-avoid responsibility.",
+    "real_world": "Right of way is not a reason to hold course into a collision. Maneuver if the other pilot does not.",
+    "requirement_level": "regulatory",
+    "caveats": "Water operations follow 91.115; ATC instructions may change who maneuvers.",
+    "follow_ups": [
+      "Who has priority when you are on short final and a faster airplane comes behind you?",
+      "Which aircraft has priority between an airplane and a glider?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.113" }, { "ref": "14 CFR 91.115" }, { "ref": "14 CFR 91.126" }, { "ref": "AIM 4-3-3" }]
+  },
+  {
+    "id": "PPL-Q-A3-NAV-02",
+    "acs": ["PA.VI.A.K4a", "PA.VI.A.K4c"],
+    "category": "navigation",
+    "difficulty": 2,
+    "question": "How do you choose a route and checkpoints for a VFR leg?",
+    "model_answer": "For the route, I look at terrain and obstacles, airspace and any restricted or temporary areas, weather, available airports for an emergency, and landmarks I can follow. I do not always fly a straight line: sometimes a longer route along a highway, river or coastline is safer or easier to navigate. For checkpoints I pick features that are distinct, easy to find on the chart and on the ground, near my course, and spaced so I check progress often enough to catch an error early. Linear features like rivers help as catching features beside the route. I note times and groundspeed at each checkpoint and use them to update fuel and ETA. If a checkpoint does not appear when expected, I use my plan to decide whether to continue, turn back or ask for help.",
+    "explanation": "Pilotage works when the checkpoints are chosen to be unmistakable. The plan should make it obvious when you have drifted.",
+    "common_mistakes": [
+      "Choosing checkpoints that look alike",
+      "Choosing a route that leaves no landing options",
+      "Not recording times"
+    ],
+    "dpe_evaluating": "Whether the applicant plans a practical route and picks checkpoints to detect errors.",
+    "real_world": "Look at the route on the chart for features that would help you recover if you lose your position.",
+    "requirement_level": "recommended",
+    "caveats": "Routing choices depend on the airplane, weather and the pilot's experience.",
+    "follow_ups": [
+      "What is a catching feature?",
+      "What would you do if a checkpoint does not appear on time?"
+    ],
+    "sources": [{ "ref": "FAA-H-8083-25C ch. 16" }, { "ref": "FAA-H-8083-3C ch. 11" }, { "ref": "FAA Aeronautical Chart Users' Guide" }]
+  },
+  {
+    "id": "PPL-Q-A3-CERT-01",
+    "acs": ["PA.I.B.K1a"],
+    "category": "airworthiness",
+    "difficulty": 1,
+    "question": "Which aircraft certificates must be aboard, where are they kept, and what do you check about their dates?",
+    "model_answer": "Under 91.203 the airplane must have an appropriate and current airworthiness certificate, and the registration certificate must be carried aboard. The airworthiness certificate must be displayed at the cabin or cockpit entrance so that it is legible to passengers or crew. The registration certificate is carried in the airplane and has an expiration date printed on it, so I check it. The airworthiness certificate itself is normally not date-limited, but the airplane must be maintained and inspected as required for it to be effective, which I confirm in the maintenance records. I also verify the aircraft operating limitations, such as the POH, are aboard. If a certificate is missing or expired, the airplane is not legal to fly until it is replaced.",
+    "explanation": "Documents show that an airplane is legally what it claims to be. Many pilots check the annual and miss the registration date.",
+    "common_mistakes": [
+      "Not reading the registration expiration date",
+      "Keeping the airworthiness certificate in a drawer",
+      "Assuming the airplane is legal because the owner said so"
+    ],
+    "dpe_evaluating": "Whether the applicant can name the required aircraft certificates, their location and how to check their status.",
+    "real_world": "Make checking the registration expiration date part of the preflight paperwork.",
+    "requirement_level": "regulatory",
+    "caveats": "The registration validity period is set in 14 CFR Part 47, which is not in this repository's source index; an instructor must confirm the current period before this item is approved.",
+    "follow_ups": [
+      "What else must be in the airplane?",
+      "What happens to airworthiness if required inspections are not done?"
+    ],
+    "sources": [{ "ref": "14 CFR 91.203" }, { "ref": "14 CFR 91.7" }, { "ref": "14 CFR 91.9" }]
+  }
+]
