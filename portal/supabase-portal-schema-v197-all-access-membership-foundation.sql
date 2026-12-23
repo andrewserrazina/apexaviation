@@ -1,0 +1,192 @@
+-- APEX-MEM-001 v197 -- All-Access membership foundation (additive; NOT APPLIED).
+--
+-- Identifier check: v190-v193 reserved by AO-OPS-003 (PR #414), v194 and v195
+-- are applied/recorded, v196 is claimed by APEX-ACS-002. v197 is the next free
+-- identifier. Re-verify against the live migration history before applying.
+--
+-- Additive only. Nothing is dropped. Existing standalone purchase tables,
+-- profiles flags, v195 checkride_entitlements and get_member_capabilities()
+-- are untouched. The one replaced function (member_has_active_membership)
+-- keeps its signature and only becomes stricter about revoked / grace state.
+--
+-- Contents
+--   1. member_subscriptions: grace, revoke and event-ordering columns
+--   2. membership_events: provider-event-unique ledger (idempotency)
+--   3. capability_catalog: which released resources members receive
+--   4. member_has_active_membership(): honours revoke + bounded grace
+--   5. member_can_access_resource(): RLS-friendly resource check
+--   6. record_membership_event(): atomic idempotent, ordered apply (service role)
+--
+-- Rollback: supabase-portal-schema-v197-all-access-membership-foundation.rollback.sql
+
+-- 1 ---------------------------------------------------------------------
+alter table public.member_subscriptions
+  add column if not exists grace_until   timestamptz,
+  add column if not exists revoked_at    timestamptz,
+  add column if not exists revoked_reason text,
+  add column if not exists last_event_at timestamptz;
+
+do $$ begin
+  alter table public.member_subscriptions
+    add constraint member_subscriptions_revoked_reason_check
+    check (revoked_reason is null or revoked_reason in ('refunded', 'disputed'));
+exception when duplicate_object then null; end $$;
+
+-- 2 ---------------------------------------------------------------------
+-- One row per provider event ever applied. The unique key is the idempotency
+-- guarantee: a redelivered event cannot be applied twice. Holds ids and event
+-- types only; no email, name or payment detail.
+create table if not exists public.membership_events (
+  id                      uuid primary key default gen_random_uuid(),
+  provider                text not null check (provider in ('stripe')),
+  provider_event_id       text not null,
+  event_type              text not null,
+  provider_subscription_id text,
+  occurred_at             timestamptz not null,
+  outcome                 text not null check (outcome in ('applied', 'stale', 'ignored')),
+  created_at              timestamptz not null default now(),
+  unique (provider, provider_event_id)
+);
+create index if not exists membership_events_subscription_idx
+  on public.membership_events (provider_subscription_id);
+
+alter table public.membership_events enable row level security;
+-- No policy for anon/authenticated: service role (which bypasses RLS) only.
+revoke all on public.membership_events from anon, authenticated;
+
+-- 3 ---------------------------------------------------------------------
+-- Catalog configuration: member access to a resource is a row here, not a row
+-- per subscriber. Releasing a resource or marking it member_eligible makes it
+-- available to every active member with no per-user write. Ships EMPTY.
+create table if not exists public.capability_catalog (
+  resource_key          text primary key,
+  resource_kind         text not null default 'content',
+  released_at           timestamptz,           -- null = unreleased
+  member_eligible       boolean not null default false,
+  standalone_capability text,                  -- capability that opens it by purchase
+  updated_at            timestamptz not null default now()
+);
+
+alter table public.capability_catalog enable row level security;
+
+drop policy if exists "Released catalog rows are readable" on public.capability_catalog;
+create policy "Released catalog rows are readable"
+  on public.capability_catalog for select to authenticated
+  using (released_at is not null and released_at <= now());
+
+drop policy if exists "Admins read the whole catalog" on public.capability_catalog;
+create policy "Admins read the whole catalog"
+  on public.capability_catalog for select to authenticated
+  using (exists (select 1 from public.profiles where id = auth.uid() and role = 'admin'));
+-- No insert/update/delete policy: catalog changes ship through migrations or
+-- the service role.
+revoke insert, update, delete on public.capability_catalog from anon, authenticated;
+
+-- 4 ---------------------------------------------------------------------
+-- Same signature and return type as v51. Differences: a revoked (refunded /
+-- disputed) row never grants; past_due grants only inside grace_until; an
+-- active row past its paid period does not grant.
+create or replace function public.member_has_active_membership(p_profile_id uuid)
+returns boolean
+language sql
+stable
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.member_subscriptions
+    where profile_id = p_profile_id
+      and revoked_at is null
+      and (
+        (status in ('active', 'trialing')
+          and (current_period_end is null or current_period_end > now()))
+        or (status = 'past_due' and grace_until is not null and grace_until > now())
+      )
+  )
+$$;
+
+-- 5 ---------------------------------------------------------------------
+-- SECURITY INVOKER on purpose: member_subscriptions and capability_catalog RLS
+-- apply, so a caller can only ever learn about their own membership. Usable
+-- inside other tables' RLS policies.
+create or replace function public.member_can_access_resource(p_resource_key text)
+returns boolean
+language sql
+stable
+set search_path = public
+as $$
+  select public.member_has_active_membership(auth.uid())
+    and exists (
+      select 1 from public.capability_catalog
+      where resource_key = p_resource_key
+        and member_eligible
+        and released_at is not null and released_at <= now()
+    )
+$$;
+grant execute on function public.member_can_access_resource(text) to authenticated;
+
+-- 6 ---------------------------------------------------------------------
+-- Atomic, idempotent, ordered application of one already-reduced lifecycle
+-- event. The TypeScript reducer (_shared/entitlements.ts) decides the next
+-- state; this function only persists it safely.
+--   'duplicate' provider event already recorded: nothing changes
+--   'stale'     event older than the row's last_event_at: recorded, no change
+--   'ignored'   no matching subscription row: recorded, no change
+--   'applied'   row updated
+create or replace function public.record_membership_event(
+  p_provider text,
+  p_event_id text,
+  p_event_type text,
+  p_subscription_id text,
+  p_occurred_at timestamptz,
+  p_status text,
+  p_current_period_end timestamptz,
+  p_cancel_at_period_end boolean,
+  p_grace_until timestamptz,
+  p_revoked_at timestamptz,
+  p_revoked_reason text
+) returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_inserted int;
+  v_outcome text;
+  v_row public.member_subscriptions%rowtype;
+begin
+  select * into v_row from public.member_subscriptions
+    where stripe_subscription_id = p_subscription_id for update;
+
+  if not found then
+    v_outcome := 'ignored';
+  elsif v_row.last_event_at is not null and p_occurred_at < v_row.last_event_at then
+    v_outcome := 'stale';
+  else
+    v_outcome := 'applied';
+  end if;
+
+  insert into public.membership_events
+    (provider, provider_event_id, event_type, provider_subscription_id, occurred_at, outcome)
+  values (p_provider, p_event_id, p_event_type, p_subscription_id, p_occurred_at, v_outcome)
+  on conflict (provider, provider_event_id) do nothing;
+  get diagnostics v_inserted = row_count;
+  if v_inserted = 0 then return 'duplicate'; end if;
+
+  if v_outcome = 'applied' then
+    update public.member_subscriptions set
+      status = p_status,
+      current_period_end = p_current_period_end,
+      cancel_at_period_end = p_cancel_at_period_end,
+      grace_until = p_grace_until,
+      revoked_at = p_revoked_at,
+      revoked_reason = p_revoked_reason,
+      last_event_at = p_occurred_at,
+      last_webhook_event = p_event_type,
+      updated_at = now()
+    where stripe_subscription_id = p_subscription_id;
+  end if;
+  return v_outcome;
+end;
+$$;
+revoke all on function public.record_membership_event(text, text, text, text, timestamptz, text, timestamptz, boolean, timestamptz, timestamptz, text) from public, anon, authenticated;
+grant execute on function public.record_membership_event(text, text, text, text, timestamptz, text, timestamptz, boolean, timestamptz, timestamptz, text) to service_role;
