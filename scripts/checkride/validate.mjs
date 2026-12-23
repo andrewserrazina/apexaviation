@@ -21,7 +21,16 @@ const COLLECTIONS = {
   binder: { code: 'B', required: ['title', 'part', 'items'] },
   readiness: { code: 'C', required: ['title', 'area', 'ready_when', 'not_ready_signs'] },
   study_recommendations: { code: 'T', required: ['title', 'area', 'read', 'practice'] },
+  // APEX-ACS-002: original Apex instruction for one ACS element.
+  element_guides: { code: 'G', required: ['acs_document', 'provenance', 'learning_objective', 'plain_language', 'why_it_matters'] },
 }
+
+// Review state lives only in the database review workflow; a content file
+// may never assert it (APEX-ACS-002).
+const REVIEW_STATE_FIELDS = ['status', 'approved', 'approved_by', 'reviewed_by', 'reviewed_at', 'published']
+export const GUIDE_PROVENANCE = ['ai_draft', 'instructor_authored', 'instructor_revised_ai_draft']
+export const EVALUATION_METHODS = ['oral', 'scenario', 'aircraft_specific', 'follow_up', 'demonstration', 'document_interpretation', 'risk_assessment', 'decision_making']
+export const RESOURCES_ROOT = resolve(CONTENT_ROOT, '../acs-resources')
 
 const BANNED = [/pass[- ]rate/i, /guarantee[ds]? (that )?(you|a student|the applicant)?\s*(will )?(to )?pass/i, /pass(ing)? (is )?guaranteed/i, /(pass|checkride) guarantee/i, /faa[- ](approved|endorsed)/i, /endorsed by/i, /examiners? (always|never|love)/i, /in my experience/i]
 const PLAIN_SOURCES = ['FAA Chart Supplement', "FAA Aeronautical Chart Users' Guide", 'POH/AFM']
@@ -73,7 +82,12 @@ export function similarity(a, b) {
   return inter / (x.size + y.size - inter || 1)
 }
 
-export function validateItems(entries, certificateKey, index, acs, seenIds = new Set()) {
+export function loadResources(certificateKey) {
+  const file = join(RESOURCES_ROOT, `${certificateKey}.json`)
+  return existsSync(file) ? readJson(file) : null
+}
+
+export function validateItems(entries, certificateKey, index, acs, seenIds = new Set(), resources = loadResources(certificateKey)) {
   const errors = []
   const cert = CERTIFICATES[certificateKey]
   const inScope = new Set(acs.inScope.map((e) => e.code))
@@ -110,6 +124,22 @@ export function validateItems(entries, certificateKey, index, acs, seenIds = new
       }
       stems.push({ id, q: item.question })
     }
+    for (const field of REVIEW_STATE_FIELDS) if (field in item) fail(`content files cannot set ${field}; review state is recorded by the review workflow`)
+    if (collection === 'element_guides') {
+      if (item.acs?.length !== 1) fail('an element guide covers exactly one ACS element')
+      if (item.acs_document !== cert.document) fail(`acs_document must be ${cert.document}`)
+      if (!GUIDE_PROVENANCE.includes(item.provenance)) fail('bad provenance')
+      if (item.technical_reviewer != null || item.review_date != null) fail('technical_reviewer and review_date are recorded at review, not in the file')
+      const element = acs.inScope.find((e) => e.code === item.acs?.[0])
+      if (element?.has_sub_elements) fail('guides target an element without sub-elements, or each sub-element')
+      for (const m of item.evaluation_methods || []) {
+        if (!EVALUATION_METHODS.includes(m.method)) fail(`bad evaluation method ${m.method}`)
+        if (!m.example) fail('evaluation method needs an example')
+      }
+      for (const m of item.common_misconceptions || []) if (!m.misconception || !m.correction) fail('misconception needs misconception and correction')
+      const known = new Set((resources?.resources || []).map((r) => r.id))
+      for (const id of item.related_resources || []) if (!known.has(id)) fail(`unknown related resource ${id}`)
+    }
     if (collection === 'binder' && !['Applicant', 'Aircraft', 'Flight', 'Oral', 'Final Readiness'].includes(item.part)) fail('bad binder part')
     const text = JSON.stringify(item)
     for (const re of BANNED) if (re.test(text)) fail(`unsupported claim matches ${re}`)
@@ -128,6 +158,39 @@ export function coverage(entries, acs, collections = ['questions', 'scenarios', 
   return acs.inScope.filter((e) => !e.has_sub_elements).map((e) => ({ ...e, items: cited.get(e.code) || [] }))
 }
 
+// Resource registry: every code must exist, every link must resolve to a
+// destination in this repository (APEX-ACS-002).
+export function validateResources(certificateKey, acs, registry = loadResources(certificateKey)) {
+  const errors = []
+  if (!registry) return errors
+  const fail = (id, msg) => errors.push(`${certificateKey} resource ${id}: ${msg}`)
+  const tasks = new Set(acs.tasks.filter((t) => t.classes.includes('ASEL')).map((t) => `${acs.prefix}.${t.area}.${t.task}`))
+  const elements = new Set(acs.inScope.map((e) => e.code))
+  const seen = new Set()
+  const siteRoot = resolve(CONTENT_ROOT, '../../site')
+  const labsFile = join(siteRoot, 'systems-lab/content/labs.json')
+  const labs = existsSync(labsFile) ? readJson(labsFile).labs : []
+  if (registry.publication !== CERTIFICATES[certificateKey].document) errors.push(`${certificateKey} resources: publication must be ${CERTIFICATES[certificateKey].document}`)
+  for (const r of registry.resources || []) {
+    if (!r.id) { errors.push(`${certificateKey} resource without id`); continue }
+    if (seen.has(r.id)) fail(r.id, 'duplicate id')
+    seen.add(r.id)
+    if (!r.mappingSource) fail(r.id, 'missing mappingSource')
+    if (!Array.isArray(r.acs) || !r.acs.length) fail(r.id, 'missing acs')
+    for (const code of r.acs || []) if (!tasks.has(code) && !elements.has(code)) fail(r.id, `orphaned ACS mapping ${code}`)
+    if (r.type === 'systems_lab_module') {
+      const lab = labs.find((l) => l.id === r.labId)
+      if (!lab) fail(r.id, `no Systems Lab ${r.labId}`)
+      else if (lab.status !== 'released') fail(r.id, 'Systems Lab is not released')
+      else if (lab.href !== r.href) fail(r.id, `broken link ${r.href}; labs.json has ${lab.href}`)
+    } else if (r.host === 'site') {
+      const page = String(r.href || '').split(/[#?]/)[0]
+      if (!page || !existsSync(join(siteRoot, page))) fail(r.id, `broken link ${r.href}`)
+    }
+  }
+  return errors
+}
+
 export function validateAll() {
   const index = readJson(join(CONTENT_ROOT, 'sources', 'index.json'))
   const seen = new Set()
@@ -135,7 +198,7 @@ export function validateAll() {
   for (const key of Object.keys(CERTIFICATES)) {
     const entries = loadCertificate(key)
     const acs = loadAcs(key)
-    results[key] = { entries, acs, errors: validateItems(entries, key, index, acs, seen) }
+    results[key] = { entries, acs, errors: [...validateItems(entries, key, index, acs, seen), ...validateResources(key, acs)] }
   }
   return results
 }
