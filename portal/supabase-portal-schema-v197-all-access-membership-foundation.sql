@@ -178,8 +178,10 @@ begin
       current_period_end = p_current_period_end,
       cancel_at_period_end = p_cancel_at_period_end,
       grace_until = p_grace_until,
-      revoked_at = p_revoked_at,
-      revoked_reason = p_revoked_reason,
+      -- Only a won dispute lifts a revocation. The caller's state may predate a
+      -- concurrent refund, so a null from any other event must not erase it.
+      revoked_at = case when p_event_type = 'dispute_won' then p_revoked_at else coalesce(p_revoked_at, revoked_at) end,
+      revoked_reason = case when p_event_type = 'dispute_won' then p_revoked_reason else coalesce(p_revoked_reason, revoked_reason) end,
       last_event_at = p_occurred_at,
       last_webhook_event = p_event_type,
       updated_at = now()
