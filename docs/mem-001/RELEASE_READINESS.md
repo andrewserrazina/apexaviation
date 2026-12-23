@@ -25,7 +25,7 @@ Phase 3 implementation blockers that are independently executable offline are ad
 - Mobile focused tests/typecheck: unavailable because `mobile-expo/node_modules` is absent (`jest` and `tsc` not found).
 - Stripe objects/lifecycle runner: **not run**.
 - Deno/Supabase deployed functions: **not run**.
-- Portal lint/build and mobile tests/lint/build: pending final verification.
+- Portal lint/build: independently rerun and passed. Mobile tests/lint/build remain unavailable because `mobile-expo/node_modules` is absent.
 
 ## Hard blockers / approvals remaining
 

@@ -65,8 +65,9 @@ syntax-checked, so expect to adjust timings or steps on the first run.
    columns and seeds only the verified released Private Pilot Checkride Prep resource. Instrument
    and Commercial ACS resources are explicitly unreleased and ineligible in
    `docs/mem-001/capability_catalog.fixture.json`; no publication is claimed.
-6. Concurrent events for one subscription are computed outside the row lock. A revocation can no
-   longer be erased; other fields can lag until the next event or a reconciliation run.
+6. **Resolved in the unapplied v197 RPC.** Concurrent lifecycle updates hold the subscription row
+   lock and update only fields owned by the event, preventing stale renewals from erasing refund,
+   dispute, or cancellation state.
 7. **Partially resolved in code.** Reconciliation still requires the existing manual secret and
    is not scheduled, but when Stripe list APIs are available it discovers full refunds/disputes
    through subscription invoices and applies the same locked reducer. Scheduling remains a release
