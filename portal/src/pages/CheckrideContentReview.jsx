@@ -5,7 +5,7 @@ import Modal from '../components/Modal'
 import ContentBody from '../components/checkride/ContentBody'
 import { CERTIFICATES, CERTIFICATE_KEYS } from '../../supabase/functions/_shared/checkridePrep'
 
-const COLLECTIONS = ['questions', 'scenarios', 'oral_flows', 'quick_reference', 'binder', 'readiness', 'study_recommendations']
+const COLLECTIONS = ['questions', 'scenarios', 'oral_flows', 'quick_reference', 'binder', 'readiness', 'study_recommendations', 'element_guides']
 const STATUSES = ['draft', 'in_review', 'changes_requested', 'approved', 'retired']
 const PAGE = 50
 

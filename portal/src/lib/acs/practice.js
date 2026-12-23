@@ -2,8 +2,8 @@
 // by filters; the queue and results live in sessionStorage so a student can
 // open an ACS element mid-session and come back to the same place.
 
-import { compareAcsCodes } from './identifiers'
-import { MASTERY_LABELS } from './mastery'
+import { compareAcsCodes } from './identifiers.js'
+import { MASTERY_LABELS } from './mastery.js'
 
 export const PRACTICE_MODES = {
   mixed: 'Mixed review',

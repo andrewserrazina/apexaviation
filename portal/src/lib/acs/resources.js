@@ -3,7 +3,7 @@
 // so any surface (element page, Systems Lab, Ground School, readiness) can
 // reuse the same data instead of hard-coding page-specific links.
 
-import { parseAcsCode } from './identifiers'
+import { parseAcsCode } from './identifiers.js'
 
 export const SITE_ORIGIN = 'https://apexaviationtx.com'
 

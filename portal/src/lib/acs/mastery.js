@@ -11,7 +11,7 @@
 // knowledge practice never marks a flight maneuver proficient.
 // Rules are documented in docs/acs-002/MASTERY_MODEL.md; keep both in sync.
 
-import { contentForElement, itemKeysForCodes } from './contentIndex'
+import { contentForElement, itemKeysForCodes } from './contentIndex.js'
 
 export const MASTERY_STATUSES = [
   { key: 'not_started', label: 'Not started' },

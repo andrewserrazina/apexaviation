@@ -2,7 +2,7 @@
 // task/area titles; identifier queries match codes by prefix so "PA.I.B"
 // lists the whole task and "I.B.K3" works without the publication prefix.
 
-import { compareAcsCodes } from './identifiers'
+import { compareAcsCodes } from './identifiers.js'
 
 const CODE_LIKE = /^([A-Za-z]{2}\.)?[IVXLivxl]+(\.[A-Za-z](\.[KRSkrs]\d{0,2}[a-zA-Z]?)?)?\.?$/
 

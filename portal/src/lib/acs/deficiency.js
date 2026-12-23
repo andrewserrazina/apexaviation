@@ -7,8 +7,8 @@
 // This workflow helps a student study. It does not satisfy, and must not be
 // presented as satisfying, any instructor review or endorsement.
 
-import { isLegacyLearningStatementCode, normalizeAcsInput, splitCodeList } from './identifiers'
-import { publicationForPrefix } from './publications'
+import { isLegacyLearningStatementCode, normalizeAcsInput, splitCodeList } from './identifiers.js'
+import { publicationForPrefix } from './publications.js'
 
 export const RESOLUTION_MESSAGES = {
   resolved: 'Matched an ACS element in this publication.',

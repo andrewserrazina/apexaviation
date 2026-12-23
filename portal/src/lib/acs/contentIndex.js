@@ -6,7 +6,7 @@
 // supporting elements. One item can map to many elements and one element
 // to many items. Mappings are authored, never inferred from keywords.
 
-import { parseAcsCode } from './identifiers'
+import { parseAcsCode } from './identifiers.js'
 
 export const PRACTICE_COLLECTIONS = ['questions', 'scenarios', 'oral_flows']
 export const COLLECTION_LABELS = {

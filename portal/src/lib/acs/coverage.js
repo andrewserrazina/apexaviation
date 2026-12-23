@@ -4,9 +4,9 @@
 // "Covered" means at least one item cites the element. It is a mapping
 // count, not a technical approval of depth or accuracy.
 
-import { PRACTICE_COLLECTIONS } from './contentIndex'
-import { compareAcsCodes } from './identifiers'
-import { leafElements } from './model'
+import { PRACTICE_COLLECTIONS } from './contentIndex.js'
+import { compareAcsCodes } from './identifiers.js'
+import { leafElements } from './model.js'
 
 export const CONTENT_STATUSES = ['draft', 'in_review', 'changes_requested', 'approved', 'retired']
 

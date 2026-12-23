@@ -9,8 +9,8 @@
 // live in separate content items (collection `element_guides`) and are
 // never merged into these objects.
 
-import { ELEMENT_TYPES, getProgram, getPublication } from './publications'
-import { compareAcsCodes, parseAcsCode, romanToNumber, stableElementId } from './identifiers'
+import { ELEMENT_TYPES, getProgram, getPublication } from './publications.js'
+import { compareAcsCodes, parseAcsCode, romanToNumber, stableElementId } from './identifiers.js'
 
 // Parsed publication files do not yet capture task objectives, evaluator
 // notes or task-selection tables. The model exposes the fields so the UI
@@ -141,4 +141,34 @@ export function codesWithin(model, code) {
   const area = model.areas.find((a) => `${model.publication.codePrefix}.${a.area}` === code)
   if (area) return [...model.elements.values()].filter((e) => e.area === area.area).map((e) => e.code)
   return []
+}
+
+/**
+ * How an element is assessed, from its classification and official wording.
+ * Skill elements always need an instructor; some can be shown on the ground
+ * when the ACS says "in a scenario given by the evaluator".
+ */
+export function assessmentMethodsFor(element) {
+  if (element.type === 'K') {
+    return [
+      { key: 'oral', label: 'Oral explanation', instructorRequired: false },
+      { key: 'application', label: 'Applying the knowledge to a situation', instructorRequired: false },
+    ]
+  }
+  if (element.type === 'R') {
+    return [
+      { key: 'scenario', label: 'Scenario reasoning: identify, assess and mitigate the hazard', instructorRequired: false },
+      { key: 'oral', label: 'Oral discussion of the decision', instructorRequired: false },
+    ]
+  }
+  const ground = /scenario given by the evaluator/i.test(element.officialText)
+  return ground
+    ? [
+        { key: 'ground_scenario', label: 'Applied on the ground in a scenario or with documents', instructorRequired: true },
+        { key: 'instructor', label: 'Instructor evaluation', instructorRequired: true },
+      ]
+    : [
+        { key: 'flight', label: 'Demonstration in the airplane or a simulator', instructorRequired: true },
+        { key: 'instructor', label: 'Instructor evaluation against the ACS standard', instructorRequired: true },
+      ]
 }
