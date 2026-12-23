@@ -204,14 +204,29 @@ describe('lifecycle', () => {
     expect((await access(buyer)).membership).toBe('active')
   })
 
-  it('suspends on a dispute and restores only if the dispute is won', async () => {
+  it('suspends disputed membership access, then restores otherwise-valid access without restarting billing', async () => {
     await activate(buyer)
-    await send(event('charge.dispute.created', { charge: 'ch_sub_1' }, NOW + 1))
+    stripe.state.subs.sub_1.cancel_at_period_end = true
+    await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 1))
+    await send(event('charge.dispute.created', { charge: 'ch_sub_1' }, NOW + 2))
     expect((await access(buyer)).membership).toBe('revoked')
-    expect(await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'lost' }, NOW + 2))).toBe('ignored')
-    await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 3))
-    // Access returns, ending at the period already paid because billing was stopped.
-    expect((await row()).revoked_at).toBeNull()
+    expect((await row()).cancel_at_period_end).toBe(true)
+    expect(await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'lost' }, NOW + 3))).toBe('ignored')
+    await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 4))
+    const restored = await row()
+    expect(restored.revoked_at).toBeNull()
+    expect(restored.cancel_at_period_end).toBe(true)
+    expect(stripe.state.updates).toEqual([])
+    expect((await access(buyer)).membership).toBe('canceling')
+  })
+
+  it('does not restore a membership after a full refund, even if a later dispute is won', async () => {
+    await activate(buyer)
+    stripe.state.charges.ch_sub_1.refunded = true
+    await send(event('charge.refunded', { id: 'ch_sub_1' }, NOW + 1))
+    await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 2))
+    expect((await access(buyer)).membership).toBe('revoked')
+    expect((await row()).revoked_reason).toBe('refunded')
   })
 
   it('database keeps a revocation when a concurrent writer carries stale state', async () => {

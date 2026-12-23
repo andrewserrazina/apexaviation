@@ -73,6 +73,12 @@ syntax-checked, so expect to adjust timings or steps on the first run.
    through subscription invoices and applies the same locked reducer. Scheduling remains a release
    operations blocker.
 
+## Phase 4 decision addendum
+
+Owner refund/dispute semantics are resolved and tested in `docs/mem-001/PHASE4_RELEASE_READINESS.md`.
+The remaining blockers are provider authorization, hosted verification, migration/recovery approval,
+production scheduling approval, and legacy subscriber inventory.
+
 
 ## Phase 3 implementation notes
 
@@ -81,10 +87,13 @@ syntax-checked, so expect to adjust timings or steps on the first run.
 - Renewal tolerance is intentionally bounded at 24 hours and only applies to `active`/`trialing` rows that are not canceling and not revoked. Failed payments still use the separate seven-day grace window.
 - ACS Explorer integration is limited to the clean resolver boundary. Unreleased Instrument and Commercial resources remain closed until ACS review/publication is complete.
 
-## Owner decisions
+## Owner decisions (resolved for Phase 4)
 
-- Confirm that a full refund of any membership invoice ends the whole membership.
-- After a won dispute, access returns but the subscription stays set to cancel. Keep or resume?
+- A full refund of any membership invoice revokes only the membership-period access and schedules cancellation; standalone purchases and grants remain.
+- A partial refund does not revoke membership access.
+- An open dispute suspends only the disputed membership access.
+- A won dispute restores otherwise-valid access but does not reverse cancellation or restart billing.
+- Price remains **$19.99/month**, monthly recurring only.
 
 ## Configuration checklist (only after the blockers, with approval)
 
