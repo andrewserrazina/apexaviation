@@ -12,11 +12,9 @@
 //   progress: { completed, total } | null,
 // }
 //
-// TODO(APEX-MEM-001 deferred): the live adapter needs a server endpoint that
-// (a) runs loadAccessFacts + resolveAccess, (b) creates Stripe Checkout and
-// Billing Portal sessions, (c) sets cancel_at_period_end. None exists yet and
-// no Stripe test account is authorised, so the live adapter reports
-// "not integrated" instead of inventing an endpoint.
+// The live adapter calls the `membership` Edge Function, which answers 404 while
+// the release gate is off (the default) or it is not deployed: both show as
+// "not available" here.
 import { membershipFixturesEnabled } from './flag'
 
 export class MembershipNotIntegratedError extends Error {
@@ -26,11 +24,28 @@ export class MembershipNotIntegratedError extends Error {
   }
 }
 
+async function call(action) {
+  let result
+  try {
+    const { supabase } = await import('../supabase')
+    result = await supabase.functions.invoke('membership', { body: { action } })
+  } catch {
+    throw new MembershipNotIntegratedError()
+  }
+  const { data, error } = result
+  if (!error) return data
+  const status = error.context?.status
+  if (!status || status === 404) throw new MembershipNotIntegratedError()
+  let message = 'Membership billing could not be reached. Please try again.'
+  try { message = (await error.context.json()).error || message } catch { /* keep the generic message */ }
+  throw new Error(message)
+}
+
 export const liveAdapter = {
-  async getOverview() { throw new MembershipNotIntegratedError() },
-  async createCheckoutSession() { throw new MembershipNotIntegratedError() },
-  async createBillingPortalSession() { throw new MembershipNotIntegratedError() },
-  async requestCancellation() { throw new MembershipNotIntegratedError() },
+  getOverview: () => call('overview'),
+  createCheckoutSession: () => call('checkout'),
+  createBillingPortalSession: () => call('portal'),
+  requestCancellation: () => call('cancel'),
 }
 
 let override = null
