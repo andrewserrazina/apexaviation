@@ -7,7 +7,7 @@ Each stage needs owner approval. **Status, 2026-12-23:**
 | 0, close the exposure | Done 2026-12-22 (migration `20261222205446`) |
 | 1, database | Done 2026-12-23 (migration `20261223015721`); verification passed |
 | 2, function and portal | Function deployed 2026-12-23 and web PR merged. The non-admin test-account check below has not been run |
-| 3, content | Not started. No content is loaded |
+| 3, content | Loaded 2026-12-23 as drafts (878 items from commit `83bc0089`, hashes matched the generator). Instructor review not started |
 | 4, release | Not started. All three products are `is_public = false` |
 
 ## Preconditions
