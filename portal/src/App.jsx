@@ -53,6 +53,9 @@ const GroundSchoolBidding = lazy(() => import('./pages/GroundSchoolBidding'))
 const XpLedger = lazy(() => import('./pages/XpLedger'))
 const Missions = lazy(() => import('./pages/Missions'))
 const PilotJourney = lazy(() => import('./pages/PilotJourney'))
+// APEX-MEM-001: both pages redirect to /dashboard unless the release flag is on.
+const Membership = lazy(() => import('./pages/Membership'))
+const MemberAccount = lazy(() => import('./pages/MemberAccount'))
 
 export default function App() {
   return (
@@ -120,6 +123,8 @@ export default function App() {
                 <Route path="/xp-ledger"       element={<ProtectedRoute adminOnly><XpLedger /></ProtectedRoute>} />
                 <Route path="/missions"        element={<ProtectedRoute adminOnly><Missions /></ProtectedRoute>} />
                 <Route path="/pilot-journey"   element={<ProtectedRoute roles={['admin', 'instructor']}><PilotJourney /></ProtectedRoute>} />
+                <Route path="/membership" element={<Membership />} />
+                <Route path="/membership/account" element={<ProtectedRoute roles={['student', 'admin']}><MemberAccount /></ProtectedRoute>} />
                 <Route path="*" element={<Navigate to="/dashboard" replace />} />
               </Routes>
             </Suspense>
