@@ -13,6 +13,11 @@ const RESOURCE_LOADERS = {
   private_airplane: () => import('../../../../content/acs-resources/private_airplane.json'),
 }
 
+// APEX-ACS-003 mapping ledger: blocked elements and candidate mappings awaiting an instructor.
+const LEDGER_LOADERS = {
+  private_airplane: () => import('../../../../content/acs-mappings/private_airplane.json'),
+}
+
 const cache = new Map()
 
 export function canLoadProgram(programKey) {
@@ -25,10 +30,11 @@ export function loadProgram(programKey) {
     const promise = Promise.all([
       PUBLICATION_LOADERS[programKey](),
       RESOURCE_LOADERS[programKey] ? RESOURCE_LOADERS[programKey]() : Promise.resolve({ default: null }),
-    ]).then(([pub, res]) => {
+      LEDGER_LOADERS[programKey] ? LEDGER_LOADERS[programKey]() : Promise.resolve({ default: null }),
+    ]).then(([pub, res, led]) => {
       const model = buildAcsModel(pub.default ?? pub, programKey)
       const resources = buildResourceRegistry(res.default ?? res, model)
-      return { model, resources }
+      return { model, resources, ledger: led.default ?? led ?? null }
     })
     // A failed load must not poison the cache.
     promise.catch(() => cache.delete(programKey))
