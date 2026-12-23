@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Checkride Prep Study | Apex Advantage</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { background: var(--navy); color: var(--text); }
+    .cs { max-width: 820px; margin: 0 auto; padding: 32px 16px 80px; }
+    .cs h1 { font-family: 'Playfair Display', Georgia, serif; color: var(--white); margin: 8px 0 4px; }
+    .cs a { color: var(--gold); }
+    .cs-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .cs-btn { min-height: 44px; padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+    .cs-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 700; }
+    .cs-btn:disabled { opacity: 0.5; cursor: default; }
+    .cs-card, .cs-task { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; }
+    .cs summary { cursor: pointer; min-height: 32px; }
+    .cs :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .cs-block h4 { color: var(--gold); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 4px; }
+    .cs-block ul { padding-left: 20px; }
+    .cs progress { width: 100%; accent-color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main class="cs">
+    <a href="portal.html">Back to your portal</a>
+    <h1>Checkride Prep</h1>
+    <p>Train Beyond the Checkride.</p>
+    <p id="cs-preview" hidden><strong>Admin preview:</strong> includes material not yet approved.</p>
+    <p id="cs-signin" hidden><a href="portal-login.html">Sign in</a> to open your study material.</p>
+    <p id="cs-status" role="status" aria-live="polite"></p>
+    <nav id="cs-products" class="cs-row" aria-label="Certificate or rating"></nav>
+    <nav id="cs-tabs" class="cs-row" aria-label="Study section"></nav>
+    <div id="cs-content"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="portal-supabase.js"></script>
+  <script src="checkride-study-core.js"></script>
+  <script src="checkride-study.js"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ import { Button } from '../../../components/Button'
 import { ErrorState, LoadingState, EmptyState } from '../../../components/StateViews'
 import { useBootstrapContext } from '../../../contexts/BootstrapContext'
 import { useLibraryCatalog } from '../../../hooks/useLibraryCatalog'
+import { CheckrideStudyCard } from '../../../components/CheckrideStudyCard'
 import { colors, spacing, radii } from '../../../constants/theme'
 import type { MobileStudyPackSummary } from '../../../../shared/mobile-dto'
 
@@ -117,6 +118,7 @@ export default function LibraryTabScreen() {
     return (
       <Screen>
         <SystemsLabCard />
+        <CheckrideStudyCard />
         <ErrorState message={error.userMessage} onRetry={refresh} />
       </Screen>
     )
@@ -129,6 +131,7 @@ export default function LibraryTabScreen() {
       <SectionHeader title="Library" subtitle="Study Packs for focused, self-paced review" />
 
       <SystemsLabCard />
+      <CheckrideStudyCard />
 
       {/* Phase 3 (Ground School mobile): entry point card, mirroring
           Review Queue's own card-on-a-related-tab pattern rather than a

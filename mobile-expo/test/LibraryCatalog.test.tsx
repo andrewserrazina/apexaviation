@@ -9,6 +9,8 @@ import { render, screen, fireEvent } from '@testing-library/react-native'
 import LibraryTabScreen from '../app/(app)/library/index'
 
 const mockPush = jest.fn()
+jest.mock('../hooks/useCheckrideCatalog', () => ({ useCheckrideCatalog: () => [] }))
+
 jest.mock('expo-router', () => ({
   router: { push: (...args: unknown[]) => mockPush(...args) },
 }))
