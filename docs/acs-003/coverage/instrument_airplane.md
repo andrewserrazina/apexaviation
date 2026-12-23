@@ -5,12 +5,12 @@ until approved in the portal review workflow. "With practice" means at least one
 scenario or oral flow cites the element; it is a mapping count, not technical approval. Skill
 elements are mostly assessed in flight and are not an oral coverage target.
 
-Items: 227 (practice items 191). Leaf elements: 289.
+Items: 232 (practice items 193). Leaf elements: 289.
 
 | Type | Elements | With practice | With element guide |
 |---|---:|---:|---:|
 | K | 82 | 82 | 0 |
-| R | 88 | 88 | 0 |
+| R | 88 | 88 | 3 |
 | S | 119 | 0 | 0 |
 
 ## By Task
@@ -49,11 +49,11 @@ identified from the official wording. Blocked elements need a source or decision
 
 None.
 
-## Low content diversity (70)
+## Low content diversity (69)
 
 Fewer than two practice items, or only one kind of item.
 
-IR.I.A.K2 (2: questions), IR.I.A.K3 (2: questions), IR.I.A.R3 (1: questions), IR.I.B.K2b (1: questions), IR.I.B.K2e (1: questions), IR.I.B.K2f (1: questions), IR.I.B.K3a (2: questions), IR.I.B.K3b (2: questions), IR.I.B.K3c (1: questions), IR.I.B.K3d (1: questions), IR.I.B.K3e (1: questions), IR.I.B.K3f (1: questions), IR.I.B.K3g (2: questions), IR.I.B.K3j (1: questions), IR.I.B.K3k (1: questions), IR.I.B.K3l (1: questions), IR.I.C.K1a (1: questions), IR.I.C.K1b (1: questions), IR.I.C.K1c (1: questions), IR.I.C.K1e (2: questions), IR.I.C.K1f (1: questions), IR.I.C.K1g (1: questions), IR.I.C.K1h (1: questions), IR.I.C.K3a (1: questions), IR.I.C.R5 (1: questions), IR.I.C.R6 (1: questions), IR.II.A.K1 (2: questions), IR.II.A.K2 (1: questions), IR.II.B.K1a (1: questions), IR.II.B.K1d (1: questions), IR.II.B.K2a (1: questions), IR.II.B.K2b (2: questions), IR.II.B.K3 (1: questions), IR.II.B.R1 (1: questions), IR.II.B.R4 (1: questions), IR.II.B.R5 (1: questions), IR.II.C.K1 (1: questions), IR.II.C.R2 (1: questions), IR.IV.A.K1 (2: questions), IR.IV.A.K2 (3: questions), IR.IV.A.R1 (1: questions), IR.IV.A.R3 (1: questions), IR.IV.B.K3 (1: questions), IR.IV.B.K4 (1: questions), IR.IV.B.R3 (1: questions), IR.IV.B.R4 (1: questions), IR.IV.B.R6 (1: questions), IR.IV.B.R7 (1: questions), IR.IV.B.R8 (1: questions), IR.V.A.K1 (4: questions), IR.V.A.R2 (1: questions), IR.VI.A.K3 (1: questions), IR.VI.A.R1 (1: questions), IR.VI.A.R3 (1: questions), IR.VI.A.R4 (1: questions), IR.VI.A.R6 (1: questions), IR.VI.B.K2 (2: questions), IR.VI.B.K3 (2: questions), IR.VI.B.K4 (1: questions), IR.VI.B.R1 (1: questions), IR.VI.B.R2 (1: questions), IR.VI.B.R5 (1: questions), IR.VI.B.R6 (1: questions), IR.VI.C.R1 (1: questions), IR.VI.C.R3 (1: questions), IR.VI.C.R5 (1: questions), IR.VI.D.R1 (1: questions), IR.VI.D.R4 (1: questions), IR.VI.D.R5 (1: questions), IR.VI.E.K3 (1: questions)
+IR.I.A.K2 (2: questions), IR.I.A.K3 (2: questions), IR.I.A.R3 (1: questions), IR.I.B.K2b (1: questions), IR.I.B.K2e (1: questions), IR.I.B.K2f (1: questions), IR.I.B.K3a (2: questions), IR.I.B.K3b (2: questions), IR.I.B.K3c (1: questions), IR.I.B.K3d (1: questions), IR.I.B.K3e (1: questions), IR.I.B.K3f (1: questions), IR.I.B.K3g (2: questions), IR.I.B.K3j (1: questions), IR.I.B.K3k (1: questions), IR.I.B.K3l (1: questions), IR.I.C.K1a (1: questions), IR.I.C.K1b (1: questions), IR.I.C.K1c (1: questions), IR.I.C.K1e (2: questions), IR.I.C.K1f (1: questions), IR.I.C.K1g (1: questions), IR.I.C.K1h (1: questions), IR.I.C.K3a (1: questions), IR.I.C.R5 (1: questions), IR.I.C.R6 (1: questions), IR.II.A.K1 (2: questions), IR.II.A.K2 (1: questions), IR.II.B.K1a (1: questions), IR.II.B.K1d (1: questions), IR.II.B.K2a (1: questions), IR.II.B.K2b (2: questions), IR.II.B.K3 (1: questions), IR.II.B.R1 (1: questions), IR.II.B.R4 (1: questions), IR.II.B.R5 (1: questions), IR.II.C.K1 (1: questions), IR.II.C.R2 (1: questions), IR.IV.A.K1 (2: questions), IR.IV.A.K2 (3: questions), IR.IV.A.R1 (1: questions), IR.IV.A.R3 (1: questions), IR.IV.B.K3 (1: questions), IR.IV.B.K4 (1: questions), IR.IV.B.R3 (1: questions), IR.IV.B.R4 (1: questions), IR.IV.B.R6 (1: questions), IR.IV.B.R7 (1: questions), IR.IV.B.R8 (1: questions), IR.V.A.K1 (4: questions), IR.V.A.R2 (1: questions), IR.VI.A.K3 (1: questions), IR.VI.A.R1 (1: questions), IR.VI.A.R3 (1: questions), IR.VI.A.R4 (1: questions), IR.VI.B.K2 (2: questions), IR.VI.B.K3 (2: questions), IR.VI.B.K4 (1: questions), IR.VI.B.R1 (1: questions), IR.VI.B.R2 (1: questions), IR.VI.B.R5 (1: questions), IR.VI.B.R6 (1: questions), IR.VI.C.R1 (1: questions), IR.VI.C.R3 (1: questions), IR.VI.C.R5 (1: questions), IR.VI.D.R1 (1: questions), IR.VI.D.R4 (1: questions), IR.VI.D.R5 (1: questions), IR.VI.E.K3 (1: questions)
 
 ## Mappings flagged for instructor review (3)
 

@@ -3,6 +3,8 @@
 import { Link } from 'react-router-dom'
 import { AcsShell, CodeLink, MasteryBadge } from '../../components/acs/AcsParts'
 import { useAcs } from '../../components/acs/AcsWorkspace'
+import { RECOMMENDATION_DISCLAIMER, studyRecommendations } from '../../lib/acs/recommendations'
+import { RESOURCE_TYPES, resourceHref } from '../../lib/acs/resources'
 import { MASTERY_STATUSES, summarize, summarizeArea, summarizeTask, weakElements } from '../../lib/acs/mastery'
 
 const COLORS = {
@@ -35,10 +37,11 @@ export default function AcsProgress() {
 }
 
 function ProgressBody() {
-  const { model, mastery, programKey, records, bookmarkedCodes } = useAcs()
+  const { model, mastery, programKey, records, bookmarkedCodes, index, resources } = useAcs()
   if (!records.available) return <p className="acs-notice">Progress tracking needs database migration V196, which has not been applied.</p>
   const cert = summarize(model, mastery)
   const weak = weakElements(model, mastery, 12)
+  const suggestions = studyRecommendations(model, mastery, { index, registry: resources }, { limit: 6 })
   return (
     <>
       <p className="acs-notice">These are study indicators built from your practice, ratings and instructor assessments. They are not a score and do not predict a checkride result. Skill elements need an instructor to observe them.</p>
@@ -54,6 +57,29 @@ function ProgressBody() {
             return <p key={t}><strong>{({ K: 'Knowledge', R: 'Risk management', S: 'Skill' })[t]}:</strong> {done} of {total} {t === 'S' ? 'instructor assessed proficient' : 'demonstrated'}</p>
           })}
         </div>
+      </section>
+
+      <section className="acs-section" aria-labelledby="suggest">
+        <h3 className="acs-section__title" id="suggest">Suggested next steps</h3>
+        <p className="acs-section__note">{RECOMMENDATION_DISCLAIMER}</p>
+        {suggestions.length ? (
+          <ol className="acs-suggest">
+            {suggestions.map((s) => (
+              <li key={s.code} className="acs-suggest__item">
+                <CodeLink programKey={programKey} code={s.code} /> {model.elements.get(s.code)?.officialText}
+                <p className="acs-suggest__why">{s.why.join(' ')}</p>
+                <ul>
+                  {s.steps.map((st, i) => (
+                    <li key={i}>
+                      {st.kind === 'resource' ? <a href={resourceHref(resources.byId.get(st.resourceId))}>{st.label}</a> : st.label}
+                      {st.kind === 'resource' && <span className="acs-section__note"> ({RESOURCE_TYPES[st.resourceType] ?? 'Resource'}, {st.matchLevel})</span>}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        ) : <p>Nothing is flagged. Suggestions appear when your recorded practice, ratings or instructor assessments show a gap.</p>}
       </section>
 
       <div className="acs-two-col">

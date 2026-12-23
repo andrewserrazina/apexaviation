@@ -32,7 +32,7 @@ describe('elementApplicability', () => {
 describe('Private Pilot K/R gaps after APEX-ACS-003', () => {
   it('has no actionable gap; the remaining unpracticed elements are classified, not hidden', () => {
     expect(report.withoutPractice).toEqual([])
-    expect(report.excluded.map((e) => e.kind).sort()).toEqual(['archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'blocked', 'blocked', 'not_asel'])
+    expect(report.excluded.map((e) => e.kind).sort()).toEqual(['archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'blocked', 'not_asel'])
     for (const e of report.excluded.filter((x) => x.kind === 'blocked')) expect(e.reason).toMatch(/source/i)
   })
 
@@ -104,8 +104,8 @@ describe('draft-only guarantees', () => {
 describe('source audit of the new content', async () => {
   const { auditProgram } = await import('../../scripts/acs/source_audit.mjs')
 
-  it('new Private items lean only on rules they cite, apart from one flagged Part 47 caveat', () => {
+  it('new Private items lean only on rules they cite (the Part 47 gap was closed in ACS-004)', () => {
     const findings = auditProgram('private_airplane').filter((f) => /-A3-/.test(f.id))
-    expect(findings.map((f) => `${f.id}:${f.kind}`)).toEqual(['PPL-Q-A3-CERT-01:unindexed_part'])
+    expect(findings.map((f) => `${f.id}:${f.kind}`)).toEqual([])
   })
 })
