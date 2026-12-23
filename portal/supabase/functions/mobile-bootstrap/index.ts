@@ -20,6 +20,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { loadResolvedAccess, membershipEnabledFromEnv } from '../_shared/entitlementsLoader.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -57,6 +58,9 @@ serve(async (req) => {
     const { data: userData, error: userErr } = await supabase.auth.getUser(token)
     if (userErr || !userData?.user) return json({ error: 'Invalid or expired session' }, 401)
     const userId = userData.user.id
+    const resolvedAccess = await loadResolvedAccess(supabase, userId, {
+      membershipEnabled: membershipEnabledFromEnv(Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED')),
+    })
 
     // REV2.10: "today's drill" must mean the learner's actual current
     // local study date, resolved via member_local_date() -- the same
@@ -182,7 +186,8 @@ serve(async (req) => {
         checkride_date: checkrideDateRow?.checkride_date ?? null,
       },
       access: {
-        checkride_prep: !!profile.checkride_prep_unlocked,
+        checkride_prep: resolvedAccess.has('private_checkride_pack'),
+        membership: resolvedAccess.membership,
         ground_school_pack: !!profile.private_pilot_ground_school_pack_unlocked,
         study_pack_entitlements: (entitlements || []).map((e: { pack_id: string }) => e.pack_id),
       },

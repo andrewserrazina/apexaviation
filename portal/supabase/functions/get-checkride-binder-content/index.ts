@@ -16,6 +16,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { loadResolvedAccess, membershipEnabledFromEnv } from '../_shared/entitlementsLoader.ts'
 
 // Inlined (not imported from ../_shared/premiumAccess.ts) because the
 // Supabase deploy path used for this function cannot resolve a relative
@@ -50,20 +51,10 @@ async function requirePremiumAccess(
   const { data: userData, error: userErr } = await supabase.auth.getUser(token)
   if (userErr || !userData?.user) throw new PremiumAccessError('Invalid or expired session', 401)
 
-  const [{ data: profile }, { data: purchaseRows }] = await Promise.all([
-    supabase
-      .from('profiles')
-      .select('checkride_prep_unlocked')
-      .eq('id', userData.user.id)
-      .maybeSingle(),
-    supabase
-      .from('portal_access_purchases')
-      .select('id')
-      .eq('profile_id', userData.user.id)
-      .limit(1),
-  ])
-
-  const unlocked = !!profile?.checkride_prep_unlocked || !!purchaseRows?.length
+  const access = await loadResolvedAccess(supabase, userData.user.id, {
+    membershipEnabled: membershipEnabledFromEnv(Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED')),
+  })
+  const unlocked = access.has('private_checkride_pack')
   if (!unlocked) throw new PremiumAccessError('Checkride Prep is not unlocked on this account', 403)
 
   return { userId: userData.user.id, email: userData.user.email ?? null }

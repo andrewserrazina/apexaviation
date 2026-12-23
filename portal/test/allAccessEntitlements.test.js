@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest'
 import {
   resolveAccess, reduceMembershipEvent, membershipState, membershipPurchaseSurface,
   aggregateMemberships, PREP_CAPABILITIES, MEMBER_ONLY_CAPABILITIES, PAYMENT_GRACE_DAYS,
+  RENEWAL_PENDING_TOLERANCE_HOURS,
 } from '../supabase/functions/_shared/entitlements'
 
 const NOW = new Date('2026-12-22T12:00:00Z')
@@ -48,7 +49,7 @@ describe('union of sources', () => {
 describe('standalone rights survive membership ending', () => {
   const ended = {
     cancel: member({ status: 'canceled', currentPeriodEnd: day(-1) }),
-    expiry: member({ currentPeriodEnd: day(-1) }),
+    expiry: member({ currentPeriodEnd: new Date(NOW.getTime() - (RENEWAL_PENDING_TOLERANCE_HOURS + 1) * 3_600_000).toISOString() }),
     refund: member({ revokedAt: day(-1), revokedReason: 'refunded' }),
     dispute: member({ revokedAt: day(-1), revokedReason: 'disputed' }),
   }
@@ -161,9 +162,22 @@ describe('membership lifecycle', () => {
     expect(recovered.graceUntil).toBeNull()
   })
 
+  it('keeps an active non-canceling member open during the bounded renewal delay', () => {
+    const periodEnd = new Date(day(-1))
+    const delayed = member({ currentPeriodEnd: periodEnd.toISOString() })
+    expect(membershipState(delayed, new Date(periodEnd.getTime() + 23 * 3_600_000))).toBe('active')
+    expect(membershipState(delayed, new Date(periodEnd.getTime() + (RENEWAL_PENDING_TOLERANCE_HOURS + 1) * 3_600_000))).toBe('expired')
+  })
+
+  it('does not apply renewal tolerance to a cancellation', () => {
+    const periodEnd = new Date(day(-1))
+    expect(membershipState(member({ currentPeriodEnd: periodEnd.toISOString(), cancelAtPeriodEnd: true }), new Date(periodEnd.getTime() + 3_600_000))).toBe('expired')
+  })
+
   it('subscription end removes access', () => {
     expect(membershipState(run([activated, ev('e2', 'subscription_ended')]), NOW)).toBe('expired')
   })
+
 
   it('refund revokes and is not restored by a dispute win', () => {
     const r = run([activated, ev('e2', 'payment_refunded'), ev('e3', 'dispute_won', { occurredAt: day(0) })])

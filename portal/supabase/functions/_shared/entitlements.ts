@@ -37,7 +37,15 @@ export const ALL_ACCESS_PLAN = {
 
 /** Days of access kept after a failed renewal before access lapses. */
 export const PAYMENT_GRACE_DAYS = 7
+/**
+ * Stripe can take roughly an hour to finalize a paid renewal invoice. Keep
+ * active, non-canceling memberships open for at most this bounded interval
+ * while the renewal event catches up. This never applies to cancellations,
+ * refunds, disputes, or failed-payment grace.
+ */
+export const RENEWAL_PENDING_TOLERANCE_HOURS = 24
 const DAY_MS = 86_400_000
+const HOUR_MS = 3_600_000
 
 // ---------------------------------------------------------------- membership
 
@@ -69,7 +77,11 @@ export function membershipState(record: MembershipRecord | null, now: Date): Mem
   switch (record.status) {
     case 'active':
     case 'trialing':
-      if (!Number.isNaN(periodEnd) && periodEnd <= t) return 'expired'
+      if (!Number.isNaN(periodEnd) && periodEnd <= t) {
+        const withinRenewalTolerance = !record.cancelAtPeriodEnd
+          && t <= periodEnd + RENEWAL_PENDING_TOLERANCE_HOURS * HOUR_MS
+        return withinRenewalTolerance ? 'active' : 'expired'
+      }
       return record.cancelAtPeriodEnd ? 'canceling' : 'active'
     case 'past_due': {
       const graceEnd = ms(record.graceUntil)
