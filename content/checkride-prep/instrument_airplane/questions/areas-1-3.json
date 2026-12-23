@@ -1033,6 +1033,14 @@
       },
       {
         "ref": "AIM 7-1-20"
+      },
+      {
+        "ref": "14 CFR 91.501",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 91.527",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -2050,6 +2058,14 @@
       },
       {
         "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 121.1",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 135.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },

@@ -37,6 +37,10 @@
       },
       {
         "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "14 CFR 91.409",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -103,6 +107,10 @@
       },
       {
         "ref": "AIM 6-1-2"
+      },
+      {
+        "ref": "AIM 6-4-1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -211,6 +219,10 @@
       },
       {
         "ref": "AIM 1-1-17"
+      },
+      {
+        "ref": "AIM 4-1-17",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -313,6 +325,14 @@
       },
       {
         "ref": "14 CFR 91.207"
+      },
+      {
+        "ref": "AIM 6-2-4",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "AIM 6-3-2",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -342,6 +362,10 @@
       },
       {
         "ref": "14 CFR 91.405"
+      },
+      {
+        "ref": "14 CFR 91.213",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   }

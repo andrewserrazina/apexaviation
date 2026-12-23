@@ -29,6 +29,18 @@
       },
       {
         "ref": "14 CFR 61.51"
+      },
+      {
+        "ref": "14 CFR 61.129(i)",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 141.1",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 142.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "ASEL"
@@ -101,6 +113,22 @@
       },
       {
         "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "14 CFR 119.1",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 119.5",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 121.1",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 135.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -137,6 +165,10 @@
       },
       {
         "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "14 CFR 119.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -171,6 +203,10 @@
       },
       {
         "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "14 CFR 119.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -236,6 +272,10 @@
       },
       {
         "ref": "14 CFR 91.147(b)"
+      },
+      {
+        "ref": "14 CFR 119.1(e)",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -369,6 +409,10 @@
       },
       {
         "ref": "14 CFR 68.9"
+      },
+      {
+        "ref": "14 CFR 67.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -539,6 +583,14 @@
       },
       {
         "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 47.3",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 47.40",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -714,6 +766,18 @@
       },
       {
         "ref": "14 CFR 91.407(a)"
+      },
+      {
+        "ref": "14 CFR 43.3(g)",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 43.9(a)",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 121.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -827,6 +891,10 @@
       },
       {
         "ref": "POH/AFM"
+      },
+      {
+        "ref": "14 CFR 91.205",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -2960,6 +3028,10 @@
       },
       {
         "ref": "FAA-H-8083-2A ch. 2"
+      },
+      {
+        "ref": "14 CFR 61.53",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -3054,6 +3126,10 @@
       },
       {
         "ref": "FAA-H-8083-25C ch. 17"
+      },
+      {
+        "ref": "14 CFR 61.15",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -4149,6 +4225,10 @@
       },
       {
         "ref": "14 CFR 91.129"
+      },
+      {
+        "ref": "14 CFR 91.185",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"

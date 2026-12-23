@@ -1641,6 +1641,10 @@
       },
       {
         "ref": "POH/AFM"
+      },
+      {
+        "ref": "49 CFR 830.5",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -1859,6 +1863,18 @@
       },
       {
         "ref": "FAA-H-8083-3C ch. 18"
+      },
+      {
+        "ref": "14 CFR 91.501",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 91.509",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 121.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },

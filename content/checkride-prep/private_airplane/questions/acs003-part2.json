@@ -480,6 +480,6 @@
       "What else must be in the airplane?",
       "What happens to airworthiness if required inspections are not done?"
     ],
-    "sources": [{ "ref": "14 CFR 91.203" }, { "ref": "14 CFR 91.7" }, { "ref": "14 CFR 91.9" }]
+    "sources": [{ "ref": "14 CFR 91.203" }, { "ref": "14 CFR 91.7" }, { "ref": "14 CFR 91.9" }, { "ref": "14 CFR 47.3", "note": "APEX-ACS-004 source resolution" }, { "ref": "14 CFR 47.40", "note": "APEX-ACS-004 source resolution" } ]
   }
 ]

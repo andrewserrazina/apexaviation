@@ -478,6 +478,10 @@
    },
    {
     "ref": "POH/AFM"
+   },
+   {
+    "ref": "14 CFR 91.213",
+    "note": "APEX-ACS-004 source resolution"
    }
   ],
   "revises": "acsys-24",
