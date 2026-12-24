@@ -31,4 +31,5 @@ It records decisions; it does not seed or approve anything in the portal.
 | 21 | CAS-S-A4-01 | APPROVE | None. |
 | 22 | CAS-S-A4-02 | REVISE | Clarify preventive maintenance authority under 43.3(g), including what constitutes operating the aircraft. Avoid treating every tire cut as automatically disqualifying; require an airworthiness determination using applicable criteria. Distinguish maintenance performance, recordkeeping, and return-to-service approval, and add Appendix A(c), 43.7(f), and 43.9(a) to the references. Maintain consistency with CAS-G-I-B-K2. |
 
-Revisions and the one instruction not applied (brake pads) are in `CFI_REREVIEW_PACKET.md`.
+Later decision (2026-12-24): the brake-pad correction in items 5 and 9 is withdrawn and the current wording stays.
+The table above is kept as originally supplied. Revisions are in `CFI_REREVIEW_PACKET.md`.

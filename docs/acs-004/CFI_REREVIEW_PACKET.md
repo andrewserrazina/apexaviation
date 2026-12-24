@@ -2,14 +2,11 @@
 
 Each revised item is **unapproved until the instructor signs it**. Text shown is what changed on top of #440.
 
-## Needs your decision first: brake pads (items 5 and 9)
+## Brake pads (items 5 and 9): decided
 
-The decision record asks to correct the statement that brake-pad replacement is not listed in Appendix A(c). **That change was
-not made.** 14 CFR part 43 appendix A(c), items (1) to (31), in the eCFR issue of 2026-12-11 does not mention brakes
-(rechecked against the 2026-12-22 text), and [AC 43-12A](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43-12A_CHG_1.pdf)
-says that if a task does not appear in the list, it is not preventive maintenance. Secondhand accounts mention an FAA legal
-interpretation reading the list less strictly; it was not retrieved or verified. Either confirm the current wording, or
-give the source that supports the change. The same statement is in PPL-G-I-B-K2 and PPL-Q-A4-MX-01.
+On 2026-12-24 the owner decided to **keep the current wording**: replacing brake pads is not among the tasks listed in
+14 CFR part 43 appendix A(c). This withdraws the correction requested for items 5 and 9 in the decision register.
+The other changes to those two items still need re-review.
 
 ## Other changes beyond the decision notes
 
