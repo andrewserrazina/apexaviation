@@ -16,6 +16,7 @@ export default function LibraryLayout() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="systems-lab" />
+      <Stack.Screen name="checkride/[certificate]" />
       <Stack.Screen name="[packId]" />
     </Stack>
   )

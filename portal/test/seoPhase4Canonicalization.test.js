@@ -29,6 +29,7 @@ const NOINDEX_FILES = new Set([
   'free-checkride-guide.html', 'landing.html', 'mobile-auth-redirect.html',
   'portal-login.html', 'portal-reset-password.html', 'portal-signup-success.html',
   'portal.html',
+  'checkride-study.html',
 ])
 
 const allHtmlFiles = readdirSync(SITE_DIR).filter((f) => f.endsWith('.html'))
