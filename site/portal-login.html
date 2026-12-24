@@ -767,10 +767,7 @@
         // snapshot, so it wins when present.
         var chargedPrice = res.data.amount ? Math.round(res.data.amount / 100) : (checkridePrepLivePrice || 29);
         if (window.gtag) gtag('event', 'sign_up', { method: 'email_instant_access' });
-        if (window.apexTrack) {
-          apexTrack('registration_completed', { product: 'checkride_prep', checkride_timing: checkrideTiming || null, checkout_step: 'instant_access' });
-          apexTrack('checkout_started', { product: 'checkride_prep', checkout_step: 'redirect_to_stripe', price: chargedPrice });
-        }
+        if (window.apexTrack) apexTrack('checkout_started', { product: 'checkride_prep', checkout_step: 'redirect_to_stripe', price: chargedPrice });
         if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: 'Checkride Prep Pack', value: chargedPrice, currency: 'USD' });
         window.location.href = res.data.url;
       }).catch(function () {
@@ -813,10 +810,7 @@
           });
         }
         if (window.gtag) gtag('event', 'sign_up', { method: 'email_instant_access' });
-        if (window.apexTrack) {
-          apexTrack('registration_completed', { product: 'ground_school_pack', checkout_step: 'instant_access' });
-          apexTrack('checkout_started', { product: 'ground_school_pack', checkout_step: 'redirect_to_stripe', price: 400 });
-        }
+        if (window.apexTrack) apexTrack('checkout_started', { product: 'ground_school_pack', checkout_step: 'redirect_to_stripe', price: 400 });
         if (window.apexTrackStandard) apexTrackStandard('InitiateCheckout', { content_name: 'Private Pilot Ground School — Full Course', value: 400, currency: 'USD' });
         window.location.href = res.data.url;
       }).catch(function () {

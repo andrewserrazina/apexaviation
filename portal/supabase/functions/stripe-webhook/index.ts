@@ -292,6 +292,39 @@ async function handleUnlockCheckridePrep(supabase: any, session: Stripe.Checkout
   }
 }
 
+// Paid account creation is a conversion, not an intent. Keep it on the
+// Stripe-confirmed path so a checkout failure, abandonment, or browser retry
+// cannot turn into a registration_completed conversion. The client-side free
+// signup event remains separate and is intentionally not deduped against this
+// paid event.
+async function logPaidRegistrationConversion(supabase: any, session: Stripe.Checkout.Session) {
+  const profileId = session.metadata?.profile_id as string
+  if (!profileId) return
+
+  const { data: existing } = await supabase
+    .from('analytics_events')
+    .select('id')
+    .eq('event_name', 'registration_completed')
+    .eq('profile_id', profileId)
+    .filter('properties->>session_id', 'eq', session.id)
+    .limit(1)
+
+  if (existing?.length) return
+
+  const { error } = await supabase.from('analytics_events').insert({
+    event_name: 'registration_completed',
+    profile_id: profileId,
+    properties: {
+      product: 'checkride_prep',
+      checkout_step: 'instant_access',
+      conversion_origin: 'stripe_webhook',
+      session_id: session.id,
+      client_event_id: 'registration_completed:' + session.id,
+    },
+  })
+  if (error && error.code !== '23505') throw error
+}
+
 // Apex Advantage Study Packs -- generic engine, Airspace Mastery is Pack
 // #1. Entitlement is a real row in study_pack_entitlements, inserted
 // only here (never by create-checkout-session or a success-URL client
@@ -1451,6 +1484,10 @@ serve(async (req) => {
         .from('checkout_session_attempts')
         .update({ fulfillment_status: 'succeeded', fulfillment_error: null, fulfillment_at: new Date().toISOString() })
         .eq('stripe_session_id', session.id)
+
+      if (purpose === 'unlock-checkride-prep' && completedAttempt?.purpose === 'signup-and-unlock-checkride-prep') {
+        await logPaidRegistrationConversion(supabase, session)
+      }
     }
 
     await supabase.from('stripe_webhook_events').update({ status: 'processed', processed_at: new Date().toISOString(), last_error: null }).eq('event_id', event.id)
