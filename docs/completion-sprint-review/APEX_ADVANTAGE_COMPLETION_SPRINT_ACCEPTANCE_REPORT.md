@@ -4,7 +4,7 @@
 **Scope:** coordinated read-only audit and local verification  
 **Release recommendation:** **NO-GO — READY FOR OWNER REVIEW, not release-authorized**  
 **Membership PR #432 implementation baseline:** `f6b24b7` (CI passed: lint/test/build, Cloudflare Pages, Workers Builds; Supabase Preview skipped).
-**Phase 2 follow-up:** documentation-only readiness and packaging evidence are prepared on the integration candidate; no release behavior changed.
+**Current Phase 2 integration head:** `2354a03` (documentation-only follow-up; CI passed: lint/test/build, Cloudflare Pages, Workers Builds; Supabase Preview skipped).
 **ACS worktrees:** preserved; no active ACS branch was edited, merged, deployed, seeded, or published.
 
 ## 1. Executive summary
@@ -178,7 +178,7 @@ These are release blockers for trusted measurement/access consistency. No migrat
 
 ### CI
 
-PR #432 CI at implementation baseline `f6b24b7` passed `lint-test-build`, Cloudflare Pages, and Workers Builds; Supabase Preview was skipped by provider configuration. The Phase 2 follow-up adds documentation only; its CI must be checked on the eventual pushed head. These checks do not prove hosted instructional, device, or production data behavior.
+PR #432 CI passed at implementation baseline `f6b24b7` and current Phase 2 integration head `2354a03` for `lint-test-build`, Cloudflare Pages, and Workers Builds; Supabase Preview was skipped by provider configuration. These checks do not prove hosted instructional, device, or production data behavior.
 
 ## 9. Remaining blockers and ownership
 
