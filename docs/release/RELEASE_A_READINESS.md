@@ -21,6 +21,7 @@ Excluded: membership activation, Stripe billing, ACS draft/unapproved content, v
   - `3d752cf` — server-confirmed paid registration conversion (isolated from PR #445).
   - `a3c28f4` — Systems Lab CI builds the controlled artifact before regression tests.
   - `0cdcd0f` — Cloudflare Pages build script and packaging checks.
+- `9d38234` — orders artifact build before artifact tests and aligns analytics inventory regression with the server-confirmed event.
 - PR #444 source head: `4299c04b904039142e2935fc178f0ca498b26b61`.
 - PR #445 source head: `ed9fc4144ea70ecb29066a975d7ec86cb71d47d2`; only the independently deployable checkout analytics commit was included. The v187 hardening, entitlement endpoint, and server-authoritative access commits are excluded from Release A.
 
