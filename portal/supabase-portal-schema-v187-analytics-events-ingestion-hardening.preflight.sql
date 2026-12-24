@@ -29,10 +29,7 @@ BEGIN
     SELECT 1 FROM pg_policy
     WHERE polrelid = 'public.analytics_events'::regclass
       AND polname = 'Clients log analytics events without impersonation'
-  ) OR EXISTS (
-    SELECT 1 FROM pg_class
-    WHERE oid = 'public.analytics_events_client_event_id_unique'::regclass
-  ) THEN
+  ) OR to_regclass('public.analytics_events_client_event_id_unique') IS NOT NULL THEN
     RAISE EXCEPTION 'v187 preflight: v187 appears to be already applied';
   END IF;
 
