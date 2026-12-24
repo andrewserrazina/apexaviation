@@ -27,8 +27,8 @@ Excluded: membership activation, Stripe billing, ACS draft/unapproved content, v
 
 ## Evidence
 
-- Candidate head: `31c0c0a` (current PR #450 head).
-- Compared with the tested source candidate `773d342f211b532eea0c46df598fba3464fd6ca3`, later commits were documentation-only until `2f79829`, which made both repository build scripts explicitly select `--channel production`; `31c0c0a` only reverted an unsuccessful raw-file removal experiment. No other source behavior was changed after the tested candidate.
+- Candidate head: `0e83bec` (current PR #450 head; documentation-only update after the source candidate).
+- Compared with the tested source candidate `773d342f211b532eea0c46df598fba3464fd6ca3`, `2f79829` made both repository build scripts explicitly select `--channel production`; `31c0c0a` reverted an unsuccessful raw-file removal experiment; `0e83bec` records the final hosted-gate evidence. No other source behavior was changed after the tested candidate.
 - `npm test -- --run test/platformIntegrity.test.js`: 1 file, 3 tests passed.
 - `npm run lint`: passed with existing warnings; no new lint failure observed.
 - `npm run build`: passed; Vite transformed 454 modules.
