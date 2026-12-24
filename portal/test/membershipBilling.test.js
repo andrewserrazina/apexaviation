@@ -152,10 +152,10 @@ describe('lifecycle', () => {
 
     stripe.state.subs.sub_1.status = 'past_due'
     await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 2))
-    const grace = (await row()).grace_until.toISOString()
+    const grace = (await row()).grace_until
     expect((await access(buyer)).membership).toBe('grace')
     expect(await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 3 * DAY))).toBe('ignored')
-    expect((await row()).grace_until.toISOString()).toBe(grace)
+    expect((await row()).grace_until).toEqual(grace)
 
     stripe.state.subs.sub_1.status = 'active'
     await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 4 * DAY))
@@ -263,5 +263,52 @@ describe('lifecycle', () => {
     expect((await access(student)).membership).toBe('revoked')
     expect((await access(student)).has('private_checkride_pack')).toBe(true)
     expect(stripe.state.subs.sub_1.cancel_at_period_end).toBe(true)
+  })
+
+  it('runs the deterministic synthetic webhook matrix without cross-source entitlement loss', async () => {
+    deps.config = { ...config, testerIds: [student] }
+    await activate(student)
+    const baseline = await access(student)
+    expect(baseline.has('private_checkride_pack')).toBe(true)
+
+    // Renewal and failed-payment recovery are distinct events; duplicate failure
+    // delivery must not extend the original grace window.
+    stripe.state.invoices.in_sub_1.billing_reason = 'subscription_cycle'
+    stripe.state.subs.sub_1.current_period_end = NOW + 60 * DAY
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 1))).toBe('applied')
+    stripe.state.subs.sub_1.status = 'past_due'
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 2))).toBe('applied')
+    const grace = (await row()).grace_until
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 3))).toBe('ignored')
+    expect((await row()).grace_until).toEqual(grace)
+    stripe.state.subs.sub_1.status = 'active'
+
+    // Cancellation remains paid-through, while a partial refund is ignored.
+    stripe.state.subs.sub_1.cancel_at_period_end = true
+    expect(await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 5))).toBe('applied')
+    expect((await access(student)).membership).toMatch(/canceling|grace/)
+    expect(await send(event('charge.refunded', { id: 'ch_sub_1' }, NOW + 6))).toBe('ignored')
+    expect((await access(student)).has('private_checkride_pack')).toBe(true)
+
+    // Open dispute suspends access; a won dispute restores only the disputed
+    // source and preserves the scheduled cancellation. Full refund wins over a
+    // later dispute win and remains revoked.
+    expect(await send(event('charge.dispute.created', { charge: 'ch_sub_1' }, NOW + 7))).toBe('applied')
+    expect((await access(student)).membership).toBe('revoked')
+    expect(await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 8))).toBe('applied')
+    expect((await access(student)).membership).toMatch(/canceling|grace/)
+    stripe.state.charges.ch_sub_1.refunded = true
+    const fullRefund = event('charge.refunded', { id: 'ch_sub_1' }, NOW + 9)
+    expect(await send(fullRefund)).toBe('applied')
+    expect(await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 10))).toBe('applied')
+    expect((await access(student)).membership).toBe('revoked')
+    expect((await access(student)).has('private_checkride_pack')).toBe(true)
+
+    // Redelivery is idempotent and a stale renewal cannot reopen a refund.
+    const duplicate = fullRefund
+
+    expect(await send(duplicate)).toBe('duplicate')
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }, NOW - 1))).toBe('stale')
+    expect((await access(student)).membership).toBe('revoked')
   })
 })
