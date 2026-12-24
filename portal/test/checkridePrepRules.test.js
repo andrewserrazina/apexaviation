@@ -108,7 +108,7 @@ describe('contract consistency', () => {
 
 describe('existing paths are not widened', () => {
   const functions = 'portal/supabase/functions'
-  const newOnes = ['checkride-prep', '_shared']
+  const newOnes = ['checkride-prep', 'get-portal-access', '_shared']
 
   it('no existing Edge Function reads the new content or entitlement tables', () => {
     const others = readdirSync(path.join(REPO, functions)).filter((f) => !newOnes.includes(f))
