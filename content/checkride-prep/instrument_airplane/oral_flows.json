@@ -104,6 +104,10 @@
    },
    {
     "ref": "FAA-H-8083-2A ch. 2"
+   },
+   {
+    "ref": "14 CFR 91.213",
+    "note": "APEX-ACS-004 source resolution"
    }
   ]
  },

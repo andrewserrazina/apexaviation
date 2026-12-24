@@ -1,0 +1,201 @@
+[
+  {
+    "id": "IRA-G-VI-D-R3",
+    "acs": [
+      "IR.VI.D.R3"
+    ],
+    "acs_document": "FAA-S-ACS-8C",
+    "provenance": "ai_draft",
+    "content_version": 2,
+    "learning_objective": "Say what a pilot must do when visual contact with the airport is lost during a circling approach, and why the rule leaves no room to continue.",
+    "plain_language": "Circling has two stages with different tests. First, at or above the circling MDA: maintain the MDA until the airplane is continuously in a position from which a normal descent to a landing on the intended runway can be made using normal maneuvers (91.175(c)(1), AIM 5-4-20). While maneuvering there, an identifiable part of the airport must stay distinctly visible; losing it is a reason to go missed immediately, unless it is only because of a normal bank in the circle (91.175(e)(2)). Second, below the MDA: all the 91.175(c) conditions must be met, which are that position, flight visibility not less than that prescribed for the approach, and at least one listed visual reference for the intended runway distinctly visible and identifiable. If they are not met, execute the missed approach immediately (91.175(e)(1)). From a circle, start with a climbing turn toward the landing runway and keep turning until established on the published missed approach course, unless ATC specifies otherwise (AIM 5-4-21).",
+    "expectation": "Give the test at circling MDA and the different test below it, say when to leave the MDA, and describe the climbing turn toward the landing runway and the transition to the published missed approach course.",
+    "why_it_matters": "Circling is flown at low altitude close to terrain and obstacles in the least forgiving part of an instrument approach. A late or improvised response to lost contact is one of the quickest ways to lose control or terrain clearance.",
+    "evaluation_methods": [
+      {
+        "method": "oral",
+        "example": "You are circling to land and a low cloud passes between you and the runway. What do you do, and why?"
+      },
+      {
+        "method": "scenario",
+        "example": "Circling at night with 1.5 miles reported. Where do you decide to go missed, and how do you decide before you start?"
+      },
+      {
+        "method": "follow_up",
+        "example": "What does your first control input look like, and who do you tell?"
+      }
+    ],
+    "common_misconceptions": [
+      {
+        "misconception": "If I lose sight of the airport I can descend a little to find it.",
+        "correction": "No. At circling MDA, loss of an identifiable part of the airport (other than in a normal bank) requires an immediate missed approach under 91.175(e)(2). Descent below MDA is allowed only while the 91.175(c) conditions are met.",
+        "remediation": "Rehearse the callout and first three actions for a missed approach started from a circling turn."
+      },
+      {
+        "misconception": "The missed approach is always straight ahead.",
+        "correction": "AIM 5-4-21 says that if visual reference is lost while circling, the pilot follows the missed approach for that procedure (unless ATC specifies otherwise), making an initial climbing turn toward the landing runway and continuing the turn until established on the missed approach course.",
+        "remediation": "Review AIM 5-4-21 and brief the missed approach before the approach, not at the MDA."
+      }
+    ],
+    "important_distinctions": [
+      "Legal minimums are a floor, not a target; many pilots set personal circling minimums higher."
+    ],
+    "risk_management": [
+      "Environment: night or marginal visibility reduces visual references and raises the chance of disorientation.",
+      "Pilot: workload peaks when configuring, maneuvering and looking outside at once.",
+      "Plan: decide before the approach what the go-missed point is, and brief the climb and turn."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      {
+        "ref": "14 CFR 91.175(c)"
+      },
+      {
+        "ref": "14 CFR 91.175(e)"
+      },
+      {
+        "ref": "AIM 5-4-20"
+      },
+      {
+        "ref": "AIM 5-4-21"
+      }
+    ]
+  },
+  {
+    "id": "IRA-G-VI-C-R1",
+    "acs": [
+      "IR.VI.C.R1"
+    ],
+    "acs_document": "FAA-S-ACS-8C",
+    "provenance": "ai_draft",
+    "content_version": 2,
+    "learning_objective": "Verify missed approach climb performance before the approach, and say when a pilot may deviate from the published missed approach or ATC instructions and what must then be told to ATC.",
+    "plain_language": "Check the climb before you start the approach. AIM 5-4-21 says obstacle clearance on a missed approach assumes it begins at the DA/DH or missed approach point, not lower than MDA, and a climb of at least 200 feet per nautical mile unless the chart publishes a higher gradient (different values apply to helicopter approaches). Convert the gradient to feet per minute for your expected ground speed and compare it with the airplane's performance for the weight, temperature, altitude and configuration. If you cannot meet it, do not fly that approach to those minimums; choose another procedure or go elsewhere. If you discover during a missed approach that you cannot meet it, act to keep the airplane clear of terrain: 91.3(b) lets the pilot in command deviate from a Part 91 rule to the extent an in-flight emergency requires. Declare the emergency, tell ATC what you cannot do and what you need, and after deviating from a clearance in an emergency, notify ATC as soon as possible (91.123(c)). Otherwise the default is to fly the published procedure and follow ATC (91.123(a) and (b)). An ATC clearance or instruction does not restore missed approach obstacle protection that your performance or an early, late or low start has taken away.",
+    "expectation": "Show the gradient check before the approach, state the default and the emergency exception, say what is told to ATC, and explain why a clearance is not the same as assured obstacle clearance.",
+    "why_it_matters": "Missed approaches are flown at low altitude, often in weather and in a high workload moment. Unrehearsed deviations are a classic loss-of-control and terrain setup.",
+    "evaluation_methods": [
+      {
+        "method": "oral",
+        "example": "Before the approach, show that your airplane can meet the missed approach gradient today. Then: partway up the climb you find it cannot. What do you do and what do you tell ATC?"
+      },
+      {
+        "method": "follow_up",
+        "example": "What is the difference between asking for a different missed approach and declaring an emergency?"
+      }
+    ],
+    "common_misconceptions": [
+      {
+        "misconception": "If ATC does not give me a missed approach instruction I have no obligation to fly one.",
+        "correction": "The published missed approach procedure applies unless ATC issues something else, and 91.175(e) requires an immediate missed approach when the conditions for continuing are not met.",
+        "remediation": "Brief the published missed approach before every approach."
+      },
+      {
+        "misconception": "91.3(b) lets me do whatever I want in the clouds.",
+        "correction": "91.3(b) applies to an in-flight emergency requiring immediate action and only to the extent required to meet it, and the pilot may be asked for a written report.",
+        "remediation": "Describe one situation that meets the test and one that does not."
+      },
+      {
+        "misconception": "If ATC clears me, obstacle clearance is assured whatever my airplane can do.",
+        "correction": "The published missed approach is protected on stated assumptions about where it starts and how the airplane climbs. The pilot verifies performance against them.",
+        "remediation": "For one approach, compute the required rate of climb at your ground speed and compare it with the performance chart."
+      }
+    ],
+    "important_distinctions": [
+      "An ATC deviation request is a coordination matter; an emergency deviation is an authority matter."
+    ],
+    "risk_management": [
+      "Aircraft: know the climb performance for the conditions before starting the approach.",
+      "Pilot: prepare the callouts and configuration changes in advance.",
+      "Environment: terrain and obstacles near the missed approach path."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      {
+        "ref": "14 CFR 91.123(b)"
+      },
+      {
+        "ref": "14 CFR 91.123(c)"
+      },
+      {
+        "ref": "14 CFR 91.175(e)"
+      },
+      {
+        "ref": "14 CFR 91.3(b)"
+      },
+      {
+        "ref": "AIM 5-4-21"
+      },
+      {
+        "ref": "14 CFR 91.123(a)"
+      }
+    ]
+  },
+  {
+    "id": "IRA-G-VI-A-R6",
+    "acs": [
+      "IR.VI.A.R6"
+    ],
+    "acs_document": "FAA-S-ACS-8C",
+    "provenance": "ai_draft",
+    "content_version": 2,
+    "learning_objective": "Recognize and respond to weather deteriorating on an approach, with the alternate, fuel and diversion triggers set in advance.",
+    "plain_language": "Weather can fall while you are on the approach, so decide in advance what will end it. Before departure, apply the 1-2-3 test of 91.169(b): you may omit an alternate only if the destination has a published instrument approach and, from one hour before to one hour after your ETA, the forecast ceiling is at least 2,000 feet above the airport and visibility at least 3 statute miles. If an alternate is required, it must be forecast at your ETA there to meet the alternate minimums published for its procedure; if none are published, the standard values are 600 feet and 2 statute miles with a precision approach, or 800 feet and 2 statute miles with a nonprecision approach. With no published approach, the forecast must allow descent from the MEA, approach and landing under basic VFR. Fuel under 91.167 covers the first airport of intended landing, then the alternate when one is required, then 45 minutes at normal cruise. Before starting the approach, name the fuel quantity at which you will leave for the alternate (what it takes to get there, the 45 minutes, and a personal margin) and divert when you reach it, even if you have not tried again. On the approach, 91.175(c) governs whether you may go below MDA.",
+    "expectation": "Apply the 1-2-3 test, choose between published and standard alternate minimums, state the diversion fuel figure before the approach, and say what changes in the weather or on the approach will end it.",
+    "why_it_matters": "Weather that is worse than forecast takes away options at the moment fuel and workload are least forgiving. A pilot who has set a divert point and fuel decision point early keeps choices.",
+    "evaluation_methods": [
+      {
+        "method": "scenario",
+        "example": "Your destination forecast is 900 feet and 3 miles with a non-precision approach only. What do you need to file and what do you carry?"
+      },
+      {
+        "method": "oral",
+        "example": "What changes if the alternate has no instrument approach?"
+      },
+      {
+        "method": "follow_up",
+        "example": "Your destination weather is falling as you begin the approach. What fuel figure and what observations send you to the alternate?"
+      }
+    ],
+    "common_misconceptions": [
+      {
+        "misconception": "If the destination weather is above minimums I never need an alternate.",
+        "correction": "91.169(a) requires an alternate unless 91.169(b) is met: a published approach at the first airport and forecasts of at least 2,000 feet and three miles for an hour before and after ETA.",
+        "remediation": "Apply the 1-hour 2,000-3 test to three forecasts."
+      },
+      {
+        "misconception": "The alternate minimums are the same as the approach minimums.",
+        "correction": "Alternate minimums are planning minimums: those published for the alternate's procedure, or the standard values when none are published. They are not the minimums used to fly the approach.",
+        "remediation": "Compare the two for an airport you know."
+      }
+    ],
+    "important_distinctions": [
+      "This guide describes the Part 91 rule; other operating parts have different alternate rules."
+    ],
+    "risk_management": [
+      "Environment: trending weather is a reason to decide early.",
+      "Pilot: fatigue and get-there pressure reduce willingness to divert.",
+      "Aircraft: fuel is the only thing you cannot get more of in flight."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      {
+        "ref": "14 CFR 91.167"
+      },
+      {
+        "ref": "14 CFR 91.169"
+      },
+      {
+        "ref": "14 CFR 91.175(c)"
+      },
+      {
+        "ref": "AIM 5-4-20"
+      }
+    ]
+  }
+]

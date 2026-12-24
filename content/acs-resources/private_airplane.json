@@ -1,0 +1,331 @@
+{
+  "schema": "apex.acs-resources/1",
+  "certificateKey": "private_airplane",
+  "publication": "FAA-S-ACS-6C",
+  "note": "Shared instructional resource registry. Every mapping here is copied from an existing human-curated source named in mappingSource; none was inferred from titles or keywords. Mappings are at ACS task level unless mappingLevel says otherwise. Checkride Prep questions, scenarios and element guides map themselves through their own acs arrays and are not repeated here. No Apex Explains video library exists in this repository yet, so none is listed.",
+  "resources": [
+    {
+      "id": "ground-school:PPL-M01",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 1: Becoming a Pilot",
+      "moduleId": "PPL-M01",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.A"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M03",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 3: Aircraft Systems",
+      "moduleId": "PPL-M03",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.G"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M04",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 4: FARs Simplified",
+      "moduleId": "PPL-M04",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.A",
+        "PA.I.B",
+        "PA.I.D",
+        "PA.I.E",
+        "PA.I.H"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M07",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 7: Sectional Charts",
+      "moduleId": "PPL-M07",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.E",
+        "PA.VI.A",
+        "PA.VI.B"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M08",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 8: Pilotage & Dead Reckoning",
+      "moduleId": "PPL-M08",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.VI.A"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M09",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 9: Navigation Systems",
+      "moduleId": "PPL-M09",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.VI.B"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M10",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 10: Weather Theory",
+      "moduleId": "PPL-M10",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.C"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M11",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 11: Weather Products",
+      "moduleId": "PPL-M11",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.C"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M12",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 12: Weather Decision Making",
+      "moduleId": "PPL-M12",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.C"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M13",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 13: Weight & Balance",
+      "moduleId": "PPL-M13",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.F"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M14",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 14: Aircraft Performance",
+      "moduleId": "PPL-M14",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.F"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M15",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 15: Cross-Country Planning",
+      "moduleId": "PPL-M15",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.D"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "ground-school:PPL-M17",
+      "type": "ground_school_lesson",
+      "title": "Ground School Module 17: Human Factors",
+      "moduleId": "PPL-M17",
+      "host": "site",
+      "href": "/portal.html#ground-school",
+      "access": "ground_school",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.H"
+      ],
+      "mappingSource": "content_acs_mappings human_curated rows (portal/supabase-portal-schema-v126, v133)",
+      "includes": [
+        "Guided notes",
+        "Module quiz",
+        "Checkride Corner",
+        "Scenario Workshop"
+      ]
+    },
+    {
+      "id": "systems-lab:pitot-static",
+      "type": "systems_lab_module",
+      "title": "Systems Lab 001: Pitot-Static System",
+      "labId": "pitot-static",
+      "host": "site",
+      "href": "/systems-lab/pitot-static",
+      "access": "systems_lab",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.G",
+        "PA.IX.C"
+      ],
+      "mappingSource": "site/systems-lab/content/labs.json acs_reference (task level)"
+    },
+    {
+      "id": "systems-lab:o360-four-stroke",
+      "type": "systems_lab_module",
+      "title": "Systems Lab 002: Inside the Engine",
+      "labId": "o360-four-stroke",
+      "host": "site",
+      "href": "/systems-lab/o360-engine",
+      "access": "systems_lab",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.G"
+      ],
+      "mappingSource": "site/systems-lab/content/labs.json acs_reference (task level)"
+    },
+    {
+      "id": "readiness-assessment:private-pilot",
+      "type": "readiness_assessment",
+      "title": "Checkride Readiness Assessment (Private Pilot, free 20-question sample)",
+      "host": "site",
+      "href": "/readiness-assessment.html",
+      "access": "public",
+      "mappingLevel": "task",
+      "acs": [
+        "PA.I.A",
+        "PA.I.B",
+        "PA.I.C",
+        "PA.I.D",
+        "PA.I.E",
+        "PA.I.F",
+        "PA.I.H",
+        "PA.VI.A",
+        "PA.VI.B",
+        "PA.VI.C",
+        "PA.VI.D",
+        "PA.IX.A",
+        "PA.IX.B",
+        "PA.IX.C",
+        "PA.IX.D"
+      ],
+      "mappingSource": "acs_tasks.dpe_category rows in portal/supabase-portal-schema-v126-acs-display-category.sql (human-vetted). Only ASEL tasks are listed; the assessment has no systems category and its privileges category has no mapped task in that migration, so neither is mapped here.",
+      "includes": ["20 multiple-choice questions", "Category scores", "Study focus suggestions"]
+    }
+  ]
+}

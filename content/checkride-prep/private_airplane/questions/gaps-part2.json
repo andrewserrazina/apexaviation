@@ -268,7 +268,9 @@
     "acs": [
       "PA.IV.A.R2b",
       "PA.IV.C.R2b",
-      "PA.IV.E.R2b"
+      "PA.IV.E.R2b",
+      "PA.I.C.K3h",
+      "PA.III.B.R3"
     ],
     "category": "airport-operations",
     "difficulty": 3,
@@ -340,7 +342,8 @@
     "acs": [
       "PA.IV.A.R2d",
       "PA.IV.C.R2d",
-      "PA.IV.E.R2d"
+      "PA.IV.E.R2d",
+      "PA.II.F.R3"
     ],
     "category": "airport-operations",
     "difficulty": 2,
@@ -822,7 +825,8 @@
       "PA.IV.B.R2d",
       "PA.IV.D.R2d",
       "PA.IV.F.R2d",
-      "PA.IV.M.R2d"
+      "PA.IV.M.R2d",
+      "PA.III.B.R3"
     ],
     "category": "airport-operations",
     "difficulty": 2,
@@ -2695,7 +2699,8 @@
     "id": "PPL-Q-GAP2-VIII-20",
     "acs": [
       "PA.VIII.F.R1",
-      "PA.VIII.F.R2"
+      "PA.VIII.F.R2",
+      "PA.VI.B.R4"
     ],
     "category": "emergency",
     "difficulty": 2,
@@ -3235,7 +3240,8 @@
     "id": "PPL-Q-GAP2-IX-17",
     "acs": [
       "PA.IX.C.R2",
-      "PA.IX.C.R3"
+      "PA.IX.C.R3",
+      "PA.I.G.R2"
     ],
     "category": "adm",
     "difficulty": 3,
@@ -3341,7 +3347,7 @@
     "dpe_evaluating": "Whether you choose equipment for terrain and water risks.",
     "real_world": "A vest in the baggage compartment is not equipment.",
     "requirement_level": "mixed",
-    "caveats": "91.509 applies to large and turbine multiengine overwater operations; 91.205(b) flotation applies for hire.",
+    "caveats": "91.509 is in subpart F. Under 91.501(a), subpart F applies to large airplanes and turbojet-powered multiengine civil airplanes of U.S. registry, and to fractional ownership program aircraft operating under subpart K when common carriage is not involved, subject to the exceptions in 91.501(a). 91.205(b) flotation applies for hire.",
     "follow_ups": [
       "How long can you expect to function in cold water?"
     ],
@@ -3354,6 +3360,14 @@
       },
       {
         "ref": "AIM 6-3-3"
+      },
+      {
+        "ref": "14 CFR 91.501",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 91.509",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },

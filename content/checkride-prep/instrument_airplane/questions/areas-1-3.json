@@ -1017,7 +1017,7 @@
     "dpe_evaluating": "Ability to make go/no-go decisions about known or forecast icing.",
     "real_world": "Pick an altitude and escape plan before entering cloud, and leave at the first sign of accumulation.",
     "requirement_level": "mixed",
-    "caveats": "14 CFR 91.527 is in Subpart F, which applies to large and turbine multiengine airplanes and fractional operations, so it usually does not apply to a light single. The legal meaning of known icing should be taught by the instructor; it is not settled by the sources cited here.",
+    "caveats": "14 CFR 91.527 is in subpart F. Under 91.501(a), subpart F applies to large airplanes and turbojet-powered multiengine civil airplanes of U.S. registry, and to fractional ownership program aircraft operating under subpart K when common carriage is not involved, subject to the exceptions in 91.501(a). It usually does not apply to a light single. The legal meaning of known icing should be taught by the instructor; it is not settled by the sources cited here.",
     "follow_ups": [
       "Does 14 CFR 91.527 apply to your airplane?"
     ],
@@ -1033,6 +1033,14 @@
       },
       {
         "ref": "AIM 7-1-20"
+      },
+      {
+        "ref": "14 CFR 91.501",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 91.527",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -2050,6 +2058,18 @@
       },
       {
         "ref": "14 CFR 91.103"
+      },
+      {
+        "ref": "14 CFR 121.1",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 135.1",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "AC 120-76E",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },

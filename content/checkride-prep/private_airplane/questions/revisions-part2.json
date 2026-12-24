@@ -308,7 +308,9 @@
   "id": "PPL-Q-REV-acsys-9",
   "acs": [
    "PA.IX.C.R1",
-   "PA.IX.C.R3"
+   "PA.IX.C.R3",
+   "PA.I.G.K2",
+   "PA.I.G.R2"
   ],
   "category": "aircraft-systems",
   "difficulty": 2,
@@ -476,6 +478,10 @@
    },
    {
     "ref": "POH/AFM"
+   },
+   {
+    "ref": "14 CFR 91.213",
+    "note": "APEX-ACS-004 source resolution"
    }
   ],
   "revises": "acsys-24",
@@ -833,7 +839,8 @@
   "id": "PPL-Q-REV-adm-24",
   "acs": [
    "PA.I.H.K4",
-   "PA.I.A.R1"
+   "PA.I.A.R1",
+   "PA.I.D.R1"
   ],
   "category": "adm",
   "difficulty": 2,

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "PPL-G-I-B-K2",
+    "acs": ["PA.I.B.K2"],
+    "acs_document": "FAA-S-ACS-6C",
+    "provenance": "ai_draft",
+    "content_version": 2,
+    "learning_objective": "Decide whether a maintenance task on an airplane you own or operate is preventive maintenance a private pilot may perform under 14 CFR 43.3(g), and complete the record and return-to-service steps that go with it.",
+    "plain_language": "Most maintenance needs a certificated mechanic. Part 43 makes one narrow exception: a pilot with a certificate issued under Part 61, other than a sport pilot certificate, may do preventive maintenance on an aircraft that pilot owns or operates, as long as the aircraft is not used under Part 121, 129 or 135. 'Preventive maintenance' is not a loose idea. It is the list in Part 43 appendix A, paragraph (c), and every item on it comes with the condition that the work does not involve complex assembly operations. If a task is not on that list, a private pilot may not do it, however simple it seems. The pilot who does a listed task makes a maintenance record entry under 43.9(a) and, holding at least a private certificate, may approve the aircraft for return to service for that work under 43.7(f).",
+    "expectation": "Take a named task, say whether it is on the appendix A(c) list, state who may do it, and describe what must be written down and who signs. Explain why a task that is not on the list is outside the exception.",
+    "why_it_matters": "A pilot who changes something that is not on the list has performed maintenance without authority, and the airplane may no longer be airworthy under 91.405 and 91.407. The record entry is also what lets the next pilot, owner or mechanic trust the airplane.",
+    "evaluation_methods": [
+      { "method": "oral", "example": "You own the airplane and notice a worn main tire. May you change it yourself? What do you do afterwards?" },
+      { "method": "scenario", "example": "A friend lets you borrow a club airplane. A position light bulb has failed. May you replace it, and what decides whether you \"operate\" the airplane for 43.3(g)?" },
+      { "method": "document_interpretation", "example": "Find 43.3(g) and appendix A(c) and show which words limit the work to simple tasks." },
+      { "method": "follow_up", "example": "You replaced the tire. What goes in the record, and what happens if you do not write it down?" }
+    ],
+    "common_misconceptions": [
+      { "misconception": "If a task is simple, a private pilot may do it.", "correction": "Simplicity is not the test. The task must be on the appendix A(c) list and must not involve complex assembly. Replacing brake pads, for example, is not among the listed items.", "remediation": "Read appendix A(c) end to end and sort five familiar tasks into listed and not listed." },
+      { "misconception": "The exception covers any airplane a pilot flies.", "correction": "43.3(g) covers an aircraft owned or operated by that pilot, and not one used under Part 121, 129 or 135.", "remediation": "Rewrite 43.3(g) in your own words and underline the two limits on aircraft." },
+      { "misconception": "No record is needed for preventive maintenance.", "correction": "43.9(a) calls for an entry describing the work, the date, the person who did it, and the signature, certificate number and kind of certificate of the person approving return to service.", "remediation": "Write a sample entry for a tire change." }
+    ],
+    "important_distinctions": [
+      "Preventive maintenance (appendix A(c)) is different from servicing and inspection tasks that other rules assign to certificated persons.",
+      "Being allowed to do the work (43.3(g)), writing the record (43.9(a)) and approving return to service (43.7(f)) are three separate requirements."
+    ],
+    "risk_management": [
+      "Pilot (personal): am I trained and current on this task, and do I have the manufacturer's instructions for the airplane?",
+      "Aircraft: could this task touch a primary structure or operating system? If so, stop and use a mechanic.",
+      "Environment: is the task being done under time pressure before a flight? Treat the schedule as a hazard, not a reason to skip the record."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      { "ref": "14 CFR 43.3(g)" },
+      { "ref": "14 CFR 43.7(f)" },
+      { "ref": "14 CFR 43.9(a)" },
+      { "ref": "14 CFR 91.405" },
+      { "ref": "14 CFR 91.407(a)" },
+      { "ref": "14 CFR 121.1" }
+    ]
+  },
+  {
+    "id": "PPL-G-I-E-K4",
+    "acs": ["PA.I.E.K4"],
+    "acs_document": "FAA-S-ACS-6C",
+    "provenance": "ai_draft",
+    "content_version": 2,
+    "learning_objective": "State the requirements for a special VFR operation under 14 CFR 91.157 and decide when asking for one is, and is not, a sound decision.",
+    "plain_language": "Special VFR lets an airplane operate below the normal VFR minimums of 91.155 within the airspace above the surface area of controlled airspace designated for an airport, below 10,000 feet MSL. It needs an ATC clearance, the airplane must stay clear of clouds, and flight visibility must be at least one statute mile. To take off or land, ground visibility must be at least one statute mile; if ground visibility is not reported, flight visibility must be at least one statute mile (for a Part 91 flight at a satellite airport without weather reporting, that may be the visibility from the cockpit in takeoff position). Between sunset and sunrise (in Alaska, when the sun is more than 6 degrees below the horizon), the pilot must meet the Part 61 requirements for instrument flight, such as an instrument rating and instrument recency under 61.57(c), and the airplane must be equipped as 91.205(d) requires. Fixed-wing special VFR is prohibited at the airports listed in Part 91 appendix D, section 3. Helicopters have different visibility and night rules. The clearance makes the operation legal. It does not make the weather safer.",
+    "expectation": "List the conditions, say where and when special VFR may be requested, and explain why a private pilot without an instrument rating may not use it at night.",
+    "why_it_matters": "Special VFR is the point where a legal clearance and a poor decision can coincide. The rule leaves very little margin between a one-mile visibility and an obstruction or another aircraft.",
+    "evaluation_methods": [
+      { "method": "oral", "example": "Tower reports one and a half miles visibility and a 600-foot ceiling in Class D. What are your options?" },
+      { "method": "decision_making", "example": "You are legal for special VFR. What would make you decline it anyway?" },
+      { "method": "follow_up", "example": "What changes at night, and for whom?" }
+    ],
+    "common_misconceptions": [
+      { "misconception": "Special VFR can be used anywhere in controlled airspace.", "correction": "91.157(a) limits it to the airspace within the lateral boundaries of controlled airspace designated to the surface for an airport, below 10,000 feet MSL, and appendix D, section 3 of Part 91 prohibits fixed-wing special VFR at the airports it lists.", "remediation": "On a sectional, find three surface areas, trace their boundaries, and check each airport against appendix D, section 3." },
+      { "misconception": "A special VFR clearance lets you fly in clouds.", "correction": "The operation must be clear of clouds. The clearance relaxes the visibility and cloud-clearance minimums of 91.155, not the requirement to stay out of cloud.", "remediation": "Compare 91.155 and 91.157(b) side by side." },
+      { "misconception": "Any pilot may use special VFR at night.", "correction": "At night the person receiving the clearance must meet the Part 61 requirements for instrument flight and the aircraft must be equipped as 91.205(d) requires.", "remediation": "List the three things a night special VFR clearance needs beyond a daytime one." }
+    ],
+    "important_distinctions": [
+      "Legal to request is not the same as wise to fly: one mile of visibility at normal approach speeds leaves little time to see and avoid.",
+      "Appendix D, section 3 of Part 91 is a list of specific airports where the fixed-wing special VFR minimums do not apply. Check it, and the chart, before planning on a special VFR clearance."
+    ],
+    "risk_management": [
+      "Environment: low ceilings and one-mile visibility reduce time to see terrain, towers and traffic.",
+      "Pilot: instrument skills matter if the weather deteriorates; an unqualified pilot who must climb into cloud is in an emergency, not a plan.",
+      "Plan an exit: a nearby airport with better weather, set before requesting the clearance."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      { "ref": "14 CFR 91.157" },
+      { "ref": "14 CFR 91.155" },
+      { "ref": "14 CFR 91.205(d)" },
+      { "ref": "14 CFR 61.57(c)" }
+    ]
+  },
+  {
+    "id": "PPL-G-I-D-K5",
+    "acs": ["PA.I.D.K5"],
+    "acs_document": "FAA-S-ACS-6C",
+    "provenance": "ai_draft",
+    "content_version": 2,
+    "learning_objective": "Explain how a VFR flight plan is filed, activated and closed, and who is responsible for closing it.",
+    "plain_language": "A VFR flight plan is normally optional within the continental United States. Filing it does not start it: the pilot is responsible for activating it with Flight Service, and control towers do not activate it automatically. For example, after departure you call Flight Service on the radio and say, \"[Station] Radio, Skyhawk 12345, activate my VFR flight plan to [destination], departed [airport] at 1410 Zulu.\" On arrival the pilot is responsible for making sure the flight plan is closed, with Flight Service or by asking an ATC facility to relay it; towers do not close it automatically. If you fail to report or cancel within half an hour after your estimated time of arrival, overdue-aircraft procedures are initiated; that threshold does not necessarily mean a full search-and-rescue operation. If you will be late or land elsewhere, tell Flight Service before that half hour runs out.",
+    "expectation": "Describe filing, activation and closing in order, give an example of the activation radio call, say what the pilot must do on arrival, and distinguish the half-hour overdue threshold that initiates overdue-aircraft procedures from an automatic full search-and-rescue operation.",
+    "why_it_matters": "A forgotten cancellation can initiate overdue-aircraft procedures for an airplane that landed safely. The pilot remains responsible for closing the plan, and an activated flight plan gives Flight Service an ETA and other information to use when the aircraft is overdue; it does not mean that every overdue threshold automatically becomes a full search-and-rescue operation.",
+    "evaluation_methods": [
+      { "method": "oral", "example": "You land at a towered airport at the end of a cross-country on a VFR flight plan. What do you do before you leave?" },
+      { "method": "scenario", "example": "You divert to an airport 20 miles short of your destination. What happens to your flight plan?" },
+      { "method": "follow_up", "example": "If you forget to close it, what overdue-aircraft procedures may begin after the ETA threshold, and why is that not automatically the same as a full search-and-rescue operation?" }
+    ],
+    "common_misconceptions": [
+      { "misconception": "The tower closes your flight plan when you land.", "correction": "AIM 5-1-14 says control towers do not automatically close VFR flight plans.", "remediation": "Write the closing steps you will use at a towered and a non-towered airport." },
+      { "misconception": "A VFR flight plan is the same as flight following.", "correction": "Radar traffic advisory service and a flight plan are separate. An activated flight plan gives Flight Service an ETA and information for overdue-aircraft procedures; the 30-minute threshold does not automatically mean a full search-and-rescue operation.", "remediation": "State in one sentence what each service does and does not do." },
+      { "misconception": "Filing the flight plan activates it.", "correction": "Filing and activation are separate steps. AIM 5-1-5 makes the pilot responsible for activating a VFR flight plan with Flight Service.", "remediation": "Write out the activation call you will make after departure." }
+    ],
+    "important_distinctions": [
+      "IFR flight plans are canceled or closed by different procedures; AIM 5-1-15 covers them."
+    ],
+    "risk_management": [
+      "Environment: remote terrain and weather make a timely search more valuable.",
+      "External pressure: a reminder set before engine shutdown beats memory after a long day."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      { "ref": "AIM 5-1-5" },
+      { "ref": "AIM 5-1-14" },
+      { "ref": "14 CFR 91.153" },
+      { "ref": "AIM 5-1-15" },
+      { "ref": "AIM 5-1-12" }
+    ]
+  },
+  {
+    "id": "PPL-G-V-A-K2d",
+    "acs": ["PA.V.A.K2d"],
+    "acs_document": "FAA-S-ACS-6C",
+    "provenance": "ai_draft",
+    "content_version": 1,
+    "learning_objective": "Explain how load factor in a steep turn raises stall speed, and why a stall can occur at an airspeed well above the 1-G stall speed.",
+    "plain_language": "A wing stalls when it exceeds its critical angle of attack, not at a fixed airspeed. In a level, coordinated turn the wing must carry more than the airplane's weight, so load factor rises as bank increases: about 1.15 G at 30 degrees, 1.41 G at 45 degrees and 2.0 G at 60 degrees. Stall speed rises with the square root of the load factor, so at 45 degrees of bank the stall speed is about 19 percent higher than in level flight, and at 60 degrees about 41 percent higher. A pilot who tightens a steep turn by pulling harder is moving toward the critical angle of attack at an airspeed that would have been fine in straight flight.",
+    "expectation": "Calculate or state load factor for a given bank, say how stall speed changes, and explain recovery: reduce angle of attack first, then level the wings.",
+    "why_it_matters": "A stall in a steep turn often involves an abrupt roll toward the lower wing, and it can happen at a low altitude with no time to recover. Understanding the relationship lets a pilot plan margins, not memorise a speed.",
+    "evaluation_methods": [
+      { "method": "oral", "example": "Your 1-G stall speed is 50 knots. About what is it in a 60-degree level turn, and why?" },
+      { "method": "demonstration", "example": "Fly a steep turn and describe what you feel as bank increases and what you do to hold altitude." },
+      { "method": "follow_up", "example": "What is the first thing you do if the stall warning sounds in the turn?" }
+    ],
+    "common_misconceptions": [
+      { "misconception": "An airplane only stalls when it is slow.", "correction": "It stalls whenever the critical angle of attack is exceeded, which can happen at high airspeed with high load factor.", "remediation": "Compute stall speed at 30, 45 and 60 degrees of bank for your airplane's 1-G value." },
+      { "misconception": "Banking more does not change stall speed if you add power.", "correction": "Power does not change the load factor the wing must carry in a level turn; the wing still needs more lift, so the stall speed rises.", "remediation": "Discuss why you add power in a steep turn and what that does and does not change." }
+    ],
+    "important_distinctions": [
+      "Load factor is 1 divided by the cosine of the bank angle in a level, coordinated turn; the figures above are rounded.",
+      "Maneuvering speed is a separate concept tied to structural limits and weight; the POH/AFM gives the value for your airplane."
+    ],
+    "risk_management": [
+      "Aircraft: know the POH/AFM maneuvering speed and bank limits for the airplane you fly.",
+      "Environment: practise steep turns at an altitude that leaves room to recover.",
+      "Pilot: a pilot who is distracted can let airspeed bleed off; scan airspeed, attitude and altitude."
+    ],
+    "related_resources": [],
+    "technical_reviewer": null,
+    "review_date": null,
+    "sources": [
+      { "ref": "FAA-H-8083-3C ch. 5" },
+      { "ref": "FAA-H-8083-3C ch. 10" },
+      { "ref": "POH/AFM" }
+    ]
+  }
+]

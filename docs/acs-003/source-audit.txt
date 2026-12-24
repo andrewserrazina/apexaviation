@@ -1,0 +1,3 @@
+source audit findings: 0 {}
+resolution ledger: 53 rows applied, 0 text conflicts awaiting an instructor, 1 unresolved
+CAS-Q-I-A-004, CAS-Q-I-A-005	unresolved	conclusions_not_sourced

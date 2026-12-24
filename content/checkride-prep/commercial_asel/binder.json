@@ -80,6 +80,10 @@
       },
       {
         "ref": "14 CFR 61.56(c)"
+      },
+      {
+        "ref": "14 CFR 61.113(i)",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -135,6 +139,10 @@
       },
       {
         "ref": "14 CFR 61.51"
+      },
+      {
+        "ref": "14 CFR 142.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -193,6 +201,10 @@
       },
       {
         "ref": "14 CFR 61.51"
+      },
+      {
+        "ref": "14 CFR 61.127",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -686,6 +698,10 @@
       },
       {
         "ref": "FAA-S-ACS-7B"
+      },
+      {
+        "ref": "14 CFR 119.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },

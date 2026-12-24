@@ -1,0 +1,111 @@
+[
+  {
+    "id": "CAS-S-A4-01",
+    "acs": [
+      "CA.VIII.A.R1",
+      "CA.VIII.A.R2",
+      "CA.VIII.A.R3"
+    ],
+    "title": "A mountain crossing and a thin oxygen supply",
+    "difficulty": 3,
+    "situation": "You are positioning an unpressurized airplane for a customer. The route crosses terrain that requires 14,500 feet cabin altitude for about 40 minutes. The portable oxygen system has less pressure than you expected, and one passenger has a cold.",
+    "decision_points": [
+      {
+        "prompt": "What does 91.211 require for this flight?",
+        "strong_response": "Above 14,000 feet the required crew must use supplemental oxygen for the entire time at those altitudes. Passengers must be provided oxygen above 15,000 feet; at 14,500 they are not required by the rule, but the pilot should consider their wellbeing.",
+        "red_flags": [
+          "Using oxygen only for part of the time at altitude"
+        ]
+      },
+      {
+        "prompt": "Your supply is short. What do you do?",
+        "strong_response": "Do not rely on a marginal supply. Reduce time at altitude by choosing a lower route, delay the flight, or refill. Confirm flow rate and duration with the system data before departure.",
+        "red_flags": [
+          "Departing with unknown supply",
+          "Planning to descend only if symptoms appear"
+        ]
+      },
+      {
+        "prompt": "What do you say to the passenger with a cold?",
+        "strong_response": "Explain that illness and altitude can compound, and offer a lower route or a delay; do not pressure the passenger or yourself.",
+        "red_flags": [
+          "Dismissing the concern"
+        ]
+      }
+    ],
+    "debrief": "The legal answer is simple. The professional answer is to plan oxygen as a system with a margin, for the pilot first, and to treat illness and a short supply as reasons to change the plan.",
+    "sources": [
+      {
+        "ref": "14 CFR 91.211"
+      },
+      {
+        "ref": "AIM 8-1-1"
+      },
+      {
+        "ref": "FAA-H-8083-25C ch. 17"
+      }
+    ]
+  },
+  {
+    "id": "CAS-S-A4-02",
+    "acs": [
+      "CA.I.B.K2",
+      "CA.I.B.R1"
+    ],
+    "title": "A tire, a customer and a schedule",
+    "difficulty": 2,
+    "situation": "You are hired to fly an owner’s airplane to a nearby airport for a maintenance appointment. At preflight you find a main tire with a cut in the tread. The owner tells you the tire has been like that for a while and not to worry, and asks you to hurry.",
+    "decision_points": [
+      {
+        "prompt": "May you replace the tire yourself?",
+        "strong_response": "Removal and installation of landing gear tires is on the appendix A(c) list, if no complex assembly is involved. 43.3(g) covers an aircraft the pilot owns or operates that is not used under Part 121, 129 or 135. I do not own this one. 14 CFR 1.1 defines \"operate\" to include piloting without legal control, but I confirm that it covers this arrangement before touching it. If it does, I still need the right procedure and parts, a record entry under 43.9(a), and approval for return to service under 43.7(f), which my pilot certificate level allows.",
+        "red_flags": [
+          "Doing it because the owner said so",
+          "Treating permission to do the work as the record or the return-to-service approval"
+        ]
+      },
+      {
+        "prompt": "Is the airplane airworthy to fly with the cut?",
+        "strong_response": "A cut does not by itself settle it either way. I determine whether the airplane is in condition for safe flight (91.7(b)) by comparing the cut with the tire and airplane manufacturers' inspection limits, for example its depth and whether cord is exposed. If it exceeds the limits, or I cannot tell, the airplane does not fly until the tire is replaced or a qualified mechanic evaluates it. How long it has been there does not matter.",
+        "red_flags": [
+          "Accepting it because it has been like that for a while",
+          "Deciding either way without checking the inspection limits"
+        ]
+      },
+      {
+        "prompt": "How do you handle the owner’s pressure?",
+        "strong_response": "State the rule and the safety reason, offer alternatives such as ground transport to the shop, and do not accept responsibility for an unsafe condition.",
+        "red_flags": [
+          "Giving in to the schedule"
+        ]
+      }
+    ],
+    "debrief": "A professional pilot separates what they may do from what they should do, and does not let a customer’s schedule redefine either.",
+    "sources": [
+      {
+        "ref": "14 CFR 43.3(g)"
+      },
+      {
+        "ref": "14 CFR 91.7"
+      },
+      {
+        "ref": "14 CFR 91.405"
+      },
+      {
+        "ref": "14 CFR 121.1"
+      },
+      {
+        "ref": "14 CFR 43 appendix A(c)"
+      },
+      {
+        "ref": "14 CFR 43.7(f)"
+      },
+      {
+        "ref": "14 CFR 43.9(a)"
+      },
+      {
+        "ref": "14 CFR 1.1"
+      }
+    ]
+  }
+]

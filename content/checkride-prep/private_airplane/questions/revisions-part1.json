@@ -30,6 +30,10 @@
    },
    {
     "ref": "14 CFR 61.109(a)"
+   },
+   {
+    "ref": "14 CFR 61.23",
+    "note": "APEX-ACS-004 source resolution"
    }
   ],
   "revises": "elig-1",
@@ -192,7 +196,8 @@
   "id": "PPL-Q-REV-aw-19",
   "acs": [
    "PA.I.B.K1e",
-   "PA.I.B.R1"
+   "PA.I.B.R1",
+   "PA.II.A.R2"
   ],
   "category": "airworthiness",
   "difficulty": 3,
@@ -841,7 +846,8 @@
   "id": "PPL-Q-REV-perf-13",
   "acs": [
    "PA.I.F.K2a",
-   "PA.I.F.R1"
+   "PA.I.F.R1",
+   "PA.I.F.K1"
   ],
   "category": "performance",
   "difficulty": 3,
@@ -1017,7 +1023,8 @@
   "id": "PPL-Q-REV-aeromed-8",
   "acs": [
    "PA.I.H.R1",
-   "PA.I.H.R3"
+   "PA.I.H.R3",
+   "PA.I.H.K1h"
   ],
   "category": "aeromedical",
   "difficulty": 3,
@@ -1084,7 +1091,8 @@
   "id": "PPL-Q-REV-aeromed-16",
   "acs": [
    "PA.I.H.R1",
-   "PA.I.A.K3"
+   "PA.I.A.K3",
+   "PA.II.A.K1"
   ],
   "category": "aeromedical",
   "difficulty": 2,

@@ -1,0 +1,558 @@
+{
+ "schema": "apex.acs-source-resolutions/1",
+ "program": "all",
+ "ecfrIssue": {
+  "title14": "2026-12-11",
+  "title49": "2026-12-15"
+ },
+ "note": "Each row adds sources the item text already relies on. Nothing here approves an item. verifiedAgainst records what was read. Text conflicts are listed, never silently rewritten: an instructor decides.",
+ "rows": [
+  {
+   "item": "PPL-Q-A3-CERT-01",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 47.3",
+    "14 CFR 47.40"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 47.40(a): a Certificate of Aircraft Registration expires seven years after the last day of the month in which it is issued; 47.3: registration required."
+  },
+  {
+   "item": "PPL-Q-I-B-001",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 39.3",
+    "14 CFR 39.7"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 39.3 (ADs are legally enforceable rules) and 39.7 (legal effect of non-compliance)."
+  },
+  {
+   "item": "PPL-Q-I-E-001",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 93.301",
+    "14 CFR 93.337"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 Part 93 subpart U (93.301 Grand Canyon SFRA) and subpart V (93.337 DC SFRA) are examples of SFRA rules in Part 93."
+  },
+  {
+   "item": "PPL-Q-I-A-001",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 61.51(i)"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 61.51(i)(1): persons must present certificate, medical, logbook or other required records on reasonable request."
+  },
+  {
+   "item": "PPL-Q-GAP2-IX-20",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.501",
+    "14 CFR 91.509"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.509 (overwater survival equipment) sits in subpart F; 91.501(a) sets the subpart F applicability."
+  },
+  {
+   "item": "PPL-Q-REV-elig-1",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 61.23"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 61.23 (medical certificates: requirement and duration)."
+  },
+  {
+   "item": "PPL-Q-REV-acsys-24",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.213"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.213 (inoperative instruments and equipment)."
+  },
+  {
+   "item": "IRA-Q-I-B-024",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.501",
+    "14 CFR 91.527"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.527 (operating in icing conditions) is in subpart F; 91.501(a) applicability."
+  },
+  {
+   "item": "IRA-Q-II-B-009",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 121.1",
+    "14 CFR 135.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 121.1 and 135.1 (applicability). The EFB authorization requirement itself is not in a verified source."
+  },
+  {
+   "item": "IRA-Q-V-A-001",
+   "status": "resolved_cited",
+   "add": [
+    "AIM 1-1-9"
+   ],
+   "verifiedAgainst": "FAA AIM 1-1-9 (ILS) defines the back course and notes reverse sensing without reverse-sensing equipment (fetched from faa.gov, AIM html chapter 1 section 1)."
+  },
+  {
+   "item": "IRA-Q-V-B-001",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.175(f)"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.175(f): civil airport takeoff minimums apply to persons operating under parts 121, 125, 129 or 135."
+  },
+  {
+   "item": "IRA-Q-V-B-004",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.187"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.187: IFR malfunction reports to ATC."
+  },
+  {
+   "item": "IRA-Q-VI-E-004",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.130",
+    "14 CFR 91.131"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.130(a) and 91.131(a) require compliance with 91.129, whose (e)(3) is the VASI glide-path rule."
+  },
+  {
+   "item": "IRA-Q-VII-A-002",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.3(b)"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.3(b): in an in-flight emergency requiring immediate action the pilot in command may deviate."
+  },
+  {
+   "item": "IRA-Q-VII-A-004",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.185"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.185 (IFR two-way radio communications failure)."
+  },
+  {
+   "item": "IRA-Q-VII-A-005",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.185"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.185."
+  },
+  {
+   "item": "IRA-F-01",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.213"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.213."
+  },
+  {
+   "item": "IRA-R-03",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.3(b)"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.3(b)."
+  },
+  {
+   "item": "IRA-R-05",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.207",
+    "14 CFR 91.409"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.207 (ELTs), 91.409 (inspections)."
+  },
+  {
+   "item": "IRA-R-07",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.123(c)"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.123(c): a PIC who deviates in an emergency or in response to a TCAS RA notifies ATC as soon as possible."
+  },
+  {
+   "item": "IRA-R-08",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 121.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.175(f) (already cited) applies to parts 121, 125, 129 and 135; 121.1 is the Part 121 applicability section."
+  },
+  {
+   "item": "CAS-Q-I-A-001",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 61.129(i)",
+    "14 CFR 141.1",
+    "14 CFR 142.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 61.129(i)(3) (190 hours for a completed approved commercial course at a part 142 training center), 141.1 and 142.1 (applicability)."
+  },
+  {
+   "item": "CAS-Q-I-A-003",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 119.1",
+    "14 CFR 119.5",
+    "14 CFR 121.1",
+    "14 CFR 135.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 119.1(e) exceptions (including nonstop commercial air tours under 91.147), 119.5 certification requirements, 121.1 and 135.1."
+  },
+  {
+   "item": "CAS-Q-I-A-004",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 119.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 119.1. The holding-out and common-carriage definitions live in 14 CFR 110.2, which is not in the index."
+  },
+  {
+   "item": "CAS-Q-I-A-005",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 119.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 119.1. Definitions of common carriage and operate are in 14 CFR part 110, not in the index."
+  },
+  {
+   "item": "CAS-Q-I-A-007",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 119.1(e)"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 119.1(e)(2): nonstop commercial air tours begin and end at the same airport, within 25 SM, in compliance with the 91.147 Letter of Authorization."
+  },
+  {
+   "item": "CAS-Q-I-A-011",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 67.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 67.1 (part 67 medical standards applicability); BasicMed use is limited by 61.113(i), already cited."
+  },
+  {
+   "item": "CAS-Q-I-B-001",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 47.3",
+    "14 CFR 47.40"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 47.40 (seven-year expiration; renewal window is the six months before expiration)."
+  },
+  {
+   "item": "CAS-Q-I-B-006",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 43.3(g)",
+    "14 CFR 43.9(a)",
+    "14 CFR 121.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 43.3(g): a part 61 pilot may perform preventive maintenance on an aircraft owned or operated by that pilot not used under part 121, 129 or 135; 43.9(a) record entry; appendix A(c) lists the work; brake pad replacement is not among the listed items."
+  },
+  {
+   "item": "CAS-Q-I-B-009",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.205"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.205."
+  },
+  {
+   "item": "CAS-Q-I-H-007",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 61.53"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 61.53 (prohibition on operations during medical deficiency)."
+  },
+  {
+   "item": "CAS-Q-I-H-010",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 61.15"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 61.15 (offenses involving alcohol or drugs)."
+  },
+  {
+   "item": "CAS-Q-III-A-004",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.185"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.185."
+  },
+  {
+   "item": "CAS-Q-IX-C-008",
+   "status": "resolved_cited",
+   "add": [
+    "49 CFR 830.5"
+   ],
+   "verifiedAgainst": "eCFR Title 49 2026-12-15 49 CFR 830.5 (immediate notification)."
+  },
+  {
+   "item": "CAS-Q-IX-D-004",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.501",
+    "14 CFR 91.509",
+    "14 CFR 121.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.509, 91.501(a); 91.205(b) flotation and pyrotechnic exception for part 121."
+  },
+  {
+   "item": "CAS-R-01",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.146",
+    "14 CFR 136.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 136.1(b): subpart A applies to part 91 operators under 119.1(e)(2) and 91.146. Part 5 (SMS) is not in the index and is not verified here."
+  },
+  {
+   "item": "CAS-B-01",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 61.113(i)"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 61.113(i)."
+  },
+  {
+   "item": "CAS-B-02",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 142.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 61.129(i)(1) caps flight simulator and FTD credit at 50 hours for applicants not trained at a part 142 center; 142.1 applicability."
+  },
+  {
+   "item": "CAS-B-03",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 61.127"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 61.127 (flight proficiency)."
+  },
+  {
+   "item": "CAS-B-10",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 119.1"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 119.1."
+  },
+  {
+   "item": "CAS-T-I",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.409"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.409."
+  },
+  {
+   "item": "CAS-T-III",
+   "status": "resolved_cited",
+   "add": [
+    "AIM 6-4-1"
+   ],
+   "verifiedAgainst": "AIM 6-4-1 title: Two-way Radio Communications Failure (index)."
+  },
+  {
+   "item": "CAS-T-VI",
+   "status": "resolved_cited",
+   "add": [
+    "AIM 4-1-17"
+   ],
+   "verifiedAgainst": "AIM 4-1-17 title: Radar Assistance to VFR Aircraft (index)."
+  },
+  {
+   "item": "CAS-T-IX",
+   "status": "resolved_cited",
+   "add": [
+    "AIM 6-2-4",
+    "AIM 6-3-2"
+   ],
+   "verifiedAgainst": "AIM 6-2-4 ELT, 6-3-2 Obtaining Emergency Assistance (index titles)."
+  },
+  {
+   "item": "CAS-T-XI",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 91.213"
+   ],
+   "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.213."
+  },
+  {
+   "item": "CAS-Q-I-A-004",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 110.2"
+   ],
+   "verifiedAgainst": "eCFR title 14 issue 2026-12-11, 14 CFR 110.2: defines Noncommon carriage as an aircraft operation for compensation or hire that does not involve a holding out to others. 110.2 does not define common carriage or holding out on their own."
+  },
+  {
+   "item": "CAS-Q-I-A-005",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 110.2"
+   ],
+   "verifiedAgainst": "eCFR title 14 issue 2026-12-11, 14 CFR 110.2: Noncommon carriage = compensated operation without a holding out to others (the regulation's term for what the item calls private carriage). Common carriage and holding out are not defined there."
+  },
+  {
+   "item": "IRA-Q-II-B-009",
+   "status": "resolved_cited",
+   "add": [
+    "AC 120-76E"
+   ],
+   "verifiedAgainst": "AC 120-76E (6/12/24) sections 1, 12, 13: part 91K, 121, 125 and 135 operators seeking EFB authorization should obtain, or must apply for, OpSpec/MSpec/LOA A061. The AC is guidance, not a regulation."
+  },
+  {
+   "item": "CAS-R-01",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 5.1"
+   ],
+   "verifiedAgainst": "eCFR title 14 issue 2026-12-11, 14 CFR 5.1(c): part 5 applies to any person that holds or applies for a Letter of Authorization issued under 91.147."
+  },
+  {
+   "item": "PPL-Q-A4-HT-01",
+   "status": "resolved_cited",
+   "add": [
+    "FAA Aeromedical Advisory: Hypothermia and Hyperthermia"
+   ],
+   "verifiedAgainst": "FAA Federal Air Surgeon advisory page (last updated 2026-07-01), read in full: mild hypothermia, shivering, early action and precautionary landing, cabin heat and CO, oximeter vasoconstriction caveat, medications, survival equipment."
+  },
+  {
+   "item": "CAS-Q-I-A-004",
+   "status": "resolved_cited",
+   "add": [
+    "AC 120-12A",
+    "FAA Legal Interpretation: Walden (Aerial Banners), 2011-01-20"
+   ],
+   "verifiedAgainst": "AC 120-12A (4/24/86) retrieved from the percent-encoded faa.gov URL; paras 3-4: common carriage = holding out of a willingness to transport persons or property from place to place for compensation; carriage for hire without holding out is private carriage for one or several selected customers. 14 CFR 1.1 (eCFR 2026-12-11) defines operational control as 'the exercise of authority over initiating, conducting or terminating a flight'; the FAA legal interpretation of 2011-01-20 calls operational control a fact-specific inquiry (banner-towing facts, cited for that general point only)."
+  },
+  {
+   "item": "CAS-Q-I-A-005",
+   "status": "resolved_cited",
+   "add": [
+    "AC 120-12A"
+   ],
+   "verifiedAgainst": "AC 120-12A (4/24/86) paras 3-4: the holding-out test and the common/private carriage distinction, including that holding out can occur by advertising, agents or reputation (para 4a-4c). Read with 14 CFR 110.2 (regulatory term 'noncommon carriage')."
+  },
+  {
+   "item": "CAS-Q-I-B-006",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 43.7(f)"
+   ],
+   "verifiedAgainst": "eCFR title 14 issue 2026-12-11: 43.3(g), 43.7(f) and (h), 43.9(a), appendix A(c)(1) and (17)."
+  }
+ ],
+ "textConflicts": [],
+ "unresolved": [
+  {
+   "target": "CAS-Q-I-A-004, CAS-Q-I-A-005",
+   "kind": "conclusions_not_sourced",
+   "detail": "Definitions are now sourced (AC 120-12A paras 3-4; 14 CFR 110.2; 14 CFR 1.1). Still NOT supported by anything retrieved: (1) the conclusion that the item 004 fact pattern (renting an airplane and flying a business owner's clients for a fee) is common carriage or needs a Part 119/135 certificate - the AC says common carriage must be under Part 121 or 135 only once holding out is established, and the answer turns on facts the item does not give; (2) that private carriage 'can still require certification' (item 005) - not found in the retrieved text; (3) the recommendation to seek 'written guidance from the FSDO or an aviation attorney' - AC para 4j suggests consulting the FAA Regional Counsel; (4) whether AC 120-12A (1986, scanned, written against older FAR parts) is current or has been cancelled or superseded - not verified; (5) who holds operational control in the item 004 facts - the legal interpretation concerns banner towing and says only that it is fact-specific. The legal interpretation does not address common carriage.",
+   "ownerAction": "Qualified instructor to confirm the scenario conclusions and the currency of AC 120-12A, or supply a current FAA source (for example Order 8900.1 guidance or a current legal interpretation on holding out)."
+  }
+ ],
+ "resolvedGaps": [
+  {
+   "target": "PA.I.H.K1j",
+   "was": "no_source_found",
+   "status": "resolved",
+   "by": "PPL-Q-A4-HT-01",
+   "source": "FAA Aeromedical Advisory: Hypothermia and Hyperthermia",
+   "url": "https://www.faa.gov/blog/clearedfortakeoff/aeromedical-advisory-pilots-guide-hypothermia-and-hyperthermia",
+   "limits": "A single FAA advisory page, not one of the references the ACS lists for Task I.H. It gives no temperature thresholds or stages, so the item states none."
+  },
+  {
+   "target": "IRA-Q-II-B-009",
+   "was": "requirement_not_indexed",
+   "status": "resolved",
+   "source": "AC 120-76E",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-76E_FAA_Web.pdf",
+   "limits": "Advisory circular guidance. FAA Order 8900.1 was not retrieved and was not needed for the claim."
+  },
+  {
+   "target": "CAS-R-01",
+   "was": "part_not_indexed",
+   "status": "resolved",
+   "source": "14 CFR 5.1",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-A/part-5",
+   "limits": "Supports that part 5 applies to 91.147 Letter of Authorization holders; the row does not describe part 5 requirements in detail."
+  },
+  {
+   "target": "CAS-Q-I-A-004, CAS-Q-I-A-005",
+   "was": "definition_not_indexed",
+   "status": "partly_resolved",
+   "source": "AC 120-12A; 14 CFR 110.2; 14 CFR 1.1; FAA legal interpretation 2011-01-20",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-12A.pdf",
+   "limits": "Definitions of common/private carriage, holding out, noncommon carriage and operational control are sourced. Scenario conclusions and AC currency remain unresolved; see unresolved."
+  }
+ ],
+ "reviewedConflicts": [
+  {
+   "item": "PPL-Q-I-A-001",
+   "field": "caveats",
+   "decision": "rejected",
+   "decidedBy": "Owner acting as CFI/CFII reviewer, PR #439 comment 8019377766, 2026-12-24",
+   "outcome": "The proposal was wrong: 61.51(i)(2) requires a student pilot to carry the logbook, student pilot certificate and any other required record on all solo cross-country flights. The original statement is kept and cites (i)(2)."
+  },
+  {
+   "item": "PPL-Q-GAP2-IX-20",
+   "field": "text",
+   "decision": "accepted",
+   "decidedBy": "Owner acting as CFI/CFII reviewer, PR #439 comment 8019377766, 2026-12-24",
+   "outcome": "Applicability wording follows 91.501(a). 91 FR 72397 (effective 2027-01-11) revises 91.501(a) but keeps this applicability wording."
+  },
+  {
+   "item": "IRA-Q-I-B-024",
+   "field": "text",
+   "decision": "accepted",
+   "decidedBy": "Owner acting as CFI/CFII reviewer, PR #439 comment 8019377766, 2026-12-24",
+   "outcome": "Same 91.501(a) correction."
+  },
+  {
+   "item": "CAS-Q-IX-D-004",
+   "field": "text",
+   "decision": "accepted",
+   "decidedBy": "Owner acting as CFI/CFII reviewer, PR #439 comment 8019377766, 2026-12-24",
+   "outcome": "Same 91.501(a) correction."
+  },
+  {
+   "item": "PPL-Q-A3-CERT-01",
+   "field": "caveats",
+   "decision": "accepted",
+   "decidedBy": "Owner acting as CFI/CFII reviewer, PR #439 comment 8019377766, 2026-12-24",
+   "outcome": "Initial registration only, per 47.40(a). 47.40(b) sets when to apply for renewal and states no renewed duration, so the item makes no renewal claim."
+  },
+  {
+   "item": "CAS-Q-I-B-001",
+   "field": "text",
+   "decision": "accepted",
+   "decidedBy": "Owner acting as CFI/CFII reviewer, PR #439 comment 8019377766, 2026-12-24",
+   "outcome": "Same initial-registration correction; no renewal claim."
+  },
+  {
+   "item": "CAS-Q-I-B-006",
+   "field": "caveats",
+   "decision": "accepted",
+   "decidedBy": "Owner acting as CFI/CFII reviewer, PR #439 comment 8019377766, 2026-12-24",
+   "outcome": "Model answer rewritten: who may do the work (43.3(g)), who may approve return to service (43.7(f)), the record (43.9(a)) and eligible tasks (appendix A(c))."
+  },
+  {
+   "item": "CAS-Q-I-A-003",
+   "field": "caveats",
+   "decision": "accepted",
+   "decidedBy": "Owner acting as CFI/CFII reviewer, PR #439 comment 8019377766, 2026-12-24",
+   "outcome": "Stale Part 119 caveat removed; the model answer keeps pilot privileges separate from operating certification (119.1(e), 119.5(g))."
+  }
+ ]
+}
