@@ -52,3 +52,25 @@ describe('PLAT-01 paid registration conversion integrity', () => {
     expect(loginSource).not.toContain("apexTrack('registration_completed', { product: 'checkride_prep', checkride_timing: checkrideTiming || null, checkout_step: 'instant_access' })")
   })
 })
+
+describe('PLAT-02 v187 migration readiness', () => {
+  it('ships a read-only preflight and an explicit owner-gated rollback runbook', () => {
+    const preflight = read('portal/supabase-portal-schema-v187-analytics-events-ingestion-hardening.preflight.sql')
+    const runbook = read('portal/docs/v187-analytics-events-ingestion-hardening.md')
+    expect(preflight).toContain('READ ONLY')
+    expect(preflight).toContain('duplicate client_event_id exists')
+    expect(preflight).toContain('v187 appears to be already applied')
+    expect(runbook).toContain('does not apply hosted migrations')
+    expect(runbook).toContain('timestamped restorable backup/PITR point')
+    expect(runbook).toContain('rollback SQL')
+  })
+
+  it('keeps the migration transactional and the verification probe rollback-safe', () => {
+    const migration = read('portal/supabase-portal-schema-v187-analytics-events-ingestion-hardening.sql')
+    const verify = read('portal/supabase-portal-schema-v187-analytics-events-ingestion-hardening.verify.sql')
+    const rollback = read('portal/supabase-portal-schema-v187-analytics-events-ingestion-hardening.rollback.sql')
+    expect(migration).toMatch(/begin;[\s\S]*commit;/)
+    expect(verify).toContain('rollback;')
+    expect(rollback).toMatch(/begin;[\s\S]*commit;/)
+  })
+})
