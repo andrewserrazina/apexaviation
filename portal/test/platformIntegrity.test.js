@@ -74,3 +74,23 @@ describe('PLAT-02 v187 migration readiness', () => {
     expect(rollback).toMatch(/begin;[\s\S]*commit;/)
   })
 })
+
+describe('PLAT-03 server-authoritative portal access', () => {
+  it('defines a session-bound access endpoint with explicit entitlement sources and fail-closed resource handling', () => {
+    const fn = read('portal/supabase/functions/get-portal-access/index.ts')
+    expect(fn).toContain("auth.getUser(token)")
+    expect(fn).toContain('portal_access_purchases')
+    expect(fn).toContain('checkride_entitlements')
+    expect(fn).toContain('member_has_active_membership')
+    expect(fn).toContain("return json({ access })")
+    expect(fn).toContain("throw new HttpError(404, 'not_found'")
+  })
+
+  it('makes the legacy portal consume the endpoint rather than profile flags for gating', () => {
+    const source = read('site/portal-stable.js')
+    expect(source).toContain("functions.invoke('get-portal-access'")
+    expect(source).toContain('serverAccessKnown')
+    expect(source).toContain('member.serverAccess.groundSchool.moduleIds.indexOf(moduleId)')
+    expect(source).toContain('return false;')
+  })
+})
