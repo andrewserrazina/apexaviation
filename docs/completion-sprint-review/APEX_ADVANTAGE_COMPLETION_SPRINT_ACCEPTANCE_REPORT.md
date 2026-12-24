@@ -3,8 +3,8 @@
 **Prepared:** 2026-12-24  
 **Scope:** coordinated read-only audit and local verification  
 **Release recommendation:** **NO-GO — READY FOR OWNER REVIEW, not release-authorized**  
-**Membership PR #432 current head:** `d931d21`
-**CI status at finalization:** `lint-test-build`, Cloudflare Pages, and Workers Builds passed; Supabase Preview skipped by provider configuration.
+**Membership PR #432 implementation baseline:** `f6b24b7` (CI passed: lint/test/build, Cloudflare Pages, Workers Builds; Supabase Preview skipped).
+**Phase 2 follow-up:** documentation-only readiness and packaging evidence are prepared on the integration candidate; no release behavior changed.
 **ACS worktrees:** preserved; no active ACS branch was edited, merged, deployed, seeded, or published.
 
 ## 1. Executive summary
@@ -54,6 +54,8 @@ This sprint added documentation-only evidence packets to the membership branch. 
 - `docs/completion-sprint-review/acs-review-packet.md`
 - `docs/completion-sprint-review/systems-lab-acceptance-matrix.md`
 - `docs/completion-sprint-review/platform-defect-register.md`
+- `docs/completion-sprint-review/systems-lab-raw-url-exposure-evidence.md`
+- `docs/mem-001/PHASE2_READINESS.md`
 - This report.
 
 ## 4. ACS item-by-item decisions and remaining CFI approvals
@@ -117,9 +119,15 @@ The detailed matrix is in `systems-lab-acceptance-matrix.md`.
 - O-360 Diagnose content schema, scenario preservation, magneto-check safe-return grading, conceptual illustration labeling, package coupling, hash checks, local packager, rollback mechanics, and offline queue isolation passed their automated checks.
 - Local production packager completed with **214 copied, 3 excluded** in the audited mainline.
 
+### Phase 2 packaging evidence
+
+- The local controlled packager still produces **214 copied / 3 excluded** files.
+- The three excluded files return **404** from the generated package but **200** when the raw `site/` tree is served locally. This proves a deployment-configuration boundary, not current production exposure.
+- No repository-level configuration was found that forces Cloudflare Pages to invoke the packager. The required external Pages configuration and post-deployment 404 checks remain owner-controlled.
+
 ### BLOCKED/NOT VERIFIED
 
-- Live production packaging is not evidenced; raw URLs still expose files the controlled package excludes.
+- Raw `site/` hosting would expose files the controlled package excludes, but current production host configuration is unverified. The new evidence packet proves the local distinction and identifies the external Cloudflare configuration gate.
 - Independent instructor/content review is not evidenced.
 - Physical iPhone/Safari, Android/Chrome, VoiceOver, TalkBack, orientation, performance, heat, and touch checks are not independently evidenced.
 - Real offline physical-device persistence and reconnect/readback are not verified.
@@ -145,7 +153,7 @@ Static route and entitlement inspection found the main journey surfaces, but no 
 
 Three platform blockers are recorded in `platform-defect-register.md`:
 
-1. `registration_completed` fires before payment/server fulfillment, causing abandoned or failed checkouts to be counted as completed registration.
+1. `registration_completed` fires before payment/server fulfillment, causing abandoned or failed checkouts to be counted as completed registration. No source edit was made because the latest PR #432 owner work order restricted this phase to documentation/local readiness.
 2. Analytics RLS v187 hardening is prepared but not applied; client rows can impersonate `profile_id`, backdate events, and submit server-only event names.
 3. Web UI entitlement gating relies on `profiles.checkride_prep_unlocked`, while the server also accepts valid `portal_access_purchases`; a valid purchaser may be incorrectly paywalled by the client.
 
@@ -170,7 +178,7 @@ These are release blockers for trusted measurement/access consistency. No migrat
 
 ### CI
 
-PR #432 CI at final head `d931d21` passed `lint-test-build`, Cloudflare Pages, and Workers Builds; Supabase Preview was skipped by provider configuration. These checks do not prove hosted instructional, device, or production data behavior.
+PR #432 CI at implementation baseline `f6b24b7` passed `lint-test-build`, Cloudflare Pages, and Workers Builds; Supabase Preview was skipped by provider configuration. The Phase 2 follow-up adds documentation only; its CI must be checked on the eventual pushed head. These checks do not prove hosted instructional, device, or production data behavior.
 
 ## 9. Remaining blockers and ownership
 
@@ -181,10 +189,10 @@ PR #432 CI at final head `d931d21` passed `lint-test-build`, Cloudflare Pages, a
 | Eight conflict exact-tree reconciliation | Critical | ACS-003/ACS-004 |
 | #433/#436 checkride-prep overlap reconciliation | Critical | ACS integration owner |
 | Independent instructional review for Systems Lab | Critical | Education/CFI owner |
-| Live controlled Systems Lab packaging | Critical | Systems Lab/Cloudflare owner |
+| Cloudflare Pages packager configuration and post-deployment 404 verification | Critical | Systems Lab/Cloudflare owner |
 | Physical/accessibility/device acceptance | Critical | Owner-nominated tester |
 | R7 and TCDS Rev 21 gates | High | Systems Lab technical reviewer |
-| Analytics payment-confirmation ordering | Critical | Platform/analytics owner |
+| Analytics payment-confirmation ordering | Critical | Platform/analytics owner; source fix remains separately authorized work |
 | Analytics RLS hardening | Critical | Platform/database owner |
 | Client/server entitlement consistency | Critical | Platform/membership owner |
 | Read-only subscriber inventory | High | Owner-authorized data operator |
@@ -198,7 +206,7 @@ PR #432 CI at final head `d931d21` passed `lint-test-build`, Cloudflare Pages, a
 2. Reconcile #433's `checkride-prep/index.ts` and helper changes with ACS-003/#436; do not resolve by choosing one file wholesale.
 3. Complete and re-review #436 revisions and #441's `PPL-G-I-D-K5` correction.
 4. Reconcile #438/#439 content and review lineage only after the lower stack is consistent.
-5. Resolve platform analytics and entitlement blockers in their dedicated PRs; do not change them from this membership branch.
+5. Resolve platform analytics and entitlement blockers in their dedicated PRs after explicit source-edit authorization; this Phase 2 packet records the blockers but does not change production behavior.
 6. Re-verify migration reservations and recovery gates before any v197 decision.
 7. Obtain explicit owner/CFI approvals, then run isolated hosted and device acceptance.
 8. Only after all gates pass should the owner consider merge/deploy/publish actions. This report authorizes none of them.
