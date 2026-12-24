@@ -141,17 +141,17 @@
     "category": "common_carriage",
     "difficulty": 3,
     "question": "A local business owner asks you to fly his clients to meetings in an airplane you will rent, and he will pay you a fee. Is that legal?",
-    "model_answer": "I would treat this as a red flag. I would be supplying both the airplane and the pilot and carrying other people for payment, which looks like providing air transportation. A commercial certificate alone does not permit that; it normally requires an operating certificate unless a specific exception applies. The important questions are who has operational control, who provides the aircraft, who pays for what, and whether the service is being offered to the public or to anyone who asks. If the customer provides his own airplane and simply hires me as pilot, the analysis changes. I would decline until it is resolved, ideally with written guidance from the FSDO or an aviation attorney.",
-    "explanation": "Compensated carriage turns on who provides the transportation, not on the label given to the payment. Where it is doubtful whether an operation is for compensation or hire, 14 CFR 1.1 asks whether the carriage is merely incidental to another business or is itself a major enterprise for profit.",
+    "model_answer": "I would not accept this flight without clarifying the operating arrangement. I'm being paid to transport the business owner's clients, and I would also be supplying the airplane. That raises potential commercial-operator and air-carrier certification questions.\n\nI would determine who exercises operational control, whether anyone is holding out transportation services, whether this constitutes common or private carriage, and whether an exception under §119.1 applies.\n\nA commercial pilot certificate alone does not authorize every compensated transportation operation. However, the facts given do not establish conclusively which operating certificate, if any, is required. I would resolve the classification before conducting the flight and seek appropriate FAA legal guidance if necessary.",
+    "explanation": "This scenario requires a fact-specific classification, not a categorical certification conclusion. Evaluate operational control, holding out, common versus private carriage, aircraft provision and any applicable 14 CFR 119.1 exception before deciding whether the proposed operation may proceed.",
     "common_mistakes": [
-      "Calling the fee a pilot fee and assuming that fixes it",
-      "Assuming one customer can never be a problem",
-      "Rewording the invoice instead of changing the operation"
+      "Treating the commercial pilot certificate as sufficient for every compensated transportation operation",
+      "Inferring operational control or a required operating certificate from aircraft provision alone",
+      "Treating one customer, a pilot-fee label or a rewritten invoice as dispositive"
     ],
-    "dpe_evaluating": "Judgment about holding out, common versus private carriage, and operating outside pilot privileges.",
-    "real_world": "Illegal charter exposes the pilot's certificate and leaves passengers without the protections of a certificated operation.",
+    "dpe_evaluating": "Judgment about operational control, holding out, common versus private carriage, applicable 14 CFR 119.1 exceptions and the limits of the facts provided.",
+    "real_world": "Misclassifying a compensated flight can expose passengers, the pilot and the operator to avoidable regulatory risk; resolve the arrangement before accepting it.",
     "requirement_level": "regulatory",
-    "caveats": "Holding out and the common/private carriage distinction are cited to AC 120-12A (a 1986 advisory circular; currency not verified) and 14 CFR 110.2. Operational control is defined in 14 CFR 1.1; whether it applies here is fact-specific. Not supported by a retrieved source and still for instructor verification: that this fact pattern requires an operating certificate, and the FSDO or attorney recommendation. This is not legal advice.",
+    "caveats": "Holding out and the common/private carriage distinction are cited to AC 120-12A (a 1986 advisory circular; currency not verified) and 14 CFR 110.2. Operational control is defined in 14 CFR 1.1; whether it applies here is fact-specific. The retrieved sources do not establish that these sparse facts require a particular operating certificate, and the proposed FAA legal-guidance recommendation remains for CFI review. Do not infer a certification conclusion from the scenario alone; this is not legal advice.",
     "follow_ups": [
       "What if he buys the airplane and hires you to fly it?",
       "What if you advertise your availability online?"
@@ -193,16 +193,17 @@
     "category": "common_carriage",
     "difficulty": 2,
     "question": "Explain the difference between common carriage, private carriage and simply being hired as a pilot.",
-    "model_answer": "Common carriage is offering to transport persons or property for compensation to the public, or a segment of it, so that anyone who fits can ask. That offering is what is meant by holding out, and it can happen through advertising, word of mouth or a reputation for saying yes. Private carriage is for one or a few selected customers under individual arrangements without holding out; it can still require certification. Being hired as a pilot is different: someone else owns or controls the airplane and the operation, and I only supply pilot services within the rules that govern their flight.",
-    "explanation": "The distinction matters because the rules follow the operation. Private carriage is not a free pass: compensated carriage may still require a certificate even when nothing is advertised. So describe the arrangement itself, not only what the parties call it.",
+    "model_answer": "**Common carriage** generally involves offering transportation of persons or property for compensation to the public or a segment of the public. This is known as holding out, which may occur through advertising, agents, word of mouth, or an established willingness to serve prospective customers.\n\n**Private carriage** generally involves transportation for compensation under individual arrangements with selected customers, without holding out. The absence of holding out does not, by itself, determine whether the operation is permissible or whether certification is required. The applicable requirements must be evaluated under Parts 119 and 135 and any relevant exceptions.\n\n**Being hired as a pilot** means providing pilot services for an operation conducted by another person or entity. The pilot's compensation alone does not establish that the pilot is operating an air transportation business. The actual allocation of operational control, aircraft provision, and responsibilities must be evaluated.\n\nThe distinction depends on the substance of the arrangement, not simply what the parties call it.",
+    "explanation": "Common carriage, private carriage and pilot services describe different aspects of an arrangement. Holding out is central to the common/private distinction, but the absence of holding out does not by itself resolve permissibility or certification. Evaluate the substance of the operation, including operational control, aircraft provision and responsibilities, under Parts 119 and 135 and any relevant exceptions.",
     "common_mistakes": [
-      "Saying private carriage is unregulated",
-      "Thinking holding out requires a paid advertisement"
+      "Saying private carriage or the absence of holding out automatically resolves certification",
+      "Thinking holding out requires a paid advertisement",
+      "Treating the pilot's compensation or aircraft ownership alone as proof of who operates the transportation business"
     ],
-    "dpe_evaluating": "Conceptual understanding of holding out and the types of carriage.",
-    "real_world": "New commercial pilots are often approached with arrangements that sound casual but are really transportation for hire.",
+    "dpe_evaluating": "Conceptual understanding of holding out, common versus private carriage, pilot services and the fact-specific operational-control inquiry.",
+    "real_world": "Arrangements that sound like ordinary pilot work can involve transportation for compensation; classify the substance of the operation before accepting it.",
     "requirement_level": "regulatory",
-    "caveats": "Definitions follow AC 120-12A (a 1986 advisory circular; currency not verified) and 14 CFR 110.2, which uses the term noncommon carriage. The statement that private carriage can still require certification is not supported by the retrieved text and needs instructor verification before approval. 14 CFR 1.1 defines commercial operator.",
+    "caveats": "Definitions follow AC 120-12A (a 1986 advisory circular; currency not verified) and 14 CFR 110.2, which uses the term noncommon carriage. The absence of holding out does not by itself establish whether an operation is permissible or whether certification is required; the applicable Parts 119 and 135 analysis remains for CFI review. AC 120-12A currency and any conclusion beyond these definitions remain unresolved. 14 CFR 1.1 defines commercial operator.",
     "follow_ups": [
       "How could word of mouth become holding out?"
     ],
