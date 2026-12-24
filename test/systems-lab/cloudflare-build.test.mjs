@@ -27,8 +27,8 @@ const excluded = [
 ];
 
 test('repository build delegates to the controlled packager and writes dist', () => {
-  assert.equal(pkg.scripts.build, 'node scripts/systems-lab/package-site.mjs --src site --out dist');
-  assert.equal(pkg.scripts['build:systems-lab'], `${pkg.scripts.build} --channel production`);
+  assert.equal(pkg.scripts.build, 'node scripts/systems-lab/package-site.mjs --src site --out dist --channel production');
+  assert.equal(pkg.scripts['build:systems-lab'], pkg.scripts.build);
   assert.ok(fs.existsSync(path.join(DIST, 'index.html')), 'Cloudflare publish output must contain the site');
 });
 
