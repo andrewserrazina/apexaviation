@@ -11,16 +11,16 @@
     "situation": "You are cleared for an approach with only circling minimums to a runway that is not aligned with the final approach course. It is night. The airport reports a broken layer near the circling minimum and visibility just above the approach minimum. You break out at the MDA but only see the runway lights intermittently as scattered cloud passes.",
     "decision_points": [
       {
-        "prompt": "What do you have to see, and what has to be true, before you leave the MDA to circle?",
-        "strong_response": "Explain the 91.175(c) conditions: a position to descend normally, flight visibility at least that of the approach, and a listed visual reference distinctly visible and identifiable. If not met, do not descend or maneuver below the MDA.",
+        "prompt": "At the circling MDA, what keeps you there, and what has to be true before you descend below it?",
+        "strong_response": "At MDA, keep an identifiable part of the airport distinctly visible and maintain the MDA until continuously in a position for a normal descent to the intended runway. Individual runway lights coming and going is not by itself the test while at MDA; losing every identifiable part of the airport, other than in a normal bank, is (91.175(e)(2)). Below MDA, all of 91.175(c) applies: that position, flight visibility at least that of the approach, and a listed visual reference for the runway distinctly visible and identifiable. With lights that keep disappearing, do not leave the MDA.",
         "red_flags": [
-          "Treating intermittent lights as enough",
+          "Treating a glimpse of the lights as enough to leave the MDA",
           "Descending below MDA to keep the lights in sight"
         ]
       },
       {
-        "prompt": "Midway through the circle the lights disappear. What now?",
-        "strong_response": "Begin the missed approach immediately under 91.175(e), climb with an initial turn toward the landing runway (AIM 5-4-21), continue to the missed approach course, tell ATC, then decide whether to try again or divert.",
+        "prompt": "Midway through the circle you can no longer see any identifiable part of the airport, and not because of your bank. What now?",
+        "strong_response": "Begin the missed approach immediately (91.175(e)(2)). Make an initial climbing turn toward the landing runway and continue until established on the published missed approach course, unless ATC specifies otherwise (AIM 5-4-21). Tell ATC, then decide whether to try again or divert.",
         "red_flags": [
           "Flying a wider circle to find the runway",
           "Delaying the climb to look"
@@ -71,11 +71,12 @@
         ]
       },
       {
-        "prompt": "The weather is below minimums. What are your options?",
-        "strong_response": "Do not descend below the minimums. 91.175(c) conditions will not be met, so plan to hold, divert, or fly the approach only as far as the rules allow and be ready to fly the missed approach. Use remaining fuel to choose the alternate early.",
+        "prompt": "The reported weather is below the published minimums. May you start the approach, and what decides whether you may go below MDA?",
+        "strong_response": "Under Part 91, reported weather below the published minimums does not by itself prohibit starting an instrument approach; other operating rules can differ. Going below MDA depends on 91.175(c): continuously in a position for a normal descent to the intended runway, flight visibility (what you see from the cockpit, not the reported value) not less than the visibility prescribed for the approach, and a listed visual reference distinctly visible and identifiable. If those are not met, stay at or above MDA and fly the missed approach. Before starting, state the fuel figure at which you leave for the alternate (fuel to get there, 45 minutes, and a margin), and decide whether an attempt is worth it.",
         "red_flags": [
-          "Descending to see if the weather is better",
-          "Using up fuel before choosing a plan"
+          "Descending below MDA to see if the weather is better",
+          "Treating the reported visibility as flight visibility",
+          "Starting another attempt below the diversion fuel figure"
         ]
       },
       {
@@ -86,7 +87,7 @@
         ]
       }
     ],
-    "debrief": "The safest outcome is created before departure by a realistic alternate and fuel plan and by a decision point on the approach that is set in advance.",
+    "debrief": "The safest outcome is set up before departure by a realistic alternate and fuel plan. On arrival, a diversion fuel figure stated before the approach, and 91.175(c) applied to what is actually seen, decide what happens next.",
     "sources": [
       {
         "ref": "14 CFR 91.167"

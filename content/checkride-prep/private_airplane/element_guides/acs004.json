@@ -4,14 +4,14 @@
     "acs": ["PA.I.B.K2"],
     "acs_document": "FAA-S-ACS-6C",
     "provenance": "ai_draft",
-    "content_version": 1,
+    "content_version": 2,
     "learning_objective": "Decide whether a maintenance task on an airplane you own or operate is preventive maintenance a private pilot may perform under 14 CFR 43.3(g), and complete the record and return-to-service steps that go with it.",
-    "plain_language": "Most maintenance needs a certificated mechanic. Part 43 makes one narrow exception: a pilot with a certificate issued under Part 61 may do preventive maintenance on an aircraft that pilot owns or operates, as long as the aircraft is not used under Part 121, 129 or 135. 'Preventive maintenance' is not a loose idea. It is the list in Part 43 appendix A, paragraph (c), and every item on it comes with the condition that the work does not involve complex assembly operations. If a task is not on that list, a private pilot may not do it, however simple it seems. The pilot who does a listed task makes a maintenance record entry under 43.9(a) and, holding at least a private certificate, may approve the aircraft for return to service for that work under 43.7(f).",
+    "plain_language": "Most maintenance needs a certificated mechanic. Part 43 makes one narrow exception: a pilot with a certificate issued under Part 61, other than a sport pilot certificate, may do preventive maintenance on an aircraft that pilot owns or operates, as long as the aircraft is not used under Part 121, 129 or 135. 'Preventive maintenance' is not a loose idea. It is the list in Part 43 appendix A, paragraph (c), and every item on it comes with the condition that the work does not involve complex assembly operations. If a task is not on that list, a private pilot may not do it, however simple it seems. The pilot who does a listed task makes a maintenance record entry under 43.9(a) and, holding at least a private certificate, may approve the aircraft for return to service for that work under 43.7(f).",
     "expectation": "Take a named task, say whether it is on the appendix A(c) list, state who may do it, and describe what must be written down and who signs. Explain why a task that is not on the list is outside the exception.",
     "why_it_matters": "A pilot who changes something that is not on the list has performed maintenance without authority, and the airplane may no longer be airworthy under 91.405 and 91.407. The record entry is also what lets the next pilot, owner or mechanic trust the airplane.",
     "evaluation_methods": [
       { "method": "oral", "example": "You own the airplane and notice a worn main tire. May you change it yourself? What do you do afterwards?" },
-      { "method": "scenario", "example": "A friend lets you borrow a club airplane. A cabin light bulb has failed. Who may replace it, and who may not?" },
+      { "method": "scenario", "example": "A friend lets you borrow a club airplane. A position light bulb has failed. May you replace it, and what decides whether you \"operate\" the airplane for 43.3(g)?" },
       { "method": "document_interpretation", "example": "Find 43.3(g) and appendix A(c) and show which words limit the work to simple tasks." },
       { "method": "follow_up", "example": "You replaced the tire. What goes in the record, and what happens if you do not write it down?" }
     ],
@@ -22,7 +22,7 @@
     ],
     "important_distinctions": [
       "Preventive maintenance (appendix A(c)) is different from servicing and inspection tasks that other rules assign to certificated persons.",
-      "A sport pilot's authority in 43.3(g) is narrower and tied to light-sport aircraft; this guide describes a private pilot."
+      "Being allowed to do the work (43.3(g)), writing the record (43.9(a)) and approving return to service (43.7(f)) are three separate requirements."
     ],
     "risk_management": [
       "Pilot (personal): am I trained and current on this task, and do I have the manufacturer's instructions for the airplane?",
@@ -46,9 +46,9 @@
     "acs": ["PA.I.E.K4"],
     "acs_document": "FAA-S-ACS-6C",
     "provenance": "ai_draft",
-    "content_version": 1,
+    "content_version": 2,
     "learning_objective": "State the requirements for a special VFR operation under 14 CFR 91.157 and decide when asking for one is, and is not, a sound decision.",
-    "plain_language": "Special VFR lets a pilot operate in the surface area of controlled airspace designated for an airport when the weather is below the normal VFR minimums in 91.155. It needs an ATC clearance, the airplane must stay clear of clouds, flight visibility must be at least one statute mile, and takeoffs and landings need ground visibility of at least one statute mile (or flight visibility if ground visibility is not reported). Between sunset and sunrise it is allowed only for a pilot who meets the instrument-flight requirements of Part 61 in an airplane equipped as 91.205(d) requires. The clearance makes the operation legal. It does not make the weather safer.",
+    "plain_language": "Special VFR lets an airplane operate below the normal VFR minimums of 91.155 within the airspace above the surface area of controlled airspace designated for an airport, below 10,000 feet MSL. It needs an ATC clearance, the airplane must stay clear of clouds, and flight visibility must be at least one statute mile. To take off or land, ground visibility must be at least one statute mile; if ground visibility is not reported, flight visibility must be at least one statute mile (for a Part 91 flight at a satellite airport without weather reporting, that may be the visibility from the cockpit in takeoff position). Between sunset and sunrise (in Alaska, when the sun is more than 6 degrees below the horizon), the pilot must meet the Part 61 requirements for instrument flight, such as an instrument rating and instrument recency under 61.57(c), and the airplane must be equipped as 91.205(d) requires. Fixed-wing special VFR is prohibited at the airports listed in Part 91 appendix D, section 3. Helicopters have different visibility and night rules. The clearance makes the operation legal. It does not make the weather safer.",
     "expectation": "List the conditions, say where and when special VFR may be requested, and explain why a private pilot without an instrument rating may not use it at night.",
     "why_it_matters": "Special VFR is the point where a legal clearance and a poor decision can coincide. The rule leaves very little margin between a one-mile visibility and an obstruction or another aircraft.",
     "evaluation_methods": [
@@ -57,13 +57,13 @@
       { "method": "follow_up", "example": "What changes at night, and for whom?" }
     ],
     "common_misconceptions": [
-      { "misconception": "Special VFR can be used anywhere in controlled airspace.", "correction": "91.157(a) limits it to the airspace within the lateral boundaries of controlled airspace designated to the surface for an airport, below 10,000 feet MSL.", "remediation": "On a sectional, find three surface areas and trace their boundaries." },
+      { "misconception": "Special VFR can be used anywhere in controlled airspace.", "correction": "91.157(a) limits it to the airspace within the lateral boundaries of controlled airspace designated to the surface for an airport, below 10,000 feet MSL, and appendix D, section 3 of Part 91 prohibits fixed-wing special VFR at the airports it lists.", "remediation": "On a sectional, find three surface areas, trace their boundaries, and check each airport against appendix D, section 3." },
       { "misconception": "A special VFR clearance lets you fly in clouds.", "correction": "The operation must be clear of clouds. The clearance relaxes the visibility and cloud-clearance minimums of 91.155, not the requirement to stay out of cloud.", "remediation": "Compare 91.155 and 91.157(b) side by side." },
       { "misconception": "Any pilot may use special VFR at night.", "correction": "At night the person receiving the clearance must meet the Part 61 requirements for instrument flight and the aircraft must be equipped as 91.205(d) requires.", "remediation": "List the three things a night special VFR clearance needs beyond a daytime one." }
     ],
     "important_distinctions": [
       "Legal to request is not the same as wise to fly: one mile of visibility at normal approach speeds leaves little time to see and avoid.",
-      "Appendix D, section 3 of Part 91 carries separate rules for certain high-density areas, which 91.157(a) excepts."
+      "Appendix D, section 3 of Part 91 is a list of specific airports where the fixed-wing special VFR minimums do not apply. Check it, and the chart, before planning on a special VFR clearance."
     ],
     "risk_management": [
       "Environment: low ceilings and one-mile visibility reduce time to see terrain, towers and traffic.",
@@ -76,7 +76,8 @@
     "sources": [
       { "ref": "14 CFR 91.157" },
       { "ref": "14 CFR 91.155" },
-      { "ref": "14 CFR 91.205(d)" }
+      { "ref": "14 CFR 91.205(d)" },
+      { "ref": "14 CFR 61.57(c)" }
     ]
   },
   {
@@ -84,11 +85,11 @@
     "acs": ["PA.I.D.K5"],
     "acs_document": "FAA-S-ACS-6C",
     "provenance": "ai_draft",
-    "content_version": 1,
+    "content_version": 2,
     "learning_objective": "Explain how a VFR flight plan is filed, activated and closed, and who is responsible for closing it.",
-    "plain_language": "A VFR flight plan is optional but is the thing that starts a search when a pilot does not arrive. The AIM says the pilot is responsible for making sure the flight plan is canceled, by closing it with the nearest flight service station or asking any ATC facility to relay the cancellation. A control tower does not close it automatically, because the tower does not know whether a given VFR aircraft is on a flight plan. If the pilot neither reports nor cancels within half an hour after the ETA, search and rescue procedures are started.",
-    "expectation": "Describe filing, activation and closing in order, say what the pilot must do on arrival, and explain what a missed closure sets in motion.",
-    "why_it_matters": "A forgotten cancellation starts a search for an airplane that landed safely. A pilot who never filed has no one watching for an overdue arrival.",
+    "plain_language": "A VFR flight plan is normally optional within the continental United States. Filing it does not start it: the pilot is responsible for activating it with Flight Service, and control towers do not activate it automatically. For example, after departure you call Flight Service on the radio and say, \"[Station] Radio, Skyhawk 12345, activate my VFR flight plan to [destination], departed [airport] at 1410 Zulu.\" On arrival the pilot is responsible for making sure the flight plan is closed, with Flight Service or by asking an ATC facility to relay it; towers do not close it automatically. If you fail to report or cancel within half an hour after your estimated time of arrival, search and rescue procedures are started. If you will be late or land elsewhere, tell Flight Service before that half hour runs out.",
+    "expectation": "Describe filing, activation and closing in order, give an example of the activation radio call, say what the pilot must do on arrival, and say what happens half an hour after the ETA if the plan is still open.",
+    "why_it_matters": "A forgotten cancellation starts a search for an airplane that landed safely. Without an activated flight plan there is no flight plan ETA for search and rescue to act on, so an overdue airplane may depend on someone reporting it or on other information such as radar contact.",
     "evaluation_methods": [
       { "method": "oral", "example": "You land at a towered airport at the end of a cross-country on a VFR flight plan. What do you do before you leave?" },
       { "method": "scenario", "example": "You divert to an airport 20 miles short of your destination. What happens to your flight plan?" },
@@ -96,7 +97,8 @@
     ],
     "common_misconceptions": [
       { "misconception": "The tower closes your flight plan when you land.", "correction": "AIM 5-1-14 says control towers do not automatically close VFR flight plans.", "remediation": "Write the closing steps you will use at a towered and a non-towered airport." },
-      { "misconception": "A VFR flight plan is the same as flight following.", "correction": "Radar traffic advisory service and a flight plan are separate. A flight plan is what search and rescue relies on when you are overdue.", "remediation": "State in one sentence what each service does and does not do." }
+      { "misconception": "A VFR flight plan is the same as flight following.", "correction": "Radar traffic advisory service and a flight plan are separate. A flight plan is what search and rescue relies on when you are overdue.", "remediation": "State in one sentence what each service does and does not do." },
+      { "misconception": "Filing the flight plan activates it.", "correction": "Filing and activation are separate steps. AIM 5-1-5 makes the pilot responsible for activating a VFR flight plan with Flight Service.", "remediation": "Write out the activation call you will make after departure." }
     ],
     "important_distinctions": [
       "IFR flight plans are canceled or closed by different procedures; AIM 5-1-15 covers them."
@@ -112,7 +114,8 @@
       { "ref": "AIM 5-1-5" },
       { "ref": "AIM 5-1-14" },
       { "ref": "14 CFR 91.153" },
-      { "ref": "AIM 5-1-15" }
+      { "ref": "AIM 5-1-15" },
+      { "ref": "AIM 5-1-12" }
     ]
   },
   {
