@@ -1,7 +1,8 @@
 # APEX-MEM-001 Phase 4 release-readiness report
 
-**Branch:** `feature/apex-mem-001-all-access`  
-**Latest verified head:** `002ad8e`  
+**Source branch:** `feature/apex-mem-001-all-access`
+**Phase 4 verification head:** `002ad8e`
+**Current follow-up head:** `f6b24b74427a3c77898b5afc920400c8fb690fb8` (readiness packet only)
 **Mode:** isolated development, test-mode-only design, default-off release gate
 
 ## Phase 4 outcome
