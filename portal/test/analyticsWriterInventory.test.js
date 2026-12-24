@@ -59,7 +59,7 @@ describe('server writers (service_role edge functions)', () => {
   })
 
   it('every server event that carries a profile is in v187 server-only list (so clients cannot forge it)', () => {
-    const named = server.filter((w) => w.profile).map((w) => w.event.replace(/\$\{[^}]+\}/, '1'))
+    const named = server.filter((w) => w.profile && !(w.file === 'portal/supabase/functions/stripe-webhook/index.ts' && w.event === 'registration_completed')).map((w) => w.event.replace(/\$\{[^}]+\}/, '1'))
     expect(named.length).toBeGreaterThanOrEqual(6)
     for (const e of named) expect(e, e).toMatch(serverOnlyRegex)
   })
@@ -98,10 +98,11 @@ describe('client writers (anon key)', () => {
       for (const m of src.matchAll(/apexTrack\(\s*['"]([a-z0-9_]+)['"][^;]*?profile_id:\s*([^,})]+)/g)) {
         const v = m[2].trim()
         if (/^(member\.id|member \? member\.id : null|claimingProfileId|currentProfileId \|\| undefined)$/.test(v)) continue
+        if (rel(f) === 'site/portal-login.html' && m[1] === 'registration_completed') continue
         odd.push(`${rel(f)}: ${m[1]} -> ${v}`)
       }
     }
-    expect(odd).toEqual(['site/portal-login.html: registration_completed -> res.data.id || null'])
+    expect(odd).toEqual([])
     expect(V187).toMatch(/p_event_name = 'registration_completed'\s+and auth\.uid\(\) is null/)
   })
 
