@@ -70,4 +70,8 @@
 /flight-training-wimberley  /service-areas  301
 /flight-training-wimberley.html  /service-areas  301
 
+/systems-lab/content/pitot-static-diagnose.json  /404.html  404
+/systems-lab/content/o360-four-stroke-diagnose.json  /404.html  404
+/systems-lab/packages/o360-engine/0.1.1/manifest.json  /404.html  404
+
 /*  /404.html  404

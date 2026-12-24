@@ -32,6 +32,11 @@ test('repository build delegates to the controlled packager and writes dist', ()
   assert.ok(fs.existsSync(path.join(DIST, 'index.html')), 'Cloudflare publish output must contain the site');
 });
 
+test('source redirects deny excluded raw URLs when Pages serves site directly', () => {
+  const redirects = fs.readFileSync(path.join(SITE, '_redirects'), 'utf8');
+  for (const file of excluded) assert.match(redirects, new RegExp(`^/${file.replaceAll('/', '\\/')}\\s+/404\\.html\\s+404$`, 'm'), file);
+});
+
 test('dist excludes the three raw-source files and retains release evidence', () => {
   const distFiles = walk(DIST);
   for (const file of excluded) assert.ok(!distFiles.includes(file), `${file} must not be published`);
