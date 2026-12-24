@@ -27,7 +27,7 @@ describe('lifecycle fixtures (real reducer + resolver)', () => {
   it('activation grants member access to released eligible resources', () => {
     const o = overviewOf([act])
     expect(o.membership.state).toBe('active')
-    expect(access(o, 'library-b')).toBe(true)
+    expect(access(o, 'checkride-prep')).toBe(true)
   })
   it('renewal extends the paid-through date', () => {
     const o = overviewOf([act, ['subscription_renewed', -1, { periodEnd: day(55) }]])
@@ -36,19 +36,19 @@ describe('lifecycle fixtures (real reducer + resolver)', () => {
   it('failure enters bounded grace, recovery returns to active', () => {
     const failed = overviewOf([['subscription_activated', -35, { periodEnd: day(-5) }], ['payment_failed', -4]])
     expect(failed.membership.state).toBe('grace')
-    expect(access(failed, 'library-b')).toBe(true)
+    expect(access(failed, 'checkride-prep')).toBe(true)
     const recovered = overviewOf([['subscription_activated', -35, { periodEnd: day(-5) }], ['payment_failed', -4], ['payment_recovered', -3, { periodEnd: day(27) }]])
     expect(recovered.membership.state).toBe('active')
   })
   it('grace lapses to expired after the window', () => {
     const o = overviewOf([['subscription_activated', -60, { periodEnd: day(-40) }], ['payment_failed', -39]])
     expect(o.membership.state).toBe('expired')
-    expect(access(o, 'library-b')).toBe(false)
+    expect(access(o, 'checkride-prep')).toBe(false)
   })
   it('cancel at period end keeps paid-through access, then expires', () => {
     const o = overviewOf([['subscription_activated', -20, { periodEnd: day(10) }], ['cancellation_scheduled', -2]])
     expect(o.membership.state).toBe('canceling')
-    expect(access(o, 'library-b')).toBe(true)
+    expect(access(o, 'checkride-prep')).toBe(true)
     const ended = overviewOf([['subscription_activated', -50, { periodEnd: day(-20) }], ['cancellation_scheduled', -30], ['subscription_ended', -20]])
     expect(ended.membership.state).toBe('expired')
   })
@@ -59,7 +59,7 @@ describe('lifecycle fixtures (real reducer + resolver)', () => {
   it('refund revokes and a dispute win does not undo it', () => {
     const o = overviewOf([act, ['payment_refunded', -2], ['dispute_won', -1]])
     expect(o.membership.state).toBe('revoked')
-    expect(access(o, 'library-b')).toBe(false)
+    expect(access(o, 'checkride-prep')).toBe(false)
   })
   it('dispute revokes and a win restores', () => {
     expect(overviewOf([act, ['dispute_opened', -2]]).membership.state).toBe('revoked')
@@ -90,7 +90,7 @@ describe('library view', () => {
   })
   it('includes only released + member-eligible; sold-separately stays out', () => {
     const lib = buildLibrary(o.catalog, FIXTURE_NOW)
-    expect(lib.included.map((r) => r.key).sort()).toEqual(['checkride-prep', 'library-b'])
+    expect(lib.included.map((r) => r.key).sort()).toEqual(['checkride-prep'])
     expect(lib.separate.map((r) => r.key)).toEqual(['standalone-only'])
     expect(access(o, 'standalone-only')).toBe(false)
   })

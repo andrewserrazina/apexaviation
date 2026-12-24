@@ -10,13 +10,13 @@ export const FIXTURE_NOW = new Date('2026-12-22T12:00:00Z')
 const day = (n) => new Date(FIXTURE_NOW.getTime() + n * 86_400_000).toISOString()
 const SUB = 'sub_fixture_1'
 
-// Placeholder catalog. 'future' is unreleased; 'standalone-only' is released
-// but not member eligible. Neither may appear as included.
+// Catalog fixture mirrors the approved contract: only released, explicitly
+// eligible digital learning content is included. Instructor-delivered services
+// and unreleased resources remain outside the membership.
 export const FIXTURE_CATALOG = [
-  { key: 'checkride-prep', title: 'Checkride Prep (fixture)', description: 'Placeholder for a released, member-eligible resource.', releasedAt: day(-90), memberEligible: true, standaloneCapability: 'full_private_question_bank' },
-  { key: 'library-b', title: 'Library resource B (fixture)', description: 'Placeholder for a released, member-eligible resource.', releasedAt: day(-30), memberEligible: true, standaloneCapability: null },
-  { key: 'standalone-only', title: 'Sold-separately resource (fixture)', description: 'Placeholder: released, not part of the membership.', releasedAt: day(-30), memberEligible: false, standaloneCapability: null },
-  { key: 'future', title: 'Unreleased resource (fixture)', description: 'Must never be shown.', releasedAt: null, memberEligible: true, standaloneCapability: null },
+  { key: 'checkride-prep', title: 'Private Pilot Checkride Prep', description: 'Released Private Pilot Checkride Prep digital resource.', releasedAt: day(-90), memberEligible: true, standaloneCapability: 'full_private_question_bank' },
+  { key: 'standalone-only', title: 'Instructor-delivered ground instruction', description: 'Separate instructor-delivered service; not included in digital membership.', releasedAt: day(-30), memberEligible: false, standaloneCapability: null },
+  { key: 'future', title: 'Unreleased digital resource', description: 'Not released and must never be shown as included.', releasedAt: null, memberEligible: true, standaloneCapability: null },
 ]
 
 // Event sequences per scenario, reduced through the real reducer.
