@@ -67,6 +67,7 @@ export function verifySource(ref, index, certificateKey) {
   if (typeof ref !== 'string') return false
   let m
   if ((m = ref.match(/^(14|49) CFR (\d+\.\d+[a-z]?)((\([a-zA-Z0-9]+\))*)$/))) return `${m[1]} CFR ${m[2]}` in index.cfr
+  if ((m = ref.match(/^14 CFR (\d+) appendix ([A-Z])(\([a-z]\))?$/))) return `14 CFR ${m[1]} appendix ${m[2]}` in (index.cfr_appendices ?? {})
   if ((m = ref.match(/^AIM (\d+-\d+-\d+)$/))) return m[1] in index.aim
   if ((m = ref.match(/^(FAA-H-8083-[0-9A-Z]+) ch\. (\d+)$/))) {
     const book = index.handbooks[m[1]]

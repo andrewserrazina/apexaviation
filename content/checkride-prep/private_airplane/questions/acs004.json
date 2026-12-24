@@ -7,12 +7,13 @@
     "category": "airworthiness",
     "difficulty": 2,
     "question": "You own your airplane and find a worn main tire before a trip. May you change it yourself, and what must you do afterwards?",
-    "model_answer": "Yes, if I hold a pilot certificate issued under Part 61, the airplane is not used under Part 121, 129 or 135, and the task is on the Part 43 appendix A(c) preventive maintenance list, which includes removal, installation and repair of landing gear tires, without complex assembly. Afterwards I make a maintenance record entry describing the work, the date, who did it, and my signature, certificate number and kind of certificate, and as a private pilot or higher I may approve the airplane for return to service for that work.",
+    "model_answer": "I check three things separately. May I do it: under 43.3(g), a holder of a Part 61 pilot certificate other than a sport pilot certificate may do preventive maintenance on an aircraft that pilot owns or operates, if it is not used under Part 121, 129 or 135, and removal, installation and repair of landing gear tires is on the Part 43 appendix A(c) list, provided it does not involve complex assembly. What must be recorded: under 43.9(a), a description of the work, the completion date, the name of the person who did it if someone other than the approver, and the signature, certificate number and kind of certificate of the person approving it. Who may approve return to service: under 43.7(f), a person holding at least a private pilot certificate, for preventive maintenance done under 43.3(g).",
     "explanation": "Pilot preventive maintenance is a short, specific list, not a general permission. The list and the conditions in 43.3(g) are the whole authority, and the record is what makes the work visible to the next person who relies on the airplane.",
     "common_mistakes": [
       "Treating any simple task as preventive maintenance",
       "Doing the work and not writing the entry",
-      "Assuming the rule covers a rented or club airplane without checking who operates it"
+      "Assuming the rule covers a rented or club airplane without checking who operates it",
+      "Assuming that being allowed to do the work means being allowed to approve it for return to service"
     ],
     "dpe_evaluating": "Whether the applicant knows the limits of pilot-performed maintenance and the record and return-to-service steps.",
     "real_world": "A tire change at a remote airport is a common reason this comes up. Knowing the list avoids an unauthorized repair or a missing record.",

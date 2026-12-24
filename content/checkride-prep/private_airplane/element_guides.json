@@ -4,10 +4,10 @@
     "acs": ["PA.I.B.K3a"],
     "acs_document": "FAA-S-ACS-6C",
     "provenance": "ai_draft",
-    "content_version": 1,
+    "content_version": 2,
     "learning_objective": "Decide, using 14 CFR 91.213, whether an airplane without an approved MEL may be flown with a specific item inoperative, and what must be done to the item and the records first.",
-    "plain_language": "Something on the airplane does not work. For most training airplanes, which do not have an approved Minimum Equipment List, 14 CFR 91.213(d) sets out the decision. The item must not be required by the airplane's type certification for the flight, by its equipment list or Kinds of Operations Equipment List for the kind of flight, by 91.205 or another rule for that operation, or by an Airworthiness Directive. If none of those require it, the item is removed or deactivated and placarded inoperative, and a pilot or mechanic determines that the inoperative item does not create a hazard.",
-    "expectation": "Work through the 91.213(d) conditions for a named item, in order, and say what action and record each outcome requires. Know which steps a pilot may do and which are maintenance that needs an appropriately certificated person.",
+    "plain_language": "Something on the airplane does not work. For most training airplanes, which do not have an approved Minimum Equipment List, 14 CFR 91.213(d) sets out the decision. The item must not be required by the airplane's type certification for the flight, by its equipment list or Kinds of Operations Equipment List for the kind of flight, by 91.205 or another rule for that operation, or by an Airworthiness Directive. If none of those require it, 91.213(d)(3) gives two ways to deal with the item. Either it is removed from the airplane, the cockpit control is placarded and the maintenance is recorded under 43.9, or it is deactivated and placarded \"Inoperative\"; if deactivating it involves maintenance, that work must be done and recorded under Part 43. Then 91.213(d)(4) requires a determination that the inoperative item is not a hazard to the airplane, made by a pilot certificated and appropriately rated under Part 61 or by a person certificated and appropriately rated to maintain the airplane. That determination does not authorize the pilot to remove or deactivate equipment that requires maintenance.",
+    "expectation": "Work through the 91.213(d) conditions for a named item, in order. Say whether the item will be removed or deactivated, what record that needs, who may do the work, and who determines that the airplane has no hazard from it.",
     "why_it_matters": "Inoperative equipment is found on real preflights. Getting the decision right is the difference between a legal, considered deferral and a flight in an unairworthy airplane.",
     "evaluation_methods": [
       { "method": "oral", "example": "Your rotating beacon does not work and the airplane has no MEL. Walk me through how you decide whether you can go." },
@@ -17,7 +17,7 @@
     ],
     "common_misconceptions": [
       { "misconception": "If 91.205 does not list it, it is never required.", "correction": "91.205 is only one of the four conditions in 91.213(d). Type certification requirements, the equipment list or KOEL, and Airworthiness Directives can each require the item.", "remediation": "Practise the four conditions in order on three different items." },
-      { "misconception": "Placarding the item is the whole procedure.", "correction": "The item must also be removed or deactivated, the records must reflect it, and a pilot or mechanic must determine it is not a hazard.", "remediation": "Review 91.213(d)(3) and 91.405 together." }
+      { "misconception": "Placarding the item is the whole procedure.", "correction": "The item must also be removed or deactivated. Removal is recorded under 43.9, deactivation that involves maintenance is done and recorded under Part 43, and a qualified pilot or mechanic must determine that it is not a hazard.", "remediation": "Read 91.213(d)(3) and (d)(4), then say for one item who does each step and what is written down." }
     ],
     "important_distinctions": [
       "91.213(d) applies to airplanes operated without an approved MEL; an airplane with an approved MEL follows the MEL instead.",
@@ -26,7 +26,7 @@
     "related_resources": ["ground-school:PPL-M04"],
     "technical_reviewer": null,
     "review_date": null,
-    "sources": [{ "ref": "14 CFR 91.213(d)" }, { "ref": "14 CFR 91.205" }, { "ref": "14 CFR 91.405" }, { "ref": "POH/AFM" }]
+    "sources": [{ "ref": "14 CFR 91.213(d)" }, { "ref": "14 CFR 91.205" }, { "ref": "14 CFR 91.405" }, { "ref": "POH/AFM" }, { "ref": "14 CFR 43.9(a)" }]
   },
   {
     "id": "PPL-G-I-B-K3b",

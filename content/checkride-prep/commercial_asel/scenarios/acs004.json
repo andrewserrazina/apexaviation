@@ -58,16 +58,18 @@
     "decision_points": [
       {
         "prompt": "May you replace the tire yourself?",
-        "strong_response": "Replacing landing gear tires appears on the appendix A(c) list. 43.3(g) allows a Part 61 pilot to do it on an aircraft the pilot owns or operates and that is not used under Part 121, 129 or 135. Here the pilot does not own the airplane; whether the pilot “operates” it should be confirmed, and the recorded entry and approval apply.",
+        "strong_response": "Removal and installation of landing gear tires is on the appendix A(c) list, if no complex assembly is involved. 43.3(g) covers an aircraft the pilot owns or operates that is not used under Part 121, 129 or 135. I do not own this one. 14 CFR 1.1 defines \"operate\" to include piloting without legal control, but I confirm that it covers this arrangement before touching it. If it does, I still need the right procedure and parts, a record entry under 43.9(a), and approval for return to service under 43.7(f), which my pilot certificate level allows.",
         "red_flags": [
-          "Doing it because the owner said so"
+          "Doing it because the owner said so",
+          "Treating permission to do the work as the record or the return-to-service approval"
         ]
       },
       {
         "prompt": "Is the airplane airworthy to fly with the cut?",
-        "strong_response": "Airworthiness is a determination, not an opinion about how long it has been like that. Do not fly the airplane if it is not in a condition for safe operation under 91.7(a); get the tire evaluated and replaced.",
+        "strong_response": "A cut does not by itself settle it either way. I determine whether the airplane is in condition for safe flight (91.7(b)) by comparing the cut with the tire and airplane manufacturers' inspection limits, for example its depth and whether cord is exposed. If it exceeds the limits, or I cannot tell, the airplane does not fly until the tire is replaced or a qualified mechanic evaluates it. How long it has been there does not matter.",
         "red_flags": [
-          "Assuming a known defect is acceptable"
+          "Accepting it because it has been like that for a while",
+          "Deciding either way without checking the inspection limits"
         ]
       },
       {
@@ -91,6 +93,18 @@
       },
       {
         "ref": "14 CFR 121.1"
+      },
+      {
+        "ref": "14 CFR 43 appendix A(c)"
+      },
+      {
+        "ref": "14 CFR 43.7(f)"
+      },
+      {
+        "ref": "14 CFR 43.9(a)"
+      },
+      {
+        "ref": "14 CFR 1.1"
       }
     ]
   }
