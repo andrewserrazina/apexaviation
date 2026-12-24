@@ -1,5 +1,5 @@
 source audit findings: 0 {}
-resolution ledger: 45 rows applied, 8 text conflicts awaiting an instructor, 4 unresolved
+resolution ledger: 50 rows applied, 8 text conflicts awaiting an instructor, 1 unresolved
 PPL-Q-I-A-001	text_conflict	caveats: Says student solo cross-country carriage requirements are in 61.51(i). 61.51(i) is "Presentation of required d
 PPL-Q-GAP2-IX-20	text_conflict	text: Describes subpart F as large and turbine multiengine airplanes. The current eCFR 91.501(a) reads large airplan
 IRA-Q-I-B-024	text_conflict	text: Same subpart F wording as PPL-Q-GAP2-IX-20.
@@ -8,7 +8,4 @@ PPL-Q-A3-CERT-01	text_conflict	caveats: Caveat says Part 47 is not in the index 
 CAS-Q-I-B-001	text_conflict	text: Says registration duration is in part 47 and is not in the verified source set.
 CAS-Q-I-B-006	text_conflict	caveats: Caveat says Part 43 text is not in the verified source set and follows the PHAK summary.
 CAS-Q-I-A-003	text_conflict	caveats: Says Part 119 is not in the verified source set.
-PA.I.H.K1j	unresolved	no_source_found
-CAS-Q-I-A-004, CAS-Q-I-A-005	unresolved	definition_not_indexed
-IRA-Q-II-B-009	unresolved	requirement_not_indexed
-CAS-R-01	unresolved	part_not_indexed
+CAS-Q-I-A-004, CAS-Q-I-A-005	unresolved	definition_partly_sourced

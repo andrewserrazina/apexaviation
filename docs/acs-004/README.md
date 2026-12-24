@@ -8,8 +8,8 @@ published or released. No migration, entitlement, pricing or Stripe file was tou
 - Index extended additively from the official eCFR at the same issue date the index already used (2026-12-11):
   14 CFR parts 39, 43, 47, 67, 93, 119, 121, 135, 136, 141, 142 (869 sections), provenance under `supplements` in
   `content/checkride-prep/sources/index.json`. Reproduce or verify with `node scripts/acs/extend_source_index.mjs [--check]`.
-- **53 of 53 audit findings now clear** (20 unindexed-part, 28 rule-not-cited, 5 AIM-not-cited). 45 ledger rows
-  (`content/acs-sources/resolutions.json`, applied by `scripts/acs/apply_source_resolutions.mjs`) added 65 citations.
+- **53 of 53 audit findings now clear** (20 unindexed-part, 28 rule-not-cited, 5 AIM-not-cited). 50 ledger rows
+  (`content/acs-sources/resolutions.json`, applied by `scripts/acs/apply_source_resolutions.mjs`) added 69 citations (65 for the 53 findings, 4 for the follow-up).
   Regulation sections were read in the eCFR text; AIM 1-1-9, 5-1-14, 5-4-21 were read on faa.gov. Other AIM refs
   were matched by index title only and are marked *index only* in the review desk.
 - The audit also got stricter: an indexed supplement part must now be cited, not just mentioned (`part_not_cited`).
@@ -18,13 +18,25 @@ published or released. No migration, entitlement, pricing or Stripe file was tou
   91.501(a) says turbojet-powered multiengine (`PPL-Q-GAP2-IX-20`, `IRA-Q-I-B-024`, `CAS-Q-IX-D-004`); stale
   "not in the verified source set" caveats now answerable (`PPL-Q-A3-CERT-01`, `CAS-Q-I-B-001`, `CAS-Q-I-B-006`,
   `CAS-Q-I-A-003`).
-- **Unresolved (4):**
-  - `PA.I.H.K1j` hypothermia: not in PHAK, AFH or AIM 8-1-1 (full text searched); FAA-H-8083-2A could not be retrieved.
-    No item written.
-  - Holding out and common carriage (`CAS-Q-I-A-004/005`): defined in 14 CFR part 110, not indexed.
-  - EFB authorization for parts 121/125/135/91K (`IRA-Q-II-B-009`): no indexed section.
-  - Part 5 mention in `CAS-R-01`: not indexed.
-- `PA.I.B.K2` (preventive maintenance) was blocked on Part 43; now covered by one question and one guide.
+- **Follow-up pass (authorized narrow correction): the four remaining gaps.** Each source was retrieved with curl and
+  read before any citation was added. `extend_source_index.mjs` now also fetches the two non-CFR sources, fails if
+  expected phrases are missing, and records URL, retrieval date and a SHA-256 of the retrieved text under
+  `faa_publications` / `additional_advisory_circulars`; parts 5 and 110 were added to the eCFR supplement (27 sections).
+  Gaps were not forced: 3 resolved, 1 partly resolved.
+
+  | Gap | Result | Source retrieved | What it does and does not support |
+  |---|---|---|---|
+  | `PA.I.H.K1j` hypothermia | **Resolved.** New draft `PPL-Q-A4-HT-01`; block removed from the mapping ledger | https://www.faa.gov/blog/clearedfortakeoff/aeromedical-advisory-pilots-guide-hypothermia-and-hyperthermia (FAA Federal Air Surgeon advisory, last updated 2026-07-01) | Shivering, impairment while feeling alert, act early and land if it persists, cabin heat and CO, pulse-oximeter caveats, medications, survival equipment. No temperature thresholds or stages, so the item gives none. It is a single advisory page, not one of the references the ACS lists for Task I.H. |
+  | EFB authorization (`IRA-Q-II-B-009`) | **Resolved**, cites `AC 120-76E` | https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-76E_FAA_Web.pdf (dated 6/12/24) | Sections 1, 12, 13: part 91K, 121, 125 and 135 operators seeking EFB authorization obtain or apply for OpSpec/MSpec/LOA A061. This is guidance, not a regulation. FAA Order 8900.1 was not retrieved or needed. |
+  | Part 5 (`CAS-R-01`) | **Resolved**, cites `14 CFR 5.1` | https://www.ecfr.gov/current/title-14/chapter-I/subchapter-A/part-5 (retrieved through the eCFR API, issue 2026-12-11) | 5.1(c): part 5 applies to holders or applicants of a 91.147 Letter of Authorization. Says nothing further about part 5 content. |
+  | Part 110 definitions (`CAS-Q-I-A-004`, `-005`) | **Partly resolved**, cites `14 CFR 110.2` | https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-110/section-110.2 | 110.2 defines only *Noncommon carriage* (compensated operation without a holding out to others). It does not define common carriage or holding out and says nothing on operational control, so those parts and the items' own caveats stay unverified. |
+
+  The audit now also checks one-digit supplement parts (part 5). A real bug found on the way: the review desk kept only
+  the last ledger row per item, which would have shown earlier text-checked sources as unchecked; rows are now merged.
+- **Unresolved (1 target, 2 items):** the common-carriage and holding-out elements and operational control in
+  `CAS-Q-I-A-004` and `CAS-Q-I-A-005` need a primary source such as an FAA legal interpretation.
+- **Text conflicts unchanged: 8**, still unedited and listed in the ledger. Nothing in the new sources changed them.
+- `PA.I.B.K2` (preventive maintenance) was blocked on Part 43; now covered by one question and one guide. `PA.I.H.K1j` is now covered by one question.
 
 ## 2. New draft content (all `ai_draft`, unreviewed)
 
@@ -32,12 +44,12 @@ published or released. No migration, entitlement, pricing or Stripe file was tou
 |---|---:|---:|---:|
 | Element guides (original explanation, misconceptions, evaluation questions with follow-ups, risk management) | 4 | 3 | 3 |
 | Applied scenarios | 0 | 2 | 2 |
-| Oral questions | 1 | 0 | 0 |
+| Oral questions | 2 | 0 | 0 |
 
-Total 16 items. Guides carry an extra optional `risk_management` array. Low-diversity elements barely moved
-(Private 331 to 332 because `PA.I.B.K2` gained its first item, Instrument 70 to 69, Commercial 443 to 440): guides are
+Total 17 items. Guides carry an extra optional `risk_management` array. Low-diversity elements barely moved
+(Private 331 to 333 because `PA.I.B.K2` and `PA.I.H.K1j` each gained a first item, Instrument 70 to 69, Commercial 443 to 440): guides are
 not practice items and the goal was depth on commonly misunderstood elements, not the metric.
-Private K elements with practice 253 to 254/264.
+Private K elements with practice 253 to 255/264.
 
 ## 3. Resource registry
 
@@ -77,5 +89,5 @@ untouched. #432 (membership): `App.jsx`, `Layout.jsx`, entitlements untouched; d
 
 - Reviewed only by the author. Every new item and every ledger citation needs a qualified instructor.
 - Items reach the preview only after seed SQL is applied (owner action, not taken).
-- Decide: accept or reject the 8 proposed text fixes; supply a hypothermia source; add parts 110 and 5 to the index.
+- Decide: accept or reject the 8 proposed text fixes; supply a primary source for common carriage, holding out and operational control.
 - Instrument and Commercial resource registries need a curated mapping source first.

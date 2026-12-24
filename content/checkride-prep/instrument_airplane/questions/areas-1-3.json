@@ -2066,6 +2066,10 @@
       {
         "ref": "14 CFR 135.1",
         "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "AC 120-76E",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },

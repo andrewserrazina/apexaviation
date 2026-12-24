@@ -1,0 +1,34 @@
+[
+  {
+    "id": "PPL-Q-A4-HT-01",
+    "acs": [
+      "PA.I.H.K1j"
+    ],
+    "category": "aeromedical",
+    "difficulty": 2,
+    "question": "It is a cold morning and you start to shiver in the cockpit an hour into a cross-country. Why does it matter, and what do you do?",
+    "model_answer": "Shivering is the first sign of hypothermia, which is body temperature that is too low. Even mild hypothermia can compromise safety of flight, and as core temperature drops I can be impaired even while I still feel alert. So I address it early: use the cabin heat, and if the problem persists I make a precautionary landing. I also remember that cabin heat varies in effectiveness and that carbon monoxide risk, while low, is always present, and that illness and some medications can interfere with how my body regulates temperature.",
+    "explanation": "The FAA Federal Air Surgeon describes body temperature as the balance between heat produced and heat lost, and says mild hypothermia can affect flying before it feels serious. The point is to act on the first signs, not to wait until performance visibly suffers.",
+    "common_mistakes": [
+      "Treating shivering as only an annoyance",
+      "Waiting to see whether it passes before acting",
+      "Assuming cabin heat removes the risk, ignoring carbon monoxide",
+      "Not considering medications or illness"
+    ],
+    "dpe_evaluating": "Whether the applicant recognizes hypothermia as a safety-of-flight issue and has a plan to act early.",
+    "real_world": "Cold-weather flights, unheated ramp time before departure and long flights in an under-heated cabin all put a pilot in this situation.",
+    "requirement_level": "recommended",
+    "caveats": "This is FAA advisory guidance, not a regulation. It does not give temperature thresholds or stage definitions, so none are stated here. Aircraft heating systems are aircraft specific; use the POH/AFM.",
+    "follow_ups": [
+      "Your pulse oximeter reads low and your fingers are cold. What might explain it, and what is the fix?",
+      "Your oximeter reads 100 percent at 10,000 feet MSL while the cabin heat is on. How do you treat that number?",
+      "What survival equipment would you carry for the season, and why?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA Aeromedical Advisory: Hypothermia and Hyperthermia",
+        "note": "Retrieved and read in full 2026-12-24; statements are limited to that page."
+      }
+    ]
+  }
+]

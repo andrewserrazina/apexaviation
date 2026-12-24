@@ -122,7 +122,29 @@ describe('review desk', () => {
     expect(filterRows(rows, { ...DEFAULT_FILTERS, q: 'circling' }).length).toBe(1)
   })
 
+  it('keeps every checked source when an item has more than one ledger row', () => {
+    const v = indexResolutions(resolutions).verified.get('CAS-R-01')
+    expect(v.refs.has('14 CFR 91.146') && v.refs.has('14 CFR 5.1')).toBe(true)
+  })
+
   it('every ledger row targets a real item with sources that exist in the content', () => {
-    expect(indexResolutions(resolutions).verified.size).toBe(resolutions.rows.length)
+    expect(indexResolutions(resolutions).verified.size).toBe(new Set(resolutions.rows.map((r) => r.item)).size)
+  })
+})
+
+describe('ACS-004 source gaps', () => {
+  const idx = readJson('content/checkride-prep/sources/index.json')
+  it('records provenance for the non-CFR sources and indexes parts 5 and 110', () => {
+    const pub = idx.faa_publications['FAA Aeromedical Advisory: Hypothermia and Hyperthermia']
+    expect(pub.url).toMatch(/^https:\/\/www\.faa\.gov\//)
+    expect(pub.textSha256).toMatch(/^[0-9a-f]{64}$/)
+    expect(idx.additional_advisory_circulars['AC 120-76E'].status).toMatch(/not a regulation/)
+    expect(idx.cfr['14 CFR 110.2']).toBe('Definitions')
+    expect(idx.cfr['14 CFR 5.1']).toBe('Applicability')
+  })
+  it('keeps the unresolved list explicit and narrow', () => {
+    expect(resolutions.unresolved.map((u) => u.target)).toEqual(['CAS-Q-I-A-004, CAS-Q-I-A-005'])
+    expect(resolutions.resolvedGaps.map((g) => g.status)).toEqual(['resolved', 'resolved', 'resolved', 'partly_resolved'])
+    expect(resolutions.textConflicts).toHaveLength(8)
   })
 })

@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const INDEX_PATH = join(ROOT, 'content/checkride-prep/sources/index.json')
-export const PARTS = [39, 43, 47, 67, 93, 119, 121, 135, 136, 141, 142]
+export const PARTS = [5, 39, 43, 47, 67, 93, 110, 119, 121, 135, 136, 141, 142]
 
 export function parseSections(xml, part) {
   const out = {}
@@ -40,6 +40,48 @@ async function fetchPart(date, part) {
   }
 }
 
+// APEX-ACS-004: primary sources that are not CFR sections. Each is fetched, must contain the
+// listed phrases (so a moved or rewritten page fails loudly), and is recorded with a SHA-256
+// of the retrieved text. The index holds provenance only, never the source text.
+export const NON_CFR = [
+  {
+    bucket: 'faa_publications',
+    ref: 'FAA Aeromedical Advisory: Hypothermia and Hyperthermia',
+    meta: { title: "Aeromedical Advisory: A Pilot's Guide to Hypothermia and Hyperthermia", author: 'Dr. Susan Northrup, FAA Federal Air Surgeon', publisher: 'Federal Aviation Administration', pageLastUpdated: '2026-07-01' },
+    url: 'https://www.faa.gov/blog/clearedfortakeoff/aeromedical-advisory-pilots-guide-hypothermia-and-hyperthermia',
+    kind: 'html',
+    phrases: ['Even mild hypothermia can compromise safety of flight', 'pulse oximeter', 'precautionary landing', 'Carry at least some survival equipment'],
+  },
+  {
+    bucket: 'additional_advisory_circulars',
+    ref: 'AC 120-76E',
+    meta: { title: 'Authorization for Use of Electronic Flight Bags', date: '2024-06-12', status: 'guidance, not a regulation' },
+    url: 'https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-76E_FAA_Web.pdf',
+    kind: 'pdf',
+    phrases: ['AC No: 120-76E', 'part 91K, 121, 125, or 135', 'A061'],
+  },
+]
+
+async function fetchNonCfr(src) {
+  const res = await fetch(src.url)
+  if (!res.ok) throw new Error(`${src.url}: HTTP ${res.status}`)
+  let text
+  if (src.kind === 'pdf') {
+    const { mkdtempSync } = await import('node:fs')
+    const { tmpdir } = await import('node:os')
+    const { execFileSync } = await import('node:child_process')
+    const dir = mkdtempSync(join(tmpdir(), 'acs-src-'))
+    writeFileSync(join(dir, 'a.pdf'), Buffer.from(await res.arrayBuffer()))
+    text = execFileSync('pdftotext', ['-layout', join(dir, 'a.pdf'), '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  } else {
+    text = (await res.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ')
+  }
+  const flat = text.replace(/\s+/g, ' ').replace(/[\u2018\u2019]/g, "'")
+  for (const p of src.phrases) if (!flat.includes(p)) throw new Error(`${src.url}: expected text not found: ${p}`)
+  const { createHash } = await import('node:crypto')
+  return { sha256: createHash('sha256').update(flat).digest('hex') }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const index = JSON.parse(readFileSync(INDEX_PATH, 'utf8'))
   const date = index.editions.ecfr_title_14_issue_date
@@ -57,6 +99,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     added += absent.length
     if (absent.length && !supplements.some((s) => s.part === part)) {
       supplements.push({ part: `14 CFR part ${part}`, source: url, issueDate: date, retrieved: new Date().toISOString().slice(0, 10), sections: keys.length })
+    }
+  }
+  for (const src of NON_CFR) {
+    const { sha256 } = await fetchNonCfr(src)
+    index[src.bucket] ??= {}
+    if (check) { if (!(src.ref in index[src.bucket])) missing++; continue }
+    if (!(src.ref in index[src.bucket])) {
+      index[src.bucket][src.ref] = { ...src.meta, url: src.url, retrieved: new Date().toISOString().slice(0, 10), textSha256: sha256, textChecks: src.phrases }
+      added++
     }
   }
   if (check) {

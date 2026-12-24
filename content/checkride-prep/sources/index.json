@@ -1321,7 +1321,34 @@
   "14 CFR 142.65": "Limitations",
   "14 CFR 142.71": "Applicability",
   "14 CFR 142.73": "Recordkeeping requirements",
-  "14 CFR 142.81": "Conduct of other approved courses"
+  "14 CFR 142.81": "Conduct of other approved courses",
+  "14 CFR 5.1": "Applicability",
+  "14 CFR 5.3": "Definitions",
+  "14 CFR 5.5": "General requirements",
+  "14 CFR 5.7": "Requirements for domestic, flag, and supplemental operations",
+  "14 CFR 5.9": "Requirements for commuter and on-demand operations or passenger-carrying flights for compensation or hire",
+  "14 CFR 5.11": "Requirements for production certificate holders that are holders or licensees of a type certificate for the same product",
+  "14 CFR 5.13": "Requirements for type certificate holders or licensees applying for a production certificate for the same product",
+  "14 CFR 5.15": "Requirements for type certificate holders that allow another person to use the type certificate to obtain a production certificate for the same product",
+  "14 CFR 5.17": "Organizational system description",
+  "14 CFR 5.19": "Implementation plan",
+  "14 CFR 5.21": "Safety policy",
+  "14 CFR 5.23": "Safety accountability and authority",
+  "14 CFR 5.25": "Designation and responsibilities of required safety management personnel",
+  "14 CFR 5.27": "Coordination of emergency response planning",
+  "14 CFR 5.51": "Applicability",
+  "14 CFR 5.53": "System analysis and hazard identification",
+  "14 CFR 5.55": "Safety risk assessment and control",
+  "14 CFR 5.57": "Notification of hazards to interfacing persons",
+  "14 CFR 5.71": "Safety performance monitoring and measurement",
+  "14 CFR 5.73": "Safety performance assessment",
+  "14 CFR 5.75": "Continuous improvement",
+  "14 CFR 5.91": "Competencies and training",
+  "14 CFR 5.93": "Safety communication",
+  "14 CFR 5.95": "SMS documentation",
+  "14 CFR 5.97": "SMS records",
+  "14 CFR 110.1": "Applicability",
+  "14 CFR 110.2": "Definitions"
  },
  "aim": {
   "9-1-4": "GENERAL DESCRIPTION OF EACH CHART SERIES",
@@ -1876,6 +1903,52 @@
    "issueDate": "2026-12-11",
    "retrieved": "2026-12-23",
    "sections": 31
+  },
+  {
+   "part": "14 CFR part 5",
+   "source": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-14.xml?part=5",
+   "issueDate": "2026-12-11",
+   "retrieved": "2026-12-24",
+   "sections": 25
+  },
+  {
+   "part": "14 CFR part 110",
+   "source": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-14.xml?part=110",
+   "issueDate": "2026-12-11",
+   "retrieved": "2026-12-24",
+   "sections": 2
   }
- ]
+ ],
+ "faa_publications": {
+  "FAA Aeromedical Advisory: Hypothermia and Hyperthermia": {
+   "title": "Aeromedical Advisory: A Pilot's Guide to Hypothermia and Hyperthermia",
+   "author": "Dr. Susan Northrup, FAA Federal Air Surgeon",
+   "publisher": "Federal Aviation Administration",
+   "pageLastUpdated": "2026-07-01",
+   "url": "https://www.faa.gov/blog/clearedfortakeoff/aeromedical-advisory-pilots-guide-hypothermia-and-hyperthermia",
+   "retrieved": "2026-12-24",
+   "textSha256": "926d13ebfb90f5da0448493b8e56c5383b217898060760d9ab1ef39ec9789d97",
+   "textChecks": [
+    "Even mild hypothermia can compromise safety of flight",
+    "pulse oximeter",
+    "precautionary landing",
+    "Carry at least some survival equipment"
+   ]
+  }
+ },
+ "additional_advisory_circulars": {
+  "AC 120-76E": {
+   "title": "Authorization for Use of Electronic Flight Bags",
+   "date": "2024-06-12",
+   "status": "guidance, not a regulation",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-76E_FAA_Web.pdf",
+   "retrieved": "2026-12-24",
+   "textSha256": "3e0f3b31fc96f1950438c01e6dcdcc81f8631a5ad807e24bb44326e9cecfa858",
+   "textChecks": [
+    "AC No: 120-76E",
+    "part 91K, 121, 125, or 135",
+    "A061"
+   ]
+  }
+ }
 }

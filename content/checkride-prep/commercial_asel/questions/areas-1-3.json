@@ -169,6 +169,10 @@
       {
         "ref": "14 CFR 119.1",
         "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 110.2",
+        "note": "APEX-ACS-004 source resolution"
       }
     ],
     "aircraft_class": "common"
@@ -206,6 +210,10 @@
       },
       {
         "ref": "14 CFR 119.1",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 110.2",
         "note": "APEX-ACS-004 source resolution"
       }
     ],

@@ -32,7 +32,7 @@ describe('elementApplicability', () => {
 describe('Private Pilot K/R gaps after APEX-ACS-003', () => {
   it('has no actionable gap; the remaining unpracticed elements are classified, not hidden', () => {
     expect(report.withoutPractice).toEqual([])
-    expect(report.excluded.map((e) => e.kind).sort()).toEqual(['archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'blocked', 'not_asel'])
+    expect(report.excluded.map((e) => e.kind).sort()).toEqual(['archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'archived', 'not_asel'])
     for (const e of report.excluded.filter((x) => x.kind === 'blocked')) expect(e.reason).toMatch(/source/i)
   })
 

@@ -16,7 +16,7 @@ const INDEXED_PARTS = new Set([...new Set(Object.keys(INDEX.cfr).map((k) => k.re
 const SUPPLEMENT_PARTS = new Set((INDEX.supplements ?? []).map((s) => s.part.replace('14 CFR part ', '')))
 const SECTION = /\b(61|68|71|91|830)\.(\d{1,3}[a-z]?)\b(?!\s*(?:percent|degrees|knots|nm|miles))/g
 const AIM = /\bAIM (\d{1,2}-\d{1,2}-\d{1,2})\b/g
-const PART = /\b[Pp]arts? (\d{2,3})\b/g
+const PART = /\b[Pp]arts? (\d{1,3})\b/g
 
 export function textOf(item) {
   const { sources, id, acs, ...rest } = item
@@ -40,6 +40,8 @@ export function auditItem(item) {
   }
   for (const m of text.matchAll(AIM)) if (!cited.includes(`AIM ${m[1]}`)) findings.push({ kind: 'aim_not_cited', detail: `text mentions AIM ${m[1]}` })
   for (const m of text.matchAll(PART)) {
+    // one- and two-digit parts that are not supplements (part 1, part 91) are common prose, not reliance
+    if (m[1].length < 2 && !SUPPLEMENT_PARTS.has(m[1])) continue
     if (!INDEXED_PARTS.has(m[1])) findings.push({ kind: 'unindexed_part', detail: `text relies on part ${m[1]}, which the source index does not contain` })
     // APEX-ACS-004: an indexed part must also be cited, not merely mentioned.
     else if (SUPPLEMENT_PARTS.has(m[1]) && !cited.some((c) => new RegExp(`CFR ${m[1]}\\.`).test(c))) findings.push({ kind: 'part_not_cited', detail: `text relies on part ${m[1]}, but no source cites a section of it` })

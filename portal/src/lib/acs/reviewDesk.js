@@ -28,7 +28,12 @@ export function programOf(itemKey = '') {
 export function indexResolutions(resolutions) {
   const verified = new Map()
   for (const r of resolutions?.rows ?? []) {
-    verified.set(r.item, { refs: new Set(r.add), checkedAgainst: r.verifiedAgainst })
+    // An item can have several rows (one per source batch); keep every checked ref and note.
+    const prev = verified.get(r.item)
+    verified.set(r.item, {
+      refs: new Set([...(prev?.refs ?? []), ...r.add]),
+      checkedAgainst: [prev?.checkedAgainst, r.verifiedAgainst].filter(Boolean).join(' | '),
+    })
   }
   const conflicts = new Map()
   for (const c of resolutions?.textConflicts ?? []) conflicts.set(c.item, [...(conflicts.get(c.item) ?? []), c])

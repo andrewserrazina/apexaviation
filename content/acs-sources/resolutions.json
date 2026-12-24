@@ -386,6 +386,46 @@
     "14 CFR 91.213"
    ],
    "verifiedAgainst": "eCFR 2026-12-11 14 CFR 91.213."
+  },
+  {
+   "item": "CAS-Q-I-A-004",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 110.2"
+   ],
+   "verifiedAgainst": "eCFR title 14 issue 2026-12-11, 14 CFR 110.2: defines Noncommon carriage as an aircraft operation for compensation or hire that does not involve a holding out to others. 110.2 does not define common carriage or holding out on their own."
+  },
+  {
+   "item": "CAS-Q-I-A-005",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 110.2"
+   ],
+   "verifiedAgainst": "eCFR title 14 issue 2026-12-11, 14 CFR 110.2: Noncommon carriage = compensated operation without a holding out to others (the regulation's term for what the item calls private carriage). Common carriage and holding out are not defined there."
+  },
+  {
+   "item": "IRA-Q-II-B-009",
+   "status": "resolved_cited",
+   "add": [
+    "AC 120-76E"
+   ],
+   "verifiedAgainst": "AC 120-76E (6/12/24) sections 1, 12, 13: part 91K, 121, 125 and 135 operators seeking EFB authorization should obtain, or must apply for, OpSpec/MSpec/LOA A061. The AC is guidance, not a regulation."
+  },
+  {
+   "item": "CAS-R-01",
+   "status": "resolved_cited",
+   "add": [
+    "14 CFR 5.1"
+   ],
+   "verifiedAgainst": "eCFR title 14 issue 2026-12-11, 14 CFR 5.1(c): part 5 applies to any person that holds or applies for a Letter of Authorization issued under 91.147."
+  },
+  {
+   "item": "PPL-Q-A4-HT-01",
+   "status": "resolved_cited",
+   "add": [
+    "FAA Aeromedical Advisory: Hypothermia and Hyperthermia"
+   ],
+   "verifiedAgainst": "FAA Federal Air Surgeon advisory page (last updated 2026-07-01), read in full: mild hypothermia, shivering, early action and precautionary landing, cabin heat and CO, oximeter vasoconstriction caveat, medications, survival equipment."
   }
  ],
  "textConflicts": [
@@ -440,28 +480,45 @@
  ],
  "unresolved": [
   {
-   "target": "PA.I.H.K1j",
-   "kind": "no_source_found",
-   "detail": "Hypothermia. Searched the full text of FAA-H-8083-25C (PHAK) and FAA-H-8083-3C (AFH) and AIM chapter 8 section 1; none mentions hypothermia. FAA-H-8083-2A (Risk Management Handbook) could not be retrieved in this session (faa.gov returned an HTML page instead of the PDF), so it is unchecked. No hypothermia item was written.",
-   "ownerAction": "Provide an FAA source for hypothermia (check FAA-H-8083-2A and FAA Aeromedical Safety publications) and add it to the index."
-  },
-  {
    "target": "CAS-Q-I-A-004, CAS-Q-I-A-005",
-   "kind": "definition_not_indexed",
-   "detail": "Holding out and common carriage are defined in 14 CFR 110.2, which is not in the source index. Items still say the definitions are unverified.",
-   "ownerAction": "Add part 110 to the index and re-read before approval."
+   "kind": "definition_partly_sourced",
+   "detail": "14 CFR 110.2 now supports only the noncommon-carriage definition (compensation or hire without a holding out to others). It does not define common carriage or holding out, and says nothing about operational control. Those parts of the two items, and their own 'not in the verified source set' caveats, remain unverified and need an FAA primary source (for example the FAA's legal interpretations) before approval.",
+   "ownerAction": "Provide or approve a primary source for the common carriage and holding-out elements and for operational control."
+  }
+ ],
+ "resolvedGaps": [
+  {
+   "target": "PA.I.H.K1j",
+   "was": "no_source_found",
+   "status": "resolved",
+   "by": "PPL-Q-A4-HT-01",
+   "source": "FAA Aeromedical Advisory: Hypothermia and Hyperthermia",
+   "url": "https://www.faa.gov/blog/clearedfortakeoff/aeromedical-advisory-pilots-guide-hypothermia-and-hyperthermia",
+   "limits": "A single FAA advisory page, not one of the references the ACS lists for Task I.H. It gives no temperature thresholds or stages, so the item states none."
   },
   {
    "target": "IRA-Q-II-B-009",
-   "kind": "requirement_not_indexed",
-   "detail": "The EFB authorization requirement for parts 121, 125, 135 and 91K comes from operations specifications and guidance, not a section in the index.",
-   "ownerAction": "Instructor to verify or soften the statement."
+   "was": "requirement_not_indexed",
+   "status": "resolved",
+   "source": "AC 120-76E",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-76E_FAA_Web.pdf",
+   "limits": "Advisory circular guidance. FAA Order 8900.1 was not retrieved and was not needed for the claim."
   },
   {
    "target": "CAS-R-01",
-   "kind": "part_not_indexed",
-   "detail": "The text mentions part 5 (safety management systems). Part 5 is not in the index.",
-   "ownerAction": "Add part 5 to PARTS in extend_source_index.mjs if the statement is kept."
+   "was": "part_not_indexed",
+   "status": "resolved",
+   "source": "14 CFR 5.1",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-A/part-5",
+   "limits": "Supports that part 5 applies to 91.147 Letter of Authorization holders; the row does not describe part 5 requirements in detail."
+  },
+  {
+   "target": "CAS-Q-I-A-004, CAS-Q-I-A-005",
+   "was": "definition_not_indexed",
+   "status": "partly_resolved",
+   "source": "14 CFR 110.2",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-110/section-110.2",
+   "limits": "See unresolved."
   }
  ]
 }
