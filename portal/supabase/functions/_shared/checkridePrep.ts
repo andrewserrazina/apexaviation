@@ -37,6 +37,8 @@ export interface AccessInput {
   privatePilotUnlocked: boolean
   /** Certificate keys with an unrevoked checkride_entitlements row. */
   activeEntitlements: string[]
+  /** member_has_active_membership(): All-Access covers every released product. */
+  hasMembership?: boolean
 }
 
 export type AccessDecision =
@@ -45,9 +47,10 @@ export type AccessDecision =
 
 export function decideAccess(input: AccessInput): AccessDecision {
   const entitled =
-    input.certificateKey === 'private_airplane'
+    input.hasMembership === true ||
+    (input.certificateKey === 'private_airplane'
       ? input.privatePilotUnlocked
-      : input.activeEntitlements.includes(input.certificateKey)
+      : input.activeEntitlements.includes(input.certificateKey))
   if (input.isAdmin) return { allowed: true, preview: !input.isPublic }
   if (!input.isPublic) return { allowed: false, reason: 'not_released' }
   if (!entitled) return { allowed: false, reason: 'not_entitled' }
