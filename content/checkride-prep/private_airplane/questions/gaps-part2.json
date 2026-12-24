@@ -3347,7 +3347,7 @@
     "dpe_evaluating": "Whether you choose equipment for terrain and water risks.",
     "real_world": "A vest in the baggage compartment is not equipment.",
     "requirement_level": "mixed",
-    "caveats": "91.509 applies to large and turbine multiengine overwater operations; 91.205(b) flotation applies for hire.",
+    "caveats": "91.509 is in subpart F. Under 91.501(a), subpart F applies to large airplanes and turbojet-powered multiengine civil airplanes of U.S. registry, and to fractional ownership program aircraft operating under subpart K when common carriage is not involved, subject to the exceptions in 91.501(a). 91.205(b) flotation applies for hire.",
     "follow_ups": [
       "How long can you expect to function in cold water?"
     ],

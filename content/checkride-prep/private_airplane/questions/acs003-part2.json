@@ -475,7 +475,7 @@
     "dpe_evaluating": "Whether the applicant can name the required aircraft certificates, their location and how to check their status.",
     "real_world": "Make checking the registration expiration date part of the preflight paperwork.",
     "requirement_level": "regulatory",
-    "caveats": "The registration validity period is set in 14 CFR Part 47, which is not in this repository's source index; an instructor must confirm the current period before this item is approved.",
+    "caveats": "An initial registration certificate issued under 47.31 expires seven years after the last day of the month in which it is issued (14 CFR 47.40(a)). Check the date printed on the certificate.",
     "follow_ups": [
       "What else must be in the airplane?",
       "What happens to airworthiness if required inspections are not done?"
