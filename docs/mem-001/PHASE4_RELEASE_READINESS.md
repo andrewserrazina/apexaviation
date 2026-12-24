@@ -46,7 +46,7 @@ The available connector list exposes only **Apex Aviation with `livemode=true`**
 
 ## Verification
 
-- PR #432 final CI at `034d80484e5b3122980d60f1e0cf20a73dba37e1`: `lint-test-build` passed; Cloudflare Pages checks passed; Workers Builds passed; Supabase Preview skipped by provider configuration.
+- PR #432 CI at `a2dc8e60b2bf24455e23e03db3e3e220de20689d`: `lint-test-build` passed; Cloudflare Pages checks passed; Workers Builds passed; Supabase Preview skipped by provider configuration.
 - Focused portal tests: `npm test -- --run test/membershipBilling.test.js test/allAccessEntitlements.test.js test/allAccessMembership.pglite.test.js test/entitlementsLoader.test.js test/checkrideBinderGating.test.js test/membershipReconciliation.test.js test/membershipSchedulerManifest.test.js` — **97 passed across 7 files**.
 - Full portal suite: **2,255 passed, 7 failed across 5 files**. The failures are outside this diff: the known CRLF-sensitive `centralTexasConversionSprint` assertion plus existing analytics inventory/exclusions, instructor compensation PGlite hook timeouts, and lab evidence isolation timeout. No membership test failed in the full run.
 - Portal lint: passed with existing warnings; no new lint error.
