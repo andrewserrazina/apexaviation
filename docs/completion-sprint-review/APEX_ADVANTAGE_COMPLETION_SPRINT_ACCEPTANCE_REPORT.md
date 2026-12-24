@@ -3,8 +3,9 @@
 **Prepared:** 2026-12-24  
 **Scope:** coordinated read-only audit and local verification  
 **Release recommendation:** **NO-GO — READY FOR OWNER REVIEW, not release-authorized**  
-**Membership PR #432 current head:** `d931d21`
-**CI status at finalization:** `lint-test-build`, Cloudflare Pages, and Workers Builds passed; Supabase Preview skipped by provider configuration.
+**Membership PR #432 current head:** `f6b24b7`
+**Implementation baseline with CI verification:** `d931d21` — `lint-test-build`, Cloudflare Pages, and Workers Builds passed; Supabase Preview skipped by provider configuration.
+**Report-packaging follow-up:** `f6b24b7` is documentation-only; no source or release behavior changed.
 **ACS worktrees:** preserved; no active ACS branch was edited, merged, deployed, seeded, or published.
 
 ## 1. Executive summary
