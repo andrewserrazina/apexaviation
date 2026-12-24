@@ -1,4 +1,5 @@
-import { Redirect, Tabs } from 'expo-router'
+import { useEffect } from 'react'
+import { Redirect, Tabs, useSegments } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { useAuth } from '../../contexts/AuthContext'
 import { BootstrapProvider } from '../../contexts/BootstrapContext'
@@ -6,6 +7,7 @@ import { NotificationsProvider } from '../../contexts/NotificationsContext'
 import { LoadingState } from '../../components/StateViews'
 import { AppHeader } from '../../components/AppHeader'
 import { colors, fonts } from '../../constants/theme'
+import { routeFromSegments, trackEngagement } from '../../lib/engagement'
 
 // Protected-routing guard, app side: a signed-out learner (or one whose
 // session is still resolving) never sees any tab's content. Also mounts
@@ -38,7 +40,18 @@ export default function AppLayout() {
   )
 }
 
+// AA-UX-002: app_screen_viewed per focused route pattern (kill switch in
+// lib/engagement). Consecutive repeats of the same route are deduped.
+function useScreenViewTracking() {
+  const segments = useSegments()
+  const route = routeFromSegments(segments)
+  useEffect(() => {
+    if (route) void trackEngagement('app_screen_viewed', { route })
+  }, [route])
+}
+
 function AppTabs() {
+  useScreenViewTracking()
   return (
     <Tabs
       screenOptions={{

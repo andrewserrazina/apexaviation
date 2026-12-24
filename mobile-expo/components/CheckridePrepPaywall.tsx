@@ -1,7 +1,9 @@
+import { useEffect } from 'react'
 import { View, StyleSheet } from 'react-native'
 import { useBootstrapContext } from '../contexts/BootstrapContext'
 import { useCheckridePrepPurchase } from '../hooks/useCheckridePrepPurchase'
 import { colors, spacing } from '../constants/theme'
+import { trackEngagement } from '../lib/engagement'
 import { AppText } from './AppText'
 import { Button } from './Button'
 
@@ -20,10 +22,16 @@ interface CheckridePrepPaywallProps {
   // out. StateViews.tsx's full-screen LockedState (every other caller)
   // has no heading of its own and keeps the default.
   showHeading?: boolean
+  // AA-UX-002 paywall_viewed surface. Home's teaser passes
+  // 'native_home_paywall'; LockedState keeps the default.
+  surface?: 'native_home_paywall' | 'native_locked_state'
 }
 
-export function CheckridePrepPaywall({ showHeading = true }: CheckridePrepPaywallProps = {}) {
+export function CheckridePrepPaywall({ showHeading = true, surface = 'native_locked_state' }: CheckridePrepPaywallProps = {}) {
   const bootstrap = useBootstrapContext()
+  useEffect(() => {
+    void trackEngagement('paywall_viewed', { surface })
+  }, [surface])
   const profileId = bootstrap.data?.user.id ?? null
   const { state, product, errorMessage, purchase, restore } = useCheckridePrepPurchase({
     profileId,

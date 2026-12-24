@@ -16,7 +16,7 @@ const portalStableSource = readFileSync(path.join(REPO_ROOT, 'site/portal-stable
 
 describe('showSection(): gated-section deep link falls through to dashboard', () => {
   function gateBranchSource() {
-    const start = portalStableSource.indexOf('function showSection(id) {')
+    const start = portalStableSource.indexOf('function showSection(id')
     expect(start, 'showSection() not found').toBeGreaterThan(-1)
     const end = portalStableSource.indexOf('window.apexShowSection = showSection;', start)
     expect(end, 'end of showSection() not found').toBeGreaterThan(-1)

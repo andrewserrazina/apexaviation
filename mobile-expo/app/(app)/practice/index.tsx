@@ -20,6 +20,7 @@ import {
   type AdHocPracticeKind,
 } from '../../../lib/activePracticeStorage'
 import { loadDrillProgress } from '../../../lib/drillProgressStorage'
+import { practiceModeForKind, trackEngagement } from '../../../lib/engagement'
 import { colors, spacing } from '../../../constants/theme'
 import type { MobileAcsTaskRef } from '../../../../shared/mobile-dto'
 
@@ -221,6 +222,7 @@ export default function PracticeTabScreen() {
     const title = buildAdHocTitle(kind, area)
     try {
       const result = await startAdHocPractice(area ? { acs_task_id: area.acs_task_id, session_size: sessionSize } : { session_size: sessionSize })
+      void trackEngagement('practice_session_started', { mode: practiceModeForKind(kind), question_count: result.questions.length, attempt_id: result.session_id })
       const record: ActivePracticeSession = {
         sessionId: result.session_id,
         userId: bootstrap.data!.user.id,
@@ -281,6 +283,8 @@ export default function PracticeTabScreen() {
           status={drillData.drill.status}
           estimatedMinutes={drillData.drill.estimated_minutes}
           targetAcsTasks={drillData.drill.target_acs_tasks}
+          drillId={drillData.drill.id}
+          surface="native_practice"
           onPress={() => router.push({ pathname: '/(app)/practice/[drillId]', params: { drillId: drillData.drill.id } })}
         />
       )}

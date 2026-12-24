@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "about": "AA-UX-002 unified engagement events. Canonical source for web (site/engagement-core.js is generated from this folder) and native (mobile-expo/lib/engagement). First-party only: rows go to public.analytics_events, never to GA4, Meta or any third party. See docs/ux/AA-UX-002_ENGAGEMENT_EVENT_DICTIONARY.md.",
+  "limits": {
+    "max_events_per_session": 200,
+    "max_properties_bytes": 1024,
+    "offline_queue_max_events": 100,
+    "offline_queue_max_age_hours": 168
+  },
+  "common_properties": {
+    "schema_version": "Integer, this file's schema_version.",
+    "platform": "web | ios | android.",
+    "client_event_id": "Random UUID per event. Queries dedupe on it (offline replay can deliver twice).",
+    "session_id": "Random UUID per browser tab session or app launch. Not a device id; never persisted beyond the session.",
+    "app_version": "Native only: expo-constants version string."
+  },
+  "string_formats": {
+    "slug": "^[A-Za-z0-9][A-Za-z0-9._:/\\[\\]-]{0,63}$",
+    "uuid": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+  },
+  "events": {
+    "portal_section_viewed": {
+      "source": "client",
+      "platforms": ["web"],
+      "meaning": "A web portal section became the active section after access checks. Fires for the section actually shown, so a locked bounce records dashboard with locked_redirect=true.",
+      "dedupe": { "scope": "session", "keys": ["section"] },
+      "required": ["section", "entry"],
+      "properties": {
+        "section": { "type": "enum", "values": ["dashboard", "free-resources", "dpe-questions", "radio-calls", "spin-awareness", "weight-balance", "ground-school", "checkride-prep", "mock-oral", "private-instruction", "study-packs", "checkride-binder", "dpe-library", "ask-andrew", "ai-dpe-practice", "scenarios", "progress", "missions", "pilot-journey", "vault", "success-wall", "account", "admin", "guided-notes"] },
+        "entry": { "type": "enum", "values": ["initial", "nav", "in_app"] },
+        "locked_redirect": { "type": "boolean" }
+      }
+    },
+    "next_action_shown": {
+      "source": "client",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "The Home primary next action was rendered with this rule. Once per session per rule.",
+      "dedupe": { "scope": "session", "keys": ["rule_id"] },
+      "required": ["rule_id", "action_type", "surface"],
+      "properties": {
+        "rule_id": { "type": "slug" },
+        "action_type": { "type": "enum", "values": ["class", "daily_question", "daily_drill", "review", "practice", "scenario", "lesson", "systems_lab", "oral", "booking", "upgrade", "browse", "other"] },
+        "surface": { "type": "enum", "values": ["web_home_primary", "native_home_primary"] }
+      }
+    },
+    "next_action_clicked": {
+      "source": "client",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "The student activated the Home primary next action. Every click counts (rate-capped).",
+      "dedupe": { "scope": "none", "keys": [] },
+      "required": ["rule_id", "action_type", "surface"],
+      "properties": {
+        "rule_id": { "type": "slug" },
+        "action_type": { "type": "enum", "values": ["class", "daily_question", "daily_drill", "review", "practice", "scenario", "lesson", "systems_lab", "oral", "booking", "upgrade", "browse", "other"] },
+        "surface": { "type": "enum", "values": ["web_home_primary", "native_home_primary"] }
+      }
+    },
+    "learning_content_started": {
+      "source": "client",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "Learning content the student is entitled to was opened. Viewed state only; never readiness evidence.",
+      "dedupe": { "scope": "session", "keys": ["content_type", "content_id"] },
+      "required": ["content_type", "content_id"],
+      "properties": {
+        "content_type": { "type": "enum", "values": ["module_workbook", "ground_school_module", "study_pack"] },
+        "content_id": { "type": "slug" }
+      }
+    },
+    "learning_content_completed": {
+      "source": "client",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "A completion record for the content was saved successfully (completion_basis says which). Fires only after the save succeeds.",
+      "dedupe": { "scope": "session", "keys": ["content_type", "content_id", "completion_basis"] },
+      "required": ["content_type", "content_id", "completion_basis"],
+      "properties": {
+        "content_type": { "type": "enum", "values": ["module_workbook", "ground_school_module", "study_pack"] },
+        "content_id": { "type": "slug" },
+        "completion_basis": { "type": "enum", "values": ["module_quiz_saved"] }
+      }
+    },
+    "practice_session_started": {
+      "source": "client",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "A practice session began on the client. Web creates its attempt row only at the end, so this is the only web start signal.",
+      "dedupe": { "scope": "none", "keys": [] },
+      "required": ["mode"],
+      "properties": {
+        "mode": { "type": "enum", "values": ["checkride", "rapidfire", "dpe_questions", "adhoc", "weak_area"] },
+        "question_count": { "type": "integer", "min": 1, "max": 100 },
+        "attempt_id": { "type": "uuid" }
+      }
+    },
+    "practice_session_completed": {
+      "source": "client",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "complete_mobile_practice_session() succeeded for a new completion (not already_completed). Server truth remains portal_practice_attempts.completed_at.",
+      "dedupe": { "scope": "persistent", "keys": ["attempt_id"] },
+      "required": ["mode", "attempt_id"],
+      "properties": {
+        "mode": { "type": "enum", "values": ["checkride", "rapidfire", "dpe_questions", "adhoc", "weak_area"] },
+        "question_count": { "type": "integer", "min": 1, "max": 100 },
+        "attempt_id": { "type": "uuid" }
+      }
+    },
+    "daily_drill_shown": {
+      "source": "client",
+      "platforms": ["ios", "android"],
+      "meaning": "Today's Drill card was rendered for an unfinished drill (pending or in progress) on Home or the Practice tab. An impression, not a start; once per drill per device. A daily_drills row alone only means the server offered (created) the drill.",
+      "dedupe": { "scope": "persistent", "keys": ["drill_id"] },
+      "required": ["drill_id", "surface", "status"],
+      "properties": {
+        "drill_id": { "type": "uuid" },
+        "surface": { "type": "enum", "values": ["native_home", "native_practice"] },
+        "status": { "type": "enum", "values": ["pending", "in_progress"] }
+      }
+    },
+    "daily_drill_started": {
+      "source": "client",
+      "platforms": ["ios", "android"],
+      "meaning": "The student opened today's drill and start_daily_drill_practice_session() returned a linked, unfinished session. Once per drill per device: reopening or resuming the same drill later is not a new start. Server truth for started is daily_drills.status in (in_progress, completed) with a linked attempt.",
+      "dedupe": { "scope": "persistent", "keys": ["drill_id"] },
+      "required": ["drill_id"],
+      "properties": {
+        "drill_id": { "type": "uuid" }
+      }
+    },
+    "daily_drill_completed": {
+      "source": "client",
+      "platforms": ["ios", "android"],
+      "meaning": "The drill's linked practice session completed for the first time. Server truth remains daily_drills.status='completed'.",
+      "dedupe": { "scope": "persistent", "keys": ["drill_id"] },
+      "required": ["drill_id"],
+      "properties": {
+        "drill_id": { "type": "uuid" },
+        "attempt_id": { "type": "uuid" }
+      }
+    },
+    "paywall_viewed": {
+      "source": "client",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "A purchase surface or locked state was shown. Not a conversion signal.",
+      "dedupe": { "scope": "session", "keys": ["surface", "section"] },
+      "required": ["surface"],
+      "properties": {
+        "surface": { "type": "enum", "values": ["web_unlock_modal", "native_home_paywall", "native_locked_state"] },
+        "section": { "type": "slug" }
+      }
+    },
+    "app_screen_viewed": {
+      "source": "client",
+      "platforms": ["ios", "android"],
+      "meaning": "A native route gained focus. Route is the file pattern, never parameter values.",
+      "dedupe": { "scope": "consecutive", "keys": ["route"] },
+      "required": ["route"],
+      "properties": {
+        "route": { "type": "enum", "values": ["index", "acs", "delete-account", "ground-school", "ground-school/[moduleId]", "library", "library/[packId]", "library/systems-lab", "library/systems-lab/pitot-static", "oral", "oral/session/[sessionId]", "practice", "practice/[drillId]", "practice/library", "practice/scenarios", "practice/session/[sessionId]", "profile", "review", "review/session", "training-report"] }
+      }
+    },
+    "systems_lab_opened": {
+      "source": "existing_systems_lab",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "Already emitted by the Systems Lab's own tracker (SL-001 owns that code). This module refuses to emit it, so it cannot double-count. Self-check activity, never readiness evidence.",
+      "dedupe": { "scope": "none", "keys": [] },
+      "required": [],
+      "properties": {}
+    },
+    "systems_lab_lesson_completed": {
+      "source": "existing_systems_lab",
+      "platforms": ["web", "ios", "android"],
+      "meaning": "Existing Systems Lab event used as 'systems_lab_completed' in funnels, together with systems_lab_quiz_completed. Self-check, never readiness evidence.",
+      "dedupe": { "scope": "none", "keys": [] },
+      "required": [],
+      "properties": {}
+    },
+    "purchase_verified": {
+      "source": "server_derived",
+      "platforms": [],
+      "meaning": "Not an event. Derived in SQL from checkout_session_attempts.completed_at, portal_access_purchases and apple_iap_transactions (environment='Production', revoked_at is null). Clients must never emit purchase or conversion events from this module.",
+      "dedupe": { "scope": "none", "keys": [] },
+      "required": [],
+      "properties": {}
+    }
+  }
+}

@@ -365,3 +365,27 @@ involved. GA4's Enhanced Measurement features (scroll, outbound clicks,
 file downloads, site search) are a property-level toggle in GA4 Admin, not
 something this codebase configures — see `ANALYTICS_MAINTENANCE_NOTES.md`
 for the manual checklist.
+
+---
+
+## AA-UX-002 first-party engagement events (inactive until approved)
+
+Defined in `shared/engagement/dictionary.json`, documented in
+`docs/ux/AA-UX-002_ENGAGEMENT_EVENT_DICTIONARY.md`. Emitted by `site/engagement-events.js` (web) and
+`mobile-expo/lib/engagement` (native) **only when their kill switches are on**. Both default to `off`.
+
+These do **not** go through `apexTrack()` and are **not** in `EVENT_ALLOWLIST`: they go to `analytics_events` only,
+never GA4 or Meta. Every row carries `properties.schema_version`, `platform`, `client_event_id` and `session_id`.
+
+| Event | Platforms |
+|---|---|
+| `portal_section_viewed` | web |
+| `next_action_shown` / `next_action_clicked` | web (native after the Home resolver) |
+| `learning_content_started` / `learning_content_completed` | web, native |
+| `practice_session_started` / `practice_session_completed` | web, native |
+| `daily_drill_shown` / `daily_drill_started` / `daily_drill_completed` | native |
+| `paywall_viewed` | web, native |
+| `app_screen_viewed` | native |
+
+No client purchase, checkout or registration event exists in this set; conversions are derived from payment tables
+(`docs/ux/AA-UX-002_COHORT_QUERIES.sql` Q6–Q7).
