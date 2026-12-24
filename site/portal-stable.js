@@ -236,8 +236,10 @@
         role: profile && profile.role,
         certificateStatus: (profile && profile.certificate_status) || 'None',
         memberSince: profile && profile.created_at,
-        checkridePrepUnlocked: !!(profile && profile.checkride_prep_unlocked),
-        groundSchoolPackUnlocked: !!(profile && profile.private_pilot_ground_school_pack_unlocked),
+        checkridePrepUnlocked: false,
+        groundSchoolPackUnlocked: false,
+        serverAccessKnown: false,
+        serverAccess: null,
         checkrideTiming: profile && profile.checkride_timing,
         trainingStage: profile && profile.training_stage,
         primaryFocusArea: profile && profile.primary_focus_area,
@@ -255,10 +257,11 @@
         // follows for its own weak-area sequence.
         emailMarketingOptOut: !!(profile && profile.email_marketing_opt_out)
       };
-      populateMember();
-      applyUnlockState();
-      applyUnlockPricing();
-      // Fire-and-forget: loads this member's own readiness-assessment
+      return loadServerAccess().then(function () {
+        populateMember();
+        applyUnlockState();
+        applyUnlockPricing();
+        // Fire-and-forget: loads this member's own readiness-assessment
       // result (if any) as early as possible in the session, so every
       // unlock-modal trigger point -- not just the one-shot
       // ?upgrade=checkride-prep deep link -- can show the personalized
@@ -284,8 +287,38 @@
       return Promise.all([loadPremiumContent(), loadMembershipCapability()]).then(function () {
         return initPortalData();
       });
+      });
     });
   }).catch(function (e) { if (e !== 'no-session') console.error(e); });
+
+  function loadServerAccess() {
+    member.serverAccessKnown = false;
+    return apexSupabase.functions.invoke('get-portal-access', {
+      headers: { Authorization: 'Bearer ' + accessToken },
+      body: {},
+    }).then(function (res) {
+      var access = res && res.data && res.data.access;
+      if (res.error || !access || !access.checkridePrep || !access.groundSchool || !access.membership ||
+          !Array.isArray(access.groundSchool.moduleIds) || !Array.isArray(access.checkridePrep.certificateKeys)) {
+        throw new Error('Server access result unavailable');
+      }
+      member.serverAccess = access;
+      member.serverAccessKnown = access.serverAccessKnown === true;
+      member.checkridePrepUnlocked = access.checkridePrep.unlocked === true;
+      member.groundSchoolPackUnlocked = access.groundSchool.packUnlocked === true;
+      member.hasMembership = access.membership.active === true;
+    }).catch(function (error) {
+      // Unknown access is never treated as access. This also prevents a
+      // stale profile flag or a transient endpoint failure from opening a
+      // gated section while the authoritative result is unavailable.
+      member.serverAccess = null;
+      member.serverAccessKnown = false;
+      member.checkridePrepUnlocked = false;
+      member.groundSchoolPackUnlocked = false;
+      member.hasMembership = false;
+      console.error('loadServerAccess failed:', error);
+    });
+  }
 
   /* ── Membership capability check — for gating Membership-exclusive
      sections (Ask Andrew) client-side. Same "UI convenience, not the
@@ -295,10 +328,7 @@
      v53.sql). Admins always pass client-side too, matching every other
      gated section in this file. */
   function loadMembershipCapability() {
-    if (member.role === 'admin') { member.hasMembership = true; return Promise.resolve(); }
-    return apexSupabase.rpc('member_has_active_membership', { p_profile_id: member.id }).then(function (res) {
-      member.hasMembership = !!(res && res.data);
-    }).catch(function () { member.hasMembership = false; });
+    return Promise.resolve(member.serverAccessKnown && member.hasMembership === true);
   }
 
   /* ── Premium content — fetched server-side, never bundled here ──
@@ -4192,11 +4222,9 @@
   // guided_notes once that table's policy is opened past admin-only
   // (see docs/training-plan-architecture.md).
   function hasModuleAccess(moduleId) {
-    if (!member) return false;
-    if (member.groundSchoolPackUnlocked) return true;
-    return myScheduledEnrollments.some(function (e) {
-      return e.lesson_id === moduleId && (e.payment_status === 'paid' || e.payment_status === 'ground_school_pack');
-    });
+    if (!member || !member.serverAccessKnown || !member.serverAccess || !member.serverAccess.groundSchool) return false;
+    if (member.serverAccess.groundSchool.packUnlocked === true) return true;
+    return member.serverAccess.groundSchool.moduleIds.indexOf(moduleId) !== -1;
   }
 
   // Whether the member has real access to ANY Ground School module --
@@ -4204,11 +4232,8 @@
   // opposed to hasModuleAccess(moduleId) which gates one specific
   // module's content once inside.
   function hasAnyModuleAccess() {
-    if (!member) return false;
-    if (member.groundSchoolPackUnlocked) return true;
-    return myScheduledEnrollments.some(function (e) {
-      return e.payment_status === 'paid' || e.payment_status === 'ground_school_pack';
-    });
+    if (!member || !member.serverAccessKnown || !member.serverAccess || !member.serverAccess.groundSchool) return false;
+    return member.serverAccess.groundSchool.packUnlocked === true || member.serverAccess.groundSchool.moduleIds.length > 0;
   }
 
   function taskCoverage(categories) {
