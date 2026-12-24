@@ -4,8 +4,9 @@ import { PLAN, formatPrice } from '../../lib/membership/model'
 // what the membership includes is whatever the released catalog says.
 const ROWS = [
   ['How you pay', 'One-time purchase', `${formatPrice()} per month, recurring`],
-  ['What you get', 'The resource you bought', 'Every released, member-eligible resource in the library'],
-  ['New releases', 'Sold separately', 'Added to the library when released and member-eligible'],
+  ['What you get', 'The resource you bought', 'Released, eligible digital learning features in the library, including Systems Lab, ACS Mastery Guide, checkride preparation, question banks, practice scenarios, and readiness tools when released and eligible'],
+  ['What is excluded', 'Not applicable', 'Draft, experimental, unapproved, unreleased, and instructor-delivered services are excluded'],
+  ['New releases', 'Sold separately', 'Added only when explicitly released and marked member-eligible'],
   ['If you stop', 'You keep it', 'Member access ends at the end of the paid period'],
   ['Your standalone purchases', 'Yours', 'Unchanged. Cancelling never removes them'],
 ]

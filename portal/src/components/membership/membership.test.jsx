@@ -90,10 +90,14 @@ describe('cancellation', () => {
 })
 
 describe('landing', () => {
-  it('shows price, comparison and the upgrade prompt to a non-member', async () => {
+  it('shows approved scope and exclusions without promising future products', async () => {
     mount('/membership', createFixtureAdapter({ scenario: 'none' }))
     expect(await screen.findByRole('table')).toBeTruthy()
     expect(screen.getAllByText(/\$19\.99/).length).toBeGreaterThan(0)
     expect(screen.getByText(/Join for \$19\.99/)).toBeTruthy()
+    expect(screen.getByText(/Everything you need to study smarter/)).toBeTruthy()
+    expect(screen.getAllByText(/Systems Lab, ACS Mastery Guide/).length).toBeGreaterThan(0)
+    expect(screen.getByText(/Draft, experimental, unapproved, unreleased/)).toBeTruthy()
+    expect(screen.getAllByText(/instructor-delivered services are excluded/).length).toBeGreaterThan(0)
   })
 })

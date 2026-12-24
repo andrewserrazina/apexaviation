@@ -1,9 +1,15 @@
 # APEX-MEM-001: All-Access membership foundation
 
 Status: review-ready foundation. **Not applied to production, not released.**
-Owner decisions: Apex Advantage All-Access, $19.99/month introductory price,
+Owner decisions: Apex Advantage All-Access, $19.99 USD/month,
 monthly recurring only. Annual, extra tiers and free trial are deferred.
-Individual purchases are retained.
+Individual purchases are retained. The membership covers released, explicitly
+member-eligible digital learning features—including Systems Lab, the ACS
+Mastery Guide, checkride preparation, question banks, practice scenarios and
+readiness tools when each is released and catalog-eligible. Draft, experimental,
+unapproved and unreleased material, plus instructor-delivered services, remain
+excluded. Future features are not promised until explicitly released and marked
+eligible.
 
 ## What this adds
 
@@ -51,8 +57,8 @@ No ACS file touched. `checkride-prep/index.ts` (ACS is editing it) is **not** ch
 ## Deferred (needs owner/provider decisions or touches contested files)
 
 1. Wire `stripe-webhook` to call the reducer and `record_membership_event` (needs `invoice.paid`, `charge.refunded`, `charge.dispute.*` handlers and a Stripe test-mode run). Existing handlers still write `member_subscriptions` directly and still treat `past_due` as `past_due` without `grace_until`; wire before enabling the gate.
-2. Create the $19.99 provider product/price in Stripe test mode, then production, with owner approval. Note `create-checkout-session` still carries the older $19/$190 join-membership constants.
-3. Move `checkride-prep` and `mobile-bootstrap` onto the resolver after ACS-002 merges.
+2. Configure the approved $19.99 USD monthly provider price only after separate billing authorization; no annual, tiered or trial price is part of this candidate. The legacy $19/$190 join-membership path remains retired/rejected and must not be reintroduced.
+3. Move `checkride-prep` and `mobile-bootstrap` onto the resolver after ACS-002 merges, preserving standalone and administrative sources.
 4. Seed `capability_catalog` rows (owner decides which released resources are member-eligible).
 5. Student-facing UI behind a default-off flag. None added, so no screenshots.
 6. Backfill/reconciliation job and `entitlement_grants` ledger from the architecture branch (`claude/apex-advantage-membership-architecture`) are not needed by this foundation and were not adopted.

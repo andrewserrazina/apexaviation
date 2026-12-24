@@ -9,7 +9,9 @@ export default function UpgradePrompt({ onSubscribe, busy, loggedIn = true }) {
     <Card className="membership-upgrade">
       <h2>{PLAN.name}</h2>
       <p className="membership-upgrade__price"><strong>{formatPrice()}</strong> / month</p>
-      <p>Monthly. Cancel any time. Your separate purchases are never affected.</p>
+      <p>Everything you need to study smarter and prepare with confidence.</p>
+      <p>Access released, eligible digital learning features—including Systems Lab, ACS Mastery Guide, checkride resources, practice scenarios, and readiness tools. Draft and instructor-delivered services are excluded.</p>
+      <p>Monthly recurring. Cancel anytime. Your separate purchases are never affected.</p>
       {surface.available && (
         <Button variant="primary" onClick={onSubscribe} disabled={busy}>
           {loggedIn ? `Join for ${formatPrice()}/month` : 'Sign in to join'}
