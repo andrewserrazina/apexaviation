@@ -16,12 +16,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Browser physics vs the APOS reference fixtures, lesson content, portal wiring. No dependencies to install.
-      - run: node --test "test/systems-lab/*.test.mjs"
+      # Build first because the artifact regression tests inspect dist.
       - name: Build the controlled production artifact
         run: npm run build:systems-lab
       - name: Verify the build output is the controlled artifact
         run: node --test test/systems-lab/cloudflare-build.test.mjs
+      # Browser physics vs the APOS reference fixtures, lesson content, portal wiring.
+      - run: node --test "test/systems-lab/*.test.mjs"
+      # Verify v186 in isolated Postgres
       - name: Verify v186 in isolated Postgres
         run: |
           scratch=$(mktemp -d)
