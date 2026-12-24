@@ -30,7 +30,8 @@ These are repository/remote-ref checks, not proof of the production migration ta
 
 - The v197 rollback script is exercised in `portal/test/allAccessMembership.pglite.test.js` after applying v197 to an isolated PGlite database.
 - The test verifies v197 objects are removed, v51 `member_has_active_membership` behavior is restored, v197 columns are removed, and existing subscription data remains.
-- Before any production apply, the owner must record a verified backup/PITR recovery point, confirm restore access, rehearse the forward and rollback scripts in an isolated copy, and define the abort threshold.
+- Before any production apply, the owner must record a verified backup/PITR recovery point, confirm restore access, rehearse the forward and rollback scripts in an isolated copy, and approve the abort threshold below.
+- Proposed abort threshold: stop immediately for any migration-history mismatch, missing recovery point, failed restore rehearsal, unexpected object/column/index/function diff, RLS regression, nonzero unintended data delta, checksum mismatch, or failed post-rollback entitlement check. Do not continue on warning-only interpretation without owner approval.
 - Rollback is not automatic: stop writes, assess event/application state, obtain owner approval, run the reviewed rollback, and re-run entitlement/RLS checks.
 
 ## Explicit non-actions
