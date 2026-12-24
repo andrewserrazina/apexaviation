@@ -1,33 +1,29 @@
 # APEX-ACS-LAUNCH-001: instructor review packet
 
-Nothing here is approved. Recommendations below are from an engineering agent that read the cited text; a qualified
-CFI/CFII decides. No content file was changed.
+Updated 2026-12-24. Part A records decisions already made. **No instructional item is approved.**
 
-eCFR links use the issue date of the repository's source index (2026-12-11): `https://www.ecfr.gov/on/2026-12-11/title-14/section-<n>`.
+## Part A: the eight text conflicts (decided)
 
-## Part A: the eight text conflicts
+Decided by the owner acting as CFI/CFII reviewer (PR #439, comment 8019377766) and applied in draft PR #440.
 
-| # | Item (ACS) | Current wording (caveat or text) | Proposed change | What the source says | If left wrong | Recommendation |
-|---|---|---|---|---|---|---|
-| 1 | PPL-Q-I-A-001 (PA.I.A.K4) | "Student solo cross-country carriage requirements are in 61.51(i)." | Replace: 61.51(i) is only presentation on request | [61.51(i)(2)](https://www.ecfr.gov/on/2026-12-11/title-14/section-61.51): a student pilot **must carry** logbook, student certificate and other required records on all solo cross-countries | Applying the proposal would teach that the rule is not there | **Reject.** The current wording is correct; optionally cite 61.51(i)(2). The ledger entry is wrong and the review desk shows it |
-| 2 | PPL-Q-GAP2-IX-20 (PA.IX.D.K3b/c) | Subpart F "large and turbine multiengine" | Use 91.501(a) wording | [91.501(a)](https://www.ecfr.gov/on/2026-12-11/title-14/section-91.501): large airplanes, **turbojet-powered** multiengine civil airplanes, and fractional program aircraft (subpart K, not common carriage) | Overstates who subpart F covers (turboprops) | **Accept** |
-| 3 | IRA-Q-I-B-024 (IR.I.B.R1c, K3i) | same | same | same | same | **Accept** |
-| 4 | CAS-Q-IX-D-004 (CA.IX.D.K3c, R1) | same | same | same | same | **Accept** |
-| 5 | PPL-Q-A3-CERT-01 (PA.I.B.K1a) | "Part 47 is not in the source index; confirm the period." | State seven years, cite 47.40(a) | [47.40(a)](https://www.ecfr.gov/on/2026-12-11/title-14/section-47.40): initial certificate expires seven years after the last day of the month of issue | Student cannot answer the date question | **Accept**; CFI confirms the renewal period in 47.40(b) before saying it also applies to renewals |
-| 6 | CAS-Q-I-B-001 (CA.I.B.K1a) | Duration "not in the verified source set" | 47.40 statement | same | same | **Accept**, with the same renewal check |
-| 7 | CAS-Q-I-B-006 (CA.I.B.K2) | "Part 43 text is not in the verified source set." | Cite 43.3(g), 43.9(a), appendix A(c); remove caveat | [43.3(g)](https://www.ecfr.gov/on/2026-12-11/title-14/section-43.3) excludes only sport pilot certificate holders from the general rule. The private-or-higher limit is on **return to service**, [43.7(f)](https://www.ecfr.gov/on/2026-12-11/title-14/section-43.7) | The model answer says a pilot "above student, recreational or sport level" may do the work, which 43.3(g) does not say | **Accept and also fix the model answer**: separate who may do the work (43.3(g)) from who may approve return to service (43.7(f)) |
-| 8 | CAS-Q-I-A-003 (CA.I.A.K2) | "Part 119 is not in the verified source set." | Remove after re-reading 119.1(e) | [119.1(e)](https://www.ecfr.gov/on/2026-12-11/title-14/section-119.1) lists exceptions (student instruction, certain air tours and others); [119.5(g)](https://www.ecfr.gov/on/2026-12-11/title-14/section-119.5) requires a certificate to operate as a commercial operator | Stale caveat reads as doubt about the rule | **Accept** |
+| Item | Decision | Now reads |
+|---|---|---|
+| PPL-Q-I-A-001 | Rejected the proposal | Student carriage statement kept, cited to [61.51(i)(2)](https://www.ecfr.gov/on/2026-12-11/title-14/section-61.51) |
+| PPL-Q-GAP2-IX-20, IRA-Q-I-B-024, CAS-Q-IX-D-004 | Accepted | Subpart F applicability follows [91.501(a)](https://www.ecfr.gov/on/2026-12-11/title-14/section-91.501); unchanged in substance by the amendment effective 2027-01-11 |
+| PPL-Q-A3-CERT-01, CAS-Q-I-B-001 | Accepted | Initial registration expires seven years after the last day of the month of issue, [47.40(a)](https://www.ecfr.gov/on/2026-12-11/title-14/section-47.40); no renewal claim |
+| CAS-Q-I-B-006 | Accepted, model answer rewritten | Who may do the work ([43.3(g)](https://www.ecfr.gov/on/2026-12-11/title-14/section-43.3)) is separate from return to service ([43.7(f)](https://www.ecfr.gov/on/2026-12-11/title-14/section-43.7)) |
+| CAS-Q-I-A-003 | Accepted | Stale caveat replaced; pilot privilege kept separate from operating certification ([119.5(g)](https://www.ecfr.gov/on/2026-12-11/title-14/section-119.5)) |
 
-Timing: 91 FR 72397 (published 2026-11-10, effective **2027-01-11**) amends part 91. Re-read 91.501 after that date.
+## Part B: source gaps (from the newer commits on #436)
 
-## Part B: the four source gaps
+| Gap | Now | For the instructor |
+|---|---|---|
+| Hypothermia (PA.I.H.K1j) | Sourced to an FAA Aeromedical Advisory page; new draft item PPL-Q-A4-HT-01 | The page is not a reference the ACS lists for Task I.H, and gives no thresholds. Accept or reject |
+| EFB authorization (IRA-Q-II-B-009) | Sourced to AC 120-76E (guidance) | Guidance, not regulation |
+| Part 5 (CAS-R-01) | Sourced to 14 CFR 5.1 | Supports applicability only |
+| Holding out / common carriage (CAS-Q-I-A-004/005) | **Partly resolved.** Definitions cite AC 120-12A, 14 CFR 110.2 and 1.1 | The scenario conclusions are not sourced, and whether AC 120-12A (1986) is current was not verified |
 
-| Gap | What was found | Binding or guidance | Status / recommendation |
-|---|---|---|---|
-| Hypothermia (PA.I.H.K1j) | No mention in PHAK, AFH or AIM 8-1-1 (prior session), and none in the Risk Management Handbook FAA-H-8083-2A (downloaded and searched now) | none | **Unresolved.** Exclude the element from v1 and show it as having no approved material |
-| Holding out / common carriage (CAS-Q-I-A-004/005) | [14 CFR 110.2](https://www.ecfr.gov/on/2026-12-11/title-14/section-110.2) defines *noncommon* carriage (no holding out). It does not define common carriage on its own. [AC 120-12A](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-12A.pdf) gives the four elements and holding out | 110.2 binding; AC guidance | **Source found, not yet applied.** Index part 110, cite AC 120-12A as guidance. The ledger's note that both terms are defined in 110.2 is incomplete |
-| EFB authorization (IRA-Q-II-B-009) | [AC 120-76D](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-76D.pdf) 1.1: operators under 91K, 121, 125 or 135 seeking authorization develop an EFB program; OpSpec A061 | guidance (authorization is by operations/management specifications) | **Partly resolved.** Confirm 120-76D is still the current revision; cite as guidance and keep "may need specific authorization" |
-| Part 5 (CAS-R-01) | [14 CFR 5.1](https://www.ecfr.gov/on/2026-12-11/title-14/section-5.1) applies to part 121 and 135 certificate holders, 91.147 authorization holders and certain manufacturers | binding | **Source found.** Supports "applicable part 5 requirements" for 91.147. Add part 5 to the index |
+Similar old wording outside the eight decisions, unchanged: IRA-Q-I-B-019 ("large and turbine multiengine"), CAS-Q-I-A-007 and CAS-Q-I-B-005 ("not in the verified source set").
 
 ## Part C: notes on the ACS-005 weather questions
 
@@ -37,8 +33,8 @@ Timing: 91 FR 72397 (published 2026-11-10, effective **2027-01-11**) amends part
 
 ## Part D: items for sign-off
 
-22 items: the 10 ACS-004 guides, 4 scenarios and 1 question, the 4 ACS-002 guides, and the 3 ACS-005 questions.
-The rest of the Private bank is listed in `private-launch-inventory.csv`.
+23 items: the 10 ACS-004 guides, 4 scenarios and 2 questions (preventive maintenance and hypothermia), the 4 ACS-002
+guides, and the 3 ACS-005 questions. The rest of the Private bank is listed in `private-launch-inventory.csv`.
 
 ### PPL-G-I-B-K3a (element_guides, private_airplane)
 
@@ -523,6 +519,48 @@ ACS wording:
     - **ref:** FAA-H-8083-3C ch. 10
   -
     - **ref:** POH/AFM
+
+| Check | Pass / Fix | Notes |
+|---|---|---|
+| ACS alignment | | |
+| Source accuracy | | |
+| Scenario realism | | |
+| Risk management | | |
+| Expected answer | | |
+
+Decision (approve / changes / reject): ______  Reviewer and certificate no.: ______  Date: ______
+
+### PPL-Q-A4-HT-01 (questions, private_airplane)
+
+File: `content/checkride-prep/private_airplane/questions/acs004-hypothermia.json`
+
+ACS wording:
+- `PA.I.H.K1j` j. Hypothermia
+
+- **acs**
+  - PA.I.H.K1j
+- **category:** aeromedical
+- **difficulty:** 2
+- **question:** It is a cold morning and you start to shiver in the cockpit an hour into a cross-country. Why does it matter, and what do you do?
+- **model_answer:** Shivering is the first sign of hypothermia, which is body temperature that is too low. Even mild hypothermia can compromise safety of flight, and as core temperature drops I can be impaired even while I still feel alert. So I address it early: use the cabin heat, and if the problem persists I make a precautionary landing. I also remember that cabin heat varies in effectiveness and that carbon monoxide risk, while low, is always present, and that illness and some medications can interfere with how my body regulates temperature.
+- **explanation:** The FAA Federal Air Surgeon describes body temperature as the balance between heat produced and heat lost, and says mild hypothermia can affect flying before it feels serious. The point is to act on the first signs, not to wait until performance visibly suffers.
+- **common_mistakes**
+  - Treating shivering as only an annoyance
+  - Waiting to see whether it passes before acting
+  - Assuming cabin heat removes the risk, ignoring carbon monoxide
+  - Not considering medications or illness
+- **dpe_evaluating:** Whether the applicant recognizes hypothermia as a safety-of-flight issue and has a plan to act early.
+- **real_world:** Cold-weather flights, unheated ramp time before departure and long flights in an under-heated cabin all put a pilot in this situation.
+- **requirement_level:** recommended
+- **caveats:** This is FAA advisory guidance, not a regulation. It does not give temperature thresholds or stage definitions, so none are stated here. Aircraft heating systems are aircraft specific; use the POH/AFM.
+- **follow_ups**
+  - Your pulse oximeter reads low and your fingers are cold. What might explain it, and what is the fix?
+  - Your oximeter reads 100 percent at 10,000 feet MSL while the cabin heat is on. How do you treat that number?
+  - What survival equipment would you carry for the season, and why?
+- **sources**
+  -
+    - **ref:** FAA Aeromedical Advisory: Hypothermia and Hyperthermia
+    - **note:** Retrieved and read in full 2026-12-24; statements are limited to that page.
 
 | Check | Pass / Fix | Notes |
 |---|---|---|
@@ -1263,3 +1301,4 @@ File: `content/checkride-prep/commercial_asel/scenarios/acs004.json`
 | Expected answer | | |
 
 Decision (approve / changes / reject): ______  Reviewer and certificate no.: ______  Date: ______
+
