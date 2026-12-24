@@ -15,8 +15,8 @@ passing. No database-backed blog posts exist, and no other branch holds a first-
   **not used**: it carries Bose headset branding and looks like Bose advertising photography, which does not match the
   handoff's description of a Commons contributor's photo. Do not use it without written permission or a license that
   has been traced to its owner.
-- **Cockpit photo:** added from the file the owner supplied for `File:Cessna172cockpit.jpg` (Stefan, public domain per
-  the handoff). The file has no embedded metadata and Commons refused requests from the build environment, so **confirm
-  on the Commons page that it is the same image and license** before publishing.
+- **Cockpit photo:** added from the owner's file for `File:Cessna172cockpit.jpg` (Stefan, public domain). The owner
+  confirmed on 2026-12-24 that it is the image on that Commons page. It was not independently checked from the build
+  environment, which Commons rate-limited.
 - **Existing cockpit photo:** `private-pilot-aircraft-cockpit.webp` was not reused. Its commit (123a6201) says a
   third-party watermark was cropped off before publishing; its rights should be checked.
