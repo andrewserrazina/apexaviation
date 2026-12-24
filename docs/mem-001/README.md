@@ -35,6 +35,41 @@ restores only dispute revocations). Duplicate provider events are no-ops
 (unique `(provider, provider_event_id)`), events older than `last_event_at` are
 recorded as stale, events for another or no subscription are ignored.
 
+## Renewal-boundary candidate (Phase 3, default-off)
+
+The resolver keeps an **active, non-canceling** membership active for a bounded
+renewal-processing delay after `current_period_end`. The default is 24 hours;
+callers may pass `renewalPendingToleranceHours` to `resolveAccess` (clamped to
+0–24 hours). This setting is isolated to the membership resolver and never
+changes provider state, prices, objects, migrations, flags, scheduler state, or
+standalone entitlement sources.
+
+| Observed state | At/after period end | Access result | Reason |
+|---|---:|---|---|
+| active/trialing, not canceling, no revocation | within configured tolerance | active | Paid renewal may be processing or its webhook may be delayed |
+| active/trialing, not canceling, no revocation | beyond tolerance | expired | No renewal confirmation arrived in the bounded window |
+| active/trialing, cancel at period end | any time after period end | expired | Cancellation is strict; tolerance cannot reopen it |
+| past_due/unpaid | before `grace_until` | grace | Failed payment uses the separate 7-day bounded grace policy |
+| past_due/unpaid | at/after `grace_until` | expired | Failed payment never receives renewal tolerance |
+| canceled / subscription ended | any time | expired | Provider termination is strict |
+| refunded | any time | revoked | Refund protection is strict and cannot be undone by a dispute win |
+| dispute open/lost | any time | revoked | Dispute protection is strict |
+| dispute won | while otherwise valid | prior active/canceling state | Only a dispute revocation is restored |
+
+Risk tradeoff: the candidate reduces false expiry during delayed renewal
+processing, at the cost of up to the configured window of continued membership
+access without a confirmed renewal. The 24-hour cap limits that exposure;
+failed payment, cancellation, refund, dispute, and expiration protections remain
+strict. Duplicate and stale events remain idempotent/ordered, and standalone
+purchases remain independent in every state.
+
+## Phase 3 dependencies and boundaries
+
+This is source-only and default-off. PR #433 still needs the integration review
+and hosted Stripe test-mode evidence before any activation decision. ACS-002
+must separately move its access path onto the shared resolver; this change does not touch ACS, platform, Systems Lab, production, billing configuration, live
+Stripe objects, migrations, flags, scheduler activation, or deployment.
+
 ## Migration v197 (NOT APPLIED)
 
 - Identifier check: v190-v193 reserved by AO-OPS-003 (PR #414); v194/v195 recorded; v196 claimed by `feature/apex-acs-002-integrated-learning`. v197 was free on every local and remote branch when checked. **Re-verify against live history before applying.**

@@ -43,9 +43,18 @@ export const PAYMENT_GRACE_DAYS = 7
  * while the renewal event catches up. This never applies to cancellations,
  * refunds, disputes, or failed-payment grace.
  */
-export const RENEWAL_PENDING_TOLERANCE_HOURS = 24
+export const DEFAULT_RENEWAL_PENDING_TOLERANCE_HOURS = 24
+export const MAX_RENEWAL_PENDING_TOLERANCE_HOURS = 24
+// Backward-compatible name used by existing fixtures and callers.
+export const RENEWAL_PENDING_TOLERANCE_HOURS = DEFAULT_RENEWAL_PENDING_TOLERANCE_HOURS
 const DAY_MS = 86_400_000
 const HOUR_MS = 3_600_000
+
+/** Keep an owner-selected tolerance finite and within the renewal-only bound. */
+export function boundedRenewalToleranceHours(value?: number): number {
+  if (value === undefined || !Number.isFinite(value)) return DEFAULT_RENEWAL_PENDING_TOLERANCE_HOURS
+  return Math.min(MAX_RENEWAL_PENDING_TOLERANCE_HOURS, Math.max(0, value))
+}
 
 // ---------------------------------------------------------------- membership
 
@@ -69,17 +78,18 @@ export type MembershipState = 'none' | 'active' | 'canceling' | 'grace' | 'expir
 
 const ms = (iso: string | null) => (iso ? Date.parse(iso) : NaN)
 
-export function membershipState(record: MembershipRecord | null, now: Date): MembershipState {
+export function membershipState(record: MembershipRecord | null, now: Date, renewalToleranceHours?: number): MembershipState {
   if (!record) return 'none'
   if (record.revokedAt) return 'revoked'
   const t = now.getTime()
   const periodEnd = ms(record.currentPeriodEnd)
+  const toleranceMs = boundedRenewalToleranceHours(renewalToleranceHours) * HOUR_MS
   switch (record.status) {
     case 'active':
     case 'trialing':
       if (!Number.isNaN(periodEnd) && periodEnd <= t) {
         const withinRenewalTolerance = !record.cancelAtPeriodEnd
-          && t <= periodEnd + RENEWAL_PENDING_TOLERANCE_HOURS * HOUR_MS
+          && t <= periodEnd + toleranceMs
         return withinRenewalTolerance ? 'active' : 'expired'
       }
       return record.cancelAtPeriodEnd ? 'canceling' : 'active'
@@ -238,6 +248,8 @@ export interface AccessFacts {
   adminGrantedCapabilities?: readonly string[]
   /** member_subscriptions rows for this profile (any state). */
   memberships?: readonly MembershipRecord[]
+  /** Renewal-only delay tolerance; cancellation, failure and revocation stay strict. */
+  renewalPendingToleranceHours?: number
   /** Release gate. false = membership contributes nothing. Default off. */
   membershipEnabled: boolean
   catalog?: readonly CatalogResource[]
@@ -273,7 +285,7 @@ export function resolveAccess(facts: AccessFacts): ResolvedAccess {
   if (facts.membershipEnabled) {
     const rank: MembershipState[] = ['none', 'expired', 'revoked', 'grace', 'canceling', 'active']
     for (const record of facts.memberships ?? []) {
-      const state = membershipState(record, facts.now)
+      const state = membershipState(record, facts.now, facts.renewalPendingToleranceHours)
       if (rank.indexOf(state) > rank.indexOf(membership)) membership = state
     }
     if (membershipGrantsAccess(membership)) grant([...PREP_CAPABILITIES, ...MEMBER_ONLY_CAPABILITIES], 'membership')

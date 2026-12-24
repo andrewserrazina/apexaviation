@@ -163,6 +163,18 @@ describe('lifecycle', () => {
     expect((await row()).grace_until).toBeNull()
   })
 
+  it('keeps an active renewal open during a delayed paid-invoice webhook, but not past the boundary', async () => {
+    await activate(buyer)
+    stripe.state.invoices.in_sub_1.billing_reason = 'subscription_cycle'
+    stripe.state.subs.sub_1.current_period_end = NOW - 23 * 60 * 60
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }, NOW))).toBe('applied')
+    expect((await access(buyer)).membership).toBe('active')
+
+    stripe.state.subs.sub_1.current_period_end = NOW - 25 * 60 * 60
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 1))).toBe('applied')
+    expect((await access(buyer)).membership).toBe('expired')
+  })
+
   it('expires, stays expired when a late invoice arrives, and reactivates as a new subscription', async () => {
     await activate(buyer)
     stripe.state.subs.sub_1.status = 'canceled'
