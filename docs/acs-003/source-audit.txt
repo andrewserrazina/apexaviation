@@ -1,54 +1,11 @@
-source audit findings: 53 {"unindexed_part":20,"rule_not_cited":28,"aim_not_cited":5}
-PPL-Q-A3-CERT-01	unindexed_part	text relies on part 47, which the source index does not contain
-PPL-Q-I-A-001	rule_not_cited	text mentions 61.51
-PPL-Q-I-B-001	unindexed_part	text relies on part 39, which the source index does not contain
-PPL-Q-I-E-001	unindexed_part	text relies on part 93, which the source index does not contain
-PPL-Q-GAP2-IX-20	rule_not_cited	text mentions 91.509
-PPL-Q-REV-elig-1	rule_not_cited	text mentions 61.23
-PPL-Q-REV-acsys-24	rule_not_cited	text mentions 91.213
-IRA-Q-I-B-024	rule_not_cited	text mentions 91.527
-IRA-Q-II-B-009	unindexed_part	text relies on part 121, which the source index does not contain
-IRA-Q-V-A-001	aim_not_cited	text mentions AIM 1-1-9
-IRA-Q-V-B-001	rule_not_cited	text mentions 91.175
-IRA-Q-V-B-004	rule_not_cited	text mentions 91.187
-IRA-Q-VI-E-004	rule_not_cited	text mentions 91.130
-IRA-Q-VI-E-004	rule_not_cited	text mentions 91.131
-IRA-Q-VII-A-002	rule_not_cited	text mentions 91.3
-IRA-Q-VII-A-004	rule_not_cited	text mentions 91.185
-IRA-Q-VII-A-005	rule_not_cited	text mentions 91.185
-IRA-F-01	rule_not_cited	text mentions 91.213
-IRA-R-03	rule_not_cited	text mentions 91.3
-IRA-R-05	rule_not_cited	text mentions 91.409
-IRA-R-05	rule_not_cited	text mentions 91.207
-IRA-R-07	rule_not_cited	text mentions 91.123
-IRA-R-08	unindexed_part	text relies on part 121, which the source index does not contain
-CAS-Q-I-A-001	unindexed_part	text relies on part 141, which the source index does not contain
-CAS-Q-I-A-001	unindexed_part	text relies on part 142, which the source index does not contain
-CAS-Q-I-A-003	unindexed_part	text relies on part 119, which the source index does not contain
-CAS-Q-I-A-003	unindexed_part	text relies on part 135, which the source index does not contain
-CAS-Q-I-A-004	unindexed_part	text relies on part 119, which the source index does not contain
-CAS-Q-I-A-005	unindexed_part	text relies on part 119, which the source index does not contain
-CAS-Q-I-A-007	unindexed_part	text relies on part 119, which the source index does not contain
-CAS-Q-I-A-011	unindexed_part	text relies on part 67, which the source index does not contain
-CAS-Q-I-B-001	unindexed_part	text relies on part 47, which the source index does not contain
-CAS-Q-I-B-006	unindexed_part	text relies on part 121, which the source index does not contain
-CAS-Q-I-B-006	unindexed_part	text relies on part 43, which the source index does not contain
-CAS-Q-I-B-009	rule_not_cited	text mentions 91.205
-CAS-Q-I-H-007	rule_not_cited	text mentions 61.53
-CAS-Q-I-H-010	rule_not_cited	text mentions 61.15
-CAS-Q-III-A-004	rule_not_cited	text mentions 91.185
-CAS-Q-IX-C-008	rule_not_cited	text mentions 830.5
-CAS-Q-IX-D-004	rule_not_cited	text mentions 91.509
-CAS-Q-IX-D-004	unindexed_part	text relies on part 121, which the source index does not contain
-CAS-R-01	rule_not_cited	text mentions 91.146
-CAS-R-01	unindexed_part	text relies on part 136, which the source index does not contain
-CAS-B-01	rule_not_cited	text mentions 61.113
-CAS-B-02	unindexed_part	text relies on part 142, which the source index does not contain
-CAS-B-03	rule_not_cited	text mentions 61.127
-CAS-B-10	unindexed_part	text relies on part 119, which the source index does not contain
-CAS-T-I	rule_not_cited	text mentions 91.409
-CAS-T-III	aim_not_cited	text mentions AIM 6-4-1
-CAS-T-VI	aim_not_cited	text mentions AIM 4-1-17
-CAS-T-IX	aim_not_cited	text mentions AIM 6-3-2
-CAS-T-IX	aim_not_cited	text mentions AIM 6-2-4
-CAS-T-XI	rule_not_cited	text mentions 91.213
+source audit findings: 0 {}
+resolution ledger: 52 rows applied, 8 text conflicts awaiting an instructor, 1 unresolved
+PPL-Q-I-A-001	text_conflict	caveats: Says student solo cross-country carriage requirements are in 61.51(i). 61.51(i) is "Presentation of required d
+PPL-Q-GAP2-IX-20	text_conflict	text: Describes subpart F as large and turbine multiengine airplanes. The current eCFR 91.501(a) reads large airplan
+IRA-Q-I-B-024	text_conflict	text: Same subpart F wording as PPL-Q-GAP2-IX-20.
+CAS-Q-IX-D-004	text_conflict	text: Same subpart F wording as PPL-Q-GAP2-IX-20.
+PPL-Q-A3-CERT-01	text_conflict	caveats: Caveat says Part 47 is not in the index and an instructor must confirm the period. Part 47 is now indexed and 
+CAS-Q-I-B-001	text_conflict	text: Says registration duration is in part 47 and is not in the verified source set.
+CAS-Q-I-B-006	text_conflict	caveats: Caveat says Part 43 text is not in the verified source set and follows the PHAK summary.
+CAS-Q-I-A-003	text_conflict	caveats: Says Part 119 is not in the verified source set.
+CAS-Q-I-A-004, CAS-Q-I-A-005	unresolved	conclusions_not_sourced

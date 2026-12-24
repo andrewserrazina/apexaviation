@@ -155,6 +155,10 @@
       },
       {
         "ref": "AIM 6-4-2"
+      },
+      {
+        "ref": "14 CFR 91.3(b)",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -281,6 +285,14 @@
       },
       {
         "ref": "14 CFR 91.213"
+      },
+      {
+        "ref": "14 CFR 91.207",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 91.409",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -400,6 +412,10 @@
       },
       {
         "ref": "AIM 5-3-3"
+      },
+      {
+        "ref": "14 CFR 91.123(c)",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
@@ -457,6 +473,10 @@
       },
       {
         "ref": "14 CFR 91.175(f)"
+      },
+      {
+        "ref": "14 CFR 121.1",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   }

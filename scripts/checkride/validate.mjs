@@ -72,7 +72,10 @@ export function verifySource(ref, index, certificateKey) {
     const book = index.handbooks[m[1]]
     return !!book && Number(m[2]) >= 1 && Number(m[2]) <= book.chapters
   }
-  if (/^AC /.test(ref)) return index.advisory_circulars_cited_by_acs.includes(ref)
+  // APEX-ACS-004: circulars and FAA publications added from a retrieved primary source (index.supplements)
+  if (/^AC /.test(ref)) return index.advisory_circulars_cited_by_acs.includes(ref) || ref in (index.additional_advisory_circulars ?? {})
+  if (ref in (index.faa_publications ?? {})) return true
+  if (ref in (index.faa_legal_interpretations ?? {})) return true
   if (/^FAA-S-ACS-/.test(ref)) return ref === CERTIFICATES[certificateKey].document
   return PLAIN_SOURCES.includes(ref)
 }

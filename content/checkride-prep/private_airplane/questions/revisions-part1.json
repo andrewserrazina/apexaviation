@@ -30,6 +30,10 @@
    },
    {
     "ref": "14 CFR 61.109(a)"
+   },
+   {
+    "ref": "14 CFR 61.23",
+    "note": "APEX-ACS-004 source resolution"
    }
   ],
   "revises": "elig-1",

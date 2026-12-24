@@ -17,11 +17,11 @@ the standards expect the same depth. All items are drafts. Nothing here maps con
 | PA.I.B.K1a | PPL-Q-A3-CERT-01 | CA.I.B.K1a | CAS-Q-I-B-001, CAS-F-02 |
 | PA.I.B.K1c | PPL-Q-I-B-001 | CA.I.B.K1c | CAS-Q-I-B-004 |
 | PA.I.B.K1d | PPL-Q-I-B-002 | CA.I.B.K1d | CAS-Q-I-B-005 |
-| PA.I.B.K2 | none | CA.I.B.K2 | CAS-Q-I-B-006 |
+| PA.I.B.K2 | PPL-Q-A4-MX-01 | CA.I.B.K2 | CAS-Q-I-B-006, CAS-S-A4-02 |
 | PA.I.B.K3b | PPL-Q-I-B-003 | CA.I.B.K3b | CAS-Q-I-B-008, CAS-S-007 |
 | PA.I.B.K3c | PPL-Q-I-B-003 | CA.I.B.K3c | CAS-Q-I-B-009 |
 | PA.I.B.K3d | PPL-Q-I-B-003 | CA.I.B.K3d | CAS-Q-I-B-007, CAS-S-006, CAS-F-02 |
-| PA.I.B.R1 | PPL-Q-REV-aw-19 | CA.I.B.R1 | CAS-Q-I-B-007, CAS-S-007, CAS-F-02 |
+| PA.I.B.R1 | PPL-Q-REV-aw-19 | CA.I.B.R1 | CAS-Q-I-B-007, CAS-S-007, CAS-S-A4-02, CAS-F-02 |
 | PA.I.C.K1 | PPL-Q-I-C-001 | CA.I.C.K1 | CAS-Q-I-C-001, CAS-F-04 |
 | PA.I.C.K2b | PPL-Q-I-C-002 | CA.I.C.K2b | CAS-Q-I-C-003 |
 | PA.I.C.K2c | PPL-Q-REV-wx-2 | CA.I.C.K2c | CAS-Q-I-C-004, CAS-F-04 |

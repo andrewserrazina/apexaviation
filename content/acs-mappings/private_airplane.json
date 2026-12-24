@@ -46,9 +46,11 @@
     { "item": "PPL-Q-REV-adm-7", "candidates": ["PA.I.H.R4"], "reason": "Complacency and familiarity; expectation bias is implied, not named." },
     { "item": "PPL-Q-REV-adm-10", "candidates": ["PA.II.A.K1"], "reason": "The 5 P framework includes the pilot, but the question is about the framework." }
   ],
+  "resolved": [
+    { "code": "PA.I.B.K2", "by": ["PPL-Q-A4-MX-01", "PPL-G-I-B-K2"], "reason": "14 CFR part 43 was added to the source index in ACS-004." },
+    { "code": "PA.I.H.K1j", "by": ["PPL-Q-A4-HT-01"], "reason": "FAA Aeromedical Advisory on hypothermia and hyperthermia was retrieved and added to the source index in ACS-004." }
+  ],
   "blocked": [
-    { "code": "PA.I.B.K2", "reason": "Pilot-performed preventive maintenance is defined in 14 CFR 43.3 and Appendix A. Part 43 is not in content/checkride-prep/sources/index.json, so no accurate, machine-verifiable item can be written. Extend the source index first." },
-    { "code": "PA.I.H.K1j", "reason": "Hypothermia has no cited source in the indexed FAA references. Needs a source the validator can verify before an item is written." }
   ],
   "adaptedFrom": {
     "PPL-Q-A3-WX-01": ["IRA-Q-I-B-002"],

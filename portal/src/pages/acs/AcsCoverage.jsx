@@ -7,6 +7,7 @@ import { AcsShell, CodeLink } from '../../components/acs/AcsParts'
 import { useAcs } from '../../components/acs/AcsWorkspace'
 import Table from '../../components/ui/Table'
 import StatsRow from '../../components/ui/StatsRow'
+import ReviewDesk from '../../components/acs/ReviewDesk'
 import { coverageReport } from '../../lib/acs/coverage'
 import { supabase } from '../../lib/supabase'
 
@@ -52,6 +53,8 @@ function CoverageBody() {
         { label: 'R elements with practice', value: `${report.byType.R.withPractice}/${report.byType.R.elements}` },
         { label: 'S elements with practice', value: `${report.byType.S.withPractice}/${report.byType.S.elements}`, sub: 'Skills are mostly flight-assessed' },
       ]} />
+
+      <ReviewDesk programKey={programKey} areas={model.areas} />
 
       <section className="acs-section" aria-labelledby="cov-status">
         <h3 className="acs-section__title" id="cov-status">Review status by collection</h3>

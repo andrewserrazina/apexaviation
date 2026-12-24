@@ -3360,6 +3360,14 @@
       },
       {
         "ref": "AIM 6-3-3"
+      },
+      {
+        "ref": "14 CFR 91.501",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 91.509",
+        "note": "APEX-ACS-004 source resolution"
       }
     ]
   },
