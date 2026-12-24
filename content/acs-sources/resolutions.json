@@ -426,6 +426,23 @@
     "FAA Aeromedical Advisory: Hypothermia and Hyperthermia"
    ],
    "verifiedAgainst": "FAA Federal Air Surgeon advisory page (last updated 2026-07-01), read in full: mild hypothermia, shivering, early action and precautionary landing, cabin heat and CO, oximeter vasoconstriction caveat, medications, survival equipment."
+  },
+  {
+   "item": "CAS-Q-I-A-004",
+   "status": "resolved_cited",
+   "add": [
+    "AC 120-12A",
+    "FAA Legal Interpretation: Walden (Aerial Banners), 2011-01-20"
+   ],
+   "verifiedAgainst": "AC 120-12A (4/24/86) retrieved from the percent-encoded faa.gov URL; paras 3-4: common carriage = holding out of a willingness to transport persons or property from place to place for compensation; carriage for hire without holding out is private carriage for one or several selected customers. 14 CFR 1.1 (eCFR 2026-12-11) defines operational control as 'the exercise of authority over initiating, conducting or terminating a flight'; the FAA legal interpretation of 2011-01-20 calls operational control a fact-specific inquiry (banner-towing facts, cited for that general point only)."
+  },
+  {
+   "item": "CAS-Q-I-A-005",
+   "status": "resolved_cited",
+   "add": [
+    "AC 120-12A"
+   ],
+   "verifiedAgainst": "AC 120-12A (4/24/86) paras 3-4: the holding-out test and the common/private carriage distinction, including that holding out can occur by advertising, agents or reputation (para 4a-4c). Read with 14 CFR 110.2 (regulatory term 'noncommon carriage')."
   }
  ],
  "textConflicts": [
@@ -481,9 +498,9 @@
  "unresolved": [
   {
    "target": "CAS-Q-I-A-004, CAS-Q-I-A-005",
-   "kind": "definition_partly_sourced",
-   "detail": "14 CFR 110.2 now supports only the noncommon-carriage definition (compensation or hire without a holding out to others). It does not define common carriage or holding out, and says nothing about operational control. Those parts of the two items, and their own 'not in the verified source set' caveats, remain unverified and need an FAA primary source (for example the FAA's legal interpretations) before approval.",
-   "ownerAction": "Provide or approve a primary source for the common carriage and holding-out elements and for operational control."
+   "kind": "conclusions_not_sourced",
+   "detail": "Definitions are now sourced (AC 120-12A paras 3-4; 14 CFR 110.2; 14 CFR 1.1). Still NOT supported by anything retrieved: (1) the conclusion that the item 004 fact pattern (renting an airplane and flying a business owner's clients for a fee) is common carriage or needs a Part 119/135 certificate - the AC says common carriage must be under Part 121 or 135 only once holding out is established, and the answer turns on facts the item does not give; (2) that private carriage 'can still require certification' (item 005) - not found in the retrieved text; (3) the recommendation to seek 'written guidance from the FSDO or an aviation attorney' - AC para 4j suggests consulting the FAA Regional Counsel; (4) whether AC 120-12A (1986, scanned, written against older FAR parts) is current or has been cancelled or superseded - not verified; (5) who holds operational control in the item 004 facts - the legal interpretation concerns banner towing and says only that it is fact-specific. The legal interpretation does not address common carriage.",
+   "ownerAction": "Qualified instructor to confirm the scenario conclusions and the currency of AC 120-12A, or supply a current FAA source (for example Order 8900.1 guidance or a current legal interpretation on holding out)."
   }
  ],
  "resolvedGaps": [
@@ -516,9 +533,9 @@
    "target": "CAS-Q-I-A-004, CAS-Q-I-A-005",
    "was": "definition_not_indexed",
    "status": "partly_resolved",
-   "source": "14 CFR 110.2",
-   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-110/section-110.2",
-   "limits": "See unresolved."
+   "source": "AC 120-12A; 14 CFR 110.2; 14 CFR 1.1; FAA legal interpretation 2011-01-20",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-12A.pdf",
+   "limits": "Definitions of common/private carriage, holding out, noncommon carriage and operational control are sourced. Scenario conclusions and AC currency remain unresolved; see unresolved."
   }
  ]
 }

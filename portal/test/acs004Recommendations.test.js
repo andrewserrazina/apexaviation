@@ -140,6 +140,8 @@ describe('ACS-004 source gaps', () => {
     expect(pub.textSha256).toMatch(/^[0-9a-f]{64}$/)
     expect(idx.additional_advisory_circulars['AC 120-76E'].status).toMatch(/not a regulation/)
     expect(idx.cfr['14 CFR 110.2']).toBe('Definitions')
+    expect(idx.additional_advisory_circulars['AC 120-12A'].textSha256).toMatch(/^[0-9a-f]{64}$/)
+    expect(Object.keys(idx.faa_legal_interpretations)).toHaveLength(1)
     expect(idx.cfr['14 CFR 5.1']).toBe('Applicability')
   })
   it('keeps the unresolved list explicit and narrow', () => {

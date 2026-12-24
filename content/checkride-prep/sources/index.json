@@ -1949,6 +1949,35 @@
     "part 91K, 121, 125, or 135",
     "A061"
    ]
+  },
+  "AC 120-12A": {
+   "title": "Private Carriage Versus Common Carriage of Persons or Property",
+   "date": "1986-04-24",
+   "status": "guidance, not a regulation; 1986 scanned (OCR) document, currency not verified",
+   "note": "The URL with a plus sign (AC+120-12A.pdf) returns HTTP 404; the percent-encoded URL below was retrieved.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-12A.pdf",
+   "retrieved": "2026-12-24",
+   "textSha256": "43aa7e6a2a03537f7e27f6031d78de0089c4cecc62e2590050c86db5ea649430",
+   "textChecks": [
+    "There are four elements in defining a common carrier",
+    "Private carriage for hire is carriage for one or several selected customers",
+    "holds itself out"
+   ]
+  }
+ },
+ "faa_legal_interpretations": {
+  "FAA Legal Interpretation: Walden (Aerial Banners), 2011-01-20": {
+   "title": "FAA Office of the Chief Counsel letter to Gregory S. Walden (Aerial Banners)",
+   "date": "2011-01-20",
+   "status": "legal interpretation on banner towing; cited only for the general operational control point",
+   "url": "https://www.faa.gov/media/13926",
+   "retrieved": "2026-12-24",
+   "textSha256": "4decc23663b4039d3e09abcc3773970836bcb6d7f9628a992364ac183e839b64",
+   "textChecks": [
+    "exercise of authority over initiating, conducting or terminating a flight",
+    "fact-specific inquiry",
+    "complete control over the phases of aircraft operation"
+   ]
   }
  }
 }

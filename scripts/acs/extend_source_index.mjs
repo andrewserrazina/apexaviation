@@ -60,6 +60,22 @@ export const NON_CFR = [
     kind: 'pdf',
     phrases: ['AC No: 120-76E', 'part 91K, 121, 125, or 135', 'A061'],
   },
+  {
+    bucket: 'additional_advisory_circulars',
+    ref: 'AC 120-12A',
+    meta: { title: 'Private Carriage Versus Common Carriage of Persons or Property', date: '1986-04-24', status: 'guidance, not a regulation; 1986 scanned (OCR) document, currency not verified', note: 'The URL with a plus sign (AC+120-12A.pdf) returns HTTP 404; the percent-encoded URL below was retrieved.' },
+    url: 'https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-12A.pdf',
+    kind: 'pdf',
+    phrases: ['There are four elements in defining a common carrier', 'Private carriage for hire is carriage for one or several selected customers', 'holds itself out'],
+  },
+  {
+    bucket: 'faa_legal_interpretations',
+    ref: 'FAA Legal Interpretation: Walden (Aerial Banners), 2011-01-20',
+    meta: { title: 'FAA Office of the Chief Counsel letter to Gregory S. Walden (Aerial Banners)', date: '2011-01-20', status: 'legal interpretation on banner towing; cited only for the general operational control point' },
+    url: 'https://www.faa.gov/media/13926',
+    kind: 'pdf',
+    phrases: ['exercise of authority over initiating, conducting or terminating a flight', 'fact-specific inquiry', 'complete control over the phases of aircraft operation'],
+  },
 ]
 
 async function fetchNonCfr(src) {
