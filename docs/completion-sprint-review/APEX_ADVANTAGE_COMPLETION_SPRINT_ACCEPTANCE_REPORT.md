@@ -3,8 +3,8 @@
 **Prepared:** 2026-12-24  
 **Scope:** coordinated read-only audit and local verification  
 **Release recommendation:** **NO-GO — READY FOR OWNER REVIEW, not release-authorized**  
-**Membership PR #432 current head:** `b1c36da1fc99bed1d3c92166b08f1c0ab0352157`
-**CI status at finalization:** `lint-test-build` pending; Cloudflare Pages and Workers Builds passed; Supabase Preview skipped by provider configuration.
+**Membership PR #432 current head:** `d931d21`
+**CI status at finalization:** `lint-test-build`, Cloudflare Pages, and Workers Builds passed; Supabase Preview skipped by provider configuration.
 **ACS worktrees:** preserved; no active ACS branch was edited, merged, deployed, seeded, or published.
 
 ## 1. Executive summary
@@ -21,7 +21,7 @@ The completion sprint produced evidence packets for ACS, Systems Lab, and platfo
 ## 2. Repository and branch inventory
 
 - Repository: `andrewserrazina/apexaviation`.
-- Membership branch: `feature/apex-mem-001-all-access`; PR #432 remains open/draft. At finalization, `lint-test-build` was pending; Cloudflare Pages and Workers Builds passed; Supabase Preview was skipped by provider configuration.
+- Membership branch: `feature/apex-mem-001-all-access`; PR #432 remains open/draft. At finalization, `lint-test-build`, Cloudflare Pages, and Workers Builds passed; Supabase Preview was skipped by provider configuration.
 - Active ACS stack:
   - #434 ACS-002 → `main`
   - #435 ACS-003 → ACS-002
@@ -170,7 +170,7 @@ These are release blockers for trusted measurement/access consistency. No migrat
 
 ### CI
 
-PR #432 CI at the prior verified membership head passed lint/test/build, Cloudflare Pages, and Workers Builds; the current documentation head `b1c36da` has `lint-test-build` pending at finalization, with Cloudflare Pages and Workers Builds passed and Supabase Preview skipped by provider configuration. These checks do not prove hosted instructional, device, or production data behavior.
+PR #432 CI at final head `d931d21` passed `lint-test-build`, Cloudflare Pages, and Workers Builds; Supabase Preview was skipped by provider configuration. These checks do not prove hosted instructional, device, or production data behavior.
 
 ## 9. Remaining blockers and ownership
 
