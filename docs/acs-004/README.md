@@ -37,6 +37,15 @@ published or released. No migration, entitlement, pricing or Stripe file was tou
 - **Text conflicts unchanged: 8**, still unedited and listed in the ledger. Nothing in the new sources changed them.
 - `PA.I.B.K2` (preventive maintenance) was blocked on Part 43; now covered by one question and one guide. `PA.I.H.K1j` is now covered by one question.
 
+### Instructor decisions on the eight text conflicts (2026-12-24)
+
+The owner, acting as CFI/CFII reviewer, decided all eight (PR #439, comment 8019377766): `PPL-Q-I-A-001` rejected
+(the proposal was wrong; 61.51(i)(2) does set out what a student pilot carries), the other seven accepted and applied,
+including a rewritten model answer for `CAS-Q-I-B-006`. None is open. Outcomes are recorded under `reviewedConflicts`
+in `content/acs-sources/resolutions.json`. These decisions are not approval of the items.
+
+91 FR 72397 (effective 2027-01-11) revises 91.501(a) and keeps the applicability wording used here.
+
 ## 2. New draft content (all `ai_draft`, unreviewed)
 
 | | Private | Instrument | Commercial |

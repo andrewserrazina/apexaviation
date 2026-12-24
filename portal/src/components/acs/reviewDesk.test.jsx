@@ -14,6 +14,15 @@ vi.mock('../../lib/supabase', () => ({
     rpc: (...a) => rpc(...a),
   },
 }))
+// A fixed ledger with one open conflict, independent of which conflicts are
+// still open in the committed one.
+vi.mock('../../../../content/acs-sources/resolutions.json', () => ({
+  default: {
+    rows: [{ item: 'PPL-Q-I-A-001', add: ['14 CFR 61.51(i)'], verifiedAgainst: 'fixture' }],
+    textConflicts: [{ item: 'PPL-Q-I-A-001', field: 'caveats', issue: 'fixture conflict', proposal: 'fixture proposal' }],
+    unresolved: [],
+  },
+}))
 vi.mock('../Modal', () => ({ default: ({ title, children }) => <div role="dialog" aria-label={title}>{children}</div> }))
 
 const ReviewDesk = (await import('./ReviewDesk')).default

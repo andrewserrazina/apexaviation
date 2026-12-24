@@ -68,12 +68,19 @@ describe('study recommendations', () => {
   })
 })
 
+// Conflict handling is tested against a fixed ledger: the live one empties
+// as an instructor decides each conflict.
+const openConflicts = {
+  ...resolutions,
+  textConflicts: ['CAS-Q-I-B-006', 'PPL-Q-I-A-001'].map((item) => ({ item, field: 'caveats', issue: 'fixture', proposal: 'fixture' })),
+}
+
 const row = (over) => ({ id: over.item_key + '-v' + (over.version ?? 1), version: 1, status: 'draft', collection: 'questions', review_notes: null, body: { acs: ['PA.I.B.K2'], sources: [{ ref: '14 CFR 43.3(g)' }] }, ...over })
 
 describe('review desk', () => {
   it('classifies sources and separates text-checked from index-only', () => {
     expect(sourceKind('14 CFR 91.213')).toBe('regulation')
-    const [r] = buildReviewRows([row({ item_key: 'CAS-Q-I-B-006', body: { acs: ['CA.I.B.K2'], sources: [{ ref: '14 CFR 43.3(g)' }, { ref: 'POH/AFM' }] } })], resolutions)
+    const [r] = buildReviewRows([row({ item_key: 'CAS-Q-I-B-006', body: { acs: ['CA.I.B.K2'], sources: [{ ref: '14 CFR 43.3(g)' }, { ref: 'POH/AFM' }] } })], openConflicts)
     expect(r.checks.find((c) => c.ref === '14 CFR 43.3(g)').state).toBe('text_checked')
     expect(r.checks.find((c) => c.ref === 'POH/AFM').state).toBe('index_only')
     expect(r.conflicts.length).toBeGreaterThan(0)
@@ -85,7 +92,7 @@ describe('review desk', () => {
       row({ item_key: 'PPL-Q-Z' }),
       row({ item_key: 'PPL-Q-I-A-001', body: { acs: ['PA.I.A.K4'], sources: [{ ref: '14 CFR 61.51(i)' }] } }),
       row({ item_key: 'PPL-Q-A' }),
-    ], resolutions)
+    ], openConflicts)
     const sorted = sortByPriority(rows).map((r) => r.item_key)
     expect(sorted[0]).toBe('PPL-Q-I-A-001')
     expect(sorted.slice(1)).toEqual(['PPL-Q-A', 'PPL-Q-Z'])
@@ -93,7 +100,7 @@ describe('review desk', () => {
   })
 
   it('never prioritises approved or retired items', () => {
-    const [a] = buildReviewRows([row({ item_key: 'PPL-Q-I-A-001', status: 'approved' })], resolutions)
+    const [a] = buildReviewRows([row({ item_key: 'PPL-Q-I-A-001', status: 'approved' })], openConflicts)
     expect(a.priority.score).toBe(0)
   })
 
@@ -101,7 +108,7 @@ describe('review desk', () => {
     const rows = buildReviewRows([
       row({ item_key: 'PPL-Q-X', version: 1, status: 'approved', body: { acs: ['PA.I.B.K2'], question: 'a', sources: [{ ref: 'X' }] } }),
       row({ item_key: 'PPL-Q-X', version: 2, status: 'draft', body: { acs: ['PA.I.B.K2'], question: 'b', sources: [{ ref: 'X' }] } }),
-    ], resolutions)
+    ], openConflicts)
     const v2 = rows.find((r) => r.version === 2)
     expect(v2.revision.changed).toEqual(['question'])
     expect(v2.priority.reasons).toContain('Changed since an approved version')
@@ -113,7 +120,7 @@ describe('review desk', () => {
       row({ item_key: 'PPL-Q-I-A-001', body: { acs: ['PA.I.A.K4'], question: 'documents', sources: [{ ref: '14 CFR 61.3' }] } }),
       row({ item_key: 'IRA-Q-1', collection: 'scenarios', body: { acs: ['IR.VI.D.R3'], title: 'circling', sources: [{ ref: 'AIM 5-4-21' }] } }),
       row({ item_key: 'PPL-Q-OLD', status: 'approved' }),
-    ], resolutions)
+    ], openConflicts)
     expect(filterRows(rows).map((r) => r.item_key).sort()).toEqual(['IRA-Q-1', 'PPL-Q-I-A-001'])
     expect(filterRows(rows, { ...DEFAULT_FILTERS, status: 'approved' }).map((r) => r.item_key)).toEqual(['PPL-Q-OLD'])
     expect(filterRows(rows, { ...DEFAULT_FILTERS, flag: 'conflict' }).map((r) => r.item_key)).toEqual(['PPL-Q-I-A-001'])
@@ -147,6 +154,8 @@ describe('ACS-004 source gaps', () => {
   it('keeps the unresolved list explicit and narrow', () => {
     expect(resolutions.unresolved.map((u) => u.target)).toEqual(['CAS-Q-I-A-004, CAS-Q-I-A-005'])
     expect(resolutions.resolvedGaps.map((g) => g.status)).toEqual(['resolved', 'resolved', 'resolved', 'partly_resolved'])
-    expect(resolutions.textConflicts).toHaveLength(8)
+    expect(resolutions.textConflicts).toEqual([])
+    // Owner CFI/CFII decisions on the eight former conflicts.
+    expect(resolutions.reviewedConflicts.map((c) => c.decision)).toEqual(['rejected', ...Array(7).fill('accepted')])
   })
 })

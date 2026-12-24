@@ -1850,7 +1850,7 @@
     "dpe_evaluating": "Regulatory and practical equipment for overwater operations.",
     "real_world": "Passengers paying you expect you to have thought about this.",
     "requirement_level": "mixed",
-    "caveats": "91.509 is in subpart F, which applies to large, turbine multiengine and fractional aircraft, not a typical single-engine piston airplane.",
+    "caveats": "91.509 is in subpart F. Under 91.501(a), subpart F applies to large airplanes and turbojet-powered multiengine civil airplanes of U.S. registry, and to fractional ownership program aircraft operating under subpart K when common carriage is not involved, subject to the exceptions in 91.501(a). It does not apply to a typical single-engine piston airplane.",
     "follow_ups": [
       "Why not inflate before exiting?"
     ],

@@ -102,7 +102,7 @@
     "dpe_evaluating": "Knowledge of privileges and limitations, including that qualification depends on the operating rules that apply.",
     "real_world": "This is the line between a legitimate flying job and an illegal charter.",
     "requirement_level": "regulatory",
-    "caveats": "Part 119, including the exceptions in 119.1(e), is referenced by the ACS but is not in the verified source set for this pack. Instructor to verify before approval.",
+    "caveats": "A commercial pilot certificate is a pilot privilege. Operating certification is a separate question; see the exceptions in 119.1(e) and the certificate requirement in 119.5(g).",
     "follow_ups": [
       "Name a flight you could be paid for without an operating certificate.",
       "Who is the operator when you fly a company owner in his own airplane?"
@@ -587,7 +587,7 @@
     "dpe_evaluating": "Knowing location and expiration of aircraft certificates.",
     "real_world": "Documents removed during maintenance or a repaint are a common find.",
     "requirement_level": "regulatory",
-    "caveats": "Registration duration and renewal details are in part 47, which is not in the verified source set; read the certificate and confirm.",
+    "caveats": "An initial registration certificate issued under 47.31 expires seven years after the last day of the month in which it is issued (14 CFR 47.40(a)). Read the date on the certificate itself.",
     "follow_ups": [
       "Where exactly is it displayed in your airplane?"
     ],
@@ -767,7 +767,7 @@
     "category": "preventive_maintenance",
     "difficulty": 2,
     "question": "What maintenance may you do yourself, and what must you record?",
-    "model_answer": "As a certificated pilot above student, recreational or sport level, I may perform preventive maintenance on an aircraft I own or operate, if it is not used in air carrier service or operated under part 121, 129 or 135. It is limited to the items listed in part 43 appendix A(c), simple tasks not involving complex assembly, such as servicing tires or replacing position light bulbs. I record a description of the work, the completion date, and my name, signature, certificate number and certificate type.",
+    "model_answer": "Under 43.3(g), the holder of a pilot certificate issued under part 61, other than a sport pilot certificate, may perform preventive maintenance on an aircraft that pilot owns or operates, if it is not used under part 121, 129 or 135. A sport pilot's authority is limited to an owned or operated aircraft with a light-sport special airworthiness certificate. The work is limited to the items in part 43 appendix A(c), and only when it does not involve complex assembly, such as servicing landing gear tires or replacing position light bulbs. Doing the work and approving it for return to service are separate authorities: under 43.7(f), a person holding at least a private pilot certificate may approve the aircraft for return to service after preventive maintenance under 43.3(g). The maintenance record entry under 43.9(a) has a description of the work, the completion date, the name of the person who did it if someone other than the approver, and the signature, certificate number and kind of certificate of the person approving it.",
     "explanation": "The list is exhaustive for pilot work, so being mechanically skilled is not the test. The entry creates the return to service; without it the airplane is not legally ready.",
     "common_mistakes": [
       "Assuming anything simple is allowed",
@@ -776,7 +776,7 @@
     "dpe_evaluating": "Knowledge of pilot-performed preventive maintenance and its limits.",
     "real_world": "A small undocumented fix can leave the airplane out of compliance.",
     "requirement_level": "regulatory",
-    "caveats": "Part 43 text is not in the verified source set; this follows the PHAK summary.",
+    "caveats": "Being allowed to do the work under 43.3(g) is separate from approving it for return to service under 43.7(f). Check appendix A(c) and the airplane's maintenance manual for the specific task.",
     "follow_ups": [
       "May you change the brake pads? How would you find out?"
     ],
@@ -789,6 +789,10 @@
       },
       {
         "ref": "14 CFR 43.3(g)",
+        "note": "APEX-ACS-004 source resolution"
+      },
+      {
+        "ref": "14 CFR 43.7(f)",
         "note": "APEX-ACS-004 source resolution"
       },
       {
