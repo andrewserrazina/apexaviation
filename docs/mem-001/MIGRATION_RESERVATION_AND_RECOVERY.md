@@ -34,6 +34,20 @@ These are repository/remote-ref checks, not proof of the production migration ta
 - Proposed abort threshold: stop immediately for any migration-history mismatch, missing recovery point, failed restore rehearsal, unexpected object/column/index/function diff, RLS regression, nonzero unintended data delta, checksum mismatch, or failed post-rollback entitlement check. Do not continue on warning-only interpretation without owner approval.
 - Rollback is not automatic: stop writes, assess event/application state, obtain owner approval, run the reviewed rollback, and re-run entitlement/RLS checks.
 
+## Read-only hosted preflight (2026-12-24)
+
+The connected Supabase integration read metadata only for project `wqzfhcjsfzwrimvsudxy`; no customer rows or PII were retrieved and no write operation was performed.
+
+- Migration ledger: v187 (`20261219215913`) and v195 (`20261223015721`) are applied; v196 and v197 are absent.
+- Existing objects: `member_subscriptions` exists with 0 rows; `portal_access_purchases` has 24 rows; `profiles` has 313 rows; `checkride_entitlements` has 0 rows; `stripe_webhook_events` has 41 rows.
+- Proposed v197 objects `membership_events` and `capability_catalog` are absent, as expected before application.
+- Existing `member_subscriptions` contains the columns v197 extends (`profile_id`, status/period fields, cancellation fields, webhook field) and has RLS enabled with member/admin read policies.
+- Recovery metadata reported no listed backups, `pitr_enabled=false`, region `us-east-2`, and `walg_enabled=true`. WAL capability is not a verified restorable recovery point.
+
+### Compatibility verdict
+
+SQL inspection shows v197 is additive against the observed schema and does not reference v196-only objects; it creates the new event/catalog objects and extends `member_subscriptions`. On dependency evidence, v197 appears able to run without v196. This is not an authorization to apply it: hosted migration readiness remains **NO-GO** until recovery is established and verified.
+
 ## Explicit non-actions
 
-This branch did not run `supabase db push`, `supabase migration up`, a hosted SQL query, a production backup, a restore, or a rollback. The isolated PGlite test is evidence for script behavior only.
+This branch did not run `supabase db push`, `supabase migration up`, a hosted SQL query that changes state, a production backup, a restore, or a rollback. The isolated PGlite test and read-only connector metadata are evidence for compatibility only.

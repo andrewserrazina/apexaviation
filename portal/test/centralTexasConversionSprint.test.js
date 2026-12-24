@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SITE = path.join(ROOT, '..', 'site')
 const read = (name) => readFileSync(path.join(SITE, name), 'utf8')
-const V194 = readFileSync(path.join(ROOT, 'supabase-portal-schema-v194-central-texas-conversion-sprint.sql'), 'utf8')
+const V194 = readFileSync(path.join(ROOT, 'supabase-portal-schema-v194-central-texas-conversion-sprint.sql'), 'utf8').replace(/\r\n/g, '\n')
 const CAPTURE = readFileSync(path.join(ROOT, 'supabase/functions/capture-waitlist-lead/index.ts'), 'utf8')
 
 function extractBlock(src, marker) {
