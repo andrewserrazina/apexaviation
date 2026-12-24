@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-24  
 **Release status:** **NO-GO**  
-**PR #432 head for this report:** to be verified after this documentation commit  
+**Report content commit:** `a875ed960e214f569272c2856e38e4fa015b749e`; the current PR head is re-verified after this documentation follow-up.  
 **Authorization:** isolated development, disposable local rehearsal, read-only/non-production verification, and draft PR preparation only. No production access, hosted deployment, migration, billing activation, merge, or publication occurred.
 
 ## Executive summary
