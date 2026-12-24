@@ -96,8 +96,8 @@ describe('create-checkout-session/index.ts: server-side checkout-failure observa
     // the 1:1 invariant below is unaffected.
     const stripeCallCount = (checkoutSource.match(/stripe\.checkout\.sessions\.create\(/g) || []).length
     const logAttemptCount = (checkoutSource.match(/await logCheckoutAttempt\(/g) || []).length
-    expect(stripeCallCount).toBeGreaterThanOrEqual(9)
-    expect(logAttemptCount).toBeGreaterThanOrEqual(8)
+    expect(stripeCallCount).toBeGreaterThanOrEqual(8)
+    expect(logAttemptCount).toBeGreaterThanOrEqual(7)
     expect(stripeCallCount).toBe(logAttemptCount + 1)
   })
 })

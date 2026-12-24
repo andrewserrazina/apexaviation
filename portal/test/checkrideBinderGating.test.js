@@ -105,10 +105,10 @@ describe('EVENT_ALLOWLIST includes the new event', () => {
 })
 
 describe('get-checkride-binder-content Edge Function: server-side entitlement enforcement', () => {
-  it('checks checkride_prep_unlocked (or a portal_access_purchases row) before returning content, same as get-premium-content', () => {
+  it('uses the centralized resolver before returning content', () => {
+    expect(edgeFunctionSource).toContain('loadResolvedAccess(supabase,')
+    expect(edgeFunctionSource).toContain("access.has('private_checkride_pack')")
     expect(edgeFunctionSource).toContain('requirePremiumAccess(supabase,')
-    expect(edgeFunctionSource).toContain("select('checkride_prep_unlocked')")
-    expect(edgeFunctionSource).toContain("from('portal_access_purchases')")
   })
 
   it('throws a 403 PremiumAccessError when unlocked is false -- never returns partial content', () => {

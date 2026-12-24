@@ -1,0 +1,314 @@
+// APEX-MEM-001 test-mode billing. Real v51 table + v197 SQL on pglite, the real
+// supabase store over it, and a stand-in for Stripe. No network, no keys.
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
+import { membershipDb, supabaseLike } from './helpers/membershipDb.mjs'
+import {
+  billingConfig, createCheckout, createPortalSession, cancelAtPeriodEnd, handleStripeEvent, reconcile, PURPOSE,
+} from '../supabase/functions/_shared/membershipBilling'
+import { supabaseStore } from '../supabase/functions/_shared/membershipStore'
+import { loadResolvedAccess } from '../supabase/functions/_shared/entitlementsLoader'
+
+let db, client
+let buyer, student
+const rows = async (sql, params) => (await db.query(sql, params)).rows
+
+const DAY = 86_400
+const NOW = Math.floor(Date.now() / 1000)
+const config = billingConfig({
+  MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_fake',
+  STRIPE_MEMBERSHIP_PRICE_ID: 'price_test', MEMBERSHIP_APP_ORIGIN: 'https://app.test',
+})
+
+function fakeStripe() {
+  const state = { subs: {}, invoices: {}, charges: {}, sessions: [], updates: [], price: {
+    id: 'price_test', livemode: false, active: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month', interval_count: 1 },
+  } }
+  const get = (map) => async (id) => { if (!map[id]) throw new Error(`no such object ${id}`); return structuredClone(map[id]) }
+  return {
+    state,
+    prices: { retrieve: async () => state.price },
+    checkout: { sessions: { create: async (params, opts) => { state.sessions.push({ params, opts }); return { url: 'https://checkout.stripe.com/c/test' } } } },
+    billingPortal: { sessions: { create: async (p) => ({ url: `https://billing.stripe.com/p/${p.customer}` }) } },
+    subscriptions: {
+      retrieve: get(state.subs),
+      update: async (id, patch) => { state.updates.push([id, patch]); Object.assign(state.subs[id], patch); return state.subs[id] },
+    },
+    invoices: {
+      retrieve: get(state.invoices),
+      list: async ({ subscription }) => ({ data: Object.values(state.invoices).filter((invoice) => invoice.subscription === subscription) }),
+    },
+    charges: {
+      retrieve: get(state.charges),
+      list: async ({ invoice }) => ({ data: Object.values(state.charges).filter((charge) => charge.invoice === invoice) }),
+    },
+  }
+}
+
+let stripe, deps, n
+const event = (type, object, at = NOW, extra = {}) => ({ id: `evt_${++n}`, type, livemode: false, created: at, data: { object }, ...extra })
+const send = (e) => handleStripeEvent(deps, e)
+
+function subscribe(profile, id = 'sub_1', over = {}) {
+  stripe.state.subs[id] = {
+    id, customer: 'cus_1', status: 'active', livemode: false, cancel_at_period_end: false,
+    current_period_end: NOW + 30 * DAY, metadata: { purpose: PURPOSE, profile_id: profile }, items: { data: [{ price: { id: 'price_test' } }] }, ...over,
+  }
+  stripe.state.invoices[`in_${id}`] = { id: `in_${id}`, subscription: id, status: 'paid', billing_reason: 'subscription_create' }
+  stripe.state.charges[`ch_${id}`] = { id: `ch_${id}`, invoice: `in_${id}`, refunded: false }
+  return id
+}
+const activate = async (profile, id = 'sub_1') => { subscribe(profile, id); return send(event('invoice.paid', { id: `in_${id}` })) }
+const access = async (profile) => loadResolvedAccess(client(), profile, { membershipEnabled: true })
+const row = async (id = 'sub_1') => (await rows(`select * from public.member_subscriptions where stripe_subscription_id = $1`, [id]))[0]
+
+beforeAll(async () => {
+  db = await membershipDb()
+  client = () => supabaseLike(db)
+})
+afterAll(async () => { await db?.close() })
+
+beforeEach(async () => {
+  await db.exec(`truncate public.membership_events, public.member_subscriptions, public.portal_access_purchases, public.profiles cascade`)
+  buyer = (await rows(`insert into public.profiles (role) values ('admin') returning id`))[0].id
+  student = (await rows(`insert into public.profiles (checkride_prep_unlocked) values (true) returning id`))[0].id
+  await db.query(`insert into public.portal_access_purchases (profile_id) values ($1)`, [student])
+  stripe = fakeStripe()
+  deps = { stripe, store: supabaseStore(client()), config }
+  n = 0
+})
+
+describe('test mode only', () => {
+  it('is off by default, with a live key, or without a price', () => {
+    const on = { MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_x', STRIPE_MEMBERSHIP_PRICE_ID: 'p', MEMBERSHIP_APP_ORIGIN: 'https://a' }
+    expect(billingConfig(on)).not.toBeNull()
+    expect(billingConfig({ ...on, MEMBERSHIP_ALL_ACCESS_ENABLED: undefined })).toBeNull()
+    expect(billingConfig({ ...on, STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_live_x' })).toBeNull()
+    expect(billingConfig({ ...on, STRIPE_MEMBERSHIP_PRICE_ID: '' })).toBeNull()
+  })
+
+  it('rejects live events', async () => {
+    await expect(send(event('invoice.paid', { id: 'x' }, NOW, { livemode: true }))).rejects.toThrow(/test-mode/)
+  })
+
+  it('does not let an ordinary student buy or gain access with a test card', async () => {
+    const other = (await rows(`insert into public.profiles default values returning id`))[0].id
+    await expect(createCheckout(deps, { id: other })).rejects.toMatchObject({ status: 403 })
+    expect(await activate(other)).toBe('not_ours')
+    expect((await access(other)).membership).toBe('none')
+  })
+})
+
+describe('checkout and billing management', () => {
+  it('creates a $19.99 monthly session with no trial, and grants nothing', async () => {
+    expect(await createCheckout(deps, { id: buyer, email: 'synthetic@example.test' })).toEqual({ url: 'https://checkout.stripe.com/c/test' })
+    const { params, opts } = stripe.state.sessions[0]
+    expect(params).toMatchObject({ mode: 'subscription', line_items: [{ price: 'price_test', quantity: 1 }], subscription_data: { metadata: { purpose: PURPOSE, profile_id: buyer } } })
+    expect(JSON.stringify(params)).not.toMatch(/trial|year/)
+    expect(opts.idempotencyKey).toContain(buyer)
+    expect((await access(buyer)).membership).toBe('none')
+  })
+
+  it.each([['unit_amount', 1900], ['livemode', true], ['currency', 'eur']])('refuses a price with the wrong %s', async (key, value) => {
+    stripe.state.price[key] = value
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'bad_price' })
+  })
+
+  it('refuses a second subscription and opens the portal for the existing customer', async () => {
+    await activate(buyer)
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ status: 409 })
+    expect((await createPortalSession(deps, buyer)).url).toContain('cus_1')
+  })
+
+  it('cancels at period end, keeping access until then', async () => {
+    await activate(buyer)
+    await cancelAtPeriodEnd(deps, buyer)
+    expect(stripe.state.updates).toEqual([['sub_1', { cancel_at_period_end: true }]])
+    expect(await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 1))).toBe('applied')
+    expect((await access(buyer)).membership).toBe('canceling')
+    stripe.state.subs.sub_1.cancel_at_period_end = false
+    await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 2))
+    expect((await access(buyer)).membership).toBe('active')
+  })
+})
+
+describe('lifecycle', () => {
+  it('activates once, whatever the order or number of deliveries', async () => {
+    subscribe(buyer)
+    const paid = event('invoice.paid', { id: 'in_sub_1' }, NOW)
+    expect(await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 5))).toBe('ignored')
+    expect(await send(paid)).toBe('applied')
+    expect(await send(paid)).toBe('duplicate')
+    expect(await send(event('checkout.session.completed', { mode: 'subscription', subscription: 'sub_1', payment_status: 'paid', metadata: { purpose: PURPOSE } }, NOW + 1))).toBe('applied')
+    expect((await access(buyer)).membership).toBe('active')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(1)
+  })
+
+  it('renews, fails into a grace window that retries do not extend, and recovers', async () => {
+    await activate(buyer)
+    stripe.state.invoices.in_sub_1.billing_reason = 'subscription_cycle'
+    stripe.state.subs.sub_1.current_period_end = NOW + 60 * DAY
+    await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 1))
+    expect(Date.parse((await row()).current_period_end.toISOString())).toBe((NOW + 60 * DAY) * 1000)
+
+    stripe.state.subs.sub_1.status = 'past_due'
+    await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 2))
+    const grace = (await row()).grace_until
+    expect((await access(buyer)).membership).toBe('grace')
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 3 * DAY))).toBe('ignored')
+    expect((await row()).grace_until).toEqual(grace)
+
+    stripe.state.subs.sub_1.status = 'active'
+    await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 4 * DAY))
+    expect((await access(buyer)).membership).toBe('active')
+    expect((await row()).grace_until).toBeNull()
+  })
+
+  it('expires, stays expired when a late invoice arrives, and reactivates as a new subscription', async () => {
+    await activate(buyer)
+    stripe.state.subs.sub_1.status = 'canceled'
+    await send(event('customer.subscription.deleted', { id: 'sub_1' }, NOW + 10))
+    expect((await access(buyer)).membership).toBe('expired')
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 10))).toBe('ignored')
+    await createCheckout(deps, { id: buyer })
+    expect(stripe.state.sessions.at(-1).params.customer).toBe('cus_1')
+    await activate(buyer, 'sub_2')
+    expect((await access(buyer)).membership).toBe('active')
+  })
+
+  it('refund removes member access, stops billing, and leaves the standalone purchase', async () => {
+    deps.config = { ...config, testerIds: [student] }
+    await activate(student)
+    expect((await access(student)).has('ask_andrew')).toBe(true)
+    stripe.state.charges.ch_sub_1.refunded = true
+    expect(await send(event('charge.refunded', { id: 'ch_sub_1' }, NOW + 5))).toBe('applied')
+    const after = await access(student)
+    expect(after.membership).toBe('revoked')
+    expect(after.has('ask_andrew')).toBe(false)
+    expect(after.has('private_checkride_pack')).toBe(true)
+    expect(stripe.state.subs.sub_1.cancel_at_period_end).toBe(true)
+  })
+
+  it('applies a refund that arrives after a newer event', async () => {
+    await activate(buyer)
+    await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 100))
+    stripe.state.charges.ch_sub_1.refunded = true
+    expect(await send(event('charge.refunded', { id: 'ch_sub_1' }, NOW + 50))).toBe('applied')
+    expect((await access(buyer)).membership).toBe('revoked')
+  })
+
+  it('ignores partial refunds and refunds of standalone purchases', async () => {
+    await activate(buyer)
+    expect(await send(event('charge.refunded', { id: 'ch_sub_1' }))).toBe('ignored')
+    stripe.state.charges.ch_prep = { id: 'ch_prep', invoice: null, refunded: true }
+    expect(await send(event('charge.refunded', { id: 'ch_prep' }))).toBe('not_ours')
+    expect((await access(buyer)).membership).toBe('active')
+  })
+
+  it('suspends disputed membership access, then restores otherwise-valid access without restarting billing', async () => {
+    await activate(buyer)
+    stripe.state.subs.sub_1.cancel_at_period_end = true
+    await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 1))
+    await send(event('charge.dispute.created', { charge: 'ch_sub_1' }, NOW + 2))
+    expect((await access(buyer)).membership).toBe('revoked')
+    expect((await row()).cancel_at_period_end).toBe(true)
+    expect(await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'lost' }, NOW + 3))).toBe('ignored')
+    await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 4))
+    const restored = await row()
+    expect(restored.revoked_at).toBeNull()
+    expect(restored.cancel_at_period_end).toBe(true)
+    expect(stripe.state.updates).toEqual([])
+    expect((await access(buyer)).membership).toBe('canceling')
+  })
+
+  it('does not restore a membership after a full refund, even if a later dispute is won', async () => {
+    await activate(buyer)
+    stripe.state.charges.ch_sub_1.refunded = true
+    await send(event('charge.refunded', { id: 'ch_sub_1' }, NOW + 1))
+    await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 2))
+    expect((await access(buyer)).membership).toBe('revoked')
+    expect((await row()).revoked_reason).toBe('refunded')
+  })
+
+  it('database keeps a revocation when a concurrent writer carries stale state', async () => {
+    await activate(buyer)
+    await send(event('charge.dispute.created', { charge: 'ch_sub_1' }, NOW + 1))
+    await client().rpc('record_membership_event', {
+      p_provider: 'stripe', p_event_id: 'evt_race', p_event_type: 'subscription_renewed', p_subscription_id: 'sub_1',
+      p_occurred_at: new Date((NOW + 9) * 1000).toISOString(), p_status: 'active', p_current_period_end: null,
+      p_cancel_at_period_end: false, p_grace_until: null, p_revoked_at: null, p_revoked_reason: null,
+    })
+    expect((await row()).revoked_at).not.toBeNull()
+  })
+
+  it('leaves unrelated subscriptions alone', async () => {
+    subscribe(buyer, 'sub_old', { metadata: {} })
+    expect(await send(event('invoice.paid', { id: 'in_sub_old' }))).toBe('not_ours')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
+  })
+
+  it('reconciliation repairs a missed cancellation and is repeatable', async () => {
+    await activate(buyer)
+    stripe.state.subs.sub_1.status = 'canceled'
+    expect(await reconcile(deps)).toMatchObject([{ type: 'subscription_ended', outcome: 'applied' }])
+    expect(await reconcile(deps)).toEqual([])
+    expect((await access(buyer)).membership).toBe('expired')
+  })
+
+
+  it('reconciliation discovers a missed full refund and leaves standalone access intact', async () => {
+    deps.config = { ...config, testerIds: [student] }
+    await activate(student)
+    stripe.state.charges.ch_sub_1.refunded = true
+    expect(await reconcile(deps)).toMatchObject([{ type: 'payment_refunded', outcome: 'applied' }])
+    expect((await access(student)).membership).toBe('revoked')
+    expect((await access(student)).has('private_checkride_pack')).toBe(true)
+    expect(stripe.state.subs.sub_1.cancel_at_period_end).toBe(true)
+  })
+
+  it('runs the deterministic synthetic webhook matrix without cross-source entitlement loss', async () => {
+    deps.config = { ...config, testerIds: [student] }
+    await activate(student)
+    const baseline = await access(student)
+    expect(baseline.has('private_checkride_pack')).toBe(true)
+
+    // Renewal and failed-payment recovery are distinct events; duplicate failure
+    // delivery must not extend the original grace window.
+    stripe.state.invoices.in_sub_1.billing_reason = 'subscription_cycle'
+    stripe.state.subs.sub_1.current_period_end = NOW + 60 * DAY
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 1))).toBe('applied')
+    stripe.state.subs.sub_1.status = 'past_due'
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 2))).toBe('applied')
+    const grace = (await row()).grace_until
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 3))).toBe('ignored')
+    expect((await row()).grace_until).toEqual(grace)
+    stripe.state.subs.sub_1.status = 'active'
+
+    // Cancellation remains paid-through, while a partial refund is ignored.
+    stripe.state.subs.sub_1.cancel_at_period_end = true
+    expect(await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 5))).toBe('applied')
+    expect((await access(student)).membership).toMatch(/canceling|grace/)
+    expect(await send(event('charge.refunded', { id: 'ch_sub_1' }, NOW + 6))).toBe('ignored')
+    expect((await access(student)).has('private_checkride_pack')).toBe(true)
+
+    // Open dispute suspends access; a won dispute restores only the disputed
+    // source and preserves the scheduled cancellation. Full refund wins over a
+    // later dispute win and remains revoked.
+    expect(await send(event('charge.dispute.created', { charge: 'ch_sub_1' }, NOW + 7))).toBe('applied')
+    expect((await access(student)).membership).toBe('revoked')
+    expect(await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 8))).toBe('applied')
+    expect((await access(student)).membership).toMatch(/canceling|grace/)
+    stripe.state.charges.ch_sub_1.refunded = true
+    const fullRefund = event('charge.refunded', { id: 'ch_sub_1' }, NOW + 9)
+    expect(await send(fullRefund)).toBe('applied')
+    expect(await send(event('charge.dispute.closed', { charge: 'ch_sub_1', status: 'won' }, NOW + 10))).toBe('applied')
+    expect((await access(student)).membership).toBe('revoked')
+    expect((await access(student)).has('private_checkride_pack')).toBe(true)
+
+    // Redelivery is idempotent and a stale renewal cannot reopen a refund.
+    const duplicate = fullRefund
+
+    expect(await send(duplicate)).toBe('duplicate')
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }, NOW - 1))).toBe('stale')
+    expect((await access(student)).membership).toBe('revoked')
+  })
+})

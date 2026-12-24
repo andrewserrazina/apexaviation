@@ -1,0 +1,50 @@
+{
+  "project": "APEX-MEM-001",
+  "purpose": "membership reconciliation",
+  "enabled": false,
+  "activationMode": "owner-approved-manual",
+  "cadence": {
+    "minutes": 60,
+    "timezone": "UTC",
+    "maxSubscriptionsPerRun": 100
+  },
+  "idempotency": {
+    "runKey": "membership-reconcile-{UTC-cadence-bucket}",
+    "eventKey": "reconcile_{subscription_id}_{charge_id}_{exception_type}",
+    "duplicatePolicy": "record once; do not reapply lifecycle state"
+  },
+  "retry": {
+    "maxAttempts": 4,
+    "delaysMinutes": [5, 15, 60],
+    "retryable": ["provider_timeout", "provider_5xx", "database_unavailable"],
+    "nonRetryable": ["bad_credentials", "invalid_payload", "authorization_denied"]
+  },
+  "alerts": {
+    "onAnyFailure": true,
+    "onRuntimeMinutesGreaterThan": 90,
+    "onBacklogOlderThanMinutes": 90,
+    "onRepeatedFailureCount": 2,
+    "destination": "owner-assigned-before-activation"
+  },
+  "owner": {
+    "name": null,
+    "backup": null,
+    "activationApprover": "APEX-MEM-001 owner"
+  },
+  "activationChecklist": [
+    "Re-verify the target is non-production or explicitly approved production read/write scope.",
+    "Confirm the scheduler secret and service-role credential are stored in the approved secret path.",
+    "Confirm the owner and backup acknowledge the alert route and retry budget.",
+    "Take and verify a recovery point; rehearse rollback in an isolated database.",
+    "Run one bounded dry run with writes disabled and review count-only output.",
+    "Approve enablement explicitly; do not infer approval from this manifest.",
+    "Verify the first live run key, bounded batch, alerts, and idempotent replay.",
+    "Record the run link and owner sign-off before increasing scope."
+  ],
+  "safety": {
+    "writesAllowedByThisManifest": false,
+    "liveStripeWrites": false,
+    "productionMigration": false,
+    "schedulerActivation": false
+  }
+}

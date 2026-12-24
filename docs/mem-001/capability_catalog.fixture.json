@@ -1,0 +1,36 @@
+{
+  "schema": "capability_catalog",
+  "verified_at": "2026-12-23",
+  "resources": [
+    {
+      "resource_key": "checkride:private_airplane",
+      "resource_kind": "checkride_prep",
+      "title": "Private Pilot Checkride Prep",
+      "description": "The existing released Private Pilot Checkride Prep resource.",
+      "released_at": "2026-12-23T00:00:00Z",
+      "member_eligible": true,
+      "standalone_capability": "private_checkride_pack",
+      "verification": "Existing standalone Checkride Prep access path; membership eligibility is additive."
+    },
+    {
+      "resource_key": "checkride:instrument_airplane",
+      "resource_kind": "checkride_prep",
+      "title": "Instrument Rating Checkride Prep",
+      "description": "ACS work exists in the isolated content tree but is not claimed as released.",
+      "released_at": null,
+      "member_eligible": false,
+      "standalone_capability": null,
+      "verification": "Unreleased until ACS review and publication."
+    },
+    {
+      "resource_key": "checkride:commercial_asel",
+      "resource_kind": "checkride_prep",
+      "title": "Commercial Pilot Checkride Prep (ASEL)",
+      "description": "ACS work exists in the isolated content tree but is not claimed as released.",
+      "released_at": null,
+      "member_eligible": false,
+      "standalone_capability": null,
+      "verification": "Unreleased until ACS review and publication."
+    }
+  ]
+}

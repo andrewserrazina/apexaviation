@@ -2345,3 +2345,50 @@ em { font-family: 'Playfair Display', serif; font-style: italic; }
 @media (max-width: 900px) {
   .operations-list__row { grid-template-columns: 1fr; }
 }
+
+/* ─── MEMBERSHIP (APEX-MEM-001, gated) ───────── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.membership-page { max-width: 960px; display: grid; gap: var(--space-6); }
+.membership-section { color: var(--white); font-size: 18px; font-weight: 700; margin-top: var(--space-4); }
+.membership-banner { background: rgba(244,180,0,0.12); border: 1px solid rgba(244,180,0,0.35); border-radius: var(--radius-md); padding: var(--space-4); color: var(--text); font-size: 14px; }
+.membership-banner a { color: var(--gold); }
+.membership-error { color: var(--tone-danger); font-size: 14px; }
+.membership-upgrade h2, .membership-status h2 { color: var(--white); font-size: 20px; font-weight: 800; }
+.membership-upgrade { display: grid; gap: var(--space-3); justify-items: start; border-color: rgba(244,180,0,0.4); }
+.membership-upgrade__price strong { color: var(--gold); font-size: 32px; font-weight: 800; }
+.membership-status { display: grid; gap: var(--space-3); }
+.membership-status__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.membership-status__headline { color: var(--white); font-weight: 700; font-size: 16px; }
+.membership-status__detail, .membership-status__note { color: var(--text); font-size: 14px; line-height: 1.6; }
+.membership-status__note { color: var(--muted); }
+.membership-status__actions, .membership-dialog__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-2); }
+.membership-status--grace, .membership-status--canceling { border-color: rgba(244,180,0,0.45); }
+.membership-status--expired, .membership-status--revoked { border-color: rgba(248,113,113,0.45); }
+.membership-summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+.membership-summary h3 { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-2); }
+.membership-summary__value { color: var(--white); font-size: 26px; font-weight: 800; }
+.membership-table-wrap { overflow-x: auto; }
+.membership-table { width: 100%; border-collapse: collapse; background: var(--navy-2); border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 14px; }
+.membership-table th, .membership-table td { padding: var(--space-3) var(--space-4); text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.membership-table thead th { color: var(--white); font-weight: 700; }
+.membership-table tbody th { color: var(--muted); font-weight: 600; width: 22%; }
+.membership-table__featured { background: rgba(244,180,0,0.07); }
+.membership-library__list { list-style: none; display: grid; gap: var(--space-3); }
+.membership-library__subhead { color: var(--muted); font-size: 13px; margin: var(--space-5) 0 var(--space-3); }
+.membership-resource { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); background: var(--navy-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4); }
+.membership-resource h3 { color: var(--white); font-size: 15px; }
+.membership-resource p { color: var(--muted); font-size: 13px; margin-top: var(--space-1); }
+.membership-public { min-height: 100vh; background: var(--navy); }
+.membership-public__bar { display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--border); }
+.membership-public__main { padding: var(--space-10) var(--space-6); display: flex; justify-content: center; }
+.membership-public__main .membership-page { width: 100%; }
+@media (max-width: 640px) {
+  .membership-summary { grid-template-columns: 1fr; }
+  .membership-resource { flex-direction: column; }
+  .membership-table thead { display: none; }
+  .membership-table, .membership-table tbody, .membership-table tr, .membership-table th, .membership-table td { display: block; width: 100%; }
+  .membership-table tr { border-bottom: 1px solid var(--border); padding: var(--space-2) 0; }
+  .membership-table th, .membership-table td { border: 0; padding: var(--space-1) var(--space-4); }
+  .membership-table td::before { content: attr(data-label) ': '; color: var(--muted); font-weight: 600; }
+  .membership-public__main { padding: var(--space-6) var(--space-4); }
+}

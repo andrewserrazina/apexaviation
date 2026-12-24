@@ -5,6 +5,7 @@ import { useSelectedStudent } from '../context/SelectedStudentContext'
 import { supabase } from '../lib/supabase'
 import ApexLogo from './ApexLogo'
 import NotificationBell from './NotificationBell'
+import { membershipUiEnabled } from '../lib/membership/flag'
 
 // Rebuilt as part of the Apex Operations portal overhaul: the old nav
 // was 5 groups / 33 items, with Mock Oral and Private Instruction each
@@ -20,6 +21,8 @@ const navGroups = [
     label: 'Home',
     items: [
       { to: '/dashboard', label: 'Dashboard', roles: ['admin', 'instructor', 'student'] },
+      // APEX-MEM-001: hidden unless the release flag is on.
+      ...(membershipUiEnabled() ? [{ to: '/membership/account', label: 'Membership', roles: ['student'] }] : []),
     ],
   },
   {

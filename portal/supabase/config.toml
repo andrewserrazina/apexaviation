@@ -58,3 +58,8 @@ verify_jwt = false
 # function's own header comment for why this isn't a Deno env secret
 # like every other function here.
 verify_jwt = false
+
+[functions.membership-stripe-webhook]
+# Called by Stripe (test mode) and verified by its own signature secret, not a
+# Supabase JWT.
+verify_jwt = false
