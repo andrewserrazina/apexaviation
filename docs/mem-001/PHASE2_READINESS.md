@@ -1,9 +1,9 @@
 # APEX-MEM-001 Phase 2 readiness packet
 
-**Status:** `NO-GO` / documentation and local-readiness only  
-**Prepared from PR #432 head:** `f6b24b74427a3c77898b5afc920400c8fb690fb8`  
-**Branch:** `feature/apex-mem-001-phase2-readiness`  
-**Scope owner:** Membership release owner  
+**Status:** `NO-GO` / documentation and local-readiness only
+**Prepared from PR #432 head:** `f6b24b74427a3c77898b5afc920400c8fb690fb8`
+**Branch:** `feature/apex-mem-001-phase2-readiness`
+**Scope owner:** Membership release owner
 **Change boundary:** no production query, migration, deployment, billing/provider operation, scheduler activation, entitlement change, legacy retirement, publication, or ACS worktree modification.
 
 This packet fills the remaining Phase 2 implementation-safe readiness gaps. It is a protocol and evidence template, not authorization to execute any hosted or production step. Existing Phase 4 reports remain historical records; this packet is the current follow-up for the four requested readiness areas.
