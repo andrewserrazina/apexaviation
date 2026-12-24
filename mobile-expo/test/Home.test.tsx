@@ -56,6 +56,15 @@ jest.mock('../lib/api/studyActivityDirect', () => ({
   ensureStudyActivityToday: jest.fn(),
 }))
 
+// AA-UX-004: the flag and the local resume pointers are mocked so each
+// test picks flag off (production default) or on explicitly.
+const mockUxQuickWins = jest.fn(() => false)
+jest.mock('../lib/uxFlags', () => ({ isUxQuickWinsEnabled: () => mockUxQuickWins() }))
+const mockResumePointers = jest.fn()
+jest.mock('../hooks/useActiveResumePointers', () => ({
+  useActiveResumePointers: (...args: unknown[]) => mockResumePointers(...args),
+}))
+
 const mockUseHomeDrill = jest.fn()
 jest.mock('../hooks/useHomeDrill', () => ({
   useHomeDrill: (...args: unknown[]) => mockUseHomeDrill(...args),
@@ -117,6 +126,9 @@ describe('HomeScreen', () => {
   beforeEach(() => {
     mockUseBootstrapContext.mockReset()
     mockUseHomeDrill.mockReset()
+    mockUxQuickWins.mockReturnValue(false)
+    mockResumePointers.mockReturnValue({ loaded: true, activePractice: null, activeOral: null })
+    require('expo-router').router.push.mockClear()
   })
 
   // H: bootstrap success renders learner state.
@@ -449,5 +461,67 @@ describe('HomeScreen', () => {
       const matches = screen.queryAllByText(urlPattern)
       expect(matches.length).toBe(0) // the assessment URL itself is only ever passed to Linking.openURL, never rendered as visible text
     })
+  })
+})
+
+describe('HomeScreen Continue Studying with ux_quick_wins_v1 on (AA-UX-004 F10)', () => {
+  const push = () => require('expo-router').router.push as jest.Mock
+
+  beforeEach(() => {
+    mockUseBootstrapContext.mockReset()
+    mockUseHomeDrill.mockReset()
+    push().mockClear()
+    mockUxQuickWins.mockReturnValue(true)
+    mockResumePointers.mockReturnValue({ loaded: true, activePractice: null, activeOral: null })
+  })
+
+  it('flag off: the resume pointers are not read', async () => {
+    mockUxQuickWins.mockReturnValue(false)
+    mockUseBootstrapContext.mockReturnValue(bootstrapContextFixture())
+    mockUseHomeDrill.mockReturnValue(homeDrillFixture())
+    await render(<HomeScreen />)
+    expect(mockResumePointers).toHaveBeenCalledWith('u1', false, expect.anything())
+  })
+
+  it('opens today’s drill, not the Training Report, for a paid member with a pending drill', async () => {
+    mockUseBootstrapContext.mockReturnValue(bootstrapContextFixture())
+    mockUseHomeDrill.mockReturnValue(homeDrillFixture({ drill: { id: 'd1', status: 'pending', estimated_minutes: 5, target_acs_tasks: [] } }))
+    await render(<HomeScreen />)
+    expect(mockResumePointers).toHaveBeenCalledWith('u1', true, expect.anything())
+    expect(screen.queryByRole('button', { name: 'View My Recommendation' })).toBeNull()
+    fireEvent.press(screen.getByRole('button', { name: 'Start Today’s Drill' }))
+    expect(push()).toHaveBeenLastCalledWith({ pathname: '/(app)/practice/[drillId]', params: { drillId: 'd1' } })
+    expect(push()).not.toHaveBeenCalledWith('/(app)/training-report')
+  })
+
+  it('resumes an unfinished practice session first', async () => {
+    mockResumePointers.mockReturnValue({
+      loaded: true,
+      activePractice: { sessionId: 'ps1', userId: 'u1', kind: 'quick', title: 'Quick practice', startedAt: '2026-12-18T00:00:00Z', sessionSize: 5 },
+      activeOral: null,
+    })
+    mockUseBootstrapContext.mockReturnValue(bootstrapContextFixture())
+    mockUseHomeDrill.mockReturnValue(homeDrillFixture({ drill: { id: 'd1', status: 'pending', estimated_minutes: 5, target_acs_tasks: [] } }))
+    await render(<HomeScreen />)
+    fireEvent.press(screen.getByRole('button', { name: 'Resume Practice' }))
+    expect(push()).toHaveBeenLastCalledWith({ pathname: '/(app)/practice/session/[sessionId]', params: { sessionId: 'ps1', title: 'Quick practice' } })
+  })
+
+  it('falls back to the Practice hub when there is nothing to resume and the drill is done', async () => {
+    mockUseBootstrapContext.mockReturnValue(bootstrapContextFixture())
+    mockUseHomeDrill.mockReturnValue(homeDrillFixture({ drill: { id: 'd1', status: 'completed', estimated_minutes: 5, target_acs_tasks: [] } }))
+    await render(<HomeScreen />)
+    fireEvent.press(screen.getByRole('button', { name: 'Open Practice' }))
+    expect(push()).toHaveBeenLastCalledWith('/(app)/practice')
+  })
+
+  it('keeps the free Home unchanged (no Continue Studying card for free members)', async () => {
+    mockUseBootstrapContext.mockReturnValue(
+      bootstrapContextFixture({ entitled: false, data: bootstrapFixture({ access: { checkride_prep: false, ground_school_pack: false, study_pack_entitlements: [] } }) })
+    )
+    mockUseHomeDrill.mockReturnValue(homeDrillFixture())
+    await render(<HomeScreen />)
+    expect(screen.queryByText('Continue Studying')).toBeNull()
+    expect(mockResumePointers).toHaveBeenCalledWith('u1', false, expect.anything())
   })
 })

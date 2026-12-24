@@ -1,6 +1,12 @@
 (function () {
   'use strict';
 
+  // AA-UX-004 (#411): Phase 1 quick wins, all behind ux_quick_wins_v1
+  // (site/ux-quick-wins.js). Ships OFF; with it off every branch below
+  // that reads UX_QW is skipped and the portal behaves exactly as before.
+  var UXQW = window.ApexUxQuickWins || null;
+  var UX_QW = !!(UXQW && UXQW.isEnabled());
+
   /* ── Checkride Prep Personalized Pitch A/B test ───────────────────
      Revenue Funnel + Attribution Integrity sprint's follow-up
      recommendation: does showing the existing weak-area-personalized
@@ -256,7 +262,7 @@
         emailMarketingOptOut: !!(profile && profile.email_marketing_opt_out)
       };
       populateMember();
-      applyUnlockState();
+      applyUnlockState(); applyNavA11y();
       applyUnlockPricing();
       // Fire-and-forget: loads this member's own readiness-assessment
       // result (if any) as early as possible in the session, so every
@@ -412,6 +418,10 @@
   var GATED_SECTIONS = ['checkride-prep', 'dpe-library', 'ai-dpe-practice', 'scenarios', 'progress', 'vault', 'missions', 'pilot-journey', 'checkride-binder'];
 
   function showSection(id) {
+    // #learn (the Systems Lab "Back to Learn" link) resolves once the
+    // member is known; before that it falls through to Home like any
+    // unknown hash, and the post-auth replay below resolves it.
+    if (UX_QW && id === 'learn' && member) id = UXQW.resolveLearnSection(!!member.checkridePrepUnlocked);
     if (!document.getElementById('section-' + id)) id = 'dashboard';
     if (member && !member.checkridePrepUnlocked && GATED_SECTIONS.indexOf(id) !== -1) {
       // Deny access, but don't leave the (empty) gated section active behind
@@ -440,6 +450,7 @@
     if (id === 'ask-andrew' && member && member.role !== 'admin') id = 'dashboard';
     sections.forEach(function (s) { s.classList.toggle('active', s.id === 'section-' + id); });
     navItems.forEach(function (b) { b.classList.toggle('active', b.dataset.section === id); });
+    if (UX_QW) UXQW.markCurrent(document);
     window.scrollTo(0, 0);
     if (history.replaceState) history.replaceState(null, '', '#' + id);
     closeSidebar();
@@ -485,7 +496,15 @@
   function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
 
   navItems.forEach(function (btn) {
-    btn.addEventListener('click', function () { showSection(btn.dataset.section); });
+    btn.addEventListener('click', function () {
+      showSection(btn.dataset.section);
+      // Announce the new section by focusing its heading -- unless the
+      // unlock modal opened instead, which keeps focus.
+      if (UX_QW && !unlockModalOverlay.classList.contains('show')) {
+        var active = document.querySelector('.portal-section.active');
+        if (active) UXQW.focusSectionHeading(document, active.id.replace(/^section-/, ''));
+      }
+    });
   });
   document.querySelectorAll('[data-goto]').forEach(function (el) {
     el.addEventListener('click', function (e) {
@@ -498,6 +517,7 @@
   overlay.addEventListener('click', closeSidebar);
 
   var initial = (window.location.hash || '#dashboard').replace('#', '');
+  var initialLearnAlias = UX_QW && initial === 'learn';
   showSection(initial);
 
   /* ── Sign out ───────────────────────────────────────────────── */
@@ -535,6 +555,14 @@
   }
 
   /* ── Unlock state: nav lock badges + blurred dashboard widgets ─ */
+  // AA-UX-004 F17 (flag on): nav semantics follow the same unlock state.
+  // Kept out of applyUnlockState() itself so that function is unchanged.
+  function applyNavA11y() {
+    if (!UX_QW) return;
+    UXQW.applyGlossary(document);
+    UXQW.labelControls(document);
+    UXQW.enhanceNav(document, !!(member && member.checkridePrepUnlocked));
+  }
   function applyUnlockState() {
     var unlocked = !!(member && member.checkridePrepUnlocked);
     document.querySelectorAll('.portal-nav__item[data-gated="true"] [data-lock-icon]').forEach(function (el) {
@@ -2404,7 +2432,7 @@
       apexSupabase.from('profiles').select('checkride_prep_unlocked').eq('id', member.id).single().then(function (res) {
         if (res.data && res.data.checkride_prep_unlocked) {
           member.checkridePrepUnlocked = true;
-          applyUnlockState();
+          applyUnlockState(); applyNavA11y();
           toast('Unlocked! Welcome to the Checkride Prep System.');
           // Second, delayed toast (after the first auto-clears) pointing new
           // purchasers at the Refer-a-Friend reward while they're at their
@@ -3107,11 +3135,16 @@
     if (!el) return;
     var evidenceWeakest = snapshotWeakestCategory();
     var weakest = evidenceWeakest || weakestCategory();
+    if (UX_QW) {
+      var focus = UXQW.planWeakArea(rankWeakAreas(latestReadinessSnapshot, coverageWeakAreaRows(), 1));
+      weakest = focus.weakest;
+      evidenceWeakest = focus.basis === 'evidence' ? weakest : null;
+    }
     if (!weakest) { el.hidden = true; return; }
     el.hidden = false;
     var why = evidenceWeakest
       ? ' has the least evidence of readiness so far — practicing it moves your readiness score most.'
-      : ' is ' + Math.round(weakest.pct * 100) + '% complete — the fastest way to move your readiness score.';
+      : ' is ' + Math.round(weakest.pct * 100) + (UX_QW ? '% of questions studied' : '% complete') + ' — the fastest way to move your readiness score.';
     el.innerHTML =
       '<span class="portal-suggested-strip__text">Suggested for you: <strong>' + weakest.label + '</strong>' + why + '</span>' +
       '<span class="portal-suggested-strip__cta">Jump In →</span>';
@@ -9382,6 +9415,15 @@
     // left to flag. computeTrainingPlan() itself stays fully synchronous;
     // this never triggers a network call of its own.
     var weakest = unlocked ? (snapshotWeakestCategory() || weakestCategory()) : null;
+    // AA-UX-004 F3: with the flag on, the plan's focus is exactly the Home
+    // Weak Areas widget's first row (same rankWeakAreas() call), and an
+    // all-strong evidence snapshot no longer falls back to a coverage
+    // "weak" area Home says is fine.
+    var focus = null;
+    if (UX_QW && unlocked) {
+      focus = UXQW.planWeakArea(rankWeakAreas(latestReadinessSnapshot, coverageWeakAreaRows(), 1));
+      weakest = focus.weakest;
+    }
 
     var tasks = [];
     if (classImminent) {
@@ -9413,6 +9455,8 @@
         }
       });
     }
+
+    if (!unlocked && UX_QW) return computeFreeTrainingPlan(tasks, next, classImminent, checkrideDays);
 
     if (!unlocked) {
       // Growth Sprint section 15 -- an early-stage member (not yet solo,
@@ -9467,7 +9511,7 @@
         });
       } else {
         tasks.push({
-          label: 'Review ' + weakest.label + ' (' + Math.round(weakest.pct * 100) + '% complete)',
+          label: focus ? UXQW.weakAreaTaskLabel(focus) : 'Review ' + weakest.label + ' (' + Math.round(weakest.pct * 100) + '% complete)',
           done: false,
           go: function () { goToCategory(weakest.cat); }
         });
@@ -9478,7 +9522,11 @@
       }
     } else {
       var allScenariosDone = SCENARIOS.length > 0 && SCENARIOS.every(function (s) { return studied[s.id]; });
-      tasks.push({ label: 'All ACS areas complete', done: true, go: function () { showSection('dpe-library'); } });
+      // Flag on with answer evidence: say what Home's Weak Areas says
+      // (every assessed area is strong), not "complete", which is a
+      // coverage claim the evidence doesn't make.
+      var allStrongLabel = focus && focus.basis === 'evidence' ? 'Strong evidence in every assessed ACS area' : 'All ACS areas complete';
+      tasks.push({ label: allStrongLabel, done: true, go: function () { showSection('dpe-library'); } });
       tasks.push({ label: allScenariosDone ? 'Scenario Training complete' : 'Complete Scenario Training', done: allScenariosDone, go: function () { showSection('scenarios'); } });
     }
 
@@ -9525,6 +9573,10 @@
     var whyText;
     if (classImminent) {
       whyText = next.title + ' starts ' + (hoursToClass <= 1 ? 'within the hour' : 'today') + ' — get ready before it starts.';
+    } else if (focus && weakest) {
+      whyText = UXQW.weakAreaWhyText(focus, checkrideDays);
+    } else if (focus && focus.basis === 'evidence') {
+      whyText = 'Strong evidence in every assessed ACS area. Keep it fresh with review.';
     } else if (checkrideDays !== null && checkrideDays >= 0 && checkrideDays <= 14 && weakest) {
       whyText = 'Your checkride is ' + checkrideDays + ' day' + (checkrideDays === 1 ? '' : 's') + ' away, and ' + weakest.label + ' is your lowest-scoring area — this is the fastest way to move readiness before then.';
     } else if (weakest) {
@@ -9535,7 +9587,51 @@
 
     return {
       unlocked: true, checkrideDays: checkrideDays, readinessPct: readinessPct, primaryFocus: weakest,
+      focusBasis: focus ? focus.basis : null,
       nextClass: next, classImminent: classImminent, tasks: tasks, whyText: whyText
+    };
+  }
+
+  // AA-UX-004 F5 (flag on): a free member's plan holds only things a free
+  // account can start -- the paid upgrade is returned as plan.upgrade and
+  // rendered as one separate, labelled card, never as a task. tasks may
+  // already hold an imminent class (registered, so already paid for);
+  // QOTD is rebuilt by freeTrainingPlan() from the same facts.
+  function computeFreeTrainingPlan(tasks, next, classImminent, checkrideDays) {
+    var earlyStage = !!(member && (member.trainingStage === 'just_starting' || member.trainingStage === 'pre_solo'));
+    var day = challengeCurrentDay();
+    var dayInfo = day === null ? null : CHALLENGE_DAYS.filter(function (d) { return d.day === day; })[0];
+    var lab = SYSTEMS_LABS.filter(function (l) { return l.listed; })[0];
+    var free = UXQW.freeTrainingPlan({
+      qotd: qotdQuestion ? { done: !!studied[qotdQuestion.id] } : null,
+      challenge: dayInfo ? { day: dayInfo.day, title: dayInfo.title, started: !!loggedEventTypes['challenge_started'] } : null,
+      lab: lab ? { title: lab.title, href: lab.href, done: labAttempts.some(function (a) { return a.lab_id === lab.id && a.passed; }) } : null,
+      earlyStage: earlyStage
+    });
+    var actions = {
+      qotd: function () {
+        showSection('dashboard');
+        var el = document.getElementById('qotdRevealBtn');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      },
+      challenge: function () {
+        showSection('dashboard');
+        var card = document.getElementById('challengeCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      },
+      lab: function () { window.location.href = lab.href; },
+      'free-resources': function () { showSection('free-resources'); }
+    };
+    var planTasks = tasks.filter(function (t) { return t.type === 'ground_school_class'; });
+    free.tasks.forEach(function (t) {
+      planTasks.push({ type: 'free_' + t.id.replace(/-/g, '_'), label: t.label, done: t.done, go: actions[t.id] });
+    });
+    var upgrade = free.upgrade;
+    upgrade.go = function () { openUnlockModal(); };
+    return {
+      unlocked: false, checkrideDays: checkrideDays, readinessPct: 0, primaryFocus: null,
+      nextClass: next, classImminent: classImminent, tasks: planTasks, upgrade: upgrade,
+      whyText: classImminent ? null : free.whyText
     };
   }
 
@@ -9789,7 +9885,45 @@
       });
     });
 
+    if (UX_QW) {
+      UXQW.makeRowsOperable(planEl, '[data-plan-idx]');
+      UXQW.makeRowsOperable(document, '#trainingPlanCheckride, #trainingPlanReadiness, #trainingPlanFocus');
+      renderPlanUpgradeCard(planEl, plan.upgrade);
+      var focusLabel = focusEl.querySelector('.portal-my-training__label');
+      // Reset on every render: the plan first renders before the readiness
+      // snapshot arrives (coverage basis) and re-renders once it does.
+      if (focusLabel) {
+        focusLabel.textContent = plan.focusBasis && plan.primaryFocus
+          ? 'Primary Focus · ' + UXQW.weakAreaBasisNote(plan.focusBasis)
+          : 'Primary Focus';
+      }
+      if (plan.unlocked && !plan.primaryFocus && plan.focusBasis === 'evidence') {
+        focusEl.querySelector('h3').textContent = 'Strong in every assessed area';
+      }
+    }
+
     renderRecentTraining();
+  }
+
+  // AA-UX-004 F5: the optional upgrade sits after the plan as its own
+  // labelled card, so no plan row ever opens the unlock modal.
+  function renderPlanUpgradeCard(planEl, upgrade) {
+    var card = document.getElementById('trainingPlanUpgradeCard');
+    if (!upgrade) { if (card) card.hidden = true; return; }
+    if (!card) {
+      card = document.createElement('aside');
+      card.id = 'trainingPlanUpgradeCard';
+      card.className = 'portal-plan-upgrade';
+      card.setAttribute('aria-labelledby', 'trainingPlanUpgradeHeading');
+      planEl.parentNode.insertBefore(card, planEl.nextSibling);
+    }
+    card.hidden = false;
+    card.innerHTML =
+      '<p class="portal-header__eyebrow portal-plan-upgrade__eyebrow">' + escapeHtmlSafe(upgrade.eyebrow) + '</p>' +
+      '<h3 id="trainingPlanUpgradeHeading" class="portal-plan-upgrade__title">' + escapeHtmlSafe(upgrade.label) + '</h3>' +
+      '<p class="portal-plan-upgrade__detail">' + escapeHtmlSafe(upgrade.detail) + '</p>' +
+      '<button type="button" class="btn btn--ghost" data-plan-upgrade>See what\'s included</button>';
+    card.querySelector('[data-plan-upgrade]').addEventListener('click', upgrade.go);
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -10022,6 +10156,10 @@
       // readiness snapshot exists, so the two never name different areas.
       var evidenceWeakest = snapshotWeakestCategory();
       var focus = evidenceWeakest ? evidenceWeakest.label : (weakest.pct < 1 ? weakest.label : null);
+      if (UX_QW) {
+        var planFocus = UXQW.planWeakArea(rankWeakAreas(latestReadinessSnapshot, coverageWeakAreaRows(), 1));
+        focus = planFocus.weakest ? planFocus.weakest.label : null;
+      }
       topicLine.textContent = 'Most studied: ' + strongest.label + (focus ? ' · Focus next: ' + focus : '');
     }
   }
@@ -10034,7 +10172,7 @@
 
   /* ── Init — waits for the real Supabase session + profile ────── */
   function initPortalData() {
-    applyUnlockState();
+    applyUnlockState(); applyNavA11y();
     return loadProgress().then(function () {
       renderLessons();
       renderQuickRef();
@@ -10106,7 +10244,9 @@
       // no retry. member and myGroundRegistrations/myScheduledEnrollments
       // (set just above by loadProgress()) are both guaranteed ready by
       // this point, so this is the real first execution, not a duplicate.
-      showSection((window.location.hash || '#dashboard').replace('#', ''));
+      var replayId = (window.location.hash || '#dashboard').replace('#', '');
+      if (initialLearnAlias && replayId === 'dashboard') { initialLearnAlias = false; replayId = 'learn'; }
+      showSection(replayId);
     });
   }
 

@@ -18,6 +18,9 @@ import { TodaysDrillCard } from '../../components/TodaysDrillCard'
 import { SectionHeader } from '../../components/SectionHeader'
 import { ErrorState, LoadingState } from '../../components/StateViews'
 import { colors, spacing } from '../../constants/theme'
+import { useActiveResumePointers } from '../../hooks/useActiveResumePointers'
+import { resolveContinueStudying, type ContinueStudyingTarget } from '../../lib/continueStudying'
+import { isUxQuickWinsEnabled } from '../../lib/uxFlags'
 
 // Free, no-account-required tool, already live on the public site --
 // the one substantial thing a free member can actually DO today, so
@@ -38,6 +41,10 @@ export default function HomeScreen() {
   // Mobile parity (Phase 5, item 4): gated on bootstrap readiness only,
   // never on entitlement -- see useDailyQuestion's own comment.
   const dailyQuestion = useDailyQuestion({ enabled: bootstrap.ready })
+  // AA-UX-004 F10 (ux_quick_wins_v1, ships off): resume pointers are only
+  // read when the flag is on, so flag-off Home does no extra work.
+  const uxQuickWins = isUxQuickWinsEnabled()
+  const resume = useActiveResumePointers(bootstrap.data?.user.id ?? null, uxQuickWins && bootstrap.ready && bootstrap.entitled, bootstrap.data)
   const [refreshing, setRefreshing] = useState(false)
 
   const onRefresh = useCallback(async () => {
@@ -208,7 +215,20 @@ export default function HomeScreen() {
         </Card>
       ) : null}
 
-      <ContinueStudyingCard />
+      {uxQuickWins ? (
+        resume.loaded ? (
+          <NextActivityCard
+            target={resolveContinueStudying({
+              activePractice: resume.activePractice,
+              activeOral: resume.activeOral,
+              drill: drill.drill ? { id: drill.drill.id, status: drill.drill.status } : null,
+              topWeakArea: home.weak_areas[0] ?? null,
+            })}
+          />
+        ) : null
+      ) : (
+        <ContinueStudyingCard />
+      )}
     </Screen>
   )
 }
@@ -225,6 +245,21 @@ function ContinueStudyingCard() {
     <Card accent="navy">
       <SectionHeader title="Continue Studying" subtitle="See your personalized next step" icon="compass-outline" accent="navy" />
       <Button label="View My Recommendation" onPress={() => router.push('/(app)/training-report')} variant="secondary" />
+    </Card>
+  )
+}
+
+// AA-UX-004 F10 (flag on): Continue Studying opens a real activity --
+// a resumable session, today's drill, or the Practice hub -- chosen by
+// resolveContinueStudying(). The Training Report stays on Profile.
+function NextActivityCard({ target }: { target: ContinueStudyingTarget }) {
+  return (
+    <Card accent="navy">
+      <SectionHeader title="Continue Studying" subtitle={target.title} icon="compass-outline" accent="navy" />
+      <AppText variant="body" color={colors.mutedText}>
+        {target.detail}
+      </AppText>
+      <Button label={target.buttonLabel} onPress={() => router.push(target.href)} variant="secondary" />
     </Card>
   )
 }
