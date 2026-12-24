@@ -33,7 +33,7 @@ Excluded: membership activation, Stripe billing, ACS draft/unapproved content, v
 - `npm run build:systems-lab`: passed; 214 files copied, 3 excluded.
 - `node --test "test/systems-lab/*.test.mjs"`: 119 passed, 0 failed.
 - `git diff --check`: passed.
-- Systems Lab artifact checks confirm exclusion of:
+- PR #450 CI at head `773d342f211b532eea0c46df598fba3464fd6ca3`: Portal CI, Systems Lab CI, estimator, Cloudflare Pages, and Workers Builds passed. Supabase Preview was skipped by provider configuration; this is not hosted Deno/RLS verification.
   - `systems-lab/content/o360-four-stroke-diagnose.json`
   - `systems-lab/content/pitot-static-diagnose.json`
   - `systems-lab/packages/o360-engine/0.1.1/manifest.json`
