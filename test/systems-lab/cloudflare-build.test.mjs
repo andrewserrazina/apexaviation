@@ -16,6 +16,10 @@ const walk = (dir, base = dir) => fs.readdirSync(dir, { withFileTypes: true }).f
   return entry.isDirectory() ? walk(file, base) : [path.relative(base, file).split(path.sep).join('/')];
 });
 
+const normalizedSha256 = (file) => createHash('sha256')
+  .update(fs.readFileSync(file).toString('utf8').replaceAll('\r\n', '\n'))
+  .digest('hex');
+
 const excluded = [
   'systems-lab/content/pitot-static-diagnose.json',
   'systems-lab/content/o360-four-stroke-diagnose.json',
@@ -40,11 +44,11 @@ test('dist excludes the three raw-source files and retains release evidence', ()
   assert.deepEqual(Object.keys(registry.labs[1].modes), ['explore', 'learn', 'check', 'diagnose']);
 
   const expectedHashes = {
-    'systems-lab/content/pitot-static-lesson.json': '877dd6ae018e00a7bda59c5e191713e36f9303788ff4b581b80dcde0cee597e5',
-    'systems-lab/content/o360-four-stroke-lesson.json': 'ae0675f4e542289a48421ecc916076c29e5ef441418480264f0b9f1a3df1d6fa',
+    'systems-lab/content/pitot-static-lesson.json': '59bc85064eba52fa7e3f55da4e715e91e8bb961725eae3d35a1953cde9507f6e',
+    'systems-lab/content/o360-four-stroke-lesson.json': 'a4bcd0fce6aff458223067163fd242ca9671c87e833d8e6254ba1417379f88d3',
   };
   for (const [file, expected] of Object.entries(expectedHashes)) {
-    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(DIST, file))).digest('hex'), expected, file);
+    assert.equal(normalizedSha256(path.join(DIST, file)), expected, file);
   }
 
   const unrelated = ['index.html', 'pages.css', 'systems-lab/index.html', 'systems-lab/pitot-static.html'];
