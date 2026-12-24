@@ -174,6 +174,22 @@ describe('membership lifecycle', () => {
     expect(membershipState(member({ currentPeriodEnd: periodEnd.toISOString(), cancelAtPeriodEnd: true }), new Date(periodEnd.getTime() + 3_600_000))).toBe('expired')
   })
 
+  it('accepts an isolated bounded tolerance without changing strict protections', () => {
+    const periodEnd = new Date(day(-1))
+    const delayed = member({ currentPeriodEnd: periodEnd.toISOString() })
+    expect(membershipState(delayed, new Date(periodEnd.getTime() + 3 * 3_600_000), 4)).toBe('active')
+    expect(membershipState(delayed, new Date(periodEnd.getTime() + 5 * 3_600_000), 4)).toBe('expired')
+    expect(membershipState({ ...delayed, cancelAtPeriodEnd: true }, new Date(periodEnd.getTime() + 3_600_000), 4)).toBe('expired')
+    expect(membershipState({ ...delayed, status: 'past_due', graceUntil: new Date(periodEnd.getTime() + 7 * 86_400_000).toISOString() }, new Date(periodEnd.getTime() + 3 * 3_600_000), 4)).toBe('grace')
+  })
+
+  it('resolveAccess applies the configured tolerance only to active membership', () => {
+    const periodEnd = new Date(day(-1))
+    const facts = { ...base, now: new Date(periodEnd.getTime() + 3 * 3_600_000), memberships: [member({ currentPeriodEnd: periodEnd.toISOString() })], renewalPendingToleranceHours: 4 }
+    expect(resolveAccess(facts).membership).toBe('active')
+    expect(resolveAccess({ ...facts, renewalPendingToleranceHours: 2 }).membership).toBe('expired')
+  })
+
   it('subscription end removes access', () => {
     expect(membershipState(run([activated, ev('e2', 'subscription_ended')]), NOW)).toBe('expired')
   })
