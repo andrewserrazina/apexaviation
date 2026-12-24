@@ -40,9 +40,9 @@ A refund revocation is not undone by a later dispute win. A dispute win after ca
 - APEX-ACS-002 and APEX-ACS-003 files were not edited or conflicted. No ACS migration or publication state changed.
 - `portal/supabase-portal-schema-v197-all-access-membership-foundation.sql` remains unapplied; v196 remains reserved by APEX-ACS-002.
 
-## Stripe authorization blocker
+## Stripe validation residual risk
 
-The available connector list exposes only **Apex Aviation with `livemode=true`**. No authorized Stripe test-mode account or approved `sk_test_`/`rk_test_` credential is available through the approved secret path. The connector was not used and no Stripe objects or records were read or written. The real lifecycle runner remains unexecuted.
+The available connector list exposes only **Apex Aviation with `livemode=true`**. No Stripe test-mode account or credential was requested or used, consistent with the owner's waiver of test-mode validation as a release gate. No Stripe objects or records were read or written. Synthetic lifecycle tests are evidence of application-state behavior, not proof of live Stripe delivery, hosted Checkout, or provider webhook semantics. A separately approved limited live pilot may be needed later for provider validation.
 
 ## Verification
 
@@ -57,10 +57,10 @@ The available connector list exposes only **Apex Aviation with `livemode=true`**
 
 ## Owner approval checklist
 
-- [ ] Provide an authorized Stripe **test-mode** account through the approved credential path; verify `livemode=false` before any operation.
-- [ ] Approve one synthetic test profile/customer namespace and cleanup policy.
-- [ ] Run the real Stripe test-mode lifecycle, including full refund, partial refund, open dispute, won dispute, cancellation, and duplicate/out-of-order delivery cases.
-- [ ] Review the test run output and webhook signatures before considering provider validation complete.
+- [x] Owner waived separate Stripe test-mode setup and real provider lifecycle execution as a release gate; retain the residual-risk statement above.
+- [x] Synthetic lifecycle fixtures cover renewal, failed payment, cancellation, full/partial refund, open/won dispute, duplicate/stale delivery, reconciliation, and standalone preservation.
+- [ ] If a limited pilot is later approved, define a test profile/customer namespace and cleanup policy before any provider operation.
+- [ ] If a limited pilot is later approved, review provider test output and webhook signatures before treating Stripe delivery as validated.
 - [ ] Re-verify migration history, v196 reservation, backup/PITR, and isolated restore rehearsal before any v197 application decision.
 - [ ] Approve a production-safe scheduler owner/target; activate no schedule from this branch.
 - [ ] Run hosted Supabase/Deno/RLS checks after deployment approval; do not infer them from PGlite.
