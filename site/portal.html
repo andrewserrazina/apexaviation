@@ -220,78 +220,19 @@
 
       <!-- ─────────── DASHBOARD ─────────── -->
       <section class="portal-section active" id="section-dashboard">
-        <div class="portal-welcome">
+        <!-- Student Training Command Center (APEX-ADV-DASH-002).
+             Order: A header -> B Today's Flight Plan (hero) -> C Training
+             Progress -> D Training Tools -> existing training content ->
+             F referral (secondary, bottom). All states/labels are decided
+             by portal-command-center.js from data portal-stable.js already
+             loads; nothing on this screen is a static placeholder number. -->
+        <header class="cc-header">
           <div>
             <h2 id="welcomeHeading">Welcome back.</h2>
-            <p>Here's where you left off in your Apex Advantage training.</p>
+            <p>Here's your flight-training plan for today.</p>
           </div>
-        </div>
-
-        <!-- Refer-a-Friend promo -- v164: repointed at a free Checkride
-             Prep unlock ($29 value, instant digital fulfillment) now that
-             Group Ground School (the old reward's redemption path) is
-             discontinued. See renderReferralPromoBanner() in
-             portal-stable.js and redeem_referral_reward_checkride_prep()
-             (supabase-portal-schema-v164). -->
-        <div class="portal-card" id="referralPromoBanner" hidden style="margin-bottom:24px;border-color:rgba(244,180,0,0.25);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-          <div>
-            <h3 style="color:#fff;font-size:15px;font-weight:800;margin-bottom:4px">🎁 Give a Friend Free Checkride Prep</h3>
-            <p style="color:rgba(255,255,255,0.55);font-size:13px;margin:0">Share your link — once a friend enrolls, you get the full Checkride Prep System free.</p>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
-            <button type="button" class="btn btn--primary" id="referralPromoCopyBtn">Get My Referral Link</button>
-            <button type="button" id="referralPromoDismiss" aria-label="Dismiss" style="background:none;border:none;color:var(--gray-2);font-size:20px;line-height:1;cursor:pointer;padding:4px">&times;</button>
-          </div>
-        </div>
-
-        <!-- First-session onboarding -- shown once, dismissible, no
-             purchase CTA anywhere in it (Retention Sprint Tier 3). Two
-             quick questions, then a real free first task -- not the
-             old 3-static-button card, which never asked anything and
-             never fed member.trainingStage/primaryFocusArea into any
-             recommendation. -->
-        <div class="portal-card" id="welcomeOnboardingCard" hidden style="margin-bottom:24px;border-color:rgba(244,180,0,0.25)">
-          <button type="button" id="welcomeOnboardingDismiss" aria-label="Dismiss" style="float:right;background:none;border:none;color:var(--gray-2);font-size:20px;line-height:1;cursor:pointer;padding:4px">&times;</button>
-
-          <div id="welcomeOnboardingStep1">
-            <h3 style="color:#fff;font-size:18px;font-weight:800;margin-bottom:4px">Welcome to Apex Advantage, <span id="welcomeOnboardingName">Pilot</span>.</h3>
-            <p style="color:rgba(255,255,255,0.55);font-size:14px;margin-bottom:18px">Two quick questions, then we'll build your training plan. No purchase required for any of this.</p>
-            <p class="portal-header__eyebrow" style="margin-bottom:10px">Where are you in training?</p>
-            <div class="portal-grid portal-grid--3" data-onboarding-stage>
-              <button type="button" class="portal-card" data-value="just_starting" style="text-align:left;cursor:pointer;padding:14px 16px">Just starting</button>
-              <button type="button" class="portal-card" data-value="pre_solo" style="text-align:left;cursor:pointer;padding:14px 16px">Pre-solo</button>
-              <button type="button" class="portal-card" data-value="cross_country" style="text-align:left;cursor:pointer;padding:14px 16px">Cross-country</button>
-              <button type="button" class="portal-card" data-value="preparing_for_written" style="text-align:left;cursor:pointer;padding:14px 16px">Preparing for written</button>
-              <button type="button" class="portal-card" data-value="written_passed" style="text-align:left;cursor:pointer;padding:14px 16px">Written passed</button>
-              <button type="button" class="portal-card" data-value="checkride_preparation" style="text-align:left;cursor:pointer;padding:14px 16px">Checkride preparation</button>
-            </div>
-          </div>
-
-          <div id="welcomeOnboardingStep2" hidden>
-            <p class="portal-header__eyebrow" style="margin-bottom:10px">What do you want the most help with?</p>
-            <div class="portal-grid portal-grid--3" data-onboarding-focus>
-              <button type="button" class="portal-card" data-value="airspace" style="text-align:left;cursor:pointer;padding:14px 16px">Airspace</button>
-              <button type="button" class="portal-card" data-value="weather" style="text-align:left;cursor:pointer;padding:14px 16px">Weather</button>
-              <button type="button" class="portal-card" data-value="aircraft_systems" style="text-align:left;cursor:pointer;padding:14px 16px">Aircraft Systems</button>
-              <button type="button" class="portal-card" data-value="regulations" style="text-align:left;cursor:pointer;padding:14px 16px">Regulations</button>
-              <button type="button" class="portal-card" data-value="performance" style="text-align:left;cursor:pointer;padding:14px 16px">Performance</button>
-              <button type="button" class="portal-card" data-value="weight_balance" style="text-align:left;cursor:pointer;padding:14px 16px">Weight &amp; Balance</button>
-              <button type="button" class="portal-card" data-value="navigation" style="text-align:left;cursor:pointer;padding:14px 16px">Navigation</button>
-              <button type="button" class="portal-card" data-value="adm" style="text-align:left;cursor:pointer;padding:14px 16px">Aeronautical Decision-Making</button>
-              <button type="button" class="portal-card" data-value="not_sure" style="text-align:left;cursor:pointer;padding:14px 16px">Not sure yet</button>
-            </div>
-          </div>
-
-          <div id="welcomeOnboardingStep3" hidden>
-            <h3 style="color:#fff;font-size:18px;font-weight:800;margin-bottom:4px">Your training plan is ready.</h3>
-            <p style="color:rgba(255,255,255,0.55);font-size:14px;margin-bottom:16px">Here's your first mission.</p>
-            <button type="button" class="portal-card" id="welcomeOnboardingFirstTask" style="text-align:left;cursor:pointer;width:100%;padding:16px 18px">
-              <div class="portal-header__eyebrow" style="margin-bottom:6px">First Mission</div>
-              <h4 id="welcomeOnboardingFirstTaskLabel" style="color:#fff;font-size:15px;font-weight:700">—</h4>
-            </button>
-            <button type="button" class="btn btn--primary" id="welcomeOnboardingStartBtn" style="margin-top:16px">Start Training</button>
-          </div>
-        </div>
+          <p class="cc-stage" id="welcomeStage" hidden></p>
+        </header>
 
         <!-- First-activation celebration -- shown exactly once, the moment
              claim_activation_completed() (supabase-portal-schema-v84.sql)
@@ -306,6 +247,135 @@
           <div class="portal-grid portal-grid--3" id="firstActivationStats" style="margin-bottom:18px"></div>
           <button type="button" class="btn btn--primary" id="firstActivationContinueBtn">Continue Your Training Plan →</button>
         </div>
+
+        <!-- B. Today's Flight Plan -- the hero. Primary action comes from
+             computeTrainingPlan() (unchanged engine; see
+             docs/training-plan-architecture.md) via
+             ApexCommandCenter.selectFlightPlanAction(). The first-session
+             onboarding questions (E) live inside this card until answered,
+             then disappear. Task rows below are the existing plan list. -->
+        <section class="cc-hero" id="flightPlanHero" aria-labelledby="flightPlanHeading">
+          <div class="cc-hero__top">
+            <h3 class="cc-eyebrow" id="flightPlanHeading">Today's Flight Plan</h3>
+            <span class="cc-chip" id="flightPlanTaskSummary" hidden></span>
+          </div>
+          <div class="cc-hero__main" aria-live="polite">
+            <p class="cc-hero__label">Your next training step</p>
+            <p class="cc-hero__title" id="todayAtApexPrimaryLabel">Loading your plan…</p>
+            <p class="cc-hero__why" id="trainingPlanWhy" hidden></p>
+            <p class="cc-note" id="flightPlanLockNote" hidden></p>
+          </div>
+          <div class="cc-hero__actions">
+            <button type="button" class="btn btn--primary" id="continueTrainingBtn">Continue Today's Training →</button>
+            <button type="button" class="cc-link" id="flightPlanSecondary" hidden></button>
+            <button type="button" class="btn btn--ghost" data-goto="progress" id="flightPlanProgressLink">View Full Progress</button>
+          </div>
+          <!-- E. Training-stage onboarding (existing two questions, same
+               profile columns and analytics). Shown inside the hero only
+               while training_stage or primary_focus_area is unanswered.
+               No purchase CTA anywhere in it. -->
+          <div class="cc-setup" id="welcomeOnboardingCard" hidden tabindex="-1">
+            <button type="button" class="cc-setup__dismiss" id="welcomeOnboardingDismiss" aria-label="Hide setup questions for now">&times;</button>
+
+            <div id="welcomeOnboardingStep1">
+              <h4 class="cc-setup__title">Welcome to Apex Advantage, <span id="welcomeOnboardingName">Pilot</span>.</h4>
+              <p class="cc-setup__sub">Two quick questions, then we'll build your training plan. No purchase required.</p>
+              <div role="group" aria-labelledby="onboardingStageLabel">
+                <p class="cc-setup__q" id="onboardingStageLabel">Where are you in training?</p>
+                <div class="cc-options" data-onboarding-stage>
+                  <button type="button" class="cc-option" data-value="just_starting" aria-pressed="false">Just starting</button>
+                  <button type="button" class="cc-option" data-value="pre_solo" aria-pressed="false">Pre-solo</button>
+                  <button type="button" class="cc-option" data-value="cross_country" aria-pressed="false">Cross-country</button>
+                  <button type="button" class="cc-option" data-value="preparing_for_written" aria-pressed="false">Preparing for written</button>
+                  <button type="button" class="cc-option" data-value="written_passed" aria-pressed="false">Written passed</button>
+                  <button type="button" class="cc-option" data-value="checkride_preparation" aria-pressed="false">Checkride preparation</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="welcomeOnboardingStep2" hidden>
+              <div role="group" aria-labelledby="onboardingFocusLabel">
+                <p class="cc-setup__q" id="onboardingFocusLabel">What do you want the most help with?</p>
+                <div class="cc-options" data-onboarding-focus>
+                  <button type="button" class="cc-option" data-value="airspace" aria-pressed="false">Airspace</button>
+                  <button type="button" class="cc-option" data-value="weather" aria-pressed="false">Weather</button>
+                  <button type="button" class="cc-option" data-value="aircraft_systems" aria-pressed="false">Aircraft Systems</button>
+                  <button type="button" class="cc-option" data-value="regulations" aria-pressed="false">Regulations</button>
+                  <button type="button" class="cc-option" data-value="performance" aria-pressed="false">Performance</button>
+                  <button type="button" class="cc-option" data-value="weight_balance" aria-pressed="false">Weight &amp; Balance</button>
+                  <button type="button" class="cc-option" data-value="navigation" aria-pressed="false">Navigation</button>
+                  <button type="button" class="cc-option" data-value="adm" aria-pressed="false">Aeronautical Decision-Making</button>
+                  <button type="button" class="cc-option" data-value="not_sure" aria-pressed="false">Not sure yet</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="welcomeOnboardingStep3" hidden>
+              <h4 class="cc-setup__title">Your training plan is ready.</h4>
+              <p class="cc-setup__sub">Here's your first mission.</p>
+              <button type="button" class="cc-option cc-option--wide" id="welcomeOnboardingFirstTask">
+                <span class="cc-setup__eyebrow">First Mission</span>
+                <span id="welcomeOnboardingFirstTaskLabel">—</span>
+              </button>
+              <button type="button" class="btn btn--primary" id="welcomeOnboardingStartBtn">Start Training</button>
+            </div>
+            <p class="cc-setup__error" id="welcomeOnboardingError" role="alert" hidden>We couldn’t save that. Check your connection and try again.</p>
+          </div>
+          <div class="portal-my-training__preclass" id="trainingPlanPreclassBanner" hidden></div>
+
+          <!-- Growth Sprint section 12 weak-area cross-sell: permanently
+               hidden (Group Ground School is discontinued); kept because
+               renderMyTraining() still addresses it. -->
+          <div class="portal-my-training__preclass" id="trainingPlanGsCrossSell" hidden></div>
+
+          <div class="cc-tasks" id="flightPlanTasks" tabindex="-1">
+            <h4 class="cc-tasks__title">Today's tasks</h4>
+            <div class="portal-my-training__plan" id="studentStudyPlanList"></div>
+            <div class="portal-my-training__plan-complete" id="studentStudyPlanComplete" hidden>
+              <span aria-hidden="true">✓</span>
+              <div>
+                <h4>Flight plan complete — nice work today.</h4>
+                <p>Come back tomorrow to keep your streak alive.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Training (read-only continuity aid, never a second
+               recommendation engine) and My Review Queue (hidden when
+               nothing is due) -- unchanged data, compacted presentation. -->
+          <div id="recentTrainingBlock" class="cc-subblock" hidden>
+            <p class="cc-subblock__title">Recent Training</p>
+            <div id="recentTrainingList"></div>
+          </div>
+
+          <div id="reviewQueueWidget" class="cc-subblock" hidden>
+            <p class="cc-subblock__title">My Review Queue</p>
+            <p id="reviewQueueSummary" class="cc-subblock__text"></p>
+            <button type="button" class="btn btn--ghost" id="reviewQueueStartBtn">Start Review</button>
+          </div>
+        </section>
+
+        <!-- C. Training Progress Overview. Every value is read from the
+             existing readiness snapshot / training plan; each card states
+             Not started / Not enough data / Locked / Unavailable instead
+             of showing an invented number. Rendered by
+             renderCommandCenter() in portal-stable.js. -->
+        <section class="cc-section" aria-labelledby="ccProgressHeading">
+          <h3 class="cc-section__title" id="ccProgressHeading">Training Progress</h3>
+          <div class="cc-progress" id="trainingProgressOverview">
+            <article class="cc-metric" data-state="loading"><h4 class="cc-metric__label">ACS Mastery</h4><p class="cc-metric__value">Loading…</p></article>
+            <article class="cc-metric" data-state="loading"><h4 class="cc-metric__label">Today's Plan</h4><p class="cc-metric__value">Loading…</p></article>
+            <article class="cc-metric" data-state="loading"><h4 class="cc-metric__label">Checkride Readiness</h4><p class="cc-metric__value">Loading…</p></article>
+          </div>
+        </section>
+
+        <!-- D. Training Tools -- five released-or-accurately-labelled tools.
+             Rendered by renderCommandCenter() from
+             ApexCommandCenter.trainingTools(). -->
+        <section class="cc-section" aria-labelledby="ccToolsHeading">
+          <h3 class="cc-section__title" id="ccToolsHeading">Training Tools</h3>
+          <ul class="cc-tools" id="trainingTools"></ul>
+        </section>
 
         <!-- Your Readiness Plan -- Readiness Bridge Phase 3: a focused,
              personalized first-run/continuation card for any member with
@@ -356,92 +426,6 @@
             <p id="readinessPlanLowCommitLink" hidden style="margin:12px 0 0;font-size:12.5px">
               <a href="#" id="readinessPlanLowCommitBtn" style="color:rgba(255,255,255,0.5);text-decoration:underline">Not ready for the full system? Try Airspace Mastery for $19 first →</a>
             </p>
-          </div>
-        </div>
-
-        <!-- Today at Apex -- Sprint 1 restructure of the former "Your
-             Training Plan" card. The engine (computeTrainingPlan()) is
-             completely unchanged -- see docs/training-plan-architecture.md
-             -- this is a presentation-only change: one dominant primary
-             CTA (continueTrainingBtn, moved here from the welcome header)
-             instead of three co-equal stat panels competing with it for
-             attention. firstIncomplete/plan.tasks[0] remains the single
-             source of truth for what that CTA says and does; Recent
-             Training below is a read-only continuity aid, never a second
-             recommendation engine (see renderRecentTraining() in
-             portal-stable.js). -->
-        <div class="portal-card portal-my-training" style="margin-bottom:24px">
-          <div class="portal-my-training__head">
-            <div>
-              <div class="portal-header__eyebrow" style="margin-bottom:6px">Today at Apex</div>
-              <p>Your checkride timeline, readiness, and today's plan, in one place.</p>
-            </div>
-            <button class="btn btn--ghost" data-goto="progress">View Full Progress</button>
-          </div>
-
-          <div class="portal-today-primary">
-            <p class="portal-my-training__label" style="margin-bottom:8px">Your Next Training Step</p>
-            <h2 id="todayAtApexPrimaryLabel" style="color:#fff;font-size:21px;font-weight:800;line-height:1.35;margin-bottom:8px">—</h2>
-            <p class="portal-my-training__why" id="trainingPlanWhy" style="margin:0 0 16px;padding:0" hidden></p>
-            <a href="#" class="btn btn--primary btn--full" id="continueTrainingBtn">Continue Training →</a>
-          </div>
-
-          <div class="portal-my-training__preclass" id="trainingPlanPreclassBanner" hidden style="margin-top:20px"></div>
-
-          <!-- Growth Sprint section 12: weak-area -> upcoming live class
-               cross-sell. Real scheduled-class data only (loadGroundSchool()
-               in portal-stable.js, same source the Ground School section
-               itself renders from) -- never fabricated availability. -->
-          <div class="portal-my-training__preclass" id="trainingPlanGsCrossSell" style="margin-top:16px" hidden></div>
-
-          <!-- Recent Training -- Sprint 1: a read-only continuity aid, not
-               a recommendation. Sourced from real, already-existing
-               progress timestamps (guided_notes.updated_at,
-               module_quiz_attempts.completed_at) -- these prove the
-               student actually interacted with that content, not merely
-               that a page loaded, so this is deliberately NOT called
-               "Recently Viewed." Hidden entirely when neither table has a
-               row for this member (renderRecentTraining(), portal-stable.js). -->
-          <div id="recentTrainingBlock" hidden style="margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08)">
-            <p class="portal-header__eyebrow" style="margin-bottom:10px">Recent Training</p>
-            <div id="recentTrainingList"></div>
-          </div>
-
-          <!-- Sprint 2 -- My Review Queue: a compact, strictly secondary
-               surface (below Today at Apex's primary CTA and Recent
-               Training, never a competing banner above them). Hidden
-               entirely when nothing is due -- renderReviewQueueWidget(),
-               portal-stable.js. -->
-          <div id="reviewQueueWidget" hidden style="margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08)">
-            <p class="portal-header__eyebrow" style="margin-bottom:6px">My Review Queue</p>
-            <p id="reviewQueueSummary" style="color:rgba(255,255,255,0.6);font-size:13.5px;margin:0 0 12px"></p>
-            <button type="button" class="btn btn--ghost" id="reviewQueueStartBtn" style="padding:9px 18px;font-size:13px">Start Review</button>
-          </div>
-
-          <div class="portal-my-training__grid" style="margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08)">
-            <div class="portal-my-training__panel portal-my-training__panel--primary" id="trainingPlanCheckride">
-              <p class="portal-my-training__label">Checkride</p>
-              <h3>—</h3>
-            </div>
-            <div class="portal-my-training__panel" id="trainingPlanReadiness">
-              <p class="portal-my-training__label">Readiness</p>
-              <h3>—</h3>
-            </div>
-            <div class="portal-my-training__panel" id="trainingPlanFocus">
-              <p class="portal-my-training__label">Primary Focus</p>
-              <h3>—</h3>
-            </div>
-          </div>
-          <div class="portal-my-training__plan-head">
-            <h4>Today's Flight Plan</h4>
-          </div>
-          <div class="portal-my-training__plan" id="studentStudyPlanList"></div>
-          <div class="portal-my-training__plan-complete" id="studentStudyPlanComplete" hidden>
-            <span>✓</span>
-            <div>
-              <h4>Flight plan complete — nice work today.</h4>
-              <p>Come back tomorrow to keep your streak alive.</p>
-            </div>
           </div>
         </div>
 
@@ -757,6 +741,24 @@
             <div class="portal-stat__label">Resources Available</div>
           </div>
         </div>
+
+        <!-- F. Refer-a-Friend -- secondary card, deliberately placed below
+             all training content. v164: free Checkride Prep unlock for a
+             friend who enrolls. See renderReferralPromoBanner() in
+             portal-stable.js and redeem_referral_reward_checkride_prep()
+             (supabase-portal-schema-v164). Eligibility gating is unchanged:
+             hidden once dismissed, once a referral exists, or when
+             Checkride Prep is already unlocked. -->
+        <aside class="cc-referral" id="referralPromoBanner" hidden aria-label="Refer a friend">
+          <div class="cc-referral__copy">
+            <h3><span aria-hidden="true">🎁</span> Give a Friend Free Checkride Prep</h3>
+            <p>Share your link — once a friend enrolls, you get the full Checkride Prep System free.</p>
+          </div>
+          <div class="cc-referral__actions">
+            <button type="button" class="btn btn--ghost" id="referralPromoCopyBtn">Get My Referral Link</button>
+            <button type="button" class="cc-referral__dismiss" id="referralPromoDismiss" aria-label="Dismiss referral offer">&times;</button>
+          </div>
+        </aside>
       </section>
 
 
@@ -2141,6 +2143,7 @@
   <script src="portal-supabase.js?v=restore-8eca623"></script>
   <script src="analytics-events.js"></script>
   <script src="wb-calc-core.js?v=20261205-wb-public-demo"></script>
+  <script src="portal-command-center.js?v=dash002"></script>
   <script src="portal-stable.js?v=seo01b"></script>
 </body>
 </html>

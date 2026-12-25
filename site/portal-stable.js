@@ -412,7 +412,8 @@
   function populateMember() {
     document.getElementById('topbarAvatar').textContent = initials(member.name);
     document.getElementById('topbarName').textContent = firstName(member.name);
-    document.getElementById('welcomeHeading').textContent = 'Welcome back, ' + firstName(member.name) + '.';
+    document.getElementById('welcomeHeading').textContent = ApexCommandCenter.welcomeHeading(member.name);
+    renderWelcomeStage();
     document.getElementById('accountAvatar').textContent = initials(member.name);
     document.getElementById('accountName').textContent = member.name;
     document.getElementById('accountEmail').textContent = member.email;
@@ -421,6 +422,17 @@
     document.getElementById('accCertGoal').value = member.certificateStatus;
     var since = member.memberSince ? new Date(member.memberSince) : new Date();
     document.getElementById('memberSince').textContent = since.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+
+  // Compact header: shows the self-reported training stage when known (the
+  // real profiles.training_stage onboarding answer), a plain fallback when not.
+  function renderWelcomeStage() {
+    var el = document.getElementById('welcomeStage');
+    if (!el || !member) return;
+    var label = ApexCommandCenter.stageLabel(member.trainingStage);
+    el.hidden = false;
+    el.textContent = label ? 'Training stage: ' + label : 'Training stage: not set yet';
+    el.classList.toggle('cc-stage--unset', !label);
   }
 
   /* ── Toast ──────────────────────────────────────────────────── */
@@ -3405,6 +3417,7 @@
       .then(function (res) {
         if (res.error) { console.warn('Systems Lab results not loaded', res.error.message); return; }
         labAttempts = res.data || [];
+        renderCommandCenter();
       }, function () { /* offline: keep whatever we had */ });
   }
 
@@ -3699,6 +3712,10 @@
      the RPC call fails, but is no longer the number of record once a
      real snapshot is available. */
   var latestReadinessSnapshot = null;
+  // 'idle' (locked/not requested) | 'loading' | 'ready' | 'unavailable' --
+  // lets the dashboard tell "still loading" from "failed" instead of
+  // showing a misleading 0 for either.
+  var readinessSnapshotStatus = 'idle';
   var EVIDENCE_SUFFICIENCY_LABELS = { none: 'Insufficient Evidence', limited: 'Limited Evidence', developing: 'Developing', strong: 'Strong Evidence' };
   var GAUGE_EVIDENCE_LABELS = { low: 'Building Evidence', moderate: 'Developing Evidence', high: 'Strong Evidence' };
 
@@ -3749,6 +3766,7 @@
   function applyReadinessSnapshot(snapshot) {
     if (!snapshot) return;
     latestReadinessSnapshot = snapshot;
+    readinessSnapshotStatus = 'ready';
     var score = Math.round(snapshot.overall_score);
     var pctEl = document.getElementById('readinessPct');
     if (pctEl) pctEl.textContent = score;
@@ -3770,6 +3788,7 @@
     renderDpeSuggestedStrip();
     renderWeeklyProgress();
     if (progressTracksEl) renderProgress();
+    renderCommandCenter();
   }
 
   // Called once per dashboard load (initPortalData()) for unlocked
@@ -3782,7 +3801,11 @@
   // value -- never a broken or blank gauge.
   function refreshDashboardReadinessGauge() {
     if (!member || !member.checkridePrepUnlocked) return;
-    fetchCurrentReadinessSnapshot().then(applyReadinessSnapshot);
+    if (!latestReadinessSnapshot) readinessSnapshotStatus = 'loading';
+    fetchCurrentReadinessSnapshot().then(function (snapshot) {
+      if (snapshot) { applyReadinessSnapshot(snapshot); return; }
+      if (!latestReadinessSnapshot) { readinessSnapshotStatus = 'unavailable'; renderCommandCenter(); }
+    });
   }
 
   // Sprint 4 Part 6 -- a coalescing refresh coordinator, not a lossy
@@ -7089,7 +7112,7 @@
   // every one of checkLifecycleMilestones()'s many calls per session).
   var onboardingShownThisLoad = false;
   function maybeShowWelcomeOnboarding() {
-    if (!member || onboardingShownThisLoad || member.trainingStage) return;
+    if (!member || onboardingShownThisLoad || ApexCommandCenter.onboardingState(member) === 'complete') return;
     onboardingShownThisLoad = true;
     showWelcomeOnboarding();
     // Sprint 1 -- the UI re-prompt above is intentionally unchanged (still
@@ -7317,14 +7340,36 @@
     var card = document.getElementById('welcomeOnboardingCard');
     if (!card) return;
     card.hidden = false;
-    document.getElementById('welcomeOnboardingName').textContent = firstName(member.name);
+    document.getElementById('welcomeOnboardingName').textContent = firstName(member.name) || 'Pilot';
     document.getElementById('welcomeOnboardingDismiss').addEventListener('click', function () {
       card.hidden = true;
+      // The hero's "Finish Setup" action re-opens this card.
+      renderMyTraining();
     });
 
     var step1 = document.getElementById('welcomeOnboardingStep1');
     var step2 = document.getElementById('welcomeOnboardingStep2');
     var step3 = document.getElementById('welcomeOnboardingStep3');
+    var saveErrorEl = document.getElementById('welcomeOnboardingError');
+
+    // A member who already answered the training-stage question (a partial
+    // onboarding from an earlier session) resumes at the focus-area question.
+    // Existing answers are never cleared or re-asked.
+    if (member.trainingStage) {
+      step1.hidden = true;
+      step2.hidden = false;
+      var savedStage = document.querySelector('[data-onboarding-stage] [data-value="' + member.trainingStage + '"]');
+      if (savedStage) selectOnboardingOption(savedStage);
+    }
+
+    function selectOnboardingOption(btn) {
+      var group = btn.parentNode;
+      Array.prototype.forEach.call(group.querySelectorAll('.cc-option'), function (el) {
+        var on = el === btn;
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+        el.classList.toggle('is-selected', on);
+      });
+    }
 
     // Readiness Bridge Phase 1 fix: both handlers below used to fire the
     // profiles update as pure fire-and-forget (no .then()/.catch()) and
@@ -7341,6 +7386,9 @@
     // an inline retry-safe message, and logs the real error instead of
     // silently discarding it.
     function saveOnboardingAnswer(column, value, btn) {
+      selectOnboardingOption(btn);
+      if (saveErrorEl) saveErrorEl.hidden = true;
+      btn.setAttribute('aria-disabled', 'true');
       btn.disabled = true;
       return apexSupabase.from('profiles').update((function () { var u = {}; u[column] = value; return u; })()).eq('id', member.id)
         .then(function (res) {
@@ -7356,25 +7404,25 @@
         })
         .then(function (ok) {
           btn.disabled = false;
+          btn.removeAttribute('aria-disabled');
+          if (!ok) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.remove('is-selected');
+            btn.focus();
+          }
           return ok;
         });
     }
 
-    function showOnboardingSaveError(stepEl) {
-      var existing = stepEl.querySelector('.portal-onboarding-save-error');
-      if (existing) return;
-      var msg = document.createElement('p');
-      msg.className = 'portal-onboarding-save-error';
-      msg.style.cssText = 'color:#f87171;font-size:12.5px;margin-top:10px';
-      msg.textContent = 'We couldn’t save that. Check your connection and try again.';
-      stepEl.appendChild(msg);
+    function showOnboardingSaveError() {
+      if (saveErrorEl) saveErrorEl.hidden = false;
     }
 
     document.querySelectorAll('[data-onboarding-stage] [data-value]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var value = btn.dataset.value;
         saveOnboardingAnswer('training_stage', value, btn).then(function (ok) {
-          if (!ok) { showOnboardingSaveError(step1); return; }
+          if (!ok) { showOnboardingSaveError(); return; }
           // Was missing -- the focus-area handler just below updates
           // member.primaryFocusArea locally, but this handler never did
           // the same for trainingStage. onboarding_completed (fired from
@@ -7386,6 +7434,10 @@
           if (window.apexTrack) apexTrack('onboarding_training_goal_saved', { profile_id: member.id, training_stage: value });
           step1.hidden = true;
           step2.hidden = false;
+          renderWelcomeStage();
+          renderMyTraining();
+          var firstFocusOption = step2.querySelector('.cc-option');
+          if (firstFocusOption) firstFocusOption.focus();
         });
       });
     });
@@ -7394,11 +7446,12 @@
       btn.addEventListener('click', function () {
         var value = btn.dataset.value;
         saveOnboardingAnswer('primary_focus_area', value, btn).then(function (ok) {
-          if (!ok) { showOnboardingSaveError(step2); return; }
+          if (!ok) { showOnboardingSaveError(); return; }
           member.primaryFocusArea = value;
           if (window.apexTrack) apexTrack('onboarding_focus_area_saved', { profile_id: member.id, primary_focus_area: value });
           step2.hidden = true;
           step3.hidden = false;
+          renderMyTraining();
 
           var plan = computeTrainingPlan();
           var firstTask = plan.tasks.filter(function (t) { return !t.done; })[0] || plan.tasks[0];
@@ -7417,6 +7470,7 @@
 
           var startFirstTask = function () {
             card.hidden = true;
+            renderMyTraining();
             if (window.apexTrack) apexTrack('onboarding_first_training_started', { profile_id: member.id, task: firstTask ? firstTask.label : null });
             goFn();
           };
@@ -8725,6 +8779,7 @@
       return !card.querySelector('.portal-badge-locked');
     }).length;
     document.getElementById('statVaultCount').textContent = vaultAvailable + ' of ' + vaultCards.length;
+    renderCommandCenter();
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -9451,11 +9506,13 @@
       // ($25/session); that product is fully discontinued, so this now
       // points at Private Instruction, its direct replacement.
       var earlyStage = member && (member.trainingStage === 'just_starting' || member.trainingStage === 'pre_solo');
-      tasks.push({ label: 'Unlock the Checkride Prep System', done: false, go: function () { openUnlockModal(); } });
+      // locked: true marks upsell-only tasks (they just open the unlock
+      // modal) so the dashboard hero never presents one as "today's training".
+      tasks.push({ label: 'Unlock the Checkride Prep System', done: false, locked: true, go: function () { openUnlockModal(); } });
       if (earlyStage) {
         tasks.push({ label: 'Explore 1-on-1 Private Instruction', done: false, go: function () { window.location.href = 'apex-advantage-private-instruction.html'; } });
       } else {
-        tasks.push({ label: 'Try your first training scenario', done: false, go: function () { openUnlockModal(); } });
+        tasks.push({ label: 'Try your first training scenario', done: false, locked: true, go: function () { openUnlockModal(); } });
       }
       return {
         unlocked: false, checkrideDays: checkrideDays, readinessPct: 0, primaryFocus: null,
@@ -9712,25 +9769,74 @@
     });
   }
 
-  function renderMyTraining() {
-    var plan = computeTrainingPlan();
+  // Student Training Command Center -- hero ("Today's Flight Plan") and
+  // plan task list. The recommendation itself is still computed by
+  // computeTrainingPlan() (unchanged engine); ApexCommandCenter only picks
+  // which of its tasks is the hero action and labels locked/onboarding
+  // states (site/portal-command-center.js, unit-tested).
+  function ccScrollBehavior() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  }
 
-    // Sprint 1 -- Today at Apex's single primary CTA. primaryTask is
-    // exactly the same computeTrainingPlan() output that already drove
-    // the old header's "Continue Training" button; this only adds a
-    // visible label (todayAtApexPrimaryLabel) reflecting what that task
-    // actually is, plus one analytics event. No second recommendation
-    // engine -- if the plan's top task is "resume the last thing," this
-    // IS the resume action; if it's something else (weak-area review, an
-    // imminent class), this button already reflects that instead.
-    var continueBtn = document.getElementById('continueTrainingBtn');
-    var firstIncomplete = plan.tasks.filter(function (t) { return !t.done; })[0];
-    var primaryTask = firstIncomplete || plan.tasks[0];
+  function ccScrollToAndFocus(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: ccScrollBehavior(), block: 'start' });
+    el.focus({ preventScroll: true });
+  }
+
+  // Hero "Finish Setup" action: re-opens the existing onboarding questions
+  // (never a second implementation) and moves keyboard focus into them.
+  function openOnboardingFromHero() {
+    var card = document.getElementById('welcomeOnboardingCard');
+    if (!card || !member) return;
+    if (!onboardingShownThisLoad) { onboardingShownThisLoad = true; showWelcomeOnboarding(); }
+    else card.hidden = false;
+    card.scrollIntoView({ behavior: ccScrollBehavior(), block: 'center' });
+    var options = Array.prototype.slice.call(card.querySelectorAll('.cc-option, #welcomeOnboardingStartBtn'));
+    var firstVisible = options.filter(function (el) { return !el.closest('[hidden]'); })[0];
+    if (firstVisible) firstVisible.focus({ preventScroll: true });
+  }
+
+  function renderMyTraining() {
+    if (!member) return;
+    var CC = ApexCommandCenter;
+    var plan = computeTrainingPlan();
+    var onboarding = CC.onboardingState(member);
+    var hasHistory = hasMeaningfulActivity() || labAttempts.length > 0;
+    var hero = CC.selectFlightPlanAction({
+      onboarding: onboarding, tasks: plan.tasks, unlocked: plan.unlocked,
+      hasHistory: hasHistory, whyText: plan.whyText
+    });
+
     var primaryLabelEl = document.getElementById('todayAtApexPrimaryLabel');
-    if (primaryLabelEl) primaryLabelEl.textContent = primaryTask ? primaryTask.label : 'Explore your dashboard';
+    if (primaryLabelEl) primaryLabelEl.textContent = hero.title;
+
+    var whyEl = document.getElementById('trainingPlanWhy');
+    var whyText = hero.why ? hero.why + (hero.nextTaskLabel ? ' Up next: ' + hero.nextTaskLabel + '.' : '') : '';
+    if (whyEl) { whyEl.hidden = !whyText; whyEl.textContent = whyText; }
+
+    var lockNoteEl = document.getElementById('flightPlanLockNote');
+    if (lockNoteEl) { lockNoteEl.hidden = !hero.lockNote; lockNoteEl.textContent = hero.lockNote || ''; }
+
+    var summary = CC.summarizeTasks(plan.tasks);
+    var summaryEl = document.getElementById('flightPlanTaskSummary');
+    if (summaryEl) {
+      summaryEl.hidden = summary.total === 0;
+      summaryEl.textContent = summary.done + ' of ' + summary.total + ' task' + (summary.total === 1 ? '' : 's') + ' done today';
+    }
+
+    // The original primary task (first not-done, else first) still drives
+    // analytics task_type for task-based hero actions -- event semantics
+    // (resume_training_clicked / training_plan_action_clicked) are unchanged.
+    var primaryTask = hero.taskIndex !== null ? plan.tasks[hero.taskIndex] : (plan.tasks[0] || null);
+    var continueBtn = document.getElementById('continueTrainingBtn');
     if (continueBtn) {
+      continueBtn.textContent = hero.ctaLabel;
       continueBtn.onclick = function (e) {
         e.preventDefault();
+        if (hero.action === 'onboarding') { openOnboardingFromHero(); return; }
+        if (hero.action === 'free-resources') { showSection('free-resources'); return; }
         if (window.apexTrack) {
           apexTrack('resume_training_clicked', {
             profile_id: member ? member.id : null,
@@ -9738,8 +9844,17 @@
             is_primary_action: true
           });
         }
-        (primaryTask || plan.tasks[0]).go();
+        if (hero.action === 'task' && primaryTask) primaryTask.go();
+        else showSection(hero.action);
       };
+    }
+
+    var secondaryBtn = document.getElementById('flightPlanSecondary');
+    if (secondaryBtn) {
+      var showUnlockLink = hero.kind === 'locked_alternative';
+      secondaryBtn.hidden = !showUnlockLink;
+      secondaryBtn.textContent = showUnlockLink ? 'See what Checkride Prep includes' : '';
+      secondaryBtn.onclick = showUnlockLink ? function () { openUnlockModal(); } : null;
     }
 
     var preclassEl = document.getElementById('trainingPlanPreclassBanner');
@@ -9768,38 +9883,20 @@
     var crossSellEl = document.getElementById('trainingPlanGsCrossSell');
     if (crossSellEl) crossSellEl.hidden = true;
 
-    var checkrideEl = document.getElementById('trainingPlanCheckride');
-    checkrideEl.querySelector('h3').textContent = plan.checkrideDays === null ? 'Not set'
-      : plan.checkrideDays < 0 ? 'Passed'
-      : plan.checkrideDays === 0 ? 'Today'
-      : plan.checkrideDays + ' day' + (plan.checkrideDays === 1 ? '' : 's');
-    checkrideEl.onclick = function () {
-      var card = document.getElementById('checkrideCountdownCard');
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
-
-    var readinessEl = document.getElementById('trainingPlanReadiness');
-    readinessEl.querySelector('h3').textContent = plan.unlocked ? plan.readinessPct + '%' : 'Locked';
-    readinessEl.onclick = function () { showSection('progress'); };
-
-    var focusEl = document.getElementById('trainingPlanFocus');
-    focusEl.querySelector('h3').textContent = !plan.unlocked ? 'Unlock to see' : (plan.primaryFocus ? plan.primaryFocus.label : 'All areas covered');
-    focusEl.onclick = function () { if (plan.primaryFocus) goToCategory(plan.primaryFocus.cat); else showSection('dpe-library'); };
-
     var planEl = document.getElementById('studentStudyPlanList');
     var planCompleteEl = document.getElementById('studentStudyPlanComplete');
-    var whyEl = document.getElementById('trainingPlanWhy');
     var allPlanItemsDone = plan.unlocked && plan.tasks.length > 0 && plan.tasks.every(function (item) { return item.done; });
 
     planEl.hidden = allPlanItemsDone;
     planCompleteEl.hidden = !allPlanItemsDone;
-    if (whyEl) { whyEl.hidden = !plan.whyText || allPlanItemsDone; whyEl.textContent = plan.whyText || ''; }
 
     planEl.innerHTML = plan.tasks.map(function (item, i) {
-      return '<div class="portal-plan-item' + (item.done ? ' portal-plan-item--done' : '') + '" data-plan-idx="' + i + '">' +
-        '<span class="portal-plan-item__check">' + (item.done ? '✓' : '') + '</span>' +
-        '<span class="portal-plan-item__label">' + item.label + '</span>' +
-      '</div>';
+      return '<button type="button" class="portal-plan-item' + (item.done ? ' portal-plan-item--done' : '') + (item.locked ? ' portal-plan-item--locked' : '') + '" data-plan-idx="' + i + '">' +
+        '<span class="portal-plan-item__check" aria-hidden="true">' + (item.done ? '✓' : '') + '</span>' +
+        '<span class="portal-plan-item__label">' + ccEsc(item.label) + '</span>' +
+        (item.done ? '<span class="cc-sr-only">Completed</span>' : '') +
+        (item.locked ? '<span class="cc-task-tag">Locked · Checkride Prep</span>' : '') +
+      '</button>';
     }).join('');
     planEl.querySelectorAll('[data-plan-idx]').forEach(function (row, i) {
       row.addEventListener('click', function () {
@@ -9815,7 +9912,154 @@
     });
 
     renderRecentTraining();
+    renderCommandCenter(plan);
   }
+
+  /* ── Command Center: progress overview + training tools ────────── */
+  var CC_STATUS_TEXT = {
+    not_started: 'Not started', not_enough_data: 'Not enough data', locked: 'Locked', unavailable: 'Unavailable',
+    loading: 'Loading', in_progress: 'In progress', estimate: 'Estimate', complete: 'Complete'
+  };
+  var CC_STATUS_ICON = { not_started: '○', not_enough_data: '◔', locked: '🔒', unavailable: '!', loading: '…', in_progress: '◑', estimate: '◑', complete: '✓' };
+  var CC_TOOL_ICONS = {
+    'acs-mastery': '<path d="M9 12l2 2 4-4M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/>',
+    'systems-lab': '<circle cx="12" cy="13" r="7.5"/><path d="M12 13l3.5-3.5M12 5.5V3.5M9 3.5h6"/>',
+    'dpe-question-bank': '<path d="M12 6.25v13M12 6.25C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.25v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.25m0-13C13.2 5.5 14.8 5 16.5 5c1.7 0 3.3.5 4.5 1.25v13C19.8 18.5 18.2 18 16.5 18c-1.7 0-3.3.5-4.5 1.25"/>',
+    'ask-andrew': '<path d="M12 4.5c-4.5 0-8 2.5-8 6.5 0 2 1 3.7 2.6 4.9-.2 1-.7 2.1-1.6 3.1 1.6 0 3.1-.6 4.3-1.5.8.2 1.7.3 2.7.3 4.5 0 8-2.5 8-6.8s-3.5-6.5-8-6.5z"/>',
+    'daily-plan': '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>'
+  };
+  var ccLastHtml = { overview: '', tools: '' };
+
+  // Full HTML escape (text and attribute contexts) -- escapeHtmlSafe() above
+  // does not escape quotes.
+  function ccEsc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function ccMeterHtml(progress, label) {
+    if (!progress || !progress.max) return '';
+    var pct = Math.max(0, Math.min(100, Math.round((progress.value / progress.max) * 100)));
+    var text = progress.value + ' of ' + progress.max + ' ' + (progress.label || label || '');
+    return '<div class="cc-meter" role="progressbar" aria-label="' + ccEsc(label || progress.label || 'Progress') + '" aria-valuemin="0" aria-valuemax="' + progress.max +
+      '" aria-valuenow="' + progress.value + '" aria-valuetext="' + ccEsc(text) + '"><span style="width:' + pct + '%"></span></div>';
+  }
+
+  function ccStatusHtml(state, text, modifier) {
+    return '<span class="cc-status cc-status--' + modifier + '"><span aria-hidden="true">' + (CC_STATUS_ICON[state] || '') + '</span> ' + ccEsc(text) + '</span>';
+  }
+
+  function ccMetricHtml(m) {
+    return '<article class="cc-metric" data-state="' + m.state + '">' +
+      '<div class="cc-metric__head"><h4 class="cc-metric__label">' + ccEsc(m.label) + '</h4>' + ccStatusHtml(m.state, CC_STATUS_TEXT[m.state] || m.state, m.state) + '</div>' +
+      '<p class="cc-metric__value">' + ccEsc(m.value) + '</p>' +
+      (m.meter ? ccMeterHtml(m.meter, m.meterLabel) : '') +
+      (m.detail ? '<p class="cc-metric__detail">' + ccEsc(m.detail) + '</p>' : '') +
+      (m.extra ? '<p class="cc-metric__detail">' + ccEsc(m.extra) + '</p>' : '') +
+      (m.action ? '<button type="button" class="cc-link" data-cc-action="' + m.action.key + '">' + ccEsc(m.action.label) + ' →</button>' : '') +
+    '</article>';
+  }
+
+  function ccToolHtml(tool) {
+    var icon = '<span class="cc-tool__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (CC_TOOL_ICONS[tool.id] || '') + '</svg></span>';
+    var inner = icon +
+      '<span class="cc-tool__body">' +
+        '<span class="cc-tool__name">' + ccEsc(tool.name) + '</span>' +
+        '<span class="cc-tool__desc">' + ccEsc(tool.description) + '</span>' +
+        (tool.meta ? '<span class="cc-tool__meta">' + ccEsc(tool.meta) + '</span>' : '') +
+        (tool.progress ? ccMeterHtml(tool.progress, tool.name + ' progress') : '') +
+      '</span>' +
+      '<span class="cc-tool__side">' + ccStatusHtml(tool.status, tool.statusLabel, tool.status) +
+        (tool.ctaLabel ? '<span class="cc-tool__cta">' + ccEsc(tool.ctaLabel) + ' →</span>' : '') + '</span>';
+    var t = tool.target || { type: 'none' };
+    var cls = 'cc-tool__link';
+    var body;
+    if (t.type === 'section') body = '<a class="' + cls + '" href="#' + ccEsc(t.value) + '" data-cc-action="section:' + ccEsc(t.value) + '">' + inner + '</a>';
+    else if (t.type === 'href') body = '<a class="' + cls + '" href="' + ccEsc(t.value) + '">' + inner + '</a>';
+    else if (t.type === 'anchor') body = '<a class="' + cls + '" href="#' + ccEsc(t.value) + '" data-cc-action="anchor:' + ccEsc(t.value) + '">' + inner + '</a>';
+    else if (t.type === 'unlock') body = '<button type="button" class="' + cls + '" data-cc-action="unlock">' + inner + '</button>';
+    else body = '<div class="' + cls + ' cc-tool__link--static">' + inner + '</div>';
+    return '<li class="cc-tool cc-tool--' + tool.status + '">' + body + '</li>';
+  }
+
+  function renderCommandCenter(plan) {
+    var overviewEl = document.getElementById('trainingProgressOverview');
+    var toolsEl = document.getElementById('trainingTools');
+    if (!member || !overviewEl || !toolsEl) return;
+    var CC = ApexCommandCenter;
+    plan = plan || computeTrainingPlan();
+
+    var access = {
+      unlocked: !!member.checkridePrepUnlocked,
+      accessKnown: member.serverAccessKnown === true,
+      snapshotStatus: readinessSnapshotStatus,
+      snapshot: latestReadinessSnapshot
+    };
+    var acs = CC.acsMasteryState(access);
+    var ready = CC.readinessState(access);
+    var planState = CC.planProgressState(plan.tasks);
+    var detailsAction = access.unlocked
+      ? { key: 'section:progress', label: 'View details' }
+      : (access.accessKnown ? { key: 'unlock', label: 'See what\'s included' } : null);
+
+    var metrics = [
+      {
+        label: 'ACS Mastery', state: acs.state,
+        value: acs.state === 'in_progress' ? acs.label : (acs.state === 'locked' || acs.state === 'unavailable' || acs.state === 'loading' ? '—' : acs.label),
+        detail: acs.detail,
+        meter: acs.state === 'in_progress' ? { value: acs.strong, max: acs.assessable, label: 'ACS tasks with strong evidence' } : null,
+        meterLabel: 'ACS Mastery',
+        action: acs.state === 'loading' || acs.state === 'unavailable' ? null : detailsAction
+      },
+      {
+        label: 'Today\'s Plan', state: planState.state,
+        value: planState.label, detail: planState.detail,
+        meter: planState.total ? { value: planState.done, max: planState.total, label: 'of today\'s tasks done' } : null,
+        meterLabel: 'Today\'s Plan',
+        action: { key: 'anchor:flightPlanTasks', label: 'View today\'s tasks' }
+      },
+      {
+        label: 'Checkride Readiness', state: ready.state === 'estimate' ? 'estimate' : ready.state,
+        value: ready.state === 'estimate' ? ready.label : (ready.state === 'locked' || ready.state === 'unavailable' || ready.state === 'loading' ? '—' : ready.label),
+        detail: ready.detail,
+        meter: ready.state === 'estimate' ? { value: ready.score, max: 100, label: 'percent estimated readiness' } : null,
+        meterLabel: 'Checkride Readiness estimate',
+        extra: CC.checkrideLabel(plan.checkrideDays),
+        action: ready.state === 'loading' || ready.state === 'unavailable' ? null : detailsAction
+      }
+    ];
+    var overviewHtml = metrics.map(ccMetricHtml).join('');
+    if (overviewHtml !== ccLastHtml.overview) { overviewEl.innerHTML = overviewHtml; ccLastHtml.overview = overviewHtml; }
+
+    var tools = CC.trainingTools({
+      unlocked: access.unlocked, accessKnown: access.accessKnown, isAdmin: member.role === 'admin',
+      snapshotStatus: access.snapshotStatus, snapshot: access.snapshot,
+      dpeTotal: DPE_DATA.length,
+      dpeStudied: DPE_DATA.filter(function (d) { return studied[d.id]; }).length,
+      labRows: summarizeSystemsLabs(SYSTEMS_LABS, labAttempts, lastViewed),
+      tasks: plan.tasks
+    });
+    var toolsHtml = tools.map(ccToolHtml).join('');
+    if (toolsHtml !== ccLastHtml.tools) { toolsEl.innerHTML = toolsHtml; ccLastHtml.tools = toolsHtml; }
+  }
+
+  // One delegated handler per container (the markup is re-rendered as data
+  // changes). Section navigation still goes through showSection(), so the
+  // existing client-side gates and server-side enforcement apply unchanged.
+  function ccHandleAction(e) {
+    var el = e.target.closest ? e.target.closest('[data-cc-action]') : null;
+    if (!el) return;
+    var action = el.getAttribute('data-cc-action');
+    if (action === 'unlock') { e.preventDefault(); openUnlockModal(); return; }
+    var parts = action.split(':');
+    if (parts[0] === 'section') { e.preventDefault(); showSection(parts[1]); }
+    else if (parts[0] === 'anchor') { e.preventDefault(); ccScrollToAndFocus(parts[1]); }
+  }
+  ['trainingProgressOverview', 'trainingTools'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', ccHandleAction);
+  });
 
   /* ══════════════════════════════════════════════════════════════
      7-DAY CHECKRIDE CHALLENGE -- Growth Sprint Tier 2

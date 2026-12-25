@@ -1366,3 +1366,188 @@ a[href="#learning-path"],
 .mo-rating--satisfactory { background: rgba(96,165,250,0.15); color: #60a5fa; }
 .mo-rating--needs_review { background: rgba(251,191,36,0.15); color: #fbbf24; }
 .mo-rating--unsatisfactory { background: rgba(248,113,113,0.15); color: #f87171; }
+
+/* ═══════════════════════════════════════════════════════════════
+   STUDENT TRAINING COMMAND CENTER (APEX-ADV-DASH-002)
+   Home screen: compact header, Today's Flight Plan hero, progress
+   overview, training tools, setup/onboarding, secondary referral card.
+   Uses existing portal tokens (navy/gold/Montserrat) only. Gold is kept
+   for the primary action, focus rings and key highlights. Body copy is
+   >= 0.72 white on the navy cards (>= 7:1) so nothing relies on dim text.
+   ═══════════════════════════════════════════════════════════════ */
+.cc-header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  margin: 0 0 20px;
+}
+.cc-header h2 { font-size: 24px; font-weight: 800; color: #fff; margin: 0 0 4px; line-height: 1.25; }
+.cc-header p { color: rgba(255,255,255,0.78); font-size: 14px; margin: 0; }
+.cc-header .cc-stage {
+  font-size: 12.5px; font-weight: 700; color: #fff; padding: 6px 12px; border-radius: 100px;
+  border: 1px solid rgba(244,180,0,0.45); background: rgba(244,180,0,0.1);
+}
+.cc-header .cc-stage--unset { border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.06); font-weight: 600; }
+.cc-stage[hidden], .cc-chip[hidden], .cc-note[hidden], .cc-link[hidden], .cc-setup[hidden], .cc-referral[hidden],
+.cc-hero__why[hidden], .cc-subblock[hidden], .cc-setup__error[hidden] { display: none; }
+
+/* Hero */
+.cc-hero {
+  background: #0f2a4d; border: 1px solid rgba(244,180,0,0.4); border-radius: var(--radius-lg);
+  padding: 24px 28px; margin-bottom: 20px;
+}
+.cc-hero__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.cc-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin: 0; }
+.cc-chip {
+  font-size: 12.5px; font-weight: 700; color: #fff; padding: 5px 12px; border-radius: 100px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+}
+.cc-hero__label { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.78); margin: 0 0 4px; }
+.cc-hero__title { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.35; margin: 0 0 8px; min-height: 30px; overflow-wrap: anywhere; }
+.cc-hero__why { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.82); margin: 0 0 8px; max-width: 680px; }
+.cc-note { font-size: 13px; color: #F9D04A; margin: 0 0 8px; font-weight: 600; }
+.cc-hero__actions { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-top: 16px; }
+.cc-hero__actions .btn { min-height: 44px; }
+.cc-link {
+  background: none; border: 0; padding: 10px 2px; min-height: 44px; font: inherit; font-size: 13px; font-weight: 700;
+  color: var(--gold-light); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.cc-link:hover { color: #fff; }
+
+/* Tasks / sub-blocks inside the hero */
+.cc-tasks { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); outline: none; }
+.cc-tasks__title, .cc-subblock__title {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.78); margin: 0 0 6px;
+}
+.cc-tasks .portal-plan-item {
+  width: 100%; min-height: 44px; text-align: left; background: none; border: 0; color: inherit; font: inherit;
+}
+.cc-tasks .portal-plan-item:hover { background: rgba(255,255,255,0.07); }
+.cc-tasks .portal-plan-item__check { border-color: rgba(255,255,255,0.55); }
+.cc-tasks .portal-plan-item { flex-wrap: wrap; }
+.cc-tasks .portal-plan-item__label { flex: 1 1 180px; min-width: 0; font-size: 14px; color: #fff; }
+.cc-tasks .portal-plan-item--done .portal-plan-item__label { color: rgba(255,255,255,0.7); }
+.cc-tasks .portal-plan-item--locked .portal-plan-item__label { color: rgba(255,255,255,0.78); }
+.cc-task-tag { margin-left: auto; font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,0.78); border: 1px solid rgba(255,255,255,0.3); border-radius: 100px; padding: 2px 8px; white-space: nowrap; }
+.cc-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cc-subblock { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14); }
+.cc-subblock__text { color: rgba(255,255,255,0.82); font-size: 13.5px; margin: 0 0 10px; }
+.cc-hero .portal-my-training__preclass { margin-top: 16px; }
+
+/* Setup / onboarding (inside hero) */
+.cc-setup {
+  position: relative; margin-top: 18px; padding: 18px 20px; border-radius: 14px;
+  background: rgba(11,31,58,0.7); border: 1px solid rgba(255,255,255,0.22); outline: none;
+}
+.cc-setup__dismiss {
+  position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; background: none; border: 0;
+  color: rgba(255,255,255,0.8); font-size: 24px; line-height: 1; cursor: pointer; border-radius: 8px;
+}
+.cc-setup__dismiss:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.cc-setup__title { font-size: 16px; font-weight: 800; color: #fff; margin: 0 40px 4px 0; }
+.cc-setup__sub { font-size: 13.5px; color: rgba(255,255,255,0.82); margin: 0 0 12px; }
+.cc-setup__q { font-size: 14px; font-weight: 700; color: #fff; margin: 0 40px 10px 0; }
+.cc-setup__eyebrow { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+.cc-setup__error { color: #fca5a5; font-size: 13px; font-weight: 600; margin: 12px 0 0; }
+.cc-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cc-option {
+  min-height: 44px; padding: 10px 14px; text-align: left; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.3;
+  color: #fff; background: #162C4F; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 10px; cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.cc-option:hover { border-color: var(--gold); background: #1b3560; }
+.cc-option[aria-pressed="true"], .cc-option.is-selected {
+  border-color: var(--gold); background: rgba(244,180,0,0.16); box-shadow: inset 0 0 0 1px var(--gold);
+}
+.cc-option[aria-pressed="true"]::before, .cc-option.is-selected::before { content: "✓ "; color: var(--gold-light); font-weight: 800; }
+.cc-option--wide { display: block; width: 100%; margin-bottom: 14px; }
+.cc-option--wide::before { content: none !important; }
+.cc-option:disabled { opacity: 0.7; cursor: progress; }
+
+/* Focus rings (WCAG 2.2 AA: visible, >=3:1 against navy) */
+.cc-hero button:focus-visible, .cc-hero a:focus-visible, .cc-metric .cc-link:focus-visible, .cc-tool__link:focus-visible,
+.cc-referral button:focus-visible, .cc-setup button:focus-visible, .cc-tasks:focus-visible, .cc-setup:focus-visible {
+  outline: 3px solid var(--gold-light); outline-offset: 2px;
+}
+
+/* Progress overview */
+.cc-section { margin-bottom: 20px; }
+.cc-section__title { font-size: 15px; font-weight: 800; color: #fff; margin: 0 0 10px; }
+.cc-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cc-metric {
+  background: #101f38; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 8px; min-height: 148px;
+}
+.cc-metric__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cc-metric__label { font-size: 13px; font-weight: 700; color: #fff; margin: 0; }
+.cc-metric__value { font-size: 21px; font-weight: 800; color: #fff; margin: 0; line-height: 1.25; }
+.cc-metric__detail { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.78); margin: 0; }
+.cc-metric .cc-link { align-self: flex-start; margin-top: auto; padding: 6px 0; min-height: 36px; }
+.cc-meter { width: 100%; height: 8px; border-radius: 100px; background: rgba(255,255,255,0.14); overflow: hidden; }
+.cc-meter > span { display: block; height: 100%; border-radius: 100px; background: var(--gold); transition: width 0.4s ease; }
+.cc-metric[data-state="loading"] .cc-metric__value { color: rgba(255,255,255,0.7); }
+
+/* Non-color-only status badges: icon + text always present */
+.cc-status {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  padding: 2px 9px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.32); color: #fff; background: rgba(255,255,255,0.07);
+}
+.cc-status--in_progress, .cc-status--estimate, .cc-status--available, .cc-status--complete { border-color: rgba(244,180,0,0.6); background: rgba(244,180,0,0.12); }
+.cc-status--locked, .cc-status--unavailable { border-style: dashed; }
+
+/* Training tools launcher */
+.cc-tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.cc-tool { display: flex; }
+.cc-tool__link {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; width: 100%; padding: 14px 16px; text-align: left; text-decoration: none;
+  font: inherit; color: #fff; cursor: pointer; background: #101f38; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+a.cc-tool__link:hover, button.cc-tool__link:hover { border-color: rgba(244,180,0,0.6); background: #142544; transform: translateY(-2px); }
+.cc-tool__link--static { cursor: default; }
+.cc-tool--locked .cc-tool__link, .cc-tool--unavailable .cc-tool__link { background: #0d1a2f; }
+.cc-tool__icon {
+  width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  color: var(--gold); background: rgba(244,180,0,0.12);
+}
+.cc-tool__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.cc-tool__name { font-size: 15px; font-weight: 800; color: #fff; }
+.cc-tool__desc { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.78); }
+.cc-tool__meta { font-size: 12.5px; font-weight: 700; color: var(--gold-light); }
+.cc-tool__body { flex: 1 1 0; }
+/* Status + action sit on their own row under the copy so the description keeps the full tile width. */
+.cc-tool__side {
+  flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap;
+  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
+}
+.cc-tool__side .cc-status { white-space: normal; }
+.cc-tool__cta { font-size: 12.5px; font-weight: 700; color: var(--gold-light); text-align: right; }
+
+/* F. Referral -- secondary card, bottom of the page */
+.cc-referral {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+  margin: 8px 0 24px; padding: 14px 18px; background: #101f38; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+}
+.cc-referral__copy h3 { font-size: 14px; font-weight: 800; color: #fff; margin: 0 0 2px; }
+.cc-referral__copy p { font-size: 13px; color: rgba(255,255,255,0.78); margin: 0; }
+.cc-referral__actions { display: flex; align-items: center; gap: 6px; }
+.cc-referral__actions .btn { min-height: 44px; padding-top: 8px; padding-bottom: 8px; font-size: 13px; }
+.cc-referral__dismiss { width: 44px; height: 44px; background: none; border: 0; color: rgba(255,255,255,0.8); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; }
+.cc-referral__dismiss:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+@media (max-width: 1024px) {
+  .cc-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cc-header h2 { font-size: 21px; }
+  .cc-hero { padding: 18px 16px; }
+  .cc-hero__title { font-size: 19px; }
+  .cc-hero__actions .btn--primary { width: 100%; justify-content: center; }
+  .cc-progress, .cc-options { grid-template-columns: 1fr; }
+  .cc-metric { min-height: 0; }
+  .cc-tools { grid-template-columns: 1fr; }
+  .cc-referral { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-option, .cc-tool__link, .cc-meter > span { transition: none; }
+  a.cc-tool__link:hover, button.cc-tool__link:hover { transform: none; }
+}
