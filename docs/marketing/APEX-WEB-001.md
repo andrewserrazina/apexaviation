@@ -83,7 +83,8 @@ Firefox, and a real event arriving in GA4, Meta or the analytics table.
 
 ## Owner decisions
 
-1. **Video and poster.** The fallback is the existing `CheckrideHero.webp`, brightened. It is not an approved poster.
+1. **Video and poster: placeholder kept (owner, Dec 25, 2026).** The existing `CheckrideHero.webp`, brightened, stands in
+   until the commercial is ready. Placing it later follows the steps under "Messaging" above.
 2. **Gold.** This page uses `#F2C230` as briefed. The rest of the site and `AGENTS.md` use `#F4B400`.
 3. **Question count.** Product pages say "300+" while the library screenshot says 256. The new page states neither,
    and the screenshot is cropped.
