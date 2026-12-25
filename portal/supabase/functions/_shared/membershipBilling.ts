@@ -78,6 +78,7 @@ export const APPROVED_LIVE = {
 
 export interface BillingConfig {
   mode: 'test' | 'live'
+  controlledTestMode: boolean
   priceId: string
   accountId?: string
   productId?: string
@@ -87,7 +88,10 @@ export interface BillingConfig {
 
 /** null = off. Live mode requires an explicit authorization and pinned catalog. */
 export function billingConfig(env: Record<string, string | undefined>): BillingConfig | null {
+  if (env.MEMBERSHIP_BILLING_EMERGENCY_DISABLED === 'true') return null
   if (env.MEMBERSHIP_ALL_ACCESS_ENABLED !== 'true') return null
+  const controlledValue = env.MEMBERSHIP_CONTROLLED_TEST_MODE
+  if (controlledValue !== 'true' && controlledValue !== 'false') return null
   const key = env.STRIPE_MEMBERSHIP_SECRET_KEY ?? ''
   const liveAuthorized = env.MEMBERSHIP_LIVE_MODE_ENABLED === 'true'
   const isLiveKey = /^(sk|rk)_live_/.test(key)
@@ -101,8 +105,10 @@ export function billingConfig(env: Record<string, string | undefined>): BillingC
   const appOrigin = env.MEMBERSHIP_APP_ORIGIN ?? ''
   if (!priceId || !appOrigin) return null
   const testerIds = (env.MEMBERSHIP_TEST_PROFILE_IDS ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  const validProfileId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)
+  if (controlledValue === 'true' && (testerIds.length === 0 || testerIds.some((id) => !validProfileId(id)))) return null
   return {
-    mode: liveAuthorized ? 'live' : 'test', priceId,
+    mode: liveAuthorized ? 'live' : 'test', controlledTestMode: controlledValue === 'true', priceId,
     ...(liveAuthorized ? { accountId: APPROVED_LIVE.accountId, productId: APPROVED_LIVE.productId } : {}),
     appOrigin: appOrigin.replace(/\/$/, ''), testerIds,
   }
@@ -111,6 +117,8 @@ export function billingConfig(env: Record<string, string | undefined>): BillingC
 // A test card costs nothing but would grant real access, so while billing is
 // in test mode only admins and listed testers may subscribe.
 async function mayTest(store: BillingStore, config: BillingConfig, profileId: string) {
+  if (typeof profileId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(profileId)) return false
+  if (config.controlledTestMode) return config.testerIds.includes(profileId)
   if (config.mode === 'live') return true
   return config.testerIds.includes(profileId) || (await store.isAdmin(profileId))
 }
@@ -450,6 +458,10 @@ export async function reconcile(
   const results: { subscriptionId: string; type: string; outcome: string }[] = []
   for (const row of await store.listOpenSubscriptions()) {
     const id = row.stripe_subscription_id
+    if (!(await mayTest(store, config, row.profile_id))) {
+      results.push({ subscriptionId: id, type: 'allowlist', outcome: 'blocked' })
+      continue
+    }
     let sub: Obj
     try {
       sub = await stripe.subscriptions.retrieve(id, { expand: ['latest_invoice'] })

@@ -30,7 +30,7 @@ const db = await membershipDb()
 const client = supabaseLike(db)
 const profile = (await db.query('insert into public.profiles (checkride_prep_unlocked) values (true) returning id')).rows[0].id
 const config = billingConfig({
-  MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: key, STRIPE_MEMBERSHIP_PRICE_ID: price.id,
+  MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: key, STRIPE_MEMBERSHIP_PRICE_ID: price.id,
   MEMBERSHIP_APP_ORIGIN: 'https://example.test', MEMBERSHIP_TEST_PROFILE_IDS: profile,
 })
 const deps = { stripe, store: supabaseStore(client), config }
