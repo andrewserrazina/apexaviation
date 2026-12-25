@@ -16,6 +16,7 @@ import {
 
 export const PURPOSE = 'apex_all_access'
 export const PRICE = { amount: 1999, currency: 'usd', interval: 'month' } as const
+export const CHECKOUT_RESERVATION_TTL_MS = 30 * 60_000
 
 // The small part of the stripe@14 SDK used here.
 // deno-lint-ignore no-explicit-any
@@ -53,6 +54,10 @@ export interface BillingStore {
   /** record_membership_event(): idempotent and ordered. */
   record(args: RecordArgs): Promise<'applied' | 'duplicate' | 'stale' | 'ignored'>
   listOpenSubscriptions(): Promise<SubscriptionRow[]>
+  reserveCheckout(args: { profileId: string; reservationKey: string; now: Date; expiresAt: Date }): Promise<{ status: string; reservationKey: string; stripeSessionId: string | null; checkoutUrl: string | null; acquired: boolean; replacedSessionId: string | null }>
+  saveCheckout(args: { profileId: string; reservationKey: string; sessionId: string; url: string }): Promise<void>
+  finishCheckout(profileId: string, sessionId: string): Promise<void>
+  failCheckout(profileId: string, reservationKey: string, code: string): Promise<void>
 }
 
 export class BillingError extends Error {
@@ -223,37 +228,52 @@ export async function createCheckout(
   if (!(await mayTest(store, config, user.id))) throw new BillingError(403, 'not_available', 'Membership is not available yet')
   const rows = await store.listSubscriptions(user.id)
   if (rows.some(stillSubscribed)) throw new BillingError(409, 'already_subscribed', 'This account already has a membership')
-  await assertPrice(stripe, config.priceId, config)
-
-  const customerIds = [...new Set(rows.map((r) => r.stripe_customer_id).filter((id): id is string => !!id))]
-  if (customerIds.length > 1) throw new BillingError(409, 'customer_ambiguous', 'Multiple Stripe customers are associated with this membership')
-  const metadata = { purpose: PURPOSE, profile_id: user.id }
-  let customer = customerIds[0] ?? null
-  if (!customer) {
-    if (!stripe.customers?.create) throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
-    try {
-      const created = await stripe.customers.create({ email: user.email ?? undefined, metadata }, { idempotencyKey: `all-access-customer-${user.id}` })
-      customer = idOf(created)
-    } catch {
-      throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+  const reservationKey = `all-access-checkout-${user.id}`
+  const reservation = await store.reserveCheckout({ profileId: user.id, reservationKey, now, expiresAt: new Date(now.getTime() + CHECKOUT_RESERVATION_TTL_MS) })
+  if (reservation.status === 'completed') throw new BillingError(409, 'checkout_completed', 'A checkout for this account has already completed')
+  if (reservation.status === 'pending' && reservation.checkoutUrl) return { url: reservation.checkoutUrl }
+  if (reservation.status === 'pending' && !reservation.acquired) throw new BillingError(409, 'checkout_pending', 'A checkout is already in progress for this account')
+  try {
+    if (reservation.replacedSessionId && stripe.checkout.sessions.expire) {
+      try { await stripe.checkout.sessions.expire(reservation.replacedSessionId) } catch { /* abandoned-session cleanup is best effort */ }
     }
+    await assertPrice(stripe, config.priceId, config)
+
+    const customerIds = [...new Set(rows.map((r) => r.stripe_customer_id).filter((id): id is string => !!id))]
+    if (customerIds.length > 1) throw new BillingError(409, 'customer_ambiguous', 'Multiple Stripe customers are associated with this membership')
+    const metadata = { purpose: PURPOSE, profile_id: user.id }
+    let customer = customerIds[0] ?? null
+    if (!customer) {
+      if (!stripe.customers?.create) throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+      try {
+        const created = await stripe.customers.create({ email: user.email ?? undefined, metadata }, { idempotencyKey: `all-access-customer-${user.id}` })
+        customer = idOf(created)
+      } catch {
+        throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+      }
+    }
+    await assertCustomerOwnership(stripe, customer, user.id)
+    const session = await stripe.checkout.sessions.create({
+      mode: 'subscription',
+      line_items: [{ price: config.priceId, quantity: 1 }],
+      allow_promotion_codes: false,
+      automatic_tax: { enabled: false },
+      tax_id_collection: { enabled: false },
+      client_reference_id: user.id,
+      customer,
+      metadata,
+      subscription_data: { metadata },
+      success_url: `${config.appOrigin}/membership/account?checkout=return`,
+      cancel_url: `${config.appOrigin}/membership`,
+    }, { idempotencyKey: reservationKey })
+    const url = session.url as string
+    await store.saveCheckout({ profileId: user.id, reservationKey, sessionId: idOf(session) ?? reservationKey, url })
+    return { url }
+  } catch (err) {
+    await store.failCheckout(user.id, reservationKey, err instanceof BillingError ? err.code : 'stripe_error')
+    if (err instanceof BillingError) throw err
+    throw new BillingError(500, 'checkout_failed', 'Checkout could not be created')
   }
-  await assertCustomerOwnership(stripe, customer, user.id)
-  const session = await stripe.checkout.sessions.create({
-    mode: 'subscription',
-    line_items: [{ price: config.priceId, quantity: 1 }],
-    allow_promotion_codes: false,
-    automatic_tax: { enabled: false },
-    tax_id_collection: { enabled: false },
-    client_reference_id: user.id,
-    customer,
-    metadata,
-    subscription_data: { metadata },
-    success_url: `${config.appOrigin}/membership/account?checkout=return`,
-    cancel_url: `${config.appOrigin}/membership`,
-    // Double clicks within ten minutes get the same session.
-  }, { idempotencyKey: `all-access-${user.id}-${Math.floor(now.getTime() / 600_000)}` })
-  return { url: session.url as string }
 }
 
 export async function createPortalSession(
@@ -354,6 +374,7 @@ export async function handleStripeEvent(
       const sub = await ours(idOf(object.subscription))
       if (!sub || sub.status === 'canceled') return 'not_ours'
       if (sub.metadata.profile_id !== object.metadata.profile_id) return 'not_ours'
+      await store.finishCheckout(sub.metadata.profile_id, object.id)
       return apply(store, sub.id, { ...base, type: 'subscription_activated', periodEnd: periodEndOf(sub) })
     }
     case 'invoice.paid': {
@@ -429,7 +450,13 @@ export async function reconcile(
   const results: { subscriptionId: string; type: string; outcome: string }[] = []
   for (const row of await store.listOpenSubscriptions()) {
     const id = row.stripe_subscription_id
-    const sub = await stripe.subscriptions.retrieve(id, { expand: ['latest_invoice'] })
+    let sub: Obj
+    try {
+      sub = await stripe.subscriptions.retrieve(id, { expand: ['latest_invoice'] })
+    } catch {
+      results.push({ subscriptionId: id, type: 'retrieve', outcome: 'retrieval_failed' })
+      continue
+    }
     const customerId = idOf(sub.customer)
     try {
       if (sub.metadata?.purpose !== PURPOSE || sub.metadata?.profile_id !== row.profile_id
@@ -442,8 +469,16 @@ export async function reconcile(
       await assertCustomerOwnership(stripe, customerId, row.profile_id)
       if (row.stripe_customer_id !== customerId) throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
     } catch (err) {
-      if (err instanceof BillingError && ['account_mismatch', 'customer_mismatch', 'subscription_mismatch'].includes(err.code)) continue
-      throw err
+      if (err instanceof BillingError && err.code === 'account_mismatch') {
+        results.push({ subscriptionId: id, type: 'validation', outcome: 'account_mismatch' })
+        continue
+      }
+      if (err instanceof BillingError && ['customer_mismatch', 'subscription_mismatch'].includes(err.code)) {
+        results.push({ subscriptionId: id, type: 'validation', outcome: 'ownership_mismatch' })
+        continue
+      }
+      results.push({ subscriptionId: id, type: 'validation', outcome: 'error' })
+      continue
     }
     const end = periodEndOf(sub)
 

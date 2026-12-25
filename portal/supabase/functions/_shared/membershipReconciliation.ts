@@ -42,12 +42,19 @@ export function summarizeReconciliationRun({
   const durationMs = finishedAt.getTime() - startedAt.getTime()
   const applied = results.filter((result) => result.outcome === 'applied').length
   const ignored = results.filter((result) => result.outcome === 'ignored' || result.outcome === 'duplicate').length
-  const failures = results.filter((result) => result.outcome === 'error').length + (error ? 1 : 0)
+  const ownershipMismatches = results.filter((result) => result.outcome === 'ownership_mismatch').length
+  const accountMismatches = results.filter((result) => result.outcome === 'account_mismatch').length
+  const retrievalFailures = results.filter((result) => result.outcome === 'retrieval_failed').length
+  const failures = results.filter((result) => result.outcome === 'error').length
+    + ownershipMismatches + accountMismatches + retrievalFailures + (error ? 1 : 0)
   return {
     durationMs,
     scanned: results.length,
     applied,
     ignored,
+    ownershipMismatches,
+    accountMismatches,
+    retrievalFailures,
     failures,
     status: failures ? 'error' : 'ok',
     alert: failures > 0 || durationMs > RECONCILIATION_POLICY.alertAfterMinutes * MINUTE_MS,
