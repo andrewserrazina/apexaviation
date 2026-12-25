@@ -257,7 +257,7 @@
         // follows for its own weak-area sequence.
         emailMarketingOptOut: !!(profile && profile.email_marketing_opt_out)
       };
-      return loadServerAccess().then(function () {
+      return loadServerAccessWithRetry().then(function () {
         populateMember();
         applyUnlockState();
         applyUnlockPricing();
@@ -291,6 +291,18 @@
     });
   }).catch(function (e) { if (e !== 'no-session') console.error(e); });
 
+  // One automatic retry for a transient get-portal-access failure (cold
+  // start, brief network drop). A failure is still never treated as access:
+  // if the retry also fails the result stays "unknown" and gated sections
+  // stay locked, exactly as before.
+  var ACCESS_RETRY_DELAY_MS = 1200;
+  function loadServerAccessWithRetry() {
+    return loadServerAccess().then(function (ok) {
+      if (ok) return;
+      return new Promise(function (resolve) { setTimeout(resolve, ACCESS_RETRY_DELAY_MS); }).then(loadServerAccess).then(function () {});
+    });
+  }
+
   function loadServerAccess() {
     member.serverAccessKnown = false;
     return apexSupabase.functions.invoke('get-portal-access', {
@@ -307,6 +319,7 @@
       member.checkridePrepUnlocked = access.checkridePrep.unlocked === true;
       member.groundSchoolPackUnlocked = access.groundSchool.packUnlocked === true;
       member.hasMembership = access.membership.active === true;
+      return true;
     }).catch(function (error) {
       // Unknown access is never treated as access. This also prevents a
       // stale profile flag or a transient endpoint failure from opening a
@@ -317,6 +330,7 @@
       member.groundSchoolPackUnlocked = false;
       member.hasMembership = false;
       console.error('loadServerAccess failed:', error);
+      return false;
     });
   }
 
@@ -481,7 +495,12 @@
     // Apex Advantage Membership isn't public yet -- admin-only preview.
     if (id === 'ask-andrew' && member && member.role !== 'admin') id = 'dashboard';
     sections.forEach(function (s) { s.classList.toggle('active', s.id === 'section-' + id); });
-    navItems.forEach(function (b) { b.classList.toggle('active', b.dataset.section === id); });
+    navItems.forEach(function (b) {
+      var isActive = b.dataset.section === id;
+      b.classList.toggle('active', isActive);
+      if (isActive) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    revealActiveNavItem();
     window.scrollTo(0, 0);
     if (history.replaceState) history.replaceState(null, '', '#' + id);
     closeSidebar();
@@ -523,11 +542,80 @@
     if (id === 'checkride-binder') loadCheckrideBinder();
   }
 
-  function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('show'); }
-  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  /* ── Sidebar groups + mobile drawer (APEX-ADV-DASH-002-R5) ──
+     Groups are disclosure buttons (aria-expanded/aria-controls) that
+     toggle the `hidden` attribute of their body, so collapsed links leave
+     the tab order. Navigation entitlement is unchanged: showSection()
+     still gates, and the server still enforces. */
+  var sidebarToggleBtn = document.getElementById('portalSidebarToggle');
+  var drawerMq = window.matchMedia ? window.matchMedia('(max-width: 900px)') : null;
+
+  function setNavGroupOpen(toggle, open) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var body = document.getElementById(toggle.getAttribute('aria-controls'));
+    if (body) body.hidden = !open;
+  }
+
+  document.querySelectorAll('.portal-nav__group-toggle, .portal-nav__item--more').forEach(function (toggle) {
+    toggle.addEventListener('click', function () {
+      setNavGroupOpen(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+
+  // The group holding the active page is always open so the active
+  // indicator is never hidden inside a collapsed group.
+  function revealActiveNavItem() {
+    var active = document.querySelector('.portal-nav__item.active[data-section]');
+    if (!active) return;
+    var body = active.closest('.portal-nav__group-body');
+    while (body) {
+      var toggle = document.querySelector('[aria-controls="' + body.id + '"]');
+      if (toggle) setNavGroupOpen(toggle, true);
+      body = body.parentElement ? body.parentElement.closest('.portal-nav__group-body') : null;
+    }
+  }
+
+  // Off-canvas drawer: when closed on a narrow viewport it is inert so
+  // keyboard/AT users can't tab into invisible links.
+  function syncDrawerState() {
+    var isDrawer = !!(drawerMq && drawerMq.matches);
+    var isOpen = sidebar.classList.contains('open');
+    if (isDrawer && !isOpen) sidebar.setAttribute('inert', ''); else sidebar.removeAttribute('inert');
+    if (sidebarToggleBtn) sidebarToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+  if (drawerMq) {
+    if (drawerMq.addEventListener) drawerMq.addEventListener('change', syncDrawerState);
+    else if (drawerMq.addListener) drawerMq.addListener(syncDrawerState);
+  }
+
+  function openSidebar() {
+    sidebar.classList.add('open'); overlay.classList.add('show');
+    syncDrawerState();
+    var first = sidebar.querySelector('.portal-nav__item.active, .portal-nav__item:not([hidden])');
+    if (first) first.focus();
+  }
+  function closeSidebar() {
+    var wasOpen = sidebar.classList.contains('open');
+    var focusInside = sidebar.contains(document.activeElement);
+    sidebar.classList.remove('open'); overlay.classList.remove('show');
+    syncDrawerState();
+    if (wasOpen && focusInside && sidebarToggleBtn) sidebarToggleBtn.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+  });
 
   navItems.forEach(function (btn) {
     btn.addEventListener('click', function () { showSection(btn.dataset.section); });
+  });
+  // "Daily Training Plan" is an anchor on the dashboard, not a separate page.
+  document.querySelectorAll('[data-nav-anchor]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var target = a.getAttribute('data-nav-anchor');
+      showSection('dashboard');
+      ccScrollToAndFocus(target);
+    });
   });
   document.querySelectorAll('[data-goto]').forEach(function (el) {
     el.addEventListener('click', function (e) {
@@ -541,6 +629,7 @@
 
   var initial = (window.location.hash || '#dashboard').replace('#', '');
   showSection(initial);
+  syncDrawerState();
 
   /* ── Sign out ───────────────────────────────────────────────── */
   function signOut() {
@@ -581,6 +670,14 @@
     var unlocked = !!(member && member.checkridePrepUnlocked);
     document.querySelectorAll('.portal-nav__item[data-gated="true"] [data-lock-icon]').forEach(function (el) {
       el.style.display = unlocked ? 'none' : '';
+    });
+    // Screen-reader availability text for every gated item, including the
+    // secondary ones that show no lock icon.
+    document.querySelectorAll('.portal-nav__item[data-gated="true"] [data-lock-note]').forEach(function (el) {
+      el.hidden = unlocked;
+    });
+    document.querySelectorAll('.portal-nav__item[data-gated="true"]').forEach(function (el) {
+      el.classList.toggle('is-locked', !unlocked);
     });
     document.querySelectorAll('[data-locked-widget]').forEach(function (card) {
       var overlay = card.querySelector('.portal-locked-widget__overlay');
@@ -9890,14 +9987,24 @@
     planEl.hidden = allPlanItemsDone;
     planCompleteEl.hidden = !allPlanItemsDone;
 
-    planEl.innerHTML = plan.tasks.map(function (item, i) {
+    // Available training first; paid-only opportunities are separated
+    // below and labelled optional so they never read as required daily
+    // work. data-plan-idx stays the index into plan.tasks either way.
+    function planRowHtml(item, i) {
       return '<button type="button" class="portal-plan-item' + (item.done ? ' portal-plan-item--done' : '') + (item.locked ? ' portal-plan-item--locked' : '') + '" data-plan-idx="' + i + '">' +
         '<span class="portal-plan-item__check" aria-hidden="true">' + (item.done ? '✓' : '') + '</span>' +
         '<span class="portal-plan-item__label">' + ccEsc(item.label) + '</span>' +
         (item.done ? '<span class="cc-sr-only">Completed</span>' : '') +
-        (item.locked ? '<span class="cc-task-tag">Locked · Checkride Prep</span>' : '') +
+        (item.locked ? '<span class="cc-task-tag">Checkride Prep</span>' : '') +
       '</button>';
-    }).join('');
+    }
+    var availableRows = [];
+    var lockedRows = [];
+    plan.tasks.forEach(function (item, i) { (item.locked ? lockedRows : availableRows).push(planRowHtml(item, i)); });
+    planEl.innerHTML = availableRows.join('') +
+      (lockedRows.length
+        ? '<div class="cc-tasks__optional" role="group" aria-label="Optional, included with Checkride Prep"><p class="cc-tasks__optional-title">Optional · included with Checkride Prep</p>' + lockedRows.join('') + '</div>'
+        : '');
     planEl.querySelectorAll('[data-plan-idx]').forEach(function (row, i) {
       row.addEventListener('click', function () {
         if (window.apexTrack) {
@@ -10003,6 +10110,8 @@
       ? { key: 'section:progress', label: 'View details' }
       : (access.accessKnown ? { key: 'unlock', label: 'See what\'s included' } : null);
 
+    // Re-runs the same server-verified load; never grants anything itself.
+    var retryAction = { key: 'retry', label: 'Try again' };
     var metrics = [
       {
         label: 'ACS Mastery', state: acs.state,
@@ -10010,7 +10119,7 @@
         detail: acs.detail,
         meter: acs.state === 'in_progress' ? { value: acs.strong, max: acs.assessable, label: 'ACS tasks with strong evidence' } : null,
         meterLabel: 'ACS Mastery',
-        action: acs.state === 'loading' || acs.state === 'unavailable' ? null : detailsAction
+        action: acs.state === 'loading' ? null : acs.state === 'unavailable' ? retryAction : detailsAction
       },
       {
         label: 'Today\'s Plan', state: planState.state,
@@ -10026,7 +10135,7 @@
         meter: ready.state === 'estimate' ? { value: ready.score, max: 100, label: 'percent estimated readiness' } : null,
         meterLabel: 'Checkride Readiness estimate',
         extra: CC.checkrideLabel(plan.checkrideDays),
-        action: ready.state === 'loading' || ready.state === 'unavailable' ? null : detailsAction
+        action: ready.state === 'loading' ? null : ready.state === 'unavailable' ? retryAction : detailsAction
       }
     ];
     var overviewHtml = metrics.map(ccMetricHtml).join('');
@@ -10052,6 +10161,7 @@
     if (!el) return;
     var action = el.getAttribute('data-cc-action');
     if (action === 'unlock') { e.preventDefault(); openUnlockModal(); return; }
+    if (action === 'retry') { e.preventDefault(); window.location.reload(); return; }
     var parts = action.split(':');
     if (parts[0] === 'section') { e.preventDefault(); showSection(parts[1]); }
     else if (parts[0] === 'anchor') { e.preventDefault(); ccScrollToAndFocus(parts[1]); }
