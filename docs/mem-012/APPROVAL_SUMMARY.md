@@ -48,7 +48,8 @@
 ## CI and Preview
 
 - PR #455 remains open and draft; no merge was performed.
-- At the reviewed base `a58571fffc36a433adc3187d478bb92d9d14d7f6`, GitHub `Portal CI` passed (run `51724930054`); `gh pr checks 455` also showed Cloudflare Pages, Workers Builds, and Portal CI passing.
+- At the reviewed base `a58571fffc36a433adc3187d478bb92d9d14d7f6`, GitHub `Portal CI` passed (run `51724930054`).
+- After packaging, PR head `50b6f456bd617379b068d2969de834d3e24b3da8` was rechecked: Portal CI passed (run `51733415410`), Cloudflare Pages passed, and Workers Builds passed.
 - `gh pr checks 455` showed `Supabase Preview` as **skipping**, not passing. No Supabase Preview database evidence exists.
 - The repository's Portal CI runs `npm ci`, lint, test, and build; it does not apply Supabase migrations.
 - Cloudflare preview URLs returned HTTP headers successfully for the owner-reported deployments, but this is deploy/HTTP evidence only and cannot prove database migration or recovery readiness.
