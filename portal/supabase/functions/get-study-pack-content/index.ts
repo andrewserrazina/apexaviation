@@ -19,6 +19,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { requireStudyPackAccess, PremiumAccessError } from '../_shared/premiumAccess.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -41,27 +42,10 @@ serve(async (req) => {
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY)
 
   try {
-    const authHeader = req.headers.get('Authorization') || ''
-    const token = authHeader.replace('Bearer ', '').trim()
-    if (!token) return jsonError('Missing Authorization header', 401)
-
-    const { data: userData, error: userErr } = await supabase.auth.getUser(token)
-    if (userErr || !userData?.user) return jsonError('Invalid or expired session', 401)
-
     const body = await req.json().catch(() => ({}))
     const packId = body.pack_id as string
     if (!packId) return jsonError('Missing pack_id', 400)
-
-    // Service-role client, so this RPC call bypasses RLS entirely --
-    // has_study_pack_entitlement() is the real, single-source-of-truth
-    // check (same function submit_study_pack_attempt() etc. use), not a
-    // duplicated inline query that could drift out of sync with it.
-    const { data: entitled, error: entErr } = await supabase.rpc('has_study_pack_entitlement', {
-      p_profile_id: userData.user.id,
-      p_pack_id: packId,
-    })
-    if (entErr) throw entErr
-    if (!entitled) return jsonError('This Study Pack is not unlocked on this account', 403)
+    await requireStudyPackAccess(supabase, req.headers.get('Authorization'), packId)
 
     const { data: pack, error: packErr } = await supabase
       .from('study_packs')
@@ -85,6 +69,7 @@ serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (err) {
+    if (err instanceof PremiumAccessError) return jsonError(err.message, err.status)
     console.error('get-study-pack-content error', err)
     return new Response(JSON.stringify({ error: 'Internal error' }), {
       status: 500,

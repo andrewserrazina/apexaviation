@@ -13,6 +13,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { requireStudyPackAccess, PremiumAccessError } from '../_shared/premiumAccess.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -46,13 +47,7 @@ serve(async (req) => {
     if (action === 'content') {
       const packId = body?.pack_id
       if (!packId) return json({ error: 'pack_id is required' }, 400)
-
-      const { data: entitled, error: entErr } = await supabase.rpc('has_study_pack_entitlement', {
-        p_profile_id: userId,
-        p_pack_id: packId,
-      })
-      if (entErr) throw entErr
-      if (!entitled) return json({ error: 'This Study Pack is not unlocked on this account' }, 403)
+      await requireStudyPackAccess(supabase, req.headers.get('Authorization'), packId)
 
       const { data: pack, error: packErr } = await supabase
         .from('study_packs')
@@ -101,6 +96,7 @@ serve(async (req) => {
 
     return json({ packs: catalog })
   } catch (err) {
+    if (err instanceof PremiumAccessError) return json({ error: err.message }, err.status)
     console.error('mobile-library error', err)
     return json({ error: 'Internal error' }, 500)
   }
