@@ -564,6 +564,24 @@
     return Promise.resolve(fallback);
   }
 
+  // A membership-only response is a supported route, not a generic
+  // checkout failure. Follow the server-provided destination.
+  function redirectMembershipFromCommercialResponse(res) {
+    if (res && res.data && res.data.code === 'membership_only') {
+      window.location.href = res.data.redirect_to || '/membership';
+      return Promise.resolve(true);
+    }
+    var context = res && res.error && res.error.context;
+    if (!context || typeof context.clone !== 'function') return Promise.resolve(false);
+    return context.clone().json().then(function (body) {
+      if (body && body.code === 'membership_only') {
+        window.location.href = body.redirect_to || '/membership';
+        return true;
+      }
+      return false;
+    }).catch(function () { return false; });
+  }
+
   /* ── Unlock state: nav lock badges + blurred dashboard widgets ─ */
   function applyUnlockState() {
     var unlocked = !!(member && member.checkridePrepUnlocked);
@@ -866,12 +884,15 @@
       headers: { Authorization: 'Bearer ' + accessToken }
     }).then(function (res) {
       if (res.error || !res.data || !res.data.url) {
-        return extractInvokeError(res).then(function (msg) {
+        return redirectMembershipFromCommercialResponse(res).then(function (redirected) {
+          if (redirected) return;
+          return extractInvokeError(res).then(function (msg) {
           unlockModalCta.disabled = false;
           unlockModalCta.textContent = unlockModalCtaLabel;
           unlockModalError.textContent = msg;
           unlockModalError.classList.add('show');
           if (window.apexTrack) apexTrack('checkout_session_create_failed', Object.assign({ product: 'checkride_prep', profile_id: member ? member.id : null, reason: msg }, expTag));
+          });
         });
       }
       if (window.apexTrack) apexTrack('checkout_started', Object.assign({ product: 'checkride_prep', checkout_step: 'unlock_modal', profile_id: member ? member.id : null }, expTag));

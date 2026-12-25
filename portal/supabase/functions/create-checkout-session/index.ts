@@ -139,7 +139,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 // function logs. `denonext` is esm.sh's build target for this exact
 // runtime and doesn't hit that code path.
 import Stripe from 'https://esm.sh/stripe@14?target=denonext'
-import { decideStandalonePurchase } from '../_shared/commercialModel.ts'
+import { decideStandalonePurchase, MEMBERSHIP_ONLY_REDIRECT } from '../_shared/commercialModel.ts'
 
 // Inlined (not imported from ../_shared/emailTemplate.ts) because the
 // Supabase deploy path used for this function cannot resolve a relative
@@ -421,9 +421,9 @@ serve(async (req) => {
     const commercialDecision = decideStandalonePurchase(purpose, Deno.env.toObject())
     if (!commercialDecision.allow) {
       return jsonError(
-        'This digital learning purchase is now offered through Apex Advantage All-Access.',
-        409,
-        { code: commercialDecision.reason, redirect_to: commercialDecision.redirectTo },
+        MEMBERSHIP_ONLY_REDIRECT.message,
+        MEMBERSHIP_ONLY_REDIRECT.status,
+        { code: MEMBERSHIP_ONLY_REDIRECT.code, redirect_to: MEMBERSHIP_ONLY_REDIRECT.redirect_to },
       )
     }
 

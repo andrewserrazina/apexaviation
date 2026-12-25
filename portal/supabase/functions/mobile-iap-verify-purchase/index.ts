@@ -74,6 +74,12 @@ serve(async (req) => {
     if (userErr || !userData?.user) return json({ error: 'Invalid or expired session' }, 401)
     const profileId = userData.user.id
 
+    // Kept local because this function's deploy bundle is independently
+    // extracted by the mobile verification tests and must fail closed when
+    // Deno.env is unavailable there.
+    const membershipOnlyCommercialEnabled = (env) =>
+      env.MEMBERSHIP_ALL_ACCESS_ENABLED === 'true' && env.MEMBERSHIP_ONLY_COMMERCIAL_ENABLED === 'true'
+
     const body = await req.json().catch(() => null)
     const transactionId = body?.transactionId
     if (!transactionId || typeof transactionId !== 'string') {
@@ -148,7 +154,8 @@ serve(async (req) => {
       .eq('transaction_id', payload.transactionId)
       .maybeSingle()
 
-    if (existing && existing.profile_id !== profileId) {
+    const existingOwner = existing?.profile_id === profileId
+    if (existing && !existingOwner) {
       // Explicit, safe policy (Phase 3): a transaction already claimed
       // by a different Apex account is never silently reassigned or
       // merged. The caller is told plainly and nothing is granted.
@@ -157,6 +164,15 @@ serve(async (req) => {
 
     if (existing?.revoked_at) {
       return json({ status: 'revoked' }, 200)
+    }
+
+    const membershipOnlyOn = typeof Deno !== 'undefined' && membershipOnlyCommercialEnabled(Deno.env.toObject())
+    if (!existing && membershipOnlyOn) {
+      return json({
+        status: 'membership_redirect',
+        code: 'membership_only',
+        redirect_to: '/membership',
+      }, 409)
     }
 
     if (!existing) {

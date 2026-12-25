@@ -58,6 +58,12 @@ describe('dashboard states', () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(/could not process/)
     expect(screen.getByText('Update payment method')).toBeTruthy()
   })
+  it('active members get a manage billing CTA instead of a new purchase CTA', async () => {
+    mount('/membership/account', createFixtureAdapter({ scenario: 'active' }))
+    await screen.findByText('Your membership is active.')
+    expect(screen.getByText('Manage billing')).toBeTruthy()
+    expect(screen.queryByText(/Join Apex Advantage All-Access/)).toBeNull()
+  })
   it('never lists unreleased resources', async () => {
     mount('/membership/account', createFixtureAdapter({ scenario: 'active' }))
     await screen.findByText('Your membership is active.')

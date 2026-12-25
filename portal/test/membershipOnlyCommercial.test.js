@@ -74,6 +74,55 @@ describe('CTA resolution preserves standalone owners', () => {
   })
 })
 
+describe('membership-only responses are structured and reusable', () => {
+  it('exposes one stable redirect contract for every digital-learning surface', () => {
+    const source = readFileSync(resolve(process.cwd(), 'supabase/functions/_shared/commercialModel.ts'), 'utf8')
+    expect(source).toMatch(/MEMBERSHIP_ONLY_REDIRECT/)
+    expect(source).toMatch(/redirect_to: '\/membership'/)
+    expect(source).toMatch(/status: 409/)
+    expect(decideStandalonePurchase('mobile-checkride-prep', ON)).toEqual({
+      allow: false,
+      reason: 'membership_only',
+      redirectTo: '/membership',
+    })
+  })
+
+  it('keeps verified existing mobile ownership on the restore path', () => {
+    const source = readFileSync(resolve(process.cwd(), 'supabase/functions/mobile-iap-verify-purchase/index.ts'), 'utf8')
+    expect(source).toMatch(/membershipOnlyCommercialEnabled/)
+    expect(source).toMatch(/existing\?\.profile_id === profileId/)
+    expect(source).toMatch(/status: 'membership_redirect'/)
+    expect(source).toMatch(/redirect_to: '\/membership'/)
+  })
+
+  it('does not create a provider session or reservation on a blocked request', () => {
+    const source = readFileSync(resolve(process.cwd(), 'supabase/functions/create-checkout-session/index.ts'), 'utf8')
+    expect(source.indexOf('MEMBERSHIP_ONLY_REDIRECT.message')).toBeLessThan(source.indexOf('stripe.checkout.sessions.create'))
+    const mobile = readFileSync(resolve(process.cwd(), 'supabase/functions/mobile-iap-verify-purchase/index.ts'), 'utf8')
+    expect(mobile.indexOf("status: 'membership_redirect'")).toBeLessThan(mobile.indexOf(".from('apple_iap_transactions').insert"))
+  })
+})
+
+describe('frontend checkout consumers handle membership redirects', () => {
+  it('does not strand the portal unlock modal on a 409', () => {
+    const source = readFileSync(resolve(process.cwd(), '../site/portal-stable.js'), 'utf8')
+    expect(source).toMatch(/membership_only/)
+    expect(source).toMatch(/window\.location\.href = .*\/membership/)
+  })
+
+  it('routes guest instant access to membership instead of showing a dead error', () => {
+    const source = readFileSync(resolve(process.cwd(), '../site/portal-login.html'), 'utf8')
+    expect(source).toMatch(/membership_only/)
+    expect(source).toMatch(/\/membership/)
+  })
+
+  it('shows a membership destination for native mobile purchase rejection', () => {
+    const source = readFileSync(resolve(process.cwd(), '../mobile-expo/components/CheckridePrepPaywall.tsx'), 'utf8')
+    expect(source).toMatch(/membership_redirect/)
+    expect(source).toMatch(/membership/)
+  })
+})
+
 describe('the commercial gate never changes entitlement resolution', () => {
   it('does not import commercial policy into authoritative entitlements', () => {
     const commercial = readFileSync(resolve(process.cwd(), 'supabase/functions/_shared/commercialModel.ts'), 'utf8')

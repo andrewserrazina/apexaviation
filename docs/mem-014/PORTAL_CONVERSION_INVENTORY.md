@@ -53,3 +53,39 @@ Current catalog/docs do not support a promise that Ask Andrew includes real-CFI 
 ## Evidence limits
 
 No hosted checks, production configuration reads, Stripe reads, real transactions, deployments, or screenshots were performed. Screenshot evidence is therefore not claimed.
+
+## Complete active-pathway audit
+
+The active checkout entry points were classified by the server `purpose` (and
+the native App Store product was audited separately):
+
+| Pathway | Surface | Classification | Gate behavior |
+|---|---|---|---|
+| `unlock-checkride-prep` | Authenticated portal modal (`site/portal-stable.js`) | New standalone digital learning | Redirects with structured `409` only when both flags are exactly `true`; otherwise unchanged. |
+| `signup-and-unlock-checkride-prep` | Guest/referral portal login (`site/portal-login.html`) | New guest standalone digital learning | Same server gate; guest consumer follows `/membership` instead of surfacing a dead error. |
+| `unlock-study-pack` | Portal study-pack flow | New standalone digital learning | Classified and blocked by the same server gate; existing study-pack ownership is untouched. |
+| `mobile-checkride-prep` | iOS StoreKit verification (`mobile-expo`) | New standalone digital learning | New verified transactions return `membership_redirect`/`409`; an already-recorded transaction for the same owner remains restorable. |
+| `book-mock-oral-v2`, `signup-and-book-mock-oral-v2` | Public mock-oral page | Instructor-delivered service | Not intercepted. Slot claim and duplicate protection remain in the existing webhook path. |
+| `book-private-instruction`, `signup-and-book-private-instruction` | Public private-instruction page | Instructor-delivered service | Not intercepted. |
+| `pay-invoice` | Operations Billing page | Operational invoice | Not intercepted; invoice ownership and server-side amount resolution remain in force. |
+
+The `ground-school-registration`, retired mock-oral, and retired ground-school
+pack purposes remain historical/closed paths and are not reclassified as
+membership benefits. Historical SQL, webhook fulfillment, standalone/lifetime
+entitlement records, and owner/admin paths remain in place for compatibility.
+
+## Coordinated design
+
+`MEMBERSHIP_ONLY_COMMERCIAL_ENABLED` is a separately controlled, exact-string
+`true` flag. The existing `MEMBERSHIP_ALL_ACCESS_ENABLED` flag must also be
+exactly `true`; both are default-off. The gate runs before any Stripe session,
+reservation, or entitlement write and returns `{ error, code:
+"membership_only", redirect_to: "/membership" }` with HTTP 409. Unknown and
+service/invoice purposes fail open to their existing handlers. The commercial
+model does not import the entitlement resolver, so access ownership wins over
+upgrade messaging and existing standalone access cannot be revoked.
+
+The website and guest login inspect the structured response and navigate to
+the membership destination. The native app displays the same route and opens
+the web membership page; it does not create a transaction. No Ask Andrew/CFI
+escalation or 24-hour response promise was added.

@@ -4,6 +4,7 @@ export const CHECKOUT_PURPOSE_CLASS = Object.freeze({
   'unlock-checkride-prep': 'digital_learning',
   'signup-and-unlock-checkride-prep': 'digital_learning',
   'unlock-study-pack': 'digital_learning',
+  'mobile-checkride-prep': 'digital_learning',
   'unlock-ground-school-pack': 'retired',
   'upgrade-ground-school-pack': 'retired',
   'signup-and-unlock-ground-school-pack': 'retired',
@@ -24,6 +25,13 @@ export const classifyCheckoutPurpose = (purpose) =>
 
 export const membershipOnlyCommercialEnabled = (env = {}) =>
   env.MEMBERSHIP_ALL_ACCESS_ENABLED === 'true' && env.MEMBERSHIP_ONLY_COMMERCIAL_ENABLED === 'true'
+
+export const MEMBERSHIP_ONLY_REDIRECT = Object.freeze({
+  status: 409,
+  code: 'membership_only',
+  message: 'This digital learning purchase is now offered through Apex Advantage All-Access.',
+  redirect_to: '/membership',
+})
 
 export function decideStandalonePurchase(purpose, env = {}) {
   const commercialClass = classifyCheckoutPurpose(purpose)
