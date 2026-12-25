@@ -4,7 +4,7 @@ Method: read-only. Production pages fetched over HTTP, the repository read, and 
 
 | # | Claim | Finding | Action in this PR |
 |---|---|---|---|
-| 1 | `/apex-advantage` said Systems Lab includes "the Pitot-Static and O-360 Engine labs on the web" | `/apex-advantage-systems-lab` lists Lab 002 "Inside the Engine" as *In technical review*, "before release". But `site/systems-lab/content/labs.json` (on main, and served by production) marks it `released`, and `https://apexaviationtx.com/systems-lab/o360-engine` returns 200, as do the O-360 and Pitot-Static *Diagnose* JSON files. The registry says its statuses are navigation gates, not instructor approvals. So the lab is **reachable by URL while instructor approval is unconfirmed**. This matches the packaging problem in `docs/release/RELEASE_A_READINESS.md`. | Copy now says "starting with the Pitot-Static lab". The hub, registry and packaging are **not** changed (owner decision, below). |
+| 1 | `/apex-advantage` said Systems Lab includes "the Pitot-Static and O-360 Engine labs on the web" | The two pages disagree and **the Systems Lab marketing page looks stale, not the main page**. Production `labs.json` marks Lab 002 `released`, `/systems-lab/o360-engine` exists behind the member login (an anonymous visit redirects to sign-in), and the O-360 Diagnose content records an approval (`docs/systems-lab-v0.2/SL001_APPROVAL_RECORD.json`: CFI/CFII technical review 2026-12-19, owner attestation, "approve_with_owner_exception"). Meanwhile `/apex-advantage-systems-lab` still says "In technical review" and "Preview not yet available". | Copy now says "starting with the Pitot-Static lab", the one lab both pages agree is released. Once the owner confirms Lab 002 is released, update the Systems Lab page and the main page can name it again. |
 | 2 | "See real students, real checkride pass results" (Success Wall card) | `portal_checkride_results` holds **0 rows, 0 passed**. The claim is currently unsupported. | Reworded to describe the feature: students can share their own milestone. |
 | 2b | Logged-in portal Success Wall header: "Recent students who passed. Real Apex Advantage students, real checkrides. You're next." | Same: no results exist. | Header neutralised ("Results that students choose to share appear here"). The testimonials block under it was not audited. |
 | 3 | "300+" questions vs 256 in a screenshot | `dpe_questions` holds **400 Private Pilot** questions (158 scenario-type) and 64 Instrument. "300+" is true. The 256 in `QuestionsLibrary` is a stale screenshot. | No copy change. Recommend recapturing `QuestionsLibrary` (used on `checkride-prep` and `index`). "400+" is supportable today, but "300+" will not need re-editing as the bank changes. |
@@ -17,7 +17,13 @@ Method: read-only. Production pages fetched over HTTP, the repository read, and 
 - FAA-S-ACS-6C, Private Pilot Airplane, Area I Task A, Pilot Qualifications.
 - eCFR text could not be retrieved here, so these summaries are from memory and **must be checked against eCFR** before anyone quotes them.
 
+## Read-only exposure audit (2026-12-25)
+- Sign-in is enforced on the lab pages: `/systems-lab/`, `/systems-lab/pitot-static` and `/systems-lab/o360-engine` all redirect anonymous visitors to the member login.
+- The static files behind them are **publicly fetchable without login** (HTTP 200): O-360 app and 3-D code, O-360 lesson and Diagnose JSON, both O-360 package manifests, and `pitot-static-diagnose.json`. The Pitot-Static Diagnose file is marked "Draft for instructor review... shown only on preview builds", so draft teaching content is readable by URL even though no UI shows it. This is the exposure described in Release A (the production artifact is meant to leave these files out).
+- Impact: low (educational content, no secrets found in the files checked) but it contradicts the release gate. Fix belongs in the Release A packaging work.
+
 ## Owner decisions (not changed here)
-1. **O-360 exposure:** record instructor approval and update the Systems Lab page to "Released", or restrict the lab (Release A packaging). Until then, do not mention O-360 in advertising. Production also serves Diagnose content that the Systems Lab page calls not yet deployed.
-2. Recapture `ModelAnswer` and `QuestionsLibrary`.
-3. Show real testimonials or results only once consent exists; currently there are none.
+1. Confirm Lab 002 is released and update `/apex-advantage-systems-lab` (currently "In technical review"), then restore O-360 mentions if wanted. Until then do not mention O-360 in advertising.
+2. Decide whether the draft Pitot-Static Diagnose JSON should be removed from production (Release A packaging).
+3. Recapture `ModelAnswer` and `QuestionsLibrary`.
+4. Show real testimonials or results only once consent exists; currently there are none.
