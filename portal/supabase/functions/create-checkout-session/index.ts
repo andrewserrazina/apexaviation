@@ -139,6 +139,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 // function logs. `denonext` is esm.sh's build target for this exact
 // runtime and doesn't hit that code path.
 import Stripe from 'https://esm.sh/stripe@14?target=denonext'
+import { decideStandalonePurchase } from '../_shared/commercialModel.ts'
 
 // Inlined (not imported from ../_shared/emailTemplate.ts) because the
 // Supabase deploy path used for this function cannot resolve a relative
@@ -416,6 +417,20 @@ serve(async (req) => {
     const purpose = body.purpose
     checkoutFailurePurpose = typeof purpose === 'string' ? purpose : undefined
     const siteOrigin = body.origin || 'https://apexaviationtx.com'
+    // APEX-MEM-014: membership-only release gate. Default off; inert unless both
+    // MEMBERSHIP_ALL_ACCESS_ENABLED and MEMBERSHIP_ONLY_COMMERCIAL_ENABLED are 'true'.
+    // Runs before any account or Stripe object is created. Blocks only NEW digital
+    // learning purchases; services, invoices and existing entitlements are untouched.
+    const standalone = decideStandalonePurchase(purpose, {
+      MEMBERSHIP_ALL_ACCESS_ENABLED: Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED'),
+      MEMBERSHIP_ONLY_COMMERCIAL_ENABLED: Deno.env.get('MEMBERSHIP_ONLY_COMMERCIAL_ENABLED'),
+    })
+    if (!standalone.allow) {
+      return new Response(JSON.stringify({ error: 'This product is now included with Apex Advantage All-Access.', reason: standalone.reason, redirect_to: standalone.redirectTo }), {
+        status: 409,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
 
     if (purpose === 'unlock-checkride-prep') {
       const authHeader = req.headers.get('Authorization') || ''
