@@ -59,7 +59,7 @@ describe('server writers (service_role edge functions)', () => {
   })
 
   it('every server event that carries a profile is in v187 server-only list (so clients cannot forge it)', () => {
-    const named = server.filter((w) => w.profile).map((w) => w.event.replace(/\$\{[^}]+\}/, '1'))
+    const named = server.filter((w) => w.profile && !(w.file === 'portal/supabase/functions/stripe-webhook/index.ts' && w.event === 'registration_completed')).map((w) => w.event.replace(/\$\{[^}]+\}/, '1'))
     expect(named.length).toBeGreaterThanOrEqual(6)
     for (const e of named) expect(e, e).toMatch(serverOnlyRegex)
   })

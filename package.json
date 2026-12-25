@@ -1,0 +1,8 @@
+{
+  "name": "apex-aviation-site-build",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/systems-lab/package-site.mjs --src site --out dist --channel production",
+    "build:systems-lab": "node scripts/systems-lab/package-site.mjs --src site --out dist --channel production"
+  }
+}
