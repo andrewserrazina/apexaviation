@@ -99,3 +99,5 @@ body.aat { --soft:#F5F7FA; --ink:#2D3748; background:var(--navy); }
 @media (max-width:900px) { .aat-showcase { grid-template-columns:minmax(0,1fr); } .aat-final .aat-btn { width:100%; } }
 @media (min-width:901px) { .aat-cols--4 { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 .aat-video__soon { position:absolute; top:16px; left:16px; margin:0; padding:6px 12px; border-radius:999px; background:rgba(8,15,30,.85); color:#fff; font-size:13px; font-weight:700; border:1px solid rgba(244,180,0,.6); }
+
+.aat-section[hidden] { display: none; }

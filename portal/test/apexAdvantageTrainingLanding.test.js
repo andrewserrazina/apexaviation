@@ -146,10 +146,11 @@ describe('attribution and analytics', () => {
     }
   })
 
-  it('keeps the poster, labelled as pending, until a video source is configured', () => {
+  it('keeps the commercial section hidden until a video source is configured', () => {
+    expect(body).toMatch(/<section[^>]*id="aatWatch"[^>]*\bhidden\b/)
+    expect(body).not.toContain('coming soon')
     expect(body).toContain('data-video-src=""')
     expect(body).toContain('images/CheckrideHero.webp')
-    expect(body).toContain('Commercial coming soon')
     expect(body.match(/<video/g)).toHaveLength(1) // only the silent Systems Lab screen recording
     expect(body).toMatch(/<video id="aatReel" controls muted playsinline preload="none" poster=/)
     expect(body).not.toMatch(/<video[^>]*autoplay/)

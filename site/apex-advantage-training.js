@@ -32,6 +32,8 @@
   var holder = document.getElementById('aatVideo');
   var src = holder && holder.dataset.videoSrc;
   if (src) {
+    var watch = document.getElementById('aatWatch');
+    if (watch) watch.hidden = false;
     var poster = Array.prototype.slice.call(holder.childNodes);
     var video = document.createElement('video');
     video.controls = true;
