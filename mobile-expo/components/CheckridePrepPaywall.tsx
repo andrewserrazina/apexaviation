@@ -1,4 +1,4 @@
-import { View, StyleSheet } from 'react-native'
+import { Linking, View, StyleSheet } from 'react-native'
 import { useBootstrapContext } from '../contexts/BootstrapContext'
 import { useCheckridePrepPurchase } from '../hooks/useCheckridePrepPurchase'
 import { colors, spacing } from '../constants/theme'
@@ -62,17 +62,25 @@ export function CheckridePrepPaywall({ showHeading = true }: CheckridePrepPaywal
             </AppText>
           ) : null}
 
-          {state === 'claimed_by_another_account' || state === 'revoked' || (state === 'failed' && errorMessage) ? (
+          {state === 'claimed_by_another_account' || state === 'revoked' || state === 'membership_redirect' || (state === 'failed' && errorMessage) ? (
             <AppText variant="body" color={colors.danger} center>
               {errorMessage}
             </AppText>
+          ) : null}
+
+          {state === 'membership_redirect' ? (
+            <Button
+              label="View Apex Advantage All-Access"
+              onPress={() => Linking.openURL('https://apexaviationtx.com/membership')}
+              variant="ghost"
+            />
           ) : null}
 
           {state === 'success' ? (
             <AppText variant="body" color={colors.success} center>
               You’re unlocked! Loading Checkride Prep…
             </AppText>
-          ) : (
+          ) : state !== 'membership_redirect' ? (
             <View style={styles.actions}>
               <Button
                 label="Unlock Checkride Prep"
@@ -90,7 +98,7 @@ export function CheckridePrepPaywall({ showHeading = true }: CheckridePrepPaywal
                 accessibilityHint="Restore a Checkride Prep purchase already made on this Apple ID"
               />
             </View>
-          )}
+          ) : null}
         </>
       )}
 

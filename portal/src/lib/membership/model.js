@@ -58,7 +58,7 @@ export function describeMembership(overview) {
     default:
       return { state: 'none', headline: 'Join Apex Advantage All-Access.',
         detail: `${formatPrice()}/month. Cancel any time.`,
-        nextAction: { kind: 'subscribe', label: `Join for ${formatPrice()}/month` },
+        nextAction: { kind: 'subscribe', label: `Join ${PLAN.name} — ${formatPrice()}/month` },
         canCancel: false, canManageBilling: false, canSubscribe: true }
   }
 }

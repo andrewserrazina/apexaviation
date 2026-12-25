@@ -58,6 +58,12 @@ describe('dashboard states', () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(/could not process/)
     expect(screen.getByText('Update payment method')).toBeTruthy()
   })
+  it('active members get a manage billing CTA instead of a new purchase CTA', async () => {
+    mount('/membership/account', createFixtureAdapter({ scenario: 'active' }))
+    await screen.findByText('Your membership is active.')
+    expect(screen.getByText('Manage billing')).toBeTruthy()
+    expect(screen.queryByText(/Join Apex Advantage All-Access/)).toBeNull()
+  })
   it('never lists unreleased resources', async () => {
     mount('/membership/account', createFixtureAdapter({ scenario: 'active' }))
     await screen.findByText('Your membership is active.')
@@ -74,7 +80,7 @@ describe('checkout never grants access', () => {
   it('refuses an unexpected redirect target', async () => {
     const adapter = { ...createFixtureAdapter({ scenario: 'none' }), createCheckoutSession: async () => ({ url: 'https://evil.example/pay' }) }
     mount('/membership/account', adapter)
-    fireEvent.click(await screen.findByText(/Join for \$19\.99/))
+    fireEvent.click(await screen.findByRole('button', { name: /Join Apex Advantage All-Access — \$19\.99\/month/ }))
     expect((await screen.findByRole('alert')).textContent).toMatch(/Unexpected billing address/)
   })
 })
@@ -94,7 +100,7 @@ describe('landing', () => {
     mount('/membership', createFixtureAdapter({ scenario: 'none' }))
     expect(await screen.findByRole('table')).toBeTruthy()
     expect(screen.getAllByText(/\$19\.99/).length).toBeGreaterThan(0)
-    expect(screen.getByText(/Join for \$19\.99/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Join Apex Advantage All-Access — $19.99/month' })).toBeTruthy()
     expect(screen.getByText(/Everything you need to study smarter/)).toBeTruthy()
     expect(screen.getAllByText(/Systems Lab, ACS Mastery Guide/).length).toBeGreaterThan(0)
     expect(screen.getByText(/Draft, experimental, unapproved, unreleased/)).toBeTruthy()

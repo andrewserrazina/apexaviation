@@ -6,13 +6,14 @@
 // product id, a price, or "I paid" on its own.
 import { invokeMobileFunction } from './client'
 
-export type VerifyPurchaseStatus = 'granted' | 'claimed_by_another_account' | 'revoked' | 'verification_failed'
+export type VerifyPurchaseStatus = 'granted' | 'claimed_by_another_account' | 'revoked' | 'membership_redirect' | 'verification_failed'
 
 export interface VerifyPurchaseResult {
   status: VerifyPurchaseStatus
   reason?: string
   productId?: string
   transactionId?: string
+  redirect_to?: string
 }
 
 export async function verifyApplePurchase(transactionId: string): Promise<VerifyPurchaseResult> {

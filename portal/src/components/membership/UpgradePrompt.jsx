@@ -14,7 +14,7 @@ export default function UpgradePrompt({ onSubscribe, busy, loggedIn = true }) {
       <p>Monthly recurring. Cancel anytime. Your separate purchases are never affected.</p>
       {surface.available && (
         <Button variant="primary" onClick={onSubscribe} disabled={busy}>
-          {loggedIn ? `Join for ${formatPrice()}/month` : 'Sign in to join'}
+          {loggedIn ? `Join ${PLAN.name} — ${formatPrice()}/month` : 'Sign in to join'}
         </Button>
       )}
     </Card>

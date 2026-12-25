@@ -323,6 +323,24 @@
       }
       return Promise.resolve(fallback);
     }
+
+    // Membership-only is a supported destination, not a dead checkout
+    // error. Follow the server-provided route for guest digital access.
+    function redirectMembershipFromCommercialResponse(res) {
+      if (res && res.data && res.data.code === 'membership_only') {
+        window.location.href = res.data.redirect_to || '/membership';
+        return Promise.resolve(true);
+      }
+      var context = res && res.error && res.error.context;
+      if (!context || typeof context.clone !== 'function') return Promise.resolve(false);
+      return context.clone().json().then(function (body) {
+        if (body && body.code === 'membership_only') {
+          window.location.href = body.redirect_to || '/membership';
+          return true;
+        }
+        return false;
+      }).catch(function () { return false; });
+    }
     document.getElementById('forgotToggle').addEventListener('click', function () { showView('forgot'); });
     document.getElementById('backToSignIn').addEventListener('click', function () { showView('signin'); });
     document.getElementById('goToSignup').addEventListener('click', function () { showView('signup'); });
@@ -754,11 +772,14 @@
         body: { purpose: 'signup-and-unlock-checkride-prep', name: name, email: email, dest: dest, origin: window.location.origin, checkride_timing: checkrideTiming || null, utm: window.apexGetUtm ? apexGetUtm() : undefined, utm_first: window.apexGetFirstTouchUtm ? apexGetFirstTouchUtm() : undefined, first_touch_landing: window.apexGetFirstTouchLanding ? apexGetFirstTouchLanding() : undefined, referrer: window.apexGetReferrer ? apexGetReferrer() : undefined, click_ids: window.apexGetClickIds ? apexGetClickIds() : undefined, click_ids_first: window.apexGetFirstTouchClickIds ? apexGetFirstTouchClickIds() : undefined, referrer_first: window.apexGetFirstTouchReferrer ? apexGetFirstTouchReferrer() : undefined, first_touch_anon_id: window.apexGetFirstTouchAnonId ? apexGetFirstTouchAnonId() : undefined, signup_touch: window.apexGetSignupTouch ? apexGetSignupTouch() : undefined }
       }).then(function (res) {
         if (res.error || !res.data || !res.data.url) {
-          return extractInvokeError(res).then(function (msg) {
+          return redirectMembershipFromCommercialResponse(res).then(function (redirected) {
+            if (redirected) return;
+            return extractInvokeError(res).then(function (msg) {
             instantAccessSubmit.disabled = false;
             instantAccessSubmit.textContent = 'Get Instant Access — ' + (checkridePrepLivePrice ? '$' + checkridePrepLivePrice : '$29');
             signupError.textContent = msg;
             signupError.classList.add('show');
+            });
           });
         }
         // res.data.amount is the actual amount_cents create-checkout-session

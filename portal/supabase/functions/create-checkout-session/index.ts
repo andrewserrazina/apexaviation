@@ -139,6 +139,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 // function logs. `denonext` is esm.sh's build target for this exact
 // runtime and doesn't hit that code path.
 import Stripe from 'https://esm.sh/stripe@14?target=denonext'
+import { decideStandalonePurchase, MEMBERSHIP_ONLY_REDIRECT } from '../_shared/commercialModel.ts'
 
 // Inlined (not imported from ../_shared/emailTemplate.ts) because the
 // Supabase deploy path used for this function cannot resolve a relative
@@ -220,8 +221,8 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
-function jsonError(message: string, status: number) {
-  return new Response(JSON.stringify({ error: message }), {
+function jsonError(message: string, status: number, details: Record<string, unknown> = {}) {
+  return new Response(JSON.stringify({ error: message, ...details }), {
     status,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   })
@@ -416,6 +417,15 @@ serve(async (req) => {
     const purpose = body.purpose
     checkoutFailurePurpose = typeof purpose === 'string' ? purpose : undefined
     const siteOrigin = body.origin || 'https://apexaviationtx.com'
+
+    const commercialDecision = decideStandalonePurchase(purpose, Deno.env.toObject())
+    if (!commercialDecision.allow) {
+      return jsonError(
+        MEMBERSHIP_ONLY_REDIRECT.message,
+        MEMBERSHIP_ONLY_REDIRECT.status,
+        { code: MEMBERSHIP_ONLY_REDIRECT.code, redirect_to: MEMBERSHIP_ONLY_REDIRECT.redirect_to },
+      )
+    }
 
     if (purpose === 'unlock-checkride-prep') {
       const authHeader = req.headers.get('Authorization') || ''

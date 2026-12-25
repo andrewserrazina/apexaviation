@@ -20,6 +20,7 @@ export type CheckridePrepPurchaseState =
   | 'failed'
   | 'claimed_by_another_account'
   | 'revoked'
+  | 'membership_redirect'
 
 interface UseCheckridePrepPurchaseOptions {
   profileId: string | null
@@ -150,6 +151,10 @@ export function useCheckridePrepPurchase({ profileId, onGranted }: UseCheckrideP
       case 'revoked':
         setState('revoked')
         setErrorMessage('This purchase was refunded and can’t unlock Checkride Prep.')
+        return
+      case 'membership_redirect':
+        setState('membership_redirect')
+        setErrorMessage('Checkride Prep is now offered through Apex Advantage All-Access.')
         return
       case 'verification_failed':
       default:
