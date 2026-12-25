@@ -19,8 +19,8 @@ The existing `stripe-webhook`, `create-checkout-session` and billing portal func
 
 - Off unless `MEMBERSHIP_ALL_ACCESS_ENABLED=true` **and** the key starts `sk_test_` or `rk_test_`.
 - Live events (`livemode` not false) are rejected.
-- While in test mode only admins and `MEMBERSHIP_TEST_PROFILE_IDS` can subscribe or be granted
-  access, so a test card cannot unlock a real student account.
+- While `MEMBERSHIP_CONTROLLED_TEST_MODE=true`, only explicit immutable profile IDs in `MEMBERSHIP_TEST_PROFILE_IDS` can subscribe or be granted access; admins and client emails do not bypass the allowlist. Missing or malformed allowlist configuration fails closed.
+- Set `MEMBERSHIP_CONTROLLED_TEST_MODE=false` only for an approved public launch; this is a reversible configuration gate, not a permanent code lock. `MEMBERSHIP_BILLING_EMERGENCY_DISABLED=true` independently disables the path.
 - The only membership checkout is the dedicated test-mode path: USD 19.99/month, no trial. The legacy `$19`/`$190 annual` inline checkout now returns 410; standalone checkout purposes remain supported.
 - Events are recorded once (`membership_events`); a redelivery is a no-op.
 - Full refund or dispute removes member access and sets the subscription to cancel at period

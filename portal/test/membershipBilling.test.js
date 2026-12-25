@@ -15,7 +15,7 @@ const rows = async (sql, params) => (await db.query(sql, params)).rows
 const DAY = 86_400
 const NOW = Math.floor(Date.now() / 1000)
 const config = billingConfig({
-  MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_fake',
+  MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'false', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_fake',
   STRIPE_MEMBERSHIP_PRICE_ID: 'price_test', MEMBERSHIP_APP_ORIGIN: 'https://app.test',
 })
 
@@ -93,9 +93,50 @@ beforeEach(async () => {
   n = 0
 })
 
+describe('controlled QA checkout isolation', () => {
+  const controlled = () => billingConfig({
+    MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_LIVE_MODE_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'true',
+    STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_live_approved',
+    STRIPE_MEMBERSHIP_ACCOUNT_ID: 'acct_1TpcLE1GdMwnyGbN',
+    STRIPE_MEMBERSHIP_PRODUCT_ID: 'prod_Vs7z8gUIpAkfhN',
+    STRIPE_MEMBERSHIP_PRICE_ID: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY', MEMBERSHIP_APP_ORIGIN: 'https://app.test',
+    MEMBERSHIP_TEST_PROFILE_IDS: buyer,
+  })
+
+  it('requires an explicit immutable profile allowlist and fails closed for malformed entries', () => {
+    expect(controlled()).toMatchObject({ controlledTestMode: true, testerIds: [buyer] })
+    expect(billingConfig({ MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'false', MEMBERSHIP_BILLING_EMERGENCY_DISABLED: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_x', STRIPE_MEMBERSHIP_PRICE_ID: 'p', MEMBERSHIP_APP_ORIGIN: 'https://app.test' })).toBeNull()
+    expect(billingConfig({ MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_live_x', STRIPE_MEMBERSHIP_ACCOUNT_ID: 'acct_1TpcLE1GdMwnyGbN', STRIPE_MEMBERSHIP_PRODUCT_ID: 'prod_Vs7z8gUIpAkfhN', STRIPE_MEMBERSHIP_PRICE_ID: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY', MEMBERSHIP_APP_ORIGIN: 'https://app.test', MEMBERSHIP_TEST_PROFILE_IDS: 'qa@example.com' })).toBeNull()
+    expect(billingConfig({ MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_live_x', STRIPE_MEMBERSHIP_ACCOUNT_ID: 'acct_1TpcLE1GdMwnyGbN', STRIPE_MEMBERSHIP_PRODUCT_ID: 'prod_Vs7z8gUIpAkfhN', STRIPE_MEMBERSHIP_PRICE_ID: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY', MEMBERSHIP_APP_ORIGIN: 'https://app.test' })).toBeNull()
+  })
+
+  it('allows only the approved profile ID and never falls back to admin or email', async () => {
+    stripe.state.price = { id: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY', product: 'prod_Vs7z8gUIpAkfhN', livemode: true, active: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month', interval_count: 1 } }
+    stripe.accounts = { retrieve: async () => ({ id: 'acct_1TpcLE1GdMwnyGbN' }) }
+    await expect(createCheckout({ ...deps, config: controlled() }, { id: buyer, email: 'not-the-allowlist@example.com' })).resolves.toHaveProperty('url')
+    await expect(createCheckout({ ...deps, config: controlled() }, { id: student, email: 'qa@example.com' })).rejects.toMatchObject({ status: 403, code: 'not_available' })
+  })
+
+  it('rejects anonymous or malformed identities before reservations and Stripe', async () => {
+    const guarded = { ...deps, config: controlled() }
+    await expect(createCheckout(guarded, { id: null })).rejects.toMatchObject({ status: 403 })
+    await expect(createCheckout(guarded, { id: 'qa@example.com' })).rejects.toMatchObject({ status: 403 })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('keeps controlled test mode separate from the public launch switch', () => {
+    const launch = billingConfig({
+      MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_LIVE_MODE_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'false',
+      STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_live_approved', STRIPE_MEMBERSHIP_ACCOUNT_ID: 'acct_1TpcLE1GdMwnyGbN',
+      STRIPE_MEMBERSHIP_PRODUCT_ID: 'prod_Vs7z8gUIpAkfhN', STRIPE_MEMBERSHIP_PRICE_ID: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY', MEMBERSHIP_APP_ORIGIN: 'https://app.test',
+    })
+    expect(launch).toMatchObject({ mode: 'live', controlledTestMode: false, testerIds: [] })
+  })
+})
+
 describe('test mode only', () => {
   it('is off by default, with a live key, or without a price', () => {
-    const on = { MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_x', STRIPE_MEMBERSHIP_PRICE_ID: 'p', MEMBERSHIP_APP_ORIGIN: 'https://a' }
+    const on = { MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'false', STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_x', STRIPE_MEMBERSHIP_PRICE_ID: 'p', MEMBERSHIP_APP_ORIGIN: 'https://a' }
     expect(billingConfig(on)).not.toBeNull()
     expect(billingConfig({ ...on, MEMBERSHIP_ALL_ACCESS_ENABLED: undefined })).toBeNull()
     expect(billingConfig({ ...on, STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_live_x' })).toBeNull()
@@ -118,7 +159,7 @@ describe('test mode only', () => {
 
 describe('environment-aware Stripe catalog authorization', () => {
   const live = {
-    MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_LIVE_MODE_ENABLED: 'true',
+    MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_LIVE_MODE_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'false',
     STRIPE_MEMBERSHIP_SECRET_KEY: ['sk', 'live', 'approved'].join('_'),
     STRIPE_MEMBERSHIP_ACCOUNT_ID: 'acct_1TpcLE1GdMwnyGbN',
     STRIPE_MEMBERSHIP_PRODUCT_ID: 'prod_Vs7z8gUIpAkfhN',

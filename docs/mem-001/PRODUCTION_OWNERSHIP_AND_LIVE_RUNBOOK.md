@@ -8,7 +8,9 @@ Stripe object creation steps, customer data, or production commands.
 - [ ] Store secret values only in the approved Supabase/secret manager entries named in `PRODUCTION_CONFIGURATION_MANIFEST.json`.
 - [ ] Keep `MEMBERSHIP_ALL_ACCESS_ENABLED` false until release approval is recorded.
 - [ ] Keep `MEMBERSHIP_LIVE_MODE_ENABLED` unset or false until the controlled live gate is approved.
-- [ ] Confirm the account, product, and price identifiers match the approved live catalog through the release checklist; do not paste values into this document.
+- [ ] Keep `MEMBERSHIP_CONTROLLED_TEST_MODE=true` and populate `MEMBERSHIP_TEST_PROFILE_IDS` only with server-verified immutable profile IDs for controlled QA. Never use the QA owner's email as an authorization value.
+- [ ] Keep `MEMBERSHIP_BILLING_EMERGENCY_DISABLED` available as a separate kill switch; set it to `true` to disable billing without changing the launch flag.
+- [ ] Set `MEMBERSHIP_CONTROLLED_TEST_MODE=false` only at an approved public launch so the restriction can be removed without a code change.
 - [ ] Confirm the membership webhook endpoint uses the dedicated signing secret and the pinned API version.
 - [ ] Confirm only the eight events in the manifest are enabled.
 
