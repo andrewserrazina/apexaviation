@@ -17,6 +17,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { loadResolvedAccess, membershipEnabledFromEnv } from '../_shared/entitlementsLoader.ts'
 import {
   callClaude,
   toClaudeMessages,
@@ -72,13 +73,16 @@ async function loadCaller(supabase: ReturnType<typeof createClient>, authHeader:
   if (error || !data?.user) throw new HttpError(401, 'unauthenticated', 'Invalid or expired session')
   const userId = data.user.id
 
-  const [profile, purchases, entitlements, products] = await Promise.all([
-    supabase.from('profiles').select('role, checkride_prep_unlocked').eq('id', userId).maybeSingle(),
-    supabase.from('portal_access_purchases').select('id').eq('profile_id', userId).limit(1),
+  const resolvedAccess = await loadResolvedAccess(supabase, userId, {
+    membershipEnabled: membershipEnabledFromEnv(Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED')),
+  })
+
+  const [profile, entitlements, products] = await Promise.all([
+    supabase.from('profiles').select('role').eq('id', userId).maybeSingle(),
     supabase.from('checkride_entitlements').select('certificate_key').eq('profile_id', userId).is('revoked_at', null),
     supabase.from('checkride_products').select('certificate_key, is_public'),
   ])
-  for (const r of [profile, purchases, entitlements, products]) if (r.error) throw r.error
+  for (const r of [profile, entitlements, products]) if (r.error) throw r.error
 
   return {
     userId,
@@ -87,8 +91,9 @@ async function loadCaller(supabase: ReturnType<typeof createClient>, authHeader:
         certificateKey,
         isAdmin: profile.data?.role === 'admin',
         isPublic: !!(products.data || []).find((p) => p.certificate_key === certificateKey)?.is_public,
-        privatePilotUnlocked: !!profile.data?.checkride_prep_unlocked || !!purchases.data?.length,
-        activeEntitlements: (entitlements.data || []).map((e) => e.certificate_key as string),
+        privatePilotUnlocked: resolvedAccess.has('private_checkride_pack'),
+        activeEntitlements: (entitlements.data || []).map((e) => e.certificate_key as string)
+          .concat(resolvedAccess.canAccessResource(`checkride:${certificateKey}`) ? [certificateKey] : []),
       })
     },
   }

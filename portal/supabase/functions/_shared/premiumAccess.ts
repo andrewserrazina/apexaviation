@@ -10,6 +10,7 @@
 // against Stripe's own checkout.session.completed event.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { loadResolvedAccess, membershipEnabledFromEnv } from './entitlementsLoader.ts'
 
 export class PremiumAccessError extends Error {
   status: number
@@ -40,23 +41,21 @@ export async function hasPremiumAccess(
   const { data: userData, error: userErr } = await supabase.auth.getUser(token)
   if (userErr || !userData?.user) throw new PremiumAccessError('Invalid or expired session', 401)
 
-  const [{ data: profile }, { data: purchaseRows }] = await Promise.all([
-    supabase
-      .from('profiles')
-      .select('checkride_prep_unlocked')
-      .eq('id', userData.user.id)
-      .maybeSingle(),
-    supabase
-      .from('portal_access_purchases')
-      .select('id')
-      .eq('profile_id', userData.user.id)
-      .limit(1),
-  ])
+  // APEX-MEM-001: one resolver (entitlements.ts) takes the union of the
+  // standalone purchase/flag and, only when the release gate is on, an active
+  // All-Access membership. With the gate off (default) this reads exactly
+  // what it did before. Admin role alone has never unlocked this check, so it
+  // is excluded here to keep behaviour identical.
+  const access = await loadResolvedAccess(supabase, userData.user.id, {
+    membershipEnabled: membershipEnabledFromEnv(Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED')),
+  })
+  const viaSources = access.sources.get('private_checkride_pack')
+  const unlocked = !!viaSources && [...viaSources].some((source) => source !== 'admin')
 
   return {
     userId: userData.user.id,
     email: userData.user.email ?? null,
-    unlocked: !!profile?.checkride_prep_unlocked || !!purchaseRows?.length,
+    unlocked,
   }
 }
 

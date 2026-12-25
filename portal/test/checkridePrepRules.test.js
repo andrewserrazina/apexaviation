@@ -108,13 +108,22 @@ describe('contract consistency', () => {
 
 describe('existing paths are not widened', () => {
   const functions = 'portal/supabase/functions'
-  const newOnes = ['checkride-prep', '_shared']
+  const newOnes = ['checkride-prep', '_shared', 'get-portal-access']
 
-  it('no existing Edge Function reads the new content or entitlement tables', () => {
+  it('no unrelated Edge Function reads the new content or entitlement tables', () => {
     const others = readdirSync(path.join(REPO, functions)).filter((f) => !newOnes.includes(f))
     for (const fn of others) {
       expect(read(`${functions}/${fn}/index.ts`), fn).not.toMatch(/checkride_(content_items|entitlements|products)/)
     }
+  })
+
+  it('the authorized portal-access endpoint uses the server-authoritative resolver', () => {
+    const src = read(`${functions}/get-portal-access/index.ts`)
+    expect(src).toContain("auth.getUser(token)")
+    expect(src).toContain("loadResolvedAccess(supabase, userId")
+    expect(src).toContain("membershipEnabledFromEnv(Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED'))")
+    expect(src).toContain("throw new HttpError(404, 'not_found'")
+    expect(src).not.toMatch(/body\??\.profile_id|body\[['"]profile_id['"]\]/)
   })
 
   it('the new function never writes purchase records or the Private Pilot flag', () => {
