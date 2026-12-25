@@ -1,4 +1,5 @@
 import { PLAN, formatPrice } from '../../lib/membership/model'
+import { membershipOnlyUiEnabled } from '../../lib/membership/commercial'
 
 // Facts about how each option is bought and kept. No claims about content:
 // what the membership includes is whatever the released catalog says.
@@ -10,7 +11,18 @@ const ROWS = [
   ['Your standalone purchases', 'Yours', 'Unchanged. Cancelling never removes them'],
 ]
 
-export default function PlanComparison() {
+// Once membership-only is on, the standalone column describes purchases already
+// made, not an option to buy. Default off: the rows above are unchanged.
+const MEMBERSHIP_ONLY_ROWS = [
+  ['How you pay', 'Purchased earlier; no longer sold', `${formatPrice()} per month, recurring`],
+  ['What you get', 'The resource you bought', 'Every released, member-eligible resource in the library'],
+  ['New releases', 'Not sold separately', 'Added to the library when released and member-eligible'],
+  ROWS[3],
+  ROWS[4],
+]
+
+export default function PlanComparison({ env }) {
+  const rows = membershipOnlyUiEnabled(env) ? MEMBERSHIP_ONLY_ROWS : ROWS
   return (
     <div className="membership-table-wrap">
       <table className="membership-table">
@@ -23,7 +35,7 @@ export default function PlanComparison() {
           </tr>
         </thead>
         <tbody>
-          {ROWS.map(([label, standalone, member]) => (
+          {rows.map(([label, standalone, member]) => (
             <tr key={label}>
               <th scope="row">{label}</th>
               <td data-label="Standalone purchase">{standalone}</td>

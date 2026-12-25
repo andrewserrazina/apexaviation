@@ -97,3 +97,45 @@ describe('landing', () => {
     expect(screen.getByText(/Join for \$19\.99/)).toBeTruthy()
   })
 })
+
+// ---- APEX-MEM-014: membership-only notice and comparison
+import ProductAccessNotice from './ProductAccessNotice'
+import PlanComparison from './PlanComparison'
+
+const notice = (props, env) => render(
+  <MemoryRouter><ProductAccessNotice productName="Checkride Prep" fallback={<button>Buy standalone</button>} env={env} {...props} /></MemoryRouter>,
+)
+const ON_ENV = { VITE_MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', VITE_MEMBERSHIP_ONLY_COMMERCIAL_ENABLED: 'true' }
+
+describe('ProductAccessNotice (membership-only)', () => {
+  it('renders the existing CTA unchanged while the gate is off', () => {
+    notice({}, { VITE_MEMBERSHIP_ALL_ACCESS_ENABLED: 'true' })
+    expect(screen.getByRole('button', { name: 'Buy standalone' })).toBeTruthy()
+  })
+  it('stays off if only the membership-only flag is set', () => {
+    notice({}, { VITE_MEMBERSHIP_ONLY_COMMERCIAL_ENABLED: 'true' })
+    expect(screen.getByRole('button', { name: 'Buy standalone' })).toBeTruthy()
+  })
+  it('replaces the purchase CTA with membership enrollment when on', () => {
+    notice({}, ON_ENV)
+    expect(screen.queryByRole('button', { name: 'Buy standalone' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'See what is included' }).getAttribute('href')).toBe('/membership')
+    expect(screen.getByText(/\$19\.99/)).toBeTruthy()
+  })
+  it('tells a legacy owner they keep it, even with membership-only on', () => {
+    notice({ ownsStandalone: true }, ON_ENV)
+    expect(screen.getByRole('status').textContent).toMatch(/stays yours/)
+    expect(screen.queryByRole('link')).toBeNull()
+  })
+  it('tells a member it is included', () => {
+    notice({ memberHasAccess: true }, ON_ENV)
+    expect(screen.getByRole('status').textContent).toMatch(/included in your/)
+  })
+  it('comparison says standalone is no longer sold only when on', () => {
+    const { unmount } = render(<PlanComparison env={ON_ENV} />)
+    expect(screen.getByText('Purchased earlier; no longer sold')).toBeTruthy()
+    unmount()
+    render(<PlanComparison env={{}} />)
+    expect(screen.getByText('One-time purchase')).toBeTruthy()
+  })
+})
