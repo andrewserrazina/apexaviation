@@ -156,15 +156,25 @@ function hasUnexpectedInvoiceComponents(invoice: Obj, config: BillingConfig) {
 }
 
 async function assertCustomerOwnership(stripe: StripeLike, customerId: string | null, profileId: string) {
-  if (!customerId || !stripe.customers?.retrieve) return
+  if (!customerId || !stripe.customers?.retrieve) {
+    if (customerId) throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+    return
+  }
   try {
     const customer = await stripe.customers.retrieve(customerId)
     const metadata = customer?.metadata ?? {}
-    if ((metadata.profile_id && metadata.profile_id !== profileId)
-      || (metadata.purpose && metadata.purpose !== PURPOSE)) throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
+    if (metadata.profile_id !== profileId || metadata.purpose !== PURPOSE) {
+      throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
+    }
   } catch (err) {
     if (err instanceof BillingError) throw err
     throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+  }
+}
+
+function assertSubscriptionOwnership(sub: Obj, profileId: string) {
+  if (sub?.metadata?.profile_id !== profileId || sub?.metadata?.purpose !== PURPOSE) {
+    throw new BillingError(409, 'subscription_mismatch', 'Stripe subscription does not belong to this membership')
   }
 }
 
@@ -252,7 +262,7 @@ export async function cancelAtPeriodEnd(deps: { stripe: StripeLike; store: Billi
   const row = (await deps.store.listSubscriptions(userId)).find(stillSubscribed)
   if (!row) throw new BillingError(404, 'no_membership', 'No membership found on this account')
   const sub = await deps.stripe.subscriptions.retrieve(row.stripe_subscription_id)
-  if (sub.metadata?.profile_id && sub.metadata.profile_id !== userId) throw new BillingError(409, 'subscription_mismatch', 'Stripe subscription does not belong to this membership')
+  assertSubscriptionOwnership(sub, userId)
   const customerId = idOf(sub.customer)
   if (row.stripe_customer_id && customerId !== row.stripe_customer_id) throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
   await assertCustomerOwnership(deps.stripe, customerId, userId)
@@ -286,15 +296,16 @@ async function loadOurs(stripe: StripeLike, store: BillingStore, subscriptionId:
   const sub = await stripe.subscriptions.retrieve(subscriptionId)
   const profileId = sub.metadata?.profile_id
   const item = sub.items?.data
-  if (sub.metadata?.purpose !== PURPOSE || !profileId || sub.livemode !== (config.mode === 'live')
+  if (!profileId || sub.livemode !== (config.mode === 'live')
       || !Array.isArray(item) || item.length !== 1 || item[0].quantity !== 1
       || idOf(item[0].price) !== config.priceId || hasUnexpectedBillingComponents(sub)) return null
   try {
+    assertSubscriptionOwnership(sub, profileId)
     await assertAccountIdentity(stripe, config, sub)
     await assertPrice(stripe, config.priceId, config)
     await assertCustomerOwnership(stripe, idOf(sub.customer), profileId)
   } catch (err) {
-    if (err instanceof BillingError && ['account_mismatch', 'customer_mismatch'].includes(err.code)) return null
+    if (err instanceof BillingError && ['account_mismatch', 'customer_mismatch', 'subscription_mismatch'].includes(err.code)) return null
     throw err
   }
   const existing = await store.getSubscription(sub.id)
@@ -325,9 +336,11 @@ export async function handleStripeEvent(
 
   switch (event.type) {
     case 'checkout.session.completed': {
-      if (object.mode !== 'subscription' || object.metadata?.purpose !== PURPOSE || object.payment_status !== 'paid') return 'not_ours'
+      if (object.mode !== 'subscription' || object.metadata?.purpose !== PURPOSE
+        || object.metadata?.profile_id == null || object.payment_status !== 'paid') return 'not_ours'
       const sub = await ours(idOf(object.subscription))
       if (!sub || sub.status === 'canceled') return 'not_ours'
+      if (sub.metadata.profile_id !== object.metadata.profile_id) return 'not_ours'
       return apply(store, sub.id, { ...base, type: 'subscription_activated', periodEnd: periodEndOf(sub) })
     }
     case 'invoice.paid': {

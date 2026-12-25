@@ -20,14 +20,14 @@ const config = billingConfig({
 })
 
 function fakeStripe() {
-  const state = { subs: {}, invoices: {}, charges: {}, sessions: [], updates: [], price: {
+  const state = { subs: {}, invoices: {}, charges: {}, sessions: [], updates: [], customer: { id: 'cus_1', metadata: {} }, price: {
     id: 'price_test', livemode: false, active: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month', interval_count: 1 },
   } }
   const get = (map) => async (id) => { if (!map[id]) throw new Error(`no such object ${id}`); return structuredClone(map[id]) }
   return {
     state,
     prices: { retrieve: async () => state.price },
-    customers: { retrieve: get({ cus_1: { id: 'cus_1', metadata: {} } }) },
+    customers: { retrieve: async () => structuredClone(state.customer) },
     checkout: { sessions: { create: async (params, opts) => { state.sessions.push({ params, opts }); return { url: 'https://checkout.stripe.com/c/test' } } } },
     billingPortal: { sessions: { create: async (p) => ({ url: `https://billing.stripe.com/p/${p.customer}` }) } },
     subscriptions: {
@@ -50,6 +50,7 @@ const event = (type, object, at = NOW, extra = {}) => ({ id: `evt_${++n}`, type,
 const send = (e) => handleStripeEvent(deps, e)
 
 function subscribe(profile, id = 'sub_1', over = {}) {
+  stripe.state.customer.metadata = { purpose: PURPOSE, profile_id: profile }
   stripe.state.subs[id] = {
     id, customer: 'cus_1', status: 'active', livemode: false, cancel_at_period_end: false,
     current_period_end: NOW + 30 * DAY, metadata: { purpose: PURPOSE, profile_id: profile }, items: { data: [{ price: { id: 'price_test' }, quantity: 1 }] }, ...over,
@@ -235,6 +236,35 @@ describe('checkout and billing management', () => {
     expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
   })
 
+  it.each([
+    ['missing customer metadata', () => { stripe.state.customer.metadata = {} }],
+    ['mismatched customer profile metadata', () => { stripe.state.customer.metadata = { purpose: PURPOSE, profile_id: student } }],
+    ['missing subscription metadata', () => { stripe.state.subs.sub_1.metadata = {} }],
+    ['mismatched subscription profile metadata', () => { stripe.state.subs.sub_1.metadata = { purpose: PURPOSE, profile_id: student } }],
+  ])('fails closed for %s', async (_label, corrupt) => {
+    subscribe(buyer)
+    corrupt()
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
+  })
+
+  it('accepts matching purpose and profile metadata on both Stripe objects', async () => {
+    expect(await activate(buyer)).toBe('applied')
+    expect((await row()).profile_id).toBe(buyer)
+    expect((await access(buyer)).membership).toBe('active')
+  })
+
+  it('fails closed for portal and cancellation when ownership metadata is missing', async () => {
+    await activate(buyer)
+    stripe.state.customer.metadata = {}
+    await expect(createPortalSession(deps, buyer)).rejects.toMatchObject({ code: 'customer_mismatch' })
+    await expect(cancelAtPeriodEnd(deps, buyer)).rejects.toMatchObject({ code: 'customer_mismatch' })
+
+    stripe.state.customer.metadata = { purpose: PURPOSE, profile_id: buyer }
+    stripe.state.subs.sub_1.metadata = {}
+    await expect(cancelAtPeriodEnd(deps, buyer)).rejects.toMatchObject({ code: 'subscription_mismatch' })
+  })
+
   it('cancels at period end, keeping access until then', async () => {
     await activate(buyer)
     await cancelAtPeriodEnd(deps, buyer)
@@ -254,7 +284,7 @@ describe('lifecycle', () => {
     expect(await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 5))).toBe('ignored')
     expect(await send(paid)).toBe('applied')
     expect(await send(paid)).toBe('duplicate')
-    expect(await send(event('checkout.session.completed', { mode: 'subscription', subscription: 'sub_1', payment_status: 'paid', metadata: { purpose: PURPOSE } }, NOW + 1))).toBe('applied')
+    expect(await send(event('checkout.session.completed', { mode: 'subscription', subscription: 'sub_1', payment_status: 'paid', metadata: { purpose: PURPOSE, profile_id: buyer } }, NOW + 1))).toBe('applied')
     expect((await access(buyer)).membership).toBe('active')
     expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(1)
   })

@@ -1,0 +1,29 @@
+{
+  "purpose": "APEX-MEM-010 production configuration names only",
+  "secret_variable_names": [
+    "STRIPE_MEMBERSHIP_SECRET_KEY",
+    "STRIPE_MEMBERSHIP_WEBHOOK_SECRET",
+    "MEMBERSHIP_RECONCILE_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY"
+  ],
+  "non_secret_variable_names": [
+    "MEMBERSHIP_ALL_ACCESS_ENABLED",
+    "MEMBERSHIP_LIVE_MODE_ENABLED",
+    "STRIPE_MEMBERSHIP_ACCOUNT_ID",
+    "STRIPE_MEMBERSHIP_PRODUCT_ID",
+    "STRIPE_MEMBERSHIP_PRICE_ID",
+    "MEMBERSHIP_APP_ORIGIN",
+    "MEMBERSHIP_TEST_PROFILE_IDS",
+    "SUPABASE_URL"
+  ],
+  "supported_webhook_events": [
+    "checkout.session.completed",
+    "invoice.paid",
+    "invoice.payment_failed",
+    "customer.subscription.updated",
+    "customer.subscription.deleted",
+    "charge.refunded",
+    "charge.dispute.created",
+    "charge.dispute.closed"
+  ]
+}
