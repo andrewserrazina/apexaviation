@@ -44,7 +44,22 @@ describe('reconciliation policy', () => {
         { outcome: 'ignored', type: 'subscription_ended' },
       ],
     })
-    expect(report).toEqual({ durationMs: 120000, scanned: 3, applied: 1, ignored: 2, failures: 0, status: 'ok', alert: false })
+    expect(report).toEqual({ durationMs: 120000, scanned: 3, applied: 1, ignored: 2, ownershipMismatches: 0, accountMismatches: 0, retrievalFailures: 0, failures: 0, status: 'ok', alert: false })
+    expect(JSON.stringify(report)).not.toMatch(/sub_|profile|cus_/)
+  })
+
+  it('keeps sanitized failure buckets observable alongside successful work', () => {
+    const report = summarizeReconciliationRun({
+      startedAt: new Date('2026-12-23T14:00:00Z'),
+      finishedAt: new Date('2026-12-23T14:02:00Z'),
+      results: [
+        { outcome: 'ownership_mismatch' },
+        { outcome: 'account_mismatch' },
+        { outcome: 'retrieval_failed' },
+        { outcome: 'applied' },
+      ],
+    })
+    expect(report).toMatchObject({ scanned: 4, applied: 1, ownershipMismatches: 1, accountMismatches: 1, retrievalFailures: 1, failures: 3, status: 'error', alert: true })
     expect(JSON.stringify(report)).not.toMatch(/sub_|profile|cus_/)
   })
 

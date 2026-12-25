@@ -20,15 +20,26 @@ const config = billingConfig({
 })
 
 function fakeStripe() {
-  const state = { subs: {}, invoices: {}, charges: {}, sessions: [], updates: [], price: {
+  const state = { subs: {}, invoices: {}, charges: {}, sessions: [], updates: [], customer: { id: 'cus_1', metadata: {} }, customers: {}, customerCreates: [], customerIdempotency: {}, price: {
     id: 'price_test', livemode: false, active: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month', interval_count: 1 },
   } }
   const get = (map) => async (id) => { if (!map[id]) throw new Error(`no such object ${id}`); return structuredClone(map[id]) }
   return {
     state,
     prices: { retrieve: async () => state.price },
-    customers: { retrieve: get({ cus_1: { id: 'cus_1', metadata: {} } }) },
-    checkout: { sessions: { create: async (params, opts) => { state.sessions.push({ params, opts }); return { url: 'https://checkout.stripe.com/c/test' } } } },
+    customers: {
+      retrieve: async (id) => structuredClone(state.customers[id] ?? (id === state.customer.id ? state.customer : null)),
+      create: async (params, opts) => {
+        state.customerCreates.push({ params, opts })
+        const key = opts?.idempotencyKey
+        if (key && state.customerIdempotency[key]) return structuredClone(state.customerIdempotency[key])
+        const customer = { id: `cus_new_${state.customerCreates.length}`, ...params }
+        state.customers[customer.id] = customer
+        if (key) state.customerIdempotency[key] = customer
+        return structuredClone(customer)
+      },
+    },
+    checkout: { sessions: { create: async (params, opts) => { state.sessions.push({ params, opts }); return { id: `cs_${state.sessions.length}`, url: 'https://checkout.stripe.com/c/test' } } } },
     billingPortal: { sessions: { create: async (p) => ({ url: `https://billing.stripe.com/p/${p.customer}` }) } },
     subscriptions: {
       retrieve: get(state.subs),
@@ -50,6 +61,7 @@ const event = (type, object, at = NOW, extra = {}) => ({ id: `evt_${++n}`, type,
 const send = (e) => handleStripeEvent(deps, e)
 
 function subscribe(profile, id = 'sub_1', over = {}) {
+  stripe.state.customer.metadata = { purpose: PURPOSE, profile_id: profile }
   stripe.state.subs[id] = {
     id, customer: 'cus_1', status: 'active', livemode: false, cancel_at_period_end: false,
     current_period_end: NOW + 30 * DAY, metadata: { purpose: PURPOSE, profile_id: profile }, items: { data: [{ price: { id: 'price_test' }, quantity: 1 }] }, ...over,
@@ -162,6 +174,127 @@ describe('checkout and billing management', () => {
     expect((await access(buyer)).membership).toBe('none')
   })
 
+  it('creates and verifies a server-side customer before associating checkout', async () => {
+    await createCheckout(deps, { id: buyer, email: 'buyer@example.test' })
+    expect(stripe.state.customerCreates).toHaveLength(1)
+    expect(stripe.state.customerCreates[0].params).toMatchObject({ email: 'buyer@example.test', metadata: { purpose: PURPOSE, profile_id: buyer } })
+    expect(stripe.state.sessions[0].params.customer).toBe('cus_new_1')
+    expect(stripe.state.sessions[0].params).not.toHaveProperty('customer_email')
+  })
+
+  it('reuses an existing customer only after exact ownership verification', async () => {
+    deps.store.listSubscriptions = async () => [{ stripe_customer_id: 'cus_1', status: 'canceled' }]
+    stripe.state.customer.metadata = { purpose: PURPOSE, profile_id: buyer }
+    await createCheckout(deps, { id: buyer })
+    expect(stripe.state.sessions[0].params.customer).toBe('cus_1')
+    expect(stripe.state.customerCreates).toHaveLength(0)
+  })
+
+  it('does not adopt a customer by email alone', async () => {
+    stripe.state.customer.metadata = { email: 'buyer@example.test' }
+    await createCheckout(deps, { id: buyer, email: 'buyer@example.test' })
+    expect(stripe.state.sessions[0].params.customer).toBe('cus_new_1')
+    expect(stripe.state.sessions[0].params).not.toHaveProperty('customer_email')
+  })
+
+  it.each([
+    ['missing ownership metadata', {}],
+    ['wrong profile ownership metadata', { purpose: PURPOSE, profile_id: student }],
+    ['wrong purpose ownership metadata', { purpose: 'other', profile_id: buyer }],
+  ])('rejects an existing customer with %s', async (_label, metadata) => {
+    deps.store.listSubscriptions = async () => [{ stripe_customer_id: 'cus_1', status: 'canceled' }]
+    stripe.state.customer.metadata = metadata
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'customer_mismatch' })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('rejects ambiguous customer ownership instead of choosing one', async () => {
+    deps.store.listSubscriptions = async () => [
+      { stripe_customer_id: 'cus_1', status: 'canceled' },
+      { stripe_customer_id: 'cus_2', status: 'canceled' },
+    ]
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'customer_ambiguous' })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('fails checkout closed when customer creation fails', async () => {
+    stripe.customers.create = async () => { throw new Error('stripe unavailable') }
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'customer_unverified' })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('fails checkout closed when the created customer cannot be verified', async () => {
+    stripe.customers.retrieve = async () => ({ id: 'cus_new_1', metadata: {} })
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'customer_mismatch' })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('uses an idempotent customer creation key across retries', async () => {
+    const first = await createCheckout(deps, { id: buyer, email: 'buyer@example.test' })
+    const firstCustomer = stripe.state.sessions[0].params.customer
+    const second = await createCheckout(deps, { id: buyer, email: 'buyer@example.test' })
+    expect(first).toEqual(second)
+    expect(stripe.state.sessions).toHaveLength(1)
+    expect(stripe.state.sessions[0].params.customer).toBe(firstCustomer)
+    expect(stripe.state.customerCreates.map(({ opts }) => opts.idempotencyKey)).toEqual([`all-access-customer-${buyer}`])
+  })
+
+  it('concurrent checkout requests converge on one customer association', async () => {
+    const results = await Promise.allSettled([createCheckout(deps, { id: buyer }), createCheckout(deps, { id: buyer })])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    expect(results.filter((result) => result.status === 'rejected')[0].reason).toMatchObject({ code: 'checkout_pending' })
+    expect(new Set(stripe.state.sessions.map(({ params }) => params.customer))).toEqual(new Set(['cus_new_1']))
+  })
+
+  it('coordinates concurrent checkout requests with one durable reservation and one Stripe session', async () => {
+    let release
+    const gate = new Promise((resolve) => { release = resolve })
+    const create = stripe.checkout.sessions.create
+    stripe.checkout.sessions.create = async (...args) => { await gate; return create(...args) }
+    const first = createCheckout({ ...deps, now: new Date('2026-12-24T12:00:00Z') }, { id: buyer })
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    await expect(createCheckout({ ...deps, now: new Date('2026-12-24T12:00:01Z') }, { id: buyer }))
+      .rejects.toMatchObject({ code: 'checkout_pending', status: 409 })
+    release()
+    await first
+    expect(stripe.state.sessions).toHaveLength(1)
+  })
+
+  it('returns the saved session on a retry instead of relying on Stripe idempotency retention', async () => {
+    const first = await createCheckout({ ...deps, now: new Date('2026-12-24T12:00:00Z') }, { id: buyer })
+    const second = await createCheckout({ ...deps, now: new Date('2026-12-24T12:20:00Z') }, { id: buyer })
+    expect(second).toEqual(first)
+    expect(stripe.state.sessions).toHaveLength(1)
+  })
+
+  it('recovers an expired reservation and rejects a completed reservation', async () => {
+    await db.query(`insert into public.membership_checkout_reservations
+      (profile_id, reservation_key, status, expires_at, created_at, updated_at)
+      values ($1, 'expired-key', 'pending', $2, $2, $2)`, [buyer, new Date('2026-12-24T11:00:00Z')])
+    await expect(createCheckout({ ...deps, now: new Date('2026-12-24T12:00:00Z') }, { id: buyer })).resolves.toEqual({ url: 'https://checkout.stripe.com/c/test' })
+    expect(stripe.state.sessions).toHaveLength(1)
+    await db.query(`update public.membership_checkout_reservations set status = 'completed' where profile_id = $1`, [buyer])
+    await expect(createCheckout({ ...deps, now: new Date('2026-12-24T12:01:00Z') }, { id: buyer }))
+      .rejects.toMatchObject({ code: 'checkout_completed', status: 409 })
+  })
+
+  it('marks a failed checkout recoverable so a later request can create one session', async () => {
+    let failed = true
+    const create = stripe.checkout.sessions.create
+    stripe.checkout.sessions.create = async (...args) => { if (failed) { failed = false; throw new Error('stripe unavailable') }; return create(...args) }
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'checkout_failed' })
+    await expect(createCheckout(deps, { id: buyer })).resolves.toEqual({ url: 'https://checkout.stripe.com/c/test' })
+    expect(stripe.state.sessions).toHaveLength(1)
+  })
+
+  it('does not create a local subscription row for a subscription without a customer', async () => {
+    const ensured = []
+    deps.store.ensureSubscription = async (row) => ensured.push(row)
+    subscribe(buyer)
+    stripe.state.subs.sub_1.customer = null
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    expect(ensured).toHaveLength(0)
+  })
   it.each([['unit_amount', 1900], ['livemode', true], ['currency', 'eur']])('refuses a price with the wrong %s', async (key, value) => {
     stripe.state.price[key] = value
     await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'bad_price' })
@@ -235,6 +368,35 @@ describe('checkout and billing management', () => {
     expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
   })
 
+  it.each([
+    ['missing customer metadata', () => { stripe.state.customer.metadata = {} }],
+    ['mismatched customer profile metadata', () => { stripe.state.customer.metadata = { purpose: PURPOSE, profile_id: student } }],
+    ['missing subscription metadata', () => { stripe.state.subs.sub_1.metadata = {} }],
+    ['mismatched subscription profile metadata', () => { stripe.state.subs.sub_1.metadata = { purpose: PURPOSE, profile_id: student } }],
+  ])('fails closed for %s', async (_label, corrupt) => {
+    subscribe(buyer)
+    corrupt()
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
+  })
+
+  it('accepts matching purpose and profile metadata on both Stripe objects', async () => {
+    expect(await activate(buyer)).toBe('applied')
+    expect((await row()).profile_id).toBe(buyer)
+    expect((await access(buyer)).membership).toBe('active')
+  })
+
+  it('fails closed for portal and cancellation when ownership metadata is missing', async () => {
+    await activate(buyer)
+    stripe.state.customer.metadata = {}
+    await expect(createPortalSession(deps, buyer)).rejects.toMatchObject({ code: 'customer_mismatch' })
+    await expect(cancelAtPeriodEnd(deps, buyer)).rejects.toMatchObject({ code: 'customer_mismatch' })
+
+    stripe.state.customer.metadata = { purpose: PURPOSE, profile_id: buyer }
+    stripe.state.subs.sub_1.metadata = {}
+    await expect(cancelAtPeriodEnd(deps, buyer)).rejects.toMatchObject({ code: 'subscription_mismatch' })
+  })
+
   it('cancels at period end, keeping access until then', async () => {
     await activate(buyer)
     await cancelAtPeriodEnd(deps, buyer)
@@ -254,7 +416,7 @@ describe('lifecycle', () => {
     expect(await send(event('customer.subscription.updated', { id: 'sub_1' }, NOW + 5))).toBe('ignored')
     expect(await send(paid)).toBe('applied')
     expect(await send(paid)).toBe('duplicate')
-    expect(await send(event('checkout.session.completed', { mode: 'subscription', subscription: 'sub_1', payment_status: 'paid', metadata: { purpose: PURPOSE } }, NOW + 1))).toBe('applied')
+    expect(await send(event('checkout.session.completed', { mode: 'subscription', subscription: 'sub_1', payment_status: 'paid', metadata: { purpose: PURPOSE, profile_id: buyer } }, NOW + 1))).toBe('applied')
     expect((await access(buyer)).membership).toBe('active')
     expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(1)
   })
@@ -391,6 +553,29 @@ describe('lifecycle', () => {
     expect((await access(student)).membership).toBe('revoked')
     expect((await access(student)).has('private_checkride_pack')).toBe(true)
     expect(stripe.state.subs.sub_1.cancel_at_period_end).toBe(true)
+  })
+
+  it('records an ownership mismatch and still reconciles a valid subscription', async () => {
+    await activate(buyer, 'sub_bad')
+    deps.config = { ...config, testerIds: [student] }
+    await activate(student, 'sub_valid')
+    stripe.state.subs.sub_valid.status = 'canceled'
+    stripe.state.subs.sub_bad.metadata = { purpose: PURPOSE, profile_id: student }
+    const results = await reconcile(deps)
+    expect(results).toEqual(expect.arrayContaining([
+      expect.objectContaining({ type: 'validation', outcome: 'ownership_mismatch' }),
+      expect.objectContaining({ type: 'subscription_ended', outcome: 'applied' }),
+    ]))
+    expect((await access(student)).membership).toBe('expired')
+  })
+
+  it('records repeated Stripe retrieval failure and does not throw or grant access', async () => {
+    await activate(buyer)
+    stripe.subscriptions.retrieve = async () => { throw new Error('provider unavailable') }
+    await expect(reconcile(deps)).resolves.toEqual([
+      expect.objectContaining({ type: 'retrieve', outcome: 'retrieval_failed' }),
+    ])
+    expect((await access(buyer)).membership).toBe('active')
   })
 
   it('runs the deterministic synthetic webhook matrix without cross-source entitlement loss', async () => {

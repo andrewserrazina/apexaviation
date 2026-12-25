@@ -33,7 +33,7 @@ serve(async (req) => {
     const reconcileSecret = req.headers.get('x-reconcile-secret')
     if (reconcileSecret !== null) {
       if (!env.MEMBERSHIP_RECONCILE_SECRET || reconcileSecret !== env.MEMBERSHIP_RECONCILE_SECRET) return reply({ error: 'Unauthorized' }, 401)
-      return reply({ results: await reconcile({ stripe, store }) })
+      return reply({ results: await reconcile({ stripe, store, config }) })
     }
 
     const body = await req.text()

@@ -36,5 +36,36 @@ export function supabaseStore(supabase: any): BillingStore {
     async listOpenSubscriptions() {
       return must<SubscriptionRow[]>(await supabase.from('member_subscriptions').select(COLUMNS).neq('status', 'canceled')) ?? []
     },
+    async reserveCheckout({ profileId, reservationKey, now, expiresAt }) {
+      const result = must<any>(await supabase.rpc('reserve_membership_checkout', {
+        p_profile_id: profileId, p_reservation_key: reservationKey,
+        p_now: now.toISOString(), p_expires_at: expiresAt.toISOString(),
+      }))
+      const row = Array.isArray(result) ? result[0] : typeof result === 'string'
+        ? (() => {
+          const values = result.slice(1, -1).split(',').map((value: string) => value === '' ? null : value.replace(/^"|"$/g, ''))
+          return { status: values[0], reservation_key: values[1], stripe_session_id: values[2], checkout_url: values[3], expires_at: values[4], acquired: values[5] === 't', replaced_session_id: values[6] }
+        })()
+        : result
+      return {
+        status: row.status, reservationKey: row.reservation_key,
+        stripeSessionId: row.stripe_session_id, checkoutUrl: row.checkout_url,
+        acquired: row.acquired === true, replacedSessionId: row.replaced_session_id ?? null,
+      }
+    },
+    async saveCheckout({ profileId, reservationKey, sessionId, url }) {
+      must(await supabase.rpc('save_membership_checkout', {
+        p_profile_id: profileId, p_reservation_key: reservationKey,
+        p_session_id: sessionId, p_checkout_url: url,
+      }))
+    },
+    async finishCheckout(profileId, sessionId) {
+      must(await supabase.rpc('finish_membership_checkout', { p_profile_id: profileId, p_session_id: sessionId }))
+    },
+    async failCheckout(profileId, reservationKey, code) {
+      must(await supabase.rpc('fail_membership_checkout', {
+        p_profile_id: profileId, p_reservation_key: reservationKey, p_failure_code: code,
+      }))
+    },
   }
 }
