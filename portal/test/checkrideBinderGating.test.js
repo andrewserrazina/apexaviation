@@ -43,12 +43,12 @@ describe('GATED_SECTIONS: checkride-binder is gated behind Checkride Prep, no ne
 })
 
 describe('portal.html: nav item + section container wiring', () => {
-  it('nav item is gated (data-gated="true" + a lock icon), same convention as DPE Library/Scenario Center', () => {
+  it('nav item is gated (data-gated="true" + screen-reader lock note; R5 shows no lock icon for secondary tools)', () => {
     const idx = portalHtmlSource.indexOf('data-section="checkride-binder"')
     expect(idx).toBeGreaterThan(-1)
     const block = portalHtmlSource.slice(idx, idx + 500)
     expect(block).toContain('data-gated="true"')
-    expect(block).toContain('data-lock-icon')
+    expect(block).toContain('data-lock-note')
     expect(block).toContain('Checkride Binder Builder')
   })
 
