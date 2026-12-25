@@ -5,8 +5,14 @@ export async function invokeCheckridePrep(action, payload = {}) {
   const { data, error } = await supabase.functions.invoke('checkride-prep', { body: { action, ...payload } })
   if (error) {
     let message = error.message
-    try { message = (await error.context.json()).error || message } catch { /* keep the generic message */ }
-    throw new Error(message)
+    let code
+    try {
+      const payload = await error.context.json()
+      message = payload.error || message
+      code = payload.code
+    } catch { /* keep the generic message */ }
+    // status/code let callers tell "not entitled" from "not released" (APEX-ACS-002).
+    throw Object.assign(new Error(message), { status: error.context?.status, code })
   }
   return data
 }

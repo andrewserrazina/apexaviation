@@ -35,6 +35,16 @@ const Nonbuyers = lazy(() => import('./pages/Nonbuyers'))
 const DpeContent = lazy(() => import('./pages/DpeContent'))
 const CheckrideContentReview = lazy(() => import('./pages/CheckrideContentReview'))
 const CheckridePrep = lazy(() => import('./pages/CheckridePrep'))
+// APEX-ACS-002 integrated ACS learning. Admin preview only until owner acceptance.
+const AcsWorkspace = lazy(() => import('./components/acs/AcsWorkspace'))
+const AcsHome = lazy(() => import('./pages/acs/AcsHome'))
+const AcsExplorer = lazy(() => import('./pages/acs/AcsExplorer'))
+const AcsElement = lazy(() => import('./pages/acs/AcsElement'))
+const AcsPractice = lazy(() => import('./pages/acs/AcsPractice'))
+const AcsDeficiencies = lazy(() => import('./pages/acs/AcsDeficiencies'))
+const AcsProgress = lazy(() => import('./pages/acs/AcsProgress'))
+const AcsResource = lazy(() => import('./pages/acs/AcsResource'))
+const AcsCoverage = lazy(() => import('./pages/acs/AcsCoverage'))
 const Reports = lazy(() => import('./pages/Reports'))
 const Payroll = lazy(() => import('./pages/Payroll'))
 const FinancialDashboard = lazy(() => import('./pages/FinancialDashboard'))
@@ -110,6 +120,17 @@ export default function App() {
                 <Route path="/checkride-content" element={<ProtectedRoute adminOnly><CheckrideContentReview /></ProtectedRoute>} />
                 {/* Admin-only until the products are approved for release. */}
                 <Route path="/checkride-prep"  element={<ProtectedRoute adminOnly><CheckridePrep /></ProtectedRoute>} />
+                <Route path="/acs"             element={<ProtectedRoute adminOnly><AcsHome /></ProtectedRoute>} />
+                <Route path="/acs/:programKey" element={<ProtectedRoute adminOnly><AcsWorkspace /></ProtectedRoute>}>
+                  <Route index element={<AcsExplorer />} />
+                  <Route path="element/:code" element={<AcsElement />} />
+                  <Route path="practice" element={<AcsPractice />} />
+                  <Route path="deficiencies" element={<AcsDeficiencies />} />
+                  <Route path="progress" element={<AcsProgress />} />
+                  <Route path="resource/:resourceId" element={<AcsResource />} />
+                  {/* Stays admin-only even after the student routes are released. */}
+                  <Route path="coverage" element={<ProtectedRoute adminOnly><AcsCoverage /></ProtectedRoute>} />
+                </Route>
                 <Route path="/reports"         element={<ProtectedRoute adminOnly><Reports /></ProtectedRoute>} />
                 <Route path="/payroll"         element={<ProtectedRoute adminOnly><Payroll /></ProtectedRoute>} />
                 <Route path="/financial-dashboard" element={<ProtectedRoute adminOnly><FinancialDashboard /></ProtectedRoute>} />

@@ -92,6 +92,20 @@ export default function ContentBody({ collection, body }) {
           <Block label="Not ready yet if">{list(body.not_ready_signs)}</Block>
         </>
       )}
+      {collection === 'element_guides' && (
+        <>
+          <Block label="ACS element">{body.acs?.join(', ')} ({body.acs_document})</Block>
+          <Block label="Provenance">{body.provenance?.replace(/_/g, ' ')}</Block>
+          <Block label="Learning objective">{body.learning_objective}</Block>
+          <Block label="What it means">{body.plain_language}</Block>
+          <Block label="Expected to show">{body.expectation}</Block>
+          <Block label="Why it matters">{body.why_it_matters}</Block>
+          <Block label="Evaluation examples">{list(body.evaluation_methods?.map((m) => `${m.method.replace(/_/g, ' ')}: ${m.example}`))}</Block>
+          <Block label="Misconceptions">{list(body.common_misconceptions?.map((m) => `${m.misconception} Instead: ${m.correction}`))}</Block>
+          <Block label="Distinctions">{list(body.important_distinctions)}</Block>
+          <Block label="Related resources">{list(body.related_resources)}</Block>
+        </>
+      )}
       {collection === 'study_recommendations' && (
         <>
           <Block label="Read">{list(body.read)}</Block>

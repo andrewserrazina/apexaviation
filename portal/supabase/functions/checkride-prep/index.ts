@@ -9,6 +9,7 @@
 //   oral_start  { certificateKey }           -> new simulated oral
 //   oral_message{ sessionId, message }       -> next examiner turn
 //   oral_end    { sessionId }                -> debrief
+//   explorer_samples { certificateKey }      -> free ACS Explorer sample (APEX-ACS-002)
 //
 // The certificate of an oral session is read from the stored session, never
 // from the request, and access is re-checked on every turn.
@@ -38,11 +39,14 @@ import {
   type CertificateKey,
   type ContentRow,
 } from '../_shared/checkridePrep.ts'
+import { decideExplorerAccess, explorerSampleItems } from '../_shared/acsExplorer.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const MAX_MESSAGE_CHARS = 4000
 const MAX_TURNS = 40
+// Free ACS Explorer release gate (APEX-ACS-002). Unset = unreleased.
+const ACS_EXPLORER_PUBLIC = Deno.env.get('ACS_EXPLORER_PUBLIC') === 'true'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -86,6 +90,7 @@ async function loadCaller(supabase: ReturnType<typeof createClient>, authHeader:
 
   return {
     userId,
+    isAdmin: profile.data?.role === 'admin',
     access(certificateKey: CertificateKey) {
       return decideAccess({
         certificateKey,
@@ -191,6 +196,15 @@ serve(async (req) => {
           body: i.body,
         })),
       })
+    }
+
+    if (action === 'explorer_samples') {
+      if (!isCertificateKey(body.certificateKey)) throw new HttpError(400, 'bad_certificate', 'Unknown certificate')
+      const decision = decideExplorerAccess({ isAdmin: caller.isAdmin, explorerPublic: ACS_EXPLORER_PUBLIC })
+      if (!decision.allowed) throw new HttpError(404, 'not_found', 'Not found')
+      // Approved rows only, even for an admin: the preview shows exactly what a free user would get.
+      const items = await loadItems(supabase, body.certificateKey, false)
+      return json({ certificateKey: body.certificateKey, preview: decision.preview, sample: true, items: explorerSampleItems(items) })
     }
 
     if (action === 'oral_start') {

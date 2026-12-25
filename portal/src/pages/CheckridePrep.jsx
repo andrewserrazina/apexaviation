@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import '../components/acs/acs.css'
 import Layout from '../components/Layout'
 import ContentBody, { QuestionAnswer } from '../components/checkride/ContentBody'
 import BinderSection from '../components/checkride/BinderSection'
@@ -97,6 +99,11 @@ export default function CheckridePrep() {
         return (
           <details className="card" key={q.key}>
             <summary>{q.body.question}{rating ? ` · ${rating.replace('_', ' ')}` : ''}</summary>
+            <p className="acs-chips" aria-label="ACS elements">
+              {(q.body.acs ?? []).map((code) => (
+                <Link key={code} className="acs-code" to={`/acs/${certificate}/element/${encodeURIComponent(code)}`}>{code}</Link>
+              ))}
+            </p>
             <QuestionAnswer body={q.body} />
             <div role="group" aria-label="How well did you answer?" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {RATINGS.map(([value, label]) => (
