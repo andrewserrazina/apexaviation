@@ -1,4 +1,4 @@
-// APEX-MEM-001: dedicated TEST-MODE webhook for All-Access, separate from the
+// APEX-MEM-001/MEM-007: dedicated membership webhook, separate from the
 // live stripe-webhook (its own key and signing secret, as PAY01 does).
 // NOT DEPLOYED.
 //

@@ -1,10 +1,10 @@
-// APEX-MEM-001: Stripe TEST-MODE billing for All-Access, feeding the lifecycle
+// APEX-MEM-007: environment-aware Stripe billing for All-Access, feeding the lifecycle
 // reducer in entitlements.ts. No Deno or network imports: the Stripe client and
 // the store are passed in, so tests drive it with fakes and real SQL.
 //
 // Rules:
-// - Only test keys and test (livemode=false) events are accepted. A live key
-//   turns the whole integration off.
+// - Test keys/events remain compatible. Live keys/events require the explicit
+//   live authorization flag and the approved account/product/price tuple.
 // - From a webhook only object ids are trusted. Subscriptions, invoices and
 //   charges are re-read from Stripe with the pinned API version.
 // - Nothing here writes standalone purchase tables or flags.
@@ -65,26 +65,48 @@ export class BillingError extends Error {
   }
 }
 
+export const APPROVED_LIVE = {
+  accountId: 'acct_1TpcLE1GdMwnyGbN',
+  productId: 'prod_Vs7z8gUIpAkfhN',
+  priceId: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY',
+} as const
+
 export interface BillingConfig {
+  mode: 'test' | 'live'
   priceId: string
+  accountId?: string
+  productId?: string
   appOrigin: string
   testerIds: string[]
 }
 
-/** null = off. Off unless the release gate is on AND the key is a test key. */
+/** null = off. Live mode requires an explicit authorization and pinned catalog. */
 export function billingConfig(env: Record<string, string | undefined>): BillingConfig | null {
   if (env.MEMBERSHIP_ALL_ACCESS_ENABLED !== 'true') return null
-  if (!/^(sk|rk)_test_/.test(env.STRIPE_MEMBERSHIP_SECRET_KEY ?? '')) return null
+  const key = env.STRIPE_MEMBERSHIP_SECRET_KEY ?? ''
+  const liveAuthorized = env.MEMBERSHIP_LIVE_MODE_ENABLED === 'true'
+  const isLiveKey = /^(sk|rk)_live_/.test(key)
+  const isTestKey = /^(sk|rk)_test_/.test(key)
+  if (liveAuthorized) {
+    if (!isLiveKey || env.STRIPE_MEMBERSHIP_ACCOUNT_ID !== APPROVED_LIVE.accountId
+      || env.STRIPE_MEMBERSHIP_PRODUCT_ID !== APPROVED_LIVE.productId
+      || env.STRIPE_MEMBERSHIP_PRICE_ID !== APPROVED_LIVE.priceId) return null
+  } else if (!isTestKey) return null
   const priceId = env.STRIPE_MEMBERSHIP_PRICE_ID ?? ''
   const appOrigin = env.MEMBERSHIP_APP_ORIGIN ?? ''
   if (!priceId || !appOrigin) return null
   const testerIds = (env.MEMBERSHIP_TEST_PROFILE_IDS ?? '').split(',').map((s) => s.trim()).filter(Boolean)
-  return { priceId, appOrigin: appOrigin.replace(/\/$/, ''), testerIds }
+  return {
+    mode: liveAuthorized ? 'live' : 'test', priceId,
+    ...(liveAuthorized ? { accountId: APPROVED_LIVE.accountId, productId: APPROVED_LIVE.productId } : {}),
+    appOrigin: appOrigin.replace(/\/$/, ''), testerIds,
+  }
 }
 
 // A test card costs nothing but would grant real access, so while billing is
 // in test mode only admins and listed testers may subscribe.
 async function mayTest(store: BillingStore, config: BillingConfig, profileId: string) {
+  if (config.mode === 'live') return true
   return config.testerIds.includes(profileId) || (await store.isAdmin(profileId))
 }
 
@@ -110,13 +132,22 @@ const stillSubscribed = (row: SubscriptionRow) =>
 
 // ------------------------------------------------------------------ actions
 
-export async function assertPrice(stripe: StripeLike, priceId: string) {
-  const price = await stripe.prices.retrieve(priceId)
-  const ok = price.livemode === false && price.active !== false
+export async function assertPrice(stripe: StripeLike, priceId: string, config?: BillingConfig) {
+  let accountId: string | null = null
+  try {
+    if (config?.mode === 'live') accountId = (await stripe.accounts.retrieve()).id ?? null
+    const price = await stripe.prices.retrieve(priceId)
+    const ok = price.id === priceId && price.livemode === (config?.mode === 'live') && price.active !== false
     && price.unit_amount === PRICE.amount && price.currency === PRICE.currency
     && price.recurring?.interval === PRICE.interval && (price.recurring?.interval_count ?? 1) === 1
     && !price.recurring?.trial_period_days
-  if (!ok) throw new BillingError(500, 'bad_price', 'The configured price is not the approved test price')
+      && (!config?.productId || price.product === config.productId)
+      && (!config?.accountId || accountId === config.accountId)
+    if (!ok) throw new BillingError(500, 'bad_price', 'The configured price is not the approved Stripe price')
+  } catch (err) {
+    if (err instanceof BillingError) throw err
+    throw new BillingError(500, 'bad_price', 'The configured price is not the approved Stripe price')
+  }
 }
 
 export async function createCheckout(
@@ -127,7 +158,7 @@ export async function createCheckout(
   if (!(await mayTest(store, config, user.id))) throw new BillingError(403, 'not_available', 'Membership is not available yet')
   const rows = await store.listSubscriptions(user.id)
   if (rows.some(stillSubscribed)) throw new BillingError(409, 'already_subscribed', 'This account already has a membership')
-  await assertPrice(stripe, config.priceId)
+  await assertPrice(stripe, config.priceId, config)
 
   const customer = rows.find((r) => r.stripe_customer_id)?.stripe_customer_id
   const metadata = { purpose: PURPOSE, profile_id: user.id }
@@ -186,11 +217,12 @@ async function apply(
 }
 
 /** Returns the subscription when it is ours, creating its row first so event order does not matter. */
-async function loadOurs(stripe: StripeLike, store: BillingStore, subscriptionId: string | null) {
+async function loadOurs(stripe: StripeLike, store: BillingStore, subscriptionId: string | null, config: BillingConfig) {
   if (!subscriptionId) return null
   const sub = await stripe.subscriptions.retrieve(subscriptionId)
   const profileId = sub.metadata?.profile_id
-  if (sub.metadata?.purpose !== PURPOSE || !profileId || sub.livemode === true) return null
+  if (sub.metadata?.purpose !== PURPOSE || !profileId || sub.livemode !== (config.mode === 'live')
+      || sub.items?.data?.[0]?.price?.id !== config.priceId) return null
   await store.ensureSubscription({
     profileId, subscriptionId: sub.id, customerId: idOf(sub.customer) as string,
     priceId: sub.items?.data?.[0]?.price?.id ?? null,
@@ -203,12 +235,12 @@ export async function handleStripeEvent(
   event: Obj,
 ): Promise<string> {
   const { stripe, store, config } = deps
-  if (event.livemode !== false) throw new BillingError(400, 'live_event', 'Only test-mode events are accepted')
+  if (event.livemode !== (config.mode === 'live')) throw new BillingError(400, 'mode_mismatch', 'Stripe event mode does not match the configured key')
   const object = event.data.object
   const base = { id: event.id as string, occurredAt: iso(event.created) as string }
 
   const ours = async (subscriptionId: string | null) => {
-    const sub = await loadOurs(stripe, store, subscriptionId)
+    const sub = await loadOurs(stripe, store, subscriptionId, config)
     if (!sub || !(await mayTest(store, config, sub.metadata.profile_id))) return null
     return sub
   }

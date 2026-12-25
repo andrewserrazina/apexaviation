@@ -3,7 +3,7 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import { membershipDb, supabaseLike } from './helpers/membershipDb.mjs'
 import {
-  billingConfig, createCheckout, createPortalSession, cancelAtPeriodEnd, handleStripeEvent, reconcile, PURPOSE,
+  billingConfig, createCheckout, createPortalSession, cancelAtPeriodEnd, handleStripeEvent, reconcile, assertPrice, PURPOSE,
 } from '../supabase/functions/_shared/membershipBilling'
 import { supabaseStore } from '../supabase/functions/_shared/membershipStore'
 import { loadResolvedAccess } from '../supabase/functions/_shared/entitlementsLoader'
@@ -87,7 +87,7 @@ describe('test mode only', () => {
   })
 
   it('rejects live events', async () => {
-    await expect(send(event('invoice.paid', { id: 'x' }, NOW, { livemode: true }))).rejects.toThrow(/test-mode/)
+    await expect(send(event('invoice.paid', { id: 'x' }, NOW, { livemode: true }))).rejects.toThrow(/mode/)
   })
 
   it('does not let an ordinary student buy or gain access with a test card', async () => {
@@ -95,6 +95,43 @@ describe('test mode only', () => {
     await expect(createCheckout(deps, { id: other })).rejects.toMatchObject({ status: 403 })
     expect(await activate(other)).toBe('not_ours')
     expect((await access(other)).membership).toBe('none')
+  })
+})
+
+
+
+describe('environment-aware Stripe catalog authorization', () => {
+  const live = {
+    MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_LIVE_MODE_ENABLED: 'true',
+    STRIPE_MEMBERSHIP_SECRET_KEY: ['sk', 'live', 'approved'].join('_'),
+    STRIPE_MEMBERSHIP_ACCOUNT_ID: 'acct_1TpcLE1GdMwnyGbN',
+    STRIPE_MEMBERSHIP_PRODUCT_ID: 'prod_Vs7z8gUIpAkfhN',
+    STRIPE_MEMBERSHIP_PRICE_ID: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY', MEMBERSHIP_APP_ORIGIN: 'https://app.example',
+  }
+
+  it('keeps live mode off until explicit authorization and exact approved identifiers', () => {
+    expect(billingConfig({ ...live, MEMBERSHIP_LIVE_MODE_ENABLED: undefined })).toBeNull()
+    expect(billingConfig(live)).toMatchObject({ mode: 'live', accountId: live.STRIPE_MEMBERSHIP_ACCOUNT_ID, productId: live.STRIPE_MEMBERSHIP_PRODUCT_ID, priceId: live.STRIPE_MEMBERSHIP_PRICE_ID })
+    for (const key of ['STRIPE_MEMBERSHIP_ACCOUNT_ID', 'STRIPE_MEMBERSHIP_PRODUCT_ID', 'STRIPE_MEMBERSHIP_PRICE_ID']) {
+      expect(billingConfig({ ...live, [key]: `${live[key]}_wrong` })).toBeNull()
+    }
+  })
+
+  it('rejects live authorization with a test key and test authorization with a live key', () => {
+    expect(billingConfig({ ...live, STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_x' })).toBeNull()
+    expect(billingConfig({ ...live, MEMBERSHIP_LIVE_MODE_ENABLED: 'false' })).toBeNull()
+  })
+
+  it('validates the live account, product, price mode, amount, currency, and interval server-side', async () => {
+    const liveConfig = billingConfig(live)
+    const liveStripe = {
+      accounts: { retrieve: async () => ({ id: live.STRIPE_MEMBERSHIP_ACCOUNT_ID }) },
+      prices: { retrieve: async () => ({ id: live.STRIPE_MEMBERSHIP_PRICE_ID, product: live.STRIPE_MEMBERSHIP_PRODUCT_ID, livemode: true, active: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month', interval_count: 1 } }) },
+    }
+    await expect(assertPrice(liveStripe, liveConfig.priceId, liveConfig)).resolves.toBeUndefined()
+    await expect(assertPrice({ ...liveStripe, accounts: { retrieve: async () => ({ id: 'acct_wrong' }) } }, liveConfig.priceId, liveConfig)).rejects.toMatchObject({ code: 'bad_price' })
+    await expect(assertPrice({ ...liveStripe, prices: { retrieve: async () => ({ id: liveConfig.priceId, product: 'prod_wrong', livemode: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month' } }) } }, liveConfig.priceId, liveConfig)).rejects.toMatchObject({ code: 'bad_price' })
+    await expect(assertPrice({ ...liveStripe, prices: { retrieve: async () => ({ id: liveConfig.priceId, product: liveConfig.productId, livemode: false, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month' } }) } }, liveConfig.priceId, liveConfig)).rejects.toMatchObject({ code: 'bad_price' })
   })
 })
 
