@@ -101,3 +101,8 @@ Not verified: Safari and Firefox, physical devices, screen-reader testing, field
 1. Final narration (ElevenLabs could not be reached; the current voice is scratch). 2. Final video approval, licensing sign-off and Remotion licence check. 3. Owner approval of landing copy, prices and the badges. 4. Fix discrepancies A and B on the live site (separate change). 5. Confirm production serves the same Systems Lab build as the captured one. 6. Decide how the two landing pages (this one and PR #456) relate in navigation and ad routing. 7. Explicit owner authorization to merge/deploy. The All-Access Membership, Stripe, billing, webhooks and secrets were not touched.
 
 Screenshots: `docs/marketing/apex-mkt-003/landing-{desktop,mobile}-{top,full}.jpg`.
+
+## 8. R2 cross-browser results (2026-12-25, against the Cloudflare preview)
+Chromium 159, Firefox 144.0.2, WebKit 26.0 (Playwright builds on Windows), at 1280x900 and 390x844 (mobile emulation; touch emulation in Chromium and WebKit only):
+H1 correct; no horizontal overflow; no broken images; Playfair Display applied; hero CTA targets `portal-login.html?view=signup`; commercial section hidden (no video configured); FAQ opens on click; the silent Systems Lab recording plays (H.264); `landing_page_viewed` and `apex_landing_video_played` events fire; no page errors. Not tested: Safari on macOS or iOS (Playwright WebKit on Windows is not Safari), real devices, screen readers, captions in Firefox/WebKit (no captioned video is enabled yet), and the full-length commercial.
+Lighthouse best-practices 77: caused by third-party cookies from Microsoft Clarity and Meta; with those tags blocked the score is 100, and `/apex-advantage` scores the same 77.
