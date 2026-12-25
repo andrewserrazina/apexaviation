@@ -26,6 +26,16 @@ The existing `stripe-webhook`, `create-checkout-session` and billing portal func
 - Full refund or dispute removes member access and sets the subscription to cancel at period
   end, so a member without access is not billed again. Standalone purchases are untouched.
 
+## Tax handling and launch gate
+
+The approved USD 19.99 price is tax-exclusive. This integration does **not** calculate or
+collect tax: checkout has automatic tax and tax-ID collection disabled, and webhook invoice
+validation rejects tax-involved transactions. Taxability, registrations, and collection
+obligations must be reviewed for every launch jurisdiction. Tax-involved transactions are
+unsupported, and tax configuration is a launch blocker. Do not enable Stripe Tax or change
+the approved price as part of this work; activation remains disabled until the tax decision
+and compliant operating process are approved.
+
 ## Verification
 
 | Check | Result |
@@ -72,6 +82,10 @@ syntax-checked, so expect to adjust timings or steps on the first run.
    is not scheduled, but when Stripe list APIs are available it discovers full refunds/disputes
    through subscription invoices and applies the same locked reducer. Scheduling remains a release
    operations blocker.
+8. **Tax configuration is unresolved.** The tax-exclusive price does not calculate or collect
+   tax, tax-involved transactions are unsupported, and taxability, registrations, and collection
+   require review before launch. Do not enable Stripe Tax or change the price until this blocker
+   is resolved.
 
 ## Phase 4 decision addendum
 

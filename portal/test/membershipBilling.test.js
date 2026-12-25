@@ -3,7 +3,7 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import { membershipDb, supabaseLike } from './helpers/membershipDb.mjs'
 import {
-  billingConfig, createCheckout, createPortalSession, cancelAtPeriodEnd, handleStripeEvent, reconcile, PURPOSE,
+  billingConfig, createCheckout, createPortalSession, cancelAtPeriodEnd, handleStripeEvent, reconcile, assertPrice, PURPOSE,
 } from '../supabase/functions/_shared/membershipBilling'
 import { supabaseStore } from '../supabase/functions/_shared/membershipStore'
 import { loadResolvedAccess } from '../supabase/functions/_shared/entitlementsLoader'
@@ -27,6 +27,7 @@ function fakeStripe() {
   return {
     state,
     prices: { retrieve: async () => state.price },
+    customers: { retrieve: get({ cus_1: { id: 'cus_1', metadata: {} } }) },
     checkout: { sessions: { create: async (params, opts) => { state.sessions.push({ params, opts }); return { url: 'https://checkout.stripe.com/c/test' } } } },
     billingPortal: { sessions: { create: async (p) => ({ url: `https://billing.stripe.com/p/${p.customer}` }) } },
     subscriptions: {
@@ -51,9 +52,12 @@ const send = (e) => handleStripeEvent(deps, e)
 function subscribe(profile, id = 'sub_1', over = {}) {
   stripe.state.subs[id] = {
     id, customer: 'cus_1', status: 'active', livemode: false, cancel_at_period_end: false,
-    current_period_end: NOW + 30 * DAY, metadata: { purpose: PURPOSE, profile_id: profile }, items: { data: [{ price: { id: 'price_test' } }] }, ...over,
+    current_period_end: NOW + 30 * DAY, metadata: { purpose: PURPOSE, profile_id: profile }, items: { data: [{ price: { id: 'price_test' }, quantity: 1 }] }, ...over,
   }
-  stripe.state.invoices[`in_${id}`] = { id: `in_${id}`, subscription: id, status: 'paid', billing_reason: 'subscription_create' }
+  stripe.state.invoices[`in_${id}`] = {
+    id: `in_${id}`, subscription: id, status: 'paid', billing_reason: 'subscription_create',
+    lines: { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1999, currency: 'usd' }], has_more: false },
+  }
   stripe.state.charges[`ch_${id}`] = { id: `ch_${id}`, invoice: `in_${id}`, refunded: false }
   return id
 }
@@ -87,7 +91,7 @@ describe('test mode only', () => {
   })
 
   it('rejects live events', async () => {
-    await expect(send(event('invoice.paid', { id: 'x' }, NOW, { livemode: true }))).rejects.toThrow(/test-mode/)
+    await expect(send(event('invoice.paid', { id: 'x' }, NOW, { livemode: true }))).rejects.toThrow(/mode/)
   })
 
   it('does not let an ordinary student buy or gain access with a test card', async () => {
@@ -95,6 +99,56 @@ describe('test mode only', () => {
     await expect(createCheckout(deps, { id: other })).rejects.toMatchObject({ status: 403 })
     expect(await activate(other)).toBe('not_ours')
     expect((await access(other)).membership).toBe('none')
+  })
+})
+
+
+
+describe('environment-aware Stripe catalog authorization', () => {
+  const live = {
+    MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_LIVE_MODE_ENABLED: 'true',
+    STRIPE_MEMBERSHIP_SECRET_KEY: ['sk', 'live', 'approved'].join('_'),
+    STRIPE_MEMBERSHIP_ACCOUNT_ID: 'acct_1TpcLE1GdMwnyGbN',
+    STRIPE_MEMBERSHIP_PRODUCT_ID: 'prod_Vs7z8gUIpAkfhN',
+    STRIPE_MEMBERSHIP_PRICE_ID: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY', MEMBERSHIP_APP_ORIGIN: 'https://app.example',
+  }
+
+  it('keeps live mode off until explicit authorization and exact approved identifiers', () => {
+    expect(billingConfig({ ...live, MEMBERSHIP_LIVE_MODE_ENABLED: undefined })).toBeNull()
+    expect(billingConfig(live)).toMatchObject({ mode: 'live', accountId: live.STRIPE_MEMBERSHIP_ACCOUNT_ID, productId: live.STRIPE_MEMBERSHIP_PRODUCT_ID, priceId: live.STRIPE_MEMBERSHIP_PRICE_ID })
+    for (const key of ['STRIPE_MEMBERSHIP_ACCOUNT_ID', 'STRIPE_MEMBERSHIP_PRODUCT_ID', 'STRIPE_MEMBERSHIP_PRICE_ID']) {
+      expect(billingConfig({ ...live, [key]: `${live[key]}_wrong` })).toBeNull()
+    }
+  })
+
+  it('rejects live authorization with a test key and test authorization with a live key', () => {
+    expect(billingConfig({ ...live, STRIPE_MEMBERSHIP_SECRET_KEY: 'sk_test_x' })).toBeNull()
+    expect(billingConfig({ ...live, MEMBERSHIP_LIVE_MODE_ENABLED: 'false' })).toBeNull()
+  })
+
+  it('validates the live account, product, price mode, amount, currency, and interval server-side', async () => {
+    const liveConfig = billingConfig(live)
+    const liveStripe = {
+      accounts: { retrieve: async () => ({ id: live.STRIPE_MEMBERSHIP_ACCOUNT_ID }) },
+      prices: { retrieve: async () => ({ id: live.STRIPE_MEMBERSHIP_PRICE_ID, product: live.STRIPE_MEMBERSHIP_PRODUCT_ID, livemode: true, active: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month', interval_count: 1 } }) },
+    }
+    await expect(assertPrice(liveStripe, liveConfig.priceId, liveConfig)).resolves.toBeUndefined()
+    await expect(assertPrice({ ...liveStripe, accounts: { retrieve: async () => ({ id: 'acct_wrong' }) } }, liveConfig.priceId, liveConfig)).rejects.toMatchObject({ code: 'bad_price' })
+    await expect(assertPrice({ ...liveStripe, prices: { retrieve: async () => ({ id: liveConfig.priceId, product: 'prod_wrong', livemode: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month' } }) } }, liveConfig.priceId, liveConfig)).rejects.toMatchObject({ code: 'bad_price' })
+    await expect(assertPrice({ ...liveStripe, prices: { retrieve: async () => ({ id: liveConfig.priceId, product: liveConfig.productId, livemode: false, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month' } }) } }, liveConfig.priceId, liveConfig)).rejects.toMatchObject({ code: 'bad_price' })
+    await expect(assertPrice({ ...liveStripe, accounts: {} }, liveConfig.priceId, liveConfig)).rejects.toMatchObject({ code: 'bad_price' })
+  })
+
+  it('rejects a live event from a different Stripe account', async () => {
+    const liveConfig = billingConfig(live)
+    const liveStripe = {
+      accounts: { retrieve: async () => ({ id: live.STRIPE_MEMBERSHIP_ACCOUNT_ID }) },
+      subscriptions: { retrieve: async () => { throw new Error('must not retrieve a mismatched event') } },
+    }
+    await expect(handleStripeEvent({ stripe: liveStripe, store: {}, config: liveConfig }, {
+      id: 'evt_wrong_account', type: 'invoice.paid', livemode: true, account: 'acct_wrong', created: NOW,
+      data: { object: { id: 'in_wrong' } },
+    })).rejects.toMatchObject({ code: 'account_mismatch' })
   })
 })
 
@@ -117,6 +171,68 @@ describe('checkout and billing management', () => {
     await activate(buyer)
     await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ status: 409 })
     expect((await createPortalSession(deps, buyer)).url).toContain('cus_1')
+  })
+
+  it.each([
+    ['an extra subscription item', { items: { data: [{ price: { id: 'price_test' }, quantity: 1 }, { price: { id: 'price_extra' }, quantity: 1 }] } }],
+    ['a non-unit quantity', { items: { data: [{ price: { id: 'price_test' }, quantity: 2 }] } }],
+    ['a discount', { discounts: [{ coupon: 'coupon_extra' }] }],
+    ['automatic tax', { automatic_tax: { enabled: true } }],
+    ['default tax rates', { default_tax_rates: ['txr_extra'] }],
+    ['subscription item tax rates', { items: { data: [{ price: { id: 'price_test' }, quantity: 1, tax_rates: ['txr_extra'] }] } }],
+    ['an invoice item', { add_invoice_items: [{ price: 'price_extra' }] }],
+    ['a trial', { trial_period_days: 7 }],
+  ])('rejects subscriptions with %s', async (_label, over) => {
+    subscribe(buyer, 'sub_invalid', over)
+    expect(await send(event('invoice.paid', { id: 'in_sub_invalid' }))).toBe('not_ours')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
+  })
+
+  it('rejects an invoice with extra lines, taxes, or discounts', async () => {
+    subscribe(buyer)
+    stripe.state.invoices.in_sub_1.lines = { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1999, currency: 'usd' }, { quantity: 1, price: { id: 'price_extra' }, amount: 100, currency: 'usd' }] }
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    stripe.state.invoices.in_sub_1.lines = undefined
+    stripe.state.invoices.in_sub_1.total_taxes = [{ amount: 1 }]
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
+  })
+
+  it.each([
+    ['missing lines', undefined],
+    ['paginated lines', { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1999, currency: 'usd' }], has_more: true }],
+    ['malformed line', { data: [{ quantity: 1, price: null, amount: 1999, currency: 'usd' }], has_more: false }],
+    ['unexpected charge', { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 2099, currency: 'usd' }], has_more: false }],
+    ['quantity mismatch', { data: [{ quantity: 2, price: { id: 'price_test' }, amount: 1999, currency: 'usd' }], has_more: false }],
+    ['currency mismatch', { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1999, currency: 'eur' }], has_more: false }],
+    ['amount mismatch', { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1900, currency: 'usd' }], has_more: false }],
+    ['price mismatch', { data: [{ quantity: 1, price: { id: 'price_other' }, amount: 1999, currency: 'usd' }], has_more: false }],
+  ])('rejects %s invoice evidence without granting or corrupting membership', async (_label, lines) => {
+    subscribe(buyer)
+    stripe.state.invoices.in_sub_1.lines = lines
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
+
+    await activate(buyer, 'sub_existing')
+    const before = await row('sub_existing')
+    stripe.state.invoices.in_sub_existing.lines = lines
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_existing' }, NOW + 1))).toBe('not_ours')
+    expect(await row('sub_existing')).toEqual(before)
+  })
+
+  it('processes complete single-line paid and failed invoices', async () => {
+    expect(await activate(buyer)).toBe('applied')
+    expect((await row()).status).toBe('active')
+    stripe.state.subs.sub_1.status = 'past_due'
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 1))).toBe('applied')
+    expect((await row()).status).toBe('past_due')
+  })
+
+  it('rejects a subscription whose Stripe customer belongs to another profile', async () => {
+    stripe.customers.retrieve = async () => ({ id: 'cus_1', metadata: { purpose: PURPOSE, profile_id: student } })
+    subscribe(buyer)
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
   })
 
   it('cancels at period end, keeping access until then', async () => {

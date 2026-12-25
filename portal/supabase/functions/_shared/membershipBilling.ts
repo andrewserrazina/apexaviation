@@ -1,10 +1,10 @@
-// APEX-MEM-001: Stripe TEST-MODE billing for All-Access, feeding the lifecycle
+// APEX-MEM-007: environment-aware Stripe billing for All-Access, feeding the lifecycle
 // reducer in entitlements.ts. No Deno or network imports: the Stripe client and
 // the store are passed in, so tests drive it with fakes and real SQL.
 //
 // Rules:
-// - Only test keys and test (livemode=false) events are accepted. A live key
-//   turns the whole integration off.
+// - Test keys/events remain compatible. Live keys/events require the explicit
+//   live authorization flag and the approved account/product/price tuple.
 // - From a webhook only object ids are trusted. Subscriptions, invoices and
 //   charges are re-read from Stripe with the pinned API version.
 // - Nothing here writes standalone purchase tables or flags.
@@ -65,32 +65,108 @@ export class BillingError extends Error {
   }
 }
 
+export const APPROVED_LIVE = {
+  accountId: 'acct_1TpcLE1GdMwnyGbN',
+  productId: 'prod_Vs7z8gUIpAkfhN',
+  priceId: 'price_1UqNjF1GdMwnyGbNFyUzF1ZY',
+} as const
+
 export interface BillingConfig {
+  mode: 'test' | 'live'
   priceId: string
+  accountId?: string
+  productId?: string
   appOrigin: string
   testerIds: string[]
 }
 
-/** null = off. Off unless the release gate is on AND the key is a test key. */
+/** null = off. Live mode requires an explicit authorization and pinned catalog. */
 export function billingConfig(env: Record<string, string | undefined>): BillingConfig | null {
   if (env.MEMBERSHIP_ALL_ACCESS_ENABLED !== 'true') return null
-  if (!/^(sk|rk)_test_/.test(env.STRIPE_MEMBERSHIP_SECRET_KEY ?? '')) return null
+  const key = env.STRIPE_MEMBERSHIP_SECRET_KEY ?? ''
+  const liveAuthorized = env.MEMBERSHIP_LIVE_MODE_ENABLED === 'true'
+  const isLiveKey = /^(sk|rk)_live_/.test(key)
+  const isTestKey = /^(sk|rk)_test_/.test(key)
+  if (liveAuthorized) {
+    if (!isLiveKey || env.STRIPE_MEMBERSHIP_ACCOUNT_ID !== APPROVED_LIVE.accountId
+      || env.STRIPE_MEMBERSHIP_PRODUCT_ID !== APPROVED_LIVE.productId
+      || env.STRIPE_MEMBERSHIP_PRICE_ID !== APPROVED_LIVE.priceId) return null
+  } else if (!isTestKey) return null
   const priceId = env.STRIPE_MEMBERSHIP_PRICE_ID ?? ''
   const appOrigin = env.MEMBERSHIP_APP_ORIGIN ?? ''
   if (!priceId || !appOrigin) return null
   const testerIds = (env.MEMBERSHIP_TEST_PROFILE_IDS ?? '').split(',').map((s) => s.trim()).filter(Boolean)
-  return { priceId, appOrigin: appOrigin.replace(/\/$/, ''), testerIds }
+  return {
+    mode: liveAuthorized ? 'live' : 'test', priceId,
+    ...(liveAuthorized ? { accountId: APPROVED_LIVE.accountId, productId: APPROVED_LIVE.productId } : {}),
+    appOrigin: appOrigin.replace(/\/$/, ''), testerIds,
+  }
 }
 
 // A test card costs nothing but would grant real access, so while billing is
 // in test mode only admins and listed testers may subscribe.
 async function mayTest(store: BillingStore, config: BillingConfig, profileId: string) {
+  if (config.mode === 'live') return true
   return config.testerIds.includes(profileId) || (await store.isAdmin(profileId))
 }
 
 const iso = (seconds: number | null | undefined) => (seconds ? new Date(seconds * 1000).toISOString() : null)
 const idOf = (value: Obj): string | null => (typeof value === 'string' ? value : value?.id ?? null)
 const periodEndOf = (sub: Obj) => iso(sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end)
+
+function accountMismatch() {
+  return new BillingError(400, 'account_mismatch', 'Stripe account does not match the configured membership account')
+}
+
+async function assertAccountIdentity(stripe: StripeLike, config: BillingConfig, event?: Obj) {
+  if (config.mode !== 'live') return
+  if (event?.account && event.account !== config.accountId) throw accountMismatch()
+  try {
+    const account = await stripe.accounts?.retrieve?.()
+    if (!account?.id || account.id !== config.accountId) throw accountMismatch()
+  } catch (err) {
+    if (err instanceof BillingError) throw err
+    throw new BillingError(500, 'account_unverified', 'Stripe account identity could not be verified')
+  }
+}
+
+function hasUnexpectedBillingComponents(sub: Obj) {
+  const item = sub.items?.data?.[0]
+  return (sub.discounts?.length ?? 0) > 0
+    || (sub.default_tax_rates?.length ?? 0) > 0
+    || sub.automatic_tax?.enabled === true
+    || sub.trial_start != null || sub.trial_end != null || sub.trial_period_days != null
+    || (sub.add_invoice_items?.length ?? 0) > 0
+    || sub.pending_invoice_item_interval != null
+    || sub.billing_thresholds != null
+    || (item?.tax_rates?.length ?? 0) > 0
+    || (item?.discounts?.length ?? 0) > 0
+}
+
+function hasUnexpectedInvoiceComponents(invoice: Obj, config: BillingConfig) {
+  if ((invoice.total_discount_amounts?.length ?? 0) > 0 || (invoice.total_taxes?.length ?? 0) > 0
+      || (invoice.discounts?.length ?? 0) > 0 || (invoice.tax ?? null) != null) return true
+  const lines = invoice.lines
+  if (!lines || !Array.isArray(lines.data) || lines.has_more !== false || lines.data.length !== 1) return true
+  const line = lines.data[0]
+  if (!line || typeof line !== 'object') return true
+  return line.quantity !== 1 || typeof line.price !== 'object' || line.price === null
+    || line.price.id !== config.priceId
+    || line.amount !== PRICE.amount || line.currency !== PRICE.currency
+}
+
+async function assertCustomerOwnership(stripe: StripeLike, customerId: string | null, profileId: string) {
+  if (!customerId || !stripe.customers?.retrieve) return
+  try {
+    const customer = await stripe.customers.retrieve(customerId)
+    const metadata = customer?.metadata ?? {}
+    if ((metadata.profile_id && metadata.profile_id !== profileId)
+      || (metadata.purpose && metadata.purpose !== PURPOSE)) throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
+  } catch (err) {
+    if (err instanceof BillingError) throw err
+    throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+  }
+}
 
 export function toRecord(row: SubscriptionRow): MembershipRecord {
   return {
@@ -110,13 +186,22 @@ const stillSubscribed = (row: SubscriptionRow) =>
 
 // ------------------------------------------------------------------ actions
 
-export async function assertPrice(stripe: StripeLike, priceId: string) {
-  const price = await stripe.prices.retrieve(priceId)
-  const ok = price.livemode === false && price.active !== false
+export async function assertPrice(stripe: StripeLike, priceId: string, config?: BillingConfig) {
+  let accountId: string | null = null
+  try {
+    if (config?.mode === 'live') accountId = (await stripe.accounts.retrieve()).id ?? null
+    const price = await stripe.prices.retrieve(priceId)
+    const ok = price.id === priceId && price.livemode === (config?.mode === 'live') && price.active !== false
     && price.unit_amount === PRICE.amount && price.currency === PRICE.currency
     && price.recurring?.interval === PRICE.interval && (price.recurring?.interval_count ?? 1) === 1
     && !price.recurring?.trial_period_days
-  if (!ok) throw new BillingError(500, 'bad_price', 'The configured price is not the approved test price')
+      && (!config?.productId || price.product === config.productId)
+      && (!config?.accountId || accountId === config.accountId)
+    if (!ok) throw new BillingError(500, 'bad_price', 'The configured price is not the approved Stripe price')
+  } catch (err) {
+    if (err instanceof BillingError) throw err
+    throw new BillingError(500, 'bad_price', 'The configured price is not the approved Stripe price')
+  }
 }
 
 export async function createCheckout(
@@ -127,13 +212,17 @@ export async function createCheckout(
   if (!(await mayTest(store, config, user.id))) throw new BillingError(403, 'not_available', 'Membership is not available yet')
   const rows = await store.listSubscriptions(user.id)
   if (rows.some(stillSubscribed)) throw new BillingError(409, 'already_subscribed', 'This account already has a membership')
-  await assertPrice(stripe, config.priceId)
+  await assertPrice(stripe, config.priceId, config)
 
   const customer = rows.find((r) => r.stripe_customer_id)?.stripe_customer_id
+  await assertCustomerOwnership(stripe, customer, user.id)
   const metadata = { purpose: PURPOSE, profile_id: user.id }
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
     line_items: [{ price: config.priceId, quantity: 1 }],
+    allow_promotion_codes: false,
+    automatic_tax: { enabled: false },
+    tax_id_collection: { enabled: false },
     client_reference_id: user.id,
     ...(customer ? { customer } : { customer_email: user.email ?? undefined }),
     metadata,
@@ -151,6 +240,7 @@ export async function createPortalSession(
 ) {
   const customer = (await deps.store.listSubscriptions(userId)).find((r) => r.stripe_customer_id)?.stripe_customer_id
   if (!customer) throw new BillingError(404, 'no_membership', 'No membership found on this account')
+  await assertCustomerOwnership(deps.stripe, customer, userId)
   const session = await deps.stripe.billingPortal.sessions.create({
     customer, return_url: `${deps.config.appOrigin}/membership/account`,
   })
@@ -161,6 +251,11 @@ export async function createPortalSession(
 export async function cancelAtPeriodEnd(deps: { stripe: StripeLike; store: BillingStore }, userId: string) {
   const row = (await deps.store.listSubscriptions(userId)).find(stillSubscribed)
   if (!row) throw new BillingError(404, 'no_membership', 'No membership found on this account')
+  const sub = await deps.stripe.subscriptions.retrieve(row.stripe_subscription_id)
+  if (sub.metadata?.profile_id && sub.metadata.profile_id !== userId) throw new BillingError(409, 'subscription_mismatch', 'Stripe subscription does not belong to this membership')
+  const customerId = idOf(sub.customer)
+  if (row.stripe_customer_id && customerId !== row.stripe_customer_id) throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
+  await assertCustomerOwnership(deps.stripe, customerId, userId)
   await deps.stripe.subscriptions.update(row.stripe_subscription_id, { cancel_at_period_end: true })
   return { subscriptionId: row.stripe_subscription_id }
 }
@@ -186,14 +281,28 @@ async function apply(
 }
 
 /** Returns the subscription when it is ours, creating its row first so event order does not matter. */
-async function loadOurs(stripe: StripeLike, store: BillingStore, subscriptionId: string | null) {
+async function loadOurs(stripe: StripeLike, store: BillingStore, subscriptionId: string | null, config: BillingConfig) {
   if (!subscriptionId) return null
   const sub = await stripe.subscriptions.retrieve(subscriptionId)
   const profileId = sub.metadata?.profile_id
-  if (sub.metadata?.purpose !== PURPOSE || !profileId || sub.livemode === true) return null
+  const item = sub.items?.data
+  if (sub.metadata?.purpose !== PURPOSE || !profileId || sub.livemode !== (config.mode === 'live')
+      || !Array.isArray(item) || item.length !== 1 || item[0].quantity !== 1
+      || idOf(item[0].price) !== config.priceId || hasUnexpectedBillingComponents(sub)) return null
+  try {
+    await assertAccountIdentity(stripe, config, sub)
+    await assertPrice(stripe, config.priceId, config)
+    await assertCustomerOwnership(stripe, idOf(sub.customer), profileId)
+  } catch (err) {
+    if (err instanceof BillingError && ['account_mismatch', 'customer_mismatch'].includes(err.code)) return null
+    throw err
+  }
+  const existing = await store.getSubscription(sub.id)
+  if (existing && (existing.profile_id !== profileId
+      || (existing.stripe_customer_id && existing.stripe_customer_id !== idOf(sub.customer)))) return null
   await store.ensureSubscription({
     profileId, subscriptionId: sub.id, customerId: idOf(sub.customer) as string,
-    priceId: sub.items?.data?.[0]?.price?.id ?? null,
+    priceId: idOf(item[0].price),
   })
   return sub
 }
@@ -203,12 +312,13 @@ export async function handleStripeEvent(
   event: Obj,
 ): Promise<string> {
   const { stripe, store, config } = deps
-  if (event.livemode !== false) throw new BillingError(400, 'live_event', 'Only test-mode events are accepted')
+  await assertAccountIdentity(stripe, config, event)
+  if (event.livemode !== (config.mode === 'live')) throw new BillingError(400, 'mode_mismatch', 'Stripe event mode does not match the configured key')
   const object = event.data.object
   const base = { id: event.id as string, occurredAt: iso(event.created) as string }
 
   const ours = async (subscriptionId: string | null) => {
-    const sub = await loadOurs(stripe, store, subscriptionId)
+    const sub = await loadOurs(stripe, store, subscriptionId, config)
     if (!sub || !(await mayTest(store, config, sub.metadata.profile_id))) return null
     return sub
   }
@@ -222,6 +332,7 @@ export async function handleStripeEvent(
     }
     case 'invoice.paid': {
       const invoice = await stripe.invoices.retrieve(object.id)
+      if (hasUnexpectedInvoiceComponents(invoice, config)) return 'not_ours'
       const sub = await ours(idOf(invoice.subscription))
       if (!sub || invoice.status !== 'paid') return 'not_ours'
       if (sub.status === 'canceled') return 'ignored' // a late invoice never reopens an ended subscription
@@ -232,6 +343,7 @@ export async function handleStripeEvent(
     }
     case 'invoice.payment_failed': {
       const invoice = await stripe.invoices.retrieve(object.id)
+      if (hasUnexpectedInvoiceComponents(invoice, config)) return 'not_ours'
       const sub = await ours(idOf(invoice.subscription))
       if (!sub) return 'not_ours'
       // Recovered since, or already in grace (retries must not extend it).

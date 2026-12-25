@@ -1,10 +1,12 @@
-// APEX-MEM-001: member-facing actions. NOT DEPLOYED. Test mode only; answers
-// 404 unless MEMBERSHIP_ALL_ACCESS_ENABLED=true with a Stripe TEST key.
+// APEX-MEM-001/MEM-007: member-facing actions. NOT DEPLOYED. Answers 404 unless
+// the default-off gate and compatible Stripe mode are explicitly configured.
 //
 // actions: overview | checkout | portal | cancel
 //
-// Env: MEMBERSHIP_ALL_ACCESS_ENABLED, STRIPE_MEMBERSHIP_SECRET_KEY (test),
-// STRIPE_MEMBERSHIP_PRICE_ID, MEMBERSHIP_APP_ORIGIN, MEMBERSHIP_TEST_PROFILE_IDS,
+// Env: MEMBERSHIP_ALL_ACCESS_ENABLED, MEMBERSHIP_LIVE_MODE_ENABLED,
+// STRIPE_MEMBERSHIP_SECRET_KEY, STRIPE_MEMBERSHIP_ACCOUNT_ID,
+// STRIPE_MEMBERSHIP_PRODUCT_ID, STRIPE_MEMBERSHIP_PRICE_ID, MEMBERSHIP_APP_ORIGIN,
+// MEMBERSHIP_TEST_PROFILE_IDS,
 // SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
