@@ -1,5 +1,5 @@
-// Throwaway Postgres (pglite) with the real v51 table and v197 SQL, plus just
-// enough of supabase-js for the membership store and entitlement loader.
+// Throwaway Postgres (PGlite) with the real v51 table, v197 foundation,
+// and v198 reservation migration, plus enough of supabase-js for the store.
 import { PGlite } from '@electric-sql/pglite'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -20,6 +20,7 @@ export async function membershipDb() {
     create function public.member_has_active_membership(p_profile_id uuid) returns boolean language sql stable as $$ select false $$;
   `)
   await db.exec(read('supabase-portal-schema-v197-all-access-membership-foundation.sql'))
+  await db.exec(read('../supabase/migrations/20261225020000_v198_membership_checkout_reservations.sql'))
   return db
 }
 

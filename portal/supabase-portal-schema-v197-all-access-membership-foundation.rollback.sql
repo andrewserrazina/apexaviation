@@ -25,9 +25,3 @@ alter table public.member_subscriptions
   drop column if exists revoked_at,
   drop column if exists revoked_reason,
   drop column if exists last_event_at;
-
-drop function if exists public.fail_membership_checkout(uuid, text, text);
-drop function if exists public.finish_membership_checkout(uuid, text);
-drop function if exists public.save_membership_checkout(uuid, text, text, text);
-drop function if exists public.reserve_membership_checkout(uuid, text, timestamptz, timestamptz);
-drop table if exists public.membership_checkout_reservations;
