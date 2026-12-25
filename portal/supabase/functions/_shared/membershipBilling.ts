@@ -155,11 +155,12 @@ function hasUnexpectedInvoiceComponents(invoice: Obj, config: BillingConfig) {
     || line.amount !== PRICE.amount || line.currency !== PRICE.currency
 }
 
+function isCustomerId(value: string | null): value is string {
+  return typeof value === 'string' && /^cus_[A-Za-z0-9_]+$/.test(value)
+}
+
 async function assertCustomerOwnership(stripe: StripeLike, customerId: string | null, profileId: string) {
-  if (!customerId || !stripe.customers?.retrieve) {
-    if (customerId) throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
-    return
-  }
+  if (!isCustomerId(customerId) || !stripe.customers?.retrieve) throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
   try {
     const customer = await stripe.customers.retrieve(customerId)
     const metadata = customer?.metadata ?? {}
@@ -224,9 +225,20 @@ export async function createCheckout(
   if (rows.some(stillSubscribed)) throw new BillingError(409, 'already_subscribed', 'This account already has a membership')
   await assertPrice(stripe, config.priceId, config)
 
-  const customer = rows.find((r) => r.stripe_customer_id)?.stripe_customer_id
-  await assertCustomerOwnership(stripe, customer, user.id)
+  const customerIds = [...new Set(rows.map((r) => r.stripe_customer_id).filter((id): id is string => !!id))]
+  if (customerIds.length > 1) throw new BillingError(409, 'customer_ambiguous', 'Multiple Stripe customers are associated with this membership')
   const metadata = { purpose: PURPOSE, profile_id: user.id }
+  let customer = customerIds[0] ?? null
+  if (!customer) {
+    if (!stripe.customers?.create) throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+    try {
+      const created = await stripe.customers.create({ email: user.email ?? undefined, metadata }, { idempotencyKey: `all-access-customer-${user.id}` })
+      customer = idOf(created)
+    } catch {
+      throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+    }
+  }
+  await assertCustomerOwnership(stripe, customer, user.id)
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
     line_items: [{ price: config.priceId, quantity: 1 }],
@@ -234,7 +246,7 @@ export async function createCheckout(
     automatic_tax: { enabled: false },
     tax_id_collection: { enabled: false },
     client_reference_id: user.id,
-    ...(customer ? { customer } : { customer_email: user.email ?? undefined }),
+    customer,
     metadata,
     subscription_data: { metadata },
     success_url: `${config.appOrigin}/membership/account?checkout=return`,
@@ -296,14 +308,15 @@ async function loadOurs(stripe: StripeLike, store: BillingStore, subscriptionId:
   const sub = await stripe.subscriptions.retrieve(subscriptionId)
   const profileId = sub.metadata?.profile_id
   const item = sub.items?.data
-  if (!profileId || sub.livemode !== (config.mode === 'live')
+  const customerId = idOf(sub.customer)
+  if (!profileId || !isCustomerId(customerId) || sub.livemode !== (config.mode === 'live')
       || !Array.isArray(item) || item.length !== 1 || item[0].quantity !== 1
       || idOf(item[0].price) !== config.priceId || hasUnexpectedBillingComponents(sub)) return null
   try {
     assertSubscriptionOwnership(sub, profileId)
     await assertAccountIdentity(stripe, config, sub)
     await assertPrice(stripe, config.priceId, config)
-    await assertCustomerOwnership(stripe, idOf(sub.customer), profileId)
+    await assertCustomerOwnership(stripe, customerId, profileId)
   } catch (err) {
     if (err instanceof BillingError && ['account_mismatch', 'customer_mismatch', 'subscription_mismatch'].includes(err.code)) return null
     throw err
@@ -312,7 +325,7 @@ async function loadOurs(stripe: StripeLike, store: BillingStore, subscriptionId:
   if (existing && (existing.profile_id !== profileId
       || (existing.stripe_customer_id && existing.stripe_customer_id !== idOf(sub.customer)))) return null
   await store.ensureSubscription({
-    profileId, subscriptionId: sub.id, customerId: idOf(sub.customer) as string,
+    profileId, subscriptionId: sub.id, customerId,
     priceId: idOf(item[0].price),
   })
   return sub
@@ -410,13 +423,28 @@ export async function handleStripeEvent(
  * invoices; standalone charges are ignored because they have no subscription.
  */
 export async function reconcile(
-  deps: { stripe: StripeLike; store: BillingStore; now?: Date },
+  deps: { stripe: StripeLike; store: BillingStore; config: BillingConfig; now?: Date },
 ) {
-  const { stripe, store, now = new Date() } = deps
+  const { stripe, store, config, now = new Date() } = deps
   const results: { subscriptionId: string; type: string; outcome: string }[] = []
   for (const row of await store.listOpenSubscriptions()) {
     const id = row.stripe_subscription_id
     const sub = await stripe.subscriptions.retrieve(id, { expand: ['latest_invoice'] })
+    const customerId = idOf(sub.customer)
+    try {
+      if (sub.metadata?.purpose !== PURPOSE || sub.metadata?.profile_id !== row.profile_id
+        || sub.livemode !== (config.mode === 'live') || !isCustomerId(customerId)
+        || !Array.isArray(sub.items?.data) || sub.items.data.length !== 1
+        || sub.items.data[0].quantity !== 1 || idOf(sub.items.data[0].price) !== config.priceId
+        || hasUnexpectedBillingComponents(sub)) throw new BillingError(409, 'subscription_mismatch', 'Stripe subscription does not belong to this membership')
+      await assertAccountIdentity(stripe, config, sub)
+      await assertPrice(stripe, config.priceId, config)
+      await assertCustomerOwnership(stripe, customerId, row.profile_id)
+      if (row.stripe_customer_id !== customerId) throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
+    } catch (err) {
+      if (err instanceof BillingError && ['account_mismatch', 'customer_mismatch', 'subscription_mismatch'].includes(err.code)) continue
+      throw err
+    }
     const end = periodEndOf(sub)
 
     // Webhook delivery can miss a refund/dispute even when the subscription

@@ -20,14 +20,25 @@ const config = billingConfig({
 })
 
 function fakeStripe() {
-  const state = { subs: {}, invoices: {}, charges: {}, sessions: [], updates: [], customer: { id: 'cus_1', metadata: {} }, price: {
+  const state = { subs: {}, invoices: {}, charges: {}, sessions: [], updates: [], customer: { id: 'cus_1', metadata: {} }, customers: {}, customerCreates: [], customerIdempotency: {}, price: {
     id: 'price_test', livemode: false, active: true, unit_amount: 1999, currency: 'usd', recurring: { interval: 'month', interval_count: 1 },
   } }
   const get = (map) => async (id) => { if (!map[id]) throw new Error(`no such object ${id}`); return structuredClone(map[id]) }
   return {
     state,
     prices: { retrieve: async () => state.price },
-    customers: { retrieve: async () => structuredClone(state.customer) },
+    customers: {
+      retrieve: async (id) => structuredClone(state.customers[id] ?? (id === state.customer.id ? state.customer : null)),
+      create: async (params, opts) => {
+        state.customerCreates.push({ params, opts })
+        const key = opts?.idempotencyKey
+        if (key && state.customerIdempotency[key]) return structuredClone(state.customerIdempotency[key])
+        const customer = { id: `cus_new_${state.customerCreates.length}`, ...params }
+        state.customers[customer.id] = customer
+        if (key) state.customerIdempotency[key] = customer
+        return structuredClone(customer)
+      },
+    },
     checkout: { sessions: { create: async (params, opts) => { state.sessions.push({ params, opts }); return { url: 'https://checkout.stripe.com/c/test' } } } },
     billingPortal: { sessions: { create: async (p) => ({ url: `https://billing.stripe.com/p/${p.customer}` }) } },
     subscriptions: {
@@ -163,6 +174,84 @@ describe('checkout and billing management', () => {
     expect((await access(buyer)).membership).toBe('none')
   })
 
+  it('creates and verifies a server-side customer before associating checkout', async () => {
+    await createCheckout(deps, { id: buyer, email: 'buyer@example.test' })
+    expect(stripe.state.customerCreates).toHaveLength(1)
+    expect(stripe.state.customerCreates[0].params).toMatchObject({ email: 'buyer@example.test', metadata: { purpose: PURPOSE, profile_id: buyer } })
+    expect(stripe.state.sessions[0].params.customer).toBe('cus_new_1')
+    expect(stripe.state.sessions[0].params).not.toHaveProperty('customer_email')
+  })
+
+  it('reuses an existing customer only after exact ownership verification', async () => {
+    deps.store.listSubscriptions = async () => [{ stripe_customer_id: 'cus_1', status: 'canceled' }]
+    stripe.state.customer.metadata = { purpose: PURPOSE, profile_id: buyer }
+    await createCheckout(deps, { id: buyer })
+    expect(stripe.state.sessions[0].params.customer).toBe('cus_1')
+    expect(stripe.state.customerCreates).toHaveLength(0)
+  })
+
+  it('does not adopt a customer by email alone', async () => {
+    stripe.state.customer.metadata = { email: 'buyer@example.test' }
+    await createCheckout(deps, { id: buyer, email: 'buyer@example.test' })
+    expect(stripe.state.sessions[0].params.customer).toBe('cus_new_1')
+    expect(stripe.state.sessions[0].params).not.toHaveProperty('customer_email')
+  })
+
+  it.each([
+    ['missing ownership metadata', {}],
+    ['wrong profile ownership metadata', { purpose: PURPOSE, profile_id: student }],
+    ['wrong purpose ownership metadata', { purpose: 'other', profile_id: buyer }],
+  ])('rejects an existing customer with %s', async (_label, metadata) => {
+    deps.store.listSubscriptions = async () => [{ stripe_customer_id: 'cus_1', status: 'canceled' }]
+    stripe.state.customer.metadata = metadata
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'customer_mismatch' })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('rejects ambiguous customer ownership instead of choosing one', async () => {
+    deps.store.listSubscriptions = async () => [
+      { stripe_customer_id: 'cus_1', status: 'canceled' },
+      { stripe_customer_id: 'cus_2', status: 'canceled' },
+    ]
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'customer_ambiguous' })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('fails checkout closed when customer creation fails', async () => {
+    stripe.customers.create = async () => { throw new Error('stripe unavailable') }
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'customer_unverified' })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('fails checkout closed when the created customer cannot be verified', async () => {
+    stripe.customers.retrieve = async () => ({ id: 'cus_new_1', metadata: {} })
+    await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'customer_mismatch' })
+    expect(stripe.state.sessions).toHaveLength(0)
+  })
+
+  it('uses an idempotent customer creation key across retries', async () => {
+    const first = await createCheckout(deps, { id: buyer, email: 'buyer@example.test' })
+    const firstCustomer = stripe.state.sessions[0].params.customer
+    const second = await createCheckout(deps, { id: buyer, email: 'buyer@example.test' })
+    expect(first).toEqual(second)
+    expect(stripe.state.sessions[1].params.customer).toBe(firstCustomer)
+    expect(stripe.state.customerCreates.map(({ opts }) => opts.idempotencyKey)).toEqual([`all-access-customer-${buyer}`, `all-access-customer-${buyer}`])
+  })
+
+  it('concurrent checkout requests converge on one customer association', async () => {
+    const results = await Promise.all([createCheckout(deps, { id: buyer }), createCheckout(deps, { id: buyer })])
+    expect(results).toHaveLength(2)
+    expect(new Set(stripe.state.sessions.map(({ params }) => params.customer))).toEqual(new Set(['cus_new_1']))
+  })
+
+  it('does not create a local subscription row for a subscription without a customer', async () => {
+    const ensured = []
+    deps.store.ensureSubscription = async (row) => ensured.push(row)
+    subscribe(buyer)
+    stripe.state.subs.sub_1.customer = null
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    expect(ensured).toHaveLength(0)
+  })
   it.each([['unit_amount', 1900], ['livemode', true], ['currency', 'eur']])('refuses a price with the wrong %s', async (key, value) => {
     stripe.state.price[key] = value
     await expect(createCheckout(deps, { id: buyer })).rejects.toMatchObject({ code: 'bad_price' })
