@@ -1,4 +1,4 @@
-# APEX-MEM-013-R10 tax determination packet
+# APEX-MEM-013-R11 tax determination packet
 
 ## Purpose
 
@@ -34,8 +34,16 @@ Standalone purchases and grants retain their existing entitlement path. A member
 
 - Proposed controlled QA jurisdiction: **[Texas city/county and customer location — CPA to confirm]**.
 - QA profile owner: `aserrazina101+aatqa@gmail.com`.
-- Immutable Supabase profile/user ID: **[REQUIRED — obtain from the authenticated server-side profile record; do not substitute the email or invent an ID]**.
+- Immutable Supabase profile/user ID: **1126d710-da3c-473b-b5ad-44aed962dd7d** (retrieved 2026-12-25 by an authorized read-only server-side query against `public.profiles` matching the owner-reported QA email; the email remains coordination-only and is not an authorization key).
 - QA must remain limited to explicit server-verified profile IDs in `MEMBERSHIP_TEST_PROFILE_IDS`; email is never an authorization key.
+
+## Owner-reported tax determination (not independently substantiated)
+
+- Determination reported by the owner for this workstream: **nationwide sales without collecting sales tax** for the $19.99/month membership.
+- Owner direction: retain **$19.99 USD**, keep automatic tax and tax-ID collection disabled, do not enable Stripe Tax, and collect no tax on the initial controlled transaction.
+- Provenance: owner-reported determination in the APEX-MEM-013-R11 task context; no signed tax opinion, CPA/specialist memo, nexus analysis, permit/registration record, sourcing analysis, jurisdiction-by-jurisdiction support, named approver, or effective date was supplied in this packet.
+- Scope is therefore **not independently verified** and must not be treated as a tax opinion or permanent nationwide conclusion. Supporting evidence, the responsible tax approver, effective date, and re-review triggers remain required before any broader launch decision.
+- This documentation update does not alter checkout or tax code behavior. The controlled transaction remains blocked by the existing release/configuration gates.
 
 ## Questions for the Texas specialist
 

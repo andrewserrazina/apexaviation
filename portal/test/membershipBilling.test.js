@@ -124,6 +124,26 @@ describe('controlled QA checkout isolation', () => {
     expect(stripe.state.sessions).toHaveLength(0)
   })
 
+  it('blocks validly signed events and reconciliation for an unlisted profile', async () => {
+    const controlledDeps = { ...deps, config: controlled() }
+    subscribe(student, 'sub_unlisted')
+    stripe.accounts = { retrieve: async () => ({ id: 'acct_1TpcLE1GdMwnyGbN' }) }
+    const eventOutcome = await handleStripeEvent(controlledDeps, event('invoice.paid', { id: 'in_sub_unlisted' }, NOW, { livemode: true, account: 'acct_1TpcLE1GdMwnyGbN' }))
+    expect(eventOutcome).toBe('not_ours')
+    controlledDeps.store.listOpenSubscriptions = async () => [{
+      profile_id: student, stripe_subscription_id: 'sub_unlisted', stripe_customer_id: 'cus_1', status: 'incomplete',
+      current_period_end: null, cancel_at_period_end: false, grace_until: null, revoked_at: null,
+      revoked_reason: null, last_event_at: null,
+    }]
+    const outcome = await reconcile(controlledDeps)
+    expect(outcome).toEqual(expect.arrayContaining([
+      expect.objectContaining({ subscriptionId: 'sub_unlisted', type: 'allowlist', outcome: 'blocked' }),
+    ]))
+    expect(await row('sub_unlisted')).toBeUndefined()
+    expect((await access(student)).has('private_checkride_pack')).toBe(true)
+    expect((await access(student)).membership).toBe('none')
+  })
+
   it('keeps controlled test mode separate from the public launch switch', () => {
     const launch = billingConfig({
       MEMBERSHIP_ALL_ACCESS_ENABLED: 'true', MEMBERSHIP_LIVE_MODE_ENABLED: 'true', MEMBERSHIP_CONTROLLED_TEST_MODE: 'false',

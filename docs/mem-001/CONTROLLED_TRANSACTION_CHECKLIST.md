@@ -1,4 +1,4 @@
-# APEX-MEM-013-R10 controlled transaction checklist
+# APEX-MEM-013-R11 controlled transaction checklist
 
 This checklist is for an approved, manually supervised QA transaction only. It does not authorize production enablement. Do not use an email as an allowlist key; record the immutable server-verified profile ID.
 
@@ -9,7 +9,9 @@ This checklist is for an approved, manually supervised QA transaction only. It d
 - [ ] `MEMBERSHIP_BILLING_EMERGENCY_DISABLED` is understood and available as an independent kill switch.
 - [ ] `MEMBERSHIP_CONTROLLED_TEST_MODE=true` is explicitly set only in the controlled test environment.
 - [ ] `MEMBERSHIP_TEST_PROFILE_IDS` contains only approved immutable profile IDs; no emails, blanks, malformed IDs, or unapproved users.
-- [ ] QA owner email is documented for human coordination only; the corresponding profile ID is verified from the authenticated server-side record.
+- [x] QA owner profile ID was retrieved read-only from `public.profiles`: `1126d710-da3c-473b-b5ad-44aed962dd7d`. Re-verify it server-side immediately before any separately approved transaction.
+- [ ] QA owner email is documented for human coordination only; it is never used for authorization.
+- [ ] Owner-reported tax determination is attached with provenance; supporting evidence, scope, effective date, approver, and review triggers remain outstanding.
 - [ ] Approved Stripe account/product/price tuple and $19.99/month USD catalog are independently checked.
 - [ ] Tax specialist written decisions are attached; automatic tax remains disabled unless a later approved decision changes it.
 - [ ] Capability inventory is limited to `checkride:private_airplane`; unreleased, draft, experimental, instructor, and personalized services are excluded.

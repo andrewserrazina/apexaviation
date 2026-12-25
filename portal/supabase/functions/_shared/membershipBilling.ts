@@ -458,6 +458,10 @@ export async function reconcile(
   const results: { subscriptionId: string; type: string; outcome: string }[] = []
   for (const row of await store.listOpenSubscriptions()) {
     const id = row.stripe_subscription_id
+    if (!(await mayTest(store, config, row.profile_id))) {
+      results.push({ subscriptionId: id, type: 'allowlist', outcome: 'blocked' })
+      continue
+    }
     let sub: Obj
     try {
       sub = await stripe.subscriptions.retrieve(id, { expand: ['latest_invoice'] })
