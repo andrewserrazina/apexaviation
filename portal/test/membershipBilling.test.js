@@ -54,7 +54,10 @@ function subscribe(profile, id = 'sub_1', over = {}) {
     id, customer: 'cus_1', status: 'active', livemode: false, cancel_at_period_end: false,
     current_period_end: NOW + 30 * DAY, metadata: { purpose: PURPOSE, profile_id: profile }, items: { data: [{ price: { id: 'price_test' }, quantity: 1 }] }, ...over,
   }
-  stripe.state.invoices[`in_${id}`] = { id: `in_${id}`, subscription: id, status: 'paid', billing_reason: 'subscription_create' }
+  stripe.state.invoices[`in_${id}`] = {
+    id: `in_${id}`, subscription: id, status: 'paid', billing_reason: 'subscription_create',
+    lines: { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1999, currency: 'usd' }], has_more: false },
+  }
   stripe.state.charges[`ch_${id}`] = { id: `ch_${id}`, invoice: `in_${id}`, refunded: false }
   return id
 }
@@ -193,6 +196,36 @@ describe('checkout and billing management', () => {
     stripe.state.invoices.in_sub_1.total_taxes = [{ amount: 1 }]
     expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
     expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
+  })
+
+  it.each([
+    ['missing lines', undefined],
+    ['paginated lines', { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1999, currency: 'usd' }], has_more: true }],
+    ['malformed line', { data: [{ quantity: 1, price: null, amount: 1999, currency: 'usd' }], has_more: false }],
+    ['unexpected charge', { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 2099, currency: 'usd' }], has_more: false }],
+    ['quantity mismatch', { data: [{ quantity: 2, price: { id: 'price_test' }, amount: 1999, currency: 'usd' }], has_more: false }],
+    ['currency mismatch', { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1999, currency: 'eur' }], has_more: false }],
+    ['amount mismatch', { data: [{ quantity: 1, price: { id: 'price_test' }, amount: 1900, currency: 'usd' }], has_more: false }],
+    ['price mismatch', { data: [{ quantity: 1, price: { id: 'price_other' }, amount: 1999, currency: 'usd' }], has_more: false }],
+  ])('rejects %s invoice evidence without granting or corrupting membership', async (_label, lines) => {
+    subscribe(buyer)
+    stripe.state.invoices.in_sub_1.lines = lines
+    expect(await send(event('invoice.paid', { id: 'in_sub_1' }))).toBe('not_ours')
+    expect((await rows('select count(*)::int n from public.member_subscriptions'))[0].n).toBe(0)
+
+    await activate(buyer, 'sub_existing')
+    const before = await row('sub_existing')
+    stripe.state.invoices.in_sub_existing.lines = lines
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_existing' }, NOW + 1))).toBe('not_ours')
+    expect(await row('sub_existing')).toEqual(before)
+  })
+
+  it('processes complete single-line paid and failed invoices', async () => {
+    expect(await activate(buyer)).toBe('applied')
+    expect((await row()).status).toBe('active')
+    stripe.state.subs.sub_1.status = 'past_due'
+    expect(await send(event('invoice.payment_failed', { id: 'in_sub_1' }, NOW + 1))).toBe('applied')
+    expect((await row()).status).toBe('past_due')
   })
 
   it('rejects a subscription whose Stripe customer belongs to another profile', async () => {

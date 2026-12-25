@@ -146,11 +146,12 @@ function hasUnexpectedBillingComponents(sub: Obj) {
 function hasUnexpectedInvoiceComponents(invoice: Obj, config: BillingConfig) {
   if ((invoice.total_discount_amounts?.length ?? 0) > 0 || (invoice.total_taxes?.length ?? 0) > 0
       || (invoice.discounts?.length ?? 0) > 0 || (invoice.tax ?? null) != null) return true
-  const lines = invoice.lines?.data
-  if (!Array.isArray(lines)) return false
-  if (lines.length !== 1) return true
-  const line = lines[0]
-  return line.quantity !== 1 || idOf(line.price) !== config.priceId
+  const lines = invoice.lines
+  if (!lines || !Array.isArray(lines.data) || lines.has_more !== false || lines.data.length !== 1) return true
+  const line = lines.data[0]
+  if (!line || typeof line !== 'object') return true
+  return line.quantity !== 1 || typeof line.price !== 'object' || line.price === null
+    || line.price.id !== config.priceId
     || line.amount !== PRICE.amount || line.currency !== PRICE.currency
 }
 
