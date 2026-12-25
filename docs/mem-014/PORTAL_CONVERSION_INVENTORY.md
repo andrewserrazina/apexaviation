@@ -19,7 +19,7 @@ The checkout guard is server-side. It does not grant access and does not alter t
 
 ## Legacy `$29` / one-time / lifetime inventory
 
-The repository-wide source sweep (`git grep -n -I -F '$29' -- site portal`) found `$29` in 34 files / 93 lines. Classification:
+The repository-wide source sweep (`git grep -n -I -F '$29' -- site portal`) found `$29` in 35 files / 111 lines. Classification:
 
 ### Intentional standalone-product references (retained)
 
