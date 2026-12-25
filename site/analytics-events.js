@@ -70,6 +70,8 @@
     'landing_page_viewed', 'pricing_viewed', 'registration_started', 'registration_completed',
     'product_preview_viewed', 'checkout_started', 'purchase_completed',
     'early_access_cta_click',
+    // Apex Advantage checkride landing page (apex-advantage-checkride.html).
+    'apex_landing_cta_clicked', 'apex_landing_video_played',
     // Taylor flight-training landing page (flight-training-taylor.html) --
     // fired once per successful interest-list-form submission on that page.
     'landing_page_lead_submitted',
