@@ -114,6 +114,59 @@ const iso = (seconds: number | null | undefined) => (seconds ? new Date(seconds 
 const idOf = (value: Obj): string | null => (typeof value === 'string' ? value : value?.id ?? null)
 const periodEndOf = (sub: Obj) => iso(sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end)
 
+function accountMismatch() {
+  return new BillingError(400, 'account_mismatch', 'Stripe account does not match the configured membership account')
+}
+
+async function assertAccountIdentity(stripe: StripeLike, config: BillingConfig, event?: Obj) {
+  if (config.mode !== 'live') return
+  if (event?.account && event.account !== config.accountId) throw accountMismatch()
+  try {
+    const account = await stripe.accounts?.retrieve?.()
+    if (!account?.id || account.id !== config.accountId) throw accountMismatch()
+  } catch (err) {
+    if (err instanceof BillingError) throw err
+    throw new BillingError(500, 'account_unverified', 'Stripe account identity could not be verified')
+  }
+}
+
+function hasUnexpectedBillingComponents(sub: Obj) {
+  const item = sub.items?.data?.[0]
+  return (sub.discounts?.length ?? 0) > 0
+    || (sub.default_tax_rates?.length ?? 0) > 0
+    || sub.automatic_tax?.enabled === true
+    || sub.trial_start != null || sub.trial_end != null || sub.trial_period_days != null
+    || (sub.add_invoice_items?.length ?? 0) > 0
+    || sub.pending_invoice_item_interval != null
+    || sub.billing_thresholds != null
+    || (item?.tax_rates?.length ?? 0) > 0
+    || (item?.discounts?.length ?? 0) > 0
+}
+
+function hasUnexpectedInvoiceComponents(invoice: Obj, config: BillingConfig) {
+  if ((invoice.total_discount_amounts?.length ?? 0) > 0 || (invoice.total_taxes?.length ?? 0) > 0
+      || (invoice.discounts?.length ?? 0) > 0 || (invoice.tax ?? null) != null) return true
+  const lines = invoice.lines?.data
+  if (!Array.isArray(lines)) return false
+  if (lines.length !== 1) return true
+  const line = lines[0]
+  return line.quantity !== 1 || idOf(line.price) !== config.priceId
+    || line.amount !== PRICE.amount || line.currency !== PRICE.currency
+}
+
+async function assertCustomerOwnership(stripe: StripeLike, customerId: string | null, profileId: string) {
+  if (!customerId || !stripe.customers?.retrieve) return
+  try {
+    const customer = await stripe.customers.retrieve(customerId)
+    const metadata = customer?.metadata ?? {}
+    if ((metadata.profile_id && metadata.profile_id !== profileId)
+      || (metadata.purpose && metadata.purpose !== PURPOSE)) throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
+  } catch (err) {
+    if (err instanceof BillingError) throw err
+    throw new BillingError(500, 'customer_unverified', 'Stripe customer ownership could not be verified')
+  }
+}
+
 export function toRecord(row: SubscriptionRow): MembershipRecord {
   return {
     subscriptionId: row.stripe_subscription_id,
@@ -161,10 +214,14 @@ export async function createCheckout(
   await assertPrice(stripe, config.priceId, config)
 
   const customer = rows.find((r) => r.stripe_customer_id)?.stripe_customer_id
+  await assertCustomerOwnership(stripe, customer, user.id)
   const metadata = { purpose: PURPOSE, profile_id: user.id }
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
     line_items: [{ price: config.priceId, quantity: 1 }],
+    allow_promotion_codes: false,
+    automatic_tax: { enabled: false },
+    tax_id_collection: { enabled: false },
     client_reference_id: user.id,
     ...(customer ? { customer } : { customer_email: user.email ?? undefined }),
     metadata,
@@ -182,6 +239,7 @@ export async function createPortalSession(
 ) {
   const customer = (await deps.store.listSubscriptions(userId)).find((r) => r.stripe_customer_id)?.stripe_customer_id
   if (!customer) throw new BillingError(404, 'no_membership', 'No membership found on this account')
+  await assertCustomerOwnership(deps.stripe, customer, userId)
   const session = await deps.stripe.billingPortal.sessions.create({
     customer, return_url: `${deps.config.appOrigin}/membership/account`,
   })
@@ -192,6 +250,11 @@ export async function createPortalSession(
 export async function cancelAtPeriodEnd(deps: { stripe: StripeLike; store: BillingStore }, userId: string) {
   const row = (await deps.store.listSubscriptions(userId)).find(stillSubscribed)
   if (!row) throw new BillingError(404, 'no_membership', 'No membership found on this account')
+  const sub = await deps.stripe.subscriptions.retrieve(row.stripe_subscription_id)
+  if (sub.metadata?.profile_id && sub.metadata.profile_id !== userId) throw new BillingError(409, 'subscription_mismatch', 'Stripe subscription does not belong to this membership')
+  const customerId = idOf(sub.customer)
+  if (row.stripe_customer_id && customerId !== row.stripe_customer_id) throw new BillingError(409, 'customer_mismatch', 'Stripe customer does not belong to this membership')
+  await assertCustomerOwnership(deps.stripe, customerId, userId)
   await deps.stripe.subscriptions.update(row.stripe_subscription_id, { cancel_at_period_end: true })
   return { subscriptionId: row.stripe_subscription_id }
 }
@@ -221,11 +284,24 @@ async function loadOurs(stripe: StripeLike, store: BillingStore, subscriptionId:
   if (!subscriptionId) return null
   const sub = await stripe.subscriptions.retrieve(subscriptionId)
   const profileId = sub.metadata?.profile_id
+  const item = sub.items?.data
   if (sub.metadata?.purpose !== PURPOSE || !profileId || sub.livemode !== (config.mode === 'live')
-      || sub.items?.data?.[0]?.price?.id !== config.priceId) return null
+      || !Array.isArray(item) || item.length !== 1 || item[0].quantity !== 1
+      || idOf(item[0].price) !== config.priceId || hasUnexpectedBillingComponents(sub)) return null
+  try {
+    await assertAccountIdentity(stripe, config, sub)
+    await assertPrice(stripe, config.priceId, config)
+    await assertCustomerOwnership(stripe, idOf(sub.customer), profileId)
+  } catch (err) {
+    if (err instanceof BillingError && ['account_mismatch', 'customer_mismatch'].includes(err.code)) return null
+    throw err
+  }
+  const existing = await store.getSubscription(sub.id)
+  if (existing && (existing.profile_id !== profileId
+      || (existing.stripe_customer_id && existing.stripe_customer_id !== idOf(sub.customer)))) return null
   await store.ensureSubscription({
     profileId, subscriptionId: sub.id, customerId: idOf(sub.customer) as string,
-    priceId: sub.items?.data?.[0]?.price?.id ?? null,
+    priceId: idOf(item[0].price),
   })
   return sub
 }
@@ -235,6 +311,7 @@ export async function handleStripeEvent(
   event: Obj,
 ): Promise<string> {
   const { stripe, store, config } = deps
+  await assertAccountIdentity(stripe, config, event)
   if (event.livemode !== (config.mode === 'live')) throw new BillingError(400, 'mode_mismatch', 'Stripe event mode does not match the configured key')
   const object = event.data.object
   const base = { id: event.id as string, occurredAt: iso(event.created) as string }
@@ -254,6 +331,7 @@ export async function handleStripeEvent(
     }
     case 'invoice.paid': {
       const invoice = await stripe.invoices.retrieve(object.id)
+      if (hasUnexpectedInvoiceComponents(invoice, config)) return 'not_ours'
       const sub = await ours(idOf(invoice.subscription))
       if (!sub || invoice.status !== 'paid') return 'not_ours'
       if (sub.status === 'canceled') return 'ignored' // a late invoice never reopens an ended subscription
@@ -264,6 +342,7 @@ export async function handleStripeEvent(
     }
     case 'invoice.payment_failed': {
       const invoice = await stripe.invoices.retrieve(object.id)
+      if (hasUnexpectedInvoiceComponents(invoice, config)) return 'not_ours'
       const sub = await ours(idOf(invoice.subscription))
       if (!sub) return 'not_ours'
       // Recovered since, or already in grace (retries must not extend it).
