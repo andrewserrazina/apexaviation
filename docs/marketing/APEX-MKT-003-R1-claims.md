@@ -27,3 +27,18 @@ Method: read-only. Production pages fetched over HTTP, the repository read, and 
 2. Decide whether the draft Pitot-Static Diagnose JSON should be removed from production (Release A packaging).
 3. Recapture `ModelAnswer` and `QuestionsLibrary`.
 4. Show real testimonials or results only once consent exists; currently there are none.
+
+## Systems Lab public draft assets: findings and proposed remediation (R3)
+Findings (production, anonymous HTTP GET, 2026-12-25). The repository's own production packager (`npm run build:systems-lab`, channel production) is designed to leave out exactly three files. All three are currently served by production with HTTP 200:
+1. `systems-lab/content/pitot-static-diagnose.json`: status `draft`, "Draft for instructor review... shown only on preview builds".
+2. `systems-lab/content/o360-four-stroke-diagnose.json`: the earlier (0.2.0) O-360 Diagnose file, superseded by `o360-engine-diagnose.json`.
+3. `systems-lab/packages/o360-engine/0.1.1/manifest.json`: an older package manifest (0.1.2 is current).
+The released O-360 files and Pitot-Static lab files are also fetchable by URL, but those are meant to be served to signed-in members. Only the lab pages themselves enforce login; the static files do not. No credentials or personal data were found in the three files (checked by structure and status fields, not a full read of all content).
+
+Likely cause (to confirm in the Cloudflare project settings, which I cannot see): production appears to serve `site/` as-is instead of the packaged `dist/` output, which is why the packager's exclusions do not apply. This is the same gap that blocked Release A.
+
+Proposed narrow remediation, in order of preference:
+- **A. Deployment setting (no code):** set the production build command to `npm run build` with output directory `dist` (the repository already defines this and CI builds it). Verify after deploy that the three URLs above return 404 and that `/systems-lab/pitot-static` still loads for a signed-in member. Do not make this change until Release A's remaining NO-GO items are cleared.
+- **B. Code, if A is not possible:** add three exact-path rules to `site/_redirects` returning 404 for the files above. It leaves every released file untouched and is reversible. It does not remove the root cause.
+Not recommended: gating the static JSON behind login (it would break the lab's anonymous data fetches and is a larger change), or deleting the files from the repository (breaks preview builds).
+This PR makes none of these changes, per the owner's instruction not to alter production access controls.
