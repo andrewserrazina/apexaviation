@@ -69,10 +69,15 @@ describe('Central Texas conversion sprint', () => {
     const submit = extractBlock(script, 'function submitWaitlistForm(')
     expect(capture).toContain('first_touch_attribution')
     expect(capture).toContain('conversion_touch_attribution')
-    expect(submit).toContain('client_event_id')
+    expect(submit).toContain('client_event_id: `flight-training-lead:${result.lead_id}`')
+    expect(submit).not.toContain('randomUUID')
     expect(submit.indexOf('captureWaitlistLead(form)')).toBeLessThan(submit.indexOf("'flight_training_lead_created'"))
     const eventProps = submit.slice(submit.indexOf('const eventProps'), submit.indexOf("'flight_training_lead_created'"))
     expect(eventProps).not.toMatch(/email|full_name|firstName|lastName/i)
+  })
+
+  it('preserves the v194 analytics unique index definition for the conversion identity', () => {
+    expect(V194).toMatch(/create unique index if not exists analytics_events_flight_training_lead_created_unique\s+on public\.analytics_events \(\(properties->>'client_event_id'\)\)\s+where event_name = 'flight_training_lead_created'\s+and properties->>'client_event_id' like 'flight-training-lead:%';/)
   })
 
   it('uses lower(trim(email)) consistently without rewriting existing records', () => {
@@ -81,6 +86,6 @@ describe('Central Texas conversion sprint', () => {
     expect(CAPTURE).toContain('return value.trim().toLowerCase()')
     expect(CAPTURE).toContain('normalizeEmail(lead.email || \'\') === email')
     expect(CAPTURE).toContain('email: email,')
-    expect(V194).toContain('does not\n-- rewrite existing lead rows')
+    expect(V194).toMatch(/does not\s+-- rewrite existing lead rows/)
   })
 })
