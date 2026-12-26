@@ -38,6 +38,7 @@ import {
   type CertificateKey,
   type ContentRow,
 } from '../_shared/checkridePrep.ts'
+import { validateVersionLockedManifest, type VersionLockedManifest } from '../_shared/checkrideManifest.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -101,6 +102,19 @@ async function loadCaller(supabase: ReturnType<typeof createClient>, authHeader:
 
 type Caller = Awaited<ReturnType<typeof loadCaller>>
 
+function privatePilotManifest(): VersionLockedManifest | null {
+  const raw = Deno.env.get('CHECKRIDE_PRIVATE_MANIFEST_JSON')
+  if (!raw) return null
+  try {
+    const manifest = JSON.parse(raw) as VersionLockedManifest
+    const result = validateVersionLockedManifest(manifest)
+    if (!result.valid || manifest.final_cfi_approval !== 'approved') return null
+    return manifest
+  } catch {
+    return null
+  }
+}
+
 function requireAccess(caller: Caller, certificateKey: unknown) {
   if (!isCertificateKey(certificateKey)) throw new HttpError(400, 'bad_certificate', 'Unknown certificate')
   const decision = caller.access(certificateKey)
@@ -118,10 +132,12 @@ async function loadItems(
   preview: boolean,
 ): Promise<ContentRow[]> {
   const rows: ContentRow[] = []
+  const manifest = certificateKey === 'private_airplane' && !preview ? privatePilotManifest() : null
+  if (certificateKey === 'private_airplane' && !preview && !manifest) return []
   for (let from = 0; ; from += 1000) {
     let query = supabase
       .from('checkride_content_items')
-      .select('certificate_key, collection, item_key, version, status, body')
+      .select('certificate_key, collection, item_key, version, status, content_hash, body')
       .eq('certificate_key', certificateKey)
       .order('id')
       .range(from, from + 999)
@@ -131,7 +147,7 @@ async function loadItems(
     rows.push(...((data || []) as ContentRow[]))
     if (!data || data.length < 1000) break
   }
-  return visibleItems(rows, certificateKey, preview)
+  return visibleItems(rows, certificateKey, preview, manifest?.items)
 }
 
 async function examinerPrompt(
