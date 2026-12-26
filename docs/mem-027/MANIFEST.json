@@ -1,0 +1,19 @@
+{
+  "schema": "APEX-ACS-027/document-manifest/v1",
+  "pr": 472,
+  "base_commit": "c0e39c7c5a69f4dd4d91bca557a2bc07ebc4b958",
+  "production_write": false,
+  "publication": false,
+  "approval": false,
+  "files": [
+    "BATCH_1_SOURCE_VERIFICATION.md",
+    "BATCH_1_EDITORIAL_LEDGER.csv",
+    "BATCH_1_CORRECTED_RECORDS.json",
+    "BATCH_1_META.json",
+    "BATCH_2_PACKET.md",
+    "BATCH_2_ORIGINAL_RECORDS.json"
+  ],
+  "batch1_count": 9,
+  "batch2_count": 9,
+  "final_approval_fields_blank": true
+}
