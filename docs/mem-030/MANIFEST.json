@@ -1,0 +1,13 @@
+{
+  "schema": "APEX-ACS-030/version-locked-candidate-manifests/v1",
+  "scope": "Private Pilot only; FAA-S-ACS-6C",
+  "production_write": false,
+  "publication": false,
+  "approval_status": "BLOCKED_CONFIRMATION_REQUIRED",
+  "item_count": 286,
+  "original_manifest_file": "ORIGINAL_286_CANDIDATE_MANIFEST.json",
+  "proposed_overlay_file": "PROPOSED_CORRECTIONS_CANDIDATE_MANIFEST.json",
+  "proposed_correction_count": 9,
+  "unreviewed_items_not_approved": 277,
+  "approval_reconciliation": "Owner/CFI approval names scope/publication content but does not identify reviewed hashes, versions, or whether PR #472 proposed corrections supersede the original 286 draft hashes. No hash set selected."
+}
