@@ -1,9 +1,9 @@
 # APEX-ACS-030 Coordinated ACS / All-Access Release Checklist
 
-Current gate: **NO-GO / blocked confirmation**.
+Current gate: **NO-GO / production execution blocked**. Owner/CFI approval is recorded in `docs/mem-034/APEX_ACS_034_PHASE1_RELEASE_PACKET.md` against the locked manifest; recovery and production preflight remain open.
 
-- [ ] Owner confirms exact 286-item hash set and per-item versions.
-- [ ] Qualified human review evidence exists for every selected item; no blank final approval fields remain.
+- [x] Owner/CFI confirms exact 286-item hash set and per-item versions in the Phase 1 approval record.
+- [x] Qualified human review evidence exists for every selected item; nine corrected and 277 retained mappings are recorded against the locked manifest.
 - [ ] Private Pilot / FAA-S-ACS-6C scope is recorded; Instrument and Commercial remain unpublished.
 - [ ] Manifest and candidate content are frozen and hashed.
 - [ ] Read-only schema/RLS and preflight counts pass.
