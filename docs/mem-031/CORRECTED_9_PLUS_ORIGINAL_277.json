@@ -149,13 +149,13 @@
       "item_uuid": "fe45a325-8a68-4253-93bd-f5c9b0ee4ea8",
       "collection": "oral_flows",
       "version": 1,
-      "selected_content_hash": "e1320a607248314ca93f0c6fccd9369d3a00f15130aa854a264227591ee573b4",
+      "selected_content_hash": "a4a3c6e74e08388b6b9957512da51e8274882de5bd49c9a514e74044f42d44ed",
       "original_content_hash": "dec547e315a8257ebac554497733b275121fe282c939d06371ca98ea98ed1ebc",
-      "proposed_content_hash": "e1320a607248314ca93f0c6fccd9369d3a00f15130aa854a264227591ee573b4",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "a4a3c6e74e08388b6b9957512da51e8274882de5bd49c9a514e74044f42d44ed",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-F-P2-03",
@@ -305,13 +305,13 @@
       "item_uuid": "e7f1fd78-6778-4bf4-a411-dfe6342956db",
       "collection": "questions",
       "version": 1,
-      "selected_content_hash": "603378519a19d05b64cd4fd6b3217f64eb27d2da3324438a348529f3df251e3a",
+      "selected_content_hash": "02b819e381916018e7eba3ebaf47ff186f3b549582a4cf44da3822a590648f59",
       "original_content_hash": "f65dfc37e67dba7b6c9bab678cc4cea36fe7257b897f2413f510aa48c74548ec",
-      "proposed_content_hash": "603378519a19d05b64cd4fd6b3217f64eb27d2da3324438a348529f3df251e3a",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "02b819e381916018e7eba3ebaf47ff186f3b549582a4cf44da3822a590648f59",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-Q-GAP2-IV-10",
@@ -396,13 +396,13 @@
       "item_uuid": "fcdff209-f327-42ba-b369-742edff462d8",
       "collection": "questions",
       "version": 1,
-      "selected_content_hash": "3a750c0fd5863a658e7033bb1c8be90f62dcb9b66a12ff4da8c3a7fd86f7bc2b",
+      "selected_content_hash": "de236a1d2504ee133438eb672c17892e597731a6b3919d198896940d57cad513",
       "original_content_hash": "66de6768016b77fc28226457bbf9e4a35eedc4237fca8b95ada1129ccd5fd5d2",
-      "proposed_content_hash": "3a750c0fd5863a658e7033bb1c8be90f62dcb9b66a12ff4da8c3a7fd86f7bc2b",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "de236a1d2504ee133438eb672c17892e597731a6b3919d198896940d57cad513",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-Q-GAP2-IV-17",
@@ -487,13 +487,13 @@
       "item_uuid": "bc6b03d4-d18c-46a6-b560-a240de278c07",
       "collection": "questions",
       "version": 1,
-      "selected_content_hash": "f189d8e5212741e9fc3835716291289f52107ff682f081a97e2bdb2d4fbbf800",
+      "selected_content_hash": "20077d629663d15da98f44da3e449eea3113238a55eceac6de46b3daff4f4c50",
       "original_content_hash": "99253beb5de7a5a20b3a89c32c43542a0e1eb7aec5048529c9752026e0824570",
-      "proposed_content_hash": "f189d8e5212741e9fc3835716291289f52107ff682f081a97e2bdb2d4fbbf800",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "20077d629663d15da98f44da3e449eea3113238a55eceac6de46b3daff4f4c50",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-Q-GAP2-IV-24",
@@ -565,13 +565,13 @@
       "item_uuid": "4dde47f0-d64b-496e-86c6-086100de4044",
       "collection": "questions",
       "version": 1,
-      "selected_content_hash": "8c1247ee99da5ba0e9fd50fafcf087f4e6c834c16e24ef40e3f59909bd153dac",
+      "selected_content_hash": "5d9379f4a967555b00550f1ee72765b49fe61167f2eb728af701c24a1836f24c",
       "original_content_hash": "4b9e94b5a9bf2933236b65060f46f9f8a04989fd5de420acbf7191b983eda124",
-      "proposed_content_hash": "8c1247ee99da5ba0e9fd50fafcf087f4e6c834c16e24ef40e3f59909bd153dac",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "5d9379f4a967555b00550f1ee72765b49fe61167f2eb728af701c24a1836f24c",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-Q-GAP2-IV-30",
@@ -656,13 +656,13 @@
       "item_uuid": "861dc3cb-9947-4da5-8adb-b64f2b110238",
       "collection": "questions",
       "version": 1,
-      "selected_content_hash": "b2b9105051f10aa5574a8bda8e3ab3fad33ab6d07c21196531eee55dd1269c55",
+      "selected_content_hash": "f446ac84dbe71a2fe80d155bdb7ce5da0235f950291565766e4a4178490f0bdc",
       "original_content_hash": "944dcc2ebea99ef01dcbbe2f78b5b2c0d94c0272ad07e586a121d402bcaf32a4",
-      "proposed_content_hash": "b2b9105051f10aa5574a8bda8e3ab3fad33ab6d07c21196531eee55dd1269c55",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "f446ac84dbe71a2fe80d155bdb7ce5da0235f950291565766e4a4178490f0bdc",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-Q-GAP2-IV-37",
@@ -1046,13 +1046,13 @@
       "item_uuid": "fefb9d39-1c85-46ad-af0f-0c54e660ffde",
       "collection": "questions",
       "version": 1,
-      "selected_content_hash": "251dc1af7d04cdb0ad7cea270a60758c1d72eb63447da77787b6d44b234104c4",
+      "selected_content_hash": "00b06e0e17e0ebc8cfd9bc4a03c8835c6647fa1a53736a5c6b2537f71ae7b147",
       "original_content_hash": "7df2da0da6a9f2da74daa668532980eaa10bb9a2b59b6e78e12d6bb28295c985",
-      "proposed_content_hash": "251dc1af7d04cdb0ad7cea270a60758c1d72eb63447da77787b6d44b234104c4",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "00b06e0e17e0ebc8cfd9bc4a03c8835c6647fa1a53736a5c6b2537f71ae7b147",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-Q-GAP2-V-04",
@@ -1098,13 +1098,13 @@
       "item_uuid": "a5c55ede-b178-4ca6-8b4b-b497acd4ec02",
       "collection": "questions",
       "version": 1,
-      "selected_content_hash": "63d5adb0247953c8d3700e20ef2bcafec879726a1168a552fb1f1aee221aa02d",
+      "selected_content_hash": "a388b82adec4de8f57bc1426648aa684366d713b882165833f67386f705dee5c",
       "original_content_hash": "37b314db6b08d205e9e0712c61533c476596bf6d7b8dd9e7ae0fe4192596fcc1",
-      "proposed_content_hash": "63d5adb0247953c8d3700e20ef2bcafec879726a1168a552fb1f1aee221aa02d",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "a388b82adec4de8f57bc1426648aa684366d713b882165833f67386f705dee5c",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-Q-GAP2-VII-01",
@@ -1150,13 +1150,13 @@
       "item_uuid": "78c89631-ade3-4386-a7c3-5428ec2e1af0",
       "collection": "questions",
       "version": 1,
-      "selected_content_hash": "d8d2cb2088f7570064ca24a666748b500ee4fe1afe7c0b7e78e42c6a85af027d",
+      "selected_content_hash": "9ca0330db3b23a251357547fe9f0e63645e9a04e4e2d302a48378bb93d0e45f1",
       "original_content_hash": "10314b4f5882624b60fbcc8ff4a6057e23a19ce726f6d4e532667c0b6fc3b834",
-      "proposed_content_hash": "d8d2cb2088f7570064ca24a666748b500ee4fe1afe7c0b7e78e42c6a85af027d",
-      "selection": "corrected_proposed",
+      "proposed_content_hash": "9ca0330db3b23a251357547fe9f0e63645e9a04e4e2d302a48378bb93d0e45f1",
+      "selection": "corrected_candidate",
       "final_cfi_approval": "pending",
       "source_original": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
-      "source_correction": "docs/mem-027/BATCH_1_CORRECTED_RECORDS.json@ec8d1d7"
+      "source_correction": "docs/mem-032/CFI_APPROVAL_PACKET.json"
     },
     {
       "item_key": "PPL-Q-GAP2-VII-05",
@@ -3746,5 +3746,5 @@
       "source_correction": null
     }
   ],
-  "manifest_sha256": "22f69081ccce4a43b263134f4ad512cedc0458257079b4513287420301675aa4"
+  "manifest_sha256": "f45c1496da513b49ef549bff7d4872b8d2105d8a80806921dd8224daaeaf9a24"
 }
