@@ -1,0 +1,4123 @@
+{
+  "schema": "APEX-ACS-030/original-286-candidate/v1",
+  "source_commit": "598cd777571cd67d90eea05a1347773f6269d0b7",
+  "source_pr": 471,
+  "scope": "private_airplane draft export; FAA-S-ACS-6C alignment not a hash approval",
+  "production_write": false,
+  "approval": null,
+  "item_count": 286,
+  "items": [
+    {
+      "item_key": "PPL-B-P2-01",
+      "item_uuid": "a2bae2a2-78dc-4c1a-9480-01560e835062",
+      "collection": "binder",
+      "version": 1,
+      "content_hash": "ff9a7adb1644c13dd237a940c7c9e430d4e0046a5f879cb51f2f9336d5e483ac",
+      "acs_codes": [
+        "PA.III.A.K3",
+        "PA.III.A.K5",
+        "PA.III.A.K8",
+        "PA.III.A.K9",
+        "PA.III.B.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-B-P2-02",
+      "item_uuid": "5a614fb3-68c9-4fdd-96d7-d6133b7fe1ac",
+      "collection": "binder",
+      "version": 1,
+      "content_hash": "7d5072b3d81f310eb7264072a5e1e196d7352da331cb23685cbc48c32d72ac9e",
+      "acs_codes": [
+        "PA.IX.B.K1",
+        "PA.IX.C.K3",
+        "PA.IX.C.R1",
+        "PA.IX.A.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-B-P2-03",
+      "item_uuid": "2f6949ca-c0b0-4f09-86ea-a19715003afd",
+      "collection": "binder",
+      "version": 1,
+      "content_hash": "2000f3582f7c3a10286ab8f7882df1adbe78728195cc5c278479cc45e32f41c6",
+      "acs_codes": [
+        "PA.IX.D.K1",
+        "PA.IX.D.K2",
+        "PA.IX.D.K3a",
+        "PA.IX.D.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-B-P2-04",
+      "item_uuid": "a0ee0975-461c-41db-a875-9a3fe56eb492",
+      "collection": "binder",
+      "version": 1,
+      "content_hash": "ed45c03b1b3600e0afb1b49a36b1f432fca4854c366390fbf22bfb9976642417",
+      "acs_codes": [
+        "PA.IV.A.K3",
+        "PA.V.A.K1",
+        "PA.VII.B.K4",
+        "PA.V.B.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-B-P2-05",
+      "item_uuid": "99d57bf8-bf06-4b9c-bd30-a9ce028066c2",
+      "collection": "binder",
+      "version": 1,
+      "content_hash": "6cc0d22476bc0f04f3c599cfa75cd8726aa73a4a079f0f7f73565ea7296aa699",
+      "acs_codes": [
+        "PA.XI.A.K3",
+        "PA.XI.A.K4",
+        "PA.XI.A.K5",
+        "PA.XI.A.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-B-P2-06",
+      "item_uuid": "273108f4-fc6a-4f0c-810b-40e72a55a4fe",
+      "collection": "binder",
+      "version": 1,
+      "content_hash": "d61a80446fea7e119a2c3651b925bb7be6f5125b337f9f02ad99b0e7d28eb39e",
+      "acs_codes": [
+        "PA.VIII.E.K3",
+        "PA.VIII.A.R2",
+        "PA.VIII.F.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-B-P2-07",
+      "item_uuid": "06cb55cd-e162-4db6-a3c5-c1ec2467ff45",
+      "collection": "binder",
+      "version": 1,
+      "content_hash": "ed19aa14315bbdd03d181c7c474009c1a6ca53b94d61467185f5a5e75050932d",
+      "acs_codes": [
+        "PA.VI.B.K1",
+        "PA.VI.B.K2",
+        "PA.VI.B.K4",
+        "PA.I.D.K6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-B-P2-08",
+      "item_uuid": "05bb7fe7-74a2-4d1b-9c75-1d6a8d18b538",
+      "collection": "binder",
+      "version": 1,
+      "content_hash": "c01a85d18a07435ea61996919d448bd5cfd976ede54a036dab2cb74e99d4ed8e",
+      "acs_codes": [
+        "PA.XII.A.K1",
+        "PA.XII.A.K2",
+        "PA.XII.A.R3",
+        "PA.XII.A.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-F-P2-01",
+      "item_uuid": "f80a4aa3-cd51-48b4-8d4e-4a0a9f4d90f6",
+      "collection": "oral_flows",
+      "version": 1,
+      "content_hash": "15c6b49975dfbc1b1baf8dceb8ee4232c82e5cbbed0b40df7c63b23855240cdd",
+      "acs_codes": [
+        "PA.IX.B.K1",
+        "PA.IX.B.K2a",
+        "PA.IX.B.K2b",
+        "PA.IX.B.K2c",
+        "PA.IX.B.R1",
+        "PA.IX.C.K2a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-F-P2-02",
+      "item_uuid": "fe45a325-8a68-4253-93bd-f5c9b0ee4ea8",
+      "collection": "oral_flows",
+      "version": 1,
+      "content_hash": "dec547e315a8257ebac554497733b275121fe282c939d06371ca98ea98ed1ebc",
+      "acs_codes": [
+        "PA.VII.A.K1",
+        "PA.VII.B.K1",
+        "PA.VII.C.K1",
+        "PA.VII.D.K1",
+        "PA.V.A.K2d",
+        "PA.V.A.K2b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-F-P2-03",
+      "item_uuid": "d59abb10-13d5-4e11-b3b4-a99f7ed2e470",
+      "collection": "oral_flows",
+      "version": 1,
+      "content_hash": "a9addb6c87555e0870c42f573c917e5bc4bcdff58e5590953342d5980c5088c4",
+      "acs_codes": [
+        "PA.IV.A.K2",
+        "PA.IV.E.R1",
+        "PA.IV.B.K1",
+        "PA.IV.N.R1",
+        "PA.V.A.K2e"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-F-P2-04",
+      "item_uuid": "b3843cdc-3df6-4037-b107-e47c25e6d5b8",
+      "collection": "oral_flows",
+      "version": 1,
+      "content_hash": "56aa1bba6a36f7eb2f818979f42114207cac99bf02c1a35501dc0cca7854f21e",
+      "acs_codes": [
+        "PA.XI.A.K1",
+        "PA.XI.A.K3",
+        "PA.XI.A.K8",
+        "PA.XI.A.K7",
+        "PA.XI.A.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-F-P2-05",
+      "item_uuid": "5b3703ad-1d64-457e-b723-1d4514a97602",
+      "collection": "oral_flows",
+      "version": 1,
+      "content_hash": "ab7d0ead34fff676ed98581b78984db74281034c57a8742b0eed4109e8d6753c",
+      "acs_codes": [
+        "PA.VIII.E.K2",
+        "PA.VIII.E.K3",
+        "PA.VIII.A.K1d",
+        "PA.VIII.A.R2",
+        "PA.VIII.F.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-01",
+      "item_uuid": "5047facc-2b46-456a-a724-66f723d3fb60",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b4547cdd58f4e91ba065c392e673a577784c252791243069070a36cafffec06f",
+      "acs_codes": [
+        "PA.IV.A.K1",
+        "PA.IV.C.K1",
+        "PA.IV.E.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-02",
+      "item_uuid": "281f5e6b-60af-45eb-8341-2f1411c62a1d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "843a42618b94c1d7f9459592e67aef061200e4c27515a1a098f71b4fa0c4d8e2",
+      "acs_codes": [
+        "PA.IV.A.K2",
+        "PA.IV.C.K2",
+        "PA.IV.E.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-03",
+      "item_uuid": "3b0ed275-8f5d-40b1-ad22-67720fac8b67",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "d02415d8c6907f141cd22fa78c5008ec4c002c50a16662b162a7989857cfd06e",
+      "acs_codes": [
+        "PA.IV.A.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-04",
+      "item_uuid": "d52583d7-cc5e-4115-9fac-18f528ebb28e",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "469f8c08a0725629eafdc3b51f364b80709964589d072fb406eb1089c8ee202e",
+      "acs_codes": [
+        "PA.IV.C.K3",
+        "PA.IV.E.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-05",
+      "item_uuid": "3727205b-f070-48a5-92b8-f6dcd7e2eeae",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ddfb7b53648d5287ea8b80423d87040d0ae3b697a5bf92551624f16eccd44f68",
+      "acs_codes": [
+        "PA.IV.C.K4",
+        "PA.IV.C.K5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-06",
+      "item_uuid": "cbbc652b-0769-4db3-9bda-7902d05ff897",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ad56a3dfb66f430b09ac8358d10a913d5e3a0cad6c0dfe5ebd7d550c9a6a7977",
+      "acs_codes": [
+        "PA.IV.C.K6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-07",
+      "item_uuid": "e7fac04f-5d60-4e17-aac4-15d5d291aedc",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "07c68a4c65d2e7bfebd5eecad5915a2d942b073ea544e10413cb05f2943cb05d",
+      "acs_codes": [
+        "PA.IV.A.R1",
+        "PA.IV.C.R1",
+        "PA.IV.E.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-08",
+      "item_uuid": "a85f08b3-9907-48f1-ba1c-d9a27150806d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "7586b11210f55ce0918a40963668e5f2d868eb3669759cdb8724a3409126131a",
+      "acs_codes": [
+        "PA.IV.A.R2a",
+        "PA.IV.C.R2a",
+        "PA.IV.E.R2a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-09",
+      "item_uuid": "e7f1fd78-6778-4bf4-a411-dfe6342956db",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "f65dfc37e67dba7b6c9bab678cc4cea36fe7257b897f2413f510aa48c74548ec",
+      "acs_codes": [
+        "PA.IV.A.R2b",
+        "PA.IV.C.R2b",
+        "PA.IV.E.R2b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-10",
+      "item_uuid": "98b0ce60-f588-46fa-807c-0881495e025c",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "3c50a935d7ca085353dc812b1ab9b13ea9379450171cdd3003cfcb3a961e3f1d",
+      "acs_codes": [
+        "PA.IV.A.R2c",
+        "PA.IV.C.R2c",
+        "PA.IV.E.R2c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-11",
+      "item_uuid": "9be87cff-30b9-4487-b3e3-2dd38713968d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "302db615046b037f0f5f390e6ca809b29f72bd6ddc767ed2eba9c90fa25b829c",
+      "acs_codes": [
+        "PA.IV.A.R2d",
+        "PA.IV.C.R2d",
+        "PA.IV.E.R2d"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-12",
+      "item_uuid": "9398f3a2-d9df-4391-8729-7343c8df173d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "20b4540aeeb82041bb9bf1b4514ce43bb9010d5b05beb79413c485c2f388968a",
+      "acs_codes": [
+        "PA.IV.A.R2e",
+        "PA.IV.C.R2e",
+        "PA.IV.E.R2e"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-13",
+      "item_uuid": "f39cf5f4-9562-4c2b-b259-2df75919a9b8",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "7ff540d75f20d4b985f1568ab2d2eef9bbf4b3d842d88f2dbb0842eba767f8cc",
+      "acs_codes": [
+        "PA.IV.A.R3a",
+        "PA.IV.C.R3a",
+        "PA.IV.E.R3a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-14",
+      "item_uuid": "df641b9c-a58a-4a69-b8be-6db4884c4151",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "a2be71861f436fcf48866f639e333a652432f34d9c5da5f04ffc6a9c67af6c95",
+      "acs_codes": [
+        "PA.IV.A.R3b",
+        "PA.IV.C.R3b",
+        "PA.IV.E.R3b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-15",
+      "item_uuid": "47854597-c12a-464b-a947-b60a7d82b3ea",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9de1f72ad3a879c2030f8a3819b36b1547642ebd1bc6f700ad6aebfce61f1a57",
+      "acs_codes": [
+        "PA.IV.A.R4",
+        "PA.IV.A.R7",
+        "PA.IV.C.R4",
+        "PA.IV.E.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-16",
+      "item_uuid": "fcdff209-f327-42ba-b369-742edff462d8",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "66de6768016b77fc28226457bbf9e4a35eedc4237fca8b95ada1129ccd5fd5d2",
+      "acs_codes": [
+        "PA.IV.A.R5",
+        "PA.IV.C.R5",
+        "PA.IV.E.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-17",
+      "item_uuid": "93ee32aa-cc43-4fc6-bcf6-46bd0388d487",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b5d9a5bcdfaadf902226c3dbc1d4ea47df010980cdcd80173a4c0eeb04088030",
+      "acs_codes": [
+        "PA.IV.A.R6",
+        "PA.IV.C.R6",
+        "PA.IV.E.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-18",
+      "item_uuid": "518b60cc-01da-4f3c-8db8-d9d9366405bd",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ae87574c8a322522ab4654319e341f2803dd7ca044bf4053cab0baa1413936ed",
+      "acs_codes": [
+        "PA.IV.B.K1",
+        "PA.IV.D.K1",
+        "PA.IV.F.K1",
+        "PA.IV.N.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-19",
+      "item_uuid": "f2252ebf-393a-409e-990b-6b4484d69a36",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "1672ce5409cddd7fa311e9d7726ce25f7fe940181c0d46a273522064638a9c09",
+      "acs_codes": [
+        "PA.IV.B.K2",
+        "PA.IV.D.K2",
+        "PA.IV.F.K2",
+        "PA.IV.M.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-20",
+      "item_uuid": "2e1b8d6b-00c2-4a18-aac5-66ce782f1216",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "cb37949af1ccb2441fbe25b1fe295fe2166800c4e330455d5cba4e46e71477b0",
+      "acs_codes": [
+        "PA.IV.B.K3",
+        "PA.IV.D.K3",
+        "PA.IV.F.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-21",
+      "item_uuid": "23d3332f-5ce2-45fa-9849-d3fd05a96118",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "692d5dae297d7c30a72bc744be39b015d5980d569f57640859b7f28882623fef",
+      "acs_codes": [
+        "PA.IV.B.R1",
+        "PA.IV.D.R1",
+        "PA.IV.F.R1",
+        "PA.IV.M.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-22",
+      "item_uuid": "a2029e90-2998-4697-a4b0-c753b6240ec4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b0c139ca6cf99d51247fab01109b7b3b5a945e7eaca01bffe968e604f86b871c",
+      "acs_codes": [
+        "PA.IV.B.R2a",
+        "PA.IV.D.R2a",
+        "PA.IV.F.R2a",
+        "PA.IV.M.R2a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-23",
+      "item_uuid": "bc6b03d4-d18c-46a6-b560-a240de278c07",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "99253beb5de7a5a20b3a89c32c43542a0e1eb7aec5048529c9752026e0824570",
+      "acs_codes": [
+        "PA.IV.B.R2b",
+        "PA.IV.D.R2b",
+        "PA.IV.F.R2b",
+        "PA.IV.M.R2b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-24",
+      "item_uuid": "4bf99410-56e7-44f9-b210-7a6a2c783987",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "e21bec94ea01a28854bc8c8dcc7a5512b077efa97ab52f15c30a818b6ef530d9",
+      "acs_codes": [
+        "PA.IV.B.R2c",
+        "PA.IV.D.R2c",
+        "PA.IV.F.R2c",
+        "PA.IV.M.R2c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-25",
+      "item_uuid": "016f57e3-9353-4d85-82ea-de8fc08338f5",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "96ac37959bde9b3ddbcbab065a74e89df6123153dd39c3b1183a8eabd3f070e1",
+      "acs_codes": [
+        "PA.IV.B.R2d",
+        "PA.IV.D.R2d",
+        "PA.IV.F.R2d",
+        "PA.IV.M.R2d"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-26",
+      "item_uuid": "07350ab2-aa16-4a2b-aa45-cc7b1609869b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "140421ea47c6542751d3bae4288e07da74971812736aa80f55503c28cd11fd8c",
+      "acs_codes": [
+        "PA.IV.B.R2e",
+        "PA.IV.D.R2e",
+        "PA.IV.F.R2e",
+        "PA.IV.M.R2e"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-27",
+      "item_uuid": "76a83fd5-8f2f-4473-aed7-6e2d67f79a1a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9845921ec167b5f142af50b7ff679fc6164c4f88a31187f5f4a248a929ce5b62",
+      "acs_codes": [
+        "PA.IV.D.K1",
+        "PA.IV.D.K2",
+        "PA.IV.D.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-28",
+      "item_uuid": "994c64f9-16c0-44b0-8441-38c5ce966eaa",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "1895bc1f377b814f664fb01f2098db2a87f4096be34cc944ee834287ac4a2cb8",
+      "acs_codes": [
+        "PA.IV.B.R3a",
+        "PA.IV.D.R3a",
+        "PA.IV.F.R3a",
+        "PA.IV.M.R3a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-29",
+      "item_uuid": "4dde47f0-d64b-496e-86c6-086100de4044",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4b9e94b5a9bf2933236b65060f46f9f8a04989fd5de420acbf7191b983eda124",
+      "acs_codes": [
+        "PA.IV.B.R3b",
+        "PA.IV.D.R3b",
+        "PA.IV.F.R3b",
+        "PA.IV.M.R3b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-30",
+      "item_uuid": "8b1f0da4-e396-4e4b-9868-5d7f0f9a689b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "05ca7273b186202e78a676b93e1b3f4b3c3d845fcebefb156c305d7fb00d190d",
+      "acs_codes": [
+        "PA.IV.B.R4",
+        "PA.IV.D.R4",
+        "PA.IV.F.R4",
+        "PA.IV.M.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-31",
+      "item_uuid": "986fd1d8-1382-4ed9-893c-c24972c0d1b4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "665c23a7a59f7306e7b454e9bc903a4231e43c3bd37782f79541246360e2c213",
+      "acs_codes": [
+        "PA.IV.B.R5",
+        "PA.IV.D.R5",
+        "PA.IV.F.R5",
+        "PA.IV.M.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-32",
+      "item_uuid": "d40a936c-31bc-426e-879a-830d4ae6eee7",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "5403c81ebfa6d9b9566234c238cf47d6c7ebd590a0acc47cdc636a204f1e8266",
+      "acs_codes": [
+        "PA.IV.B.R6",
+        "PA.IV.D.R6",
+        "PA.IV.F.R6",
+        "PA.IV.M.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-33",
+      "item_uuid": "3368deeb-5cf5-42c6-a746-9acc1ea8acb4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b5c90846a474d026e0b93c6104b7e76105000cbb585c44d489c3ea67011ea311",
+      "acs_codes": [
+        "PA.IV.M.K1",
+        "PA.IV.M.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-34",
+      "item_uuid": "5a9e8413-c2ce-4322-8ff5-8eab35dd9af1",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "a3e1dd74be0e300293534c012f0b78ed6097525a1331e7fb545f3b295447cea2",
+      "acs_codes": [
+        "PA.IV.M.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-35",
+      "item_uuid": "ef57ce21-4e34-4cd8-8865-b007a78233f1",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b1da822044939e7e66cf9d6a89fb2315a9c2b5d0897e71fcd9111c63543efcc3",
+      "acs_codes": [
+        "PA.IV.M.R7"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-36",
+      "item_uuid": "861dc3cb-9947-4da5-8adb-b64f2b110238",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "944dcc2ebea99ef01dcbbe2f78b5b2c0d94c0272ad07e586a121d402bcaf32a4",
+      "acs_codes": [
+        "PA.IV.M.R8",
+        "PA.IV.M.R9"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-37",
+      "item_uuid": "38a707b0-1602-4c26-960a-eca877ce7783",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "92b7623341ff2e167a34dac9eafd07cfae81668ecf828ae17764476cdd4d2e13",
+      "acs_codes": [
+        "PA.IV.N.K2",
+        "PA.IV.N.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-38",
+      "item_uuid": "0f88bad5-1992-4d87-9f69-0f827e761ac7",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "163995c99bf6ef6b179d5dba7f300e12b2ddf50326c3097c18912cb75eb03c80",
+      "acs_codes": [
+        "PA.IV.N.R1",
+        "PA.IV.N.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-39",
+      "item_uuid": "64986b78-d570-4603-ba4f-33fb06c5574b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "3cad74da700ff170d9b013a0d52f9f6ac59ac1921d19c1fb09fb7b511d46b980",
+      "acs_codes": [
+        "PA.IV.N.R3",
+        "PA.IV.N.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-40",
+      "item_uuid": "eec2cd4f-e078-40ac-9075-0642732c31b7",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "700ee25d5757d54c5127d6a215570cb26cabc9c49efca1818bf6f42838d3737e",
+      "acs_codes": [
+        "PA.IV.N.R5",
+        "PA.IV.N.R8"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-41",
+      "item_uuid": "4b0094db-f615-4b52-8db0-96fe5b7150bf",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "a0e20b1604849c8ab5ca7307ff8765784fe4763130b350af6808334738d93080",
+      "acs_codes": [
+        "PA.IV.N.R6",
+        "PA.IV.N.R7"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IV-42",
+      "item_uuid": "0b0eb3f4-3278-4e74-b5ba-85d510e018af",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "790565b67fed5e5a588e12a7e0e5caad557e2ed4443a249902bfe5ae0b59b9ff",
+      "acs_codes": [
+        "PA.IV.N.R9"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-01",
+      "item_uuid": "d1c56c60-6b26-45dc-bfd8-00aca8e312e9",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8e4e10a41eb639fdec9f5799872434e1684e63c58f2ca972e245068abaffdff3",
+      "acs_codes": [
+        "PA.IX.A.K1",
+        "PA.IX.A.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-02",
+      "item_uuid": "78d96489-040a-41d0-972a-3fb642734b72",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "19c76ab49be53ce3c62e2e09eee998ad887a75d2231cd49b3444d9b20f207d8b",
+      "acs_codes": [
+        "PA.IX.A.K3",
+        "PA.IX.A.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-03",
+      "item_uuid": "4455021b-049c-4bf6-9522-5376b78d545c",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "85fa75055867f27450a7f69f310e800b47103acaf7c6210a3cd5d2e852b91c04",
+      "acs_codes": [
+        "PA.IX.A.R1",
+        "PA.IX.A.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-04",
+      "item_uuid": "a7576d78-5f6f-4e07-9882-9a2acb29c8dd",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "04518ed7aeb9d81b1f1b2a9d25a3e81989b88c783fa7bc4807e38e5d742996a7",
+      "acs_codes": [
+        "PA.IX.A.R2",
+        "PA.IX.A.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-05",
+      "item_uuid": "1820b3dd-5060-455d-a99d-7f1c95c6d8ef",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ed63dd8d0ff0a16bcfb18d8f474a78b9b259391f4061069f43561ee5d9546fe2",
+      "acs_codes": [
+        "PA.IX.B.K2c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-06",
+      "item_uuid": "2679c777-5912-4f74-a38d-1b39f74c4ccf",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "60f94c93a473a9c9c766df482b1ab701f21ed041bbcf400b1557fbc432c45347",
+      "acs_codes": [
+        "PA.IX.B.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-07",
+      "item_uuid": "a158294a-2b6f-46b6-9193-1916cffee09b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "61ebab081c1127edc380988c211d4d0a0378974d814dda0643953f8c09f636e4",
+      "acs_codes": [
+        "PA.IX.B.K4",
+        "PA.IX.B.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-08",
+      "item_uuid": "2f5e0d61-52ca-43b4-9283-271dbf985237",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "dfedad28dde66d5e27a0e87ad3f5fdd8c9ef546786a0a75d02e2ab3f79ebd8aa",
+      "acs_codes": [
+        "PA.IX.B.K5",
+        "PA.IX.D.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-09",
+      "item_uuid": "d3b12cdb-edc6-409c-830b-f7de5bab02cf",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ad68f371451a6b8cb17a894b6d0e2c56e852830ebca5671fd50c97020ed76184",
+      "acs_codes": [
+        "PA.IX.B.R2",
+        "PA.IX.B.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-10",
+      "item_uuid": "9778fb51-e375-4d0e-84d1-786bfb1e74a1",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "33a966b8a3a514849cfd3f5d596028d8516466d6ebb33e6616463b75326c90dd",
+      "acs_codes": [
+        "PA.IX.B.R3",
+        "PA.IX.B.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-11",
+      "item_uuid": "56876fa9-2008-4064-9b70-9fbbbbfd700a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "1154a837dbd6c832e229f4921f0949ba50ea854f6fd610a9f075c7b646e775c4",
+      "acs_codes": [
+        "PA.IX.C.K2d"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-12",
+      "item_uuid": "64640526-b482-4ffc-a806-8be5e5908a67",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ad52aaf49775d700e9b02ee38b8dfc3b8ce3099de26c5945dbdc8838a4dbda8a",
+      "acs_codes": [
+        "PA.IX.C.K2e"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-13",
+      "item_uuid": "9acd934c-2fed-4652-95e2-eae15959d87b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "97b2666ab0c3e16fe61d12593898701c993809d4a092f39e94dfcbe2358a9250",
+      "acs_codes": [
+        "PA.IX.C.K2f"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-14",
+      "item_uuid": "fe311b8b-e578-4aa5-a665-486528d216a7",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "7341731aa6c1800bec66216459258e21adcac77a4e5b63577b29a2010961bc6a",
+      "acs_codes": [
+        "PA.IX.C.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-15",
+      "item_uuid": "6479904b-7651-4f55-a3c9-9664afe15c69",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4bddd6e9e6d6f7feb0246e5b660029be137402f82cc7cfdaf364cc5a04b78142",
+      "acs_codes": [
+        "PA.IX.C.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-16",
+      "item_uuid": "29cdb1fa-046d-4331-9e7f-75a3301fdb66",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "3d20e39c6129ed5fc1786c0d397b8dae081037f54227410520dd1cf8aa90940d",
+      "acs_codes": [
+        "PA.IX.C.R1",
+        "PA.IX.C.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-17",
+      "item_uuid": "84d327e1-437b-40bf-9357-f2cf0e2328f4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "10686ff2da148846480e699fec6147b405b8e70f92e2ae827038ea3ebbac96be",
+      "acs_codes": [
+        "PA.IX.C.R2",
+        "PA.IX.C.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-18",
+      "item_uuid": "a28c186f-8362-4c47-bae4-4ce931f0a066",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "64fa955a4b4739853a60f264496320a87fe056289daab434a2645a5cd540e90f",
+      "acs_codes": [
+        "PA.IX.D.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-19",
+      "item_uuid": "12a78e33-9812-462b-b46e-7d39efa82491",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b56f0e76865f21381c551277a5882b786b819d99e1ea3a9438c3415bab06376b",
+      "acs_codes": [
+        "PA.IX.D.K3a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-20",
+      "item_uuid": "298d0da6-cc20-4af7-8ce4-afca673f499e",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "80a851875412c52526d28ec0fbc04af854ae2c5ab779f07f3edf64c5a6e6c9d3",
+      "acs_codes": [
+        "PA.IX.D.K3b",
+        "PA.IX.D.K3c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-IX-21",
+      "item_uuid": "695978c6-7f88-4664-b506-83c8a4998330",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4ac8bb62b719670499f080c20377b8d202b336ae5bfdd0b9fa6b93daa31d1b28",
+      "acs_codes": [
+        "PA.IX.D.K5",
+        "PA.IX.D.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-V-01",
+      "item_uuid": "8c2ba469-d5cc-48ac-a9bf-5cc2cd22fc67",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "eb1c4ac1eb6df4f0768797f7469e09ec1e97f6d809d1c779658eb6d9cf369f3a",
+      "acs_codes": [
+        "PA.V.A.K1",
+        "PA.V.A.K2a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-V-02",
+      "item_uuid": "15a479c7-7392-4faf-a3fc-c838b4775acd",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "267c512dbfdb7ead1a7dbf69cd7df05a2649661242a8ca8fa9f3920307c2436a",
+      "acs_codes": [
+        "PA.V.A.R1",
+        "PA.V.A.R2",
+        "PA.V.A.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-V-03",
+      "item_uuid": "fefb9d39-1c85-46ad-af0f-0c54e660ffde",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "7df2da0da6a9f2da74daa668532980eaa10bb9a2b59b6e78e12d6bb28295c985",
+      "acs_codes": [
+        "PA.V.A.R3",
+        "PA.V.A.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-V-04",
+      "item_uuid": "76f6d6f0-b9d8-4c3c-802f-56cf5da6a92b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "1f81b3ad420fbd47ef4b630458e9dbf87b0e00df9d5f9ac9e61cec6c67c8d7ce",
+      "acs_codes": [
+        "PA.V.B.K1",
+        "PA.V.B.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-V-05",
+      "item_uuid": "6d3db7d1-547d-47d9-859d-87beb90bcda6",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "93a74514e39f9d1f569d87a18aee995267cecee29245f20080db4f50db63e431",
+      "acs_codes": [
+        "PA.V.B.K2",
+        "PA.V.B.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-V-06",
+      "item_uuid": "d320518e-afe8-4e74-a8a5-02152624eef9",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "c7911c8ae41d40bb1cf5c891a0392194be79268b8786f5b6622c2ad9e234e2e1",
+      "acs_codes": [
+        "PA.V.B.R1",
+        "PA.V.B.R2",
+        "PA.V.B.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-V-07",
+      "item_uuid": "a5c55ede-b178-4ca6-8b4b-b497acd4ec02",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "37b314db6b08d205e9e0712c61533c476596bf6d7b8dd9e7ae0fe4192596fcc1",
+      "acs_codes": [
+        "PA.V.B.R3",
+        "PA.V.B.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-01",
+      "item_uuid": "76beb4f3-f800-49b4-852d-4f07ac2eef6b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9b582833356080f1a23a65c992acc28a7d1a4ade3306e4b3c02000b8fd222d0e",
+      "acs_codes": [
+        "PA.VII.A.R2",
+        "PA.VII.B.R2",
+        "PA.VII.C.R2",
+        "PA.VII.D.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-02",
+      "item_uuid": "de7765a5-06a3-4bd8-a2e7-975b1e9541ea",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "aa93672f61eb2f0934cfb3d604bd2bd98710b996a443198e444a4c8d260f1666",
+      "acs_codes": [
+        "PA.VII.B.K4",
+        "PA.VII.B.R4",
+        "PA.VII.C.K4",
+        "PA.VII.C.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-03",
+      "item_uuid": "91637c92-2d03-4cfd-8e65-071707de66e1",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9632129780542bb3a97964da52af40fa499f0652c3b5f10ad2476b3d017eb259",
+      "acs_codes": [
+        "PA.VII.B.K2",
+        "PA.VII.C.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-04",
+      "item_uuid": "78c89631-ade3-4386-a7c3-5428ec2e1af0",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "10314b4f5882624b60fbcc8ff4a6057e23a19ce726f6d4e532667c0b6fc3b834",
+      "acs_codes": [
+        "PA.VII.B.K3",
+        "PA.VII.B.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-05",
+      "item_uuid": "b4a4baa8-c7fe-4e70-8574-706b7ff38c3a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "5958399441b586d399b8f52011a8d35d059d9308f7f8105932099eab5d7304d6",
+      "acs_codes": [
+        "PA.VII.C.K3",
+        "PA.VII.C.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-06",
+      "item_uuid": "73456cb2-e0ce-4f15-b516-e9219cb52165",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b8ea17e669c62e52aca9058d03ef06205cb82cb5b23f053a1176da0d22ad2fe6",
+      "acs_codes": [
+        "PA.VII.B.R5",
+        "PA.VII.C.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-07",
+      "item_uuid": "6208e420-017e-4293-b04a-49979d80c9d8",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "95f57ca292fdb43645b37c56065a1d488d9d185a55f8045bdf9c2d598ab851e1",
+      "acs_codes": [
+        "PA.VII.A.R1",
+        "PA.VII.B.R3",
+        "PA.VII.C.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-08",
+      "item_uuid": "86eb56e5-c8f4-46ef-9a7c-720ccaf9e30d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "fc37f45c81b531075cb71dac48b3d7bad803bf277f17da7d4ccd82fb1e93e93e",
+      "acs_codes": [
+        "PA.VII.D.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-09",
+      "item_uuid": "88907e48-62a0-4d39-82d0-ce58e76255e2",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "dc7ee742d3ae9baea1f3a37d7638478b73b66d1bf10cb6d2bf127fbaa0f0969f",
+      "acs_codes": [
+        "PA.VII.D.K3",
+        "PA.VII.D.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-10",
+      "item_uuid": "f3e615fd-7296-438d-ad5e-8a34fbe225c0",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "5ac60ec45253882ab6d902ce6fb9ea75b748fcc75018fa4b8fdf2f7ea4219f79",
+      "acs_codes": [
+        "PA.VII.A.R4",
+        "PA.VII.B.R6",
+        "PA.VII.C.R6",
+        "PA.VII.D.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-11",
+      "item_uuid": "09dc103a-102c-45ac-83b5-f8f08232c362",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "777ed24bce65f5491f2ac342c67402e219bea12eb7c80d251361d911d180db08",
+      "acs_codes": [
+        "PA.VII.A.R5",
+        "PA.VII.B.R7",
+        "PA.VII.C.R7",
+        "PA.VII.D.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-12",
+      "item_uuid": "943f31f5-14f7-468b-8715-2a5acf86f354",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "d6b80257871bd85ae7a4dfa94696c727402eb8e3ffc918c2642a0d56b20ece80",
+      "acs_codes": [
+        "PA.VII.A.R6",
+        "PA.VII.B.R8",
+        "PA.VII.C.R8",
+        "PA.VII.D.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VII-13",
+      "item_uuid": "a98cfb1f-20be-43ad-9f7a-455f07d41994",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9cb9f7dc2b9d31675174bbeb8702b411954ad58e0af8a1befb7461d83f937544",
+      "acs_codes": [
+        "PA.VII.A.R3",
+        "PA.VII.D.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-01",
+      "item_uuid": "b373768d-5218-486c-abe2-f6bbe711538a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "944af40d5396d0f2e89a89a2a446a246d9fa7679ccec8e71f9191b649710749e",
+      "acs_codes": [
+        "PA.VIII.A.K1a",
+        "PA.VIII.D.K1a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-02",
+      "item_uuid": "3a25f764-c705-4dca-a892-ec6d5346c3d4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "529c54404619be2cf9821e4aa7a70113fc383ec73f56765343075df51826383c",
+      "acs_codes": [
+        "PA.VIII.B.K1a",
+        "PA.VIII.C.K1a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-03",
+      "item_uuid": "7d71ad9b-265e-4106-8cc3-a787845a6a57",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "87c02cdfd15a22e84eccfac74e5069f331b5d1642d1156bf94fb3aaa94335cb9",
+      "acs_codes": [
+        "PA.VIII.A.K1c",
+        "PA.VIII.B.K1c",
+        "PA.VIII.C.K1c",
+        "PA.VIII.D.K1c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-04",
+      "item_uuid": "19458273-f46d-47d8-a5a7-fc306a41b84a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "c49d94a29d7f38214aca0964d8d76a46fff66d50f87da500262c84fca23a45ed",
+      "acs_codes": [
+        "PA.VIII.A.K1b",
+        "PA.VIII.B.K1b",
+        "PA.VIII.C.K1b",
+        "PA.VIII.D.K1b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-05",
+      "item_uuid": "94730c9b-7d9a-4130-bb80-3d9ddb42f0c3",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "27fab9a79adda1ffe4d667e0a4122c208a7398fca7fcdf42509f03422ea2ba59",
+      "acs_codes": [
+        "PA.VIII.A.K1d",
+        "PA.VIII.B.K1d",
+        "PA.VIII.C.K1d",
+        "PA.VIII.D.K1d"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-06",
+      "item_uuid": "884a89ab-9d81-4093-b436-385ecc6d4141",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4947cab464a20400282020a98a8e2eb571bcce36c6425791292a8d6019171411",
+      "acs_codes": [
+        "PA.VIII.A.R1",
+        "PA.VIII.B.R1",
+        "PA.VIII.C.R1",
+        "PA.VIII.D.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-07",
+      "item_uuid": "0aadac21-a1e5-4fcf-a68e-5a30a602199a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "caf2756b9c17d0bc66977c8df81ac6a4b79af33e0b0a5ffc5a598b5f36884643",
+      "acs_codes": [
+        "PA.VIII.A.R2",
+        "PA.VIII.B.R2",
+        "PA.VIII.C.R2",
+        "PA.VIII.D.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-08",
+      "item_uuid": "ec0b6712-845f-42ae-99f5-04e7f36acd44",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "2d261c4c22736cae17ae238af5087254bf26a8dce7d2113a8740468c3c008269",
+      "acs_codes": [
+        "PA.VIII.A.R3",
+        "PA.VIII.B.R3",
+        "PA.VIII.C.R3",
+        "PA.VIII.D.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-09",
+      "item_uuid": "bb43d484-4bb1-4734-9573-be1b9f95d340",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8c1585166a32ff24c4d83bea762421d7945741cad3b7bdab3a0d69ade3176740",
+      "acs_codes": [
+        "PA.VIII.A.R4",
+        "PA.VIII.B.R4",
+        "PA.VIII.C.R4",
+        "PA.VIII.D.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-10",
+      "item_uuid": "e7fd7cbd-4a2e-4fcb-b15b-c5edb7c46540",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "74849aee21c8c7e0007904c6f51c2ac0d43098aba0a0ec01d1bb0544d4642c89",
+      "acs_codes": [
+        "PA.VIII.A.R5",
+        "PA.VIII.B.R5",
+        "PA.VIII.C.R5",
+        "PA.VIII.D.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-11",
+      "item_uuid": "090b693e-16d0-4c47-8c83-363b12bc1f2f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "410462733189368910a7b9a92ab6020e7ae832ce1dcbdb104cb2c9dd2d5ff788",
+      "acs_codes": [
+        "PA.VIII.A.R6",
+        "PA.VIII.B.R6",
+        "PA.VIII.C.R6",
+        "PA.VIII.D.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-12",
+      "item_uuid": "224423ff-1a27-4329-bee1-2aa688d0a968",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "f12d984d7aa9695ee8dd3af526e61135f1ba9a0453da4d4aa4efdcba4e6fc789",
+      "acs_codes": [
+        "PA.VIII.A.R7",
+        "PA.VIII.B.R7",
+        "PA.VIII.C.R7",
+        "PA.VIII.D.R7"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-13",
+      "item_uuid": "608f3155-5c4c-45d5-baf7-eb35db11e0af",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ec7095e46084b07c25b50186e8eb478bb8db303705589146cc5a146bf5e57943",
+      "acs_codes": [
+        "PA.VIII.A.R8",
+        "PA.VIII.B.R8",
+        "PA.VIII.C.R8",
+        "PA.VIII.D.R8"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-14",
+      "item_uuid": "61aab992-0df5-48d2-8b04-a3030932e479",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "46b2cdddc32b27ac33af7d7d33e82da9801e4c7912a45e7c5dfba146a8c98441",
+      "acs_codes": [
+        "PA.VIII.E.K2",
+        "PA.VIII.E.R9",
+        "PA.VIII.E.R10"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-15",
+      "item_uuid": "903e812f-98c0-43f5-b1bb-4a3d4b4f6e39",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b166aee54a419169368f46d8541668c6ec5e60f2ead1661c3a1c653ea61d4fba",
+      "acs_codes": [
+        "PA.VIII.E.K3",
+        "PA.VIII.E.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-16",
+      "item_uuid": "635d7ec5-93a7-4c86-a53b-6fd5d366620e",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "f03d11ab5d0a5af988b537251a99718a2db125382c17ea815687f7a87b8046da",
+      "acs_codes": [
+        "PA.VIII.E.R1",
+        "PA.VIII.E.R3",
+        "PA.VIII.E.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-17",
+      "item_uuid": "6f9217e6-a8a8-4377-ac9e-91bef9640882",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "6d440013cd562cf06baaa125b25eca1a6fbf8a423c5380ca85063ab803bdc6da",
+      "acs_codes": [
+        "PA.VIII.E.R5",
+        "PA.VIII.E.R7",
+        "PA.VIII.E.R8"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-18",
+      "item_uuid": "263a59a8-6c73-4e0b-a5f6-5f28c7c00e3e",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "df4acace5210baa6ddde63119fe4dec2244eb0751aa4674c28780569e7e64268",
+      "acs_codes": [
+        "PA.VIII.F.K1",
+        "PA.VIII.F.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-19",
+      "item_uuid": "a4ae1623-cd22-421b-a954-3de4309da330",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "e107f7dc3f54fef46920a1c7f872fa3d7029d656840bc3386088934957a4c339",
+      "acs_codes": [
+        "PA.VIII.F.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-VIII-20",
+      "item_uuid": "c92afa20-a5ab-4f46-a861-be2287b3c097",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "1c04670aa83d9228d330a8a2182c4a718f9604eab9db6d413291617aadfaa1d3",
+      "acs_codes": [
+        "PA.VIII.F.R1",
+        "PA.VIII.F.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-01",
+      "item_uuid": "7a961214-2f9f-44a8-80c1-a760b0ddc278",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ced9e9616cb277e5e91db1e0e01786703d21afd1ff44dbddcd2f8fb39a859bb1",
+      "acs_codes": [
+        "PA.XI.A.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-02",
+      "item_uuid": "6f7e8417-080f-4c22-bf1f-15eddf69b87b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "62e425a0158c51d96274ff7c06381f593fe8a39e04190ee17cb108f510d23507",
+      "acs_codes": [
+        "PA.XI.A.K3",
+        "PA.XI.A.R7"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-03",
+      "item_uuid": "7196229f-3fa7-4c89-8e41-d94e66fbd088",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "6bc90d0916414021e538db790985831c832abc793c0c26b7ce031bb527926d04",
+      "acs_codes": [
+        "PA.XI.A.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-04",
+      "item_uuid": "a6962d51-8ede-4a5a-b846-7c21be194769",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "fd0c399ab2942d61b171be36cfa6cfea4b4e3e8135febc48afdfaee2083741b0",
+      "acs_codes": [
+        "PA.XI.A.K1",
+        "PA.XI.A.K5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-05",
+      "item_uuid": "4a74a188-a425-4e7b-8c95-fd3f02021ecb",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "5992380c0147f8f4f06d2d4dfe85776a08b7002f6462156053c0a707ed898808",
+      "acs_codes": [
+        "PA.XI.A.K6",
+        "PA.XI.A.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-06",
+      "item_uuid": "8a30096d-a335-45c3-ac1c-d3a042868986",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "bfb41dfbe6ee77137edf2d0156919ceed6cbf0eaa3f530b993821c9b1128c38d",
+      "acs_codes": [
+        "PA.XI.A.K7",
+        "PA.XI.A.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-07",
+      "item_uuid": "21a81157-b5a6-4fea-82e8-80827f688002",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8653c5c6e56f3d71391233fd8fb514d1d5e6d7655587fa59f7c0baf30f60d5b5",
+      "acs_codes": [
+        "PA.XI.A.K8"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-08",
+      "item_uuid": "ce0faacf-af87-48a2-b157-3b06570efe45",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "a9f281a33f20a90b2c623a1184c8fae6c7b49b330550b6051097dc71b810deb5",
+      "acs_codes": [
+        "PA.XI.A.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-09",
+      "item_uuid": "bd7dbacf-9f6c-4278-952b-995daa51dd52",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "e1c01e696fef20a4f2d8c5332e550bcbd7371a9584c93c1f5dc6f533da4a154c",
+      "acs_codes": [
+        "PA.XI.A.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-10",
+      "item_uuid": "fb14fe6c-fd2a-45ec-9e49-16d7f5a0c356",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9c5103c20724b869bc5beb79b747d575967c93397d59903d67927a348ad2f7d4",
+      "acs_codes": [
+        "PA.XI.A.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XI-11",
+      "item_uuid": "8964a8cd-aad5-4a5a-aea2-e8381fa52e8b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8d4edbe425242327eda06913ef6cb1efabef7423be7f6582eec31663abc93a7e",
+      "acs_codes": [
+        "PA.XI.A.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XII-01",
+      "item_uuid": "d30e6116-4db1-448f-b1d0-51a25b14cd15",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "093aa8a633712456e12518c7821f6f2b305fa202090e5987ea980e6b44d31f16",
+      "acs_codes": [
+        "PA.XII.A.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XII-02",
+      "item_uuid": "a004e234-c029-4b62-8339-acb242452559",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "6c4ab56eb27c08513fd52b4bf705c21312fcba78bce5fd58ae6db3d170e71ed0",
+      "acs_codes": [
+        "PA.XII.A.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XII-03",
+      "item_uuid": "8946f664-a0c1-4c4e-bd38-981471a1f352",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "cf45c888da4edcd0ad71f7bfc09086364d280a29a50c609414d6c963808de64f",
+      "acs_codes": [
+        "PA.XII.A.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XII-04",
+      "item_uuid": "1c6df70a-8053-4646-9d47-5c570f084533",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "c09efd4b55bf4a754edb2400aa8eddb603fd13a66419f8ea222c649f1ab8178a",
+      "acs_codes": [
+        "PA.XII.A.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-GAP2-XII-05",
+      "item_uuid": "84bc7e90-1faf-4adf-9c58-811dcb8d8d43",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9a22ad35459ac7db53265f292ea424e4c1bc6f0981112f08910ff295f2188b3a",
+      "acs_codes": [
+        "PA.XII.A.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-A-001",
+      "item_uuid": "76d2ba5f-ea51-4491-bd17-5a5c38ec11b5",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "6c95cc734169ed85a0d5804c7fa34b686d2458de6ff222e04fcda8302f3ac024",
+      "acs_codes": [
+        "PA.I.A.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-A-002",
+      "item_uuid": "2d831532-69ab-4e36-94d3-ba496490aecc",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "16605a66574896699778bc5ade7b51f0d094685179e92c606563205d74ff5566",
+      "acs_codes": [
+        "PA.I.A.R2",
+        "PA.I.G.K1g"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-B-001",
+      "item_uuid": "3cd782e4-4252-422c-b60b-dbe8763db06a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "5b64bdbcd3f287d7ff67e7a1a483742dc93b827a724b3cf016463953a8ef899a",
+      "acs_codes": [
+        "PA.I.B.K1c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-B-002",
+      "item_uuid": "cde2c64e-427d-4857-8936-562d97a3522e",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "63a97eff164bdd692e54474caa33cac111c75b571a011ca36a2e216d60c05059",
+      "acs_codes": [
+        "PA.I.B.K1d",
+        "PA.I.B.K3a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-B-003",
+      "item_uuid": "1ab19cb8-95d3-4053-adbf-cbe2dd73997f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "e01fa542a84a1592572a25f68ae2c49d6b2fd42ceee43c05ecb087d124067c56",
+      "acs_codes": [
+        "PA.I.B.K3b",
+        "PA.I.B.K3c",
+        "PA.I.B.K3d"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-B-004",
+      "item_uuid": "62e9711b-0cf9-4ab0-85be-c0fa8022be80",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9a84e7e5c999dd36df3683e58fc0f6333a5e1cfd8cb6d4329e6b2b48a59eb597",
+      "acs_codes": [
+        "PA.I.B.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-001",
+      "item_uuid": "cc214ab3-8eba-400a-8c01-80bc36a67c32",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "887670399ec38d2e1fb01a4ccadf5ac38dad7060ca524cbe78e68307b36c557d",
+      "acs_codes": [
+        "PA.I.C.K1",
+        "PA.I.C.R2b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-002",
+      "item_uuid": "116b584a-9b76-4b2c-afab-49a9a669fd7f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8f3e7b839c68a80e5f691fb5b7e026d3655632d425ac9b51eed19dfaa3e7f315",
+      "acs_codes": [
+        "PA.I.C.K2b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-003",
+      "item_uuid": "f675a577-bddf-46dd-b79b-e43cf93a85cb",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b4737eb152b3f9b9c9fb8b9e5b4b0ed7b2768d3aa5387414333ad79ac00ceee3",
+      "acs_codes": [
+        "PA.I.C.K2f",
+        "PA.I.C.R1c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-004",
+      "item_uuid": "707d556a-6863-47ef-b8a2-2e9e2af503b4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4f1e8c637edf8b76da5a87ffcd57393db5d340ed7b72c97c07a1a817f7387cf2",
+      "acs_codes": [
+        "PA.I.C.K2e"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-005",
+      "item_uuid": "3582a0de-758c-4efe-9dc7-f3b3322c7eaa",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "585eeeb9a3000f4488fcd3ca0fe6a2e1d12382afcc1030ab8d24cf4a7f75331e",
+      "acs_codes": [
+        "PA.I.C.K3b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-006",
+      "item_uuid": "27e11cbe-eedc-4501-b5ae-86436ae1272f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "c8c79fba8587e2c82a555031a1b7927e985d9452cb5a0bc50688f6bebcb4f633",
+      "acs_codes": [
+        "PA.I.C.K3c",
+        "PA.I.C.K3d",
+        "PA.I.C.K3a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-007",
+      "item_uuid": "cf3aa58c-f9eb-4e19-9479-e4684fd1e33b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "d7279220d8143b0f291c2a6cf9c447b27830137ad7fa1af15408dd7d19a31b68",
+      "acs_codes": [
+        "PA.I.C.K3e"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-008",
+      "item_uuid": "b884e1f3-a11d-4740-914a-717c7b7d41cf",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "e8a5adccc3dcd645125a3e44109a65599a643724503899cbfe99af8aeb27ff9f",
+      "acs_codes": [
+        "PA.I.C.K3f"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-009",
+      "item_uuid": "8604a589-345f-4658-aa9f-f156c02bc29f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "162f596d171c3a6003ea0aa32346f54b7edd5ffe71064bcb985f1399b4774850",
+      "acs_codes": [
+        "PA.I.C.K3k",
+        "PA.I.C.R1c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-010",
+      "item_uuid": "04ead274-0582-4a13-83b6-3831d0a2614f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "f22d7fc624b3baee84f04a3d98c24d8fa548b3a2404d807a0436945c8ac63641",
+      "acs_codes": [
+        "PA.I.C.K3l"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-C-011",
+      "item_uuid": "7bb74518-9e14-453d-9ccd-11f311d497cc",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "fe87da47d402daa872ea2025873354aaa42abf3659520a8e08a0a2634d3830df",
+      "acs_codes": [
+        "PA.I.C.K4",
+        "PA.I.C.R2a",
+        "PA.I.C.R2c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-D-001",
+      "item_uuid": "4c6314cf-a6bb-4397-8d64-99dd40ec9169",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9707b933dca3d3e6a7c43bcc4c6388d9d94149ae4288a5e7ee69dde7f195fe91",
+      "acs_codes": [
+        "PA.I.D.K2",
+        "PA.I.D.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-D-002",
+      "item_uuid": "63db4987-6341-45f8-8ab1-23258dd1eabb",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "cf6cb9641ee45d513afb121205a0a1b87ab7827625ed8fbb4aa422156caff5f0",
+      "acs_codes": [
+        "PA.I.D.K3b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-D-003",
+      "item_uuid": "ba67f147-d98d-492b-95df-8f6463e9e684",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "01f1796df39b2fee6eca0199bd183a5d91b20d86f3bfad2cf42b2b905a7a51dd",
+      "acs_codes": [
+        "PA.I.D.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-D-004",
+      "item_uuid": "3e7daf2b-1059-4bec-b2ed-b6b41155fc04",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "3fede12573d0c1f9d96de5b7cfe92818814607388cc7ea72f099f4871f2bc605",
+      "acs_codes": [
+        "PA.I.D.K6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-E-001",
+      "item_uuid": "39d5e46e-1ea7-4487-ba4d-c17e1ba7ea8c",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "fcb0979c2e9cf4796b011976eef4423a61e7c6822592a984dcc6156d8854c564",
+      "acs_codes": [
+        "PA.I.E.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-G-001",
+      "item_uuid": "ddbf6a73-e00a-4801-8556-0f494448ce29",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "2f47e828448cbb656071927171fe21857a5f74459ff2693b98638042718a890f",
+      "acs_codes": [
+        "PA.I.G.K1d",
+        "PA.I.G.K1e"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-G-003",
+      "item_uuid": "19e3a09f-9254-4d3f-b69b-80f15f25d671",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "5f2979547fe3a093b2c670234fcfe792bc2b89378b844e9eb6b0fa444493b4fc",
+      "acs_codes": [
+        "PA.I.G.K1j"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-G-004",
+      "item_uuid": "5baa1344-9f1c-45eb-ae61-8ec22e5de504",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "3f7847e01733ce87c5b8b5753379a9deba237ef72471473c5fa2ececf828bf30",
+      "acs_codes": [
+        "PA.I.G.K1l"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-I-H-001",
+      "item_uuid": "e1e0c18c-b2d7-4c7e-9dc4-d1f51fe9e3b8",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "009fdfcac40c5be71d0924228f76fe176cfbd544d7c47bd2b524a9853479e9cf",
+      "acs_codes": [
+        "PA.I.H.K1k",
+        "PA.I.H.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-A-001",
+      "item_uuid": "2a783033-46bb-44e2-b151-be36d9e2740e",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "bf88acfa6489b2b13244726db53759b23b28ab6a6ebd3a6ac3578408bc870c12",
+      "acs_codes": [
+        "PA.II.A.K3a",
+        "PA.II.A.K3b",
+        "PA.II.A.K3c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-A-002",
+      "item_uuid": "1b3d1608-a392-40e3-ba18-3754214ee61f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "7d044f9731d7b91bcee4af3a577df6d8b5cd4de3e41b6b42230125d1a224232a",
+      "acs_codes": [
+        "PA.II.A.K3d",
+        "PA.II.A.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-A-003",
+      "item_uuid": "d93f345d-5e98-4735-82a9-e043345333cf",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "30ed157ac4f93e29087f92d947bd9974e9a5c8e22bf85620deb786d29608d372",
+      "acs_codes": [
+        "PA.II.A.K4",
+        "PA.II.A.R3",
+        "PA.II.A.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-A-004",
+      "item_uuid": "d995a72c-54fa-4e48-a436-6d2f7ff38420",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "3628160ed52bdcd3af707e35475c8dd2571ff50c811c34f3adcc1732168e5dd7",
+      "acs_codes": [
+        "PA.II.A.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-B-001",
+      "item_uuid": "8c8b7658-9361-4981-9959-6bc3a786a82f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ea13cea41f36506782f80b42492f3f9459c572fae0ec2d979d4df697eee3dcd1",
+      "acs_codes": [
+        "PA.II.B.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-B-002",
+      "item_uuid": "67ad93d5-0d43-409b-92ee-df53892a0488",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "7cdde025227a2736ff83eb477e8b117566940a279323d69aac86a26e3443717d",
+      "acs_codes": [
+        "PA.II.B.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-B-003",
+      "item_uuid": "b1e28027-251b-4fcb-8704-7c60a157c20e",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ae67bfccbe18eaa7c8daa6bd67b15016702ef2068c2e8ddb1bb19cd5900d598d",
+      "acs_codes": [
+        "PA.II.B.K1",
+        "PA.II.B.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-C-001",
+      "item_uuid": "0f4f7d10-1b05-4f9a-b70f-e3386cb0c1f6",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "6055a65a870dc8869d4de906b667bceaec0aaa2e694c081ca31dee7ddb98a29b",
+      "acs_codes": [
+        "PA.II.C.K1",
+        "PA.II.C.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-C-002",
+      "item_uuid": "a28441b5-daae-4b4f-bd0c-7ca87c991ad0",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "55653673f9f956374a6a1c8425fdea54519aa539330e3fd36352ddf63ceaff6a",
+      "acs_codes": [
+        "PA.II.C.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-C-003",
+      "item_uuid": "86e82d1d-9238-47a9-8ec3-bbac49be191f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "0a097aa1dc2ec4544fdbc761e76f2246a9cb42d18692ea54891ca77892a97332",
+      "acs_codes": [
+        "PA.II.C.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-C-004",
+      "item_uuid": "4568b451-1eff-4f86-b425-bbb055539c8b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "d3c3acb5f694929acc59d136ed5d291a1e342bc4e970a36f45e48056e1a7f542",
+      "acs_codes": [
+        "PA.II.C.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-D-001",
+      "item_uuid": "19f023f8-e19d-4015-b9ad-4a9352d88ac2",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "434cb3042f36b31525dd8d9498b6b0274f1c2ace5e02c64c569857a91031ce85",
+      "acs_codes": [
+        "PA.II.D.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-D-002",
+      "item_uuid": "0836e7ba-e986-4c25-a460-82cbfa5342d0",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "77d7c41cce5e768cd6cb3fcc388e7b6e3e99b97e555e3ac0790a87b650b95550",
+      "acs_codes": [
+        "PA.II.D.K4",
+        "PA.III.B.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-D-003",
+      "item_uuid": "923a78e0-6ed6-455a-8df6-72fdca42a812",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "121c14dfdd4916a99c06fece42f821d053dbaf864d0770c80b0ab8ae343f0484",
+      "acs_codes": [
+        "PA.II.D.K5",
+        "PA.II.D.K6d"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-D-004",
+      "item_uuid": "fd781d58-2090-445f-81ff-088bb639d908",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "e25fdd7ee397df2d5683e0ae8b718c1f93fb022f732b5438401698d8499faa0c",
+      "acs_codes": [
+        "PA.II.D.K6a",
+        "PA.II.D.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-D-005",
+      "item_uuid": "ba75b0bb-7d76-4238-9f97-1faba8eb66cc",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "0e57ca5cd675896b0a2b94b0f2e7509e64b24c6008f9d05fbeefe6b783ae5409",
+      "acs_codes": [
+        "PA.II.D.K6e",
+        "PA.II.D.K6d"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-D-006",
+      "item_uuid": "ce4e425f-8b99-4148-9431-7e21a7cdd99a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "a0b8222b432928a846f1fe51892a22278304462e12a67e5ff58a46299f1647fd",
+      "acs_codes": [
+        "PA.II.D.R1",
+        "PA.II.D.R2",
+        "PA.II.D.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-F-001",
+      "item_uuid": "da2ae378-28a6-45a6-bf06-725ece1ff885",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ed2701cfe76d3cf4396c211c0953f8259dd0d94f5c82cc163044e51b488582b1",
+      "acs_codes": [
+        "PA.II.F.K1a",
+        "PA.II.F.K1b",
+        "PA.II.F.K1c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-F-002",
+      "item_uuid": "9c9b47ae-753d-4aa8-89d3-dc923e357383",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "43aa385b85e564a87706b88b9d47f307c6a44dd446be9fb85d9d638087f5da27",
+      "acs_codes": [
+        "PA.II.F.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-II-F-003",
+      "item_uuid": "aaecbb7f-548f-413a-a5b4-224fb43ec712",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8cae788964b0ef12b222c1d11f4b3654a1e3a2a938e0a8fa95dd505e7f0eafb2",
+      "acs_codes": [
+        "PA.II.F.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-III-A-001",
+      "item_uuid": "e78102b6-af55-49b0-9605-0c28b11a9e13",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8aa6917df44b9f6ca6d178ed774cb7b7d98dfd4f1bdc2e278098fa7ba9684061",
+      "acs_codes": [
+        "PA.III.A.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-III-A-002",
+      "item_uuid": "82154eb2-b11f-42dc-97f8-8fb89bd101ac",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "949ac144086e711f613ec05730a6f74bf717b20096c171e83bb31d97e5c4b809",
+      "acs_codes": [
+        "PA.III.A.K2",
+        "PA.III.A.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-III-A-003",
+      "item_uuid": "a57f7691-0e6d-43f4-8363-e59dcffee8fb",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "63079a7690decd9d62d40b860bbae1576a389d07556df2aec4a2aeed85de8ba8",
+      "acs_codes": [
+        "PA.III.A.K4",
+        "PA.VI.B.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-III-A-004",
+      "item_uuid": "4ea8d4db-5aa0-4ae6-81d8-5b5aac381438",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "d4593f6eeb263a5204828402a40dfc9f594a34071c619add099dfaf580a2d1f3",
+      "acs_codes": [
+        "PA.III.A.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-III-B-001",
+      "item_uuid": "c43c00c2-06c6-4117-84d9-144b289d08fb",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "84a3adbae6c2f688c23a7263c6f6711bff72d728558faa98796fc8576a01e19d",
+      "acs_codes": [
+        "PA.III.B.K2",
+        "PA.III.B.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-III-B-002",
+      "item_uuid": "ef58c365-e3e0-41c5-a93e-f2a89e1130a9",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4fbbb4dc8dcd39b5e409e3e52f055151f942a13315504ab938e2e00849b3ae22",
+      "acs_codes": [
+        "PA.III.B.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-III-B-003",
+      "item_uuid": "000b6c21-185e-4020-8885-fef1af9f9b96",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4530050ebfa0c82cf2831c8acfe5bbcf9a17044806759d8abc2cce7027af65d1",
+      "acs_codes": [
+        "PA.III.B.R1",
+        "PA.III.B.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-acsys-11",
+      "item_uuid": "e4ce808b-aa78-4d47-b42e-f47ae93dd5a7",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "69267f96a6fc705bad626daf4c1f9044b2c49260d5f3060d141b43630b533f39",
+      "acs_codes": [
+        "PA.I.G.K1h",
+        "PA.IX.C.K2c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-acsys-14",
+      "item_uuid": "a993d63a-15ba-42da-8002-5c5ff0d6d8a4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "d1b106be75d22084840b6361e666f208b6d88c037d52ed14fb5a67759d8a6c29",
+      "acs_codes": [
+        "PA.I.G.K1b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-acsys-21",
+      "item_uuid": "f04f015e-ba19-4655-951f-c79b4989b1e6",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "73eb4f0705e9ddb34df114595c454bd89fd2e643a1f72f3af567a0dbfc9c815f",
+      "acs_codes": [
+        "PA.I.G.K1c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-acsys-24",
+      "item_uuid": "d70b915a-f7c3-4741-b167-aacfbacdf4e6",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "fed645bcac39af1341414156b9dbc57a6a03db769f21b66bf33462fec060b556",
+      "acs_codes": [
+        "PA.I.G.K1e",
+        "PA.VI.A.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-acsys-25",
+      "item_uuid": "89fbab08-9a6f-4915-83c7-a7056520305a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "7601332e6ea80b8fbc1e913def836b6975cda824e63b882302f93de25bfa0c79",
+      "acs_codes": [
+        "PA.I.G.K1j",
+        "PA.IX.C.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-acsys-6",
+      "item_uuid": "f612344d-b75a-4513-8fd3-5b5b34cf5986",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4ed294ffba89c4f29138d90613e510ae4f2b540eded1c9b29555dd1ff9790e0e",
+      "acs_codes": [
+        "PA.I.G.K1c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-acsys-9",
+      "item_uuid": "1d36a6ab-f0ea-47c9-a821-394696bbae49",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "6b58a92368575681cd90c54383e7f9d030e5217ea2752efc66981d198d97c3f0",
+      "acs_codes": [
+        "PA.IX.C.R1",
+        "PA.IX.C.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-adm-10",
+      "item_uuid": "e7746b05-03fa-46ce-852d-b02ad711fd36",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4e52ea5d4de22da23f71236eb710a1cfc801e74ca93f25abc985e2e05b40c7f4",
+      "acs_codes": [
+        "PA.I.H.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-adm-18",
+      "item_uuid": "603db7a4-3fda-4ee2-a25d-425601f17ccf",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "00c36b975e98730807c364c73511fa4fe0b5e9a53491e4fc2d10b6e85106472d",
+      "acs_codes": [
+        "PA.I.H.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-adm-24",
+      "item_uuid": "ce773e57-001f-459b-903c-1156e161120d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "273dc5a1f5d803f3dbb8d404a9072849fc991566dd15ea45559dee5e0304af10",
+      "acs_codes": [
+        "PA.I.H.K4",
+        "PA.I.A.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-adm-30",
+      "item_uuid": "551eb9af-d554-437e-a4a4-b0adbf77e8e1",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "0d5271cbd6b89ea63743835cf13e14e1b4d86276b8193e96826df13a132de346",
+      "acs_codes": [
+        "PA.I.H.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-adm-33",
+      "item_uuid": "bd0b3bf4-e46f-4cac-b474-7e6cfd463ee4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "adc4a7365086565d0924ba066675861e3892fa7d3b5e4fe5f9acfa891b2e75a6",
+      "acs_codes": [
+        "PA.I.A.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-adm-37",
+      "item_uuid": "33782161-d60c-48c8-9ffa-86d36103035a",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "e1034525e12670cc64c8cfbcdae7daa094a5c80e28d24e18a36adcccfb6c51ea",
+      "acs_codes": [
+        "PA.I.H.K4",
+        "PA.I.H.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-adm-7",
+      "item_uuid": "2a568e75-68cb-4fb4-a67b-084c46077513",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "f8847e96ac97fc521c2a922fa1b797c1be7e8ffa660048b546b03127b3520e28",
+      "acs_codes": [
+        "PA.I.H.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-aeromed-1",
+      "item_uuid": "2a93c5bc-84d8-495d-bb81-d8cf5fcd9e04",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "072ec30d34841ecbc384f0472264610349f2964a33e46fe330885f62af72c511",
+      "acs_codes": [
+        "PA.I.H.K1a",
+        "PA.I.H.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-aeromed-10",
+      "item_uuid": "3b81379e-581c-4629-8d7a-4e13053de3c9",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "93a4dbab1f37f22aa4f774df2f4274c986c91f278a072b13d726257d264a7c29",
+      "acs_codes": [
+        "PA.I.H.K1l"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-aeromed-16",
+      "item_uuid": "300121d3-88be-4b8c-836d-208443567a16",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "65dbca862ee83f561a912c2681ca62a648b459ac53675b043a24384e6b3fcee4",
+      "acs_codes": [
+        "PA.I.H.R1",
+        "PA.I.A.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-aeromed-5",
+      "item_uuid": "ffaebf26-bc75-4804-857a-4f67e52d2ed6",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8a8da0528aed3c656b170a99f6ac471a67704321840fa8c2ea0ef4fa473cdea9",
+      "acs_codes": [
+        "PA.I.H.K2",
+        "PA.I.H.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-aeromed-8",
+      "item_uuid": "927bcc1a-d7cd-4f34-a5fb-446bb282adbf",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "178bae9111bbf74cae43b06957192fb6e4884677e49703caf7f2075bfae41005",
+      "acs_codes": [
+        "PA.I.H.R1",
+        "PA.I.H.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-11",
+      "item_uuid": "e876cc17-3ed2-4f34-b0cc-0c93091ab628",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "9df93d0fb6519d1c3b1e03d5ffbed052079e5e1b51454bdc04d108aeb4c48506",
+      "acs_codes": [
+        "PA.I.E.K1",
+        "PA.I.E.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-12",
+      "item_uuid": "b0fa56b6-0bd8-45e0-9b06-60a207a0111d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "6b73f3cac2693064bbe7c19f2b2b27c902a91587a7ccbcb1ca0493ade9b849fd",
+      "acs_codes": [
+        "PA.I.E.K3",
+        "PA.I.E.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-14",
+      "item_uuid": "73d1f039-34e8-4092-a482-b3b50b0d5680",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "af97a23f7f5d7cc3bfa6a6cd96d9cf3259b52f9d0992f9fffd0cdba2669de04d",
+      "acs_codes": [
+        "PA.I.E.K1",
+        "PA.I.E.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-19",
+      "item_uuid": "dca0fe11-f46a-4304-a8ec-84a85868ddc6",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "acb5b52ef15c0ac45b3b245a8bf0a921ddbfb903eb2bc4e263b1ee1931155e19",
+      "acs_codes": [
+        "PA.I.E.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-23",
+      "item_uuid": "a15c6dc2-6e47-41e0-b69b-a9510bfce90f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "40423175aa41915f5fc858c975b6d0d1cb65a5280d187cc289cc1c8812dee950",
+      "acs_codes": [
+        "PA.I.E.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-27",
+      "item_uuid": "5bbc74c4-5702-4edd-a7cd-56594a29deb8",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "22b890bbbeacceb727b1c3b50064f2b01ddd8f5a8944071cf576813adbf1a063",
+      "acs_codes": [
+        "PA.I.E.K1",
+        "PA.I.E.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-3",
+      "item_uuid": "29c02e49-5bfb-4664-a8d7-995fd4d24786",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "39d16925eb5db7917275322533e5f5c6282f92fd710a742e44dfbac777807af2",
+      "acs_codes": [
+        "PA.I.E.K1",
+        "PA.I.E.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-30",
+      "item_uuid": "e0decf38-6691-4155-94ce-034b3d838679",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "a256546db8aa3491d7c42bf94c8169e991b2618d9df8ff9fe4b91a879c855c39",
+      "acs_codes": [
+        "PA.I.E.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-asp-37",
+      "item_uuid": "6911d97a-116e-4bf4-bbed-5da4bbca6746",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "56538f7700f8c438db471e5b5d0ef7446f1c63ee222289b9a1042c4fb8eb2058",
+      "acs_codes": [
+        "PA.I.E.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-aw-11",
+      "item_uuid": "6b79c71c-2953-43c2-9488-79b650330d2b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "b53846fe10ae8ced420af8238d7bd50dd6a55c44167612b6bcf824d4f1863e74",
+      "acs_codes": [
+        "PA.I.B.K1b",
+        "PA.I.B.K3a"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-aw-16",
+      "item_uuid": "7fc1e67a-a2ea-4860-9c59-42ecd85446d9",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "1f77d27785c4b02eeb19aa4a172e57543470a0abec5e5bc8e837ac13b4f67a76",
+      "acs_codes": [
+        "PA.I.B.K1b",
+        "PA.I.B.K1e"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-aw-19",
+      "item_uuid": "88a38abc-8a17-4a67-83b9-a791a069eab0",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "d53006523b21d31a5f53316f1841567592348c3a385fda5ba70bbf3b8b6afffa",
+      "acs_codes": [
+        "PA.I.B.K1e",
+        "PA.I.B.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-elig-1",
+      "item_uuid": "02d73972-6a15-4bd8-8263-60db1d78908d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "a5e5bd7e049680f8d6450256a10d8e9ad9684d82b3485d88c0510cf3967fb1b0",
+      "acs_codes": [
+        "PA.I.A.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-elig-3",
+      "item_uuid": "9a24e3f6-2bef-44db-b0ff-af89372241c4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "35cec8891bf8ae151551d26d5303c058df2be0da59298184f23130ad98e64294",
+      "acs_codes": [
+        "PA.I.A.K3",
+        "PA.I.A.K5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-elig-9",
+      "item_uuid": "3d3c99f4-2deb-4019-a65f-993a6d5d2c89",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ef9cf6561dbbf3365a605bf40c6214d455dac3e1227cc3cbbea9f5e63ec9aaf0",
+      "acs_codes": [
+        "PA.I.A.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-emerg-11",
+      "item_uuid": "c008c69e-27ba-4d61-8598-1bf4fecdb86f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "55c372172673fc8c157d3184a402b95cd602c57c3b9d1795fba280c828a4f5b2",
+      "acs_codes": [
+        "PA.IX.C.K5",
+        "PA.IX.C.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-emerg-16",
+      "item_uuid": "2ced8faf-285c-4d00-8ff3-4f4c25fa3186",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "38f0a61151a650e2dac46ef46882db6b4160009ab796d4d7d7d03d2f68140962",
+      "acs_codes": [
+        "PA.III.B.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-perf-13",
+      "item_uuid": "67fae2cc-6e13-463d-82b5-6c6966f7db69",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ca0494c05c937d6655f3ccd1483ae0532098ba49ae266d38d84ed25d7a5391f7",
+      "acs_codes": [
+        "PA.I.F.K2a",
+        "PA.I.F.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-perf-14",
+      "item_uuid": "55369fab-9b94-4e1c-b2a8-73f788195454",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "1a00ef9990a651d7c6a3388f18ac29dc51d6b87d7894eb6b5da7c9b42dfd12d2",
+      "acs_codes": [
+        "PA.I.F.K2b",
+        "PA.I.F.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-perf-28",
+      "item_uuid": "e0c5d332-2a90-4348-9093-28f64dfdd769",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "88973e194fff5abd60986893219e5fb2effca8ebab802d70419fddbf97321b4c",
+      "acs_codes": [
+        "PA.I.F.R3",
+        "PA.I.F.K2b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-ppl-aero-06",
+      "item_uuid": "2f610a11-9edb-40f9-b63d-3349eb6f0a93",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4cefea00655f7996e4527143743a1eaff421492db6a57cc4e8711383e0e09784",
+      "acs_codes": [
+        "PA.VII.D.K2",
+        "PA.VII.D.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-ppl-aero-14",
+      "item_uuid": "05e59328-8314-4d39-9743-1c78d39c292e",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "a71dd2069355d8b69f3a5fc042b7e649ac55f5a8d0055f34775d82c182a57e39",
+      "acs_codes": [
+        "PA.V.A.K2c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-ppl-aero-23",
+      "item_uuid": "5d72418f-6ed6-4c99-8ce8-8d8c13782b6b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "232494e303cbb81dd9fd33c51b17ae3abc239d7a87efd07a23ffec2c30882918",
+      "acs_codes": [
+        "PA.IV.M.K1",
+        "PA.VII.B.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-ppl-airport-01",
+      "item_uuid": "2b163a26-c5db-4372-97ad-341c4cdf960f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8d77d0c71f905a8108b37d1fa12852efb4d0839bb611f63c8834a29579d3cb81",
+      "acs_codes": [
+        "PA.II.D.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-ppl-airport-10",
+      "item_uuid": "1b94200b-4a2a-4673-9b2a-1310052bea76",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "fadc212971197590f6c5c3ce27059dd6b1aefbe793fa34c5e8b31049428fcdeb",
+      "acs_codes": [
+        "PA.IV.N.R1",
+        "PA.IV.N.R2",
+        "PA.IV.N.R8"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-ppl-airport-12",
+      "item_uuid": "b834e222-bcb4-4f1f-aa30-86f3f1062259",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "22ac69f7626ef7f14a88dbbb1d8e3df5d1fdb42ede9e535b84888ea08c82e3ca",
+      "acs_codes": [
+        "PA.IV.B.K1",
+        "PA.XI.A.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-priv-1",
+      "item_uuid": "258a545b-3a57-433d-8864-c78460134ae6",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "94e708ea48d0e744f1e11779442c45dc19f8489e4d2e8aa3c17b711576179140",
+      "acs_codes": [
+        "PA.I.A.K1",
+        "PA.I.A.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-priv-11",
+      "item_uuid": "a2cfdbb7-1e3f-464e-859f-b90df2e3bb57",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "51729a7f8d39065ddf59eea1da893625961602589b0f2c70a0d9ef6a8783946f",
+      "acs_codes": [
+        "PA.I.A.K2",
+        "PA.VI.A.K4b"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-priv-12",
+      "item_uuid": "ec569e23-656c-41a7-b9a7-635b4a1a28a2",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "70cf4ac05a1e24b875bac1eadc94dea729cbfe9da9b9115bf7e4798f97701545",
+      "acs_codes": [
+        "PA.I.E.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-priv-19",
+      "item_uuid": "4f0b1257-cbfd-4219-af44-968f931ed226",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "91145187aff3bbee672043d61dd3ced76a5ac6806722198c9aa59b0d547e6f56",
+      "acs_codes": [
+        "PA.II.B.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-priv-20",
+      "item_uuid": "51c20f14-b313-4ea0-8905-68b04311e06b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "6294d39ff67c0903373c77ed81d3db1f129add99d006f74cab45cfd6aa9ccbf1",
+      "acs_codes": [
+        "PA.II.B.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-priv-35",
+      "item_uuid": "e9167f64-e67a-4be2-8237-18ccbc8cf69b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "1be6b1095b5e2fb782ea764a2023a0812e2a9450fd540a74abc96184337ff7c7",
+      "acs_codes": [
+        "PA.I.A.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-wx-2",
+      "item_uuid": "91da8745-e80d-4ce4-8722-b81b5e1a6fa9",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "4ee5d336fa9c292adf1de4598efc4d72add400a6d56ad1ce840130e706630a1f",
+      "acs_codes": [
+        "PA.I.C.K2c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-wx-30",
+      "item_uuid": "29f472a2-1a91-4353-87b8-ea9da31b7683",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "fa59ce678d039b006880e9ed5192d905de7f17824c39dd10cf5f2694316b7696",
+      "acs_codes": [
+        "PA.I.C.K3c",
+        "PA.I.C.K3d"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-wx-8",
+      "item_uuid": "8723e7e2-c960-4006-b043-b495e5e52c5c",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "549cdb46bf5a3d6585dd59ae9d6483fd143ba1242588728b59309d7fed33bd0d",
+      "acs_codes": [
+        "PA.I.C.K2e",
+        "PA.VI.A.K5c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-xc-1",
+      "item_uuid": "87db81d1-f63e-425b-b12a-7bacc0e838d4",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "213faab5ba219458b7f1f63e62eb3f4f88f76f1393f44af9e582ebfda5279cd8",
+      "acs_codes": [
+        "PA.I.D.R2",
+        "PA.I.D.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-xc-13",
+      "item_uuid": "d5256f84-0636-4eae-b5f5-ff959754ef2b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "7b1d8ec815282a36297ca51c7c676b337fbf8899b40019bbc448b8190741aef5",
+      "acs_codes": [
+        "PA.I.D.K2",
+        "PA.VI.A.K3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-xc-14",
+      "item_uuid": "cdc789a5-f2e5-469b-abca-c0589cc26304",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "f8e58080ffcb74a45e775504c134254793dd9fd291475c34451d3488ac61a315",
+      "acs_codes": [
+        "PA.I.E.K3",
+        "PA.VI.C.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-xc-18",
+      "item_uuid": "7ffca85a-af2e-443a-b21b-95314780db3f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "09ab18407cc098f9348dfed72577e838605ecf0b1c6ca4097b5ffb785cfc871c",
+      "acs_codes": [
+        "PA.XI.A.K3",
+        "PA.XI.A.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-xc-25",
+      "item_uuid": "c68aa842-0c85-489c-b4b1-662d3c99d14f",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "2a70805bdfb9caa69460cfd14f97a28bda190f878058ad1387823f39bda1424c",
+      "acs_codes": [
+        "PA.VI.C.K1",
+        "PA.VI.C.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-REV-xc-6",
+      "item_uuid": "e751253e-c064-4b82-a76e-68a5d5526e12",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "90696a959f4616fedc0ec982ae123122f881279a264ce0f5cfb1f882319667a4",
+      "acs_codes": [
+        "PA.VI.B.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-VI-A-001",
+      "item_uuid": "73126c9c-b6e5-4718-8089-0b75a0b80276",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "f4cae3c6fe501d6fa1df876dd3310490d23f1a042e80d855584e1da6c93c3fa4",
+      "acs_codes": [
+        "PA.VI.A.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-VI-A-002",
+      "item_uuid": "f68a8ab8-52f6-45a7-8983-b83c238e3faa",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "090283578239e4e8bff2fb372ea6f7f5d4a5b462addb1e6a7abfc8e55242ba75",
+      "acs_codes": [
+        "PA.VI.A.K5c",
+        "PA.VI.A.K6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-VI-A-003",
+      "item_uuid": "f416f049-d93e-41f6-9117-06442b6ee346",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "d9f479682f9821f3f4d4792a96b37ef3d08bf21ff7d4834a6e11870228e778ab",
+      "acs_codes": [
+        "PA.VI.A.R1",
+        "PA.VI.A.R2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-VI-B-001",
+      "item_uuid": "e76f37e7-8659-4b01-8fcc-1a44a8e90c97",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "c9560ec3bfc1fd4de8441eab538309beb1a102a485f41b29bb43251f83ca0c32",
+      "acs_codes": [
+        "PA.VI.B.K2",
+        "PA.VI.B.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-VI-C-001",
+      "item_uuid": "73665b34-2cf3-4f7a-9c48-694e49eea29d",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "162b9c6afc67a70af63fb6980a1d16498b17585cbe5293ebf1abb57f33babe8c",
+      "acs_codes": [
+        "PA.VI.C.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-VI-C-002",
+      "item_uuid": "c9a1b35a-ed69-4319-a10d-48ab05cb9f0c",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "8776023788e68ccf131144c6faa4951a8b21422e74e10992b13adc4fdb784358",
+      "acs_codes": [
+        "PA.VI.C.R1",
+        "PA.VI.C.R2",
+        "PA.VI.C.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-VI-D-001",
+      "item_uuid": "8156637d-0a0c-46d6-aa55-28b8e55a5e0c",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "ba160b4f1b1500e831e5d33d3ade8d0cbd7be1f1e26b96259bf70a0e1ce98503",
+      "acs_codes": [
+        "PA.VI.D.K1",
+        "PA.VI.D.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-Q-VI-D-002",
+      "item_uuid": "122e4ec2-c7eb-4ca2-b141-ecd6d5ec677b",
+      "collection": "questions",
+      "version": 1,
+      "content_hash": "170c6988c7d9b3f2cb0dd09e1047a98626386083a03deff09de3f2f6a14563c3",
+      "acs_codes": [
+        "PA.VI.D.R1",
+        "PA.VI.D.R2",
+        "PA.VI.D.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-I",
+      "item_uuid": "e4355d96-7d5e-43b7-8324-d8a28cd9b2f2",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "d4b3a6658817fc5763d7b1882cf4504416932213a5ca365389ff3b3e15fb7f71",
+      "acs_codes": [
+        "PA.I.A.K2",
+        "PA.I.C.R1b",
+        "PA.I.D.K3c",
+        "PA.I.H.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-II",
+      "item_uuid": "c3f07d1a-b463-4e73-a2ad-f67e36d1f47e",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "5f5f4f7c3ebc9960f3c0d1a79d73a29f02ced7dce357c20a4767659cc9d5320a",
+      "acs_codes": [
+        "PA.II.A.K3",
+        "PA.II.B.K1",
+        "PA.II.D.R4",
+        "PA.II.F.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-III",
+      "item_uuid": "54b04198-b855-411c-8382-7a2fe2cd068e",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "9cd2984b4d91f99013ee8754c59a14db649fb1bdf74e1ebfcc960f4ef6b2e91b",
+      "acs_codes": [
+        "PA.III.A.K3",
+        "PA.III.A.K5",
+        "PA.III.B.K2",
+        "PA.III.B.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-IV",
+      "item_uuid": "742860f6-c9ed-4a9e-b371-3098b82f98f7",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "13e0d28687b0fa6f0755722d960bd758f250d9e834785e275a0846fe0de8b608",
+      "acs_codes": [
+        "PA.IV.A.K2",
+        "PA.IV.B.K1",
+        "PA.IV.N.R1",
+        "PA.IV.E.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-IX",
+      "item_uuid": "c52daf06-4e80-4f2c-8b81-992e798a5543",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "5c3f8f856086180f56ddfae1a16c38853580ede5d2e4fda887fd6233c9ccef7a",
+      "acs_codes": [
+        "PA.IX.B.K1",
+        "PA.IX.B.K2a",
+        "PA.IX.C.K2a",
+        "PA.IX.D.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-V",
+      "item_uuid": "273695bd-25fb-4c57-af5b-6583cb221edb",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "cb73b51f469e71397b190812554276e67979a81fd02ee2a675b5d9499b3c972d",
+      "acs_codes": [
+        "PA.V.A.K1",
+        "PA.V.A.K2d",
+        "PA.V.B.K2",
+        "PA.V.B.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-VI",
+      "item_uuid": "341a9f6b-b53b-452c-8ab3-b706e522f16d",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "35d493b360605919a8dff45ee70345e2be7f5a0708a406e280aa93b0c4b5d150",
+      "acs_codes": [
+        "PA.VI.A.K5b",
+        "PA.VI.B.K1",
+        "PA.VI.C.R4",
+        "PA.VI.D.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-VII",
+      "item_uuid": "54ede3b3-35be-486a-91ff-dde9e2cb1d1d",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "3973b277410a76def132bb116da29dfc7d75d91265e1757af9043eb467231069",
+      "acs_codes": [
+        "PA.VII.A.K1",
+        "PA.VII.B.R4",
+        "PA.VII.C.R1",
+        "PA.VII.D.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-VIII",
+      "item_uuid": "a27f6aae-9cbe-46d3-8bab-6ba75d97eb54",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "cc871d7db211de69b1b6341a55c9a2a7d91a1351c34bd61729ae5cd0e24fd707",
+      "acs_codes": [
+        "PA.VIII.A.K1d",
+        "PA.VIII.E.K2",
+        "PA.VIII.E.K3",
+        "PA.VIII.F.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-XI",
+      "item_uuid": "4c035aca-695d-43b2-9c6b-5dc09d0fa49b",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "ab8a41f0ed013d0daf5ffd25db72d28220de4684089e7225e92ca77fad01788e",
+      "acs_codes": [
+        "PA.XI.A.K3",
+        "PA.XI.A.K8",
+        "PA.XI.A.R5",
+        "PA.XI.A.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-C-P2-XII",
+      "item_uuid": "b6ca5980-6fb4-446a-b3a4-b13ba869a40b",
+      "collection": "readiness",
+      "version": 1,
+      "content_hash": "27c1610feef6e6a474caad234c47c4612f0b1763c996f05e54db3c2502de7a2b",
+      "acs_codes": [
+        "PA.XII.A.K1",
+        "PA.XII.A.K2",
+        "PA.XII.A.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-01",
+      "item_uuid": "29d31790-81c7-4264-8f8c-191a832d178f",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "68e18dea0e32f67d79bf4c8e8460c407129881b8bb59a8292741fc516fd045f6",
+      "acs_codes": [
+        "PA.IV.E.R1",
+        "PA.IV.A.K1",
+        "PA.IV.E.R3a",
+        "PA.IV.C.K4",
+        "PA.I.F.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-02",
+      "item_uuid": "68f74e47-d47b-4daa-846d-51135f6e1174",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "b2e394d1c26d68508460d45fc59b9251f4ec3ac12a74d9914907b85a1f7a5102",
+      "acs_codes": [
+        "PA.XI.A.R6",
+        "PA.XI.A.R5",
+        "PA.XI.A.K2",
+        "PA.XI.A.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-03",
+      "item_uuid": "d1ced5e4-b26e-410c-8bf3-7419a46f8e99",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "b8fa588cefd56e2239f7a38c93e689ae1ad0ffffb700b56ae50d3cea51367798",
+      "acs_codes": [
+        "PA.IV.B.R2a",
+        "PA.IV.B.R2b",
+        "PA.IV.N.R1",
+        "PA.IV.B.R3b",
+        "PA.IV.B.R2c"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-04",
+      "item_uuid": "2b1026d1-e8d9-422b-880f-79a66dd304a8",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "f49db06b890ac6dad4708342219e8b7d3c42401c8138df49b6432d0380e45f7c",
+      "acs_codes": [
+        "PA.IX.B.K1",
+        "PA.IX.B.K2a",
+        "PA.IX.B.K2b",
+        "PA.IX.B.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-05",
+      "item_uuid": "55a06ea3-dc08-49af-96d8-fe37823caef7",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "2e245710c5b8a030d70d0f51ebf1a1122624a8b3890263cffc5c88a60a1b4b4f",
+      "acs_codes": [
+        "PA.IX.C.K2a",
+        "PA.III.A.K5",
+        "PA.IX.C.R1",
+        "PA.IV.M.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-06",
+      "item_uuid": "c28c7f28-7d96-4f03-89da-80369f73725c",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "7b12a4cfb59f45c6a51539a54ec6ad4627e7b750505e17ebffcf09b188055719",
+      "acs_codes": [
+        "PA.VIII.E.K3",
+        "PA.VIII.A.R2",
+        "PA.VI.C.R3",
+        "PA.VIII.E.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-07",
+      "item_uuid": "0056fc97-e5a8-4ac9-86f8-ab0b612fd923",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "0cdb844de247e7c0390648ce52a561874065df0bd4b3ba5ab26b7008c5fc8fc0",
+      "acs_codes": [
+        "PA.IX.A.K1",
+        "PA.IX.A.R1",
+        "PA.IX.C.K3",
+        "PA.IX.A.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-08",
+      "item_uuid": "c45046ed-2789-498b-80af-bca614411540",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "c5acc8b0efce820482a30a8deafc3f5c046580def46e4c17cca44bfd945b37ab",
+      "acs_codes": [
+        "PA.VII.A.K1",
+        "PA.VII.B.K1",
+        "PA.VII.D.K1",
+        "PA.VII.B.R5",
+        "PA.VII.A.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-09",
+      "item_uuid": "766b25e6-c166-4e06-a41e-1ee6394d554a",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "71ec61a782518b324d1f3015fead93ec7a3b60a593f60004724377f76abe3da3",
+      "acs_codes": [
+        "PA.IV.A.R2d",
+        "PA.IV.A.R7",
+        "PA.III.B.R1",
+        "PA.IV.N.R8"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-10",
+      "item_uuid": "ba5193df-d06e-4e22-9f7d-965f6fc4b652",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "da395ac72ac09066da19c64e2856976c5c8dc62245a2176063ed0045f9391c39",
+      "acs_codes": [
+        "PA.IX.D.K4",
+        "PA.IX.D.R1",
+        "PA.IX.D.R2",
+        "PA.IX.B.K6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-S-P2-11",
+      "item_uuid": "b7305061-e273-4069-9ecb-19fc492ce127",
+      "collection": "scenarios",
+      "version": 1,
+      "content_hash": "708d7d31cdcadb8fd4b9f5afe032e65ca09bf7007cab7dda1964943fa2a8cb88",
+      "acs_codes": [
+        "PA.IX.C.K2b",
+        "PA.VIII.A.R6",
+        "PA.VIII.E.R5"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-I",
+      "item_uuid": "ff2845fa-cbeb-4c7e-8b06-28198ebbb512",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "e3ecceacd6dcdae2610a0ea8a30126f8efd837dfec832dcd94572212a2c1127f",
+      "acs_codes": [
+        "PA.I.A.K2",
+        "PA.I.C.R1b",
+        "PA.I.D.K3c",
+        "PA.I.H.K4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-II",
+      "item_uuid": "9e2ed309-80e0-4e36-b62e-584a6b9b3ea3",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "6f6d33926076d5dfad8cc315cd4b26c831d00d98a659fe836d4fdb0f2f571591",
+      "acs_codes": [
+        "PA.II.A.K3",
+        "PA.II.B.K1",
+        "PA.II.D.R4",
+        "PA.II.F.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-III",
+      "item_uuid": "7d132a52-ef83-4f80-9237-8caafcf43440",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "e537f16ecf41b97f63f4714ba56a1d069978065d02a856ba125cae104603e73b",
+      "acs_codes": [
+        "PA.III.A.K3",
+        "PA.III.A.K5",
+        "PA.III.B.K2",
+        "PA.III.B.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-IV",
+      "item_uuid": "12afc7e4-1466-4c2a-bce4-e51b5bad4d15",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "7fca34c4c0b54b8b9763dfbbd801374a009382e8ff8dc1b1c86efdb2e98e549c",
+      "acs_codes": [
+        "PA.IV.A.K2",
+        "PA.IV.B.K1",
+        "PA.IV.N.R1",
+        "PA.IV.E.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-IX",
+      "item_uuid": "350435b9-b389-4152-89c0-a1178804d752",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "8b9a93e9440ca6abf2e6709db1c76cb8e0b0793a45368a3edae1aa764c2c7487",
+      "acs_codes": [
+        "PA.IX.B.K1",
+        "PA.IX.B.K2a",
+        "PA.IX.C.K2a",
+        "PA.IX.D.K1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-V",
+      "item_uuid": "4c457f7f-140b-43f0-a296-35470eaa9252",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "409acd28d21c9e6a80c38c99eab10af913660d1a490d725ef7f6cc9a1ba4e3c6",
+      "acs_codes": [
+        "PA.V.A.K1",
+        "PA.V.A.K2d",
+        "PA.V.B.K2",
+        "PA.V.B.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-VI",
+      "item_uuid": "4adcc98e-793c-41d8-9f52-3f8d82be70f9",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "295bfd6fb1bc9194124d48dd5d688a810662c2f2ee1f8fd1c3d972ea57d71b7a",
+      "acs_codes": [
+        "PA.VI.A.K5b",
+        "PA.VI.B.K1",
+        "PA.VI.C.R4",
+        "PA.VI.D.K2"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-VII",
+      "item_uuid": "5bf6ce19-7e22-4a09-beab-727608453546",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "74123d6a5408ac6681813bdf023b6e10160875f5e7d24c447c8f664d9e0a5198",
+      "acs_codes": [
+        "PA.VII.A.K1",
+        "PA.VII.B.R4",
+        "PA.VII.C.R1",
+        "PA.VII.D.R3"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-VIII",
+      "item_uuid": "121b8603-ae4f-4005-ad3b-3ff38a23584d",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "96bdcec6fa0e195469a291ac5349b13e648a344724c8040665eee82fdf5e75aa",
+      "acs_codes": [
+        "PA.VIII.A.K1d",
+        "PA.VIII.E.K2",
+        "PA.VIII.E.K3",
+        "PA.VIII.F.R1"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-XI",
+      "item_uuid": "996e270c-edec-4f4d-aeec-3a554fb8e4fe",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "838b55ea4d4e6c3c104af4112d651e1033272e354a83a9600e440e28e0c44cfc",
+      "acs_codes": [
+        "PA.XI.A.K3",
+        "PA.XI.A.K8",
+        "PA.XI.A.R5",
+        "PA.XI.A.R6"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    },
+    {
+      "item_key": "PPL-T-P2-XII",
+      "item_uuid": "2901cfbe-fb6e-424e-9740-e0ec62d03b57",
+      "collection": "study_recommendations",
+      "version": 1,
+      "content_hash": "7bc1581aa499e8ad051f0626a37126ab870df65cf81535f9a3aa9bcb37aa9541",
+      "acs_codes": [
+        "PA.XII.A.K1",
+        "PA.XII.A.K2",
+        "PA.XII.A.R4"
+      ],
+      "candidate_status": "original_286_draft_hash",
+      "source": "docs/mem-025/ITEM_REVIEW_LEDGER.json@598cd77",
+      "human_approval": null
+    }
+  ]
+}
