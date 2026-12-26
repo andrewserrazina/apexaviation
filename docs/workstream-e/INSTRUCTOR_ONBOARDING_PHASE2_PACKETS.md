@@ -1,8 +1,8 @@
 # Workstream E — Phase 2 Instructor Onboarding Packets
 
-**As-of:** 2026-12-26  
-**Status:** Internal draft; evaluation and onboarding preparation only  
-**Planned launch:** March 2027 (month only; no exact date asserted)  
+**As-of:** 2026-12-26
+**Status:** Internal draft; evaluation and onboarding preparation only
+**Planned launch:** March 2027 (month only; no exact date asserted)
 **Candidate references:** `WILL` and `MAGGIE` (names are not expanded beyond the work order)
 
 ## Handling boundary
