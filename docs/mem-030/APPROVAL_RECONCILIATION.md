@@ -2,27 +2,28 @@
 
 ## Decision
 
-**BLOCKED — confirmation packet, not a promotion package.** The owner/CFI statement is preserved verbatim as an owner-reported approval: “I have reviewed and approve the Private Pilot ACS Mastery content for release. Scope: Private Pilot only, FAA-S-ACS-6C.” No signature, reviewer name, date, or approval record was fabricated.
+**PHASE 1 APPROVAL RECORDED — PRODUCTION EXECUTION BLOCKED.** The owner/CFI statement below is preserved verbatim in `docs/mem-034/APEX_ACS_034_PHASE1_RELEASE_PACKET.md` and applies to the exact locked 286-item manifest SHA and selected nine-plus-277 hashes. No signature, reviewer identity, or date beyond the supplied audit metadata was fabricated. Production publication and execution remain separately unauthorized.
+
+> I approve the exact 286-item Private Pilot FAA-S-ACS-6C manifest with SHA-256 f45c1496da513b49ef549bff7d4872b8d2105d8a80806921dd8224daaeaf9a24, including the nine corrected records at their listed revised hashes and the 277 unchanged records, for publication as Private Pilot ACS Mastery. This approval does not include Instrument or Commercial content.
 
 ## Exact reconciliation
 
 | Question | Evidence | Result |
 |---|---|---|
 | Scope | Owner statement | Private Pilot only; FAA-S-ACS-6C |
-| Exact reviewed item set | Statement has no item IDs/count/hash list | **Unidentified**; compared with PR #471’s exact 286-item draft export |
-| Version | Statement has no content version or manifest version | **Unidentified**; PR #471 rows are version 1 |
-| Hash set | Statement has no content hashes or manifest hash | **Unidentified**; original hashes and PR #472 proposed hashes both retained |
-| PR #472 corrections | PR #472 labels records `accepted-for-further-verification`, with blank final approval fields | **Not silently selected**; proposed corrections remain candidates |
+| Exact reviewed item set | Phase 1 owner/CFI statement names exact 286-item manifest | **Confirmed**; exact locked manifest selected |
+| Version | Locked manifest version 1 | **Confirmed** |
+| Hash set | Phase 1 statement names locked manifest SHA and nine revised + 277 unchanged mapping | **Confirmed**; SHA `f45c1496da513b49ef549bff7d4872b8d2105d8a80806921dd8224daaeaf9a24` |
+| PR #472 corrections | Phase 1 statement explicitly selects the nine listed revised hashes | **Selected**; exact corrected records are recorded in the locked manifest and approval packet |
 | Instrument / Commercial | Scope is Private Pilot only | **Excluded / unpublished** |
 
 ## Candidate sets
 
-- `ORIGINAL_286_CANDIDATE_MANIFEST.json`: all 286 PR #471 draft rows, versions and original content hashes.
-- `PROPOSED_CORRECTIONS_CANDIDATE_MANIFEST.json`: all 286 rows with the nine PR #472 proposed hashes overlaid and the other 277 original hashes retained. This is a comparison candidate, not an approved release set.
-- There is no single selected hash set in this package.
+- `CORRECTED_9_PLUS_ORIGINAL_277.json`: the selected, locked 286-row set: nine revised hashes plus 277 original retained hashes.
+- `docs/mem-034/APEX_ACS_034_PHASE1_RELEASE_PACKET.md`: verbatim approval, attribution/audit metadata, integrity revalidation, and Phase 1 blockers.
 
-## Minimum confirmation required
+The original and proposed candidate manifests remain preserved for audit comparison; the exact selected set is the locked `CORRECTED_9_PLUS_ORIGINAL_277` manifest.
 
-The owner/CFI must explicitly confirm one of these exact choices, without changing content: (A) release the 286 original hashes from PR #471; (B) release the PR #472 proposed hashes for the nine named items plus the original hashes for the other 277; or (C) provide a different complete 286-item manifest containing item key, UUID, version, content hash, and final disposition for every item. The confirmation must also state whether the approval applies to questions, binder, oral flows, readiness, scenarios, and study recommendations.
+## Remaining gate
 
-Until then: no status transitions, publication SQL, merge, deployment, billing, or production writes.
+The exact manifest confirmation gate is satisfied by the Phase 1 approval record. Remaining blockers are production SQL preflight, timestamped recovery evidence plus isolated restore rehearsal, current reservation readback, and one consolidated production execution authorization. Until those are complete: no status transitions, publication SQL, merge, deployment, billing, or production writes.

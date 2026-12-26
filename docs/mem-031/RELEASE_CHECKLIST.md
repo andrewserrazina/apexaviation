@@ -1,14 +1,14 @@
 # APEX-ACS-031 Release Checklist
 
-Status: **NO-GO / CFI approval blocker**. Non-production only. No merge, deployment, publication, billing, or production writes are authorized by this work.
+Status: **NO-GO / production execution blocker**. Phase 1 owner/CFI approval is recorded in `docs/mem-034/APEX_ACS_034_PHASE1_RELEASE_PACKET.md`. Non-production only. No merge, deployment, publication, billing, or production writes are authorized by this work.
 
 ## Candidate and approval gates
 
 - [x] Immutable manifest `CORRECTED_9_PLUS_ORIGINAL_277`, version 1, contains exactly 286 Private Pilot / FAA-S-ACS-6C rows.
 - [x] Nine proposed correction hashes selected; 277 original hashes retained; original and proposed hashes preserved.
 - [x] Instrument and Commercial are explicitly excluded and remain unreleased.
-- [ ] Qualified human CFI approval exists for each of the nine corrected records.
-- [ ] Explicit final approval exists for the complete selected 286-item set.
+- [x] Qualified human CFI approval is recorded for the exact nine corrected records in the Phase 1 approval packet.
+- [x] Explicit final owner/CFI approval exists for the complete selected 286-item set, linked to the locked manifest SHA.
 - [ ] Manifest is re-read from the authoritative approved source and its SHA-256 is recorded in the release authorization.
 
 ## Content and authorization gates
