@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import Layout from '../components/Layout'
 import Modal from '../components/Modal'
 import { RATING_CONFIGS } from '../components/RatingSyllabus.jsx'
+import { isAircraftDispatchSelectable } from '../lib/aircraftAvailability'
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
@@ -376,7 +377,7 @@ export default function Schedule() {
 
   const pendingCount = requests.filter(r => r.status === 'pending').length
 
-  const availableAircraft = aircraft.filter(a => a.status === 'available')
+  const availableAircraft = aircraft.filter(isAircraftDispatchSelectable)
 
   return (
     <Layout>
