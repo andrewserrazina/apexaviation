@@ -1,55 +1,43 @@
-# APEX-MEM-020-R3 — Canonical URL Routing Decision
+# APEX-MEM-020-R5 — Marketing Landing Page Architecture
 
 ## Verified architecture
 
-- `https://apexaviationtx.com` is served by the static `apexaviation` Pages project.
-- The existing React portal is a separate Pages project, `apexadvantage`, whose direct route is `/membership`.
-- The repository's `.github/workflows/portal-ci.yml` validates the portal but does not deploy it.
-- The static site's `_redirects` file currently has no membership rule and retains the legacy `/portal` and 404 behavior.
+- `https://apexaviationtx.com` is served by the existing static `apexaviation` Pages project.
+- `site/membership.html` is the public marketing landing page and is published at the clean URL `/membership` by the existing Pages static-file routing.
+- The React portal remains a separate application at `https://apexadvantage.pages.dev`; its authenticated membership route is `/membership`.
+- The portal owns authentication, checkout, entitlements, and member resources. The marketing page contains no billing or entitlement logic.
+- The repository's portal workflow validates the portal; the existing site workflow builds and deploys the static marketing site.
 
-## Why the 302 was removed
+## Handoff behavior
 
-A 302 to `https://apexadvantage.pages.dev/membership` changes the browser origin and does not satisfy the approved branded URL.
-
-Cloudflare Pages documentation confirms that `_redirects` proxying with status `200` supports only relative URLs on the same Pages site; it cannot proxy an external Pages project. Therefore this is not a safe solution:
+The marketing CTA links directly to the portal's real production host:
 
 ```text
-/membership https://apexadvantage.pages.dev/membership 200
+https://apexadvantage.pages.dev/membership?source=marketing_membership
 ```
 
-A blind redirect or an iframe would also risk incorrect asset paths, React-router navigation, Supabase auth storage, login redirects, and checkout return URLs. The current PR deliberately does not ship either workaround.
+This deliberately does not use an external 302, iframe, reverse proxy, or Cloudflare Worker. The browser origin changes only when the visitor enters the authenticated portal, avoiding unsupported cross-project Pages proxying and preserving the portal's own asset, Supabase-auth, and checkout-return behavior.
 
-## Options requiring owner/operator approval
+Unauthenticated visitors are sent by the portal to `/login?next=%2Fmembership`; the portal validates the internal return path and returns the visitor to `/membership` after sign-in. External or malformed return paths fall back to `/portal-select`.
 
-### Option A — Cloudflare Worker path proxy (recommended for preserving both projects)
+## Page content and safety
 
-Create a narrowly scoped Worker route for `apexaviationtx.com/membership*` that proxies the existing `apexadvantage` portal deployment while preserving the branded URL. Before approval, the Worker must be designed and tested to:
+The marketing page provides the approved `$19.99/month` recurring offer, automatic-renewal and cancellation disclosures, eligible released/member-approved resource language, and explicit exclusions for instructor-delivered services and unreleased or unapproved resources. It does not claim that unreleased ACS or other future features are currently included.
 
-- proxy the HTML, `/membership/*` assets, and SPA refreshes;
-- preserve query strings and non-sensitive headers;
-- avoid forwarding cookies or authorization headers to an unintended origin;
-- preserve Supabase API calls and browser session behavior;
-- handle `/membership/login` and checkout return paths consistently;
-- leave all other marketing and `/portal` routes untouched.
+The frontend membership flag applies only to the portal build. Backend billing and commercial flags remain separate operator-controlled settings and are not changed by this page or PR.
 
-This requires a new Cloudflare Worker/route and a scoped deployment permission. It is not implemented in this PR.
+## Deployment and verification
 
-### Option B — Serve the portal app from the branded Pages deployment
+1. Run the normal root-site build (`npm run build`) and publish the resulting `dist/` artifact through the existing `apexaviation` Pages workflow.
+2. Confirm `dist/membership.html` is present and that `/membership` resolves without a redirect.
+3. Verify desktop/mobile layout, canonical/SEO metadata, accessibility landmarks, navigation, and CTA handoff.
+4. Verify the portal host resolves `/membership`; keep the portal and backend flags disabled until separately authorized.
+5. Roll back by restoring the previous static-site deployment artifact or Git commit. No database or Stripe rollback is involved.
 
-Change the existing `apexaviation` Pages build to package the React portal under `/membership`, with an explicit Vite base path and React Router basename. This requires a combined build, portal environment variables in the static site's production project, and full regression testing of marketing routes, login, auth callbacks, and portal navigation. It risks coupling two previously separate applications and is not implemented in this PR.
-
-### Option C — Accept a separate portal origin
-
-Keep the existing 302 to `apexadvantage.pages.dev`. This is technically smallest but conflicts with the owner-approved canonical browser URL and is therefore not selected.
+No Worker, proxy route, additional hosting project, Stripe mutation, Supabase migration, or membership activation is part of this change.
 
 ## Current status
 
-- The unsafe external 302 was removed.
-- No unsupported external proxy was added.
-- The legacy portal and marketing routes remain unchanged.
-- No production flags, deployments, Stripe settings, migrations, or billing state changed.
-- `VITE_MEMBERSHIP_ALL_ACCESS_ENABLED=true` remains an operator-controlled setting for the existing `apexadvantage` portal build only.
-
-## Required owner action
-
-Approve either **Option A (Worker path proxy)** or **Option B (combined branded Pages build)** and authorize the corresponding Cloudflare infrastructure change. Until then, the correct release decision is **NO-GO for branded public publication**. The existing React membership page remains available for direct portal-host validation only.
+- The marketing page and portal return-path handoff are implemented in the existing applications.
+- No production deployment, feature-flag change, Stripe setting, migration, or billing state change was performed by this work.
+- The page is ready for the existing static-site deployment workflow; publication remains an operator-controlled deployment action.
