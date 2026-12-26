@@ -172,6 +172,8 @@ serve(async (req) => {
       return { ...task, area_title: names?.area_title ?? null, task_title: names?.task_title ?? null }
     }
 
+    const premium = resolvedAccess.has('private_checkride_pack')
+
     const bootstrap = {
       user: {
         id: profile.id,
@@ -196,7 +198,7 @@ serve(async (req) => {
         current_rank: profile.current_rank ?? null,
         current_streak: streak?.current_streak ?? 0,
         longest_streak: streak?.longest_streak ?? 0,
-        readiness_summary: latestReadiness
+        readiness_summary: premium && latestReadiness
           ? {
               overall_score: latestReadiness.overall_score,
               evidence_level: latestReadiness.evidence_level,
@@ -207,7 +209,7 @@ serve(async (req) => {
           : null,
       },
       home: {
-        todays_drill: todaysDrill
+        todays_drill: premium && todaysDrill
           ? {
               id: todaysDrill.id,
               status: todaysDrill.status,
@@ -215,7 +217,7 @@ serve(async (req) => {
               target_acs_tasks: targetTaskRefs.map(withTaskTitle),
             }
           : null,
-        weak_areas: weakTaskRefs.map(withTaskTitle),
+        weak_areas: premium ? weakTaskRefs.map(withTaskTitle) : [],
       },
     }
 

@@ -11,6 +11,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { loadResolvedAccess, membershipEnabledFromEnv } from './entitlementsLoader.ts'
+import { membershipGrantsAccess, type ResolvedAccess } from './entitlements.ts'
 
 export class PremiumAccessError extends Error {
   status: number
@@ -94,13 +95,97 @@ export async function requireCapability(
   const { data: userData, error: userErr } = await supabase.auth.getUser(token)
   if (userErr || !userData?.user) throw new PremiumAccessError('Invalid or expired session', 401)
 
-  const { data: capRows, error: capErr } = await supabase.rpc('get_member_capabilities', {
-    p_profile_id: userData.user.id,
+  const access = await loadResolvedAccess(supabase, userData.user.id, {
+    membershipEnabled: membershipEnabledFromEnv(Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED')),
   })
-  if (capErr) throw capErr
-
-  const has = (capRows || []).some((r: { capability: string }) => r.capability === capability)
+  const viaSources = access.sources.get(capability)
+  // Admin preview is intentionally not a commercial entitlement. A role can
+  // preview unreleased catalog rows, but it cannot impersonate a member here.
+  const has = !!viaSources && [...viaSources].some((source) => source !== 'admin')
   if (!has) throw new PremiumAccessError(deniedMessage, 403)
+
+  return { userId: userData.user.id, email: userData.user.email ?? null }
+}
+
+/** Capability-catalog namespace for Study Packs. Unknown keys are denied. */
+export function studyPackCatalogKey(packId: string): string {
+  return `study_pack:${packId}`
+}
+
+/** Version-scoped catalog key; approval never carries forward to a new version. */
+export function studyPackVersionCatalogKey(packId: string, version: string): string {
+  return `study_pack:${packId}:version:${version}`
+}
+
+/** Pure decision used by both web and mobile Study Pack content paths. */
+export function resolveStudyPackAccess(
+  access: ResolvedAccess,
+  historicalEntitlement: boolean,
+  packId?: string,
+  publishedVersion?: string,
+): boolean {
+  if (historicalEntitlement) return true
+  if (!packId || !publishedVersion || !membershipGrantsAccess(access.membership)) return false
+  return access.canAccessMemberResource(studyPackVersionCatalogKey(packId, publishedVersion))
+}
+
+/**
+ * Study Packs have two intentionally separate authorities: the existing
+ * per-pack entitlement RPC preserves historical purchases, while the shared
+ * resolver supplies membership access. Neither path trusts a client flag or
+ * a caller-supplied profile id.
+ */
+export async function requireStudyPackAccess(
+  supabase: ReturnType<typeof createClient>,
+  authHeader: string | null,
+  packId: string,
+): Promise<CapabilityResult> {
+  const token = (authHeader || '').replace('Bearer ', '').trim()
+  if (!token) throw new PremiumAccessError('Missing Authorization header', 401)
+
+  const { data: userData, error: userErr } = await supabase.auth.getUser(token)
+  if (userErr || !userData?.user) throw new PremiumAccessError('Invalid or expired session', 401)
+
+  // Read only publication metadata before any entitlement decision. This
+  // preserves the published-content requirement for both historical and
+  // membership authorities without selecting premium content.
+  const { data: pack, error: packError } = await supabase
+    .from('study_packs')
+    .select('id, published_version')
+    .eq('id', packId)
+    .maybeSingle()
+  if (packError) throw packError
+  const publishedVersion = typeof pack?.published_version === 'string' ? pack.published_version : null
+  if (!pack || !publishedVersion) throw new PremiumAccessError('This Study Pack has no published content yet', 404)
+
+  const { data: version, error: versionError } = await supabase
+    .from('study_pack_versions')
+    .select('version, status')
+    .eq('pack_id', packId)
+    .eq('version', publishedVersion)
+    .maybeSingle()
+  if (versionError) throw versionError
+  if (!version || version.version !== publishedVersion || version.status !== 'published') {
+    throw new PremiumAccessError('This Study Pack has no published content yet', 404)
+  }
+
+  const { data: historicalEntitlement, error: entitlementError } = await supabase.rpc('has_study_pack_entitlement', {
+    p_profile_id: userData.user.id,
+    p_pack_id: packId,
+  })
+  if (entitlementError) throw entitlementError
+  // Historical ownership is an independent authority. Do not make an owner
+  // depend on membership tables or catalog configuration.
+  if (historicalEntitlement === true) {
+    return { userId: userData.user.id, email: userData.user.email ?? null }
+  }
+
+  const access = await loadResolvedAccess(supabase, userData.user.id, {
+    membershipEnabled: membershipEnabledFromEnv(typeof Deno === 'undefined' ? undefined : Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED')),
+  })
+  if (!resolveStudyPackAccess(access, false, packId, publishedVersion)) {
+    throw new PremiumAccessError('This Study Pack is not unlocked on this account', 403)
+  }
 
   return { userId: userData.user.id, email: userData.user.email ?? null }
 }
