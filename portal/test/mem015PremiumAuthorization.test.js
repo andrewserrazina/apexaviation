@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { PremiumAccessError, requireStudyPackAccess, resolveStudyPackAccess } from '../supabase/functions/_shared/premiumAccess'
+import { PremiumAccessError, requireStudyPackAccess, resolveStudyPackAccess, studyPackVersionCatalogKey } from '../supabase/functions/_shared/premiumAccess'
 import { resolveAccess } from '../supabase/functions/_shared/entitlements'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -42,6 +42,11 @@ describe('APEX-MEM-015 entitlement enforcement', () => {
       expect(resolveStudyPackAccess(access, false, studyPackId, studyPackVersion)).toBe(true)
       expect(access.has('ask_andrew')).toBe(true)
     }
+  })
+
+  it('uses only the exact version-scoped Study Pack catalog key', () => {
+    expect(studyPackVersionCatalogKey(studyPackId, studyPackVersion)).toBe('study_pack:airspace-mastery:version:v1')
+    expect(studyPackVersionCatalogKey(studyPackId, 'v2')).not.toBe(studyPackVersionCatalogKey(studyPackId, studyPackVersion))
   })
 
   it('requires an explicitly released and membership-eligible Study Pack catalog row', () => {
