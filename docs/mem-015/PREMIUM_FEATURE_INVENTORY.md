@@ -10,6 +10,12 @@ Status: implementation inventory for disabled-code review. This document does no
 - **Admin-only**: administrative preview or operations access. Admin preview is not treated as a member entitlement by commercial gates.
 - **Instructor service**: human-delivered or operational service; excluded from digital membership entitlement.
 
+### Study Pack membership eligibility authority
+
+Study Pack membership access does not infer eligibility from `study_packs.active`, product metadata, or publication alone. The exact server-side authority is the existing `capability_catalog` row keyed as `study_pack:<study_packs.id>` with both `released_at <= now()` and `member_eligible = true`. The web and mobile content functions also require `study_packs.published_version` to match a `study_pack_versions` row with `status = 'published'`. Unknown, missing, excluded, unreleased, unpublished, or database-error states deny membership-derived access.
+
+Approval process: content owners approve a specific pack and version for membership; engineering records the exact pack id, publication evidence, and eligibility decision in the catalog fixture/release review, then adds the row through the separately reviewed migration/release process. This PR adds only the default-deny namespaced lookup and does not seed or publish a Study Pack catalog row.
+
 ## Entry-point inventory
 
 | Feature / path | Classification | Server entry points / authority | MEM-015 decision |
@@ -23,7 +29,7 @@ Status: implementation inventory for disabled-code review. This document does no
 | ACS Explorer released task breakdown/readiness | **Membership-included** only when the catalog/resource is released and member-eligible | `mobile-readiness` and existing auth.uid-bound RPCs; catalog resolver closes unknown/unreleased resources | No ACS release claim is made by MEM-015. Instrument/commercial/draft ACS remains closed unless separately released. |
 | ACS Explorer draft/admin preview | **Admin-only** | Catalog rows with `released_at IS NULL` are closed to members and opened only for explicit admin preview | No public publication. Admin preview is never a commercial entitlement. |
 | Study Pack catalog | Authenticated catalog metadata | `mobile-library` catalog action | Catalog metadata may be listed; content is never included in the catalog payload. |
-| Study Pack content retrieval | **Membership-included + Historical purchase** | `get-study-pack-content`, `mobile-library` `content`; shared `requireStudyPackAccess()` | Existing `has_study_pack_entitlement()` remains the historical per-pack authority; active membership is resolved centrally. Revoked historical rows remain denied. |
+| Study Pack content retrieval | **Membership-included + Historical purchase** | `get-study-pack-content`, `mobile-library` `content`; shared `requireStudyPackAccess()` | Existing `has_study_pack_entitlement()` remains the historical per-pack authority. Membership-derived access additionally requires `capability_catalog` key `study_pack:<pack_id>`, explicit release and eligibility, and a matching published content version. Revoked historical rows remain denied. |
 | Study Pack attempts/progress | **Membership-included + Historical purchase** | Existing RLS/RPC ownership contracts; content gate is prerequisite | No client-supplied ownership or profile id is trusted. |
 | Readiness/practice tools | **Membership-included + Historical purchase** | `mobile-readiness`, `mobile-practice`, `mobile-daily-drill`, review queue/training report; shared premium gate and auth.uid-bound RPCs | Free bootstrap no longer returns premium readiness/drill detail. No pass-probability claim. |
 | Mobile bootstrap | Mixed: free identity/training shell; premium progress detail | `mobile-bootstrap` uses `loadResolvedAccess` | Free users receive non-premium shell only; readiness/weak-area/drill details are suppressed unless resolved access is present. |

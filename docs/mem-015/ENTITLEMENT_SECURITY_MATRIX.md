@@ -6,6 +6,10 @@ Scope: disabled-code review of digital premium access. All checks are server-sid
 
 `_shared/entitlements.ts` is the pure resolver. `entitlementsLoader.ts` loads facts for the verified `auth.getUser()` identity. Membership access is the union of active sources, with membership disabled unless the exact server environment gate is `true`.
 
+For Study Packs, membership eligibility is **only** the server-side `capability_catalog` row whose key is `study_pack:<study_packs.id>`, with `released_at <= now()` and `member_eligible = true`. The content function then requires `study_packs.published_version` to resolve to a `study_pack_versions` row with the same pack/version and `status = 'published'`. Missing catalog rows, unreleased/excluded rows, missing published versions, and database errors fail closed. The mapping is additive and schema-safe: it uses the existing catalog table and a namespaced key; no production catalog row is created by this PR.
+
+Eligibility approval process: an owner-approved catalog fixture/release decision must identify the exact Study Pack id, content version, publication evidence, and `member_eligible` decision before a catalog row is added through the normal migration/release process. A pack is never eligible merely because it is active, listed, or published.
+
 | Source / state | Checkride Prep | Ask Andrew | Study Pack | ACS draft | Systems Lab |
 |---|---:|---:|---:|---:|---:|
 | Anonymous / missing bearer | Deny (401) | Deny (401) | Deny (401) | Deny | Public/static policy only; authenticated progress writes required |
@@ -28,7 +32,7 @@ Scope: disabled-code review of digital premium access. All checks are server-sid
 |---|---|---|
 | `get-premium-content`, `dpe-chat`, `mobile-dpe`, `mobile-dpe-library`, `mobile-practice`, `mobile-readiness`, `mobile-review-queue`, `mobile-training-report`, `mobile-daily-drill` | `requirePremiumAccess()` backed by central resolver | No payload, generation, history, reveal, download, or write for free/expired/revoked/cross-account callers |
 | `ai-cfi-chat` | `requireCapability('ask_andrew')` backed by central resolver; admin source alone rejected | No generation/history persistence for free, expired, revoked, gate-off, or database-error membership facts |
-| `get-study-pack-content`, `mobile-library` content | `requireStudyPackAccess()`; existing `has_study_pack_entitlement()` for historical pack scope plus central membership state | No content for another profile, revoked pack, expired membership, or resolver/RPC failure |
+| `get-study-pack-content`, `mobile-library` content | `requireStudyPackAccess()`; existing `has_study_pack_entitlement()` for historical pack scope, otherwise `capability_catalog` key `study_pack:<pack_id>` plus central membership state; both require a matching published version | No content for another profile, revoked pack, expired membership, excluded/missing/unreleased catalog row, unpublished content, or resolver/RPC failure |
 | `get-checkride-binder-content`, `checkride-prep` | Existing resolver plus certificate/session ownership checks | No binder/session data or write across profile ids |
 | `mobile-bootstrap` | Central resolver; premium detail is response-gated | Free bootstrap cannot leak readiness snapshot, weak areas, or daily drill detail |
 | Systems Lab direct tables | Existing RLS and free classification | Client cannot insert/read another profile's attempts; self-checks cannot become readiness evidence |

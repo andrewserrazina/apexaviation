@@ -107,9 +107,20 @@ export async function requireCapability(
   return { userId: userData.user.id, email: userData.user.email ?? null }
 }
 
+/** Capability-catalog namespace for Study Packs. Unknown keys are denied. */
+export function studyPackCatalogKey(packId: string): string {
+  return `study_pack:${packId}`
+}
+
 /** Pure decision used by both web and mobile Study Pack content paths. */
-export function resolveStudyPackAccess(access: ResolvedAccess, historicalEntitlement: boolean): boolean {
-  return historicalEntitlement || membershipGrantsAccess(access.membership)
+export function resolveStudyPackAccess(
+  access: ResolvedAccess,
+  historicalEntitlement: boolean,
+  packId?: string,
+): boolean {
+  if (historicalEntitlement) return true
+  if (!packId || !membershipGrantsAccess(access.membership)) return false
+  return access.canAccessResource(studyPackCatalogKey(packId))
 }
 
 /**
@@ -138,7 +149,7 @@ export async function requireStudyPackAccess(
   const access = await loadResolvedAccess(supabase, userData.user.id, {
     membershipEnabled: membershipEnabledFromEnv(Deno.env.get('MEMBERSHIP_ALL_ACCESS_ENABLED')),
   })
-  if (!resolveStudyPackAccess(access, !!historicalEntitlement)) {
+  if (!resolveStudyPackAccess(access, !!historicalEntitlement, packId)) {
     throw new PremiumAccessError('This Study Pack is not unlocked on this account', 403)
   }
 
