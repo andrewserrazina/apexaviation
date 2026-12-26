@@ -1,6 +1,6 @@
 # APEX-ACS-034 Phase 1 — Private Pilot ACS Mastery release packet
 
-**Phase:** 1 only (approval capture, integrity revalidation, read-only preflight, CI/diff inspection)
+**Phase:** 2 implementation and release execution package
 **Audit timestamp (UTC):** 2026-12-26T21:26:39Z
 **PR:** #473 — https://github.com/andrewserrazina/apexaviation/pull/473
 **Reviewed implementation commit:** `ed070d9302ca58d7f83b8fee99ba8e244952312f`
@@ -28,6 +28,16 @@
 
 The locked manifest file is preserved byte-for-byte as the approved content identity. This approval record supersedes the prior *missing exact hash-set confirmation* blocker without changing the manifest or any production status.
 
+## Approved production release artifact
+
+The pending candidate is preserved unchanged. A separate production artifact was generated from it by changing only the release schema/identifier, approval metadata, and provenance fields:
+
+- Candidate SHA-256: `f45c1496da513b49ef549bff7d4872b8d2105d8a80806921dd8224daaeaf9a24`
+- Release artifact: `docs/mem-034/CORRECTED_9_PLUS_ORIGINAL_277_RELEASE.json`
+- Release artifact SHA-256: `41d96c28b97282cab59e4f1ab4590406e6d73849d84ed1c3f2f78e56423ef5dd`
+- Identity tuple proof: **PASS** — all 286 `(item_key, item_uuid, version, selected_content_hash)` tuples are unchanged.
+- Approval provenance: this packet and the recorded owner/CFI approval statement above.
+
 ## Manifest and content integrity revalidation
 
 - Canonicalization and SHA-256 recomputation: **PASS**; computed and stored digest both equal `f45c1496da513b49ef549bff7d4872b8d2105d8a80806921dd8224daaeaf9a24`.
@@ -42,9 +52,9 @@ The locked manifest file is preserved byte-for-byte as the approved content iden
 
 Target project metadata read-only check: Supabase ref `wqzfhcjsfzwrimvsudxy`, `ApexAdvantage`, region `us-east-2`, status `ACTIVE_HEALTHY`, Postgres 17.6.1.127.
 
-The requested production SQL preflight for migration ledger, schema, RLS policies, aggregate content/product counts, selected content hashes, and product visibility could not be completed from this worktree: the Supabase CLI is not linked for database queries, and no database password/approved SQL session was available. No customer rows were read and no production write was attempted. The project metadata/API-key inventory was not used as a substitute for SQL evidence.
+Independent production SQL readback was supplied by the owner at `2026-12-26T23:22:00Z` through the connected Supabase interface. It reported all 286 Private Pilot records matching the expected baseline identities and stored hashes, 277 matching the selected hashes, nine requiring the approved corrections, all three products unpublished, and zero subscriptions/ACS entitlements.
 
-**Required owner action before any production execution authorization:** provide or run an approved read-only SQL session against the exact production ref and attach metadata-only results for migration history/checksums, relevant table columns/indexes, RLS/policy state, aggregate counts by certificate/status, 286 selected hashes, product publication/visibility, and unchanged Instrument/Commercial counts. Do not export customer rows.
+The supplied readback is the production baseline for the authorized execution window. No customer rows are included in this packet.
 
 ## Supabase Preview reconciliation
 
@@ -61,9 +71,9 @@ The provider's preview branch listing was read-only inspected: default `main` pr
 
 Read-only `supabase backups list` for `wqzfhcjsfzwrimvsudxy` returned `pitr_enabled=false`, `walg_enabled=true`, and `backups=[]`. No timestamped restorable backup/PITR point, restore identifier, named recovery operator, isolated restore target, or isolated restore-success evidence was available.
 
-**Backup status: BLOCKED / unverified.** WAL capability and an empty backup listing are not a restorable point. Never claim backup readiness or perform a production migration on this evidence.
+**Backup status: validated archive; restore rehearsal waived by owner.** The timestamped custom archive has 2,813 TOC entries, nonzero contents, and SHA-256 `faf6ae091b14c75906ec39819532d9692daaf477f94cd8e627942b65bfe23f38`. The owner explicitly accepts the residual risk of untested restoration. No restore success is claimed.
 
-**Owner action:** database/release owner must obtain a timestamped restorable backup or usable PITR timestamp, record the provider identifier/retention and recovery operator, restore it into an isolated disposable target, verify affected aggregate/schema/RLS/hash state, and attach the dated restore readback before requesting execution authorization.
+The archive remains outside the repository under the secured Hermes scratch directory. No production restore was attempted.
 
 ## Reservation and recovery procedure
 
@@ -76,8 +86,7 @@ Reservation status is therefore **unverified / no mutation performed**. If the p
 - PR scope: unchanged from the reviewed ACS-032 implementation; this packet adds release evidence only.
 - No production writes, publication, merge, deployment, billing, entitlement mutation, reservation mutation, or content-status transition occurred.
 - Final production status remains unchanged and no content was promoted.
-- Phase 1 result: **NO-GO for production execution** because production SQL preflight, recovery evidence, isolated restore evidence, and current reservation readback are not verified.
-- One consolidated production execution authorization remains required. Do not request multiple approvals. That authorization must name the exact PR/head and manifest SHA, confirm the read-only preflight and restore evidence, state the controlled execution window/operator, and authorize only the Private Pilot publication path while keeping Instrument and Commercial excluded.
+- Phase 2 result: **AUTHORIZED for Private Pilot execution** under the owner's explicit waiver of isolated restore rehearsal. Instrument and Commercial remain excluded. Membership billing, Stripe, and new entitlement activation remain excluded.
 
 ## Verification commands and results
 

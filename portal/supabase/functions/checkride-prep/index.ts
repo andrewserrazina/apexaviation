@@ -38,7 +38,7 @@ import {
   type CertificateKey,
   type ContentRow,
 } from '../_shared/checkridePrep.ts'
-import { validateVersionLockedManifest, type VersionLockedManifest } from '../_shared/checkrideManifest.ts'
+import { loadApprovedPrivatePilotManifest, type VersionLockedManifest } from '../_shared/checkrideManifest.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -105,14 +105,7 @@ type Caller = Awaited<ReturnType<typeof loadCaller>>
 function privatePilotManifest(): VersionLockedManifest | null {
   const raw = Deno.env.get('CHECKRIDE_PRIVATE_MANIFEST_JSON')
   if (!raw) return null
-  try {
-    const manifest = JSON.parse(raw) as VersionLockedManifest
-    const result = validateVersionLockedManifest(manifest)
-    if (!result.valid || manifest.final_cfi_approval !== 'approved') return null
-    return manifest
-  } catch {
-    return null
-  }
+  return loadApprovedPrivatePilotManifest(raw)
 }
 
 function requireAccess(caller: Caller, certificateKey: unknown) {

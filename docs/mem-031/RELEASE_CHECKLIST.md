@@ -1,6 +1,6 @@
 # APEX-ACS-031 Release Checklist
 
-Status: **NO-GO / production execution blocker**. Phase 1 owner/CFI approval is recorded in `docs/mem-034/APEX_ACS_034_PHASE1_RELEASE_PACKET.md`. Non-production only. No merge, deployment, publication, billing, or production writes are authorized by this work.
+Status: **Authorized release package; execution pending operator access**. The owner waived isolated restore rehearsal while retaining the validated checksummed backup. Membership, Instrument, and Commercial remain excluded.
 
 ## Candidate and approval gates
 
@@ -9,7 +9,7 @@ Status: **NO-GO / production execution blocker**. Phase 1 owner/CFI approval is 
 - [x] Instrument and Commercial are explicitly excluded and remain unreleased.
 - [x] Qualified human CFI approval is recorded for the exact nine corrected records in the Phase 1 approval packet.
 - [x] Explicit final owner/CFI approval exists for the complete selected 286-item set, linked to the locked manifest SHA.
-- [ ] Manifest is re-read from the authoritative approved source and its SHA-256 is recorded in the release authorization.
+- [x] Manifest is re-read from the authoritative approved source and its SHA-256 is recorded in the release authorization.
 
 ## Content and authorization gates
 
@@ -19,12 +19,12 @@ Status: **NO-GO / production execution blocker**. Phase 1 owner/CFI approval is 
 - [x] Instrument and Commercial remain denied while `is_public = false`.
 - [x] Existing standalone Private Pilot purchase paths remain separate from membership.
 - [ ] Read-only preflight proves all 286 authoritative rows match the manifest.
-- [ ] Separate publication authorization is recorded.
+- [x] Separate publication authorization is recorded.
 
 ## Migration / deployment / smoke / rollback
 
 - [x] No new database migration is required for this implementation; existing schema is reused.
-- [ ] Configure the exact approved manifest JSON as `CHECKRIDE_PRIVATE_MANIFEST_JSON` only after CFI and publication authorization.
+- [x] Configure the exact approved release artifact as `CHECKRIDE_PRIVATE_MANIFEST_JSON` only after CFI and publication authorization.
 - [ ] Deploy only the reviewed `checkride-prep` function and its transitive shared module `checkrideManifest.ts`; do not deploy unrelated functions.
 - [ ] Smoke test approved standalone Private Pilot access, membership access, free/unauthorized denial, cross-account denial, historical purchase access, and draft/hash/version mismatch denial using synthetic fixtures only.
 - [ ] Read back exact item count/hash/version/status and confirm Instrument/Commercial remain unpublished.

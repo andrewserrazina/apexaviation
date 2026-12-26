@@ -4,12 +4,14 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import {
   filterVersionLockedItems,
+  loadApprovedPrivatePilotManifest,
   validateVersionLockedManifest,
 } from '../supabase/functions/_shared/checkrideManifest'
 import { decideAccess } from '../supabase/functions/_shared/checkridePrep'
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const manifest = JSON.parse(readFileSync(path.join(REPO, 'docs/mem-031/CORRECTED_9_PLUS_ORIGINAL_277.json'), 'utf8'))
+const approvedManifest = JSON.parse(readFileSync(path.join(REPO, 'docs/mem-034/CORRECTED_9_PLUS_ORIGINAL_277_RELEASE.json'), 'utf8'))
 const row = (item_key, version, content_hash, extra = {}) => ({
   certificate_key: 'private_airplane', collection: 'questions', item_key, version, content_hash,
   status: 'approved', body: { question: item_key }, ...extra,
@@ -57,5 +59,37 @@ describe('APEX-ACS-031 candidate manifest', () => {
       expect(decideAccess({ certificateKey, isAdmin: false, isPublic: false, privatePilotUnlocked: true, activeEntitlements: [certificateKey] }))
         .toEqual({ allowed: false, reason: 'not_released' })
     }
+  })
+
+  it('loads a production-approved release manifest through the production path', () => {
+    expect(loadApprovedPrivatePilotManifest(JSON.stringify(approvedManifest))).toEqual(approvedManifest)
+    expect(new Set(approvedManifest.items.map((item) => item.item_uuid)).size).toBe(286)
+    expect(approvedManifest.approval_provenance.approved_candidate_manifest_sha256).toBe(manifest.manifest_sha256)
+    expect(approvedManifest.items.map((item) => [item.item_key, item.item_uuid, item.version, item.selected_content_hash]))
+      .toEqual(manifest.items.map((item) => [item.item_key, item.item_uuid, item.version, item.selected_content_hash]))
+  })
+
+  it('rejects the pending candidate manifest through the production path', () => {
+    expect(loadApprovedPrivatePilotManifest(JSON.stringify(manifest))).toBeNull()
+  })
+
+  it('rejects an approved manifest with a changed identity or selected hash', () => {
+    const wrongIdentity = structuredClone(approvedManifest)
+    wrongIdentity.items[0].item_uuid = '00000000-0000-0000-0000-000000000000'
+    expect(loadApprovedPrivatePilotManifest(JSON.stringify(wrongIdentity))).toBeNull()
+
+    const wrongHash = structuredClone(approvedManifest)
+    wrongHash.items[0].selected_content_hash = '0'.repeat(64)
+    expect(loadApprovedPrivatePilotManifest(JSON.stringify(wrongHash))).toBeNull()
+  })
+
+  it('rejects a structurally valid release manifest with an unapproved artifact digest or provenance', () => {
+    const wrongDigest = structuredClone(approvedManifest)
+    wrongDigest.manifest_sha256 = '0'.repeat(64)
+    expect(loadApprovedPrivatePilotManifest(JSON.stringify(wrongDigest))).toBeNull()
+
+    const wrongProvenance = structuredClone(approvedManifest)
+    wrongProvenance.approval_provenance.approved_candidate_manifest_sha256 = '0'.repeat(64)
+    expect(loadApprovedPrivatePilotManifest(JSON.stringify(wrongProvenance))).toBeNull()
   })
 })
