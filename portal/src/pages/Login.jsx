@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
+import { getSafeReturnPath } from '../lib/navigation/returnPath'
 
 export default function Login() {
   const { signIn } = useAuth()
@@ -19,7 +20,7 @@ export default function Login() {
     setLoading(true)
     const { error } = await signIn(email, password)
     if (error) { setError(error.message); setLoading(false) }
-    else navigate('/portal-select')
+    else navigate(getSafeReturnPath(window.location.search))
   }
 
   async function handleForgot(e) {

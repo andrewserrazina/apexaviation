@@ -26,7 +26,7 @@ function MembershipLanding() {
   const isMember = viewForState(overview?.membership?.state).hasAccess
 
   async function subscribe() {
-    if (!user) { window.location.assign('/login'); return }
+    if (!user) { window.location.assign('/login?next=%2Fmembership'); return }
     setBusy(true); setError('')
     try { await openSession('checkout') } catch (err) { setError(err.message); setBusy(false) }
   }
