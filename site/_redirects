@@ -8,6 +8,7 @@
 # so that line's behavior doesn't depend on whether "!" parses here.)
 /home  /  301
 /home.html  /  301
+
 /operations/*  /portal#operations 302
 
 # Consolidated Hutto/Taylor landing page back into the single Taylor
