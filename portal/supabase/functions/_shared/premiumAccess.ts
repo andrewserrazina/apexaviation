@@ -120,7 +120,7 @@ export function resolveStudyPackAccess(
 ): boolean {
   if (historicalEntitlement) return true
   if (!packId || !membershipGrantsAccess(access.membership)) return false
-  return access.canAccessResource(studyPackCatalogKey(packId))
+  return access.canAccessMemberResource(studyPackCatalogKey(packId))
 }
 
 /**

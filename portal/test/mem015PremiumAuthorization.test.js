@@ -60,6 +60,16 @@ describe('APEX-MEM-015 entitlement enforcement', () => {
     expect(resolveStudyPackAccess(access, false, studyPackId)).toBe(false)
   })
 
+  it('fails closed when an admin preview row is not released for membership', () => {
+    const access = resolveAccess({
+      ...base,
+      isAdmin: true,
+      memberships: [member],
+      catalog: [{ ...eligibleStudyPack, releasedAt: null }],
+    })
+    expect(resolveStudyPackAccess(access, false, studyPackId)).toBe(false)
+  })
+
   it('preserves a historical Study Pack entitlement after membership ends', () => {
     const access = resolveAccess({ ...base, memberships: [{ ...member, revokedAt: '2026-12-24T00:00:00Z', revokedReason: 'refunded' }] })
     expect(resolveStudyPackAccess(access, true, studyPackId)).toBe(true)

@@ -262,6 +262,7 @@ export interface ResolvedAccess {
   membership: MembershipState
   has(capability: string): boolean
   canAccessResource(resourceKey: string): boolean
+  canAccessMemberResource(resourceKey: string): boolean
 }
 
 export function resolveAccess(facts: AccessFacts): ResolvedAccess {
@@ -312,6 +313,11 @@ export function resolveAccess(facts: AccessFacts): ResolvedAccess {
         if ([...via].some((s) => s !== 'membership')) return true
       }
       return memberActive && resource.memberEligible
+    },
+    canAccessMemberResource(resourceKey) {
+      const resource = catalog.get(resourceKey)
+      if (!resource || !memberActive || !resource.memberEligible) return false
+      return !!resource.releasedAt && ms(resource.releasedAt) <= facts.now.getTime()
     },
   }
 }
