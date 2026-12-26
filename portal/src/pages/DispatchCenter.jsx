@@ -22,6 +22,7 @@ import Modal from '../components/Modal'
 import { PageHeader, StatsRow, Button, Table } from '../components/ui'
 import { toOne } from '../lib/postgrestEmbed'
 import { draftInvoiceFromDispatch, draftInvoiceFromGroundInstructionSession } from '../lib/invoiceDrafting'
+import { isAircraftDispatchSelectable } from '../lib/aircraftAvailability'
 
 const ACTIVITY_TYPES = [
   'dual_instruction', 'student_solo', 'rental', 'discovery_flight',
@@ -146,7 +147,7 @@ export default function DispatchCenter() {
   useEffect(() => { load() }, [])
 
   const dispatchedAircraftIds = useMemo(() => new Set(activeDispatches.map(d => d.aircraft_id)), [activeDispatches])
-  const availableAircraft = aircraftList.filter(ac => ac.status === 'available' && !dispatchedAircraftIds.has(ac.id))
+  const availableAircraft = aircraftList.filter(ac => isAircraftDispatchSelectable(ac) && !dispatchedAircraftIds.has(ac.id))
   const groundedAircraft = aircraftList.filter(ac => ac.status !== 'available' || (ac.grounded_until && new Date(ac.grounded_until) > new Date()))
   const maintenanceDueAircraft = aircraftList.filter(ac => {
     if (ac.maintenance_due_hours == null) return false
@@ -503,8 +504,8 @@ export default function DispatchCenter() {
                 <select value={dispatchModal.aircraft_id} onChange={e => dispatchAircraftSelected(e.target.value)} required>
                   <option value="">Select aircraft</option>
                   {aircraftList.map(ac => (
-                    <option key={ac.id} value={ac.id} disabled={dispatchedAircraftIds.has(ac.id)}>
-                      {ac.tail_number}{dispatchedAircraftIds.has(ac.id) ? ' (already dispatched)' : ac.status !== 'available' ? ` (${ac.status})` : ''}
+                    <option key={ac.id} value={ac.id} disabled={dispatchedAircraftIds.has(ac.id) || !isAircraftDispatchSelectable(ac)}>
+                      {ac.tail_number}{dispatchedAircraftIds.has(ac.id) ? ' (already dispatched)' : !isAircraftDispatchSelectable(ac) ? ' (unavailable)' : ''}
                     </option>
                   ))}
                 </select>
