@@ -11,9 +11,12 @@ test('membership marketing page uses the approved recurring offer and portal han
   const html = page()
   assert.match(html, /<title>Apex Advantage All-Access Membership/) 
   assert.match(html, /\$19\.99\/month/)
-  assert.match(html, /Monthly recurring billing/) 
+  assert.match(html, /Monthly recurring billing/i)
   assert.match(html, /https:\/\/apexadvantage\.pages\.dev\/membership/)
-  assert.match(html, /membership CTA/) 
+  assert.match(html, /membership CTA/)
+  assert.match(html, /availability\"\s*:\s*\"https:\/\/schema\.org\/OutOfStock/i)
+  assert.match(html, /enrollment is currently paused/i)
+  assert.match(html, /See membership in the portal/i)
 })
 
 test('membership marketing page states scope and exclusions without promising unreleased products', () => {

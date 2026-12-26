@@ -31,7 +31,7 @@
       "price": "19.99",
       "priceCurrency": "USD",
       "url": "https://apexaviationtx.com/membership",
-      "availability": "https://schema.org/InStock"
+      "availability": "https://schema.org/OutOfStock"
     }
   }
   </script>
@@ -47,6 +47,7 @@
     .membership-price { font-size: 48px; font-weight: 800; margin: 8px 0 4px; }
     .membership-price small { color: #52627a; font-size: 16px; font-weight: 600; }
     .membership-disclosure { color: #52627a; font-size: 13px; line-height: 1.6; margin: 0 0 20px; }
+    .membership-status { color: #8a4b08; background: #fff5df; border: 1px solid #f0d39a; border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin: 0 0 18px; }
     .membership-section { padding: 68px 0; }
     .membership-section--muted { background: #f4f6f9; }
     .membership-section h2 { color: #0b1f3a; font-size: 30px; margin: 0 0 14px; text-align: center; }
@@ -102,6 +103,7 @@
           <p class="membership-price-card__label">All-Access Membership</p>
           <p class="membership-price">$19.99 <small>/ month</small></p>
           <p class="membership-disclosure"><strong>Monthly recurring billing.</strong> Renews automatically until canceled. Cancel through your membership account; separate historical purchases are not affected.</p>
+          <p class="membership-status" role="status">Enrollment is currently paused. You can review the eligible catalog in the existing portal; checkout is not available while enrollment is paused.</p>
           <a class="membership-cta" data-membership-cta="true" data-cta-label="membership CTA" href="https://apexadvantage.pages.dev/membership?source=marketing_membership">See membership in the portal</a>
           <p class="membership-note">Sign in or create an account in the existing Apex Advantage portal. Checkout and entitlement decisions remain server-authoritative.</p>
         </aside>
