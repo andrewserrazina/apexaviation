@@ -12,9 +12,9 @@ Status: implementation inventory for disabled-code review. This document does no
 
 ### Study Pack membership eligibility authority
 
-Study Pack membership access does not infer eligibility from `study_packs.active`, product metadata, or publication alone. The exact server-side authority is the existing `capability_catalog` row keyed as `study_pack:<study_packs.id>` with both `released_at <= now()` and `member_eligible = true`. The web and mobile content functions also require `study_packs.published_version` to match a `study_pack_versions` row with `status = 'published'`. Unknown, missing, excluded, unreleased, unpublished, or database-error states deny membership-derived access.
+Study Pack membership access does not infer eligibility from `study_packs.active`, product metadata, or publication alone. The exact server-side authority is the existing `capability_catalog` row keyed as `study_pack:<study_packs.id>:version:<published_version>` with both `released_at <= now()` and `member_eligible = true`. The shared gate first requires `study_packs.published_version` to match the exact `study_pack_versions(pack_id, version)` row with `status = 'published'`. Unknown, missing, excluded, unreleased, unpublished, malformed, or database-error states deny membership-derived access; approval for v1 does not authorize v2.
 
-Approval process: content owners approve a specific pack and version for membership; engineering records the exact pack id, publication evidence, and eligibility decision in the catalog fixture/release review, then adds the row through the separately reviewed migration/release process. This PR adds only the default-deny namespaced lookup and does not seed or publish a Study Pack catalog row.
+Approval process: content owners approve a specific pack and version for membership; engineering records the exact pack id, exact version, `published_version`/published-status evidence, and eligibility decision in the catalog fixture/release review, then adds the version-scoped row through the separately reviewed migration/release process. This PR adds only the default-deny namespaced lookup and does not seed or publish a Study Pack catalog row.
 
 ## Entry-point inventory
 

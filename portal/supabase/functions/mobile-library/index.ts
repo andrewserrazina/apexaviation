@@ -1,10 +1,9 @@
 // Mobile library -- Study Pack browsing + entitled content, action-routed.
 // Per Phase C9: the server decides entitlement, never the client -- the
 // app never sends "I own this pack," it sends a pack_id and this
-// function checks has_study_pack_entitlement() itself, the exact same
-// RPC get-study-pack-content already uses for the web portal. No new
-// entitlement logic, no duplicate table -- this only reshapes the
-// existing Study Pack model for a mobile client.
+// function uses the same shared Study Pack gate as the web content
+// function: historical entitlement is pack-scoped, while membership requires
+// an approved released content version. No client ownership/version/status is trusted.
 //
 // NOT YET DEPLOYED. Source-controlled only.
 //

@@ -20,9 +20,9 @@ This checklist is intentionally a **NO-GO for activation**. It is for disabled-c
 - [ ] Database errors fail closed for the affected membership path.
 - [ ] Emergency membership disable remains exact-string default-off and blocks new membership grants.
 - [ ] Study Pack historical ownership remains pack-specific and revoked rows remain denied.
-- [ ] Study Pack membership eligibility is approved per exact `study_pack:<pack_id>` catalog key; `active` or published metadata alone is not sufficient.
-- [ ] Each eligible Study Pack catalog row has owner approval, exact pack/version evidence, `released_at <= now()`, and `member_eligible = true`; no row is added by this disabled-code PR.
-- [ ] Both web and mobile content paths require the catalog row and a matching `study_pack_versions.status = 'published'` version; missing/unreleased/excluded/database-error states deny membership-derived access.
+- [ ] Study Pack membership eligibility is approved per exact `study_pack:<pack_id>:version:<published_version>` catalog key; `active` or published metadata alone is not sufficient.
+- [ ] Each eligible Study Pack catalog row has owner approval, exact pack/version evidence, matching `study_packs.published_version`, `study_pack_versions.status = 'published'`, `released_at <= now()`, and `member_eligible = true`; no row is added by this disabled-code PR.
+- [ ] Both web and mobile content paths use the shared gate before selecting `content`; missing/unreleased/excluded/malformed/database-error states deny membership-derived access, and newly published versions do not inherit approval.
 - [ ] Systems Lab remains free authenticated learning and does not feed readiness/ACS evidence.
 - [ ] Webhook signature, subscription identity, idempotency, stale ordering, refund/dispute, and reconciliation protections are unchanged and tested.
 

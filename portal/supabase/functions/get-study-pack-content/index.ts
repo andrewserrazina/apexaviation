@@ -2,8 +2,8 @@
 // Checkride Corner, Mastery Check, Quick Reference) -- the actual
 // server-side enforcement for Study Pack access. Mirrors
 // get-premium-content's precedent exactly: nothing in this response
-// reaches the browser unless the caller's own account has a real,
-// non-revoked study_pack_entitlements row for the requested pack.
+// browser unless the caller's own account has a verified historical entitlement
+// or an approved membership release for the exact published pack version.
 // Non-owners get a 403 with no content body at all, never a partial or
 // redacted payload.
 //
