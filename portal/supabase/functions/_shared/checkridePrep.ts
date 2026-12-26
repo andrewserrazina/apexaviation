@@ -1,6 +1,8 @@
 // Multi-certificate Checkride Prep rules, shared by the Edge Function and
 // tests. Pure module: no Deno or network imports.
 
+import { filterVersionLockedItems, type VersionLockedItem } from './checkrideManifest.ts'
+
 export const CERTIFICATE_KEYS = ['private_airplane', 'instrument_airplane', 'commercial_asel'] as const
 export type CertificateKey = (typeof CERTIFICATE_KEYS)[number]
 
@@ -60,17 +62,28 @@ export interface ContentRow {
   item_key: string
   version: number
   status: string
+  content_hash: string
   body: Record<string, unknown>
 }
 
 /**
  * Latest visible version of each item for one certificate. Students see
- * approved only; an admin preview may also see unreviewed work.
+ * approved only; an admin preview may also see unreviewed work. When a
+ * version-locked manifest is supplied, every row must match its exact key,
+ * version and selected hash.
  */
-export function visibleItems(rows: ContentRow[], certificateKey: CertificateKey, includeUnapproved: boolean): ContentRow[] {
+export function visibleItems(
+  rows: ContentRow[],
+  certificateKey: CertificateKey,
+  includeUnapproved: boolean,
+  manifestItems?: Pick<VersionLockedItem, 'item_key' | 'version' | 'selected_content_hash'>[],
+): ContentRow[] {
+  const scopedRows = manifestItems && !includeUnapproved
+    ? filterVersionLockedItems(rows, manifestItems, certificateKey)
+    : rows
   const prefix = `${CERTIFICATES[certificateKey].prefix}-`
   const latest = new Map<string, ContentRow>()
-  for (const row of rows) {
+  for (const row of scopedRows) {
     if (row.certificate_key !== certificateKey || !row.item_key.startsWith(prefix)) continue
     const visible = includeUnapproved ? row.status !== 'retired' : row.status === 'approved'
     if (!visible) continue
