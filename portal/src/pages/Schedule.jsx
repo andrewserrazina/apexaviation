@@ -5,7 +5,6 @@ import { useAuth } from '../context/AuthContext'
 import Layout from '../components/Layout'
 import Modal from '../components/Modal'
 import { RATING_CONFIGS } from '../components/RatingSyllabus.jsx'
-import { isAircraftDispatchSelectable } from '../lib/aircraftAvailability'
 import ScheduleClientFields from '../components/ScheduleClientFields'
 import {
   APPOINTMENT_TYPES, CLIENT_MODES, buildLessonClientFields, lessonClientName,
@@ -437,7 +436,7 @@ export default function Schedule() {
 
   const pendingCount = requests.filter(r => r.status === 'pending').length
 
-  const availableAircraft = aircraft.filter(isAircraftDispatchSelectable)
+  const availableAircraft = aircraft.filter(a => a.status === 'available')
   const lessonTypeOptions = form.client_mode === CLIENT_MODES.STUDENT ? LESSON_TYPES : APPOINTMENT_TYPES
 
   return (

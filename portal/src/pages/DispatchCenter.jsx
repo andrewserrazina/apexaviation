@@ -23,7 +23,6 @@ import { PageHeader, StatsRow, Button, Table } from '../components/ui'
 import { toOne } from '../lib/postgrestEmbed'
 import { draftInvoiceFromDispatch, draftInvoiceFromGroundInstructionSession } from '../lib/invoiceDrafting'
 import { lessonClientName, lessonDispatchBlockReason } from '../lib/independentClients'
-import { isAircraftDispatchSelectable } from '../lib/aircraftAvailability'
 
 const ACTIVITY_TYPES = [
   'dual_instruction', 'student_solo', 'rental', 'discovery_flight',
