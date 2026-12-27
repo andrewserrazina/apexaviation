@@ -8,6 +8,7 @@ import {
   validateVersionLockedManifest,
 } from '../supabase/functions/_shared/checkrideManifest'
 import { decideAccess } from '../supabase/functions/_shared/checkridePrep'
+import { PRIVATE_PILOT_RELEASE_MANIFEST } from '../supabase/functions/checkride-prep/privatePilotReleaseManifest'
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const manifest = JSON.parse(readFileSync(path.join(REPO, 'docs/mem-031/CORRECTED_9_PLUS_ORIGINAL_277.json'), 'utf8'))
@@ -71,6 +72,12 @@ describe('APEX-ACS-031 candidate manifest', () => {
 
   it('rejects the pending candidate manifest through the production path', () => {
     expect(loadApprovedPrivatePilotManifest(JSON.stringify(manifest))).toBeNull()
+  })
+
+  it('bundles the approved release manifest as an immutable 286-item build dependency', () => {
+    expect(PRIVATE_PILOT_RELEASE_MANIFEST).toEqual(approvedManifest)
+    expect(PRIVATE_PILOT_RELEASE_MANIFEST.items).toHaveLength(286)
+    expect(PRIVATE_PILOT_RELEASE_MANIFEST.manifest_sha256).toBe('41d96c28b97282cab59e4f1ab4590406e6d73849d84ed1c3f2f78e56423ef5dd')
   })
 
   it('rejects an approved manifest with a changed identity or selected hash', () => {

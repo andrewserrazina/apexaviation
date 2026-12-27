@@ -24,8 +24,8 @@ Status: **Authorized release package; execution pending operator access**. The o
 ## Migration / deployment / smoke / rollback
 
 - [x] No new database migration is required for this implementation; existing schema is reused.
-- [x] Configure the exact approved release artifact as `CHECKRIDE_PRIVATE_MANIFEST_JSON` only after CFI and publication authorization.
-- [ ] Deploy only the reviewed `checkride-prep` function and its transitive shared module `checkrideManifest.ts`; do not deploy unrelated functions.
+- [x] Bundle the exact approved release artifact immutably in `checkride-prep/privatePilotReleaseManifest.ts`; no oversized Edge Function secret is used.
+- [ ] Deploy only the reviewed `checkride-prep` function and its bundled manifest dependency plus transitive shared module `checkrideManifest.ts`; do not deploy unrelated functions.
 - [ ] Smoke test approved standalone Private Pilot access, membership access, free/unauthorized denial, cross-account denial, historical purchase access, and draft/hash/version mismatch denial using synthetic fixtures only.
 - [ ] Read back exact item count/hash/version/status and confirm Instrument/Commercial remain unpublished.
 - [ ] Roll back by removing the manifest gate or restoring the prior reviewed function revision; verify Private Pilot content denial or prior approved behavior, with no billing or entitlement mutation.

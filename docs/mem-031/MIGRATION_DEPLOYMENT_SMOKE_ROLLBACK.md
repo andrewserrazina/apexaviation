@@ -8,10 +8,10 @@ Before any future release authorization, run a read-only preflight against the e
 
 ## Deployment
 
-1. Confirm the final CFI-approved manifest is no longer pending and compute its SHA-256.
-2. Provide the exact manifest JSON as `CHECKRIDE_PRIVATE_MANIFEST_JSON` to the non-production function environment through the approved secret/configuration process.
-3. Verify the configuration contains only the Private Pilot / FAA-S-ACS-6C manifest; Instrument and Commercial are absent and `is_public` remains false.
-4. Deploy only `checkride-prep` plus `_shared/checkrideManifest.ts` after reviewing the transitive import set.
+1. Confirm the final CFI-approved manifest is no longer pending and verify the locked release SHA-256.
+2. The approved manifest is bundled immutably at build time in `checkride-prep/privatePilotReleaseManifest.ts`; do not configure it as an Edge Function secret.
+3. Verify the deployed function loads only the Private Pilot / FAA-S-ACS-6C manifest; Instrument and Commercial are absent and `is_public` remains false.
+4. Deploy only `checkride-prep` plus its bundled manifest and `_shared/checkrideManifest.ts` after reviewing the transitive import set.
 5. Do not merge, deploy, publish, enable billing, change prices, or mutate production under APEX-ACS-031.
 
 ## Synthetic smoke matrix
