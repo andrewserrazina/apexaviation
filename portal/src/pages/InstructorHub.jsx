@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import { lessonClientName } from '../lib/independentClients'
 import Layout from '../components/Layout'
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -63,7 +64,7 @@ export default function InstructorHub() {
       { data: profileData },
     ] = await Promise.all([
       supabase.from('lessons')
-        .select('*, student:profiles!student_id(full_name, id), aircraft:aircraft_id(tail_number, make, model)')
+        .select('*, student:profiles!student_id(full_name, id), independent_client:independent_clients(full_name), aircraft:aircraft_id(tail_number, make, model)')
         .eq('instructor_id', iid)
         .gte('starts_at', weekStart.toISOString())
         .lt('starts_at', weekEnd.toISOString())
@@ -211,7 +212,7 @@ export default function InstructorHub() {
                             {new Date(l.starts_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             {l.ends_at ? ` – ${new Date(l.ends_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}
                           </p>
-                          <p className="instructor-lesson-block__student">{l.student?.full_name ?? '—'}</p>
+                          <p className="instructor-lesson-block__student">{lessonClientName(l) ?? '—'}</p>
                           {l.aircraft && <p className="instructor-lesson-block__aircraft">{l.aircraft.tail_number}</p>}
                           {l.lesson_type && <p className="instructor-lesson-block__type">{l.lesson_type}</p>}
                         </div>
