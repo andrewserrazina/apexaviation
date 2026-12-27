@@ -1,5 +1,6 @@
 import { supabase } from './supabase'
 import { toOne } from './postgrestEmbed'
+import { lessonClientName } from './independentClients'
 
 // Normalizes the portal's four separate booking schemas (flight lessons,
 // ground classes/sessions, private instruction, mock orals) into one
@@ -50,14 +51,13 @@ function combineDateTime(dateStr, timeStr) {
 }
 
 export function normalizeLesson(row) {
-  const student = toOne(row.student)
   const instructor = toOne(row.instructor)
   return {
     id: `lesson:${row.id}`,
     type: EVENT_TYPES.LESSON,
     date: new Date(row.starts_at),
     title: row.lesson_type || 'Flight Lesson',
-    sub: [student?.full_name, instructor?.full_name].filter(Boolean).join(' · ') || 'Unassigned',
+    sub: [lessonClientName(row), instructor?.full_name].filter(Boolean).join(' · ') || 'Unassigned',
     status: 'scheduled',
     link: EVENT_TYPE_LINKS[EVENT_TYPES.LESSON],
   }
@@ -131,7 +131,7 @@ export async function fetchOperationsEvents({ from, to, types }) {
   const [lessons, groundClasses, groundSessions, privateInstruction, mockOrals] = await Promise.all([
     want.has(EVENT_TYPES.LESSON)
       ? supabase.from('lessons')
-          .select('id, starts_at, lesson_type, student:profiles!student_id(full_name), instructor:profiles!instructor_id(full_name)')
+          .select('id, starts_at, lesson_type, student:profiles!student_id(full_name), independent_client:independent_clients(full_name), instructor:profiles!instructor_id(full_name)')
           .gte('starts_at', fromIso).lt('starts_at', toIso)
       : Promise.resolve({ data: [] }),
     want.has(EVENT_TYPES.GROUND_CLASS)
