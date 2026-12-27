@@ -14,9 +14,11 @@ test('membership marketing page uses the approved recurring offer and portal han
   assert.match(html, /Monthly recurring billing/i)
   assert.match(html, /https:\/\/apexadvantage\.pages\.dev\/membership/)
   assert.match(html, /membership CTA/)
-  assert.match(html, /availability\"\s*:\s*\"https:\/\/schema\.org\/OutOfStock/i)
-  assert.match(html, /enrollment is currently paused/i)
-  assert.match(html, /See membership in the portal/i)
+  assert.doesNotMatch(html, /"availability"\s*:\s*"https:\/\/schema\.org\/(?:OutOfStock|InStock)"/i)
+  assert.doesNotMatch(html, /enrollment is currently paused/i)
+  assert.match(html, /current enrollment availability/i)
+  assert.match(html, /The portal handles checkout and membership access/i)
+  assert.match(html, /View membership &amp; enrollment/i)
 })
 
 test('membership marketing page states scope and exclusions without promising unreleased products', () => {
