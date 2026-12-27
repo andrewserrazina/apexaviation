@@ -39,6 +39,7 @@ import {
   type ContentRow,
 } from '../_shared/checkridePrep.ts'
 import { loadApprovedPrivatePilotManifest, type VersionLockedManifest } from '../_shared/checkrideManifest.ts'
+import { PRIVATE_PILOT_RELEASE_MANIFEST } from './privatePilotReleaseManifest.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -102,10 +103,10 @@ async function loadCaller(supabase: ReturnType<typeof createClient>, authHeader:
 
 type Caller = Awaited<ReturnType<typeof loadCaller>>
 
+const PRIVATE_PILOT_MANIFEST: VersionLockedManifest | null = loadApprovedPrivatePilotManifest(JSON.stringify(PRIVATE_PILOT_RELEASE_MANIFEST))
+
 function privatePilotManifest(): VersionLockedManifest | null {
-  const raw = Deno.env.get('CHECKRIDE_PRIVATE_MANIFEST_JSON')
-  if (!raw) return null
-  return loadApprovedPrivatePilotManifest(raw)
+  return PRIVATE_PILOT_MANIFEST
 }
 
 function requireAccess(caller: Caller, certificateKey: unknown) {

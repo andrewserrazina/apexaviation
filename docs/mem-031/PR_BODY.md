@@ -30,7 +30,7 @@
 
 - `portal/supabase/functions/_shared/checkrideManifest.ts` validates the version-locked candidate and filters rows by exact certificate, item key, version, selected content hash, and approved status.
 - `portal/supabase/functions/_shared/checkridePrep.ts` accepts the exact manifest filter without replacing existing certificate-scoped behavior.
-- `portal/supabase/functions/checkride-prep/index.ts` reads `CHECKRIDE_PRIVATE_MANIFEST_JSON` for the future approved release path and fails closed for Private Pilot student content when the manifest is absent, malformed, or not finally CFI-approved. Admin preview remains separate.
+- `portal/supabase/functions/checkride-prep/index.ts` loads the immutable, build-time bundled approved release artifact and fails closed for Private Pilot student content if the artifact fails the approved-manifest contract. Admin preview remains separate.
 - No migration is added or applied.
 
 ## Verification
