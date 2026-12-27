@@ -81,12 +81,26 @@ No production reservation-row query was performed, so current expired-reservatio
 
 Reservation status is therefore **unverified / no mutation performed**. If the previously documented expired pending reservation still exists, it must be handled only through the approved atomic recovery path with before/after aggregate readback; never delete it manually and never invoke the path during Phase 1.
 
+## Final execution readback — completed
+
+The owner reports that production publication executed successfully through ChatGPT's connected Supabase interface. This is the final owner-supplied production readback for closure:
+
+- Approved Private Pilot items: **286**.
+- Review audit events: **572** (two transitions per item through `review_checkride_content()`).
+- Private Pilot product: `private_airplane.is_public = true`.
+- Instrument and Commercial: remain excluded from this release.
+- Membership billing, Stripe, subscriptions, and new ACS entitlements: unchanged and excluded.
+- No promotion or publication script was rerun during reconciliation.
+
+The release is closed as **PUBLISHED — Private Pilot only**. The earlier pre-execution statements below are historical phase evidence and are superseded by this final execution readback.
+
 ## Scope, status, and next gate
 
-- PR scope: unchanged from the reviewed ACS-032 implementation; this packet adds release evidence only.
-- No production writes, publication, merge, deployment, billing, entitlement mutation, reservation mutation, or content-status transition occurred.
-- Final production status remains unchanged and no content was promoted.
-- Phase 2 result: **AUTHORIZED for Private Pilot execution** under the owner's explicit waiver of isolated restore rehearsal. Instrument and Commercial remain excluded. Membership billing, Stripe, and new entitlement activation remain excluded.
+- PR scope: reconciled to the merged Private Pilot release in PR #474 targeting `main`; the earlier PR #473 references are historical implementation provenance.
+- Production promotion and publication: completed; final owner-supplied readback confirms 286 approved items, 572 review events, and `private_airplane.is_public = true`.
+- Final production status: **PUBLISHED — Private Pilot only**.
+- Instrument and Commercial remain unpublished. Membership billing, Stripe, subscriptions, and new entitlement activation remain excluded.
+- Phase 2 result: **CLOSED** under the owner's explicit restore-rehearsal waiver. The retained backup remains outside the repository; no isolated restore success is claimed.
 
 ## Verification commands and results
 
