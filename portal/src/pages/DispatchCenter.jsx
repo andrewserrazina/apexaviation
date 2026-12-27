@@ -22,6 +22,8 @@ import Modal from '../components/Modal'
 import { PageHeader, StatsRow, Button, Table } from '../components/ui'
 import { toOne } from '../lib/postgrestEmbed'
 import { draftInvoiceFromDispatch, draftInvoiceFromGroundInstructionSession } from '../lib/invoiceDrafting'
+import { lessonClientName, lessonDispatchBlockReason } from '../lib/independentClients'
+import { isAircraftDispatchSelectable } from '../lib/aircraftAvailability'
 
 const ACTIVITY_TYPES = [
   'dual_instruction', 'student_solo', 'rental', 'discovery_flight',
@@ -109,7 +111,7 @@ export default function DispatchCenter() {
       supabase.from('profiles').select('id, full_name').eq('role', 'student').order('full_name'),
       supabase.from('profiles').select('id, full_name').eq('role', 'instructor').order('full_name'),
       supabase.from('flight_dispatches').select('*, aircraft:aircraft_id(tail_number), student:profiles!student_id(full_name), instructor:profiles!instructor_id(full_name)').eq('status', 'dispatched').order('dispatched_at'),
-      supabase.from('lessons').select('id, starts_at, student_id, instructor_id, aircraft_id, student:profiles!student_id(full_name), instructor:profiles!instructor_id(full_name)').gte('starts_at', todayStart).lt('starts_at', todayEnd).order('starts_at'),
+      supabase.from('lessons').select('id, starts_at, student_id, independent_client_id, instructor_id, aircraft_id, student:profiles!student_id(full_name), independent_client:independent_clients(full_name), instructor:profiles!instructor_id(full_name)').gte('starts_at', todayStart).lt('starts_at', todayEnd).order('starts_at'),
       supabase.from('billing_outbox').select('*').in('status', ['pending', 'failed']).order('created_at'),
       supabase.from('flight_dispatches').select('*, aircraft:aircraft_id(tail_number), student:profiles!student_id(full_name)').eq('status', 'returned').order('returned_at', { ascending: false }).limit(10),
       supabase.from('billing_rates').select('*'),
@@ -371,7 +373,7 @@ export default function DispatchCenter() {
     setReviewModal(f => ({ ...f, saving: false, finalized: true, warning: res.data?.warning ?? null }))
   }
 
-  const reservationOptions = todaysLessons.map(l => ({ id: l.id, label: `${l.student?.full_name ?? '—'} · ${new Date(l.starts_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`, studentId: l.student_id, instructorId: l.instructor_id, aircraftId: l.aircraft_id }))
+  const reservationOptions = todaysLessons.filter(l => !lessonDispatchBlockReason(l)).map(l => ({ id: l.id, label: `${l.student?.full_name ?? '—'} · ${new Date(l.starts_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`, studentId: l.student_id, instructorId: l.instructor_id, aircraftId: l.aircraft_id }))
 
   const outstandingReturns = activeDispatches.filter(d => new Date(d.dispatched_at) < new Date(Date.now() - 4 * 3600000))
 
@@ -427,14 +429,18 @@ export default function DispatchCenter() {
           <h3 style={{ marginTop: 28 }}>Today's Reservations Needing Attention</h3>
           {lessonsWithoutDispatch.length === 0 ? <p className="empty-state">Every reservation today has been dispatched or completed.</p> : (
             <Table>
-              <thead><tr><th>Time</th><th>Student</th><th>Instructor</th><th></th></tr></thead>
+              <thead><tr><th>Time</th><th>Client</th><th>Instructor</th><th></th></tr></thead>
               <tbody>
                 {lessonsWithoutDispatch.map(l => (
                   <tr key={l.id}>
                     <td>{new Date(l.starts_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</td>
-                    <td>{l.student?.full_name ?? '—'}</td>
+                    <td>{lessonClientName(l) ?? '—'}</td>
                     <td>{l.instructor?.full_name ?? '—'}</td>
-                    <td><button className="btn-link" onClick={() => openDispatchModal({ student_id: l.student_id, instructor_id: l.instructor_id ?? '', aircraft_id: l.aircraft_id ?? '', lesson_id: l.id })}>Dispatch</button></td>
+                    <td>
+                      {lessonDispatchBlockReason(l) ?? (
+                        <button className="btn-link" onClick={() => openDispatchModal({ student_id: l.student_id, instructor_id: l.instructor_id ?? '', aircraft_id: l.aircraft_id ?? '', lesson_id: l.id })}>Dispatch</button>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

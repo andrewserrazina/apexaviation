@@ -263,7 +263,7 @@ export default function Analytics() {
       })
       setHours(hrsByMonth)
 
-      const activeSet = new Set((activeRes.data ?? []).map(l => l.student_id))
+      const activeSet = new Set((activeRes.data ?? []).map(l => l.student_id).filter(Boolean))
       setStudents({ total: studentsRes.count ?? 0, active: activeSet.size })
 
       // Instructor lesson counts

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
+import { lessonClientName } from '../lib/independentClients'
 import Layout from '../components/Layout'
 
 const AIRPORT = 'KHYI'
@@ -137,7 +138,7 @@ export default function Dashboard() {
           supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('role', 'student'),
           supabase.from('logbook_entries').select('duration_hours').gte('date', monthStart),
           supabase.from('lessons').select('*', { count: 'exact', head: true }).gte('starts_at', now.toISOString()),
-          supabase.from('lessons').select('*, student:profiles!student_id(full_name), instructor:profiles!instructor_id(full_name)').gte('starts_at', todayStart).lt('starts_at', todayEnd).order('starts_at'),
+          supabase.from('lessons').select('*, student:profiles!student_id(full_name), independent_client:independent_clients(full_name), instructor:profiles!instructor_id(full_name)').gte('starts_at', todayStart).lt('starts_at', todayEnd).order('starts_at'),
           supabase.from('logbook_entries').select('*, student:profiles!student_id(full_name)').order('date', { ascending: false }).limit(5),
         ])
         const totalHours = hours?.reduce((sum, r) => sum + (r.duration_hours ?? 0), 0) ?? 0
@@ -149,10 +150,10 @@ export default function Dashboard() {
           supabase.from('lessons').select('student_id').eq('instructor_id', profile.id),
           supabase.from('logbook_entries').select('duration_hours').eq('instructor_id', profile.id).gte('date', monthStart),
           supabase.from('lessons').select('*', { count: 'exact', head: true }).eq('instructor_id', profile.id).gte('starts_at', now.toISOString()),
-          supabase.from('lessons').select('*, student:profiles!student_id(full_name)').eq('instructor_id', profile.id).gte('starts_at', todayStart).lt('starts_at', todayEnd).order('starts_at'),
+          supabase.from('lessons').select('*, student:profiles!student_id(full_name), independent_client:independent_clients(full_name)').eq('instructor_id', profile.id).gte('starts_at', todayStart).lt('starts_at', todayEnd).order('starts_at'),
           supabase.from('logbook_entries').select('*, student:profiles!student_id(full_name)').eq('instructor_id', profile.id).order('date', { ascending: false }).limit(5),
         ])
-        const uniqueStudents = new Set(myStudentLessons?.map(l => l.student_id)).size
+        const uniqueStudents = new Set(myStudentLessons?.map(l => l.student_id).filter(Boolean)).size
         const totalHours = hours?.reduce((sum, r) => sum + (r.duration_hours ?? 0), 0) ?? 0
         setStats({ students: uniqueStudents, hoursThisMonth: totalHours.toFixed(1), upcomingLessons: upcoming ?? 0 })
         setTodayLessons(today ?? [])
@@ -330,7 +331,7 @@ export default function Dashboard() {
                 <div key={l.id} className="activity-row">
                   <div>
                     <p className="activity-row__primary">{l.lesson_type ?? 'Lesson'}</p>
-                    <p className="activity-row__sub">{l.student?.full_name ?? l.instructor?.full_name ?? '—'}</p>
+                    <p className="activity-row__sub">{lessonClientName(l) ?? l.instructor?.full_name ?? '—'}</p>
                   </div>
                   <div className="activity-row__meta">
                     <span>{new Date(l.starts_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
