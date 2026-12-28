@@ -12,7 +12,7 @@ test('membership marketing page uses the approved recurring offer and portal han
   assert.match(html, /<title>Apex Advantage All-Access Membership/) 
   assert.match(html, /\$19\.99\/month/)
   assert.match(html, /Monthly recurring billing/i)
-  assert.match(html, /https:\/\/apexadvantage\.pages\.dev\/membership/)
+  assert.match(html, /https:\/\/apexaviationtx\.com\/portal\?source=marketing_membership#account/)
   assert.match(html, /membership CTA/)
   assert.doesNotMatch(html, /"availability"\s*:\s*"https:\/\/schema\.org\/(?:OutOfStock|InStock)"/i)
   assert.doesNotMatch(html, /enrollment is currently paused/i)

@@ -1868,12 +1868,10 @@
           </div>
         </div>
 
-        <!-- Apex Advantage Membership isn't public yet -- feature preview,
-             admin-only: renderAdminIfApplicable() is the only thing that
-             ever unhides this. -->
+        <!-- All-Access enrollment appears only after the authoritative overview loads. -->
         <div class="portal-card" style="margin-top:20px" id="membershipCard" hidden>
-          <h3 style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px">Apex Advantage Membership <span style="font-size:9px;font-weight:800;letter-spacing:0.06em;color:#0B1F3A;background:var(--gold);padding:2px 6px;border-radius:100px;vertical-align:middle">TEST</span></h3>
-          <p style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:18px">Recurring access to live training, continuing education, and advanced tools — separate from the one-time Checkride Prep Pack above.</p>
+          <h3 style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px">Apex Advantage All-Access</h3>
+          <p style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:18px">Released digital training resources for $19.99/month. Your separate one-time purchases are preserved.</p>
           <div id="membershipStatusBlock">
             <p style="color:var(--gray-2);font-size:13px">Loading membership status…</p>
           </div>
@@ -2058,11 +2056,11 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/vendor/supabase-js-2.108.2.js"></script>
   <script src="portal-supabase.js?v=restore-8eca623"></script>
   <script src="analytics-events.js"></script>
   <script src="wb-calc-core.js?v=20261205-wb-public-demo"></script>
   <script src="portal-command-center.js?v=dash002"></script>
-  <script src="portal-stable.js?v=dash002r5"></script>
+  <script src="portal-stable.js?v=membership-launch-035"></script>
 </body>
 </html>
