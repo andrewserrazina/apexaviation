@@ -1,8 +1,8 @@
 # Membership launch — program status
 
-As of 2026-12-28. Branch `feature/apex-mem-036-conversion-foundation`.
+As of 2026-12-28. Systems Lab entitlement branch `feature/apex-mem-036-systems-lab-entitlement`, stacked on `feature/apex-mem-036-conversion-foundation`.
 
-**Membership is not launched.** This branch changes public copy, routing and review documents. Nothing was deployed, merged, sent, published, billed or mutated in production.
+**Membership is not launched.** The foundation and Systems Lab changes are draft review candidates. Nothing was deployed, merged, sent, published, billed or mutated in production.
 
 ## Status vocabulary
 
@@ -19,6 +19,7 @@ As of 2026-12-28. Branch `feature/apex-mem-036-conversion-foundation`.
 | Item | Status |
 |---|---|
 | MEM-036 website-wide membership conversion | implemented-awaiting-deployment |
+| MEM-036 Systems Lab premium eligibility | implemented-awaiting-deployment (draft PR #482; v200 not applied) |
 | MEM-037 onboarding / first-use audit | completed/verified (audit only) |
 | MEM-037/042 training-plan row dispatch fix | not-started (patch recorded, not applied) |
 | MEM-038 lifecycle email audit | completed/verified (audit only) |
