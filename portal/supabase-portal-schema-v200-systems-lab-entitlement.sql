@@ -97,6 +97,20 @@ $$;
 revoke all on function public.systems_lab_can_access(uuid) from public, anon;
 grant execute on function public.systems_lab_can_access(uuid) to authenticated;
 
+-- The lab progress namespace is server-authoritative and future-extensible:
+-- lab-<lab-id> is used for exposure and lab-<lab-id>/<item> for guided work.
+-- Other portal lesson ids remain outside this gate.
+create or replace function public.is_systems_lab_progress_lesson(p_lesson_id text)
+returns boolean
+language sql
+immutable
+set search_path = public
+as $$
+  select coalesce(p_lesson_id ~ '^lab-[a-z0-9][a-z0-9-]*(/[^/]+)?$', false)
+$$;
+revoke all on function public.is_systems_lab_progress_lesson(text) from public, anon;
+grant execute on function public.is_systems_lab_progress_lesson(text) to authenticated;
+
 -- Add restrictive policies rather than removing the historical policies. This
 -- preserves unrelated portal lesson semantics while intersecting all existing
 -- Systems Lab reads/writes with the entitlement decision.
@@ -108,11 +122,11 @@ create policy "Systems Lab entitlement gate" on public.systems_lab_attempts
 
 create policy "Systems Lab progress entitlement gate" on public.portal_lesson_progress
   as restrictive for all using (
-    lesson_id not in ('lab-pitot-static/guided', 'lab-o360-four-stroke/guided', 'lab-pitot-static', 'lab-o360-four-stroke')
+    not public.is_systems_lab_progress_lesson(lesson_id)
     or public.systems_lab_can_access(profile_id)
     or exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
   ) with check (
-    lesson_id not in ('lab-pitot-static/guided', 'lab-o360-four-stroke/guided', 'lab-pitot-static', 'lab-o360-four-stroke')
+    not public.is_systems_lab_progress_lesson(lesson_id)
     or public.systems_lab_can_access(profile_id)
   );
 

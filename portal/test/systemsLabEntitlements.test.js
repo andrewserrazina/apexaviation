@@ -37,4 +37,11 @@ describe('Systems Lab entitlement contract', () => {
   it('lets admins preview without commercial membership', () => {
     expect(resolveAccess({ ...facts, isAdmin: true }).canAccessResource(SYSTEMS_LAB_RESOURCE_KEY)).toBe(true)
   })
+
+  it('keeps explicit grants and admin preview independent when membership is disabled', () => {
+    expect(resolveAccess({ ...facts, membershipEnabled: false, systemsLabGrant: true, memberships: [member] })
+      .canAccessResource(SYSTEMS_LAB_RESOURCE_KEY)).toBe(true)
+    expect(resolveAccess({ ...facts, membershipEnabled: false, isAdmin: true, memberships: [member] })
+      .canAccessResource(SYSTEMS_LAB_RESOURCE_KEY)).toBe(true)
+  })
 })

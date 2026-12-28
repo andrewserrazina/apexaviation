@@ -22,11 +22,10 @@ export function enterReviewMode() {
   return true;
 }
 
-/** Same gate as v0.1: any signed-in member (same Supabase session as portal.html). localhost skips it so the
- *  page can be tested without credentials. Returns the member id (or 'local'), or null after redirecting. */
+/** Require a server session and Systems Lab entitlement. Review mode is the only unsigned path and is
+ * restricted by release.js to branch-preview hosts. Returns the member id (or 'review'), or null. */
 export async function requireSession(loginDest, resourceKey = null) {
   resourceKey = resourceKey || (String(loginDest).startsWith('systems-lab') ? 'systems_lab' : null);
-  if (['localhost', '127.0.0.1'].includes(location.hostname)) return 'local';
   if (enterReviewMode()) return 'review';
   try {
     const { data } = await window.apexSupabase.auth.getSession();
