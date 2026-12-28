@@ -38,7 +38,7 @@ No catalog population change is authorized or required for the currently release
 - Membership authorization is server-side through `_shared/entitlements.ts` and the premium access gates.
 - Study Packs require exact `study_pack:<pack_id>:version:<published_version>` approval plus released/published version checks.
 - Historical standalone entitlements remain independent and pack-specific.
-- Systems Lab remains free and RLS-scoped to the authenticated profile.
+- Systems Lab is an All-Access benefit and remains RLS-scoped to the authenticated profile; free accounts retain records but not interactive access.
 - ACS draft/admin preview is not commercial membership access.
 
 ## Current activation blockers

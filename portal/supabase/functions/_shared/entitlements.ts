@@ -249,6 +249,8 @@ export interface AccessFacts {
   purchaseCount: number
   /** Explicit capabilities granted by an admin. */
   adminGrantedCapabilities?: readonly string[]
+  /** Explicit Systems Lab grant or verified historical Systems Lab purchase. */
+  systemsLabGrant?: boolean
   /** member_subscriptions rows for this profile (any state). */
   memberships?: readonly MembershipRecord[]
   /** Renewal-only delay tolerance; cancellation, failure and revocation stay strict. */
@@ -281,6 +283,7 @@ export function resolveAccess(facts: AccessFacts): ResolvedAccess {
   if (facts.checkridePrepFlag) grant(PREP_CAPABILITIES, 'legacy_grant')
   if (facts.purchaseCount > 0) grant(PREP_CAPABILITIES, 'standalone_purchase')
   if (facts.adminGrantedCapabilities?.length) grant(facts.adminGrantedCapabilities, 'admin')
+  if (facts.systemsLabGrant) grant([SYSTEMS_LAB_RESOURCE_KEY], 'legacy_grant')
   if (facts.isAdmin) grant([...PREP_CAPABILITIES, ...MEMBER_ONLY_CAPABILITIES], 'admin')
 
   // Best state across all subscriptions; a refunded old subscription cannot
@@ -309,6 +312,9 @@ export function resolveAccess(facts: AccessFacts): ResolvedAccess {
       if (!resource) return false // unknown resources are closed, not open
       const released = !!resource.releasedAt && ms(resource.releasedAt) <= facts.now.getTime()
       if (!released) return facts.isAdmin // admins preview unreleased content
+      if (facts.isAdmin) return true
+      const explicitGrant = sources.get(resourceKey)
+      if (explicitGrant && [...explicitGrant].some((s) => s !== 'admin')) return true
       if (resource.standaloneCapability && capabilities.has(resource.standaloneCapability)) {
         // Only a non-membership source counts here, so a lapsed membership
         // never matters and a standalone purchase never depends on one.

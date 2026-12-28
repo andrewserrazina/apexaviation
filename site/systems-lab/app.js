@@ -230,7 +230,7 @@ const TAB_OF_HASH = { aircraft: 't-aircraft', explore: 't-lab', lab: 't-lab', le
 
 // ------------------------------------------------------------------------------------------- boot
 async function boot() {
-  const owner = await requireSession('systems-lab-pitot-static', 'systems_lab');
+  const owner = await requireSession('systems-lab-pitot-static');
   if (!owner) return;
   ui.progress = lessonSession(LAB_ID, LESSON_ID, owner);
   window.addEventListener('online', () => ui.progress.retry());

@@ -1,4 +1,5 @@
 -- MEM-036 Systems Lab premium entitlement (additive; NOT APPLIED).
+-- v200 is intentional: v199 is reserved by AO-OPS-004 independent-client scheduling.
 -- Reconciles safely whether or not the v197 membership foundation has already
 -- been applied. If v197 is absent, membership access remains false until its
 -- subscription tables/function are installed; explicit grants still work.
@@ -39,6 +40,19 @@ on conflict (resource_key) do update set
   member_eligible = excluded.member_eligible,
   updated_at = now();
 
+-- Explicit Systems Lab ownership/grants only. This table starts empty: an
+-- ordinary portal account or unrelated Checkride Prep purchase is not
+-- grandfathered. Any verified historical Systems Lab purchase or owner grant
+-- must be inserted through an approved operator path with a reason.
+create table if not exists public.systems_lab_grants (
+  profile_id  uuid primary key references public.profiles(id) on delete cascade,
+  grant_reason text not null check (char_length(grant_reason) between 1 and 240),
+  granted_at  timestamptz not null default now(),
+  revoked_at  timestamptz
+);
+alter table public.systems_lab_grants enable row level security;
+revoke all on public.systems_lab_grants from public, anon, authenticated;
+
 create or replace function public.systems_lab_can_access(p_profile_id uuid)
 returns boolean
 language plpgsql
@@ -57,15 +71,8 @@ begin
   end if;
 
   select exists (
-    select 1 from public.profiles p
-    where p.id = p_profile_id
-      and (p.role = 'admin' or p.checkride_prep_unlocked = true)
-  ) into v_allowed;
-  if v_allowed then return true; end if;
-
-  select exists (
-    select 1 from public.portal_access_purchases pap
-    where pap.profile_id = p_profile_id
+    select 1 from public.systems_lab_grants g
+    where g.profile_id = p_profile_id and g.revoked_at is null
   ) into v_allowed;
   if v_allowed then return true; end if;
 

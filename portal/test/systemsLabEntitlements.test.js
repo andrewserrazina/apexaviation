@@ -3,7 +3,7 @@ import { resolveAccess, SYSTEMS_LAB_RESOURCE_KEY } from '../supabase/functions/_
 
 const now = new Date('2026-12-28T12:00:00Z')
 const member = { subscriptionId: 'sub-systems', status: 'active', currentPeriodEnd: '2027-01-28T12:00:00Z', cancelAtPeriodEnd: false, graceUntil: null, revokedAt: null, revokedReason: null, lastEventAt: '2026-12-27T12:00:00Z' }
-const catalog = [{ key: SYSTEMS_LAB_RESOURCE_KEY, releasedAt: '2026-12-01T00:00:00Z', memberEligible: true, standaloneCapability: 'private_checkride_pack' }]
+const catalog = [{ key: SYSTEMS_LAB_RESOURCE_KEY, releasedAt: '2026-12-01T00:00:00Z', memberEligible: true, standaloneCapability: null }]
 const facts = { now, isAdmin: false, checkridePrepFlag: false, purchaseCount: 0, membershipEnabled: true, catalog }
 
 describe('Systems Lab entitlement contract', () => {
@@ -30,8 +30,8 @@ describe('Systems Lab entitlement contract', () => {
     expect(resolveAccess({ ...facts, memberships: [record] }).canAccessResource(SYSTEMS_LAB_RESOURCE_KEY)).toBe(false)
   })
 
-  it('preserves an explicit historical purchase after membership ends', () => {
-    expect(resolveAccess({ ...facts, purchaseCount: 1, memberships: [{ ...member, status: 'canceled' }] }).canAccessResource(SYSTEMS_LAB_RESOURCE_KEY)).toBe(true)
+  it('preserves an explicit historical Systems Lab grant after membership ends', () => {
+    expect(resolveAccess({ ...facts, systemsLabGrant: true, memberships: [{ ...member, status: 'canceled' }] }).canAccessResource(SYSTEMS_LAB_RESOURCE_KEY)).toBe(true)
   })
 
   it('lets admins preview without commercial membership', () => {

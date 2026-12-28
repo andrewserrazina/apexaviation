@@ -36,16 +36,16 @@
 - **Impact:** Copy/navigation inconsistency only. It does not grant access or change entitlement behavior.
 - **Recommendation:** Adopt the approved glossary when #412 is intentionally enabled; do not flip the flag as part of this audit.
 
-### ENH-02 — Systems Lab is statically open to any signed-in member; paid/free return behavior is a flag-on concern
+### ENH-02 — Systems Lab was statically open to any signed-in member; premium entitlement enforcement is now addressed by MEM-036/v200
 
 - **Classification:** Nonblocking enhancement on main; flag-on behavior remains unverified.
-- **Evidence:** Main portal links `/systems-lab/` directly at `site/portal.html:99-106`. The Systems Lab gate says any signed-in member is admitted in `site/systems-lab/lib/shell.js:25-46`; progress is account-scoped at `:31-42`. PR #412 documents the intended flag-on return split (paid to ACS Lessons, free to Home), but `ux_quick_wins_v1` remains off.
-- **Impact:** The current free-access behavior is consistent with the source comments. The desired paid/free navigation change is not part of mainline and must not be inferred from static mainline behavior.
+- **Evidence:** Main portal links `/systems-lab/` directly at `site/portal.html:99-106`. The historical Systems Lab gate admitted any signed-in member. MEM-036/v200 now requires the server-authoritative Systems Lab entitlement while preserving account-scoped progress; hosted activation and direct-asset hardening remain separate release gates.
+- **Impact:** Historical audit language; MEM-036/v200 now provides the entitlement gate. Hosted activation and direct-asset hardening remain separate release gates.
 
 ### BLOCKED-01 — Real signed-in access matrix was not available
 
 - **Classification:** Blocked by unavailable environment.
-- **Scope:** Registration, free versus paid portal access, ACS lessons, DPE Question Bank, Scenarios, AI Oral Practice, Readiness, Systems Lab, Progress, and mobile navigation were inspected statically. No designated test accounts were used or created, and no authenticated hosted flow was run.
+- **Scope:** Registration, free versus paid portal access, ACS lessons, DPE Question Bank, Scenarios, AI Oral Practice, Readiness, Systems Lab, Progress, and mobile navigation were inspected statically. Systems Lab is now an All-Access entitlement; no authenticated hosted flow was run.
 - **Evidence:** PR #412 records the same limitation: fixture-session browser QA only, no real signed-in QA account. PR #433 records that its study page and review queue were not tried against a live backend.
 - **Required follow-up:** Owner-provided free and paid accounts on an approved preview, with read-only/synthetic data controls, must verify the route matrix and entitlement transitions. This register makes no hosted behavior claim.
 
@@ -60,7 +60,7 @@
 | Journey | Mainline evidence | Static conclusion |
 |---|---|---|
 | Registration | `site/portal-login.html:678-690`, `site/readiness-assessment.html:916-980` | Free account creation is server-invoked; readiness success records the real profile id. Paid instant-access analytics is premature (BLOCKER-01). |
-| Free access | `site/portal-stable.js:412-423`, `site/portal.html:510-752` | Dashboard/free question and Systems Lab are exposed; paid sections are client-gated. |
+| Free access | `site/portal-stable.js:412-423`, `site/portal.html:510-752` | Dashboard/free question remain exposed; Systems Lab is entitlement-gated server-side. |
 | Paid access | `site/portal-stable.js:229-240`; `portal/supabase/functions/_shared/premiumAccess.ts:43-60` | Server checks are stronger than the client bootstrap; source mismatch is BLOCKER-03. |
 | ACS / Question Bank / Scenarios / AI Oral | `site/portal.html:94-150`; `site/portal-stable.js:304-346,412-423` | Routes and server-backed premium content exist; UI is gated by the profile flag. |
 | Readiness / Progress | `site/portal.html:165-169,669-752`; `site/portal-stable.js:2635-2645,7468-7556` | Profile-scoped reads and progress rendering are present; authenticated/hosted behavior remains blocked. |

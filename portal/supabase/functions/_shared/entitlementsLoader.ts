@@ -34,14 +34,18 @@ export async function loadResolvedAccess(
 
   let memberships: MembershipRecord[] = []
   let catalog: CatalogResource[] = []
+  let systemsLabGrantRows: Array<{ profile_id: string; revoked_at: string | null }> = []
   if (membershipEnabled) {
-    const [{ data: subRows, error: subErr }, { data: catalogRows, error: catErr }] = await Promise.all([
+    const [{ data: subRows, error: subErr }, { data: catalogRows, error: catErr }, { data: grantRows }] = await Promise.all([
       supabase.from('member_subscriptions')
         .select('stripe_subscription_id, status, current_period_end, cancel_at_period_end, grace_until, revoked_at, revoked_reason, last_event_at')
         .eq('profile_id', userId),
       supabase.from('capability_catalog')
         .select('resource_key, released_at, member_eligible, standalone_capability'),
+      // Additive v200 table; an absent table fails closed to no explicit grant.
+      supabase.from('systems_lab_grants').select('profile_id, revoked_at').eq('profile_id', userId).limit(10),
     ])
+    systemsLabGrantRows = (grantRows ?? []) as Array<{ profile_id: string; revoked_at: string | null }>
     // Fail closed: if membership facts cannot be read, membership grants nothing.
     if (!subErr) {
       memberships = (subRows ?? []).map((r: Record<string, unknown>) => ({
@@ -70,6 +74,7 @@ export async function loadResolvedAccess(
     isAdmin: profile?.role === 'admin',
     checkridePrepFlag: !!profile?.checkride_prep_unlocked,
     purchaseCount: purchaseRows?.length ?? 0,
+    systemsLabGrant: systemsLabGrantRows.some((row) => row.revoked_at == null),
     memberships,
     membershipEnabled,
     catalog,

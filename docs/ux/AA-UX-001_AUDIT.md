@@ -54,7 +54,7 @@ by `portal-login.html?dest=` (`portal-login.html:548`).
 | — | Home | `dashboard` | signed in | |
 | Learn | Ground School | `ground-school` | hidden unless existing history [E] `:90` | Product discontinued; legacy access only |
 | Learn | ACS Lessons | `checkride-prep` | **Checkride Prep** | Same section id as the product name |
-| Learn | Systems Lab (NEW) | `/systems-lab/` (link, leaves the SPA) | signed in only | Free per owner decision 2026-11-30 |
+| Learn | Systems Lab (NEW) | `/systems-lab/` (link, leaves the SPA) | server-authoritative All-Access entitlement | Premium feature; free accounts retain saved records but not interactive access |
 | Learn | Module Workbook | `guided-notes` | per-module access, hidden otherwise | |
 | Practice | Ask Andrew (TEST) | `ask-andrew` | admin only | Preview |
 | Practice | DPE Question Bank | `dpe-library` | Checkride Prep | |

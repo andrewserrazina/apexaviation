@@ -1,6 +1,7 @@
 -- v168: Systems Lab self-check results (docs/PROGRESS_INTEGRATION_PLAN.md, step P3).
 --
--- Foundational Systems Labs are free for every authenticated member (owner decision 2026-11-30), so this
+-- Historical schema created Systems Lab progress before premium entitlement enforcement. The v200
+-- Systems Lab eligibility migration now gates access server-side while preserving existing rows, so this
 -- table is per-member RLS with no entitlement check.
 --
 -- These results are SELF-CHECKS: the knowledge check is scored in the student's browser. They are
