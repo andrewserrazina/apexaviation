@@ -22,7 +22,7 @@ The keyword is a routing token, not a promise of eligibility or a discount. Do n
 |---|---|---|
 | `M040_ENTRY` | Acknowledge the interaction | “Thanks for your interest in Apex Advantage.” |
 | `M040_CONSENT` | Ask permission before an automated follow-up | Identify that the next message is automated and offer `Continue` / `No thanks`. |
-| `M040_OVERVIEW` | Give a bounded offer summary | “Apex Advantage is $19.99/month and is intended for access to approved, released digital training resources.” |
+| `M040_OVERVIEW` | Give a bounded offer summary | “Apex Advantage is $19.99/month and includes Systems Lab for active, canceling, and grace members; free, expired, and revoked accounts do not receive interactive access. Historical purchases and admin preview remain separate.” |
 | `M040_SCOPE` | Prevent service confusion | State that flight hours, aircraft rental, instructor time, and personalized services are not represented as included. |
 | `M040_LINK` | Hand off to owner-approved membership information page | Use only the final MEM-036 URL supplied for review. Append the UTM contract below. |
 | `M040_SUPPORT` | Route questions | Offer “Ask a question” and “Stop messages.” No customer-specific entitlement decision in ManyChat. |

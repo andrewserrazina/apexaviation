@@ -302,7 +302,7 @@ async function engineView(lab) {
 }
 
 async function boot() {
-  const owner = await requireSession('systems-lab-o360-engine');
+  const owner = await requireSession('systems-lab-o360-engine', 'systems_lab');
   if (!owner) return;
   ui.progress = lessonSession(LAB_ID, LESSON_ID, owner);
   window.addEventListener('online', () => ui.progress.retry());

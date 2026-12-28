@@ -5,7 +5,7 @@
 | Offer | Price | Access | Public-page treatment on this branch |
 |---|---|---|---|
 | Free account | $0 | Free resources, instruction calendar, countdown, community | Unchanged |
-| Systems Lab | Free | Released labs | Stated as free; not a membership benefit |
+| Systems Lab | Included with Apex Advantage All-Access at $19.99/month | Released labs | Active, canceling, and grace members; historical purchases/admin preview preserved |
 | All-Access membership | $19.99/month, renews until canceled | Released, member-eligible Private Pilot digital resources | Primary offer |
 | Private Instruction | $55/hour | Live 1-on-1 | Separate |
 | Mock Oral | $129/session | Live 1-on-1 | Separate |

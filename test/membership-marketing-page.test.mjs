@@ -28,12 +28,12 @@ test('membership landing page uses the approved recurring offer and unchanged po
   assert.match(html, /Create a free account or sign in/i)
 })
 
-test('landing page accurately presents released content, free lab and purchase protections', () => {
+test('landing page accurately presents released content, premium Systems Lab and purchase protections', () => {
   assert.match(html, /286 approved learning items/i)
   assert.match(html, /FAA-S-ACS-6C/)
   assert.match(html, /released,?\s+member-eligible/i)
   assert.match(html, /unreleased Instrument and Commercial resources and inactive Study Packs are not included/i)
-  assert.match(html, /Systems Lab continues to be free/i)
+  assert.match(html, /Systems Lab is included with Apex Advantage All-Access at \$19\.99\/month/i)
   assert.match(html, /instructor-led ground instruction/i)
   assert.match(html, /mock oral examinations/i)
   assert.match(html, /existing standalone purchases retain their original access rights/i)

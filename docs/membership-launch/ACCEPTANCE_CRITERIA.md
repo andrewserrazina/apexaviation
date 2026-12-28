@@ -8,7 +8,7 @@
 | Priority pages disclose renewal and cancellation | completed/verified (static test) |
 | Join CTAs go to the portal or membership page, never standalone checkout | completed/verified (static test) |
 | UTMs carried; no Purchase event from acquisition pages | completed/verified (unit and static tests) |
-| Excluded products stated; Systems Lab free; instruction prices preserved | completed/verified (static test) |
+| Excluded products stated; Systems Lab included in All-Access; instruction prices preserved | pending this PR's entitlement tests |
 | Portal test suite, lint and build pass | completed/verified |
 | Root static-site build passes | completed/verified |
 | Responsive, keyboard and visual check of changed pages | blocked (no browser) |

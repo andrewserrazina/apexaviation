@@ -16,6 +16,9 @@
 
 export type GrantSource = 'standalone_purchase' | 'legacy_grant' | 'admin' | 'membership'
 
+/** Stable catalog key shared by web, portal functions, and native bootstrap. */
+export const SYSTEMS_LAB_RESOURCE_KEY = 'systems_lab' as const
+
 // Capability keys, matching get_member_capabilities() (v51) so the SQL and
 // TypeScript contracts agree.
 export const FREE_CAPABILITIES = ['daily_dispatch', 'basic_practice'] as const

@@ -1,4 +1,9 @@
-# MEM-039 — Analytics and business dashboard architecture audit
+## MEM-036 Systems Lab eligibility update
+
+Systems Lab is a premium All-Access benefit at **$19.99/month**, not a free-account feature. The authoritative access contract is in `MEM-Systems-Lab-Eligibility.md`.
+
+MEM-039 dashboard, MEM-040 ManyChat, and MEM-041 existing-customer campaign material must describe Systems Lab as included only for active, canceling, or grace members, while preserving historical standalone purchases and admin preview. Free/expired/revoked accounts must not be represented as entitled. No campaign or dashboard activation is authorized by this documentation update.
+
 
 **Status:** Review-ready contract; no production writes, billing changes, deployments, customer-row reads, event sends, or external communications.
 

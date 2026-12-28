@@ -6,7 +6,7 @@
 
 ### What is Apex Advantage?
 
-Apex Advantage is an optional monthly membership priced at **$19.99/month**. It is intended to provide access to approved, released digital training resources. The current official membership page controls the final access description.
+Apex Advantage is an optional monthly membership priced at **$19.99/month** for approved, released digital training resources. Systems Lab is included for active, canceling, and grace members; free, expired, and revoked accounts do not receive interactive lab access. The current official membership page controls the final access description.
 
 ### I already bought a standalone product. Do I lose it?
 

@@ -24,13 +24,25 @@ export function enterReviewMode() {
 
 /** Same gate as v0.1: any signed-in member (same Supabase session as portal.html). localhost skips it so the
  *  page can be tested without credentials. Returns the member id (or 'local'), or null after redirecting. */
-export async function requireSession(loginDest) {
+export async function requireSession(loginDest, resourceKey = null) {
   if (['localhost', '127.0.0.1'].includes(location.hostname)) return 'local';
   if (enterReviewMode()) return 'review';
   try {
     const { data } = await window.apexSupabase.auth.getSession();
     const id = data?.session?.user?.id;
     if (id) {
+      if (resourceKey) {
+        const { data: allowed, error } = await window.apexSupabase.rpc('systems_lab_can_access', { p_profile_id: id });
+        if (error || allowed !== true) {
+          document.documentElement.hidden = false;
+          const gate = document.querySelector('#lab-gate');
+          if (gate) {
+            gate.textContent = 'Systems Lab is included with Apex Advantage All-Access at $19.99/month. Your saved progress is preserved.';
+            gate.classList.add('lab-gate--locked');
+          }
+          return null;
+        }
+      }
       // Discard the old document (including the active guide and tracker)
       // on sign-out or account replacement, including changes in other tabs.
       window.apexSupabase.auth.onAuthStateChange?.((_event, session) => {

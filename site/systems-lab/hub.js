@@ -83,7 +83,7 @@ function progressTable(model, signedIn) {
 }
 
 async function boot() {
-  if (!(await requireSession('systems-lab'))) return;
+  if (!(await requireSession('systems-lab', 'systems_lab'))) return;
   const ctx = currentContext();
   const registry = await loadRegistry();
   const scenarioIds = {};

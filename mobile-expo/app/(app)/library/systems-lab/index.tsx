@@ -8,6 +8,7 @@ import { SectionHeader } from '../../../../components/SectionHeader'
 import { LoadingState } from '../../../../components/StateViews'
 import { colors } from '../../../../constants/theme'
 import { useAuth } from '../../../../contexts/AuthContext'
+import { useBootstrapContext } from '../../../../contexts/BootstrapContext'
 import { useLabProgress } from '../../../../hooks/useLabProgress'
 import { track } from '../../../../lib/systemsLab/progress'
 import release from '../../../../systems-lab/release.json'
@@ -18,8 +19,21 @@ export default function LabHome() {
 }
 
 function Discovery({ user }: { user: string }) {
-  const { data, warning, refresh } = useLabProgress(user)
-  useEffect(() => { void track(user, 'hub_viewed') }, [user])
+  const access = useBootstrapContext().data?.access
+  const { data, warning, refresh } = useLabProgress(user, access?.systems_lab_access !== false)
+  useEffect(() => { if (access?.systems_lab_access !== false) void track(user, 'hub_viewed') }, [user, access?.systems_lab_access])
+  if (access?.systems_lab_access === false) {
+    return (
+      <Screen>
+        <Button label="‹ Library" variant="ghost" onPress={() => router.dismissTo('/(app)/library')} />
+        <SectionHeader title="Systems Lab" subtitle="Included with Apex Advantage All-Access." />
+        <Card accent="gold">
+          <AppText weight="semibold">Systems Lab is a premium member benefit</AppText>
+          <AppText>Join Apex Advantage All-Access for $19.99/month. Existing standalone purchases and saved records are preserved.</AppText>
+        </Card>
+      </Screen>
+    )
+  }
   const continuing = data && (data.step > 0 || data.completed)
   return (
     <Screen>

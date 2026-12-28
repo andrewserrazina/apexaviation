@@ -97,7 +97,7 @@ test('structured data parses, matches the offer and keeps separate service offer
   assert.deepEqual(offers(jsonLd(read('apex-advantage.html'))).map(o => o.price).sort(), ['19.99', '55'])
 })
 
-test('unreleased products are excluded and Systems Lab stays free', () => {
+test('unreleased products are excluded and Systems Lab is an All-Access benefit', () => {
   for (const page of ['apex-advantage.html', 'checkride-prep.html', 'pricing.html', 'apex-advantage-checkride-binder.html']) {
     const html = read(page)
     assert.match(html, /released, member-eligible|not included/i, page)
@@ -105,7 +105,7 @@ test('unreleased products are excluded and Systems Lab stays free', () => {
     assert.match(html, /inactive Study Packs/, page)
   }
   for (const page of ['apex-advantage.html', 'checkride-prep.html', 'pricing.html']) {
-    assert.match(read(page), /Systems Lab (stays|is) free|Systems Lab stay free/i, page)
+    assert.match(read(page), /Systems Lab is included with All-Access|Systems Lab is included with Apex Advantage/i, page)
   }
 })
 

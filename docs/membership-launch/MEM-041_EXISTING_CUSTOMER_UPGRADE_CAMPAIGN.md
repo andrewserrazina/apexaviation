@@ -34,7 +34,7 @@ The campaign owner should use an approved, privacy-safe audience builder and exp
 
 **Preheader:** Apex Advantage membership is $19.99/month.
 
-> If you have purchased an Apex digital training product before, that purchase remains yours. Apex Advantage is a separate, optional membership at **$19.99/month** for access to approved, released digital training resources.
+Systems Lab is included with Apex Advantage All-Access at **$19.99/month** for active, canceling, and grace members. Existing standalone purchases remain yours; expired or revoked membership does not grant the lab.
 >
 > Membership does not replace or revoke a historical standalone purchase. It also does not represent flight hours, aircraft rental, instructor time, or personalized flight instruction as included.
 >
