@@ -9899,6 +9899,24 @@
     el.focus({ preventScroll: true });
   }
 
+  function bindTrainingPlanRows(planEl, plan, member) {
+    planEl.querySelectorAll('[data-plan-idx]').forEach(function (row) {
+      row.addEventListener('click', function () {
+        var taskIndex = Number(row.getAttribute('data-plan-idx'));
+        var task = plan.tasks[taskIndex];
+        if (!task) return;
+        if (window.apexTrack) {
+          apexTrack('training_plan_action_clicked', {
+            profile_id: member ? member.id : null,
+            task_type: task.type || 'training_plan_task',
+            is_primary_action: taskIndex === 0
+          });
+        }
+        task.go();
+      });
+    });
+  }
+
   // Hero "Finish Setup" action: re-opens the existing onboarding questions
   // (never a second implementation) and moves keyboard focus into them.
   function openOnboardingFromHero() {
@@ -10022,18 +10040,7 @@
       (lockedRows.length
         ? '<div class="cc-tasks__optional" role="group" aria-label="Optional, included with Checkride Prep"><p class="cc-tasks__optional-title">Optional · included with Checkride Prep</p>' + lockedRows.join('') + '</div>'
         : '');
-    planEl.querySelectorAll('[data-plan-idx]').forEach(function (row, i) {
-      row.addEventListener('click', function () {
-        if (window.apexTrack) {
-          apexTrack('training_plan_action_clicked', {
-            profile_id: member ? member.id : null,
-            task_type: plan.tasks[i].type || 'training_plan_task',
-            is_primary_action: i === 0
-          });
-        }
-        plan.tasks[i].go();
-      });
-    });
+    bindTrainingPlanRows(planEl, plan, member);
 
     renderRecentTraining();
     renderCommandCenter(plan);
