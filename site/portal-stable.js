@@ -5994,7 +5994,6 @@
     // Apex Advantage Membership isn't public yet -- feature preview,
     // admin-only, until it's ready to launch to real members.
     document.getElementById('askAndrewNavItem').hidden = false;
-    document.getElementById('membershipCard').hidden = false;
   }
 
   // Module Workbook nav item unhides for ANY member with real access to
@@ -7907,83 +7906,80 @@
     }
   }
 
-  // Apex Advantage Membership -- a separate, recurring product from the
-  // Checkride Prep Pack above (member_subscriptions, v51). Deliberately
-  // never reuses the word "unlock"/"upgrade" in this block's copy --
-  // the spec calling for this was explicit that a member must always
-  // know which product a button is about to charge them for.
-  function fmtDate(iso) {
-    return iso ? new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '—';
-  }
-
-  function joinMembership(tier) {
-    var block = document.getElementById('membershipStatusBlock');
-    var btn = document.getElementById('joinMembershipBtn_' + tier);
-    if (btn) { btn.disabled = true; btn.textContent = 'Redirecting to secure checkout…'; }
-    apexSupabase.functions.invoke('create-checkout-session', {
-      body: { purpose: 'join-membership', tier: tier, origin: window.location.origin },
-      headers: { Authorization: 'Bearer ' + accessToken }
-    }).then(function (res) {
-      if (res.error || !res.data || !res.data.url) {
-        return extractInvokeError(res).then(function (msg) {
-          block.insertAdjacentHTML('beforeend', '<p style="color:#f87171;font-size:13px;margin-top:10px">' + msg + '</p>');
-          if (btn) { btn.disabled = false; btn.textContent = tier === 'annual' ? 'Join Annual — $190/yr' : 'Join Monthly — $19/mo'; }
-        });
-      }
-      window.location.href = res.data.url;
-    });
-  }
-
-  function manageMembershipBilling() {
-    var btn = document.getElementById('manageMembershipBtn');
-    if (btn) { btn.disabled = true; btn.textContent = 'Opening billing portal…'; }
-    apexSupabase.functions.invoke('create-billing-portal-session', {
-      body: { returnUrl: window.location.origin + '/portal.html#account' },
-      headers: { Authorization: 'Bearer ' + accessToken }
-    }).then(function (res) {
-      if (res.error || !res.data || !res.data.url) {
-        return extractInvokeError(res).then(function (msg) {
-          if (btn) { btn.disabled = false; btn.textContent = 'Manage Billing'; }
-          toast(msg);
-        });
-      }
-      window.location.href = res.data.url;
-    });
-  }
-
+  // All-Access membership uses the dedicated membership Edge Function.
+  // Only a successful server overview reveals enrollment; no profile flags
+  // or checkout return URLs grant membership access.
   function renderMembershipSubscription() {
+    var card = document.getElementById('membershipCard');
     var block = document.getElementById('membershipStatusBlock');
-    // Apex Advantage Membership isn't public yet -- admin-only preview
-    // (membershipCard itself stays `hidden` for everyone else; this guard
-    // just avoids the wasted query for the common case).
-    if (!block || !member || member.role !== 'admin') return;
-    apexSupabase.from('member_subscriptions').select('tier, status, current_period_end, cancel_at_period_end')
-      .eq('profile_id', member.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
-      .then(function (res) {
-        var sub = res.data;
-        if (!sub || sub.status === 'canceled') {
-          block.innerHTML =
-            '<div class="portal-grid portal-grid--2">' +
-              '<button class="btn btn--primary" id="joinMembershipBtn_monthly">Join Monthly — $19/mo</button>' +
-              '<button class="btn btn--ghost" id="joinMembershipBtn_annual">Join Annual — $190/yr</button>' +
-            '</div>' +
-            (sub ? '<p style="color:rgba(255,255,255,0.35);font-size:12px;margin-top:10px">Your previous membership ended ' + fmtDate(sub.current_period_end) + '.</p>' : '');
-          document.getElementById('joinMembershipBtn_monthly').addEventListener('click', function () { joinMembership('monthly'); });
-          document.getElementById('joinMembershipBtn_annual').addEventListener('click', function () { joinMembership('annual'); });
-          return;
-        }
-
-        var statusLine;
-        if (sub.status === 'past_due') {
-          statusLine = '<p style="color:#f87171;font-size:14px;font-weight:700;margin-bottom:6px">Payment failed</p><p style="color:rgba(255,255,255,0.5);font-size:13px">Update your payment method to keep your membership active.</p>';
-        } else if (sub.cancel_at_period_end) {
-          statusLine = '<p style="color:#F4B400;font-size:14px;font-weight:700;margin-bottom:6px">Canceling</p><p style="color:rgba(255,255,255,0.5);font-size:13px">Your access continues through ' + fmtDate(sub.current_period_end) + '.</p>';
-        } else {
-          statusLine = '<p style="color:#4ade80;font-size:14px;font-weight:700;margin-bottom:6px">Active — ' + sub.tier + '</p><p style="color:rgba(255,255,255,0.5);font-size:13px">Renews ' + fmtDate(sub.current_period_end) + '.</p>';
-        }
-        block.innerHTML = statusLine + '<button class="btn btn--ghost" id="manageMembershipBtn" style="margin-top:14px">Manage Billing</button>';
-        document.getElementById('manageMembershipBtn').addEventListener('click', manageMembershipBilling);
+    if (!card || !block || !member) return;
+    function invoke(action) {
+      return apexSupabase.functions.invoke('membership', {
+        body: { action: action }, headers: { Authorization: 'Bearer ' + accessToken }
       });
+    }
+    function message(text, role) {
+      var el = document.createElement('p');
+      el.textContent = text;
+      el.className = 'portal-card__desc';
+      if (role) el.setAttribute('role', role);
+      block.appendChild(el);
+    }
+    function action(label, name, primary) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn ' + (primary ? 'btn--primary' : 'btn--ghost');
+      btn.textContent = label;
+      btn.style.marginTop = '12px';
+      btn.addEventListener('click', function () {
+        if (name === 'cancel' && !window.confirm('Cancel renewal? Your membership access continues until the end of the paid period. Separate purchases remain yours.')) return;
+        btn.disabled = true;
+        invoke(name).then(function (res) {
+          if (res.error || !res.data) throw new Error('Membership request could not be completed. Please try again.');
+          if (name === 'cancel') { render(res.data); return; }
+          var url = new URL(res.data.url);
+          var host = name === 'checkout' ? 'checkout.stripe.com' : 'billing.stripe.com';
+          if (url.protocol !== 'https:' || url.hostname !== host || url.username || url.password || url.port) throw new Error('Invalid billing destination.');
+          window.location.assign(url.href);
+        }).catch(function (err) {
+          btn.disabled = false;
+          message(err.message || 'Membership request failed. Please try again.', 'alert');
+        });
+      });
+      block.appendChild(btn);
+    }
+    function render(overview) {
+      var state = overview && overview.membership && overview.membership.state;
+      if (!['none', 'active', 'canceling', 'grace', 'expired', 'revoked'].includes(state)) return;
+      block.replaceChildren();
+      card.hidden = false;
+      if (overview.standalone && !overview.standalone.checkridePrep && ['active', 'canceling', 'grace'].includes(state)) {
+        var pack = document.getElementById('membershipPlan');
+        if (pack) pack.textContent = 'Included with membership — not a separate purchase';
+      }
+      var date = overview.membership.currentPeriodEnd;
+      var period = date && Number.isFinite(Date.parse(date)) ? new Date(date).toLocaleDateString('en-US') : '';
+      if (state === 'active' || state === 'canceling' || state === 'grace') {
+        message(state === 'active' ? 'Membership active' + (period ? ' · Renews ' + period : '') :
+          state === 'canceling' ? 'Membership ends' + (period ? ' ' + period : ' at period end') :
+          'Payment past due. Update your payment method.');
+        action('Manage billing', 'portal', true);
+        if (state !== 'canceling') action('Cancel renewal', 'cancel', false);
+      } else if (state === 'revoked') {
+        message('Membership access was removed. Contact support for help. Your separate purchases are unaffected.');
+      } else {
+        message('Access to released, member-eligible digital training resources. $19.99/month, renews automatically until canceled.');
+        action('Join All-Access — $19.99/month', 'checkout', true);
+      }
+    }
+    invoke('overview').then(function (res) {
+      if (!res.error && res.data) render(res.data);
+      else if (res.error && res.error.context && res.error.context.status !== 404) {
+        card.hidden = false; block.replaceChildren(); message('Membership is temporarily unavailable. Refresh to try again.', 'status');
+      }
+    }).catch(function () {
+      card.hidden = false; block.replaceChildren(); message('Membership is temporarily unavailable. Refresh to try again.', 'status');
+    });
   }
 
   function renderBillingHistory() {
