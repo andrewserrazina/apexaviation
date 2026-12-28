@@ -43,7 +43,7 @@ The first four are as reported by the owner for this work; they were **not re-ve
 
 Found during this work:
 
-5. Member access to premium tools depends on `MEMBERSHIP_ALL_ACCESS_ENABLED`, the v197 migration (marked not applied in the repository) and the resolver-based functions being deployed. None of these is verified in production. The new copy says tools open once membership is active, so this must be true before the pages deploy.
+5. Read-only production metadata shows v197 membership objects and v198 checkout reservations already exist, although the repository migration files still carry NOT APPLIED labels. Do not reapply v197. Reconcile the canonical migration ledger/checksums and verify the effective membership flag and deployed resolver functions before activating the v200 Systems Lab gate.
 6. `site/terms.html` has no auto-renewal or membership cancellation terms. Needs owner / legal review.
 
 See [RELEASE_SEQUENCE.md](RELEASE_SEQUENCE.md) for ordering and [FINAL_LAUNCH_REPORT.md](FINAL_LAUNCH_REPORT.md) for test evidence.

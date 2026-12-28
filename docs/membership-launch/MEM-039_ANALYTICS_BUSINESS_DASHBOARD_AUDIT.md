@@ -31,7 +31,7 @@ No live Supabase, GA4, Meta Ads/Pixel, or Stripe account was accessed. No produc
 ### Membership source of truth
 
 1. The v51 `member_subscriptions` table stores one provider-linked subscription row per Stripe subscription, with status, period, cancellation flag, and provider identifiers. RLS permits self/admin reads; clients have no insert/update/delete policy.
-2. v197 is explicitly **NOT APPLIED** and adds `grace_until`, `revoked_at`, `revoked_reason`, `last_event_at`, the service-only `membership_events` ledger, catalog-driven membership eligibility, and ordered/idempotent `record_membership_event()`.
+2. Repository v197 is labeled **NOT APPLIED**, but the latest read-only production metadata audit found the v197 objects and v198 checkout-reservation table already present. This is a migration-history/checksum reconciliation blocker, not permission to reapply v197.
 3. `_shared/entitlements.ts` defines the membership state machine (`none`, `active`, `canceling`, `grace`, `expired`, `revoked`) and explicitly preserves standalone purchase/admin grants as a union rather than replacing them.
 4. Membership price contract in code is `$19.99/month`, no trial, with `ALL_ACCESS_PLAN.introPriceCents = 1999`; provider IDs are intentionally absent from the pure entitlement constant.
 5. `membership-stripe-webhook` is dedicated and not deployed. It handles server-authoritative lifecycle events, but the current code does not emit membership lifecycle rows into `analytics_events` or GA4/Meta.
@@ -50,7 +50,7 @@ No live Supabase, GA4, Meta Ads/Pixel, or Stripe account was accessed. No produc
 - **No membership dashboard:** the admin surface cannot answer active members, new activations, renewal rate, churn, involuntary churn, grace exposure, refunds/disputes, MRR, or membership revenue by period.
 - **Source ambiguity risk:** client `purchase_completed` is explicitly an intent signal and must not be used for membership revenue or subscriber counts. Membership activation must come from a verified server-side subscription/invoice path.
 - **Event-ledger limitation:** v197 `membership_events` stores provider event id/type/subscription id/timestamp/outcome but not profile id or amount. Reporting must join through `member_subscriptions` and verified membership invoices, or add a narrowly scoped aggregate RPC; do not expose raw rows to clients.
-- **Release-state risk:** v197 and v187 are marked not applied/prepared. Any dashboard implementation depending on those objects must check migration history and apply only under a separate owner approval.
+- **Release-state risk:** v197/v198 production objects are present but repository migration labels and the remote ledger need reconciliation; v200 remains unapplied. Any dashboard implementation must use the verified remote ledger/checksums and separate migration approval.
 - **GA4/Meta console gaps:** repository code cannot verify GA4 custom definitions, conversion flags, Meta event prioritization, deduplication configuration, or ad-account attribution. Those remain manual platform checks.
 
 ## MEM-039 implementation-ready event contract

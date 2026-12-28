@@ -50,11 +50,13 @@ How a request works:
 ### Activation order (not yet done)
 
 Do these **before** merging to `main`. Merging first replaces the live lab with loader pages that cannot open it.
-1. Apply migration v200. Without its catalog row the function refuses everyone, including admins.
-2. Insert any approved historical grants into `systems_lab_grants`.
-3. Run `npm run build:systems-lab-assets`, then deploy `systems-lab-assets`. Redeploy after every content change.
-4. Confirm `MEMBERSHIP_ALL_ACCESS_ENABLED`. While it is not `true`, only admins and explicit grants get in.
-5. Merge, then check signed out, free, member and admin accounts on production.
+1. Reconcile the remote migration ledger and checksums. Production metadata already contains the v197/v198 membership objects; do not reapply them.
+2. Reconcile AO-OPS-004's independently reserved v199 migration and release window. Apply v200 only after the v199 ordering, recovery, and authorization gates are satisfied.
+3. Apply migration v200. Without its catalog row and access function the delivery boundary refuses everyone, including admins.
+4. Preserve the existing progress/attempt rows. Insert historical grants only after an owner-approved aggregate inventory identifies verified purchased or explicitly granted rights; ordinary free-account use is not proof of a grant.
+5. Run `npm run build:systems-lab-assets`, then deploy `systems-lab-assets`. Redeploy after every content change.
+6. Confirm `MEMBERSHIP_ALL_ACCESS_ENABLED`. While it is not `true`, only admins and explicit grants get in.
+7. Merge, then check signed out, free, member, canceled/paid-through, expired, explicit-grant, and admin accounts on production.
 
 ### Branch-preview review mode
 

@@ -4,7 +4,7 @@
 |---|---|---|---|
 | `create-checkout-session` matches repository | Checkout | blocked | Drift reported by owner; not re-verified |
 | `create-billing-portal-session` matches repository | Cancel / manage billing (public copy promises this) | blocked | Drift reported by owner; not re-verified |
-| v197 membership foundation applied | Catalog, grace, revoke, event ledger | implemented-awaiting-deployment | Repository marks it NOT APPLIED |
+| v197/v198 membership foundation state | Catalog, grace, revoke, event ledger, checkout reservations | blocked | Production metadata shows v197/v198 objects; repository labels and migration ledger require checksum/order reconciliation. Do not reapply. |
 | `MEMBERSHIP_ALL_ACCESS_ENABLED` on | Member access to Checkride Prep, AI DPE, Binder | prepared-awaiting-activation | Default off; production value unverified |
 | Resolver-based functions deployed (`get-portal-access`, `get-premium-content`, `dpe-chat`, `get-checkride-binder-content`, `checkride-prep`) | Same | implemented-awaiting-deployment | Deployed revisions unverified |
 | `membership` function and `membership-stripe-webhook` | Enrollment and lifecycle | implemented-awaiting-deployment | Webhook documented as not deployed |
