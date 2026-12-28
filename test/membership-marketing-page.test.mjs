@@ -81,3 +81,13 @@ test('campaign attribution survives the handoff; click analytics retains its eve
   assert.equal(events[0][0], 'membership_cta_clicked')
   assert.equal(events[0][1].location, 'membership CTA hero')
 })
+
+test('product marketing mockups are illustrative and use no raw portal screenshots', () => {
+  const mockups = [...html.matchAll(/class="[^"]*product-mockup[^"]*" role="img" aria-label="Illustrative /g)]
+  assert.equal(mockups.length, 6)
+  assert.equal((html.match(/PORTAL PREVIEW/g) || []).length, 6)
+  assert.doesNotMatch(html, /images\/(?:QuestionsLibrary|ModelAnswer|ScenarioTraining|ProgressTracking|systems-lab-pitot-static-screenshot)\./)
+  assert.match(html, /not an actual student's results/)
+  assert.match(html, /images\/pitot-tube-cessna-172\.jpg/)
+  assert.match(read('membership-landing.css'), /container-type:inline-size/)
+})
