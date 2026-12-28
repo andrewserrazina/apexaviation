@@ -36,4 +36,6 @@ Browser and visual acceptance; screenshots; anything in production (deployed fun
 
 ## Unresolved blockers
 
+The dedicated production webhook endpoint responded with HTTP 400 `Bad signature` to unsigned GET and `{}` POST probes on 2026-12-28. This verifies endpoint reachability only; it does not verify a valid Stripe signature, event fulfillment, idempotency, or entitlement creation.
+
 See [PROGRAM_STATUS.md](PROGRAM_STATUS.md#current-blockers).

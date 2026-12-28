@@ -35,7 +35,7 @@ As of 2026-12-28. Branch `feature/apex-mem-036-conversion-foundation`.
 
 The first four are as reported by the owner for this work; they were **not re-verified** here.
 
-1. The deployed `create-checkout-session` and `create-billing-portal-session` functions have drifted from the repository.
+1. The deployed `create-checkout-session` and `create-billing-portal-session` functions have drifted from the repository. A read-only probe of `membership-stripe-webhook` returned HTTP 400 `Bad signature` for unsigned GET/POST requests, so the endpoint is present; signed test-mode processing remains unverified.
 2. Production subscriptions and membership events are zero: no end-to-end purchase has been observed.
 3. Browser acceptance testing is unavailable.
 4. AO-OPS-004 recovery / migration is pending. This branch does not touch it.
