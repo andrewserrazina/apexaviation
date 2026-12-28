@@ -28,7 +28,10 @@ const sqlFiles = [
   ...readdirSync(path.join(REPO, 'portal')).filter((f) => f.endsWith('.sql')).map((f) => path.join(REPO, 'portal', f)),
   ...walk(path.join(REPO, 'supabase'), ['.sql']),
 ]
+// MEM-036: systems-lab-assets delivers lab files; its own test below keeps it away from evidence and attempts.
+const ASSET_FUNCTION = path.join(REPO, 'portal/supabase/functions/systems-lab-assets')
 const functionFiles = walk(path.join(REPO, 'portal/supabase/functions'), ['.ts', '.sql'])
+  .filter((f) => !f.startsWith(ASSET_FUNCTION + path.sep))
 
 const LAB_MIGRATIONS = ['supabase-portal-schema-v168-systems-lab-attempts.sql', 'supabase-portal-schema-v172-systems-lab-progress.sql']
 const ENTITLEMENT_MIGRATIONS = [
@@ -55,6 +58,12 @@ describe('lab data never reaches readiness', () => {
   it('no edge function references lab data (incl. mobile-readiness)', () => {
     expect(functionFiles.length).toBeGreaterThan(10)
     for (const f of functionFiles) expect(read(f), path.relative(REPO, f)).not.toMatch(LAB_MARKERS)
+  })
+
+  it('the lab delivery function reads no lab progress and writes nothing', () => {
+    for (const name of ['handler.ts', 'index.ts']) {
+      expect(read(path.join(ASSET_FUNCTION, name))).not.toMatch(/task_evidence|readiness|systems_lab_attempts|portal_lesson_progress|\.(insert|update|upsert|delete|rpc)\(/)
+    }
   })
 
   it('v186 adds only the guided progress trigger and no readiness or attempt privileges', () => {

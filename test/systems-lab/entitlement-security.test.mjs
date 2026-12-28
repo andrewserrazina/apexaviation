@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
-const release = read('../../site/systems-lab/lib/release.js')
-const shell = read('../../site/systems-lab/lib/shell.js')
+const release = read('../../premium/systems-lab/lib/release.js')
+const shell = read('../../premium/systems-lab/lib/shell.js')
 const sql = read('../../portal/supabase-portal-schema-v200-systems-lab-entitlement.sql')
 const releaseFns = new Function(`${release.replaceAll('export ', '')}; return { isBranchPreviewHost, reviewModeFor };`)()
 

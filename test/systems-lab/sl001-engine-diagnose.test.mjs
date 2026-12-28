@@ -7,16 +7,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createCycle } from '../../site/systems-lab/lib/o360-cycle.js';
-import { evaluateScenario, checkObservation, validateDiagnoseFile, validateIllustration, readPath } from '../../site/systems-lab/lib/diagnose.js';
-import { visibleModes } from '../../site/systems-lab/lib/release.js';
-import { scenarioAttemptRow, learningLevels } from '../../site/systems-lab/lib/progress.js';
-import { packageSite, productionRegistry } from '../../scripts/systems-lab/package-site.mjs';
+import { createCycle } from '../../premium/systems-lab/lib/o360-cycle.js';
+import { evaluateScenario, checkObservation, validateDiagnoseFile, validateIllustration, readPath } from '../../premium/systems-lab/lib/diagnose.js';
+import { visibleModes } from '../../premium/systems-lab/lib/release.js';
+import { scenarioAttemptRow, learningLevels } from '../../premium/systems-lab/lib/progress.js';
+import { packageSite, premiumBundle, productionRegistry } from '../../scripts/systems-lab/package-site.mjs';
 import { approvalDigest } from './tools/approval-digest.mjs';
 import { approvalProblems, APPROVED_DECISIONS } from './tools/approval-record.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const LAB = path.join(ROOT, 'site/systems-lab');
+const LAB = path.join(ROOT, 'premium/systems-lab');
 const json = (rel) => JSON.parse(fs.readFileSync(path.join(LAB, rel), 'utf8'));
 const registry = json('content/labs.json');
 const engine = registry.labs.find((l) => l.id === 'o360-four-stroke');
@@ -40,8 +40,9 @@ test('promotion: Diagnose released with the SL-001 content; Explore, Learn and C
 test('promotion: production package ships the SL-001 content and illustration stylesheet, not the superseded 0.2.0 file', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'apex-sl001-'));
   const report = packageSite({ src: path.join(ROOT, 'site'), out: path.join(tmp, 'prod'), channel: 'production' });
-  assert.ok(fs.existsSync(path.join(tmp, 'prod/systems-lab/content/o360-engine-diagnose.json')));
-  assert.ok(fs.existsSync(path.join(tmp, 'prod/systems-lab/lib/diagnose-illustration.css')));
+  const delivered = Object.keys(premiumBundle({ src: path.join(ROOT, 'site') }));
+  assert.ok(delivered.includes('content/o360-engine-diagnose.json'));
+  assert.ok(delivered.includes('lib/diagnose-illustration.css'));
   assert.ok(report.excluded.includes('systems-lab/content/o360-four-stroke-diagnose.json'));
   const prodEngine = productionRegistry(registry).labs.find((l) => l.id === engine.id);
   assert.equal(prodEngine.modes.diagnose.status, 'released');
@@ -237,7 +238,7 @@ test('progress: attempts are self-checks keyed by scenario id, idempotent by cli
 
 // ------------------------------------------------------------------------------------------- offline queue (gate 5)
 import { recordScenarioAttempt, flushScenarioQueue, readScenarioQueue, enqueueScenarioAttempt, SCENARIO_QUEUE_MAX }
-  from '../../site/systems-lab/lib/progress.js';
+  from '../../premium/systems-lab/lib/progress.js';
 
 const PROFILE_A = '00000000-0000-4000-8000-00000000000a';   // synthetic
 const PROFILE_B = '00000000-0000-4000-8000-00000000000b';
@@ -316,7 +317,7 @@ test('offline: tampered or foreign rows in a queue are never sent; permanent err
 });
 
 test('offline queue never touches readiness or ACS evidence tables', () => {
-  const src = fs.readFileSync(new URL('../../site/systems-lab/lib/progress.js', import.meta.url), 'utf8');
+  const src = fs.readFileSync(new URL('../../premium/systems-lab/lib/progress.js', import.meta.url), 'utf8');
   for (const t of ['task_evidence', 'readiness', 'acs_']) assert.ok(!new RegExp(`from\\(['"][^'"]*${t}`).test(src), t);
   assert.ok(!/from\(['"](?!systems_lab_attempts|portal_lesson_progress)/.test(src), 'only the two Systems Lab tables are written');
 });
@@ -324,11 +325,12 @@ test('offline queue never touches readiness or ACS evidence tables', () => {
 // ------------------------------------------------------------------------------------------- release gate (approval evidence)
 test('release gate: O-360 Diagnose can be released only with a completed SL-001 approval record matching the exact content', () => {
   const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_APPROVAL_RECORD.json'), 'utf8'));
-  const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/systems-lab/content/labs.json'), 'utf8'));
+  const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'premium/systems-lab/content/labs.json'), 'utf8'));
   const mode = reg.labs.find((l) => l.id === 'o360-four-stroke').modes.diagnose;
-  const file = path.join(ROOT, 'site', mode.content.replace(/^\//, ''));
+  const file = path.join(ROOT, 'premium', mode.content.replace(/^\//, ''));
   const json = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.equal(record.content.file, path.relative(ROOT, file).replace(/\\/g, '/'));
+  // The record keeps the path the file had when it was approved.
+  assert.equal(record.content.file.replace(/^site\//, 'premium/'), path.relative(ROOT, file).replace(/\\/g, '/'));
   assert.match(record.prepared_by, /did not perform.*human technical review/);
   if (APPROVED_DECISIONS.has(record.decision)) {
     // Approval must name the exact content, and every gate must carry a human decision or an eligible,

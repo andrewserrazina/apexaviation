@@ -1,6 +1,11 @@
 # Supabase CLI config for the Apex Advantage portal/CRM Edge Functions.
 # Run `supabase link --project-ref <your-project-ref>` once before deploying.
 
+[functions.systems-lab-assets]
+# The function verifies the caller's session and Systems Lab entitlement itself.
+# Platform verification is off only so the CORS preflight can reach it.
+verify_jwt = false
+
 [functions.create-free-account]
 # Called by anonymous visitors during signup — no Supabase session exists
 # yet, so platform-level JWT verification must be off or every request

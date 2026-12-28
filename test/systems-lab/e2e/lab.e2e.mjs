@@ -9,6 +9,8 @@
 //
 // Serves site/ itself on 127.0.0.1 (pretty URLs like Cloudflare Pages). The page skips the sign-in gate only on
 // localhost/127.0.0.1; the gate itself is checked by loading the page under another hostname (Chrome host rules).
+import os from 'node:os';
+import { packageSite } from '../../../scripts/systems-lab/package-site.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +19,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const [outDir, pwDir, chromeExe, flag, remoteBase] = process.argv.slice(2);
 const REMOTE = flag === '--base' ? remoteBase.replace(/\/$/, '') : null;
 const SESSION_STUB = 'window.apexSupabase = { auth: { getSession: async () => ({ data: { session: { user: { id: "e2e" } } }, error: null }) } };';
-const SITE = fileURLToPath(new URL('../../../site/', import.meta.url));
+// The lab's premium files live outside site/, so these suites drive the full review-preview tree.
+const SITE = fs.mkdtempSync(path.join(os.tmpdir(), 'apex-lab-e2e-'));
+packageSite({ src: fileURLToPath(new URL('../../../site/', import.meta.url)), out: SITE, channel: 'preview' });
 const { chromium } = await import(pathToFileURL(path.join(pwDir, 'index.mjs')).href);
 fs.mkdirSync(outDir, { recursive: true });
 

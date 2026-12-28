@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { releasedLab } from './release.mjs'
 
-const registry = JSON.parse(readFileSync('../site/systems-lab/content/labs.json'))
+const registry = JSON.parse(readFileSync('../premium/systems-lab/content/labs.json'))
 const html = readFileSync('systems-lab/pitot.html', 'utf8')
 const meta = JSON.parse(readFileSync('systems-lab/release.json'))
 

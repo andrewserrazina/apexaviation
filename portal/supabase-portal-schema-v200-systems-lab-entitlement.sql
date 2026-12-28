@@ -70,6 +70,12 @@ begin
     return false;
   end if;
 
+  -- Admin preview is role-based and never needs a commercial membership. It
+  -- applies to the admin's own account only, not to other profiles' rows.
+  if exists (select 1 from public.profiles where id = p_profile_id and role = 'admin') then
+    return true;
+  end if;
+
   select exists (
     select 1 from public.systems_lab_grants g
     where g.profile_id = p_profile_id and g.revoked_at is null

@@ -7,6 +7,8 @@
 // analytics events written through that stub, WebGL fallback, reduced motion, landscape/tablet/zoom layouts,
 // keyboard operation, tap targets, overflow, console errors, load/transfer/heap baselines and WebGL cleanup
 // between labs. Writes screenshots and results.json to <outDir>. No real Supabase project is contacted.
+import os from 'node:os';
+import { packageSite } from '../../../scripts/systems-lab/package-site.mjs';
 import { stubClient } from './session-stub.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -14,7 +16,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const [outDir, pwDir, chromeExe] = process.argv.slice(2);
-const SITE = fileURLToPath(new URL('../../../site/', import.meta.url));
+// The lab's premium files live outside site/, so these suites drive the full review-preview tree.
+const SITE = fs.mkdtempSync(path.join(os.tmpdir(), 'apex-lab-e2e-'));
+packageSite({ src: fileURLToPath(new URL('../../../site/', import.meta.url)), out: SITE, channel: 'preview' });
 const { chromium } = await import(pathToFileURL(path.join(pwDir, 'index.mjs')).href);
 fs.mkdirSync(outDir, { recursive: true });
 

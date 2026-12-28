@@ -5,7 +5,7 @@
 > `docs/systems-lab-v0.2/` (start with FINAL_REVIEW_PACKAGE.md). Sections below describe v0.1.
 
 An interactive PA-28-140 pitot-static lab for Apex Advantage members. The page is
-`site/systems-lab/pitot-static.html`, served at `/systems-lab/pitot-static`. It is linked from the
+`premium/systems-lab/pitot-static.html`, served at `/systems-lab/pitot-static`. It is linked from the
 **Learn** section of `site/portal.html`.
 
 ## Where it lives, and why
@@ -24,10 +24,50 @@ revoked accounts do not receive interactive access. Historical standalone purcha
 grants remain independent, and saved progress is preserved. The route now uses the server-authoritative
 `systems_lab_can_access` gate before interactive/progress requests.
 
-Every file under `site/` is static and publicly fetchable where the host serves raw assets; this includes the
-page, lesson JSON, physics and GLB. Therefore this change does not claim full direct-asset security. The route
-is locked behind a preview/CTA when entitlement is denied, and all interactive/progress backend requests are
-gated. Full direct-asset security requires relocating content behind an authenticated artifact boundary.
+## Delivery boundary (MEM-036)
+
+Premium Systems Lab files are not static assets.
+
+| Location | Contents | Who can fetch it |
+|---|---|---|
+| `premium/systems-lab/` | lab pages, JS, lesson and scenario JSON, packages, model | not published by the site |
+| `site/systems-lab/` | loader pages, `systems-lab.css`, `o360.css`, vendored Three.js | anyone |
+| `portal/supabase/functions/systems-lab-assets/` | authenticated delivery of the released files | admins, active All-Access members, explicit grants |
+
+Paths written as `site/systems-lab/...` for lab code or content elsewhere in this document and in
+`docs/systems-lab-v0.2/` now live under `premium/systems-lab/`. Approval and release records keep the old paths.
+
+How a request works:
+1. The URL (for example `/systems-lab/pitot-static`) returns a public loader page.
+2. `site/systems-lab-gate.js` asks the function for the page with the member's access token. A refused member
+   sees the All-Access message and nothing else.
+3. It registers `site/systems-lab-sw.js` and reloads. The worker fetches every lab file from the function at its
+   original URL, so relative imports are unchanged. There is no static fallback.
+4. The function verifies the session and `systems_lab` entitlement on every request. It serves only the keys in
+   its bundle, which is built from the released entries in `content/labs.json`. Historical grants work with
+   `MEMBERSHIP_ALL_ACCESS_ENABLED` off; admins need no membership.
+
+### Activation order (not yet done)
+
+Do these **before** merging to `main`. Merging first replaces the live lab with loader pages that cannot open it.
+1. Apply migration v200. Without its catalog row the function refuses everyone, including admins.
+2. Insert any approved historical grants into `systems_lab_grants`.
+3. Run `npm run build:systems-lab-assets`, then deploy `systems-lab-assets`. Redeploy after every content change.
+4. Confirm `MEMBERSHIP_ALL_ACCESS_ENABLED`. While it is not `true`, only admins and explicit grants get in.
+5. Merge, then check signed out, free, member and admin accounts on production.
+
+### Branch-preview review mode
+
+Review mode needs the full tree, so it works only on a Cloudflare branch build with build command
+`npm run build`, output directory `dist` and `SYSTEMS_LAB_REVIEW_BUILD=1` set for the preview environment.
+`main` ignores that variable. Anyone with such a preview URL can read the premium files.
+
+### What this does not protect
+
+- The GitHub repository is public, so the sources (and `mobile-expo/systems-lab/pitot.html`, a bundled copy of the
+  Pitot lab) can be read there, including in history.
+- Earlier Cloudflare Pages deployment URLs, and browser or edge caches, still hold the old public files.
+- An authorized member can save what their browser receives.
 
 ## Source of truth: APOS
 
@@ -39,27 +79,27 @@ APOS (`andrewserrazina/APOS`) stays the authority for the physics and the aircra
   - `scenarios.json`;
   - `reference-fixtures.json`;
   - the AIR-001 GLB.
-- The package is copied to `site/systems-lab/packages/pitot-static/<version>/`. Versions are
-  immutable and are cached for a year (`site/_headers`).
+- The package is copied to `premium/systems-lab/packages/pitot-static/<version>/`. Versions are
+  immutable.
 - The reference fixtures go to `test/systems-lab/fixtures/` only; they are never deployed.
 
 No Blender or Python runs in the browser or on a server.
 
 | File | Role |
 |---|---|
-| `site/systems-lab/lib/pitot-static-sim.js` | Line-for-line port of the APOS physics and `simulate()`, plus `LiveFlight` for interactive flying |
-| `site/systems-lab/lib/instruments.js` | SVG ASI, altimeter and VSI (same dial maps as APOS) |
-| `site/systems-lab/lib/diagram.js` | System schematic and pressure-difference bars |
-| `site/systems-lab/lib/viewer3d.js` | AIR-001 GLB viewer with part selection (lazy-loaded) |
-| `site/systems-lab/lib/lesson.js` | Guided scenario and knowledge check, rendered from JSON |
-| `site/systems-lab/content/pitot-static-lesson.json` | All lesson text: operating states, guided scenario, quiz. Instructor-reviewed 2026-11-29 (see its `review` field) |
-| `site/systems-lab/app.js` | Page wiring, sign-in check, simulation loop |
+| `premium/systems-lab/lib/pitot-static-sim.js` | Line-for-line port of the APOS physics and `simulate()`, plus `LiveFlight` for interactive flying |
+| `premium/systems-lab/lib/instruments.js` | SVG ASI, altimeter and VSI (same dial maps as APOS) |
+| `premium/systems-lab/lib/diagram.js` | System schematic and pressure-difference bars |
+| `premium/systems-lab/lib/viewer3d.js` | AIR-001 GLB viewer with part selection (lazy-loaded) |
+| `premium/systems-lab/lib/lesson.js` | Guided scenario and knowledge check, rendered from JSON |
+| `premium/systems-lab/content/pitot-static-lesson.json` | All lesson text: operating states, guided scenario, quiz. Instructor-reviewed 2026-11-29 (see its `review` field) |
+| `premium/systems-lab/app.js` | Page wiring, sign-in check, simulation loop |
 
 ## Updating the physics or the aircraft
 
 1. Change APOS, then export a **new** version:
    `python -I -B modules/systems/pitot_static/web_export.py --out <dir> --glb <AIR-001 .glb> --version 0.2.0`
-2. Copy `manifest.json`, `scenarios.json` and `model/` to `site/systems-lab/packages/pitot-static/0.2.0/`.
+2. Copy `manifest.json`, `scenarios.json` and `model/` to `premium/systems-lab/packages/pitot-static/0.2.0/`.
    Copy `reference-fixtures.json` to `test/systems-lab/fixtures/`.
 3. Point `app.js`, the lesson's `package` field and the tests at the new version. Port any physics
    change.
@@ -88,7 +128,7 @@ No Blender or Python runs in the browser or on a server.
 - Only the four APOS operating states are offered. Openings cannot be toggled individually, because
   other combinations are not in the reference fixtures.
 - Progress is not saved, and quiz results are not recorded.
-- The sign-in check is client-side and is not access control: the files are static and public, as with the rest of `site/`.
+- Access is enforced by the delivery boundary above, not by the in-page sign-in check.
 
 ## v0.1 launch checklist
 
