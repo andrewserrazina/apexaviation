@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Member Sign In | Apex Advantage Portal</title>
-  <meta name="description" content="Sign in to the Apex Advantage member portal — Checkride Prep Pack, DPE Question Library, Scenario Training Center, and progress tracking." />
+  <meta name="description" content="Sign in to the Apex Advantage member portal — membership, DPE Question Library, Scenario Training Center, and progress tracking." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://apexaviationtx.com/portal-login.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -97,6 +97,7 @@
     }
     .signup-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: rgba(255,255,255,0.3); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
     .signup-divider::before, .signup-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+    .signup-divider[hidden], .instant-access-box[hidden] { display: none; }
     .instant-access-box {
       border: 1.5px solid rgba(244,180,0,0.35); border-radius: 10px; padding: 18px 18px 16px;
       background: linear-gradient(145deg, rgba(244,180,0,0.08), rgba(244,180,0,0.02));
@@ -119,7 +120,7 @@
       <!-- ─── SIGN IN ─── -->
       <div data-view="signin">
         <h1>Welcome back.</h1>
-        <p class="sub">Sign in with your Apex Advantage account to access your Checkride Prep Pack, DPE Question Library, and training tools.</p>
+        <p class="sub">Sign in with your Apex Advantage account to access your membership, previous purchases, and training tools.</p>
 
         <div class="login-success" id="loginSuccess"></div>
         <div class="login-error" id="loginError"></div>
@@ -147,7 +148,7 @@
       <div data-view="signup">
         <h1 id="signupHeadline">Join Apex Advantage.</h1>
         <div class="signup-price-badge" id="signupBadge">✓ Free to join — book Private Instruction right away</div>
-        <p class="sub" id="signupSub">Create your free member portal account to book Private Instruction ($55/hour, 1-on-1 with an instructor). Unlock the full Checkride Prep System — DPE Question Library, Scenario Training Center, and more — any time after you sign up.</p>
+        <p class="sub" id="signupSub">Create your free member portal account to book Private Instruction ($55/hour, 1-on-1 with an instructor). Join All-Access ($19.99/month, cancel anytime) for Private Pilot checkride prep any time after you sign up.</p>
 
         <div class="login-error" id="signupError"></div>
 
@@ -175,11 +176,16 @@
         </form>
         <p class="login-note" style="margin-top:12px">You'll get an email to set your password right away — no payment required to join.</p>
 
-        <div class="signup-divider" id="checkridePrepDivider">or</div>
+        <p class="login-note" id="membershipNote">All-Access membership is $19.99/month and renews until canceled. <a href="membership">See what's included</a>.</p>
 
-        <div class="instant-access-box" id="checkridePrepInstantBox">
+        <!-- Standalone one-time checkout, kept for existing dest=checkride-prep
+             links (see docs/membership-launch/PRODUCT_ACCESS_MATRIX.md).
+             Hidden for every other entry. -->
+        <div class="signup-divider" id="checkridePrepDivider" hidden>or</div>
+
+        <div class="instant-access-box" id="checkridePrepInstantBox" hidden>
           <div class="instant-access-box__title">⚡ Get Instant Access — <span data-cp-price>$29</span></div>
-          <div class="instant-access-box__sub">Already know you want it? Skip the wait — create your account and unlock the full 300+ question Checkride Prep System in one step.</div>
+          <div class="instant-access-box__sub">Standalone one-time purchase, separate from All-Access membership. Create your account and unlock the 300+ question Checkride Prep System in one step.</div>
           <button type="button" class="btn btn--primary btn--instant" id="instantAccessSubmit">Get Instant Access — <span data-cp-price>$29</span></button>
           <p style="margin:8px 0 0;font-size:11.5px;color:var(--gray-2);text-align:center">7-day money-back guarantee</p>
         </div>
@@ -203,7 +209,7 @@
       <!-- ─── SIGN UP SUCCESS ─── -->
       <div data-view="signup-success">
         <h1 id="signupSuccessHeading">Check your email.</h1>
-        <p class="sub" id="signupSuccessSub">We sent you a link to set your password. Once that's done, sign in and you're ready to book Private Instruction — or unlock the Checkride Prep System whenever you're ready.</p>
+        <p class="sub" id="signupSuccessSub">We sent you a link to set your password. Once that's done, sign in and you're ready to book Private Instruction — or join All-Access whenever you're ready.</p>
         <button type="button" id="signupSuccessResetBtn" class="btn btn--primary" style="display:none;width:100%;margin-bottom:14px">Reset Password Now</button>
         <div class="login-forgot">
           <button type="button" id="backToSignInFromSuccess">← Back to Sign In</button>
@@ -376,22 +382,22 @@
       'dpe-questions': {
         badge: '✓ Free to join — get your DPE Questions guide instantly',
         headline: 'Get your free guide.',
-        sub: "Create your free member portal account to unlock the 10 Questions DPEs Love to Ask guide right now — plus book Private Instruction and unlock the full Checkride Prep System any time after you sign up.",
+        sub: "Create your free member portal account to unlock the 10 Questions DPEs Love to Ask guide right now — plus book Private Instruction or join All-Access any time after you sign up.",
       },
       'radio-calls': {
         badge: '✓ Free to join — get Radio Calls Made Simple instantly',
         headline: 'Get your free guide.',
-        sub: "Create your free member portal account to unlock Radio Calls Made Simple right now — plus book Private Instruction and unlock the full Checkride Prep System any time after you sign up.",
+        sub: "Create your free member portal account to unlock Radio Calls Made Simple right now — plus book Private Instruction or join All-Access any time after you sign up.",
       },
       'spin-awareness': {
         badge: '✓ Free to join — get the Spin Awareness guide instantly',
         headline: 'Get your free guide.',
-        sub: "Create your free member portal account to unlock the Spin Awareness guide right now — plus book Private Instruction and unlock the full Checkride Prep System any time after you sign up.",
+        sub: "Create your free member portal account to unlock the Spin Awareness guide right now — plus book Private Instruction or join All-Access any time after you sign up.",
       },
       'weight-balance': {
         badge: '✓ Free to join — get the Weight & Balance Calculator instantly',
         headline: 'Get your free calculator.',
-        sub: "Create your free member portal account to unlock the interactive Weight & Balance Calculator right now — plus book Private Instruction and unlock the full Checkride Prep System any time after you sign up.",
+        sub: "Create your free member portal account to unlock the interactive Weight & Balance Calculator right now — plus book Private Instruction or join All-Access any time after you sign up.",
       },
     };
     var signupDest = (new URLSearchParams(window.location.search)).get('dest') || '';
@@ -417,13 +423,15 @@
     if (signupDest === 'checkride-prep') {
       document.getElementById('signupHeadline').textContent = 'Unlock Checkride Prep.'
       document.getElementById('signupBadge').textContent = '⚡ 300+ DPE-style questions — instant access'
-      document.getElementById('signupSub').textContent = "Create your account and unlock the full Checkride Prep System in one step. Prefer to start free and unlock later? That's still an option below."
+      document.getElementById('signupSub').textContent = "Create your account and unlock the standalone Checkride Prep System in one step (one-time purchase, separate from All-Access). Prefer to start free? That's still an option below."
       var cpForm = document.getElementById('signupForm')
       var cpDivider = document.getElementById('checkridePrepDivider')
       var cpInstantBox = document.getElementById('checkridePrepInstantBox')
       if (cpForm && cpDivider && cpInstantBox && cpForm.parentNode) {
         cpForm.parentNode.insertBefore(cpDivider, cpForm)
         cpForm.parentNode.insertBefore(cpInstantBox, cpDivider)
+        cpDivider.hidden = false
+        cpInstantBox.hidden = false
       }
     }
 
@@ -735,7 +743,7 @@
           document.getElementById('signupSuccessHeading').textContent = 'Check your email.';
           document.getElementById('signupSuccessSub').textContent = wasGsRegistration
             ? "We sent you a link to set your password. Once that's done, sign in and your class will be waiting for you — plus your daily DPE question and free training resources."
-            : "We sent you a link to set your password. Once that's done, sign in and you're ready to book Private Instruction — or unlock the Checkride Prep System whenever you're ready.";
+            : "We sent you a link to set your password. Once that's done, sign in and you're ready to book Private Instruction — or join All-Access whenever you're ready.";
           resetBtn.style.display = 'none';
         }
         showView('signup-success');

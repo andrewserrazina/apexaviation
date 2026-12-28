@@ -70,6 +70,8 @@
     'landing_page_viewed', 'pricing_viewed', 'registration_started', 'registration_completed',
     'product_preview_viewed', 'checkout_started', 'purchase_completed',
     'early_access_cta_click',
+    // All-Access join/details CTAs (membership-landing.js). Intent only, not a conversion.
+    'membership_cta_clicked',
     // Taylor flight-training landing page (flight-training-taylor.html) --
     // fired once per successful interest-list-form submission on that page.
     'landing_page_lead_submitted',
