@@ -180,15 +180,16 @@
         </div>
 
         <div style="background:#162C4F;border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-lg);padding:32px;display:flex;flex-direction:column;gap:16px">
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold)">Digital Product · Available Now</div>
-          <h3 style="font-size:22px;font-weight:800;color:var(--white);line-height:1.2;margin:0">Checkride Prep System</h3>
-          <p style="color:rgba(255,255,255,0.65);line-height:1.7;margin:0;font-size:15px">A self-paced, DPE-style question bank covering every ACS area of operation for the Private Pilot checkride, with model answers and scenario training — unlock instantly from your portal.</p>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold)">Digital Membership · Available Now</div>
+          <h3 style="font-size:22px;font-weight:800;color:var(--white);line-height:1.2;margin:0">Apex Advantage All-Access</h3>
+          <p style="color:rgba(255,255,255,0.65);line-height:1.7;margin:0;font-size:15px">Self-paced Private Pilot ACS Mastery, DPE-style questions with model answers and scenario training in your portal. Instrument, Commercial, inactive Study Packs and unreleased features are not included.</p>
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
-            <li style="font-size:14px;color:rgba(255,255,255,0.8);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--gold);margin-top:2px">✓</span> $29, one-time unlock</li>
+            <li style="font-size:14px;color:rgba(255,255,255,0.8);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--gold);margin-top:2px">✓</span> $19.99/month, renews until canceled</li>
             <li style="font-size:14px;color:rgba(255,255,255,0.8);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--gold);margin-top:2px">✓</span> Self-paced, study on your schedule</li>
-            <li style="font-size:14px;color:rgba(255,255,255,0.8);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--gold);margin-top:2px">✓</span> Progress tracking in your portal</li>
+            <li style="font-size:14px;color:rgba(255,255,255,0.8);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--gold);margin-top:2px">✓</span> Progress tracking; cancel anytime</li>
           </ul>
-          <a href="checkride-prep" style="margin-top:auto;display:inline-block;background:var(--gold);color:#080f1e;font-weight:700;font-size:13px;padding:12px 24px;border-radius:8px;text-decoration:none;text-align:center">Explore Checkride Prep</a>
+          <a data-membership-cta data-membership-handoff data-cta-label="membership CTA programs" href="https://apexaviationtx.com/portal?source=marketing_programs#account" style="margin-top:auto;display:inline-block;background:var(--gold);color:#080f1e;font-weight:700;font-size:13px;padding:12px 24px;border-radius:8px;text-decoration:none;text-align:center">Join All-Access</a>
+          <a data-membership-handoff href="membership" style="font-size:13px;color:var(--gold);text-align:center">See what's included &rarr;</a>
         </div>
 
         <div style="background:#162C4F;border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-lg);padding:32px;display:flex;flex-direction:column;gap:16px">
@@ -555,6 +556,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="portal-supabase.js"></script>
   <script src="analytics-events.js"></script>
+  <script src="membership-landing.js"></script>
   <script>
     if (window.apexTrack) apexTrack('landing_page_viewed', { landing_page: 'programs' });
   </script>

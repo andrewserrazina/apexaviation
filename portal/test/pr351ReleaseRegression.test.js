@@ -31,11 +31,13 @@ describe('Checkride Prep claims match the live catalog (Private Pilot only; Comm
     const html = read('index.html')
     const faq = jsonLd(html).find((b) => b['@type'] === 'FAQPage')
     const visible = text(html)
-    const corrected = faq.mainEntity.filter((q) => /Checkride Prep System/.test(q.acceptedAnswer.text))
+    const corrected = faq.mainEntity.filter((q) => /All-Access/.test(q.acceptedAnswer.text))
     expect(corrected.length).toBeGreaterThanOrEqual(2)
     for (const q of corrected) {
-      expect(q.acceptedAnswer.text).toContain('Instrument Rating and Commercial Pilot content is in development')
-      const key = q.acceptedAnswer.text.match(/Checkride Prep System[^.]*\./)[0]
+      expect(q.acceptedAnswer.text).toContain('$19.99/month')
+      expect(q.acceptedAnswer.text).toContain('Instrument and Commercial content is not included')
+      // The membership claim in the schema must appear verbatim in the visible page.
+      const key = q.acceptedAnswer.text.match(/All-Access.*?content is not included/)[0]
       expect(visible).toContain(key)
     }
   })
@@ -129,7 +131,7 @@ describe('Austin flagship page: status, metadata and structured data', () => {
 
   it('catalog claims match the live products', () => {
     const t = text(html)
-    expect(t).toContain('300+ DPE-style questions, $29 one-time')
+    expect(t).toContain('300+ DPE-style questions, included with All-Access at $19.99/month, cancel anytime')
     expect(t).toMatch(/\$55\/hour/)
     expect(t).toMatch(/\$129/)
     expect(t).not.toMatch(/every ACS area/)
