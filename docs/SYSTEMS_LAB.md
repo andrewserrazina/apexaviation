@@ -18,18 +18,16 @@ The React app in `portal/` is the staff/CRM portal, and it redirects Advantage s
 - every module except `viewer3d.js` and `app.js` is framework-free, so the React portal can import
   the physics, instruments and lesson logic later.
 
-**Access (owner decision, 2026-11-30):** foundational Systems Labs are **free for every authenticated Apex
-Advantage member**, with no purchase or subscription requirement. This applies equally to the pitot-static lab,
-the O-360 four-stroke engine lab and the planned carburetor lesson. Authentication stays enforced, and any lab
-progress must be stored per member under the existing account and RLS model. (v0.1 already behaves this way:
-the lab is offered to every signed-in Apex Advantage member, and its menu entry is not `data-gated`.)
-The sign-in check runs in the browser, like `email-preferences.html`: signed-out visitors go to
-`portal-login.html?dest=systems-lab-pitot-static`, and login returns them to the lab.
+**Access (current owner decision):** Systems Lab is included in Apex Advantage All-Access at exactly
+**$19.99/month**. Active, canceling, and payment-grace members may use released labs; free, expired, and
+revoked accounts do not receive interactive access. Historical standalone purchases and explicit admin preview
+grants remain independent, and saved progress is preserved. The route now uses the server-authoritative
+`systems_lab_can_access` gate before interactive/progress requests.
 
-**This is not secure or paid-member-only access, which is acceptable because the labs are free.** Every file under `site/` is static and publicly
-fetchable, signed in or not; this includes the page, the lesson JSON, the physics and the GLB. The
-check only routes members through login. Paid gating would need server-side delivery, for example
-Supabase storage with RLS or an edge function. No database tables are added and no progress is saved.
+Every file under `site/` is static and publicly fetchable where the host serves raw assets; this includes the
+page, lesson JSON, physics and GLB. Therefore this change does not claim full direct-asset security. The route
+is locked behind a preview/CTA when entitlement is denied, and all interactive/progress backend requests are
+gated. Full direct-asset security requires relocating content behind an authenticated artifact boundary.
 
 ## Source of truth: APOS
 

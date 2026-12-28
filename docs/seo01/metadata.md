@@ -40,7 +40,7 @@
 - Previous title — Apex Advantage | Free Pilot Portal, Checkride Prep & Private Instruction
 - New title — Apex Advantage | Free Pilot Portal and Checkride Prep
 - Previous description — Create a free Apex Advantage account for pilot study resources and training tools — plus AI-powered checkride practice, a 300+ question Checkride Prep System, and 1-on-1 Private Instruction when you're ready to go further.
-- New description — Create a free pilot account for study tools and Systems Lab. Compare paid private pilot checkride practice, mock orals and individual ground instruction.
+- New description — Create a free pilot account for study tools; Systems Lab is included with Apex Advantage All-Access at $19.99/month. Compare paid private pilot checkride practice, mock orals and individual ground instruction.
 
 ### /private-pilot-acs-study-guide
 
