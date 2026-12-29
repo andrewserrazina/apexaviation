@@ -8,7 +8,7 @@
 | PR | Branch | Head | State |
 |---|---|---|---|
 | #481 | `feature/apex-mem-036-conversion-foundation` | `f088baf206a4c1e9c2686c0bc25d007694ccd036` | open / draft |
-| #482 | `feature/apex-mem-036-systems-lab-entitlement` | `a0d59194339a7b17019e263188989d7be8f010ba` | open / draft, stacked on #481 |
+| #482 | `feature/apex-mem-036-systems-lab-entitlement` | implementation `a0d59194339a7b17019e263188989d7be8f010ba`; packet follow-up `eb7c618fb06a02bc310c686fec4105427d681098` | open / draft, stacked on #481 |
 | #483 | `feat/mem-037-042-resumable-next-activity` | `fc460bdbe1f12226200eb69420df2a7e9e088027` | open / draft, independent review |
 
 ## Live migration readback
