@@ -43,6 +43,7 @@ function extractBlock(src, marker, label = marker) {
 }
 
 const apexTrackLeadSrc = extractBlock(source, 'function apexTrackLead(', 'apexTrackLead')
+const isValidLeadIdSrc = extractBlock(source, 'function isValidLeadId(', 'isValidLeadId')
 const captureWaitlistLeadSrc = extractBlock(source, 'function captureWaitlistLead(', 'captureWaitlistLead')
 const wireWaitlistFormStartedSrc = extractBlock(source, 'function wireWaitlistFormStarted(', 'wireWaitlistFormStarted')
 const submitWaitlistFormSrc = extractBlock(source, 'function submitWaitlistForm(', 'submitWaitlistForm')
@@ -55,6 +56,7 @@ const submitExitPopupFormSrc = extractBlock(source, 'function submitExitPopupFor
 function buildSandbox() {
   const factory = new Function(`
     ${apexTrackLeadSrc}
+    ${isValidLeadIdSrc}
     ${captureWaitlistLeadSrc}
     ${wireWaitlistFormStartedSrc}
     ${submitWaitlistFormSrc}
@@ -105,8 +107,15 @@ function fetchRouter({ formspree, crm }) {
   })
 }
 
-const okCrmResponse = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true }) })
-const duplicateCrmResponse = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, duplicate: true }) })
+const VALID_LEAD_ID = '11111111-1111-4111-8111-111111111111'
+const SECOND_LEAD_ID = '22222222-2222-4222-8222-222222222222'
+const LEAD_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+const responseWithLeadId = (lead_id, duplicate = false) => Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, ...(duplicate ? { duplicate: true } : {}), lead_id }) })
+const okCrmResponse = (...args) => responseWithLeadId(args.find((arg) => LEAD_ID_PATTERN.test(arg)) || VALID_LEAD_ID)
+const duplicateCrmResponse = (...args) => responseWithLeadId(args.find((arg) => LEAD_ID_PATTERN.test(arg)) || VALID_LEAD_ID, true)
+const missingLeadIdCrmResponse = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true }) })
+const nullLeadIdCrmResponse = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, lead_id: null }) })
+const malformedLeadIdCrmResponse = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, lead_id: 'not-a-uuid' }) })
 const failCrmResponse = () => Promise.resolve({ ok: false, status: 500 })
 // "Successful" HTTP responses whose body cannot positively confirm a
 // unique new lead -- release acceptance check: these must all resolve
@@ -137,7 +146,7 @@ describe('captureWaitlistLead() (real shipped source, executed)', () => {
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: true, duplicate: false })
+    expect(result).toEqual({ ok: true, duplicate: false, lead_id: VALID_LEAD_ID })
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
@@ -148,23 +157,27 @@ describe('captureWaitlistLead() (real shipped source, executed)', () => {
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: true, duplicate: true })
+    expect(result).toEqual({ ok: true, duplicate: true, lead_id: VALID_LEAD_ID })
   })
 
-  // Release acceptance check (FT01 Final Conversion Integrity
-  // Remediation, narrow pass): a malformed or unexpected successful
-  // body must resolve to duplicate:null (unconfirmed), never
-  // duplicate:false -- persistence is still trusted from the HTTP
-  // status (the visitor still sees success), but "this was specifically
-  // a NEW, unique lead" must never be assumed from ambiguous data.
-  it('treats an unparseable JSON body as persisted-but-unconfirmed (duplicate:null), never as a confirmed new lead', async () => {
+  it('accepts a valid lead_id from a 23505 race response', async () => {
+    fetchMock.mockResolvedValue(duplicateCrmResponse(SECOND_LEAD_ID))
+    const { captureWaitlistLead } = buildSandbox()
+    const form = buildForm()
+
+    await expect(captureWaitlistLead(form)).resolves.toEqual({ ok: true, duplicate: true, lead_id: SECOND_LEAD_ID })
+  })
+
+  // A malformed or unexpected successful body is unconfirmed persistence:
+  // it is retried and never treated as a successful lead creation.
+  it('treats an unparseable JSON body as unconfirmed persistence, never as a confirmed lead', async () => {
     fetchMock.mockResolvedValue(unparseableCrmResponse())
     const { captureWaitlistLead } = buildSandbox()
     const form = buildForm()
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: true, duplicate: null })
+    expect(result).toEqual({ ok: false, duplicate: null, unconfirmed: true })
   })
 
   it('treats a parsed-but-empty body ({}) as unconfirmed (duplicate:null), not confirmed new', async () => {
@@ -174,7 +187,7 @@ describe('captureWaitlistLead() (real shipped source, executed)', () => {
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: true, duplicate: null })
+    expect(result).toEqual({ ok: false, duplicate: null, unconfirmed: true })
   })
 
   it('treats a body of the wrong shape (no ok:true) as unconfirmed (duplicate:null)', async () => {
@@ -184,7 +197,7 @@ describe('captureWaitlistLead() (real shipped source, executed)', () => {
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: true, duplicate: null })
+    expect(result).toEqual({ ok: false, duplicate: null, unconfirmed: true })
   })
 
   it('treats a non-object JSON body (array) as unconfirmed (duplicate:null)', async () => {
@@ -194,17 +207,30 @@ describe('captureWaitlistLead() (real shipped source, executed)', () => {
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: true, duplicate: null })
+    expect(result).toEqual({ ok: false, duplicate: null, unconfirmed: true })
   })
 
-  it('retries up to 3 total attempts on failure, then resolves {ok:false, duplicate:null}', async () => {
+  it.each([
+    ['missing', missingLeadIdCrmResponse],
+    ['null', nullLeadIdCrmResponse],
+    ['malformed', malformedLeadIdCrmResponse],
+  ])('rejects a %s lead_id as unconfirmed persistence', async (_label, responseFactory) => {
+    fetchMock.mockResolvedValue(responseFactory())
+    const { captureWaitlistLead } = buildSandbox()
+    const form = buildForm()
+
+    await expect(captureWaitlistLead(form)).resolves.toEqual({ ok: false, duplicate: null, unconfirmed: true })
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  }, 10000)
+
+  it('retries up to 3 total attempts on failure, then resolves unconfirmed persistence', async () => {
     fetchMock.mockResolvedValue(failCrmResponse())
     const { captureWaitlistLead } = buildSandbox()
     const form = buildForm()
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: false, duplicate: null })
+    expect(result).toEqual({ ok: false, duplicate: null, unconfirmed: true })
     expect(fetchMock).toHaveBeenCalledTimes(3)
   }, 10000)
 
@@ -217,7 +243,7 @@ describe('captureWaitlistLead() (real shipped source, executed)', () => {
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: true, duplicate: false })
+    expect(result).toEqual({ ok: true, duplicate: false, lead_id: VALID_LEAD_ID })
     expect(fetchMock).toHaveBeenCalledTimes(2)
   }, 10000)
 
@@ -228,7 +254,7 @@ describe('captureWaitlistLead() (real shipped source, executed)', () => {
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: false, duplicate: null })
+    expect(result).toEqual({ ok: false, duplicate: null, unconfirmed: true })
     expect(fetchMock).toHaveBeenCalledTimes(3)
   }, 10000)
 
@@ -241,7 +267,7 @@ describe('captureWaitlistLead() (real shipped source, executed)', () => {
 
     const result = await captureWaitlistLead(form)
 
-    expect(result).toEqual({ ok: true, duplicate: false })
+    expect(result).toEqual({ ok: true, duplicate: false, lead_id: VALID_LEAD_ID })
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })
@@ -278,10 +304,123 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
     expect(successEl.classList.contains('visible')).toBe(true)
     expect(form.style.display).toBe('none')
     expect(window.alert).not.toHaveBeenCalled()
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'home', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', {
+      landing_page: 'home', duplicate: false, client_event_id: `flight-training-lead:${VALID_LEAD_ID}`,
+    })
     expect(window.apexTrack).toHaveBeenCalledWith('landing_page_lead_submitted', { landing_page: 'home' })
     expect(window.gtag).toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
   })
+
+  it('uses the persisted lead UUID for duplicate delivery of the same logical conversion', async () => {
+    const { submitWaitlistForm } = buildSandbox()
+    const form = buildForm()
+    const successEl = buildSuccessEl()
+
+    fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: okCrmResponse }))
+    await submitWaitlistForm(form, successEl, 'home')
+    const firstEvent = window.apexTrack.mock.calls.find(([name]) => name === 'flight_training_lead_created')[1]
+
+    window.apexTrack.mockClear()
+    fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: duplicateCrmResponse }))
+    await submitWaitlistForm(form, successEl, 'home')
+    const secondEvent = window.apexTrack.mock.calls.find(([name]) => name === 'flight_training_lead_created')[1]
+
+    expect(firstEvent.client_event_id).toBe(`flight-training-lead:${VALID_LEAD_ID}`)
+    expect(secondEvent.client_event_id).toBe(firstEvent.client_event_id)
+    expect(secondEvent.email).toBeUndefined()
+    expect(secondEvent.full_name).toBeUndefined()
+  })
+
+  it('uses the same persisted lead UUID after an ambiguous network retry', async () => {
+    const { submitWaitlistForm } = buildSandbox()
+    const form = buildForm()
+    const successEl = buildSuccessEl()
+    let crmAttempts = 0
+    fetchMock.mockImplementation(fetchRouter({
+      formspree: okCrmResponse,
+      crm: () => {
+        crmAttempts += 1
+        return crmAttempts === 1
+          ? Promise.reject(new Error('ambiguous network response'))
+          : duplicateCrmResponse(VALID_LEAD_ID)
+      },
+    }))
+
+    await submitWaitlistForm(form, successEl, 'home')
+
+    expect(crmAttempts).toBe(2)
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({
+      client_event_id: `flight-training-lead:${VALID_LEAD_ID}`,
+      duplicate: true,
+    }))
+  }, 10000)
+
+  it('keeps duplicate delivery on the persisted lead UUID and does not turn duplicate analytics delivery into failure', async () => {
+    const { submitWaitlistForm } = buildSandbox()
+    const form = buildForm()
+    const firstSuccess = buildSuccessEl()
+    const secondSuccess = buildSuccessEl()
+    let releaseCrm
+    const crmResponse = new Promise((resolve) => { releaseCrm = () => resolve(okCrmResponse()) })
+    fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: () => crmResponse }))
+
+    const first = submitWaitlistForm(form, firstSuccess, 'home')
+    const second = submitWaitlistForm(form, secondSuccess, 'home')
+    releaseCrm()
+    await expect(Promise.all([first, second])).resolves.toEqual([true, true])
+
+    const events = window.apexTrack.mock.calls.filter(([name]) => name === 'flight_training_lead_created')
+    expect(events).toHaveLength(2)
+    expect(events[0][1].client_event_id).toBe(`flight-training-lead:${VALID_LEAD_ID}`)
+    expect(events[0][1].client_event_id).toBe(events[1][1].client_event_id)
+  })
+
+  it('uses distinct IDs for distinct legitimate form conversions', async () => {
+    const { submitWaitlistForm } = buildSandbox()
+    const firstForm = buildForm({ id: 'firstForm' })
+    const secondForm = buildForm({ id: 'secondForm' })
+    const firstSuccess = buildSuccessEl()
+    const secondSuccess = buildSuccessEl()
+    let conversionCount = 0
+    fetchMock.mockImplementation(fetchRouter({
+      formspree: okCrmResponse,
+      crm: () => {
+        conversionCount += 1
+        return okCrmResponse(conversionCount === 1 ? VALID_LEAD_ID : SECOND_LEAD_ID)
+      },
+    }))
+    await submitWaitlistForm(firstForm, firstSuccess, 'home')
+    await submitWaitlistForm(secondForm, secondSuccess, 'taylor')
+
+    const ids = window.apexTrack.mock.calls
+      .filter(([name]) => name === 'flight_training_lead_created')
+      .map(([, props]) => props.client_event_id)
+    expect(ids).toHaveLength(2)
+    expect(ids).toEqual([
+      `flight-training-lead:${VALID_LEAD_ID}`,
+      `flight-training-lead:${SECOND_LEAD_ID}`,
+    ])
+  })
+
+  it.each([
+    ['missing', missingLeadIdCrmResponse],
+    ['null', nullLeadIdCrmResponse],
+    ['malformed', malformedLeadIdCrmResponse],
+  ])('does not show success or emit conversion for a %s lead_id', async (_label, responseFactory) => {
+    fetchMock.mockResolvedValue(responseFactory())
+    const { submitWaitlistForm } = buildSandbox()
+    const form = buildForm()
+    const successEl = buildSuccessEl()
+
+    const ok = await submitWaitlistForm(form, successEl, 'home')
+
+    expect(ok).toBe(false)
+    expect(successEl.classList.contains('visible')).toBe(false)
+    expect(form.style.display).not.toBe('none')
+    expect(window.apexTrack).not.toHaveBeenCalledWith('flight_training_lead_created', expect.anything())
+    expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
+    expect(window.alert).toHaveBeenCalledOnce()
+  }, 10000)
 
   it('on Formspree success + CRM failure (even after retries): does NOT show success, does NOT fire any conversion, shows an honest alert', async () => {
     fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: failCrmResponse }))
@@ -312,7 +451,7 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
 
     expect(ok).toBe(true)
     expect(successEl.classList.contains('visible')).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'home', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'home', duplicate: false }))
   })
 
   it('when both Formspree and CRM fail: no success, no conversion, honest alert', async () => {
@@ -342,16 +481,15 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
 
     expect(ok).toBe(true)
     expect(successEl.classList.contains('visible')).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'home', duplicate: true })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'home', duplicate: true }))
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'flight_training_interest_submitted', expect.anything())
     expect(window.fbq).not.toHaveBeenCalled()
   })
 
-  // Release acceptance check: a malformed/unexpected successful CRM
-  // response must suppress the advertising conversion, even though
-  // persistence itself is trusted and the visitor still sees success.
-  it('on an unconfirmed (malformed) CRM response: shows success, fires flight_training_lead_created with duplicate:null, but does NOT fire the advertising-conversion signal', async () => {
+  // A successful HTTP response without a valid persisted lead UUID is not
+  // an authoritative persistence result and must not produce a conversion.
+  it('on an unconfirmed (malformed) CRM response: does NOT show success or emit conversion', async () => {
     fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: emptyObjectCrmResponse }))
     const { submitWaitlistForm } = buildSandbox()
     const form = buildForm()
@@ -359,12 +497,14 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
 
     const ok = await submitWaitlistForm(form, successEl, 'home')
 
-    expect(ok).toBe(true)
-    expect(successEl.classList.contains('visible')).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'home', duplicate: null })
+    expect(ok).toBe(false)
+    expect(successEl.classList.contains('visible')).toBe(false)
+    expect(form.style.display).not.toBe('none')
+    expect(window.apexTrack).not.toHaveBeenCalledWith('flight_training_lead_created', expect.anything())
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'flight_training_interest_submitted', expect.anything())
     expect(window.fbq).not.toHaveBeenCalled()
+    expect(window.alert).toHaveBeenCalledOnce()
   })
 
   it('repeated submission interactions: a second, duplicate submission of the same form does not fire a second advertising conversion', async () => {
@@ -442,7 +582,7 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
     const ok = await submitWaitlistForm(form, successEl, 'taylor')
 
     expect(ok).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'taylor', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'taylor', duplicate: false }))
     expect(window.apexTrack).toHaveBeenCalledWith('landing_page_lead_submitted', { landing_page: 'taylor' })
   })
 
@@ -455,7 +595,7 @@ describe('submitWaitlistForm() (real shipped source, executed)', () => {
     const ok = await submitWaitlistForm(form, successEl, 'austin')
 
     expect(ok).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'austin', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'austin', duplicate: false }))
   })
 })
 
@@ -492,7 +632,7 @@ describe('submitExitPopupForm() (real shipped source, executed) -- FT01 Conversi
     expect(ok).toBe(true)
     expect(form.style.display).toBe('none')
     expect(successEl.style.display).toBe('block')
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: false })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'exit_popup', duplicate: false }))
     expect(window.gtag).toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
 
     await vi.advanceTimersByTimeAsync(2800)
@@ -558,12 +698,12 @@ describe('submitExitPopupForm() (real shipped source, executed) -- FT01 Conversi
     const ok = await submitExitPopupForm(form, successEl, vi.fn())
 
     expect(ok).toBe(true)
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: true })
+    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', expect.objectContaining({ landing_page: 'exit_popup', duplicate: true }))
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
     expect(window.fbq).not.toHaveBeenCalled()
   })
 
-  it('on an unconfirmed (malformed) CRM response: shows success but does NOT fire the advertising-conversion signal', async () => {
+  it('on an unconfirmed (malformed) CRM response: does NOT show success or emit conversion', async () => {
     fetchMock.mockImplementation(fetchRouter({ formspree: okCrmResponse, crm: nonObjectCrmResponse }))
     const { submitExitPopupForm } = buildSandbox()
     const form = buildForm({ id: 'exitPopupForm' })
@@ -571,11 +711,12 @@ describe('submitExitPopupForm() (real shipped source, executed) -- FT01 Conversi
 
     const ok = await submitExitPopupForm(form, successEl, vi.fn())
 
-    expect(ok).toBe(true)
-    expect(successEl.style.display).toBe('block')
-    expect(window.apexTrack).toHaveBeenCalledWith('flight_training_lead_created', { landing_page: 'exit_popup', duplicate: null })
+    expect(ok).toBe(false)
+    expect(successEl.style.display).not.toBe('block')
+    expect(window.apexTrack).not.toHaveBeenCalledWith('flight_training_lead_created', expect.anything())
     expect(window.gtag).not.toHaveBeenCalledWith('event', 'generate_lead', expect.anything())
     expect(window.fbq).not.toHaveBeenCalled()
+    expect(window.alert).toHaveBeenCalledOnce()
   })
 
   it('re-enables the submit button after a failed outcome', async () => {
