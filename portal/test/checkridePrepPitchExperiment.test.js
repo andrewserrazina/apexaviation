@@ -233,7 +233,12 @@ describe('purchase_completed (?unlocked=1 return trip): best-effort experiment t
 
 describe('cross-file consistency: no duplicate event names were created for this experiment', () => {
   it('EVENT_ALLOWLIST is unchanged by this experiment -- no new event name like "*_experiment*" or "*_variant*" was added', () => {
-    const suspicious = analyticsEventsSource.match(/'[a-z_]*(experiment|variant)[a-z_]*'/gi) || []
+    // Scoped to the EVENT_ALLOWLIST array: property-name lists elsewhere in
+    // the file (e.g. AA-UX-003's ad-platform allowlist, which names the
+    // experiment/variant properties) are not event names.
+    const allowlist = analyticsEventsSource.match(/EVENT_ALLOWLIST = \[([\s\S]*?)\];/)
+    expect(allowlist).toBeTruthy()
+    const suspicious = allowlist[1].match(/'[a-z_]*(experiment|variant)[a-z_]*'/gi) || []
     // The only mentions should be inside the explanatory comment this
     // experiment added, never as a quoted string inside EVENT_ALLOWLIST's
     // array itself.
