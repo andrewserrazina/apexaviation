@@ -58,21 +58,18 @@ Do these **before** merging to `main`. Merging first replaces the live lab with 
 6. Confirm `MEMBERSHIP_ALL_ACCESS_ENABLED`. While it is not `true`, only admins and explicit grants get in.
 7. Merge, then check signed out, free, member, canceled/paid-through, expired, explicit-grant, and admin accounts on production.
 
-### SL-001 release record: owner review pending
+### SL-001 release record: progress.js revision approved
 
-MEM-036 changed one comment line in `lib/progress.js`, which SL-001 pins by SHA-256. `SL001_RELEASE.json` and
-`SL001_APPROVAL_RECORD.json` stay as approved. The original and revised paths and hashes are in
-`docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_CANDIDATE.json` (`pending_owner_review`). Until the owner approves
-it, the SL-001 test in `release-package.test.mjs` fails on purpose.
+MEM-036 changed one comment line in `lib/progress.js`, which SL-001 pins by SHA-256. `SL001_RELEASE.json`,
+`SL001_APPROVAL_RECORD.json` and `SL001_RELEASE_SUPERSEDING_CANDIDATE.json` (still `pending_owner_review`) are kept as
+they were. The owner's approval of 2026-12-28 is recorded separately in
+`docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_APPROVED.json` (`owner_approved`), which the SL-001 test in
+`release-package.test.mjs` reads.
 
-To approve, the owner reviews `git diff 3438a0a HEAD -M -- site/systems-lab/lib/progress.js
-premium/systems-lab/lib/progress.js`, then records in the candidate:
-- `status`: `owner_approved`
-- `owner_release_approval`: the approval date (`YYYY-MM-DD`)
-- `owner_signoff`: `decision` `approve`, the same `date`, `approver` (`role` `owner` and `name`), `source` (where
-  the decision was given), and `revised_sha256` (`{ "lib/progress.js": "<revised hash>" }`)
-
-Only the owner gives this decision.
+The approval covers only normalized SHA-256
+`7c1b9d697b60f219dace778ab989c9a63ea656df629db1d156e33d61e6299e06`. Any further change to the file fails the test
+and needs a new owner decision. It authorizes no deployment, migration, Stripe change, billing activation, content
+publication or campaign; the activation order above still applies.
 
 ### Branch-preview review mode
 

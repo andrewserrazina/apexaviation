@@ -76,3 +76,31 @@ test('only a complete owner sign-off naming the revised bytes supersedes a code 
   };
   assert.deepEqual(releasePins(record, swapped), record.assets);
 });
+
+// The one revision the owner approved (owner directive, 2026-12-28). Any other bytes need a new decision.
+const APPROVED_SHA = '7c1b9d697b60f219dace778ab989c9a63ea656df629db1d156e33d61e6299e06';
+
+test('the approved artifact supersedes only the progress.js pin, with the exact hash the owner approved', async () => {
+  const { ownerApproved, releasePins } = await tools();
+  const approved = JSON.parse(read(`${DOCS}SL001_RELEASE_SUPERSEDING_APPROVED.json`));
+  const pending = candidate();
+
+  assert.equal(sha(`${DOCS}SL001_RELEASE_SUPERSEDING_CANDIDATE.json`), '9a846e085143e9dd9b47c7f2c4e5525a7a997ae2d30e7cf1e866f278b68e6a44', 'the pending candidate stays as prepared');
+  assert.equal(pending.status, 'pending_owner_review');
+  assert.deepEqual(releasePins(record, pending), record.assets);
+
+  assert.ok(ownerApproved(approved));
+  assert.equal(approved.supersedes, 'SL001_RELEASE.json');
+  assert.equal(approved.candidate, 'SL001_RELEASE_SUPERSEDING_CANDIDATE.json');
+  assert.deepEqual(approved.changed_assets, pending.changed_assets);
+  assert.deepEqual(approved.owner_signoff.revised_sha256, { 'lib/progress.js': APPROVED_SHA });
+  assert.equal(sha('premium/systems-lab/lib/progress.js'), APPROVED_SHA);
+  assert.deepEqual(releasePins(record, approved), record.assets.map((a) =>
+    a.file === 'lib/progress.js' ? { ...a, sha256: APPROVED_SHA } : a));
+
+  // The sign-off covers this hash only: it grants no deployment, migration or other activation.
+  assert.deepEqual(approved.authorization, {
+    release_pin_supersede: true, deployment: false, migration: false, stripe_changes: false,
+    billing_activation: false, content_publication: false, campaigns: false,
+  });
+});

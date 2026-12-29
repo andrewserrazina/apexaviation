@@ -41,7 +41,7 @@ const prodFiles = walk(PROD);
 
 const R5 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/LAB002_R5_RELEASE.json'), 'utf8'));
 const SL001 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE.json'), 'utf8'));
-const SL001_SUPERSEDING = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_CANDIDATE.json'), 'utf8'));
+const SL001_SUPERSEDING = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_APPROVED.json'), 'utf8'));
 const ENGINE_MODES = [...R5.modes, ...SL001.modes];
 
 // What is unreleased today. If a lab or mode is promoted, this list shrinks in the same commit.

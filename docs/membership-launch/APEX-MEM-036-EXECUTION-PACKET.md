@@ -39,7 +39,7 @@ Before any migration:
 
 Rollback is forward-release scoped: disable the feature gate, redeploy the prior approved application/function revision, and use the reviewed v200 rollback only if v200 was actually applied and readback proves it is safe. Do not roll back v197/v198 history or delete subscriptions, purchases, progress, attempts, or grants.
 
-## SL001 owner review
+## SL001 owner approval
 
 Historical records remain unchanged:
 
@@ -49,9 +49,9 @@ Historical records remain unchanged:
 - Revised SHA-256: `7c1b9d697b60f219dace778ab989c9a63ea656df629db1d156e33d61e6299e06`
 - Revised commit introducing the one-line change: `71cff07`
 
-The exact change is the comment text `(local testing)` → `(review mode)`; no executable line or instructional JSON changed. `SL001_RELEASE.json` and `SL001_APPROVAL_RECORD.json` remain byte-preserved. The superseding candidate is `docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_CANDIDATE.json` with `status=pending_owner_review` and no fabricated sign-off.
+The exact change is the comment text `(local testing)` → `(review mode)`; no executable line or instructional JSON changed. `SL001_RELEASE.json` and `SL001_APPROVAL_RECORD.json` remain byte-preserved. The superseding candidate `docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_CANDIDATE.json` is preserved with `status=pending_owner_review`.
 
-Owner approval must explicitly name the revised hash before the old release pin can be superseded.
+The owner approved exactly the revised hash above on 2026-12-28. `docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_APPROVED.json` records it (`status=owner_approved`) and supersedes only the `lib/progress.js` pin. It authorizes no deployment, migration, Stripe change, billing activation, content publication or campaign.
 
 ## Local acceptance commands
 
