@@ -11,8 +11,8 @@ Article: `site/blog-learn-to-fly-austin-2027.html`. Published December 29, 2026 
 
 The optional `flight-lesson.jpg` (Persist, CC BY-SA 3.0) was not used: it is dim and no model release was verified.
 
-## Open item
+## Notes
 
-- **Cockpit photo conflict.** The image above is not the same picture as `cessna-172-cockpit.webp`, which the
-  December 24 article credits to the same Commons file. At most one credit is right. Commons rate-limited the check.
+- **Cockpit photo confirmed.** On December 29, 2026 the owner confirmed this is the picture on the Commons page.
+  The different image previously published as `cessna-172-cockpit.webp` was removed.
 - Byline and publication approved by the owner on December 29, 2026.
