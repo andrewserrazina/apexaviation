@@ -36,7 +36,7 @@ describe('readiness assessment membership conversion bridge', () => {
     const source = readiness()
     const dictionary = events()
     expect(source).toContain("apexTrack('readiness_membership_cta_clicked'")
-    expect(source).toContain("apexTrack('readiness_membership_checkout_started'")
+    expect(source).not.toContain("apexTrack('readiness_membership_checkout_started'")
     expect(dictionary).toContain("'readiness_membership_cta_clicked'")
     expect(dictionary).toContain("'readiness_membership_checkout_started'")
   })

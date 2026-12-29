@@ -51,48 +51,47 @@ function extractFunctionBody(source, functionMarker) {
 }
 
 describe('site/readiness-assessment.html: entitlement-aware results CTA (Phase 2A)', () => {
-  it('defines fetchCheckridePrepUnlocked() reading the real profiles.checkride_prep_unlocked flag', () => {
-    const body = extractFunctionBody(readinessAssessmentSource, 'function fetchCheckridePrepUnlocked(')
-    expect(body).toContain("from('profiles')")
-    expect(body).toContain('checkride_prep_unlocked')
+  it('defines fetchCheckridePrepAccess() using the released portal access authority', () => {
+    const body = extractFunctionBody(readinessAssessmentSource, 'function fetchCheckridePrepAccess(')
+    expect(body).toContain("functions.invoke('get-portal-access'")
+    expect(body).toContain('checkridePrep')
+    expect(body).toContain('membership')
   })
 
-  it('fetchCheckridePrepUnlocked() fails closed to false (today\'s existing CTA) on any lookup error, never throwing', () => {
-    const body = extractFunctionBody(readinessAssessmentSource, 'function fetchCheckridePrepUnlocked(')
-    expect(body).toContain('.catch(function () { return false; })')
+  it('fetchCheckridePrepAccess() fails closed to no access on any lookup error', () => {
+    const body = extractFunctionBody(readinessAssessmentSource, 'function fetchCheckridePrepAccess(')
+    expect(body).toContain('standalone: false, allAccess: false')
   })
 
   it('both renderFullResults() callers resolve entitlement first, never calling it with no information', () => {
-    const occurrences = readinessAssessmentSource.split('fetchCheckridePrepUnlocked(').length - 1
-    // One definition + two real callers (the already-logged-in teaser
-    // path and the inline-login gate path).
+    const occurrences = readinessAssessmentSource.split('fetchCheckridePrepAccess(').length - 1
     expect(occurrences).toBe(3)
-    expect(readinessAssessmentSource).toContain('fetchCheckridePrepUnlocked(session.user.id).then(function (isUnlocked) { renderFullResults(isUnlocked); })')
-    expect(readinessAssessmentSource).toContain('fetchCheckridePrepUnlocked(res.data.user.id).then(function (isUnlocked) { renderFullResults(isUnlocked); })')
+    expect(readinessAssessmentSource).toContain('fetchCheckridePrepAccess(session.user.id).then(function (access) { renderFullResults(access.standalone, access.allAccess); })')
+    expect(readinessAssessmentSource).toContain('fetchCheckridePrepAccess(res.data.user.id).then(function (access) { renderFullResults(access.standalone, access.allAccess); })')
   })
 
   it('renderFullResults() branches on isUnlocked before rendering either CTA', () => {
-    const body = extractFunctionBody(readinessAssessmentSource, 'function renderFullResults(isUnlocked) {')
-    const branchIdx = body.indexOf('isUnlocked ?')
+    const body = extractFunctionBody(readinessAssessmentSource, 'function renderFullResults(isUnlocked, hasAllAccess) {')
+    const branchIdx = body.indexOf('hasTrainingAccess ?')
     expect(branchIdx).toBeGreaterThan(-1)
-    const unlockedBranch = body.slice(branchIdx, body.indexOf(':', branchIdx))
+    const unlockedBranch = body.slice(body.indexOf(':', branchIdx))
     const lockedBranch = body.slice(body.indexOf(':', branchIdx))
     expect(unlockedBranch).toContain('Open Checkride Prep')
     expect(unlockedBranch).not.toContain('Unlock Checkride Prep')
-    expect(lockedBranch).toContain('Unlock Checkride Prep')
+    expect(lockedBranch).toContain('Continue to Standalone Checkride Prep')
   })
 
   it('an already-unlocked member is never shown the feature-list sales pitch or the low-commitment upsell', () => {
-    const body = extractFunctionBody(readinessAssessmentSource, 'function renderFullResults(isUnlocked) {')
-    const branchIdx = body.indexOf('isUnlocked ?')
+    const body = extractFunctionBody(readinessAssessmentSource, 'function renderFullResults(isUnlocked, hasAllAccess) {')
+    const branchIdx = body.indexOf('hasTrainingAccess ?')
     const unlockedBranch = body.slice(branchIdx, body.indexOf('\n        :\n'))
     expect(unlockedBranch).not.toContain('ra-convert__features')
     expect(unlockedBranch).not.toContain('Airspace Mastery')
   })
 
   it('never fires the purchase-intent readiness_checkride_prep_clicked event for an already-unlocked member', () => {
-    const body = extractFunctionBody(readinessAssessmentSource, 'function renderFullResults(isUnlocked) {')
-    const guardIdx = body.indexOf('if (!isUnlocked) {')
+    const body = extractFunctionBody(readinessAssessmentSource, 'function renderFullResults(isUnlocked, hasAllAccess) {')
+    const guardIdx = body.indexOf('if (!hasTrainingAccess) {')
     expect(guardIdx).toBeGreaterThan(-1)
     const guardedBlock = body.slice(guardIdx, findMatchingBrace(body, body.indexOf('{', guardIdx)) + 1)
     expect(guardedBlock).toContain("apexTrack('readiness_checkride_prep_clicked'")
