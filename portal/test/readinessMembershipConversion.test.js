@@ -52,6 +52,15 @@ describe('readiness assessment membership conversion bridge', () => {
     expect(handler).toContain("handoffUrl.searchParams.set('first_touch_landing', firstTouchLanding)")
   })
 
+  it('uses the released membership landing handoff for current and first-touch attribution', () => {
+    const source = readFileSync(path.join(ROOT, 'site/membership-landing.js'), 'utf8')
+    expect(source).toContain('data-membership-handoff')
+    expect(source).toContain('apexGetFirstTouchUtm')
+    expect(source).toContain('apexGetFirstTouchLanding')
+    expect(source).toContain("destination.searchParams.set(key, value.slice(0, 250))")
+    expect(source).toContain("destination.searchParams.set('first_touch_landing', landing.slice(0, 1000))")
+  })
+
   it('keeps checkout_started at the portal-owned successful checkout boundary', () => {
     const source = readiness()
     expect(source).not.toContain("apexTrack('checkout_started'")
