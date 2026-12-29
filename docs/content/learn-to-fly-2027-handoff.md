@@ -1,6 +1,6 @@
 # APEX-CONTENT-LEARN-TO-FLY-2027
 
-Article: `site/blog-learn-to-fly-austin-2027.html`. Draft; needs owner and CFI approval before publication.
+Article: `site/blog-learn-to-fly-austin-2027.html`. Published December 29, 2026 under Andrew Serrazina's byline with the owner's approval (PR #484).
 
 ## Images
 
@@ -11,10 +11,8 @@ Article: `site/blog-learn-to-fly-austin-2027.html`. Draft; needs owner and CFI a
 
 The optional `flight-lesson.jpg` (Persist, CC BY-SA 3.0) was not used: it is dim and no model release was verified.
 
-## Open items before publication
+## Open item
 
 - **Cockpit photo conflict.** The image above is not the same picture as `cessna-172-cockpit.webp`, which the
   December 24 article credits to the same Commons file. At most one credit is right. Commons rate-limited the check.
-- **Byline.** Author is Apex Aviation until Andrew Serrazina approves a personal byline. The text uses "I'd".
-- **Date.** Card, sitemap and JSON-LD say December 29, 2026. Change them if publication is later.
-- **Sign-off.** Aviation content needs CFI editorial approval.
+- Byline and publication approved by the owner on December 29, 2026.
