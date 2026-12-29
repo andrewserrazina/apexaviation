@@ -236,6 +236,7 @@
     .ra-convert__features li { font-size: 13px; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 8px; }
     .ra-convert__features li::before { content: '✓'; color: var(--gold); font-weight: 800; }
     .ra-convert__ctas { display: flex; flex-direction: column; gap: 12px; max-width: 380px; margin: 0 auto; }
+    .ra-membership-note { margin-top: 14px; font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.55; }
 
     .ra-share { text-align: center; margin-bottom: 8px; }
 
@@ -513,10 +514,8 @@
     // portal-stable.js does, so this is the narrowest addition that makes
     // profile_id available to the new practice-session analytics below).
     var currentProfileId = null;
-    // Set from renderFullResults(isUnlocked)'s own argument -- needed by
-    // the practice-completion screen (rendered later, from a button click,
-    // long after isUnlocked would otherwise be out of scope) to decide
-    // between a "continue" action and a real upgrade offer.
+    // Set from renderFullResults() so the practice completion screen can
+    // distinguish a training member from a visitor.
     var currentIsUnlocked = false;
 
     var startBtn = document.getElementById('raStartBtn');
@@ -754,11 +753,17 @@
     // any error -- same defensive pattern as saveLead()/apexTrack() on
     // this page -- so a lookup hiccup degrades to today's existing CTA
     // rather than breaking the page.
-    function fetchCheckridePrepUnlocked(profileId) {
-      if (!window.apexSupabase || !profileId) return Promise.resolve(false);
-      return window.apexSupabase.from('profiles').select('checkride_prep_unlocked').eq('id', profileId).maybeSingle()
-        .then(function (res) { return !!(res && res.data && res.data.checkride_prep_unlocked); })
-        .catch(function () { return false; });
+    function fetchCheckridePrepAccess(profileId) {
+      if (!window.apexSupabase || !profileId) return Promise.resolve({ standalone: false, allAccess: false });
+      return window.apexSupabase.functions.invoke('get-portal-access', {
+        body: { resource: 'membership' },
+      }).then(function (res) {
+        var access = res && res.data && res.data.access;
+        return {
+          standalone: !!(access && access.checkridePrep && access.checkridePrep.unlocked),
+          allAccess: !!(access && access.membership && access.membership.active),
+        };
+      }).catch(function () { return { standalone: false, allAccess: false }; });
     }
 
     function renderTeaser() {
@@ -773,7 +778,7 @@
           saveLead(session.user.id);
           currentProfileId = session.user.id;
           if (window.apexTrack) apexTrack('readiness_score_viewed', { score: results.overallScore, readiness_band: results.band, gated: false });
-          fetchCheckridePrepUnlocked(session.user.id).then(function (isUnlocked) { renderFullResults(isUnlocked); });
+          fetchCheckridePrepAccess(session.user.id).then(function (access) { renderFullResults(access.standalone, access.allAccess); });
           return;
         }
         renderGatedTeaser();
@@ -863,7 +868,7 @@
           var loginAnon = window.apexGetAnonId();
           if (loginAnon) window.apexSupabase.rpc('link_analytics_identity', { p_anon_id: loginAnon }).catch(function () {});
         }
-        fetchCheckridePrepUnlocked(res.data.user.id).then(function (isUnlocked) { renderFullResults(isUnlocked); });
+        fetchCheckridePrepAccess(res.data.user.id).then(function (access) { renderFullResults(access.standalone, access.allAccess); });
       });
     }
 
@@ -993,19 +998,16 @@
     }
 
     // ── Full results (member, either already logged in or just authenticated inline) ──
-    // isUnlocked: true when this member's profile already has
-    // checkride_prep_unlocked -- never show a "buy it" CTA for a product
-    // they already own (e.g. retaking the assessment later). Defaults to
-    // false (today's existing behavior) when omitted or when the
-    // entitlement lookup failed, which is the safe direction to fail in:
-    // worst case an already-unlocked member sees one extra, harmless
-    // purchase CTA next to the real one already in their sidebar/nav,
-    // never the inverse (a non-owner being told to "open" something they
-    // haven't bought).
-    function renderFullResults(isUnlocked) {
-      quizSection.hidden = true;
+    // Access is resolved from the released portal authority. All-Access is
+    // independent of the legacy standalone Checkride Prep flag; either
+    // entitlement is enough to route an active member to training.
+    function renderFullResults(isUnlocked, hasAllAccess) {
+      isUnlocked = !!isUnlocked;
+      hasAllAccess = !!hasAllAccess;
+      var hasTrainingAccess = isUnlocked || hasAllAccess;
+      currentIsUnlocked = hasTrainingAccess;
       resultsSection.hidden = false;
-      currentIsUnlocked = !!isUnlocked;
+
       // Distinct from readiness_score_viewed (fired at this function's two
       // call sites, above, for the score-reveal moment -- sometimes
       // pre-auth via the gate). This is the full-breakdown-with-CTA render
@@ -1050,6 +1052,12 @@
       var mockOralAreas = results.weakest.filter(function (w) { return w && w.score < 100; }).slice(0, 2).map(function (w) { return CATEGORIES[w.cat]; });
       var mockOralFocus = mockOralAreas.length ? 'We can practice ' + mockOralAreas.map(escapeHtml).join(' and ') + ' through realistic DPE-style follow-up questions.' : 'We can practice explaining your decisions out loud with realistic DPE-style follow-up questions.';
       var mockOralTiming = (results.timing === 'within_14_days' || results.timing === 'within_30_days') ? 'With your checkride approaching, a realistic practice oral can help identify what to review next.' : 'When you want to test your oral-exam explanations, a live practice session can help.';
+      var membershipCtaHtml = '<div class="ra-convert" aria-label="All-Access membership recommendation">' +
+        '<h3>Keep Every Weak Area in One Place</h3>' +
+        '<p>Your results point to <strong style="color:#fff">' + escapeHtml(weak1 ? CATEGORIES[weak1.cat] : 'focused review') + '</strong> first. All-Access keeps targeted practice, progress tracking, and the full Checkride Prep System together for <strong style="color:#fff">$19.99/month</strong>.</p>' +
+        '<div class="ra-convert__ctas"><a href="https://apexaviationtx.com/membership" data-readiness-membership-cta class="btn--cta-primary" id="raMembershipCta">Join All-Access — $19.99/month</a></div>' +
+        '<p class="ra-membership-note">Prefer a one-time purchase? The standalone Checkride Prep option remains available in the portal. Returning members can continue directly to their training.</p>' +
+      '</div>';
       var mockOralHtml = '<div class="ra-convert" aria-label="Personalized Mock Oral recommendation">' +
         '<h3>Put Your Readiness Score to the Test</h3>' +
         '<p>' + escapeHtml(mockOralTiming) + '</p>' +
@@ -1067,15 +1075,14 @@
         '<div class="ra-recommend"><h3>Where to Focus Next</h3>' + (recommendHtml || '<p>You covered every area solidly -- keep your skills sharp with regular review.</p>') + '<p>' + escapeHtml(timingRecommendation(results.timing, results.overallScore)) + '</p></div>' +
         '<div class="ra-practice-cta"><h3>Start Your 5-Minute Checkride Practice</h3><p>Practice the topics that need the most attention with a short, personalized session.</p><button type="button" class="btn--cta-primary" id="raPracticeCtaBtn" style="width:auto;padding:14px 28px">Start Practice Session</button></div>' +
         mockOralHtml +
-        (isUnlocked ?
+        (hasTrainingAccess ?
           '<div class="ra-convert">' +
             '<h3>You Already Have Full Access.</h3>' +
             '<p>Use this result to decide what to practice next inside Apex Advantage Checkride Prep — DPE-style questions, scenario-based oral prep, ACS coverage tracking, and weak-area review are all already unlocked on your account.</p>' +
-            '<div class="ra-convert__ctas">' +
-              '<a href="portal-login.html?dest=checkride-prep" class="btn--cta-primary" id="raCheckridePrepCta">Open Checkride Prep</a>' +
-            '</div>' +
+            '<div class="ra-convert__ctas"><a href="portal-login.html?dest=checkride-prep" class="btn--cta-primary" id="raCheckridePrepCta">Open Checkride Prep</a></div>' +
           '</div>'
         :
+          membershipCtaHtml +
           '<div class="ra-convert">' +
             '<h3>Your Score Tells You Where to Focus. Apex Helps You Fix It.</h3>' +
             '<p>Continue practicing with DPE-style questions, scenario-based oral prep, ACS coverage tracking, and targeted weak-area review inside Apex Advantage Checkride Prep.</p>' +
@@ -1090,7 +1097,7 @@
               '<li>Scenario-based practice</li>' +
             '</ul>' +
             '<div class="ra-convert__ctas">' +
-              '<a href="portal-login.html?view=signup&dest=checkride-prep" class="btn--cta-primary" id="raCheckridePrepCta">Unlock Checkride Prep</a>' +
+              '<a href="portal-login.html?view=signup&dest=checkride-prep" class="btn--cta-primary" id="raCheckridePrepCta">Continue to Standalone Checkride Prep</a>' +
               '<a href="portal-login.html" class="btn--outline-gold">Continue in Free Apex Advantage</a>' +
             '</div>' +
             '<p style="text-align:center;margin-top:14px;font-size:12.5px"><a href="portal-login.html?view=signup&dest=study-packs&source=readiness_assessment" id="raLowCommitCta" style="color:rgba(255,255,255,0.45);text-decoration:underline">Not ready for the full system? Try Airspace Mastery for $19 first &rarr;</a></p>' +
@@ -1098,7 +1105,7 @@
         ) +
         '<div class="ra-share"><button type="button" class="btn--outline-gold" id="raShareBtn">Share My Score</button></div>';
 
-      if (!isUnlocked) {
+      if (!hasTrainingAccess) {
         document.getElementById('raCheckridePrepCta').addEventListener('click', function () {
           if (window.apexTrack) apexTrack('readiness_checkride_prep_clicked', { score: results.overallScore, readiness_band: results.band });
         });
@@ -1107,7 +1114,35 @@
           if (window.apexTrack) apexTrack('readiness_low_commitment_clicked', { score: results.overallScore, readiness_band: results.band, product: 'study_pack_airspace_mastery', source: 'readiness_assessment' });
         });
       }
+      var membershipCta = document.getElementById('raMembershipCta');
+      if (membershipCta) membershipCta.addEventListener('click', function () {
+        // Portal navigation emits CTA-click only. Checkout-start belongs to
+        // the portal's create-checkout-session success boundary.
+        if (window.apexTrack) apexTrack('membership_cta_clicked', {
+          score: results.overallScore, readiness_band: results.band,
+          weakest_category: results.weakest[0] ? results.weakest[0].cat : null,
+          price_cents: 1999, product: 'apex_all_access', source: 'readiness_assessment'
+        });
+        var handoffUrl = new URL(membershipCta.href, window.location.href);
+        var incomingParams = new URLSearchParams(window.location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
+          var value = incomingParams.get(key);
+          if (!value && window.apexGetFirstTouchUtm) {
+            var firstTouch = window.apexGetFirstTouchUtm();
+            value = firstTouch && firstTouch[key];
+          }
+          if (value) handoffUrl.searchParams.set(key, value);
+        });
+        if (window.apexGetFirstTouchLanding) {
+          var firstTouchLanding = window.apexGetFirstTouchLanding();
+          if (firstTouchLanding) handoffUrl.searchParams.set('first_touch_landing', firstTouchLanding);
+        }
+        membershipCta.href = handoffUrl.toString();
+      });
       var practiceCtaBtn = document.getElementById('raPracticeCtaBtn');
+      // Checkout-start is emitted only by the actual portal checkout boundary.
+      // This results-page CTA is navigation-only; the portal owns checkout.
+
       if (practiceCtaBtn) practiceCtaBtn.addEventListener('click', function () {
         if (window.apexTrack) {
           apexTrack('readiness_practice_cta_clicked', {

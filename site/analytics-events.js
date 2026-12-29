@@ -69,6 +69,9 @@
     // Marketing site / acquisition
     'landing_page_viewed', 'pricing_viewed', 'registration_started', 'registration_completed',
     'product_preview_viewed', 'checkout_started', 'purchase_completed',
+    // The portal owns the membership Edge Function checkout boundary. This
+    // page records only the CTA intent and carries attribution to that app.
+    'membership_cta_clicked',
     'early_access_cta_click',
     // Taylor flight-training landing page (flight-training-taylor.html) --
     // fired once per successful interest-list-form submission on that page.
@@ -203,6 +206,7 @@
     // action_clicked above (tagged source: 'readiness_plan_card') rather
     // than a new name, since it's the same real user action.
     'readiness_plan_viewed', 'readiness_paid_recommendation_viewed', 'readiness_paid_recommendation_clicked',
+
     // Low-commitment alternative on the same card (Growth Sprint Phase 0
     // follow-up) -- $19 Airspace Mastery offered alongside the $29
     // Checkride Prep pitch for members not ready to commit yet.
