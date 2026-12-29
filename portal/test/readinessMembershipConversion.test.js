@@ -14,7 +14,7 @@ describe('readiness assessment membership conversion bridge', () => {
     expect(source).toContain('data-membership-handoff')
     expect(source).toContain('$19.99/month')
     expect(source).toContain('price_cents: 1999')
-    expect(source).toContain('product: \'apex_all_access\'')
+    expect(source).toContain("product: 'apex_all_access'")
   })
 
   it('keeps the standalone and returning-member paths distinct', () => {
@@ -32,12 +32,14 @@ describe('readiness assessment membership conversion bridge', () => {
     expect(source).toContain('var overallScore = totalPossible > 0')
   })
 
-  it('declares first-party CTA and checkout-start event contracts', () => {
+  it('declares canonical CTA and checkout-start event contracts', () => {
     const source = readiness()
     const dictionary = events()
-    expect(source).toContain("apexTrack('readiness_membership_cta_clicked'")
-    expect(source).not.toContain("apexTrack('readiness_membership_checkout_started'")
-    expect(dictionary).toContain("'readiness_membership_cta_clicked'")
-    expect(dictionary).toContain("'readiness_membership_checkout_started'")
+    expect(source).toContain('data-readiness-membership-cta')
+    expect(source).toContain('membership_cta_clicked')
+    expect(source).not.toContain('readiness_membership_cta_clicked')
+    expect(source).not.toContain('readiness_membership_checkout_started')
+    expect(source).toContain("'membership_cta_clicked'")
+    expect(dictionary).toContain("'checkout_started'")
   })
 })
