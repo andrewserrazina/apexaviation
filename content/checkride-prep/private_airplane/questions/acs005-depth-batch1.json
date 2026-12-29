@@ -1,0 +1,101 @@
+[
+  {
+    "id": "PPL-Q-ACS005-WX-01",
+    "acs": [
+      "PA.I.C.K2a"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "You plan a daytime VFR cross-country. The routine destination METAR from 50 minutes ago was VFR, but a SPECI issued 10 minutes ago shows a falling ceiling and visibility approaching your personal minimums. A PIREP from a nearby aircraft reports lower cloud bases along your route. Explain your departure decision and the limits of each report.",
+    "model_answer": "The more recent SPECI changes the assessment: the older METAR no longer represents the latest observed conditions at that airport. The PIREP adds route- and altitude-specific evidence, but its applicability depends on its time, location and reporting aircraft. I would compare these with current forecasts, other observations, alternatives and my personal minimums. If the trend threatens a safe VFR route or escape options, delay, reroute or cancel rather than assume the earlier VFR report still applies.",
+    "explanation": "An airport observation is a time-and-place snapshot; a PIREP adds conditions encountered aloft. Neither alone guarantees conditions across the entire route.",
+    "common_mistakes": [
+      "Using the older METAR because it was VFR",
+      "Treating a single PIREP as a complete route forecast",
+      "Lowering personal minimums to preserve the trip"
+    ],
+    "dpe_evaluating": "Can the applicant synthesize conflicting weather evidence into a defensible go/no-go decision?",
+    "real_world": "Conditions can deteriorate between routine reports; a recent SPECI may be decisive.",
+    "requirement_level": "recommended",
+    "caveats": "Draft for CFI review; verify the cited FAA weather guidance and current report formats before approval.",
+    "follow_ups": [
+      "What additional weather products would you check before making the final decision?",
+      "How would your decision change if the PIREP were two hours old and 80 miles off route?"
+    ],
+    "sources": [
+      {
+        "ref": "FAA-H-8083-28B ch. 24"
+      },
+      {
+        "ref": "AIM 7-1-18"
+      },
+      {
+        "ref": "AIM 7-1-28"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-ACS005-WX-02",
+    "acs": [
+      "PA.I.C.K2d"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "A graphical aviation forecast depicts improving ceilings along your planned VFR route at your estimated arrival time, but recent airport observations show deterioration. How would you reconcile these products, and what decision triggers would you establish before departure?",
+    "model_answer": "I would not treat a favorable forecast graphic as a guarantee. I would compare its valid time, resolution and modeled conditions with current METARs, SPECIs, TAFs, PIREPs and advisories, paying attention to the observed trend and alternate routes. I would establish personal weather minimums, checkpoints and diversion or cancellation triggers, and delay if safe VFR conditions and alternatives cannot be supported by the available evidence.",
+    "explanation": "Forecast graphics convey broad anticipated conditions; observations provide recent local evidence. A pilot must evaluate both and preserve alternatives.",
+    "common_mistakes": [
+      "Assuming a forecast overrides recent observations",
+      "Looking only at the forecast valid at arrival",
+      "Departing without defined diversion criteria"
+    ],
+    "dpe_evaluating": "Whether the applicant can recognize uncertainty in graphical forecasts and formulate actionable risk controls.",
+    "real_world": "Broad forecasts may not capture local changes that affect a VFR route.",
+    "requirement_level": "recommended",
+    "caveats": "Draft for CFI review; verify current GFA products and official source text before approval.",
+    "follow_ups": [
+      "What would you do if a new SPECI contradicts the forecast shortly before takeoff?",
+      "How do you select a suitable diversion airport?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-4"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 28"
+      }
+    ]
+  },
+  {
+    "id": "PPL-Q-ACS005-WX-03",
+    "acs": [
+      "PA.I.C.K2g"
+    ],
+    "category": "weather",
+    "difficulty": 3,
+    "question": "Your proposed VFR route crosses terrain where an AIRMET Sierra indicates mountain obscuration and a Tango advisory indicates turbulence. The forecast at your destination remains VFR. Explain why that destination forecast does not resolve the en-route risks, and describe a defensible plan.",
+    "model_answer": "A VFR forecast at the destination does not establish VFR visibility, terrain clearance or manageable turbulence along the route. Mountain obscuration can conceal terrain, while turbulence may reduce controllability and safety margins, especially near ridges. I would evaluate the route, altitude, wind and terrain, seek current observations and PIREPs, and select a route that avoids the hazards or delay or cancel. I would not assume that reaching a VFR destination justifies crossing hazardous terrain.",
+    "explanation": "Weather advisories describe hazards over areas and altitudes that can differ materially from conditions at a single destination airport.",
+    "common_mistakes": [
+      "Using destination VFR conditions to dismiss route hazards",
+      "Treating AIRMETs as relevant only to IFR pilots",
+      "Planning to continue until the hazard is encountered"
+    ],
+    "dpe_evaluating": "Can the applicant integrate advisories, terrain and escape options into a VFR route decision?",
+    "real_world": "A destination can be VFR while an intervening ridge is obscured.",
+    "requirement_level": "recommended",
+    "caveats": "Draft for CFI review; check current advisory definitions and the precise ACS mapping.",
+    "follow_ups": [
+      "What route changes could remove the terrain exposure?",
+      "What additional information would you want about turbulence near the ridge?"
+    ],
+    "sources": [
+      {
+        "ref": "AIM 7-1-6"
+      },
+      {
+        "ref": "FAA-H-8083-28B ch. 26"
+      }
+    ]
+  }
+]
