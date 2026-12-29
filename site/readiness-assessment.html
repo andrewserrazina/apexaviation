@@ -1124,10 +1124,19 @@
           price_cents: 1999, product: 'apex_all_access', source: 'readiness_assessment'
         });
         var handoffUrl = new URL(membershipCta.href, window.location.href);
+        var incomingParams = new URLSearchParams(window.location.search);
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
-          var value = new URLSearchParams(window.location.search).get(key);
+          var value = incomingParams.get(key);
+          if (!value && window.apexGetFirstTouchUtm) {
+            var firstTouch = window.apexGetFirstTouchUtm();
+            value = firstTouch && firstTouch[key];
+          }
           if (value) handoffUrl.searchParams.set(key, value);
         });
+        if (window.apexGetFirstTouchLanding) {
+          var firstTouchLanding = window.apexGetFirstTouchLanding();
+          if (firstTouchLanding) handoffUrl.searchParams.set('first_touch_landing', firstTouchLanding);
+        }
         membershipCta.href = handoffUrl.toString();
       });
       var practiceCtaBtn = document.getElementById('raPracticeCtaBtn');

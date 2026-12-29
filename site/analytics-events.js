@@ -69,6 +69,9 @@
     // Marketing site / acquisition
     'landing_page_viewed', 'pricing_viewed', 'registration_started', 'registration_completed',
     'product_preview_viewed', 'checkout_started', 'purchase_completed',
+    // The portal owns the membership Edge Function checkout boundary. This
+    // page records only the CTA intent and carries attribution to that app.
+    'membership_cta_clicked',
     'early_access_cta_click',
     // Taylor flight-training landing page (flight-training-taylor.html) --
     // fired once per successful interest-list-form submission on that page.

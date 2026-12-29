@@ -42,4 +42,21 @@ describe('readiness assessment membership conversion bridge', () => {
     expect(source).toContain("'membership_cta_clicked'")
     expect(dictionary).toContain("'checkout_started'")
   })
+
+  it('preserves first-touch UTM values through the membership handoff when the current URL is untagged', () => {
+    const source = readiness()
+    const handler = source.slice(source.indexOf("membershipCta.addEventListener('click'"), source.indexOf("var practiceCtaBtn"))
+    expect(handler).toContain('apexGetFirstTouchUtm')
+    expect(handler).toContain('apexGetFirstTouchLanding')
+    expect(handler).toContain("handoffUrl.searchParams.set(key, value)")
+    expect(handler).toContain("handoffUrl.searchParams.set('first_touch_landing', firstTouchLanding)")
+  })
+
+  it('keeps checkout_started at the portal-owned successful checkout boundary', () => {
+    const source = readiness()
+    expect(source).not.toContain("apexTrack('checkout_started'")
+    const portal = readFileSync(path.join(ROOT, 'site/portal-stable.js'), 'utf8')
+    expect(portal).toContain("apexTrack('checkout_started'")
+    expect(portal).toContain("functions.invoke('membership'")
+  })
 })
