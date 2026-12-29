@@ -9,6 +9,9 @@ const here = fileURLToPath(new URL('.', import.meta.url))
 const root = resolve(here, '../../site/systems-lab')
 const read = path => readFileSync(resolve(root, path), 'utf8')
 const hash = (data, encoding = 'hex') => createHash('sha256').update(data).digest(encoding)
+// Text assets are pinned from the canonical LF package. Normalize checkout
+// line endings before hashing so Windows and Unix produce the same release.
+const textHash = (text, encoding = 'hex') => hash(text.replace(/\r\n/g, '\n'), encoding)
 const check = (ok, label) => { if (!ok) throw new Error('Release rejected: ' + label) }
 const pkg = 'packages/pitot-static/0.1.0/'
 const lessonPath = 'content/pitot-static-lesson.json'
@@ -41,7 +44,12 @@ function replace(source, pattern, value = '') {
 
 function generate() {
   const lab = releasedLab(JSON.parse(read('content/labs.json')))
-  for (const [file, digest] of Object.entries(pins)) check(hash(readFileSync(resolve(root, file))) === digest, file)
+  for (const [file, digest] of Object.entries(pins)) {
+    const actual = file.endsWith('.glb')
+      ? hash(readFileSync(resolve(root, file)))
+      : textHash(read(file))
+    check(actual === digest, file)
+  }
   const lesson = JSON.parse(read(lessonPath))
   const manifest = JSON.parse(read(pkg + 'manifest.json'))
   check(lesson.status === 'instructor-reviewed' && lesson.package === lab.package &&
@@ -62,7 +70,7 @@ function generate() {
   js = replace(js, /`\$\{PKG\}\/model\/pa28-140.glb`/, JSON.stringify('data:model/gltf-binary;base64,' + model))
   js = replace(js, /, 't-diagnose'/g)
   js = replace(js, / \|\| id === 't-diagnose'/g)
-  js = replace(js, /^[^\n]*(?:labTracker\.|history.replaceState|const MODE_OF).*\n/gm)
+  js = replace(js, /(?:^|\n)[^\n]*(?:labTracker\.|history.replaceState|const MODE_OF)[^\n]*(?:\n|$)/gm)
   const three = resolve(root, 'vendor/three')
   const build = buildSync({
     stdin: { contents: js, resolveDir: root }, bundle: true, write: false, minify: true,
@@ -70,8 +78,9 @@ function generate() {
     alias: { 'three/addons': resolve(three, 'addons'), three: resolve(three, 'three.module.min.js') },
   })
   for (const path of Object.keys(build.metafile.inputs)) {
-    check(path === '<stdin>' || /^((vendor\/three\/)|lib\/(pitot-static-sim|diagram|instruments|lesson|viewer3d|dispose|shell|release|track)\.js$)/.test(
-      resolve(path).slice(root.length + 1)) && resolve(path).startsWith(root + '/'), path)
+    const resolved = resolve(path)
+    const relative = resolved.startsWith(root) ? resolved.slice(root.length + 1).replaceAll('\\', '/') : path.replaceAll('\\', '/')
+    check(path === '<stdin>' || (resolved.startsWith(root) && /^((vendor\/three\/)|lib\/(pitot-static-sim|diagram|instruments|lesson|viewer3d|dispose|shell|release|track)\.js$)/.test(relative)), path)
   }
   const script = build.outputFiles[0].text
   check(!/<\/script|o360-|t-diagnose|pitot-static-diagnose|apexSupabase|APEX_LAB/i.test(script), 'script scope')
