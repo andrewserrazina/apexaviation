@@ -11,6 +11,7 @@ import { packageSite, resolveChannel, productionAllowlist, productionRegistry, p
 import { buildHubModel } from '../../premium/systems-lab/hub.js';
 import { approvalDigest } from './tools/approval-digest.mjs';
 import { approvalProblems } from './tools/approval-record.mjs';
+import { releasePins } from './tools/release-pins.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const RAW_SITE = path.join(ROOT, 'site');
@@ -40,6 +41,7 @@ const prodFiles = walk(PROD);
 
 const R5 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/LAB002_R5_RELEASE.json'), 'utf8'));
 const SL001 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE.json'), 'utf8'));
+const SL001_SUPERSEDING = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_CANDIDATE.json'), 'utf8'));
 const ENGINE_MODES = [...R5.modes, ...SL001.modes];
 
 // What is unreleased today. If a lab or mode is promoted, this list shrinks in the same commit.
@@ -191,9 +193,9 @@ test('SL001 release record pins the exact Diagnose files and requires the comple
   const approval = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2', SL001.approval_record), 'utf8'));
   const engine = registry.labs.find((l) => l.id === SL001.lab);
   assert.equal(SL001.extends, 'LAB002_R5_RELEASE.json');
-  for (const asset of SL001.assets) {
+  for (const asset of releasePins(SL001, SL001_SUPERSEDING)) {
     const data = fs.readFileSync(path.join(PROD, 'systems-lab', asset.file), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(createHash('sha256').update(data).digest('hex'), asset.sha256, `${asset.file} changed after the release record`);
+    assert.equal(createHash('sha256').update(data).digest('hex'), asset.sha256, `${asset.file} changed after the release record (superseding record: ${SL001_SUPERSEDING.status})`);
     if (asset.file.endsWith('.json')) assert.equal(approvalDigest(asset.file, JSON.parse(data)), asset.content_sha256, asset.file);
   }
   const content = SL001.assets.find((a) => a.file === engine.modes.diagnose.content.replace('/systems-lab/', ''));

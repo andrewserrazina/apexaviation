@@ -1,0 +1,23 @@
+{
+  "schema": "apex.systems-lab-release-supersede/1",
+  "title": "SL-001: superseding candidate for lib/progress.js (MEM-036)",
+  "status": "pending_owner_review",
+  "supersedes": "SL001_RELEASE.json",
+  "prepared": "2026-12-28",
+  "prepared_by": "Claude Code. Claude prepared this candidate; it is not an approval and releases nothing.",
+  "reason": "MEM-036 moved the Systems Lab sources to premium/systems-lab/ and changed one line of lib/progress.js, so the SHA-256 pinned in SL001_RELEASE.json no longer matches.",
+  "hash_basis": "SHA-256 of the file with CRLF normalised to LF, as in SL001_RELEASE.json.",
+  "changed_assets": [
+    {
+      "file": "lib/progress.js",
+      "original_path": "site/systems-lab/lib/progress.js",
+      "original_sha256": "503aec81df35de444555c7d64491bede413f4e7b62fa5952168b1afd78a29b2c",
+      "revised_path": "premium/systems-lab/lib/progress.js",
+      "revised_sha256": "7c1b9d697b60f219dace778ab989c9a63ea656df629db1d156e33d61e6299e06",
+      "revised_in_commit": "71cff07",
+      "change": "Header comment only: '(local testing)' became '(review mode)'. No executable line differs."
+    }
+  ],
+  "owner_signoff": null,
+  "owner_release_approval": null
+}
