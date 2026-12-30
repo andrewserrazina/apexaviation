@@ -1,6 +1,7 @@
 // APEX-MEM-001 test-mode billing. Real v51 table + v197 SQL on pglite, the real
 // supabase store over it, and a stand-in for Stripe. No network, no keys.
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { membershipDb, supabaseLike } from './helpers/membershipDb.mjs'
 import {
   billingConfig, createCheckout, createPortalSession, cancelAtPeriodEnd, handleStripeEvent, reconcile, assertPrice, PURPOSE,
@@ -684,5 +685,54 @@ describe('lifecycle', () => {
     expect(await send(duplicate)).toBe('duplicate')
     expect(await send(event('invoice.paid', { id: 'in_sub_1' }, NOW - 1))).toBe('stale')
     expect((await access(student)).membership).toBe('revoked')
+  })
+})
+
+describe('server-confirmed purchase tracking (v201)', () => {
+  const purchases = () => rows(`select profile_id, properties from public.analytics_events where event_name = 'purchase_completed'`)
+  beforeAll(async () => {
+    await db.exec(`
+      create table public.analytics_events (id uuid primary key default gen_random_uuid(), event_name text not null, anon_id text, profile_id uuid, properties jsonb, created_at timestamptz not null default now());
+      create unique index on public.analytics_events ((properties->>'session_id')) where event_name = 'purchase_completed' and properties ? 'session_id';
+    `)
+    await db.exec(readFileSync('../supabase/migrations/20261230050000_v201_membership_purchase_tracking.sql', 'utf8'))
+  })
+  beforeEach(async () => { await db.exec(`truncate public.analytics_events`) })
+  const confirm = async (profile) => {
+    await db.query(`select set_config('test.user', $1, false)`, [profile])
+    return (await rows(`select public.membership_purchase_confirmation() as out`))[0].out
+  }
+
+  it('records one attributed purchase per subscription across duplicate events and renewals', async () => {
+    await db.query(`insert into public.analytics_events (event_name, anon_id, profile_id, properties) values ('checkout_started', 'anon-1', $1, '{"product":"membership","campaign":"spring","traffic_source":"meta"}')`, [buyer])
+    subscribe(buyer)
+    stripe.state.subs.sub_1.status = 'active'
+    expect(await confirm(buyer)).toBeNull()
+    const paid = event('invoice.paid', { id: 'in_sub_1' })
+    await send(paid)
+    await send(paid)
+    await send(event('checkout.session.completed', { id: 'cs_1', mode: 'subscription', payment_status: 'paid', subscription: 'sub_1', metadata: { purpose: PURPOSE, profile_id: buyer } }, NOW + 1))
+    stripe.state.invoices.in_sub_1.billing_reason = 'subscription_cycle'
+    await send(event('invoice.paid', { id: 'in_sub_1' }, NOW + 2))
+    const found = await purchases()
+    expect(found).toHaveLength(1)
+    const { id } = await row()
+    expect(found[0].properties).toMatchObject({ product: 'membership', price: 19.99, campaign: 'spring', traffic_source: 'meta', session_id: `membership_${id}` })
+    expect(await confirm(buyer)).toEqual({ id: `membership_${id}`, tier: 'monthly', price: 19.99 })
+    expect(await confirm(student)).toBeNull()
+  })
+
+  it('records nothing for an unpaid subscription and never blocks activation', async () => {
+    subscribe(buyer, 'sub_1', { status: 'incomplete' })
+    stripe.state.invoices.in_sub_1.status = 'open'
+    await send(event('invoice.paid', { id: 'in_sub_1' }))
+    expect(await purchases()).toHaveLength(0)
+    await db.exec(`alter table public.analytics_events rename to analytics_events_gone`)
+    try {
+      await activate(buyer, 'sub_2')
+      expect((await row('sub_2')).status).toBe('active')
+    } finally {
+      await db.exec(`alter table public.analytics_events_gone rename to analytics_events`)
+    }
   })
 })
