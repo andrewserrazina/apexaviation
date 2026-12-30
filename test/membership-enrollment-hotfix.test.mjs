@@ -129,3 +129,29 @@ test('the landing page can deliver its click event, and analytics inserts surviv
   assert.equal(sent[0][1].keepalive, true)
   assert.equal(sent[1][1].keepalive, undefined)
 })
+
+test('the membership pixel purchase fires once, only for a server-confirmed subscription', async () => {
+  const source = read('portal-stable.js')
+  const block = source.slice(source.indexOf('(function reportMembershipPurchase'), source.indexOf("onPaidReturn('groundschoolpack'"))
+  const run = async (data, store, search = 'checkout=return') => {
+    const fired = []
+    vm.runInNewContext(block, {
+      urlParams: new URLSearchParams(search), authReady: Promise.resolve(), Date, Number, Promise,
+      setTimeout: (fn) => fn(), fireGa4Purchase: () => {},
+      apexSupabase: { rpc: async () => ({ data, error: null }) },
+      window: { fbq: true }, fbq: (...args) => fired.push(args),
+      localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v }, removeItem: (k) => { delete store[k] } },
+    })
+    await new Promise((resolve) => setImmediate(resolve))
+    return fired
+  }
+  const store = {}
+  const purchase = { id: 'membership_1', tier: 'monthly', price: 19.99 }
+  assert.equal((await run(null, store)).length, 0)
+  const first = await run(purchase, store)
+  assert.equal(first.length, 1)
+  assert.equal(first[0][1], 'Purchase')
+  assert.equal(first[0][3].eventID, 'membership_1')
+  assert.equal((await run(purchase, store)).length, 0)
+  assert.equal((await run(purchase, {}, '')).length, 0)
+})

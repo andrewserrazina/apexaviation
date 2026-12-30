@@ -2436,23 +2436,40 @@
       items: [{ item_name: 'Checkride Prep Unlock', price: value, quantity: 1 }]
     });
   });
-  onPaidReturn('membership', 'membership', function (sessionId, amountCents) {
-    var tier = urlParams.get('tier') || 'monthly';
-    var dedupeKey = sessionId ? 'apex_fbq_membership_' + sessionId : null;
-    if (window.fbq && (!dedupeKey || !localStorage.getItem(dedupeKey))) {
-      fbq('track', 'Purchase', {
-        value: amountCents / 100,
-        currency: 'USD',
-        content_name: 'Apex Advantage Membership (' + tier + ')',
-      });
-      if (dedupeKey) localStorage.setItem(dedupeKey, '1');
-    }
-    var funnelDedupeKey = sessionId ? 'apex_funnel_membership_' + sessionId : null;
-    if (window.apexTrack && (!funnelDedupeKey || !localStorage.getItem(funnelDedupeKey))) {
-      apexTrack('purchase_completed', { product: 'membership', tier: tier, price: amountCents / 100, session_id: sessionId || undefined });
-      if (funnelDedupeKey) localStorage.setItem(funnelDedupeKey, '1');
-    }
-  });
+  // Membership purchases are recorded in the database when the subscription
+  // turns active (v201), so this only reports that confirmed purchase to the
+  // ad pixels, once. Nothing from the return URL is treated as proof.
+  (function reportMembershipPurchase() {
+    var returned = urlParams.get('checkout') === 'return';
+    var started = 0;
+    try { started = Number(localStorage.getItem('apex_pending_membership')) || 0; } catch (e) { /* Storage may be disabled. */ }
+    if (!returned && !(Date.now() - started < 86400000)) return;
+    authReady.then(async function () {
+      // The redirect can arrive before Stripe's webhook does.
+      for (var attempt = 0; attempt < (returned ? 6 : 1); attempt++) {
+        if (attempt) await new Promise(function (resolve) { setTimeout(resolve, 2000); });
+        var result = await apexSupabase.rpc('membership_purchase_confirmation');
+        if (result.error) return;
+        var purchase = result.data;
+        if (!purchase) continue;
+        var key = 'apex_fbq_' + purchase.id;
+        if (window.fbq && !localStorage.getItem(key)) {
+          fbq('track', 'Purchase', {
+            value: purchase.price,
+            currency: 'USD',
+            content_name: 'Apex Advantage Membership (' + purchase.tier + ')',
+          }, { eventID: purchase.id });
+          localStorage.setItem(key, '1');
+        }
+        fireGa4Purchase(purchase.id, 'apex_ga4_purchase_', {
+          currency: 'USD', value: purchase.price,
+          items: [{ item_name: 'Apex Advantage Membership', price: purchase.price, quantity: 1 }]
+        });
+        localStorage.removeItem('apex_pending_membership');
+        return;
+      }
+    }).catch(function () { /* Tracking must never break the portal. */ });
+  })();
   onPaidReturn('groundschoolpack', 'ground_school_pack', function (sessionId, amountCents) {
     var value = amountCents / 100;
     var dedupeKey = sessionId ? 'apex_fbq_groundschoolpack_' + sessionId : null;
@@ -7953,6 +7970,7 @@
           if (url.protocol !== 'https:' || url.hostname !== host || url.username || url.password || url.port) throw new Error('Invalid billing destination.');
           // Only a real Stripe Checkout session counts as a started checkout.
           if (name === 'checkout' && window.apexTrack) window.apexTrack('checkout_started', { product: 'membership', tier: 'monthly', price: 19.99, checkout_step: 'redirect_to_stripe', profile_id: member.id });
+          if (name === 'checkout') try { localStorage.setItem('apex_pending_membership', String(Date.now())); } catch (e) { /* Storage may be disabled. */ }
           window.location.assign(url.href);
         }).catch(function (err) {
           btn.disabled = false;
