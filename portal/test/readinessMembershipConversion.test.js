@@ -8,21 +8,21 @@ const readiness = () => readFileSync(path.join(ROOT, 'site/readiness-assessment.
 const events = () => readFileSync(path.join(ROOT, 'site/analytics-events.js'), 'utf8').replace(/\r\n/g, '\n')
 
 describe('readiness assessment membership conversion bridge', () => {
-  it('uses the released membership landing entry and approved $19.99 monthly price', () => {
+  it('links straight to membership enrollment at the approved $19.99 monthly price', () => {
     const source = readiness()
-    expect(source).toContain('https://apexaviationtx.com/membership')
-    expect(source).not.toContain('https://apexaviationtx.com/portal#account')
+    expect(source).toContain('https://apexaviationtx.com/portal?source=readiness_membership#membership')
+    expect(source).not.toContain('#account')
     expect(source).not.toContain('data-membership-handoff')
     expect(source).toContain('$19.99/month')
     expect(source).toContain('price_cents: 1999')
     expect(source).toContain("product: 'apex_all_access'")
   })
 
-  it('keeps the readiness membership CTA on the canonical landing route with no legacy portal hash', () => {
+  it('keeps the readiness membership CTA on the enrollment route, not Account Management', () => {
     const source = readiness()
     const start = source.indexOf('id="raMembershipCta"')
     const cta = source.slice(start - 180, start + 80)
-    expect(cta).toContain('href="https://apexaviationtx.com/membership"')
+    expect(cta).toContain('href="https://apexaviationtx.com/portal?source=readiness_membership#membership"')
     expect(cta).not.toContain('/portal#account')
   })
 
@@ -50,5 +50,31 @@ describe('readiness assessment membership conversion bridge', () => {
     expect(source).not.toContain('readiness_membership_checkout_started')
     expect(source).toContain("'membership_cta_clicked'")
     expect(dictionary).toContain("'checkout_started'")
+  })
+
+  it('preserves first-touch UTM values through the membership handoff when the current URL is untagged', () => {
+    const source = readiness()
+    const handler = source.slice(source.indexOf("membershipCta.addEventListener('click'"), source.indexOf("var practiceCtaBtn"))
+    expect(handler).toContain('apexGetFirstTouchUtm')
+    expect(handler).toContain('apexGetFirstTouchLanding')
+    expect(handler).toContain("handoffUrl.searchParams.set(key, value)")
+    expect(handler).toContain("handoffUrl.searchParams.set('first_touch_landing', firstTouchLanding)")
+  })
+
+  it('uses the released membership landing handoff for current and first-touch attribution', () => {
+    const source = readFileSync(path.join(ROOT, 'site/membership-landing.js'), 'utf8')
+    expect(source).toContain('data-membership-handoff')
+    expect(source).toContain('apexGetFirstTouchUtm')
+    expect(source).toContain('apexGetFirstTouchLanding')
+    expect(source).toContain("destination.searchParams.set(key, value.slice(0, 250))")
+    expect(source).toContain("destination.searchParams.set('first_touch_landing', landing.slice(0, 1000))")
+  })
+
+  it('keeps checkout_started at the portal-owned successful checkout boundary', () => {
+    const source = readiness()
+    expect(source).not.toContain("apexTrack('checkout_started'")
+    const portal = readFileSync(path.join(ROOT, 'site/portal-stable.js'), 'utf8')
+    expect(portal).toContain("apexTrack('checkout_started'")
+    expect(portal).toContain("functions.invoke('membership'")
   })
 })
