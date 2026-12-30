@@ -176,6 +176,8 @@
     } else if (window.location.hash) {
       var hashDest = window.location.hash.slice(1);
       if (/^[a-z0-9-]{1,60}$/.test(hashDest)) loginQs.push('dest=' + hashDest);
+      // Enrollment intent keeps its entry source through sign-in/sign-up.
+      if (hashDest === 'membership' && deepLinkParams.has('source')) loginQs.push('source=' + encodeURIComponent(deepLinkParams.get('source')));
     }
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
       if (deepLinkParams.has(k)) loginQs.push(k + '=' + encodeURIComponent(deepLinkParams.get(k)));
@@ -3500,7 +3502,7 @@
   /* ══════════════════════════════════════════════════════════════
      PROGRESS TRACKING
      ══════════════════════════════════════════════════════════════ */
-  // Systems Labs (docs/SYSTEMS_LAB.md). Free for every signed-in member. `listed` labs always appear on
+  // Systems Labs (docs/SYSTEMS_LAB.md). Product policy: premium All-Access capability; enforcement is not yet live (PR #482). `listed` labs always appear on
   // the Progress page; an unlisted (candidate) lab appears only once the member has used it. Results are
   // browser-scored SELF-CHECKS (systems_lab_attempts, v168): shown here, never fed to readiness.
   var SYSTEMS_LABS = [
@@ -5196,7 +5198,7 @@
             '</div>' +
             (m.description ? '<p style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:12px">' + m.description + '</p>' : '') +
             (membershipLocked
-              ? '<p style="color:rgba(244,180,0,0.7);font-size:12.5px">🔒 Requires Apex Advantage Membership — <a href="#account" style="color:#F4B400">join in Account Management</a></p>'
+              ? '<p style="color:rgba(244,180,0,0.7);font-size:12.5px">🔒 Requires Apex Advantage Membership — <a href="#membership" onclick="window.apexShowSection(\'membership\');return false" style="color:#F4B400">see All-Access enrollment</a></p>'
               : '<div class="portal-progress-bar"><div class="portal-progress-bar__fill" style="width:' + pct + '%"></div></div>' +
                 '<p style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:6px">' + Math.min(progress, target) + ' / ' + target + '</p>') +
             (m.premium_reward ? '<p style="color:rgba(244,180,0,0.7);font-size:12px;margin-top:6px">🏆 ' + m.premium_reward + '</p>' : '') +
@@ -7912,25 +7914,34 @@
   function renderMembershipSubscription() {
     var card = document.getElementById('membershipCard');
     var block = document.getElementById('membershipStatusBlock');
+    // The enrollment section (#membership) and the account card share one
+    // server overview, so they can never disagree about membership state.
+    var enroll = document.getElementById('membershipEnrollBlock');
     if (!card || !block || !member) return;
     function invoke(action) {
       return apexSupabase.functions.invoke('membership', {
         body: { action: action }, headers: { Authorization: 'Bearer ' + accessToken }
       });
     }
-    function message(text, role) {
+    function message(target, text, role) {
       var el = document.createElement('p');
       el.textContent = text;
       el.className = 'portal-card__desc';
       if (role) el.setAttribute('role', role);
-      block.appendChild(el);
+      target.appendChild(el);
     }
-    function action(label, name, primary) {
+    function button(target, label, primary) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn ' + (primary ? 'btn--primary' : 'btn--ghost');
       btn.textContent = label;
       btn.style.marginTop = '12px';
+      btn.style.marginRight = '10px';
+      target.appendChild(btn);
+      return btn;
+    }
+    function action(target, label, name, primary) {
+      var btn = button(target, label, primary);
       btn.addEventListener('click', function () {
         if (name === 'cancel' && !window.confirm('Cancel renewal? Your membership access continues until the end of the paid period. Separate purchases remain yours.')) return;
         btn.disabled = true;
@@ -7940,46 +7951,80 @@
           var url = new URL(res.data.url);
           var host = name === 'checkout' ? 'checkout.stripe.com' : 'billing.stripe.com';
           if (url.protocol !== 'https:' || url.hostname !== host || url.username || url.password || url.port) throw new Error('Invalid billing destination.');
+          // Only a real Stripe Checkout session counts as a started checkout.
+          if (name === 'checkout' && window.apexTrack) window.apexTrack('checkout_started', { product: 'membership', tier: 'monthly', price: 19.99, checkout_step: 'redirect_to_stripe', profile_id: member.id });
           window.location.assign(url.href);
         }).catch(function (err) {
           btn.disabled = false;
-          message(err.message || 'Membership request failed. Please try again.', 'alert');
+          message(target, err.message || 'Membership request failed. Please try again.', 'alert');
         });
       });
-      block.appendChild(btn);
+    }
+    function renderAccount(overview, state, period) {
+      block.replaceChildren();
+      card.hidden = false;
+      if (state === 'active' || state === 'canceling' || state === 'grace') {
+        message(block, stateMessage(state, period));
+        action(block, 'Manage billing', 'portal', true);
+        if (state !== 'canceling') action(block, 'Cancel renewal', 'cancel', false);
+      } else if (state === 'revoked') {
+        message(block, stateMessage(state, period));
+      } else {
+        message(block, 'Access to released, member-eligible digital training resources. $19.99/month, renews automatically until canceled.');
+        action(block, 'Join All-Access — $19.99/month', 'checkout', true);
+      }
+    }
+    function renderEnrollment(state, period) {
+      if (!enroll) return;
+      enroll.replaceChildren();
+      if (state === 'active' || state === 'canceling' || state === 'grace') {
+        message(enroll, 'You already have All-Access. ' + stateMessage(state, period));
+        if (state === 'grace') action(enroll, 'Update payment method', 'portal', true);
+        button(enroll, 'Go to your training', state !== 'grace').addEventListener('click', function () { window.apexShowSection('dashboard'); });
+        button(enroll, 'Membership settings', false).addEventListener('click', function () { window.apexShowSection('account'); });
+      } else if (state === 'revoked') {
+        message(enroll, stateMessage(state, period));
+      } else {
+        if (state === 'expired') message(enroll, 'Your previous membership has ended. You can rejoin below.');
+        action(enroll, 'Join All-Access — $19.99/month', 'checkout', true);
+      }
+    }
+    function stateMessage(state, period) {
+      if (state === 'active') return 'Membership active' + (period ? ' · Renews ' + period : '');
+      if (state === 'canceling') return 'Membership ends' + (period ? ' ' + period : ' at period end');
+      if (state === 'grace') return 'Payment past due. Update your payment method.';
+      return 'Membership access was removed. Contact support for help. Your separate purchases are unaffected.';
+    }
+    function unavailable(text) {
+      if (!enroll) return;
+      enroll.replaceChildren();
+      message(enroll, text, 'status');
     }
     function render(overview) {
       var state = overview && overview.membership && overview.membership.state;
-      if (!['none', 'active', 'canceling', 'grace', 'expired', 'revoked'].includes(state)) return;
-      block.replaceChildren();
-      card.hidden = false;
+      if (!['none', 'active', 'canceling', 'grace', 'expired', 'revoked'].includes(state)) {
+        unavailable('Membership is temporarily unavailable. Refresh to try again.');
+        return;
+      }
       if (overview.standalone && !overview.standalone.checkridePrep && ['active', 'canceling', 'grace'].includes(state)) {
         var pack = document.getElementById('membershipPlan');
         if (pack) pack.textContent = 'Included with membership — not a separate purchase';
       }
       var date = overview.membership.currentPeriodEnd;
       var period = date && Number.isFinite(Date.parse(date)) ? new Date(date).toLocaleDateString('en-US') : '';
-      if (state === 'active' || state === 'canceling' || state === 'grace') {
-        message(state === 'active' ? 'Membership active' + (period ? ' · Renews ' + period : '') :
-          state === 'canceling' ? 'Membership ends' + (period ? ' ' + period : ' at period end') :
-          'Payment past due. Update your payment method.');
-        action('Manage billing', 'portal', true);
-        if (state !== 'canceling') action('Cancel renewal', 'cancel', false);
-      } else if (state === 'revoked') {
-        message('Membership access was removed. Contact support for help. Your separate purchases are unaffected.');
-      } else {
-        message('Access to released, member-eligible digital training resources. $19.99/month, renews automatically until canceled.');
-        action('Join All-Access — $19.99/month', 'checkout', true);
-      }
+      renderAccount(overview, state, period);
+      renderEnrollment(state, period);
+    }
+    function failed() {
+      card.hidden = false; block.replaceChildren();
+      message(block, 'Membership is temporarily unavailable. Refresh to try again.', 'status');
+      unavailable('Membership is temporarily unavailable. Refresh to try again.');
     }
     invoke('overview').then(function (res) {
       if (!res.error && res.data) render(res.data);
-      else if (res.error && res.error.context && res.error.context.status !== 404) {
-        card.hidden = false; block.replaceChildren(); message('Membership is temporarily unavailable. Refresh to try again.', 'status');
-      }
-    }).catch(function () {
-      card.hidden = false; block.replaceChildren(); message('Membership is temporarily unavailable. Refresh to try again.', 'status');
-    });
+      else if (res.error && res.error.context && res.error.context.status === 404) unavailable('Membership enrollment is not available right now.');
+      else failed();
+    }).catch(failed);
   }
 
   function renderBillingHistory() {

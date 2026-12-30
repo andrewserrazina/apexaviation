@@ -1055,7 +1055,7 @@
       var membershipCtaHtml = '<div class="ra-convert" aria-label="All-Access membership recommendation">' +
         '<h3>Keep Every Weak Area in One Place</h3>' +
         '<p>Your results point to <strong style="color:#fff">' + escapeHtml(weak1 ? CATEGORIES[weak1.cat] : 'focused review') + '</strong> first. All-Access keeps targeted practice, progress tracking, and the full Checkride Prep System together for <strong style="color:#fff">$19.99/month</strong>.</p>' +
-        '<div class="ra-convert__ctas"><a href="https://apexaviationtx.com/membership" data-readiness-membership-cta class="btn--cta-primary" id="raMembershipCta">Join All-Access — $19.99/month</a></div>' +
+        '<div class="ra-convert__ctas"><a href="https://apexaviationtx.com/portal?source=readiness_membership#membership" data-readiness-membership-cta class="btn--cta-primary" id="raMembershipCta">Join All-Access — $19.99/month</a></div>' +
         '<p class="ra-membership-note">Prefer a one-time purchase? The standalone Checkride Prep option remains available in the portal. Returning members can continue directly to their training.</p>' +
       '</div>';
       var mockOralHtml = '<div class="ra-convert" aria-label="Personalized Mock Oral recommendation">' +
@@ -1117,7 +1117,7 @@
       var membershipCta = document.getElementById('raMembershipCta');
       if (membershipCta) membershipCta.addEventListener('click', function () {
         // Portal navigation emits CTA-click only. Checkout-start belongs to
-        // the portal's create-checkout-session success boundary.
+        // the portal's membership checkout success boundary.
         if (window.apexTrack) apexTrack('membership_cta_clicked', {
           score: results.overallScore, readiness_band: results.band,
           weakest_category: results.weakest[0] ? results.weakest[0].cat : null,
@@ -1129,12 +1129,12 @@
           var value = incomingParams.get(key);
           if (!value && window.apexGetFirstTouchUtm) {
             var firstTouch = window.apexGetFirstTouchUtm();
-            value = firstTouch && firstTouch[key];
+            value = firstTouch && firstTouch[key.replace('utm_', '')];
           }
           if (value) handoffUrl.searchParams.set(key, value);
         });
         if (window.apexGetFirstTouchLanding) {
-          var firstTouchLanding = window.apexGetFirstTouchLanding();
+          var firstTouchLanding = (window.apexGetFirstTouchLanding() || {}).landing_page;
           if (firstTouchLanding) handoffUrl.searchParams.set('first_touch_landing', firstTouchLanding);
         }
         membershipCta.href = handoffUrl.toString();
