@@ -203,6 +203,8 @@ export interface MobileBootstrapDTO {
   }
   access: {
     checkride_prep: boolean
+    /** Server-authoritative Systems Lab entitlement; absent only for old cached DTOs. */
+    systems_lab_access?: boolean
     ground_school_pack: boolean
     study_pack_entitlements: string[]
   }

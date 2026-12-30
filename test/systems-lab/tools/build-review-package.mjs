@@ -9,8 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const C = (f) => JSON.parse(fs.readFileSync(path.join(root, 'site/systems-lab/content', f), 'utf8'));
-const pkg = JSON.parse(fs.readFileSync(path.join(root, 'site/systems-lab/packages/o360-engine/0.1.1/manifest.json'), 'utf8'));
+const C = (f) => JSON.parse(fs.readFileSync(path.join(root, 'premium/systems-lab/content', f), 'utf8'));
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'premium/systems-lab/packages/o360-engine/0.1.1/manifest.json'), 'utf8'));
 const psDx = C('pitot-static-diagnose.json'), psLesson = C('pitot-static-lesson.json');
 const oDx = C('o360-four-stroke-diagnose.json'), oLesson = C('o360-four-stroke-lesson.json'), oComp = C('o360-four-stroke-components.json');
 

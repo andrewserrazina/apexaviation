@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lessonSession, resumePoint } from '../../site/systems-lab/lib/progress.js';
+import { lessonSession, resumePoint } from '../../premium/systems-lab/lib/progress.js';
 
 const state = (step_index, completed = false) => ({ step_index, completed, content_version: '0.1.0' });
 const legacy = 'apex.systemsLab.lessons.v1';

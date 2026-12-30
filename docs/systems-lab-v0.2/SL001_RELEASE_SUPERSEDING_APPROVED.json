@@ -1,0 +1,46 @@
+{
+  "schema": "apex.systems-lab-release-supersede/1",
+  "title": "SL-001: owner-approved superseding record for lib/progress.js (MEM-036)",
+  "status": "owner_approved",
+  "supersedes": "SL001_RELEASE.json",
+  "candidate": "SL001_RELEASE_SUPERSEDING_CANDIDATE.json",
+  "prepared": "2026-12-28",
+  "prepared_by": "Claude Code. Claude recorded the owner decision below; Claude did not make it.",
+  "reason": "MEM-036 moved the Systems Lab sources to premium/systems-lab/ and changed one line of lib/progress.js, so the SHA-256 pinned in SL001_RELEASE.json no longer matches.",
+  "hash_basis": "SHA-256 of the file with CRLF normalised to LF, as in SL001_RELEASE.json.",
+  "changed_assets": [
+    {
+      "file": "lib/progress.js",
+      "original_path": "site/systems-lab/lib/progress.js",
+      "original_sha256": "503aec81df35de444555c7d64491bede413f4e7b62fa5952168b1afd78a29b2c",
+      "revised_path": "premium/systems-lab/lib/progress.js",
+      "revised_sha256": "7c1b9d697b60f219dace778ab989c9a63ea656df629db1d156e33d61e6299e06",
+      "revised_in_commit": "71cff07",
+      "change": "Header comment only: '(local testing)' became '(review mode)'. No executable line differs."
+    }
+  ],
+  "owner_signoff": {
+    "decision": "approve",
+    "date": "2026-12-28",
+    "approver": {
+      "name": "Andrew Serrazina",
+      "role": "owner"
+    },
+    "revised_sha256": {
+      "lib/progress.js": "7c1b9d697b60f219dace778ab989c9a63ea656df629db1d156e33d61e6299e06"
+    },
+    "source": "Owner directive to Claude Code in a chat session on 2026-12-28",
+    "statement": "The owner has approved the SL001 superseding candidate for the comment-only revision of lib/progress.js, limited to the exact revised normalized SHA-256 7c1b9d697b60f219dace778ab989c9a63ea656df629db1d156e33d61e6299e06.",
+    "note": "Recorded by Claude from the owner directive. The approval covers these bytes of this one file only."
+  },
+  "owner_release_approval": "2026-12-28",
+  "authorization": {
+    "release_pin_supersede": true,
+    "deployment": false,
+    "migration": false,
+    "stripe_changes": false,
+    "billing_activation": false,
+    "content_publication": false,
+    "campaigns": false
+  }
+}

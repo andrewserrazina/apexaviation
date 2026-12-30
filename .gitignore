@@ -1,6 +1,7 @@
 .claude/
 node_modules/
 dist/
+portal/supabase/functions/systems-lab-assets/assets.generated.ts
 .env
 .env.local
 .env.*.local

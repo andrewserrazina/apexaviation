@@ -1,13 +1,14 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { resolve } from 'node:path'
+import { resolve, sep } from 'node:path'
 import { buildSync } from 'esbuild'
 import { productionAllowlist, productionRegistry } from '../../scripts/systems-lab/package-site.mjs'
 
 const here = fileURLToPath(new URL('.', import.meta.url))
-const root = resolve(here, '../../site/systems-lab')
-const read = path => readFileSync(resolve(root, path), 'utf8')
+const root = resolve(here, '../../premium/systems-lab')
+const publicRoot = resolve(here, '../../site/systems-lab')
+const read = path => readFileSync(resolve(path.startsWith('vendor/') || path.endsWith('.css') ? publicRoot : root, path), 'utf8')
 const hash = (data, encoding = 'hex') => createHash('sha256').update(data).digest(encoding)
 const check = (ok, label) => { if (!ok) throw new Error('Release rejected: ' + label) }
 const pkg = 'packages/pitot-static/0.1.0/'
@@ -63,15 +64,16 @@ function generate() {
   js = replace(js, /, 't-diagnose'/g)
   js = replace(js, / \|\| id === 't-diagnose'/g)
   js = replace(js, /^[^\n]*(?:labTracker\.|history.replaceState|const MODE_OF).*\n/gm)
-  const three = resolve(root, 'vendor/three')
+  const three = resolve(publicRoot, 'vendor/three')
   const build = buildSync({
     stdin: { contents: js, resolveDir: root }, bundle: true, write: false, minify: true,
     format: 'iife', target: 'safari16.4', legalComments: 'none', metafile: true,
     alias: { 'three/addons': resolve(three, 'addons'), three: resolve(three, 'three.module.min.js') },
   })
   for (const path of Object.keys(build.metafile.inputs)) {
-    check(path === '<stdin>' || /^((vendor\/three\/)|lib\/(pitot-static-sim|diagram|instruments|lesson|viewer3d|dispose|shell|release|track)\.js$)/.test(
-      resolve(path).slice(root.length + 1)) && resolve(path).startsWith(root + '/'), path)
+    const file = resolve(path)
+    check(path === '<stdin>' || file.startsWith(publicRoot + sep + 'vendor' + sep + 'three' + sep) || (file.startsWith(root + sep) &&
+      /^lib[\\/](pitot-static-sim|diagram|instruments|lesson|viewer3d|dispose|shell|release|track)\.js$/.test(file.slice(root.length + 1))), path)
   }
   const script = build.outputFiles[0].text
   check(!/<\/script|o360-|t-diagnose|pitot-static-diagnose|apexSupabase|APEX_LAB/i.test(script), 'script scope')

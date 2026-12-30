@@ -31,5 +31,5 @@ window.__signedIn = ${signedIn};
     b.then = (ok, bad) => done().then(ok, bad);
     return b;
   }
-  window.apexSupabase = { from: q, auth: { getSession: async () => ({ data: { session: window.__signedIn ? { user: { id: '11111111-1111-4111-8111-111111111111' } } : null } }) } };
+  window.apexSupabase = { from: q, rpc: async () => ({ data: true, error: null }), auth: { getSession: async () => ({ data: { session: window.__signedIn ? { user: { id: '11111111-1111-4111-8111-111111111111' } } : null } }) } };
 })();`;

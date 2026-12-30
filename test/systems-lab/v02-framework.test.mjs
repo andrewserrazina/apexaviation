@@ -3,26 +3,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { LiveFlight } from '../../site/systems-lab/lib/pitot-static-sim.js';
-import { createCycle } from '../../site/systems-lab/lib/o360-cycle.js';
-import { evaluateScenario, checkObservation, validateDiagnoseFile, readPath } from '../../site/systems-lab/lib/diagnose.js';
-import { isPreviewHost, isBranchPreviewHost, reviewModeFor, labIsLinked, modeIsVisible, visibleModes } from '../../site/systems-lab/lib/release.js';
-import { createTracker, LAB_EVENTS } from '../../site/systems-lab/lib/track.js';
+import { LiveFlight } from '../../premium/systems-lab/lib/pitot-static-sim.js';
+import { createCycle } from '../../premium/systems-lab/lib/o360-cycle.js';
+import { evaluateScenario, checkObservation, validateDiagnoseFile, readPath } from '../../premium/systems-lab/lib/diagnose.js';
+import { isPreviewHost, isBranchPreviewHost, reviewModeFor, labIsLinked, modeIsVisible, visibleModes } from '../../premium/systems-lab/lib/release.js';
+import { createTracker, LAB_EVENTS } from '../../premium/systems-lab/lib/track.js';
 import { LAB_IDS, attemptRow, scenarioAttemptRow, nextLessonState, resumePoint, lessonRow, learningLevels, newerOf,
-  withRetry, isDuplicate, readLocalLesson, writeLocalLesson } from '../../site/systems-lab/lib/progress.js';
-import { disposeScene } from '../../site/systems-lab/lib/dispose.js';
-import { buildHubModel, lessonStatus, checkStatus } from '../../site/systems-lab/hub.js';
+  withRetry, isDuplicate, readLocalLesson, writeLocalLesson } from '../../premium/systems-lab/lib/progress.js';
+import { disposeScene } from '../../premium/systems-lab/lib/dispose.js';
+import { buildHubModel, lessonStatus, checkStatus } from '../../premium/systems-lab/hub.js';
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const SITE = '../../site';
-const registry = json(`${SITE}/systems-lab/content/labs.json`);
-const pitotDx = json(`${SITE}/systems-lab/content/pitot-static-diagnose.json`);
-const o360Dx = json(`${SITE}/systems-lab/content/o360-four-stroke-diagnose.json`);
-const pitotLesson = json(`${SITE}/systems-lab/content/pitot-static-lesson.json`);
-const o360Lesson = json(`${SITE}/systems-lab/content/o360-four-stroke-lesson.json`);
-const o360Manifest = json(`${SITE}/systems-lab/packages/o360-engine/0.1.2/manifest.json`);
-const o360Parts = json(`${SITE}/systems-lab/content/o360-four-stroke-components.json`);
+const LAB_ROOT = '../../premium';
+const registry = json(`${LAB_ROOT}/systems-lab/content/labs.json`);
+const pitotDx = json(`${LAB_ROOT}/systems-lab/content/pitot-static-diagnose.json`);
+const o360Dx = json(`${LAB_ROOT}/systems-lab/content/o360-four-stroke-diagnose.json`);
+const pitotLesson = json(`${LAB_ROOT}/systems-lab/content/pitot-static-lesson.json`);
+const o360Lesson = json(`${LAB_ROOT}/systems-lab/content/o360-four-stroke-lesson.json`);
+const o360Manifest = json(`${LAB_ROOT}/systems-lab/packages/o360-engine/0.1.2/manifest.json`);
+const o360Parts = json(`${LAB_ROOT}/systems-lab/content/o360-four-stroke-components.json`);
 const PROD = { preview: false }, PREVIEW = { preview: true };
 
 // ------------------------------------------------------------------------------------------- registry
@@ -36,8 +37,8 @@ test('registry: every lab is a known lab, with consistent modes, objectives, ACS
     for (const m of ['explore', 'learn', 'check', 'diagnose']) assert.ok(lab.modes[m], `${lab.id} ${m}`);
     assert.ok(lab.modes.learn.objectives.length >= 3);
     assert.equal(lab.modes.learn.steps, lessons[lab.id].guided.steps.length, `${lab.id} step count`);
-    assert.ok(fs.existsSync(new URL(`${SITE}${lab.modes.diagnose.content}`, import.meta.url)));
-    assert.ok(fs.existsSync(new URL(`${SITE}${lab.href}.html`, import.meta.url)));
+    assert.ok(fs.existsSync(new URL(`${LAB_ROOT}${lab.modes.diagnose.content}`, import.meta.url)));
+    assert.ok(fs.existsSync(new URL(`${LAB_ROOT}${lab.href}.html`, import.meta.url)));
     assert.equal(lab.package, lessons[lab.id].package);
   }
 });
@@ -98,7 +99,7 @@ test('review mode drops the Supabase client before any write and marks the page'
     window: { apexSupabase: { from() { throw new Error('must not be called'); } } },
   });
   try {
-    const { enterReviewMode, requireSession } = await import('../../site/systems-lab/lib/shell.js');
+    const { enterReviewMode, requireSession } = await import('../../premium/systems-lab/lib/shell.js');
     assert.equal(await requireSession('systems-lab'), 'review');
     assert.equal(globalThis.window.apexSupabase, null);
     assert.equal(store.get('apex-systems-lab-review'), '1');
@@ -260,7 +261,7 @@ test('learning levels separate exposure, completion, knowledge and application, 
 // ------------------------------------------------------------------------------------------- readiness isolation
 test('Systems Lab code never writes ACS evidence or touches readiness', () => {
   for (const f of ['lib/progress.js', 'lib/diagnose.js', 'lib/track.js', 'app.js', 'o360-app.js', 'hub.js']) {
-    const src = read(`${SITE}/systems-lab/${f}`).replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const src = read(`${LAB_ROOT}/systems-lab/${f}`).replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const bad of ['task_evidence', 'record_task_evidence', 'readiness_snapshot', 'compute_readiness', 'portal_question_progress', 'portal_scenario_progress', 'entitlement']) {
       assert.ok(!src.includes(bad), `${f} references ${bad}`);
     }
@@ -287,12 +288,12 @@ test('every Systems Lab event is in the portal allowlist, and every lab page loa
   const allow = read(`${SITE}/analytics-events.js`);
   for (const e of LAB_EVENTS) assert.ok(allow.includes(`'${e}'`), e);
   for (const page of ['index.html', 'pitot-static.html', 'o360-engine.html']) {
-    const html = read(`${SITE}/systems-lab/${page}`);
+    const html = read(`${LAB_ROOT}/systems-lab/${page}`);
     assert.ok(html.indexOf('portal-supabase.js') < html.indexOf('analytics-events.js'), `${page}: analytics after supabase`);
   }
   // no per-frame or per-input events: only once()/always() call sites, none inside frame/render/input handlers
   for (const f of ['app.js', 'o360-app.js']) {
-    const src = read(`${SITE}/systems-lab/${f}`);
+    const src = read(`${LAB_ROOT}/systems-lab/${f}`);
     const body = (name) => (src.match(new RegExp(`function ${name}\\([^)]*\\) \\{[\\s\\S]*?\\n\\}`)) || [''])[0];
     for (const fn of ['frame', 'render']) assert.ok(!/labTracker|apexTrack/.test(body(fn)), `${f} ${fn}() must not track`);
   }
@@ -315,7 +316,7 @@ test('hub model: real progress only, both labs linked in production, continue-le
   const done = buildHubModel(registry, { lessonRows: [{ lesson_id: 'lab-pitot-static/guided', step_index: 7, completed: true, updated_at: '2026-12-04T00:00:00Z' }], attempts: [] }, PROD, ids);
   assert.equal(done.next.mode, 'check');
   assert.equal(checkStatus({ attempts: 1, passed: false }), 'Attempted (1 try)');
-  assert.ok(!/%/.test(read(`${SITE}/systems-lab/hub.js`).replace(/\/\/.*$/gm, '')), 'no percentages anywhere in the hub');
+  assert.ok(!/%/.test(read(`${LAB_ROOT}/systems-lab/hub.js`).replace(/\/\/.*$/gm, '')), 'no percentages anywhere in the hub');
 });
 
 // ------------------------------------------------------------------------------------------- components + disposal
@@ -334,7 +335,7 @@ test('disposeScene frees each geometry, material and texture exactly once', () =
 });
 
 test('lab pages load no third-party analytics or advertising tags (lab events stay first-party)', () => {
-  const dir = new URL('../../site/systems-lab/', import.meta.url);
+  const dir = new URL('../../premium/systems-lab/', import.meta.url);
   const files = ['index.html', 'pitot-static.html', 'o360-engine.html', 'app.js', 'hub.js', 'o360-app.js',
     ...fs.readdirSync(new URL('lib/', dir)).map((f) => `lib/${f}`)];
   const thirdParty = /googletagmanager|gtag\/js|\bgtag\(|connect\.facebook|\bfbq\(|clarity\.ms|analytics\.tiktok|\bttq\.|snap\.licdn|doubleclick/;

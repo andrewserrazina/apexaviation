@@ -7,20 +7,30 @@ import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { packageSite, resolveChannel, productionAllowlist, productionRegistry } from '../../scripts/systems-lab/package-site.mjs';
-import { buildHubModel } from '../../site/systems-lab/hub.js';
+import { packageSite, resolveChannel, productionAllowlist, productionRegistry, premiumBundle } from '../../scripts/systems-lab/package-site.mjs';
+import { buildHubModel } from '../../premium/systems-lab/hub.js';
 import { approvalDigest } from './tools/approval-digest.mjs';
 import { approvalProblems } from './tools/approval-record.mjs';
+import { releasePins } from './tools/release-pins.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const SITE = path.join(ROOT, 'site');
-const LAB = path.join(SITE, 'systems-lab');
-const registry = JSON.parse(fs.readFileSync(path.join(LAB, 'content/labs.json'), 'utf8'));
+const RAW_SITE = path.join(ROOT, 'site');
+const PREMIUM = path.join(ROOT, 'premium/systems-lab');
+const registry = JSON.parse(fs.readFileSync(path.join(PREMIUM, 'content/labs.json'), 'utf8'));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'apex-pkg-'));
 const PROD = path.join(tmp, 'prod');
 const PREVIEW = path.join(tmp, 'preview');
-const prodReport = packageSite({ src: SITE, out: PROD, channel: 'production' });
-packageSite({ src: SITE, out: PREVIEW, channel: 'preview' });
+const prodReport = packageSite({ src: RAW_SITE, out: PROD, channel: 'production' });
+packageSite({ src: RAW_SITE, out: PREVIEW, channel: 'preview' });
+// PROD becomes everything production can deliver: the static artifact plus the function bundle.
+for (const [key, data] of Object.entries(premiumBundle({ src: RAW_SITE }))) {
+  const file = path.join(PROD, 'systems-lab', key);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, Buffer.from(data, 'base64'));
+}
+// The full source tree (site plus premium), as a review preview lays it out.
+const SITE = PREVIEW;
+const LAB = path.join(SITE, 'systems-lab');
 
 const walk = (dir, base = dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
   const p = path.join(dir, e.name);
@@ -31,6 +41,7 @@ const prodFiles = walk(PROD);
 
 const R5 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/LAB002_R5_RELEASE.json'), 'utf8'));
 const SL001 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE.json'), 'utf8'));
+const SL001_SUPERSEDING = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_APPROVED.json'), 'utf8'));
 const ENGINE_MODES = [...R5.modes, ...SL001.modes];
 
 // What is unreleased today. If a lab or mode is promoted, this list shrinks in the same commit.
@@ -116,23 +127,25 @@ test('production registry: only released labs and modes; both labs linked', () =
   }
 });
 
-test('preview artifact is the full source tree, byte for byte', () => {
-  const previewFiles = walk(PREVIEW);
-  assert.deepEqual(previewFiles.sort(), [...srcFiles].sort());
-  for (const f of previewFiles) assert.ok(fs.readFileSync(path.join(PREVIEW, f)).equals(fs.readFileSync(path.join(SITE, f))), f);
+test('preview artifact is the site plus the premium sources, byte for byte', () => {
+  const expected = new Set([...walk(RAW_SITE), ...walk(PREMIUM).map((f) => `systems-lab/${f}`)]);
+  assert.deepEqual(walk(PREVIEW).sort(), [...expected].sort());
+  for (const f of walk(PREMIUM)) assert.ok(fs.readFileSync(path.join(PREVIEW, 'systems-lab', f)).equals(fs.readFileSync(path.join(PREMIUM, f))), f);
 });
 
 test('packager fails closed on an allowlisted file that does not exist or an import of an excluded file', () => {
   const broken = structuredClone(registry);
   broken.labs[0].assets = [...broken.labs[0].assets, 'lib/missing.js'];
-  const fixture = path.join(tmp, 'fixture');
-  fs.cpSync(SITE, fixture, { recursive: true });
-  fs.writeFileSync(path.join(fixture, 'systems-lab/content/labs.json'), JSON.stringify(broken));
+  const fixture = path.join(tmp, 'fixture/site');
+  const premium = path.join(tmp, 'fixture/premium/systems-lab');
+  fs.cpSync(RAW_SITE, fixture, { recursive: true });
+  fs.cpSync(PREMIUM, premium, { recursive: true });
+  fs.writeFileSync(path.join(premium, 'content/labs.json'), JSON.stringify(broken));
   assert.throws(() => packageSite({ src: fixture, out: path.join(tmp, 'x'), channel: 'production' }), /allowlisted asset not found: lib\/missing\.js/);
-  fs.writeFileSync(path.join(fixture, 'systems-lab/content/labs.json'), JSON.stringify(registry));
-  fs.appendFileSync(path.join(fixture, 'systems-lab/hub.js'), "\nimport('./content/o360-four-stroke-diagnose.json');\n");
+  fs.writeFileSync(path.join(premium, 'content/labs.json'), JSON.stringify(registry));
+  fs.appendFileSync(path.join(premium, 'hub.js'), "\nimport('./content/o360-four-stroke-diagnose.json');\n");
   assert.throws(() => packageSite({ src: fixture, out: path.join(tmp, 'y'), channel: 'production' }), /hub\.js refers to content\/o360-four-stroke-diagnose\.json/);
-  assert.throws(() => packageSite({ src: SITE, out: path.join(SITE, 'dist'), channel: 'production' }), /outside --src/);
+  assert.throws(() => packageSite({ src: RAW_SITE, out: path.join(RAW_SITE, 'dist'), channel: 'production' }), /outside --src/);
 });
 
 test('owner-approved instructional content is unchanged since approval (docs/systems-lab-v0.2/instructor-approval-record.json)', () => {
@@ -141,7 +154,8 @@ test('owner-approved instructional content is unchanged since approval (docs/sys
   assert.equal(record.approver.role, 'owner');
   assert.match(record.source, /did not perform.*independent technical review/);
   for (const c of record.content) {
-    const body = JSON.parse(fs.readFileSync(path.join(ROOT, c.file), 'utf8'));
+    // Approval records keep the path the file had when it was approved.
+    const body = JSON.parse(fs.readFileSync(path.join(ROOT, c.file.replace(/^site\/systems-lab\//, 'premium/systems-lab/')), 'utf8'));
     // Verify December 6 lesson text with its original package reference. R5 pins the new file below.
     if (c.file.endsWith('/o360-four-stroke-lesson.json')) body.package = 'o360-engine/0.1.1';
     const now = approvalDigest(c.file, body);
@@ -157,7 +171,9 @@ test('LAB002-R5 pins the exact web assets and preserves the independent verifica
   assert.deepEqual([...record.modes, ...SL001.modes], Object.keys(engine.modes).filter((k) => engine.modes[k].status === 'released'));
   assert.deepEqual(engine.assets, record.assets.map((a) => a.file));
   for (const asset of record.assets) {
-    const data = fs.readFileSync(path.join(PROD, 'systems-lab', asset.file), 'utf8').replace(/\r\n/g, '\n');
+    // Delivery adds only the session script to a page; everything else must be the pinned bytes.
+    const data = fs.readFileSync(path.join(PROD, 'systems-lab', asset.file), 'utf8').replace(/\r\n/g, '\n')
+      .replace('<script src="/systems-lab-gate.js"></script>\n</body>', '</body>');
     const expected = asset.file === 'o360-app.js' ? asset.reconciliation.sha256 : asset.sha256;
     assert.equal(createHash('sha256').update(data).digest('hex'), expected, asset.file);
     if (asset.file.endsWith('.json')) {
@@ -177,15 +193,15 @@ test('SL001 release record pins the exact Diagnose files and requires the comple
   const approval = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2', SL001.approval_record), 'utf8'));
   const engine = registry.labs.find((l) => l.id === SL001.lab);
   assert.equal(SL001.extends, 'LAB002_R5_RELEASE.json');
-  for (const asset of SL001.assets) {
+  for (const asset of releasePins(SL001, SL001_SUPERSEDING)) {
     const data = fs.readFileSync(path.join(PROD, 'systems-lab', asset.file), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(createHash('sha256').update(data).digest('hex'), asset.sha256, `${asset.file} changed after the release record`);
+    assert.equal(createHash('sha256').update(data).digest('hex'), asset.sha256, `${asset.file} changed after the release record (superseding record: ${SL001_SUPERSEDING.status})`);
     if (asset.file.endsWith('.json')) assert.equal(approvalDigest(asset.file, JSON.parse(data)), asset.content_sha256, asset.file);
   }
   const content = SL001.assets.find((a) => a.file === engine.modes.diagnose.content.replace('/systems-lab/', ''));
   assert.equal(content.content_sha256, approval.content.content_sha256);
   if (SL001.modes.every((m) => engine.modes[m].status === 'released')) {
-    const digest = approvalDigest(approval.content.file, JSON.parse(fs.readFileSync(path.join(ROOT, approval.content.file), 'utf8')));
+    const digest = approvalDigest(approval.content.file, JSON.parse(fs.readFileSync(path.join(ROOT, approval.content.file.replace(/^site\/systems-lab\//, 'premium/systems-lab/')), 'utf8')));
     assert.deepEqual(approvalProblems(approval, digest), [], 'SL001_APPROVAL_RECORD.json does not authorize release');
     assert.match(SL001.owner_release_approval || '', /^\d{4}-\d\d-\d\d$/, 'owner release approval date missing');
     assert.equal(SL001.owner_release_approval, approval.owner_signoff.date);
@@ -197,9 +213,12 @@ test('SL001 release record pins the exact Diagnose files and requires the comple
 test('raw-site exposure owner exception: covers exactly the files the raw site serves beyond the package, nothing more', () => {
   const approval = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2', SL001.approval_record), 'utf8'));
   const gate = approval.gates.production_draft_exclusion;
+  // MEM-036 closed the raw-site exposure: the excepted files are no longer under site/ at all.
+  for (const f of gate.exception?.scope.files ?? []) assert.ok(!fs.existsSync(path.join(RAW_SITE, f)), `${f} is public again`);
   const rawOnly = srcFiles.filter((f) => !prodFiles.includes(f)).sort();
   const differs = srcFiles.filter((f) => prodFiles.includes(f) && !fs.readFileSync(path.join(SITE, f)).equals(fs.readFileSync(path.join(PROD, f))));
-  assert.deepEqual(differs, ['systems-lab/content/labs.json'], 'only the registry may differ between raw and packaged copies');
+  assert.deepEqual(differs.sort(), ['systems-lab/content/labs.json', 'systems-lab/o360-engine.html', 'systems-lab/pitot-static.html', 'systems-lab/index.html'].sort(),
+    'only the registry and the pages (session script added) may differ between source and delivered copies');
   if (gate?.status === 'owner_exception') {
     // Pinned: a new unreleased file reaching the raw site is not covered and fails here.
     assert.deepEqual(rawOnly, [...gate.exception.scope.files].sort(), 'raw-site exposure differs from the owner exception scope');
@@ -211,18 +230,24 @@ test('raw-site exposure owner exception: covers exactly the files the raw site s
 });
 
 test('withdrawing the engine restores both redirects before the catch-all and excludes its assets', () => {
-  const fixture = path.join(tmp, 'withdrawn');
+  const fixture = path.join(tmp, 'withdrawn/site');
+  const premium = path.join(tmp, 'withdrawn/premium/systems-lab');
   const output = path.join(tmp, 'rollback');
-  fs.cpSync(SITE, fixture, { recursive: true });
+  fs.cpSync(RAW_SITE, fixture, { recursive: true });
+  fs.cpSync(PREMIUM, premium, { recursive: true });
   const prior = structuredClone(registry);
   const engine = prior.labs[1];
   engine.status = 'candidate';
-  fs.writeFileSync(path.join(fixture, 'systems-lab/content/labs.json'), JSON.stringify(prior));
+  fs.writeFileSync(path.join(premium, 'content/labs.json'), JSON.stringify(prior));
   packageSite({ src: fixture, out: output, channel: 'production' });
   const rules = fs.readFileSync(path.join(output, '_redirects'), 'utf8').split(/\r?\n/);
   for (const suffix of ['', '.html']) {
     const i = rules.indexOf(engine.href + suffix + '  /systems-lab/  302');
     assert.ok(i >= 0 && i < rules.findIndex((l) => /^\/\*\s/.test(l)));
   }
-  for (const asset of engine.assets) assert.ok(!fs.existsSync(path.join(output, 'systems-lab', asset)));
+  const delivered = Object.keys(premiumBundle({ src: fixture }));
+  for (const asset of engine.assets) {
+    assert.ok(!fs.existsSync(path.join(output, 'systems-lab', asset)), asset);
+    assert.ok(!delivered.includes(asset), `${asset} still deliverable`);
+  }
 });

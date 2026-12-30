@@ -16,7 +16,7 @@ Before writing any copy, the actual current state of Systems Lab was verified di
 
 | Capability | Status found | Evidence |
 |---|---|---|
-| Lab 001 — Pitot-Static System (Explore/Learn/Check) | **Released**, live in production today | `site/systems-lab/pitot-static.html` + `app.js` + `lib/lesson.js` already exist on `main`; linked from the portal nav (`portal.html`) with a "NEW" badge; free for every signed-in member (migration v168's own header comment). |
+| Lab 001 — Pitot-Static System (Explore/Learn/Check) | **Released**, live in production today | `site/systems-lab/pitot-static.html` + `app.js` + `lib/lesson.js` already exist on `main`; linked from the portal nav (`portal.html`) with a "NEW" badge; premium All-Access feature; migration v200 adds server-authoritative entitlement enforcement (migration v168 is historical). |
 | Lab 001 — Diagnose | **Not released** | `diagnose.js` and `pitot-static-diagnose.json` exist only on the still-open `claude/systems-lab-v0.2` branch (PR #362), not on `main`. |
 | Lab 002 — Inside the Engine (o360-engine) | **Exists in code, not publicly promoted** — "in technical review" | `o360-engine.html`/`o360-app.js` exist on `main` but are **not linked anywhere in the portal nav**; reachable only via direct URL or `portal-login.html?dest=systems-lab-o360-engine`. Its own package manifest (`packages/o360-engine/0.1.1/manifest.json`) states explicitly: `"status": "instructor technical review pending"`, `"asset_label": "CANDIDATE: not instructor-approved"`. |
 | Lab 003 — Carburetion | **Not implemented**, planning only | No code anywhere; PR #362 contains only a planning document (`SYSTEMS_LAB_003_CARBURETION_PLAN.md`). |
@@ -172,14 +172,12 @@ Revised the hero note, final-CTA copy, and two FAQ answers (visible text and mat
 JSON-LD, kept word-for-word identical to each other) to describe **current, present-tense free
 access** rather than an implied permanent guarantee:
 
-- Hero: now reads exactly "Start learning for free. Explore the Pitot-Static Systems Lab with your
+- Hero: must not promise free Systems Lab access. Use the approved All-Access enrollment CTA and preview language.
   free Apex Advantage account." as specified.
-- "How do I access Systems Lab?" now reads: "Create a free Apex Advantage account or sign in, and
-  the Pitot-Static System lab is available today from your member portal at no cost." — scoped to
-  Lab 001 specifically and to today, not "every Systems Lab module, forever."
-- No subscription name, price, premium-tier label, or release date was added anywhere — none
-  exists to name, and inventing one would violate the directive's own prohibition.
-- Current free access is unchanged and unrestricted; nothing was gated.
+- "How do I access Systems Lab?" now reads: "Join Apex Advantage All-Access at $19.99/month to use released Systems Lab content;
+  the first module available after joining All-Access at $19.99/month. Preview content may be shown without interactive access.
+- The approved subscription name and price are now used consistently: Apex Advantage All-Access at $19.99/month. No release date or unreleased capability is claimed.
+- Current historical copy is superseded. MEM-036/v200 gates interactive Systems Lab access to All-Access while preserving progress and explicit grants.
 
 ## A2. Internal discoverability — implemented, not just recommended this time
 

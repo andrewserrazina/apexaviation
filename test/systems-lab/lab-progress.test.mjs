@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { attemptRow, viewRow, recordLabAttempt, recordLabView, LAB_IDS } from '../../site/systems-lab/lib/progress.js';
+import { attemptRow, viewRow, recordLabAttempt, recordLabView, LAB_IDS } from '../../premium/systems-lab/lib/progress.js';
 
 const migration = readFileSync(new URL('../../portal/supabase-portal-schema-v168-systems-lab-attempts.sql', import.meta.url), 'utf8');
-const progressSrc = readFileSync(new URL('../../site/systems-lab/lib/progress.js', import.meta.url), 'utf8');
+const progressSrc = readFileSync(new URL('../../premium/systems-lab/lib/progress.js', import.meta.url), 'utf8');
 
 test('lab ids match the table check constraint', () => {
   assert.deepEqual([...LAB_IDS], ['pitot-static', 'o360-four-stroke']);

@@ -3,12 +3,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createCycle, PHASES } from '../../site/systems-lab/lib/o360-cycle.js';
-import { scoreQuiz } from '../../site/systems-lab/lib/lesson.js';
+import { createCycle, PHASES } from '../../premium/systems-lab/lib/o360-cycle.js';
+import { scoreQuiz } from '../../premium/systems-lab/lib/lesson.js';
 
 const read = (p) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-const lesson = JSON.parse(read('../../site/systems-lab/content/o360-four-stroke-lesson.json'));
-const manifest = JSON.parse(read(`../../site/systems-lab/packages/${lesson.package}/manifest.json`));
+const lesson = JSON.parse(read('../../premium/systems-lab/content/o360-four-stroke-lesson.json'));
+const manifest = JSON.parse(read(`../../premium/systems-lab/packages/${lesson.package}/manifest.json`));
 const cycle = createCycle(manifest.model);
 
 test('lesson is a released lesson written against the shipped package', () => {
@@ -70,5 +70,5 @@ test('no claim that the engine is installed in AIR-001 or the Apex fleet', () =>
 test('login sends members back to this lab, and the page uses the same gate', () => {
   const login = read('../../site/portal-login.html');
   assert.match(login, /safeDest === 'systems-lab-o360-engine'[\s\S]{0,80}return 'systems-lab\/o360-engine'/);
-  assert.match(read('../../site/systems-lab/o360-app.js'), /requireSession\('systems-lab-o360-engine'\)/);
+  assert.match(read('../../premium/systems-lab/o360-app.js'), /requireSession\('systems-lab-o360-engine'\)/);
 });

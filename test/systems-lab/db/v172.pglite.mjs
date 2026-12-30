@@ -9,7 +9,7 @@ import { PGlite } from '@electric-sql/pglite';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const [repo] = process.argv.slice(2);
-const P = await import(pathToFileURL(`${repo}/site/systems-lab/lib/progress.js`).href);
+const P = await import(pathToFileURL(`${repo}/premium/systems-lab/lib/progress.js`).href);
 const db = new PGlite();
 const results = []; const ok = (name, pass, detail) => { results.push({ name, pass: !!pass, detail }); if (!pass) console.log('FAIL', name, detail ?? ''); };
 const A = '11111111-1111-4111-8111-111111111111', B = '22222222-2222-4222-8222-222222222222', ADMIN = '33333333-3333-4333-8333-333333333333';
