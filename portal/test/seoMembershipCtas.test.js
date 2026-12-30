@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 const read = name => readFileSync(new URL('../../site/' + name, import.meta.url), 'utf8')
 const slugs = [
+  'private-pilot-acs-study-guide',
   'private-pilot-mock-oral-questions',
   'private-pilot-oral-exam-prep',
   'private-pilot-checkride-study-plan',
