@@ -44,3 +44,9 @@ drop trigger if exists trg_lock_question_discussion_alerts on public.portal_ques
 create trigger trg_lock_question_discussion_alerts
   before insert or update on public.portal_question_discussions
   for each row execute procedure public.lock_question_discussion_alerts();
+
+-- Chat follow-ups are private to the student. DPE question answers stay a shared FAQ.
+drop policy if exists "Any authenticated user can view answered discussions (FAQ)" on public.portal_question_discussions;
+create policy "Any authenticated user can view answered discussions (FAQ)"
+  on public.portal_question_discussions for select to authenticated
+  using (status = 'answered' and question_id <> 'ask_andrew');

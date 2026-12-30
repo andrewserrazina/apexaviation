@@ -29,6 +29,7 @@ describe('v203 database lock', () => {
   it('stops a student inserting an answered row or suppressing alerts', async () => {
     const db = new PGlite()
     await db.exec(`
+      create role authenticated;
       create schema auth;
       create function auth.uid() returns uuid language sql as
         $f$ select nullif(current_setting('test.uid', true), '')::uuid $f$;

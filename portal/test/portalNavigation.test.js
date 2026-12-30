@@ -77,12 +77,12 @@ describe('navigation destination audit', () => {
     expect(document.getElementById('moreToolsToggle').getAttribute('aria-expanded')).toBe('false')
   })
 
-  it('Ask Andrew stays admin-preview only: hidden by default, labelled preview, inside the secondary group', () => {
+  it('Ask Andrew is members-only: hidden by default, inside the secondary group', () => {
     const ask = document.getElementById('askAndrewNavItem')
     expect(ask.hidden).toBe(true)
-    expect(ask.textContent).toMatch(/admin preview/i)
+    expect(ask.textContent.trim()).toBe('Ask Andrew')
     expect(document.getElementById('navgroup-more').contains(ask)).toBe(true)
-    expect(js).toContain("id === 'ask-andrew' && member && member.role !== 'admin'")
+    expect(js).toContain("id === 'ask-andrew' && member && member.role !== 'admin' && !member.hasMembership")
   })
 
   it('conditional items keep their ids and hidden-by-default behaviour', () => {

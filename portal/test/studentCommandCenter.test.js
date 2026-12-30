@@ -267,27 +267,25 @@ describe('trainingTools (locked and unreleased features)', () => {
     expect(byId(tools, 'acs-mastery').status).toBe('unavailable')
   })
 
-  it('Ask Andrew is unreleased to students: not a link, not "available", no live-response promise', () => {
+  it('Ask Andrew is an All-Access benefit: not a control for non-members', () => {
     ;[lockedAccess(), unlockedAccess()].forEach((access) => {
-      const tile = byId(CC.trainingTools({ ...access, ...base, isAdmin: false }), 'ask-andrew')
-      expect(tile.name).toBe('Ask Andrew')
-      expect(tile.status).toBe('unavailable')
-      expect(tile.statusLabel).toBe('Not yet available')
-      expect(tile.target).toEqual({ type: 'none' })
-      expect(tile.description).not.toMatch(/live|instant|24\/7|real-time|chat with/i)
+      const tile = byId(CC.trainingTools({ ...access, ...base, isAdmin: false, isMember: false }), 'ask-andrew')
+      expect(tile).toMatchObject({ status: 'unavailable', statusLabel: 'All-Access', target: { type: 'none' } })
     })
   })
 
-  it('Ask Andrew only mentions the per-question form when the student can actually reach the question bank', () => {
+  it('Ask Andrew only mentions the per-question form when the student can reach the question bank', () => {
     const paid = byId(CC.trainingTools({ ...unlockedAccess(), ...base }), 'ask-andrew')
     const free = byId(CC.trainingTools({ ...lockedAccess(), ...base }), 'ask-andrew')
     expect(paid.description).toMatch(/DPE Question Bank/)
     expect(free.description).not.toMatch(/Question Bank/)
   })
 
-  it('Ask Andrew opens the existing section only for admins, labelled as a preview', () => {
-    const tile = byId(CC.trainingTools({ ...unlockedAccess(), ...base, isAdmin: true }), 'ask-andrew')
-    expect(tile).toMatchObject({ status: 'preview', statusLabel: 'Admin preview', target: { type: 'section', value: 'ask-andrew' } })
+  it('Ask Andrew opens for members and admins', () => {
+    ;[{ isMember: true }, { isAdmin: true }].forEach((who) => {
+      const tile = byId(CC.trainingTools({ ...unlockedAccess(), ...base, ...who }), 'ask-andrew')
+      expect(tile).toMatchObject({ status: 'available', target: { type: 'section', value: 'ask-andrew' } })
+    })
   })
 
   it('Systems Lab reports only real self-check results', () => {
@@ -653,7 +651,7 @@ describe('authentication, authorization and entitlement preservation', () => {
   it('gated sections list is unchanged and still enforced in showSection()', () => {
     expect(js).toContain("var GATED_SECTIONS = ['checkride-prep', 'dpe-library', 'ai-dpe-practice', 'scenarios', 'progress', 'vault', 'missions', 'pilot-journey', 'checkride-binder'];")
     expect(js).toContain('if (member && !member.checkridePrepUnlocked && GATED_SECTIONS.indexOf(id) !== -1) {')
-    expect(js).toContain("if (id === 'ask-andrew' && member && member.role !== 'admin') id = 'dashboard';")
+    expect(js).toContain("if (id === 'ask-andrew' && member && member.role !== 'admin' && !member.hasMembership) id = 'dashboard';")
   })
   it('entitlements still come only from the server-verified get-portal-access result, failing closed', () => {
     const fn = extractFunction(js, 'function loadServerAccess()')
