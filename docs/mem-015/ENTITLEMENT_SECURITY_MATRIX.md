@@ -35,7 +35,7 @@ Eligibility approval process: an owner-approved catalog fixture/release decision
 | `get-study-pack-content`, `mobile-library` content | `requireStudyPackAccess()`; existing `has_study_pack_entitlement()` for historical pack scope, otherwise `capability_catalog` key `study_pack:<pack_id>:version:<published_version>` plus central membership state; both require the exact matching published version | No content for another profile, revoked pack, expired membership, excluded/missing/unreleased/malformed approval, unpublished content, or resolver/RPC failure |
 | `get-checkride-binder-content`, `checkride-prep` | Existing resolver plus certificate/session ownership checks | No binder/session data or write across profile ids |
 | `mobile-bootstrap` | Central resolver; premium detail is response-gated | Free bootstrap cannot leak readiness snapshot, weak areas, or daily drill detail |
-| Systems Lab direct tables | Existing RLS and free classification | Client cannot insert/read another profile's attempts; self-checks cannot become readiness evidence |
+| Systems Lab direct tables | MEM-036 server entitlement gate plus restrictive RLS | Free/expired/revoked callers cannot read or write lab data; historical grants, admin preview, and saved records remain scoped correctly |
 | Webhook/reconciliation | Signed provider event, subscription match, idempotency ledger, stale-event ordering, reducer/store | Valid event for another identity/subscription cannot grant; duplicate/stale/refund/dispute behavior remains idempotent |
 
 ## Test obligations

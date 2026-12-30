@@ -11,7 +11,7 @@ Evidence source: read-only Supabase queries against project `wqzfhcjsfzwrimvsudx
 | Private Pilot Checkride Prep Pack | `checkride:private_airplane`; `checkride_products.certificate_key=private_airplane`; prefix `PPL` | Product exists; `dpe_questions` has 400 private-pilot rows; 464 total DPE rows; 166 scenario rows; active ACS version is FAA-S-ACS-6C | Catalog row exists, released, `member_eligible=true` |
 | Private Pilot Question Bank | `dpe_questions` for the private-pilot surface; served through the existing premium resolver/functions | 400 private-pilot rows; server-side premium access paths are documented in MEM-015 | Covered by the Checkride capability; no separate catalog row was observed |
 | Checkride Scenarios | `dpe_questions.is_scenario=true` on the DPE surface | 166 scenario rows; `portal_scenario_progress` has 0 rows in the aggregate check | Covered by the Checkride capability; no separate catalog row was observed |
-| Systems Lab | `systems_lab_attempts` / existing Systems Lab static and interactive surfaces | Table exists; 1 aggregate attempt row; existing policy classifies Systems Lab as free authenticated learning | Free; not a membership catalog item |
+| Systems Lab | `systems_lab_attempts` / existing Systems Lab static and interactive surfaces | Table exists; access is now server-authoritative through the MEM-036 entitlement gate, with RLS for direct requests | Included with All-Access at $19.99/month for active, canceling, and grace members; historical purchases/admin preview remain separate |
 | Readiness Assessments and Progress Tools | `readiness_snapshots`, `portal_practice_attempts`, `mobile-readiness` and related server paths | 44 readiness snapshots; 30 practice attempts, 22 completed; existing resolver gates premium detail | Membership-included through the central Checkride/readiness resolver where released; no separate catalog row observed |
 | ACS Mastery / Explorer | `acs_versions` and existing ACS resolver/catalog controls | One active version: `private_pilot` / `FAA-S-ACS-6C`; all three checkride products report `is_public=false`; no released ACS capability row observed | Not approved for public membership access until an explicit released, member-eligible catalog entry exists |
 
@@ -38,7 +38,7 @@ No catalog population change is authorized or required for the currently release
 - Membership authorization is server-side through `_shared/entitlements.ts` and the premium access gates.
 - Study Packs require exact `study_pack:<pack_id>:version:<published_version>` approval plus released/published version checks.
 - Historical standalone entitlements remain independent and pack-specific.
-- Systems Lab remains free and RLS-scoped to the authenticated profile.
+- Systems Lab is an All-Access benefit and remains RLS-scoped to the authenticated profile; free accounts retain records but not interactive access.
 - ACS draft/admin preview is not commercial membership access.
 
 ## Current activation blockers

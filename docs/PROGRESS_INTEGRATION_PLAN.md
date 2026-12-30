@@ -71,7 +71,7 @@ comment on table public.systems_lab_attempts is
 
 - **Viewed** for a lab: upsert `portal_lesson_progress` with `lesson_id = 'lab-<lab_id>'` (`last_viewed_at`),
   through the existing `upsertRow()` pattern. Not in `LESSON_LIST`, so ACS Lesson progress is unaffected.
-- Free for every authenticated member (owner decision 2026-11-30): RLS is per member, no entitlement check.
+- Historically free for authenticated members; superseded by MEM-036/v200 premium entitlement enforcement. RLS remains per member and now also requires Systems Lab entitlement.
 - ACS link is **navigational only**: labs map to I.G Operation of Systems (`aircraft-systems`), so the weak-area
   row for that category gains a "Systems Lab" link. No score flows the other way.
 - Analytics keep using `apexTrack('systems_lab_quiz_completed', …)`; add `lab_version`.

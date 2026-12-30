@@ -45,7 +45,7 @@ describe('loadResolvedAccess', () => {
     }, calls)
     const access = await loadResolvedAccess(client, 'u1', { membershipEnabled: false, now: NOW })
     expect(access.has('private_checkride_pack')).toBe(false)
-    expect(calls.sort()).toEqual(['portal_access_purchases', 'profiles'])
+    expect(calls.sort()).toEqual(['capability_catalog', 'portal_access_purchases', 'profiles', 'systems_lab_grants'])
   })
 
   it('grants an active member when the gate is on', async () => {
@@ -70,6 +70,17 @@ describe('loadResolvedAccess', () => {
     const access = await loadResolvedAccess(client, 'u1', { membershipEnabled: true, now: NOW })
     expect(access.has('private_checkride_pack')).toBe(true)
     expect(access.has('ask_andrew')).toBe(false)
+  })
+
+  it('loads explicit Systems Lab grants even when the membership release gate is off', async () => {
+    const client = fakeClient({
+      profiles: { data: { role: 'student', checkride_prep_unlocked: false } },
+      portal_access_purchases: { data: [] },
+      systems_lab_grants: { data: [{ profile_id: 'u1', revoked_at: null }] },
+      capability_catalog: { data: [{ resource_key: 'systems_lab', released_at: '2026-01-01T00:00:00Z', member_eligible: true, standalone_capability: null }] },
+    })
+    const access = await loadResolvedAccess(client, 'u1', { membershipEnabled: false, now: NOW })
+    expect(access.canAccessResource('systems_lab')).toBe(true)
   })
 
   it('denies a user with no records', async () => {

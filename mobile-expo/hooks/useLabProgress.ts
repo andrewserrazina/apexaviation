@@ -5,12 +5,13 @@ import { localProgress, sync } from '../lib/systemsLab/progress'
 
 type Snapshot = Awaited<ReturnType<typeof localProgress>>
 
-export function useLabProgress(user: string) {
+export function useLabProgress(user: string, enabled = true) {
   const online = useIsOnline()
   const [data, setData] = useState<Snapshot>()
   const [warning, setWarning] = useState('')
   const generation = useRef(0)
   const refresh = useCallback(async () => {
+    if (!enabled) return
     const id = ++generation.current
     const current = () => id === generation.current
     const offline = async () => {
@@ -35,8 +36,9 @@ export function useLabProgress(user: string) {
     } finally {
       clearTimeout(timer)
     }
-  }, [online, user])
+  }, [online, user, enabled])
   useFocusEffect(useCallback(() => {
+    if (!enabled) return
     void refresh()
     return () => { generation.current++ }
   }, [refresh]))

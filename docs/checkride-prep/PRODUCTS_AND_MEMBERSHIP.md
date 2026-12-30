@@ -22,7 +22,7 @@ functions, the ACS Mastery Guide and other eligible digital resources. This repl
 |---|---|---|
 | Monthly price | $19.99 | Built checkout charges $19; the membership proposal (branch `claude/apex-advantage-membership-architecture`, 2026-12-06) records $14.99 pending approval |
 | Annual plan | Not stated | Built: $190. Proposal: $149.99 |
-| Systems Lab | Included | Proposal: foundational labs stay free |
+| Systems Lab | Included with All-Access at $19.99/month | Current owner decision: active, canceling, and grace members; historical purchases/admin preview remain separate |
 | AI features (Ask Andrew, AI CFI, oral) | Not stated | Proposal: separate decision, because each use costs money |
 | ACS Mastery Guide | Included | No in-repo product or entitlement for it was found |
 

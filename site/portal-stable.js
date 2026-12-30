@@ -3519,7 +3519,8 @@
   /* ══════════════════════════════════════════════════════════════
      PROGRESS TRACKING
      ══════════════════════════════════════════════════════════════ */
-  // Systems Labs (docs/SYSTEMS_LAB.md). Product policy: premium All-Access capability; enforcement is not yet live (PR #482). `listed` labs always appear on
+  // Systems Labs (docs/SYSTEMS_LAB.md). Server-authoritative entitlement gating controls access;
+  // `listed` labs appear only after the access check succeeds.
   // the Progress page; an unlisted (candidate) lab appears only once the member has used it. Results are
   // browser-scored SELF-CHECKS (systems_lab_attempts, v168): shown here, never fed to readiness.
   var SYSTEMS_LABS = [

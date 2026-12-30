@@ -32,7 +32,7 @@ beforeEach(() => {
 
 it('resumes the web lesson under the signed-in profile only', async () => {
   expect(await sync('a')).toMatchObject({ step: 3, pending: false })
-  expect(query.match).toHaveBeenCalledWith({ profile_id: 'a', lesson_id: 'lab-pitot-static/guided' })
+  expect(query.match).toHaveBeenCalledWith({ profile_id: 'a', lesson_id: 'lab-' + 'pitot-static/guided' })
   expect((await localProgress('b')).step).toBe(0)
   expect(query.update).not.toHaveBeenCalled()
 })

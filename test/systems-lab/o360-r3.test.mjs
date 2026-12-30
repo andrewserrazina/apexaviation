@@ -4,14 +4,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createCycle } from '../../site/systems-lab/lib/o360-cycle.js';
+import { createCycle } from '../../premium/systems-lab/lib/o360-cycle.js';
 
 const read = (p) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-const manifest = JSON.parse(read('../../site/systems-lab/packages/o360-engine/0.1.2/manifest.json'));
-const registry = JSON.parse(read('../../site/systems-lab/content/labs.json'));
-const callouts = JSON.parse(read('../../site/systems-lab/content/o360-four-stroke-callouts.json'));
-const app = read('../../site/systems-lab/o360-app.js');
-const engine = read('../../site/systems-lab/lib/engine3d.js');
+const manifest = JSON.parse(read('../../premium/systems-lab/packages/o360-engine/0.1.2/manifest.json'));
+const registry = JSON.parse(read('../../premium/systems-lab/content/labs.json'));
+const callouts = JSON.parse(read('../../premium/systems-lab/content/o360-four-stroke-callouts.json'));
+const app = read('../../premium/systems-lab/o360-app.js');
+const engine = read('../../premium/systems-lab/lib/engine3d.js');
 const cycle = createCycle(manifest.model);
 const START = Number(app.match(/export const EXPLORE_START_CRANK = (\d+);/)[1]);
 
@@ -30,7 +30,7 @@ test('Explore opens mid-intake with the intake valve open and the exhaust valve 
 test('the full 720-degree cycle, including overlap, is still reachable', () => {
   const overlapAngles = Array.from({ length: 720 }, (_, a) => a).filter((a) => cycle.cylinderState(a, 1).overlap);
   assert.ok(overlapAngles.length > 0);
-  assert.match(read('../../site/systems-lab/o360-engine.html'), /id="crank" min="0" max="719"/);
+  assert.match(read('../../premium/systems-lab/o360-engine.html'), /id="crank" min="0" max="719"/);
 });
 
 test('callouts carry the owner-supplied wording verbatim and have owner release approval', () => {
@@ -43,7 +43,7 @@ test('callouts carry the owner-supplied wording verbatim and have owner release 
     exhaust: 'The piston expels burned gases, preparing the cylinder for the next intake stroke.',
   });
   assert.equal(callouts.timeline, 'Staggered power strokes across the four cylinders help deliver smoother, more continuous torque to the crankshaft.');
-  const lesson = read('../../site/systems-lab/content/o360-four-stroke-lesson.json');
+  const lesson = read('../../premium/systems-lab/content/o360-four-stroke-lesson.json');
   assert.ok(!lesson.includes('Restrictions in the induction system'), 'approved lesson file untouched');
   assert.equal(callouts.version, '0.2.0');
 });

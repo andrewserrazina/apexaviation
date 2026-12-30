@@ -5,11 +5,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import * as S from '../../site/systems-lab/lib/pitot-static-sim.js';
+import * as S from '../../premium/systems-lab/lib/pitot-static-sim.js';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const FX = JSON.parse(readFileSync(here('./fixtures/pitot-static-0.1.0.reference.json'), 'utf8'));
-const MANIFEST = JSON.parse(readFileSync(here('../../site/systems-lab/packages/pitot-static/0.1.0/manifest.json'), 'utf8'));
+const MANIFEST = JSON.parse(readFileSync(here('../../premium/systems-lab/packages/pitot-static/0.1.0/manifest.json'), 'utf8'));
 
 // "Material" disagreement thresholds. Observed errors are float-rounding level (see the report test below).
 const TOL = { asi_kt: 0.01, altimeter_ft: 0.01, vsi_fpm: 0.05, pa: 1e-3 };
@@ -20,7 +20,7 @@ test('fixtures and manifest describe the same physics constants as the port', ()
   assert.equal(FX.model.drain_tau_s, S.DRAIN_TAU_S);
   for (const [k, v] of Object.entries({ p0_pa: S.P0_PA, a0_ms: S.A0_MS, isa_k_per_m: S.ISA_K, isa_n: S.ISA_N,
     vsi_tau_s: S.VSI_TAU_S, drain_tau_s: S.DRAIN_TAU_S })) assert.equal(MANIFEST.model[k], v, k);
-  const pkgModes = JSON.parse(readFileSync(here('../../site/systems-lab/packages/pitot-static/0.1.0/scenarios.json'), 'utf8')).modes;
+  const pkgModes = JSON.parse(readFileSync(here('../../premium/systems-lab/packages/pitot-static/0.1.0/scenarios.json'), 'utf8')).modes;
   assert.deepEqual(JSON.parse(JSON.stringify(S.MODES)), pkgModes);
 });
 

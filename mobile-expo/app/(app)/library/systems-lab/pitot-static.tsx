@@ -7,6 +7,7 @@ import { Button } from '../../../../components/Button'
 import { ErrorState, LoadingState } from '../../../../components/StateViews'
 import { colors } from '../../../../constants/theme'
 import { useAuth } from '../../../../contexts/AuthContext'
+import { useBootstrapContext } from '../../../../contexts/BootstrapContext'
 import { useLabProgress } from '../../../../hooks/useLabProgress'
 import { prepareLab } from '../../../../lib/systemsLab/assets'
 import { receiver } from '../../../../lib/systemsLab/bridge'
@@ -34,15 +35,18 @@ function Player({ user, retry }: { user: string; retry: () => void }) {
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const [storageError, setStorageError] = useState(false)
-  const { data, warning, refresh } = useLabProgress(user)
+  const access = useBootstrapContext().data?.access
+  const denied = access?.systems_lab_access === false
+  const { data, warning, refresh } = useLabProgress(user, !denied)
   const receive = useMemo(() => receiver(uri), [uri])
   const source = useMemo(() => ({ uri }), [uri])
 
   useEffect(() => {
     let mounted = true
+    if (denied) return () => { mounted = false }
     prepareLab().then(path => { if (mounted) setUri(path) }, () => { if (mounted) setFailed(true) })
     return () => { mounted = false }
-  }, [])
+  }, [denied])
   useEffect(() => {
     if (ready || failed) return
     const timeout = setTimeout(() => setFailed(true), 20000)
@@ -108,6 +112,7 @@ function Player({ user, retry }: { user: string; retry: () => void }) {
     }
   }
   const fail = () => setFailed(true)
+  if (denied) return <ErrorState message="Systems Lab is included with Apex Advantage All-Access at $19.99/month. Existing standalone purchases and saved records are preserved." />
   if (failed || (!data && warning)) return <ErrorState message="The lab could not load. Check device storage and try again." onRetry={retry} />
   return (
     <View style={styles.fill}>

@@ -5,7 +5,7 @@ import { supabase } from '../supabase'
 import type { Answer } from './bridge'
 
 const store = new LargeSecureStore()
-const lesson = 'lab-pitot-static/guided'
+const lesson = 'lab-' + release.id + '/guided'
 const table = 'portal_lesson_progress'
 type Position = { step_index: number; completed: boolean; content_version: string; updated_at: string }
 type Attempt = { client_attempt_id: string; results: Answer[]; score: number; passed: boolean; lab_version: string }

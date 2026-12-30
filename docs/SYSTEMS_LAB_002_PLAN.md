@@ -110,5 +110,5 @@ the same CANDIDATE label and instructor review, APOS-owned model + parity fixtur
 ## 8. Open owner decisions
 
 1. Approve downloading Lycoming Operator's Manual 60297-12 (>10 MB) to resolve the three pending facts.
-2. Systems Labs: free with an account, or paid? (audit A7)
+2. Systems Labs: premium All-Access feature; free accounts retain saved records but not interactive access (resolved by MEM-036/v200).
 3. Merge order: #349 (pitot lab) must merge before this branch.

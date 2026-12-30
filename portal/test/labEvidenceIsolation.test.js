@@ -28,9 +28,16 @@ const sqlFiles = [
   ...readdirSync(path.join(REPO, 'portal')).filter((f) => f.endsWith('.sql')).map((f) => path.join(REPO, 'portal', f)),
   ...walk(path.join(REPO, 'supabase'), ['.sql']),
 ]
+// MEM-036: systems-lab-assets delivers lab files; its own test below keeps it away from evidence and attempts.
+const ASSET_FUNCTION = path.join(REPO, 'portal/supabase/functions/systems-lab-assets')
 const functionFiles = walk(path.join(REPO, 'portal/supabase/functions'), ['.ts', '.sql'])
+  .filter((f) => !f.startsWith(ASSET_FUNCTION + path.sep))
 
 const LAB_MIGRATIONS = ['supabase-portal-schema-v168-systems-lab-attempts.sql', 'supabase-portal-schema-v172-systems-lab-progress.sql']
+const ENTITLEMENT_MIGRATIONS = [
+  'supabase-portal-schema-v200-systems-lab-entitlement.sql',
+  'supabase-portal-schema-v200-systems-lab-entitlement.rollback.sql',
+]
 
 const tracked = '20261214191000_v186_systems_lab_guided_progress.sql'
 const mirror = 'supabase-portal-schema-v186-systems-lab-guided-progress.sql'
@@ -38,12 +45,12 @@ const mirror = 'supabase-portal-schema-v186-systems-lab-guided-progress.sql'
 describe('lab data never reaches readiness', () => {
   it('only the registered lab migrations mention Systems Lab tables in SQL', () => {
     const hits = sqlFiles.filter((f) => LAB_MARKERS.test(read(f))).map((f) => path.basename(f)).sort()
-    expect(hits).toEqual([...LAB_MIGRATIONS, mirror, tracked].sort())
+    expect(hits).toEqual([...LAB_MIGRATIONS, ...ENTITLEMENT_MIGRATIONS, mirror, tracked].sort())
   })
 
   it('no SQL that writes evidence or computes readiness references lab data', () => {
     // v168/v172 are checked by their own test below (their comments explain they never write task_evidence).
-    const evidenceSql = sqlFiles.filter((f) => !LAB_MIGRATIONS.includes(path.basename(f)) && /task_evidence|compute_readiness_snapshot/.test(read(f)))
+    const evidenceSql = sqlFiles.filter((f) => !LAB_MIGRATIONS.includes(path.basename(f)) && !ENTITLEMENT_MIGRATIONS.includes(path.basename(f)) && /task_evidence|compute_readiness_snapshot/.test(read(f)))
     expect(evidenceSql.length).toBeGreaterThan(5)
     for (const f of evidenceSql) expect(read(f), path.basename(f)).not.toMatch(LAB_MARKERS)
   })
@@ -51,6 +58,12 @@ describe('lab data never reaches readiness', () => {
   it('no edge function references lab data (incl. mobile-readiness)', () => {
     expect(functionFiles.length).toBeGreaterThan(10)
     for (const f of functionFiles) expect(read(f), path.relative(REPO, f)).not.toMatch(LAB_MARKERS)
+  })
+
+  it('the lab delivery function reads no lab progress and writes nothing', () => {
+    for (const name of ['handler.ts', 'index.ts']) {
+      expect(read(path.join(ASSET_FUNCTION, name))).not.toMatch(/task_evidence|readiness|systems_lab_attempts|portal_lesson_progress|\.(insert|update|upsert|delete|rpc)\(/)
+    }
   })
 
   it('v186 adds only the guided progress trigger and no readiness or attempt privileges', () => {
@@ -70,6 +83,11 @@ describe('lab data never reaches readiness', () => {
     expect(m).not.toMatch(/insert into public\.task_evidence|record_task_evidence/i)
     expect(m).not.toMatch(/for (update|delete|all)\b/i)
     expect(m).toMatch(/NOT ACS evidence/)
+  })
+
+  it.each(ENTITLEMENT_MIGRATIONS)('%s keeps Systems Lab entitlement SQL isolated from readiness and ACS evidence', (file) => {
+    const m = read(path.join(REPO, 'portal', file))
+    expect(m).not.toMatch(/task_evidence|compute_readiness_snapshot|readiness/i)
   })
 
   it("the portal's fallback readiness formula ignores lessons and labs", () => {

@@ -3,10 +3,10 @@ name: Systems Lab CI
 on:
   push:
     branches: [main]
-    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'supabase/migrations/*v186_systems_lab_guided_progress.sql', 'portal/supabase-portal-schema-v186-systems-lab-guided-progress.sql', 'scripts/systems-lab/**', 'docs/systems-lab-v0.2/instructor-approval-record.json', 'site/_redirects', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
+    paths: ['site/systems-lab/**', 'premium/systems-lab/**', 'site/systems-lab-*.js', 'portal/supabase/functions/systems-lab-assets/**', 'test/systems-lab/**', 'supabase/migrations/*v186_systems_lab_guided_progress.sql', 'portal/supabase-portal-schema-v186-systems-lab-guided-progress.sql', 'scripts/systems-lab/**', 'docs/systems-lab-v0.2/instructor-approval-record.json', 'site/_redirects', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
   pull_request:
     branches: [main]
-    paths: ['site/systems-lab/**', 'test/systems-lab/**', 'supabase/migrations/*v186_systems_lab_guided_progress.sql', 'portal/supabase-portal-schema-v186-systems-lab-guided-progress.sql', 'scripts/systems-lab/**', 'docs/systems-lab-v0.2/instructor-approval-record.json', 'site/_redirects', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
+    paths: ['site/systems-lab/**', 'premium/systems-lab/**', 'site/systems-lab-*.js', 'portal/supabase/functions/systems-lab-assets/**', 'test/systems-lab/**', 'supabase/migrations/*v186_systems_lab_guided_progress.sql', 'portal/supabase-portal-schema-v186-systems-lab-guided-progress.sql', 'scripts/systems-lab/**', 'docs/systems-lab-v0.2/instructor-approval-record.json', 'site/_redirects', 'site/portal.html', 'site/portal-login.html', '.github/workflows/systems-lab-ci.yml']
 
 jobs:
   physics-parity-and-content:

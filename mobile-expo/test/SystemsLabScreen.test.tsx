@@ -12,6 +12,7 @@ const mockTrack = jest.fn()
 const mockSave = jest.fn()
 const mockPrepare = jest.fn()
 let mockUser = 'user'
+let mockLabAccess = true
 let mockFocus: () => () => void
 let mockProps: {
   onMessage: (e: { nativeEvent: { url: string; data: string } }) => void
@@ -34,7 +35,9 @@ jest.mock('../lib/systemsLab/progress', () => ({
   saveView: async () => {},
 }))
 jest.mock('../hooks/useCheckridePrepPurchase', () => ({}))
-jest.mock('../contexts/BootstrapContext', () => ({}))
+jest.mock('../contexts/BootstrapContext', () => ({
+  useBootstrapContext: () => ({ data: { access: { systems_lab_access: mockLabAccess } } }),
+}))
 jest.mock('react-native-webview', () => {
   const React = require('react')
   const { View } = require('react-native')
@@ -48,10 +51,17 @@ jest.mock('react-native-webview', () => {
 beforeEach(() => {
   jest.clearAllMocks()
   mockUser = 'user'
+  mockLabAccess = true
   mockPrepare.mockResolvedValue(mockUri)
   mockSave.mockResolvedValue(undefined)
 })
 
+it('locks the native lab before preparing interactive assets when the server denies access', async () => {
+  mockLabAccess = false
+  await render(<PitotStatic />)
+  expect(screen.queryByTestId('lab')).toBeNull()
+  expect(mockPrepare).not.toHaveBeenCalled()
+})
 it('does not mount a lab or prepare an asset for a signed-out deep link', async () => {
   mockUser = ''
   await render(<PitotStatic />)

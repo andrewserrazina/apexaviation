@@ -189,6 +189,7 @@ serve(async (req) => {
       },
       access: {
         checkride_prep: resolvedAccess.has('private_checkride_pack'),
+        systems_lab_access: resolvedAccess.canAccessResource('systems_lab'),
         membership: resolvedAccess.membership,
         ground_school_pack: !!profile.private_pilot_ground_school_pack_unlocked,
         study_pack_entitlements: (entitlements || []).map((e: { pack_id: string }) => e.pack_id),

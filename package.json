@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/systems-lab/package-site.mjs --src site --out dist --channel production",
-    "build:systems-lab": "node scripts/systems-lab/package-site.mjs --src site --out dist --channel production"
+    "build:systems-lab": "node scripts/systems-lab/package-site.mjs --src site --out dist --channel production",
+    "build:systems-lab-assets": "node scripts/systems-lab/build-asset-bundle.mjs"
   }
 }

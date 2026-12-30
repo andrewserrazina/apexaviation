@@ -2,7 +2,7 @@
 //
 // Self-checks are scored in the browser, so they are NOT ACS evidence: this module never touches task_evidence or
 // readiness (docs/PROGRESS_INTEGRATION_PLAN.md, docs/systems-lab-v0.2/PROGRESS_AND_MASTERY_DESIGN.md).
-// Every write is best-effort: with no signed-in member, no Supabase client (local testing), or before a migration
+// Every write is best-effort: with no signed-in member, no Supabase client (review mode), or before a migration
 // is applied, it does nothing (or keeps a local copy) and the lab keeps working.
 //
 // Tables:

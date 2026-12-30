@@ -6,6 +6,7 @@ on:
     paths:
       - 'mobile-expo/**'
       - 'site/systems-lab/**'
+      - 'premium/systems-lab/**'
       - 'scripts/systems-lab/package-site.mjs'
       - 'shared/**'
       - '.github/workflows/mobile-ci.yml'
@@ -14,6 +15,7 @@ on:
     paths:
       - 'mobile-expo/**'
       - 'site/systems-lab/**'
+      - 'premium/systems-lab/**'
       - 'scripts/systems-lab/package-site.mjs'
       - 'shared/**'
       - '.github/workflows/mobile-ci.yml'

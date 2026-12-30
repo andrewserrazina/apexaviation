@@ -1,24 +1,29 @@
 #!/usr/bin/env node
-// Release packager for the static site (docs/systems-lab-v0.2/FINAL_INTEGRATION_REVIEW.md, acceptance addendum).
+// Release packager for the static site (docs/SYSTEMS_LAB.md).
 //
-// Copies site/ to an output directory. For the production channel, site/systems-lab/ is reduced to an allowlist
-// built from content/labs.json: the framework files plus the assets of labs and modes whose status is "released".
-// Everything else under site/systems-lab/ (draft or candidate content, unreleased labs) is left out of the artifact,
-// so it cannot be fetched from production by any URL. Hidden navigation is not relied on. Every file outside
-// site/systems-lab/ is copied byte for byte, except _redirects, which gains one rule per unreleased lab page.
+// Premium Systems Lab files live in premium/systems-lab/, outside the static site. site/systems-lab/ holds only
+// the public loader pages, stylesheets and vendor code, so publishing site/ as-is exposes nothing premium.
+//
+//   production: copies site/ to the output directory. Premium files are never copied. The released ones are
+//               delivered by the systems-lab-assets Edge Function (premiumBundle, build-asset-bundle.mjs).
+//   preview:    site/ with premium/systems-lab/ laid over it, for review mode on a branch-preview host.
 //
 //   node scripts/systems-lab/package-site.mjs [--src site] [--out dist] [--channel production|preview]
 //
 // Channel: --channel, else SYSTEMS_LAB_CHANNEL, else Cloudflare Pages' CF_PAGES_BRANCH ("main" = production, any
-// other branch = preview). With none of these it packages for production (fail closed). Any inconsistency
-// (missing asset, import of an excluded file, unknown status) exits non-zero, which fails the build.
+// other branch = preview). With none of these it packages for production (fail closed). A non-main Cloudflare
+// branch with SYSTEMS_LAB_REVIEW_BUILD=1 is packaged as preview whatever --channel says. Any inconsistency
+// (missing asset, import of an excluded file, premium file under site/, unknown status) exits non-zero.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const LAB_DIR = 'systems-lab';
 const STATUSES = new Set(['released', 'candidate', 'draft']);
+/** The only files allowed under site/systems-lab/. Everything there is world-readable. */
+const PUBLIC_FILES = ['index.html', 'pitot-static.html', 'o360-engine.html', 'systems-lab.css', 'o360.css', 'vendor/'];
 
 export function resolveChannel({ arg, env = process.env } = {}) {
+  if (env.SYSTEMS_LAB_REVIEW_BUILD === '1' && env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== 'main') return 'preview';
   const pick = arg || env.SYSTEMS_LAB_CHANNEL;
   if (pick) {
     if (pick !== 'production' && pick !== 'preview') throw new Error(`unknown channel "${pick}"`);
@@ -85,31 +90,26 @@ function references(rel, text) {
   return refs;
 }
 
-export function packageSite({ src, out, channel }) {
-  src = path.resolve(src); out = path.resolve(out);
-  if (out === src || out.startsWith(src + path.sep) || src.startsWith(out + path.sep)) throw new Error('--out must be outside --src');
-  fs.rmSync(out, { recursive: true, force: true });
-  fs.mkdirSync(out, { recursive: true });
-  const files = walk(src);
-  const report = { channel, copied: 0, excluded: [], redirects: [] };
+const premiumDir = (src, premium) => path.resolve(premium || path.join(src, '..', 'premium', LAB_DIR));
 
-  if (channel === 'preview') {
-    for (const f of files) { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.copyFileSync(path.join(src, f), path.join(out, f)); }
-    report.copied = files.length;
-    return report;
-  }
+/** Splits the lab into released and unreleased files and checks the released set is complete and self-contained. */
+function releasePlan(src, premium) {
+  const publicFiles = walk(path.join(src, LAB_DIR));
+  const premiumFiles = walk(premium);
+  const errors = publicFiles.filter((f) => !inAllowlist(f, PUBLIC_FILES))
+    .map((f) => `${f} is under site/${LAB_DIR}/ and therefore public; premium files belong in premium/${LAB_DIR}/`);
 
-  const registry = JSON.parse(fs.readFileSync(path.join(src, LAB_DIR, 'content/labs.json'), 'utf8'));
+  const registry = JSON.parse(fs.readFileSync(path.join(premium, 'content/labs.json'), 'utf8'));
   if (!registry.packaging?.framework?.length) throw new Error('content/labs.json has no packaging.framework allowlist');
   const { keep, excludedLabs } = productionAllowlist(registry);
-  const labFiles = files.filter((f) => f.startsWith(LAB_DIR + '/')).map((f) => f.slice(LAB_DIR.length + 1));
-  const errors = [];
+  const labFiles = [...new Set([...publicFiles, ...premiumFiles])];
   for (const k of keep) if (!labFiles.some((f) => (k.endsWith('/') ? f.startsWith(k) : f === k))) errors.push(`allowlisted asset not found: ${k}`);
 
   const kept = new Set(labFiles.filter((f) => inAllowlist(f, keep)));
   for (const f of kept) {
     if (!/\.(js|mjs|html|css)$/.test(f) || f.startsWith('vendor/')) continue;
-    for (const r of references(f, fs.readFileSync(path.join(src, LAB_DIR, f), 'utf8'))) {
+    const source = premiumFiles.includes(f) ? path.join(premium, f) : path.join(src, LAB_DIR, f);
+    for (const r of references(f, fs.readFileSync(source, 'utf8'))) {
       if (r === '' || r.endsWith('/')) continue;
       if (kept.has(r) || [...kept].some((k) => k.startsWith(r + '/'))) continue;
       // A URL may name a mode's content file whose mode is not released: the code only fetches it when the registry
@@ -119,16 +119,46 @@ export function packageSite({ src, out, channel }) {
     }
   }
   if (errors.length) throw new Error('production package is inconsistent:\n  ' + errors.join('\n  '));
+  return { registry, excludedLabs, kept, premiumFiles };
+}
 
+/** The Edge Function's explicit allowlist: released premium files only, as bundle key -> base64. */
+export function premiumBundle({ src, premium }) {
+  src = path.resolve(src);
+  premium = premiumDir(src, premium);
+  const { registry, kept, premiumFiles } = releasePlan(src, premium);
+  return Object.fromEntries(premiumFiles.filter((f) => kept.has(f)).sort().map((f) => {
+    let data = fs.readFileSync(path.join(premium, f));
+    if (f === 'content/labs.json') data = Buffer.from(JSON.stringify(productionRegistry(registry), null, 2) + '\n');
+    // Added at delivery, not in the source, so owner-pinned page hashes are unaffected.
+    if (f.endsWith('.html')) data = Buffer.from(data.toString('utf8').replace('</body>', '<script src="/systems-lab-gate.js"></script>\n</body>'));
+    return [f, data.toString('base64')];
+  }));
+}
+
+export function packageSite({ src, out, channel, premium }) {
+  src = path.resolve(src); out = path.resolve(out);
+  premium = premiumDir(src, premium);
+  if (out === src || out.startsWith(src + path.sep) || src.startsWith(out + path.sep)) throw new Error('--out must be outside --src');
+  if (premium === out || premium.startsWith(out + path.sep)) throw new Error('--out must not contain the premium sources');
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out, { recursive: true });
+  const files = walk(src);
+  const report = { channel, copied: 0, excluded: [], redirects: [] };
+  const copy = (from, to) => { fs.mkdirSync(path.dirname(path.join(out, to)), { recursive: true }); fs.copyFileSync(from, path.join(out, to)); report.copied++; };
+
+  if (channel === 'preview') {
+    const premiumFiles = walk(premium);
+    for (const f of files) if (!premiumFiles.some((p) => f === `${LAB_DIR}/${p}`)) copy(path.join(src, f), f);
+    for (const p of premiumFiles) copy(path.join(premium, p), `${LAB_DIR}/${p}`);
+    return report;
+  }
+
+  const { excludedLabs, kept, premiumFiles } = releasePlan(src, premium);
+  report.excluded.push(...premiumFiles.filter((f) => !kept.has(f)).map((f) => `${LAB_DIR}/${f}`));
   for (const f of files) {
-    const isLab = f.startsWith(LAB_DIR + '/');
-    const rel = isLab ? f.slice(LAB_DIR.length + 1) : null;
-    if (isLab && !kept.has(rel)) { report.excluded.push(f); continue; }
-    const dest = path.join(out, f);
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    if (isLab && rel === 'content/labs.json') fs.writeFileSync(dest, JSON.stringify(productionRegistry(registry), null, 2) + '\n');
-    else fs.copyFileSync(path.join(src, f), dest);
-    report.copied++;
+    if (f.startsWith(LAB_DIR + '/') && !kept.has(f.slice(LAB_DIR.length + 1))) { report.excluded.push(f); continue; }
+    copy(path.join(src, f), f);
   }
 
   // Unreleased lab pages (and the .html spelling) go to the hub instead of the 404 page, so existing links

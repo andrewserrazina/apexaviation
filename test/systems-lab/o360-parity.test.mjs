@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { createCycle } from '../../site/systems-lab/lib/o360-cycle.js';
+import { createCycle } from '../../premium/systems-lab/lib/o360-cycle.js';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
 const fx = JSON.parse(readFileSync(path('./fixtures/o360-engine-0.1.1.reference.json'), 'utf8'));
-const manifest = JSON.parse(readFileSync(path('../../site/systems-lab/packages/o360-engine/0.1.2/manifest.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(path('../../premium/systems-lab/packages/o360-engine/0.1.2/manifest.json'), 'utf8'));
 const cycle = createCycle(manifest.model);
 const TOL = 1e-6;
 

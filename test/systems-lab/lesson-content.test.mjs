@@ -3,15 +3,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { MODES, LiveFlight } from '../../site/systems-lab/lib/pitot-static-sim.js';
-import { scoreQuiz } from '../../site/systems-lab/lib/lesson.js';
+import { MODES, LiveFlight } from '../../premium/systems-lab/lib/pitot-static-sim.js';
+import { scoreQuiz } from '../../premium/systems-lab/lib/lesson.js';
 
 const read = (p) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-const lesson = JSON.parse(read('../../site/systems-lab/content/pitot-static-lesson.json'));
+const lesson = JSON.parse(read('../../premium/systems-lab/content/pitot-static-lesson.json'));
 
 test('lesson declares the package it was written against', () => {
   assert.equal(lesson.schema, 'apex.systems-lab-lesson/1');
-  const manifest = JSON.parse(read(`../../site/systems-lab/packages/${lesson.package}/manifest.json`));
+  const manifest = JSON.parse(read(`../../premium/systems-lab/packages/${lesson.package}/manifest.json`));
   assert.equal(manifest.package, 'apex.systems.pitot-static');
   assert.match(lesson.disclaimer, /not for flight planning or operational use/i);
 });
@@ -106,7 +106,7 @@ test('portal wiring: Systems Lab link (to the v0.2 hub) is a plain link the sect
   assert.match(login, /safeDest === 'systems-lab-pitot-static'[\s\S]{0,80}return 'systems-lab\/pitot-static'/);
   assert.match(login, /safeDest === 'systems-lab'\)[\s\S]{0,80}return 'systems-lab\/'/);
   // v0.2: every page uses the shared gate in lib/shell.js with its own login destination.
-  assert.match(read('../../site/systems-lab/lib/shell.js'), /location\.replace\(`\/portal-login\.html\?dest=\$\{encodeURIComponent\(loginDest\)\}`\)/);
-  assert.match(read('../../site/systems-lab/app.js'), /requireSession\('systems-lab-pitot-static'\)/);
-  assert.match(read('../../site/systems-lab/hub.js'), /requireSession\('systems-lab'\)/);
+  assert.match(read('../../premium/systems-lab/lib/shell.js'), /location\.replace\(`\/portal-login\.html\?dest=\$\{encodeURIComponent\(loginDest\)\}`\)/);
+  assert.match(read('../../premium/systems-lab/app.js'), /requireSession\('systems-lab-pitot-static'\)/);
+  assert.match(read('../../premium/systems-lab/hub.js'), /requireSession\('systems-lab'\)/);
 });

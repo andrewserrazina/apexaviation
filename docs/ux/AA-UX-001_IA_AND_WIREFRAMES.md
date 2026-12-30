@@ -88,7 +88,7 @@ latest `readiness_snapshots.category_breakdown`, coverage fallback, `checkrideDa
 | R7 | Unlocked, weak task has a mapped Systems Lab not yet Self-checked | Open the lab | "See it in the lab (doesn't change readiness)" | lab mapping (new, §5) |
 | R8 | Unlocked, no AI oral in 7 days and readiness evidence ≥ developing | AI oral session | "Practise saying it out loud" | `computeTrainingPlan` [E] |
 | R9 | Free, readiness assessment not linked | Take the free assessment | "Find your weak areas in 10 minutes" | `memberReadinessContext` [E] |
-| R10 | Free, assessment linked | Free action from readiness route (e.g. Systems Lab, free resources) | "Your weakest area was Aircraft Systems" | `computeReadinessRoute` [E] |
+| R10 | Free, assessment linked | Free action from readiness route (e.g. free resources); Systems Lab requires All-Access | "Your weakest area was Aircraft Systems" | `computeReadinessRoute` [E] |
 | R11 | Fallback | Browse Practice / Learn | "Choose what to study" | — |
 
 Upgrade prompts are **not** rules. For free members a single, labelled upgrade card sits *below* the next

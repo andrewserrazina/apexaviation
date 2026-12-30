@@ -149,6 +149,7 @@ const fakeStudyPackClient = ({ historical = false, historicalError = null, catal
     if (table === 'study_pack_versions') return query({ data: { version: studyPackVersion, status: versionStatus }, error: null })
     if (table === 'profiles') return query({ data: { role: 'student', checkride_prep_unlocked: false }, error: null })
     if (table === 'portal_access_purchases') return query({ data: [], error: null })
+    if (table === 'systems_lab_grants') return query({ data: [], error: null })
     if (table === 'member_subscriptions') return query({ data: membershipRows, error: null })
     if (table === 'capability_catalog') return query({ data: catalog.map((r) => ({ resource_key: r.key, released_at: r.releasedAt, member_eligible: r.memberEligible, standalone_capability: null })), error: null })
     throw new Error(`unexpected table ${table}`)
