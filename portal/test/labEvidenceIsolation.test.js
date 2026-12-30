@@ -41,11 +41,12 @@ const ENTITLEMENT_MIGRATIONS = [
 
 const tracked = '20261214191000_v186_systems_lab_guided_progress.sql'
 const mirror = 'supabase-portal-schema-v186-systems-lab-guided-progress.sql'
+const trackedEntitlement = '20261230161732_v200_systems_lab_entitlement.sql'
 
 describe('lab data never reaches readiness', () => {
   it('only the registered lab migrations mention Systems Lab tables in SQL', () => {
     const hits = sqlFiles.filter((f) => LAB_MARKERS.test(read(f))).map((f) => path.basename(f)).sort()
-    expect(hits).toEqual([...LAB_MIGRATIONS, ...ENTITLEMENT_MIGRATIONS, mirror, tracked].sort())
+    expect(hits).toEqual([...LAB_MIGRATIONS, ...ENTITLEMENT_MIGRATIONS, mirror, tracked, trackedEntitlement].sort())
   })
 
   it('no SQL that writes evidence or computes readiness references lab data', () => {
@@ -83,6 +84,10 @@ describe('lab data never reaches readiness', () => {
     expect(m).not.toMatch(/insert into public\.task_evidence|record_task_evidence/i)
     expect(m).not.toMatch(/for (update|delete|all)\b/i)
     expect(m).toMatch(/NOT ACS evidence/)
+  })
+
+  it('the tracked v200 migration is the same SQL as its portal file', () => {
+    expect(read(path.join(REPO, 'supabase/migrations', trackedEntitlement))).toBe(read(path.join(REPO, 'portal', ENTITLEMENT_MIGRATIONS[0])))
   })
 
   it.each(ENTITLEMENT_MIGRATIONS)('%s keeps Systems Lab entitlement SQL isolated from readiness and ACS evidence', (file) => {
