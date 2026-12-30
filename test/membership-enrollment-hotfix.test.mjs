@@ -113,3 +113,19 @@ test('landing handoff accepts the real first-touch shapes and still records the 
   assert.equal(events[0][0], 'membership_cta_clicked')
   assert.match(read('readiness-assessment.html'), /apexGetFirstTouchLanding\(\) \|\| \{\}\)\.landing_page/)
 })
+
+test('the landing page can deliver its click event, and analytics inserts survive navigation', () => {
+  const html = read('membership.html')
+  const order = ['vendor/supabase-js', 'portal-supabase.js', 'analytics-events.js', 'membership-landing.js'].map((s) => html.indexOf(`${s}`))
+  assert.ok(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), String(order))
+  const sent = []
+  let options
+  vm.runInNewContext(read('portal-supabase.js'), {
+    window: {}, Object, String, fetch: (input, init) => sent.push([input, init]),
+    supabase: { createClient: (_url, _key, o) => { options = o } },
+  })
+  options.global.fetch('https://x.supabase.co/rest/v1/analytics_events', { method: 'POST' })
+  options.global.fetch('https://x.supabase.co/functions/v1/membership', { method: 'POST' })
+  assert.equal(sent[0][1].keepalive, true)
+  assert.equal(sent[1][1].keepalive, undefined)
+})
