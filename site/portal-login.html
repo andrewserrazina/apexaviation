@@ -149,6 +149,8 @@
         <div class="signup-price-badge" id="signupBadge">✓ Free to join — book Private Instruction right away</div>
         <p class="sub" id="signupSub">Create your free member portal account to book Private Instruction ($55/hour, 1-on-1 with an instructor). Unlock the full Checkride Prep System — DPE Question Library, Scenario Training Center, and more — any time after you sign up.</p>
 
+        <p class="login-note" id="membershipSigninPrompt" style="margin:0 0 14px" hidden>Already have an account? <button type="button" id="membershipSigninLink">Sign in</button> to continue to enrollment.</p>
+
         <div class="login-error" id="signupError"></div>
 
         <form id="signupForm" novalidate>
@@ -425,6 +427,22 @@
         cpForm.parentNode.insertBefore(cpDivider, cpForm)
         cpForm.parentNode.insertBefore(cpInstantBox, cpDivider)
       }
+    }
+
+    // All-Access enrollment intent (dest=membership): lead with account
+    // creation, keep sign-in one tap away, and hide the unrelated one-time
+    // Checkride Prep offer so only one price is on screen.
+    if (signupDest === 'membership') {
+      document.getElementById('signupHeadline').textContent = 'Join All-Access.';
+      document.getElementById('signupBadge').textContent = '$19.99/month · renews monthly · cancel anytime';
+      document.getElementById('signupSub').textContent = 'First create your free account. You will then review the plan and pay on secure Stripe checkout.';
+      document.querySelector('[data-view="signin"] .sub').textContent = 'Sign in to continue to All-Access enrollment — $19.99/month.';
+      document.getElementById('checkridePrepDivider').style.display = 'none';
+      document.getElementById('signupForm').nextElementSibling.textContent = "Creating the account is free. You'll get an email to set your password, and you pay only if you complete Stripe checkout.";
+      document.getElementById('checkridePrepInstantBox').style.display = 'none';
+      document.getElementById('membershipSigninPrompt').hidden = false;
+      document.getElementById('membershipSigninLink').addEventListener('click', function () { document.getElementById('backToSignInFromSignup').click(); });
+      if (requestedView !== 'signin' && requestedView !== 'signup-success') showView('signup');
     }
 
     // GS -> Portal Growth Funnel, section 3 -- a Ground School purchaser
@@ -737,6 +755,11 @@
             ? "We sent you a link to set your password. Once that's done, sign in and your class will be waiting for you — plus your daily DPE question and free training resources."
             : "We sent you a link to set your password. Once that's done, sign in and you're ready to book Private Instruction — or unlock the Checkride Prep System whenever you're ready.";
           resetBtn.style.display = 'none';
+        }
+        if (dest === 'membership') {
+          document.getElementById('signupSuccessSub').textContent = res.data.emailSent === false
+            ? "Your account is ready, but we couldn't send the welcome email just now. Reset your password below to continue to All-Access enrollment."
+            : 'We sent you a link to set your password. It brings you back to All-Access enrollment.';
         }
         showView('signup-success');
       }).catch(function (err) {

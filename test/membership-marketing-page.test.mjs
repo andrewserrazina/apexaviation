@@ -14,14 +14,14 @@ test('membership landing page uses the approved recurring offer and unchanged po
   assert.match(html, /\$19\.99\/month/)
   assert.match(html, /Monthly recurring billing/i)
   assert.match(html, /Cancel anytime/i)
-  assert.match(html, /https:\/\/apexaviationtx\.com\/portal\?source=marketing_membership#account/)
+  assert.match(html, /https:\/\/apexaviationtx\.com\/portal\?source=marketing_membership#membership/)
   const links = [...html.matchAll(/<a\b[^>]*data-membership-handoff[^>]*href="([^"]+)"/g)]
   assert.equal(links.length, 6)
   for (const [, href] of links) {
     const url = new URL(href)
     assert.equal(url.origin, 'https://apexaviationtx.com')
     assert.equal(url.pathname, '/portal')
-    assert.equal(url.hash, '#account')
+    assert.equal(url.hash, url.searchParams.get('source') === 'marketing_membership_signin' ? '#account' : '#membership')
   }
   assert.doesNotMatch(html, /"availability"\s*:\s*"https:\/\/schema\.org\/(?:OutOfStock|InStock)"/i)
   assert.doesNotMatch(html, /enrollment is currently paused/i)
@@ -33,7 +33,8 @@ test('landing page accurately presents released content, free lab and purchase p
   assert.match(html, /FAA-S-ACS-6C/)
   assert.match(html, /released,?\s+member-eligible/i)
   assert.match(html, /unreleased Instrument and Commercial resources and inactive Study Packs are not included/i)
-  assert.match(html, /Systems Lab continues to be free/i)
+  assert.match(html, /Systems Lab is a premium Apex Advantage All-Access capability/i)
+  assert.doesNotMatch(html, /Systems Lab[^<]{0,60}\bfree\b|Free for everyone/i)
   assert.match(html, /instructor-led ground instruction/i)
   assert.match(html, /mock oral examinations/i)
   assert.match(html, /existing standalone purchases retain their original access rights/i)
