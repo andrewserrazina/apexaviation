@@ -48,4 +48,12 @@ describe('Organic search landing pages', () => {
       }
     })
   }
+
+  it('qualifies simulator credit on the blog card by device type and cites 14 CFR 61.65(i)', () => {
+    const doc = new DOMParser().parseFromString(read('blog.html'), 'text/html')
+    const excerpt = doc.querySelector('a.blog-card[href="' + slugs[0] + '"] .blog-card__excerpt').textContent
+    expect(excerpt).toContain('14 CFR §61.65(i)')
+    expect(excerpt).toContain('10 hours in a BATD')
+    expect(excerpt).toContain('20 in an AATD')
+  })
 })
