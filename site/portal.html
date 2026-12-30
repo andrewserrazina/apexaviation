@@ -107,8 +107,8 @@
         <button type="button" class="portal-nav__item portal-nav__item--sub" data-section="ai-dpe-practice" data-gated="true"><span class="portal-nav__label">AI Oral Exam Practice</span><span class="cc-sr-only" data-lock-note hidden> (requires Checkride Prep)</span></button>
         <button type="button" class="portal-nav__item portal-nav__item--sub" data-section="guided-notes" id="guidedNotesNavItem" hidden><span class="portal-nav__label">Module Workbook</span></button>
         <button type="button" class="portal-nav__item portal-nav__item--sub" data-section="ground-school" id="groundSchoolNavItem" hidden><span class="portal-nav__label">Ground School</span></button>
-        <!-- Ask Andrew: admin preview only. renderAdminIfApplicable() is the only thing that unhides it; not a student feature. -->
-        <button type="button" class="portal-nav__item portal-nav__item--sub" data-section="ask-andrew" id="askAndrewNavItem" hidden><span class="portal-nav__label">Ask Andrew (admin preview)</span></button>
+        <!-- Ask Andrew: All-Access members (and admins). Hidden until server access says so. -->
+        <button type="button" class="portal-nav__item portal-nav__item--sub" data-section="ask-andrew" id="askAndrewNavItem" hidden><span class="portal-nav__label">Ask Andrew</span></button>
         </div>
           </div>
         </div>
@@ -1618,7 +1618,7 @@
         <div class="portal-header">
           <div class="portal-header__eyebrow">Included with Apex Advantage Membership</div>
           <h1>Ask Andrew</h1>
-          <p>An AI flight instructor, built on Andrew's teaching approach, available any time for aviation questions — regulations, procedures, aerodynamics, checkride prep, career questions, whatever you're working through. It's AI, not a live conversation with Andrew himself, and it won't make real go/no-go calls or replace your real instructor's judgment on your actual training.</p>
+          <p>An AI flight instructor, built on Andrew's teaching approach, available any time for aviation questions — regulations, procedures, aerodynamics, checkride prep, career questions, whatever you're working through. It's AI, not a live conversation with Andrew himself, and it won't make real go/no-go calls or replace your real instructor's judgment on your actual training. Still stuck? Send your question to a real CFI below for a reply within 24 hours.</p>
         </div>
 
         <div class="portal-chat" id="askAndrewChat">
@@ -1630,6 +1630,16 @@
           </form>
         </div>
         <p id="askAndrewError" class="portal-modal__error"></p>
+
+        <div class="portal-card portal-ask-andrew" style="margin-top:20px">
+          <h3 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:6px">Still stuck? Ask a real CFI</h3>
+          <p style="color:rgba(255,255,255,0.6);font-size:13px;margin-bottom:12px">Andrew replies within 24 hours. For anything about an actual upcoming flight, talk to your instructor directly.</p>
+          <form id="cfiQuestionForm">
+            <textarea id="cfiQuestionInput" rows="3" maxlength="2000" aria-label="Your question for the instructor" placeholder="What's still unclear?" required style="width:100%;margin-bottom:10px"></textarea>
+            <button type="submit" class="btn btn--primary" id="cfiQuestionBtn">Send to a CFI</button>
+          </form>
+          <div class="portal-ask-andrew__faq" id="cfiQuestionList"></div>
+        </div>
       </section>
 
       <!-- ─────────── AI DPE PRACTICE (simulated oral exam) ─────────── -->
@@ -2078,7 +2088,7 @@
   <script src="portal-supabase.js?v=restore-8eca623"></script>
   <script src="analytics-events.js"></script>
   <script src="wb-calc-core.js?v=20261205-wb-public-demo"></script>
-  <script src="portal-command-center.js?v=dash002"></script>
-  <script src="portal-stable.js?v=membership-purchase-001"></script>
+  <script src="portal-command-center.js?v=cfi-001"></script>
+  <script src="portal-stable.js?v=cfi-001"></script>
 </body>
 </html>

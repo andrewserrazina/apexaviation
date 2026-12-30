@@ -321,6 +321,8 @@
       member.checkridePrepUnlocked = access.checkridePrep.unlocked === true;
       member.groundSchoolPackUnlocked = access.groundSchool.packUnlocked === true;
       member.hasMembership = access.membership.active === true;
+      var askNav = document.getElementById('askAndrewNavItem');
+      if (askNav && member.hasMembership) askNav.hidden = false;
       return true;
     }).catch(function (error) {
       // Unknown access is never treated as access. This also prevents a
@@ -494,8 +496,8 @@
     // which catches a bookmarked/typed #ground-school hash on first page
     // load, before member data is known yet.
     if (id === 'ground-school' && member && !hasGroundSchoolHistory()) id = 'dashboard';
-    // Apex Advantage Membership isn't public yet -- admin-only preview.
-    if (id === 'ask-andrew' && member && member.role !== 'admin') id = 'dashboard';
+    // Ask Andrew is an All-Access benefit. ai-cfi-chat enforces it server-side.
+    if (id === 'ask-andrew' && member && member.role !== 'admin' && !member.hasMembership) id = 'dashboard';
     sections.forEach(function (s) { s.classList.toggle('active', s.id === 'section-' + id); });
     navItems.forEach(function (b) {
       var isActive = b.dataset.section === id;
@@ -1813,7 +1815,9 @@
   }
 
   function loadAskAndrewHistory() {
-    if (askAndrewLoaded || !member || !member.hasMembership) return;
+    if (!member || !member.hasMembership) return;
+    loadCfiQuestions();
+    if (askAndrewLoaded) return;
     askAndrewLoaded = true;
     apexSupabase.from('ai_cfi_messages').select('role, content').eq('profile_id', member.id)
       .order('created_at', { ascending: true }).limit(200).then(function (res) {
@@ -1826,6 +1830,45 @@
         messagesEl.innerHTML = '';
         res.data.forEach(function (m) { addAskAndrewBubble(m.role, m.content); });
       });
+  }
+
+  /* "Still stuck?" -- goes to the instructor, not the AI. Stored with the DPE
+     question discussions so it lands in the same admin inbox and email alerts. */
+  var CFI_CHAT_QUESTION_ID = 'ask_andrew';
+
+  function loadCfiQuestions() {
+    var listEl = document.getElementById('cfiQuestionList');
+    if (!listEl) return;
+    apexSupabase.from('portal_question_discussions').select('message, answer, status')
+      .eq('profile_id', member.id).eq('question_id', CFI_CHAT_QUESTION_ID)
+      .order('created_at', { ascending: false }).limit(20).then(function (res) {
+        if (res.error) return;
+        listEl.innerHTML = (res.data || []).map(function (q) {
+          var reply = q.status === 'answered' ? 'Andrew: ' + escapeHtmlSafe(q.answer) : 'Waiting on Andrew\'s reply (within 24 hours)…';
+          return '<div class="portal-ask-andrew__faq-item"><div class="q">You asked: ' + escapeHtmlSafe(q.message) + '</div><div class="a">' + reply + '</div></div>';
+        }).join('');
+      });
+  }
+
+  var cfiForm = document.getElementById('cfiQuestionForm');
+  if (cfiForm) {
+    cfiForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('cfiQuestionInput');
+      var button = document.getElementById('cfiQuestionBtn');
+      var message = input.value.trim();
+      if (!message || !member || button.disabled) return;
+      button.disabled = true;
+      apexSupabase.from('portal_question_discussions').insert({
+        profile_id: member.id, question_id: CFI_CHAT_QUESTION_ID, message: message, status: 'open'
+      }).then(function (res) {
+        button.disabled = false;
+        if (res.error) { toast('Could not send: ' + res.error.message); return; }
+        input.value = '';
+        toast('Sent to Andrew — his reply will appear here within 24 hours.');
+        loadCfiQuestions();
+      });
+    });
   }
 
   var askAndrewForm = document.getElementById('askAndrewForm');
@@ -3225,10 +3268,10 @@
     container.innerHTML = entries.map(function (e) {
       var mine = e.profile_id === member.id;
       if (e.status === 'answered') {
-        return '<div class="portal-ask-andrew__faq-item"><div class="q">' + (mine ? 'You asked: ' : 'A student asked: ') + e.message + '</div><div class="a">Andrew: ' + e.answer + '</div></div>';
+        return '<div class="portal-ask-andrew__faq-item"><div class="q">' + (mine ? 'You asked: ' : 'A student asked: ') + escapeHtmlSafe(e.message) + '</div><div class="a">Andrew: ' + escapeHtmlSafe(e.answer) + '</div></div>';
       }
       if (mine) {
-        return '<div class="portal-ask-andrew__faq-item"><div class="q">You asked: ' + e.message + '</div><div class="a">Waiting on Andrew\'s reply…</div></div>';
+        return '<div class="portal-ask-andrew__faq-item"><div class="q">You asked: ' + escapeHtmlSafe(e.message) + '</div><div class="a">Waiting on Andrew\'s reply (within 24 hours)…</div></div>';
       }
       return '';
     }).join('');
@@ -3264,7 +3307,7 @@
         input.value = '';
         form.classList.remove('open');
         renderAskAndrewFaq(faqEl, questionId);
-        toast('Sent to Andrew — you\'ll see the answer here once he replies.');
+        toast('Sent to Andrew — his reply will appear here within 24 hours.');
       });
     });
   }
@@ -5573,8 +5616,9 @@
     el.innerHTML = rows.map(function (r) {
       var q = DPE_DATA.filter(function (d) { return d.id === r.question_id; })[0];
       var studentName = (profileMap[r.profile_id] && profileMap[r.profile_id].full_name) || 'A student';
+      var topic = r.question_id === CFI_CHAT_QUESTION_ID ? 'Ask Andrew chat' : (q ? q.q : r.question_id);
       return '<div class="portal-admin-inbox-item" data-discussion="' + r.id + '">' +
-        '<div class="meta">' + escapeHtmlSafe(studentName) + ' · on: "' + escapeHtmlSafe(q ? q.q : r.question_id) + '"</div>' +
+        '<div class="meta">' + escapeHtmlSafe(studentName) + ' · on: "' + escapeHtmlSafe(topic) + '"</div>' +
         '<div class="msg">' + escapeHtmlSafe(r.message) + '</div>' +
         '<textarea rows="2" placeholder="Type your answer…" data-answer-input></textarea>' +
         '<button class="btn btn--primary" data-answer-submit>Send Answer</button>' +
@@ -6011,8 +6055,6 @@
     // already in flight could silently clobber it or duplicate rows in
     // the rendered list. Found via testing the new CMS, not by inspection.
     document.getElementById('adminNavItem').hidden = false;
-    // Apex Advantage Membership isn't public yet -- feature preview,
-    // admin-only, until it's ready to launch to real members.
     document.getElementById('askAndrewNavItem').hidden = false;
   }
 
@@ -10223,7 +10265,7 @@
     if (overviewHtml !== ccLastHtml.overview) { overviewEl.innerHTML = overviewHtml; ccLastHtml.overview = overviewHtml; }
 
     var tools = CC.trainingTools({
-      unlocked: access.unlocked, accessKnown: access.accessKnown, isAdmin: member.role === 'admin',
+      unlocked: access.unlocked, accessKnown: access.accessKnown, isAdmin: member.role === 'admin', isMember: member.hasMembership === true,
       snapshotStatus: access.snapshotStatus, snapshot: access.snapshot,
       dpeTotal: DPE_DATA.length,
       dpeStudied: DPE_DATA.filter(function (d) { return studied[d.id]; }).length,

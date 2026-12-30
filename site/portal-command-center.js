@@ -251,20 +251,20 @@
     var plan = input.planProgress || planProgressState(input.tasks);
 
     var askTile;
-    if (input.isAdmin) {
+    if (input.isAdmin || input.isMember) {
       askTile = {
         id: 'ask-andrew', name: 'Ask Andrew',
-        description: 'Aviation Q&A chat — admin preview only.',
-        status: 'preview', statusLabel: 'Admin preview', meta: null, progress: null,
-        target: { type: 'section', value: 'ask-andrew' }, ctaLabel: 'Open preview'
+        description: 'AI study chat. Still stuck? Send it to a real CFI for a reply within 24 hours.',
+        status: 'available', statusLabel: 'Included · Available', meta: null, progress: null,
+        target: { type: 'section', value: 'ask-andrew' }, ctaLabel: 'Open Ask Andrew'
       };
     } else {
       askTile = {
         id: 'ask-andrew', name: 'Ask Andrew',
         description: unlocked
-          ? 'The chat is not open to students yet. You can still send Andrew a question from any DPE Question Bank item.'
-          : 'The chat is not open to students yet.',
-        status: 'unavailable', statusLabel: 'Not yet available', meta: null, progress: null,
+          ? 'The chat is included with All-Access. You can still send Andrew a question from any DPE Question Bank item.'
+          : 'AI study chat with real CFI follow-up, included with All-Access.',
+        status: 'unavailable', statusLabel: 'All-Access', meta: null, progress: null,
         target: { type: 'none' }, ctaLabel: null
       };
     }
