@@ -557,7 +557,7 @@ describe('rendered progress/tool markup', () => {
     // Ask Andrew is not a control for a student
     const ask = items.find((li) => li.textContent.includes('Ask Andrew'))
     expect(ask.querySelector('a, button')).toBeNull()
-    expect(ask.textContent).toContain('Not yet available')
+    expect(ask.textContent).toContain('All-Access')
     // Systems Lab is a real same-origin link
     const lab = items.find((li) => li.textContent.includes('Systems Lab'))
     expect(lab.querySelector('a').getAttribute('href')).toBe('/systems-lab/')

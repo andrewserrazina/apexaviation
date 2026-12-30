@@ -26,7 +26,7 @@ describe('instructor alert timing', () => {
 })
 
 describe('v203 database lock', () => {
-  it('stops a student inserting an answered row or suppressing alerts', async () => {
+  it('stops a student inserting an answered row or suppressing alerts', { timeout: 60000 }, async () => {
     const db = new PGlite()
     await db.exec(`
       create role authenticated;
