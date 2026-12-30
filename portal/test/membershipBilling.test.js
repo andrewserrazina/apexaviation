@@ -695,7 +695,7 @@ describe('server-confirmed purchase tracking (v201)', () => {
       create table public.analytics_events (id uuid primary key default gen_random_uuid(), event_name text not null, anon_id text, profile_id uuid, properties jsonb, created_at timestamptz not null default now());
       create unique index on public.analytics_events ((properties->>'session_id')) where event_name = 'purchase_completed' and properties ? 'session_id';
     `)
-    await db.exec(readFileSync('../supabase/migrations/20261230050000_v201_membership_purchase_tracking.sql', 'utf8'))
+    await db.exec(readFileSync('../supabase/migrations/20261230052653_v201_membership_purchase_tracking.sql', 'utf8'))
   })
   beforeEach(async () => { await db.exec(`truncate public.analytics_events`) })
   const confirm = async (profile) => {
