@@ -68,3 +68,7 @@ verify_jwt = false
 # Called by Stripe (test mode) and verified by its own signature secret, not a
 # Supabase JWT.
 verify_jwt = false
+
+[functions.cfi-question-alerts]
+# Called by pg_cron; auth is enforced in code via CFI_CRON_SECRET (fail-closed).
+verify_jwt = false

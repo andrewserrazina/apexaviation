@@ -3225,10 +3225,10 @@
     container.innerHTML = entries.map(function (e) {
       var mine = e.profile_id === member.id;
       if (e.status === 'answered') {
-        return '<div class="portal-ask-andrew__faq-item"><div class="q">' + (mine ? 'You asked: ' : 'A student asked: ') + e.message + '</div><div class="a">Andrew: ' + e.answer + '</div></div>';
+        return '<div class="portal-ask-andrew__faq-item"><div class="q">' + (mine ? 'You asked: ' : 'A student asked: ') + escapeHtmlSafe(e.message) + '</div><div class="a">Andrew: ' + escapeHtmlSafe(e.answer) + '</div></div>';
       }
       if (mine) {
-        return '<div class="portal-ask-andrew__faq-item"><div class="q">You asked: ' + e.message + '</div><div class="a">Waiting on Andrew\'s reply…</div></div>';
+        return '<div class="portal-ask-andrew__faq-item"><div class="q">You asked: ' + escapeHtmlSafe(e.message) + '</div><div class="a">Waiting on Andrew\'s reply (within 24 hours)…</div></div>';
       }
       return '';
     }).join('');
@@ -3264,7 +3264,7 @@
         input.value = '';
         form.classList.remove('open');
         renderAskAndrewFaq(faqEl, questionId);
-        toast('Sent to Andrew — you\'ll see the answer here once he replies.');
+        toast('Sent to Andrew — his reply will appear here within 24 hours.');
       });
     });
   }
