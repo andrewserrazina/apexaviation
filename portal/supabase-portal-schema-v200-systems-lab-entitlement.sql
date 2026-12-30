@@ -1,4 +1,5 @@
--- MEM-036 Systems Lab premium entitlement (additive; NOT APPLIED).
+-- MEM-036 Systems Lab premium entitlement (additive). Applied to production 2026-12-30
+-- as migration 20261230161732_v200_systems_lab_entitlement.
 -- v200 is intentional: v199 is reserved by AO-OPS-004 independent-client scheduling.
 -- Reconciles safely whether or not the v197 membership foundation has already
 -- been applied. If v197 is absent, membership access remains false until its
