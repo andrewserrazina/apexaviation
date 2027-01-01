@@ -5,12 +5,18 @@ import { useAuth } from '../context/AuthContext'
 import Layout from '../components/Layout'
 import Modal from '../components/Modal'
 import { RATING_CONFIGS } from '../components/RatingSyllabus.jsx'
+import ScheduleClientFields from '../components/ScheduleClientFields'
+import {
+  APPOINTMENT_TYPES, CLIENT_MODES, buildLessonClientFields, lessonClientName,
+  lessonDispatchBlockReason, validateClientSelection, validateNewClient,
+} from '../lib/independentClients'
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
 const LESSON_TYPES = ['Discovery Flight', 'Private Pilot Training', 'Instrument Training', 'Commercial Training', 'Flight Review', 'Check Ride Prep', 'Other']
 
-const BLANK_FORM = { student_id: '', instructor_id: '', date: '', start_time: '', end_time: '', aircraft_id: '', lesson_type: 'Private Pilot Training', syllabus_lesson_id: '', debrief_notes: '' }
+const BLANK_NEW_CLIENT = { full_name: '', email: '', phone: '' }
+const BLANK_FORM = { client_mode: CLIENT_MODES.STUDENT, independent_client_id: '', new_client: BLANK_NEW_CLIENT, student_id: '', instructor_id: '', date: '', start_time: '', end_time: '', aircraft_id: '', lesson_type: 'Private Pilot Training', syllabus_lesson_id: '', debrief_notes: '' }
 const BLANK_REQ = { instructor_id: '', preferred_date: '', preferred_time: '', lesson_type: 'Private Pilot Training', notes: '' }
 
 export default function Schedule() {
@@ -21,6 +27,7 @@ export default function Schedule() {
   const [current, setCurrent] = useState(new Date())
   const [students, setStudents] = useState([])
   const [instructors, setInstructors] = useState([])
+  const [clients, setClients] = useState([]) // independent (non-account) clients
   const [aircraft, setAircraft] = useState([])
   const [syllabusLessons, setSyllabusLessons] = useState([]) // Private Pilot + Instrument Rating catalogs, for the unit picker
   const [modal, setModal] = useState(null)
@@ -67,7 +74,7 @@ export default function Schedule() {
     const end = new Date(year, month + 1, 0, 23, 59, 59).toISOString()
     let q = supabase
       .from('lessons')
-      .select('*, student:profiles!student_id(full_name), instructor:profiles!instructor_id(full_name)')
+      .select('*, student:profiles!student_id(full_name), independent_client:independent_clients(full_name), instructor:profiles!instructor_id(full_name)')
       .gte('starts_at', start)
       .lte('starts_at', end)
     if (isInstructor) q = q.eq('instructor_id', profile.id)
@@ -97,6 +104,8 @@ export default function Schedule() {
       .then(({ data }) => setStudents(data ?? []))
     supabase.from('profiles').select('id, full_name').eq('role', 'instructor').order('full_name')
       .then(({ data }) => setInstructors(data ?? []))
+    supabase.from('independent_clients').select('id, full_name, email').order('full_name')
+      .then(({ data }) => setClients(data ?? []))
   }, [canEdit])
 
   useEffect(() => {
@@ -165,6 +174,9 @@ export default function Schedule() {
     const start = new Date(lesson.starts_at)
     const end = new Date(lesson.ends_at)
     setForm({
+      ...BLANK_FORM,
+      client_mode: lesson.independent_client_id ? CLIENT_MODES.CLIENT : CLIENT_MODES.STUDENT,
+      independent_client_id: lesson.independent_client_id ?? '',
       student_id: lesson.student_id ?? '',
       instructor_id: lesson.instructor_id ?? '',
       date: start.toISOString().slice(0, 10),
@@ -182,6 +194,22 @@ export default function Schedule() {
   function closeModal() { setModal(null); setFormError('') }
   function field(key, val) { setForm(f => ({ ...f, [key]: val })) }
   function buildIso(date, time) { return new Date(`${date}T${time}:00`).toISOString() }
+
+  // Switching between students and independent clients swaps the lesson
+  // type list; syllabus units only apply to students.
+  function selectClientMode(mode) {
+    setForm(f => {
+      const wasStudent = f.client_mode === CLIENT_MODES.STUDENT
+      const isNowStudent = mode === CLIENT_MODES.STUDENT
+      if (wasStudent === isNowStudent) return { ...f, client_mode: mode }
+      return {
+        ...f,
+        client_mode: mode,
+        lesson_type: isNowStudent ? BLANK_FORM.lesson_type : APPOINTMENT_TYPES[0],
+        syllabus_lesson_id: '',
+      }
+    })
+  }
 
   function addMinutesToTime(time, minutes) {
     const [h, m] = time.split(':').map(Number)
@@ -207,24 +235,24 @@ export default function Schedule() {
 
     if (aircraftId) {
       let q = supabase.from('lessons')
-        .select('id, starts_at, ends_at, student:profiles!student_id(full_name)')
+        .select('id, starts_at, ends_at, student:profiles!student_id(full_name), independent_client:independent_clients(full_name)')
         .eq('aircraft_id', aircraftId)
         .lt('starts_at', endsAt)
         .gt('ends_at', startsAt)
       if (excludeId) q = q.neq('id', excludeId)
       const { data } = await q
-      if (data?.length) conflicts.push(`Aircraft conflict with ${data[0].student?.full_name ?? 'another lesson'} at ${new Date(data[0].starts_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`)
+      if (data?.length) conflicts.push(`Aircraft conflict with ${lessonClientName(data[0]) ?? 'another lesson'} at ${new Date(data[0].starts_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`)
     }
 
     if (instructorId) {
       let q = supabase.from('lessons')
-        .select('id, starts_at, ends_at, student:profiles!student_id(full_name)')
+        .select('id, starts_at, ends_at, student:profiles!student_id(full_name), independent_client:independent_clients(full_name)')
         .eq('instructor_id', instructorId)
         .lt('starts_at', endsAt)
         .gt('ends_at', startsAt)
       if (excludeId) q = q.neq('id', excludeId)
       const { data } = await q
-      if (data?.length) conflicts.push(`Instructor conflict with ${data[0].student?.full_name ?? 'another lesson'}`)
+      if (data?.length) conflicts.push(`Instructor conflict with ${lessonClientName(data[0]) ?? 'another lesson'}`)
     }
 
     return conflicts
@@ -243,6 +271,19 @@ export default function Schedule() {
       return
     }
 
+    const selection = {
+      mode: form.client_mode,
+      student_id: form.student_id,
+      independent_client_id: form.independent_client_id,
+      new_client: form.new_client,
+    }
+    const check = validateClientSelection(selection)
+    if (!check.ok) {
+      setFormError(check.errors.join(' '))
+      setSaving(false)
+      return
+    }
+
     const conflicts = await checkConflicts(startsAt, endsAt, form.aircraft_id || null, form.instructor_id || null, modal.mode === 'edit' ? modal.lesson.id : null)
     if (conflicts.length) {
       setFormError('Scheduling conflict: ' + conflicts.join('; '))
@@ -250,8 +291,26 @@ export default function Schedule() {
       return
     }
 
+    // Create the client only after every check has passed. Then switch the
+    // form to that client so a retry cannot create a duplicate.
+    let createdClientId = null
+    if (selection.mode === CLIENT_MODES.NEW_CLIENT) {
+      const { data: client, error: clientError } = await supabase.from('independent_clients')
+        .insert({ ...validateNewClient(form.new_client).value, created_by: profile.id })
+        .select('id, full_name, email')
+        .single()
+      if (clientError) {
+        setFormError(clientError.message)
+        setSaving(false)
+        return
+      }
+      createdClientId = client.id
+      setClients(list => [...list, client].sort((a, b) => a.full_name.localeCompare(b.full_name)))
+      setForm(f => ({ ...f, client_mode: CLIENT_MODES.CLIENT, independent_client_id: client.id }))
+    }
+
     const payload = {
-      student_id: form.student_id || null,
+      ...buildLessonClientFields(selection, createdClientId),
       instructor_id: form.instructor_id || null,
       aircraft_id: form.aircraft_id || null,
       lesson_type: form.lesson_type || null,
@@ -364,12 +423,13 @@ export default function Schedule() {
     const allChecked = DISPATCH_ITEMS.every(i => dispatchChecks[i])
     if (!allChecked) { alert('All checklist items must be completed before dispatch.'); return }
     setDispatchSaving(true)
-    await supabase.from('dispatch_releases').insert({
+    const { error } = await supabase.from('dispatch_releases').insert({
       lesson_id: dispatchModal.id,
       released_by: profile.id,
       checklist: dispatchChecks,
     })
     setDispatchSaving(false)
+    if (error) { alert(`Dispatch release was not logged: ${error.message}`); return }
     setDispatchModal(null)
     alert('Dispatch release logged successfully.')
   }
@@ -377,6 +437,7 @@ export default function Schedule() {
   const pendingCount = requests.filter(r => r.status === 'pending').length
 
   const availableAircraft = aircraft.filter(a => a.status === 'available')
+  const lessonTypeOptions = form.client_mode === CLIENT_MODES.STUDENT ? LESSON_TYPES : APPOINTMENT_TYPES
 
   return (
     <Layout>
@@ -427,14 +488,17 @@ export default function Schedule() {
                   {dayLessons.map(l => (
                     <div key={l.id} className="cal-event" onClick={e => openEdit(l, e)}>
                       <span>{new Date(l.starts_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                      <span>{l.student?.full_name ?? '—'}</span>
+                      <span>{lessonClientName(l) ?? '—'}</span>
                       {l.lesson_type && <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10 }}>{l.lesson_type}</span>}
-                      {canEdit && (
+                      {canEdit && !lessonDispatchBlockReason(l) && (
                         <button
                           className="cal-dispatch-btn"
                           onClick={e => openDispatch(l, e)}
                           title="Dispatch Release"
                         >⬆ Dispatch</button>
+                      )}
+                      {canEdit && lessonDispatchBlockReason(l) && (
+                        <span style={{ fontSize: 10 }} title={lessonDispatchBlockReason(l)}>Independent · no dispatch</span>
                       )}
                     </div>
                   ))}
@@ -519,21 +583,19 @@ export default function Schedule() {
         <Modal title={modal.mode === 'create' ? 'Book Lesson' : 'Edit Lesson'} onClose={closeModal}>
           <form onSubmit={handleSave} className="modal-form">
             {formError && <div className="form-error">{formError}</div>}
-            <div className="form-row">
-              <div className="form-group">
-                <label>Student</label>
-                <select value={form.student_id} onChange={e => field('student_id', e.target.value)} required>
-                  <option value="">Select student</option>
-                  {students.map(s => <option key={s.id} value={s.id}>{s.full_name}</option>)}
-                </select>
-              </div>
-              <div className="form-group">
-                <label>Instructor</label>
-                <select value={form.instructor_id} onChange={e => field('instructor_id', e.target.value)} disabled={isInstructor}>
-                  <option value="">Select instructor</option>
-                  {instructors.map(i => <option key={i.id} value={i.id}>{i.full_name}</option>)}
-                </select>
-              </div>
+            <ScheduleClientFields
+              form={form}
+              students={students}
+              clients={clients}
+              onModeChange={selectClientMode}
+              onChange={patch => setForm(f => ({ ...f, ...patch }))}
+            />
+            <div className="form-group">
+              <label>Instructor</label>
+              <select value={form.instructor_id} onChange={e => field('instructor_id', e.target.value)} disabled={isInstructor}>
+                <option value="">Select instructor</option>
+                {instructors.map(i => <option key={i.id} value={i.id}>{i.full_name}</option>)}
+              </select>
             </div>
             <div className="form-group">
               <label>Date</label>
@@ -562,12 +624,12 @@ export default function Schedule() {
               <div className="form-group">
                 <label>Lesson Type</label>
                 <select value={form.lesson_type} onChange={e => field('lesson_type', e.target.value)}>
-                  {LESSON_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
-                  {form.syllabus_lesson_id && !LESSON_TYPES.includes(form.lesson_type) && <option value={form.lesson_type}>{form.lesson_type}</option>}
+                  {lessonTypeOptions.map(t => <option key={t} value={t}>{t}</option>)}
+                  {form.lesson_type && !lessonTypeOptions.includes(form.lesson_type) && <option value={form.lesson_type}>{form.lesson_type}</option>}
                 </select>
               </div>
             </div>
-            {syllabusLessons.length > 0 && (
+            {syllabusLessons.length > 0 && form.client_mode === CLIENT_MODES.STUDENT && (
               <div className="form-group">
                 <label>Syllabus Unit (optional)</label>
                 <select value={form.syllabus_lesson_id} onChange={e => selectSyllabusUnit(e.target.value)}>
@@ -595,7 +657,7 @@ export default function Schedule() {
                   value={form.debrief_notes}
                   onChange={e => field('debrief_notes', e.target.value)}
                   rows={4}
-                  placeholder="Visible to the student on their dashboard — what went well, what to work on next…"
+                  placeholder="Visible to students on their dashboard — what went well, what to work on next…"
                 />
               </div>
             )}
@@ -614,7 +676,7 @@ export default function Schedule() {
 
       {/* Dispatch release modal */}
       {dispatchModal && (
-        <Modal title={`Dispatch Release — ${dispatchModal.student?.full_name ?? 'Lesson'}`} onClose={() => setDispatchModal(null)}>
+        <Modal title={`Dispatch Release — ${lessonClientName(dispatchModal) ?? 'Lesson'}`} onClose={() => setDispatchModal(null)}>
           <form onSubmit={handleDispatchRelease} className="modal-form">
             <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 16 }}>
               {new Date(dispatchModal.starts_at).toLocaleDateString()} at {new Date(dispatchModal.starts_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
