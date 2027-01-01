@@ -547,6 +547,19 @@
     // to render).
     startBtn.disabled = true;
 
+    // Display order only: data-idx stays the database index, so scoring and
+    // saved answers are unaffected. Without this the correct answer sits in the
+    // same one or two positions.
+    function shuffledIndexes(n) {
+      var a = [];
+      for (var i = 0; i < n; i++) a.push(i);
+      for (var j = n - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1));
+        var t = a[j]; a[j] = a[k]; a[k] = t;
+      }
+      return a;
+    }
+
     function loadQuestions() {
       if (!window.apexSupabase) { startBtn.textContent = 'Could not load the assessment — refresh to try again'; return; }
       window.apexSupabase.from('checkride_readiness_questions')
@@ -561,6 +574,7 @@
           }
           QUESTIONS = res.data.map(function (r) {
             return {
+              order: shuffledIndexes(r.options.length),
               cat: r.category, type: r.question_type, weight: r.weight, q: r.question_text,
               options: r.options, correct: r.correct_answer, explain: r.explanation, review: r.recommended_review_topic,
             };
@@ -580,7 +594,8 @@
 
       if (current < QUESTIONS.length) {
         var q = QUESTIONS[current];
-        var optionsHtml = q.options.map(function (opt, i) {
+        var optionsHtml = q.order.map(function (i) {
+          var opt = q.options[i];
           var selected = answers[current] === i ? ' selected' : '';
           return '<button type="button" class="ra-option' + selected + '" data-idx="' + i + '" role="radio" aria-checked="' + (answers[current] === i) + '">' + escapeHtml(opt) + '</button>';
         }).join('');
@@ -1269,7 +1284,8 @@
       }
 
       var q = practiceQuestions[practiceIndex];
-      var optionsHtml = q.options.map(function (opt, i) {
+      var optionsHtml = q.order.map(function (i) {
+        var opt = q.options[i];
         return '<button type="button" class="ra-practice-option" data-idx="' + i + '">' + escapeHtml(opt) + '</button>';
       }).join('');
 
@@ -1291,7 +1307,8 @@
       var isCorrect = idx === q.correct;
       if (isCorrect) { practiceCorrectCount++; } else { practiceWeakTopics[q.cat] = true; }
 
-      panel.querySelectorAll('.ra-practice-option').forEach(function (btn, i) {
+      panel.querySelectorAll('.ra-practice-option').forEach(function (btn) {
+        var i = parseInt(btn.dataset.idx, 10);
         btn.disabled = true;
         if (i === q.correct) btn.classList.add('ra-practice-option--correct');
         else if (i === idx) btn.classList.add('ra-practice-option--incorrect');
