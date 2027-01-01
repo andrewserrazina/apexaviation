@@ -72,3 +72,11 @@ verify_jwt = false
 [functions.cfi-question-alerts]
 # Called by pg_cron; auth is enforced in code via CFI_CRON_SECRET (fail-closed).
 verify_jwt = false
+
+[functions.send-broadcast]
+# Administrator-only; the function also checks the caller's role itself.
+verify_jwt = true
+
+[functions.email-unsubscribe]
+# Recipients and mail providers have no session. The signed token in the request is the authorisation.
+verify_jwt = false
