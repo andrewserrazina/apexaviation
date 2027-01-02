@@ -4,6 +4,10 @@
 > and both labs share the framework in `site/systems-lab/lib/`. Current architecture, status and review items:
 > `docs/systems-lab-v0.2/` (start with FINAL_REVIEW_PACKAGE.md). Sections below describe v0.1.
 
+> **Future mechanical labs (LAB005 onward):** production follows
+> [systems-lab/PRODUCTION_STANDARD.md](systems-lab/PRODUCTION_STANDARD.md), with Blender required from
+> specification through acceptance.
+
 An interactive PA-28-140 pitot-static lab for Apex Advantage members. The page is
 `premium/systems-lab/pitot-static.html`, served at `/systems-lab/pitot-static`. It is linked from the
 **Learn** section of `site/portal.html`.

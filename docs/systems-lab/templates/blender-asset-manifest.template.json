@@ -1,0 +1,60 @@
+{
+  "schema": "apex.systems-lab-blender-assets/1",
+  "note": "Template. Companion to the apex.web-package/1 manifest; fill from the APOS export. null means not yet known.",
+  "lab": { "number": null, "id": null, "package_version": null },
+  "source": {
+    "repo": "andrewserrazina/APOS",
+    "commit": null,
+    "blend_files": [ { "path": null, "sha256": null } ]
+  },
+  "toolchain": {
+    "blender_version": null,
+    "blender_build_hash": null,
+    "export_command": null,
+    "export_script_sha256": null,
+    "optimizer": { "name": null, "version": null, "settings": null },
+    "addons": []
+  },
+  "determinism": { "clean_export_runs": 0, "outputs_identical": null, "evidence": null },
+  "outputs": [
+    { "path": null, "role": "model | fallback_render", "sha256": null, "bytes": null }
+  ],
+  "assets": [
+    {
+      "name": null,
+      "kind": "model | texture | image | font",
+      "origin": null,
+      "author": null,
+      "license": null,
+      "redistribution_allowed": null,
+      "generated_by_ai": null,
+      "modifications": null
+    }
+  ],
+  "parts": [
+    { "node": null, "status": "sourced | educational | representative", "source": null }
+  ],
+  "moving_parts": [
+    {
+      "node": null,
+      "parent": null,
+      "motion": "rotate | translate | deform | flow",
+      "axis": null,
+      "pivot": null,
+      "range": null,
+      "driver": null,
+      "status": "sourced | educational | representative",
+      "exaggeration": null
+    }
+  ],
+  "cutaways": [
+    { "id": null, "section_plane": null, "learning_objective": null, "fallback_output": null }
+  ],
+  "budgets": {
+    "glb_bytes": { "limit": 1500000, "actual": null },
+    "triangles": { "limit": 150000, "actual": null },
+    "draw_calls": { "limit": 100, "actual": null },
+    "max_texture_px": { "limit": 1024, "actual": null },
+    "limits_confirmed_by_owner": false
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "apex.systems-lab-acceptance/1",
+  "lab": {
+    "number": null,
+    "id": null,
+    "package_version": null,
+    "blender_required": true
+  },
+  "status_values": [
+    "not_started",
+    "in_progress",
+    "passed",
+    "failed"
+  ],
+  "rules": [
+    "Gates pass in order.",
+    "passed requires every evidence_required item linked in evidence, plus approved_by and approved_on.",
+    "approved_by is the person who approved; never filled in on their behalf.",
+    "A change to a .blend, export script or optimizer setting resets G4 and every later gate."
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "stage": "specification",
+      "approver_role": "owner",
+      "status": "not_started",
+      "evidence_required": [
+        "spec_with_blender_scope",
+        "part_and_motion_list",
+        "cutaway_list",
+        "accessibility_fallback_plan",
+        "asset_budgets"
+      ],
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "G1",
+      "stage": "sources_and_facts",
+      "approver_role": "reviewer",
+      "status": "not_started",
+      "evidence_required": [
+        "source_register",
+        "facts_table_with_status"
+      ],
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "G2",
+      "stage": "blockout",
+      "approver_role": "reviewer",
+      "status": "not_started",
+      "evidence_required": [
+        "blend_blockout_commit",
+        "part_naming_hierarchy",
+        "draft_export"
+      ],
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "G3",
+      "stage": "model_and_motion",
+      "approver_role": "reviewer",
+      "status": "not_started",
+      "evidence_required": [
+        "blend_final_commit",
+        "moving_parts_record",
+        "cutaway_record",
+        "apos_tests"
+      ],
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "G4",
+      "stage": "export_and_optimization",
+      "approver_role": "reviewer",
+      "status": "not_started",
+      "evidence_required": [
+        "asset_manifest",
+        "asset_provenance",
+        "deterministic_export_proof",
+        "budget_report"
+      ],
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "G5",
+      "stage": "web_integration",
+      "approver_role": "reviewer",
+      "status": "not_started",
+      "evidence_required": [
+        "parity_tests",
+        "browser_evidence",
+        "physical_device_record",
+        "accessibility_fallback_evidence"
+      ],
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "G6",
+      "stage": "instructor_technical_review",
+      "approver_role": "instructor",
+      "status": "not_started",
+      "evidence_required": [
+        "signed_review_record"
+      ],
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "G7",
+      "stage": "release_acceptance",
+      "approver_role": "owner",
+      "status": "not_started",
+      "evidence_required": [
+        "all_prior_gates_passed",
+        "released_asset_hashes",
+        "rollback_plan"
+      ],
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    }
+  ]
+}
