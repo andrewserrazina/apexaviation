@@ -1,9 +1,6 @@
 # Systems Lab 003: Carburetion, review candidate
 
-Status: **unreleased candidate.** Not instructor-reviewed. Not deployed. The latest readability changes (3-D view,
-phone layout, labels, selection) **have not been run**: no test, build or page load. Browser screenshots in
-`review-artifacts/sl003/browser/` are of commit `e7453c6d`, before them. `review-artifacts/sl003/finish.ps1` runs the
-checks and regenerates the captures.
+Status: **unreleased candidate.** Not instructor-reviewed. Not deployed. For exact head `6b9245f79ce890c3069e069c0e63d499dfb4c272`, focused tests, the full Systems Lab suite, build/packaging, and browser E2E were rerun locally on 2027-01-02. Browser E2E reports 41 checks passed and regenerated 20 screenshots plus a contact sheet under `review-artifacts/sl003/browser/`. The continuous browser recording is `review-artifacts/sl003/browser-phase4/interaction.mp4` (75.2 seconds, H.264, 1280x720).
 
 Review documents: `LAB003_SOURCE_REGISTER.md` (claim by claim) and `LAB003_CFI_ACCEPTANCE.md` (blank, pending).
 
@@ -64,8 +61,7 @@ Anyone with such a URL can read it. The GitHub repository is public, so pushed s
 
 - The preproduction plan expects an APOS-owned model with parity fixtures. This worktree has no APOS source, so the
   model lives here and has no external reference to be checked against.
-- Source text: the author could not fetch FAA documents. Claims were compared with local extracts of unconfirmed
-  authenticity; results and gaps are in the source register. Source check stays pending.
+- Source text: FAA-H-8083-25C Chapter 7, FAA-S-ACS-6C and AC 20-113 were independently retrieved and hashed; exact page mappings and applicability limits are in `LAB003_SOURCE_REGISTER.md`. CFI review remains pending.
 - The thresholds and rates in `carb-sim.js` are invented teaching choices to show direction of change.
 - Not modeled: idle circuit, accelerator pump, economizer, partial heat, restart, windmilling.
 - The existing "planned" entry for Lab 003 in `labs.json` still names a specific carburetor model. It is unchanged.
@@ -73,12 +69,20 @@ Anyone with such a URL can read it. The GitHub repository is public, so pushed s
   the raw-site owner-exception comparison after asserting none of them is under `site/`.
 - No physical-device check.
 
-## Open gates
+## Exact-head verification
 
-1. Tests, build and browser checks pass.
-2. Source text check against FAA-H-8083-25C ch. 7.
-3. CFI technical review of wording, model behaviour, questions, scenarios and drawings.
-4. Owner release decision.
+- Baseline commit: `6b9245f79ce890c3069e069c0e63d499dfb4c272`.
+- `npm run build`: passed; candidate assets remained excluded from the production artifact.
+- Focused candidate/release tests: 45 passed, 0 failed.
+- Full `node --test "test/systems-lab/*.test.mjs"`: 167 passed, 0 failed.
+- Browser E2E: 41 checks passed; 20 desktop/mobile screenshots and a contact sheet regenerated.
+- These are local verification results. They do not replace CI, physical-device verification, CFI review or owner release approval.
+
+## Concise acceptance queue
+
+1. **CFI decision required:** review the blank packet against the source register, representative-model limitations and training-aircraft POH/AFM.
+2. **Owner visual decision required:** review the updated contact sheet and continuous browser recording.
+3. **Release authorization required:** only after CFI and owner acceptance, promote the registry, verify protected packaging and All-Access entitlement path, then run member/unauthorized access, desktop/mobile, rollback and post-release smoke checks.
 
 ## Promotion (only after the gates, owner decision)
 
