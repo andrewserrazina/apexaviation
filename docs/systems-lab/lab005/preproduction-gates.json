@@ -1,0 +1,82 @@
+{
+  "schema": "apex.systems-lab-preproduction/1",
+  "lab": {
+    "number": "005",
+    "title": "Aircraft Fuel Systems",
+    "blender_required": true
+  },
+  "state": "requirements_only",
+  "implementation_authorized": false,
+  "rule": "Every gate must be passed before any LAB005 modelling, code, content or registry work begins.",
+  "status_values": [
+    "not_started",
+    "in_progress",
+    "passed",
+    "failed"
+  ],
+  "gates": [
+    {
+      "id": "L5-P0",
+      "title": "Owner authorizes LAB005 preproduction to start",
+      "approver_role": "owner",
+      "status": "not_started",
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "L5-P1",
+      "title": "Reference fuel system decided (generic or specific aircraft); any aircraft equipment confirmed from its records",
+      "approver_role": "owner",
+      "status": "not_started",
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "L5-P2",
+      "title": "Source documents obtained with revisions, and any purchase or licence approved",
+      "approver_role": "owner",
+      "status": "not_started",
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "L5-P3",
+      "title": "Source register and facts table complete, each row with a status",
+      "approver_role": "reviewer",
+      "status": "not_started",
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "L5-P4",
+      "title": "Learning objectives, modes and Diagnose scenario list accepted",
+      "approver_role": "instructor",
+      "status": "not_started",
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "L5-P5",
+      "title": "Blender scope accepted: parts, moving parts, cutaways, fallback, budgets, pinned version",
+      "approver_role": "owner",
+      "status": "not_started",
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    },
+    {
+      "id": "L5-P6",
+      "title": "APOS behaviour model and deterministic export plan accepted",
+      "approver_role": "reviewer",
+      "status": "not_started",
+      "evidence": [],
+      "approved_by": null,
+      "approved_on": null
+    }
+  ]
+}
