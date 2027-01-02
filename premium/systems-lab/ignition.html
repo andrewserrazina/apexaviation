@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ignition and Magnetos (candidate) · Systems Lab | Apex Advantage</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/portal.css?v=restore-8eca623" />
+  <link rel="stylesheet" href="/systems-lab/systems-lab.css?v=0.2.0" />
+  <link rel="stylesheet" href="/systems-lab/ignition.css" />
+</head>
+<body class="lab-body">
+  <a class="lab-skip" href="#main">Skip to the lab</a>
+  <p class="ig-candidate">Unreleased candidate for review. Not instructor-approved. Do not use for training decisions.</p>
+  <header class="portal-topbar">
+    <div class="portal-topbar__left">
+      <a href="/portal.html" class="portal-topbar__logo"><img src="/apex-logo-nav.png" alt="Apex Advantage portal" width="45" height="30" /></a>
+      <div class="portal-topbar__divider"></div>
+      <span class="portal-topbar__badge">Systems Lab</span>
+    </div>
+    <div class="portal-topbar__right"><a href="/systems-lab/" class="portal-topbar__exit">Systems Lab</a></div>
+  </header>
+
+  <div id="lab-gate" class="lab-gate" role="status">Checking your sign-in…</div>
+
+  <main id="main" class="lab-main" hidden>
+    <section class="lab-hero">
+      <p class="lab-eyebrow">Systems Lab 004 · Candidate</p>
+      <h1 class="lab-title">Ignition and Magnetos</h1>
+      <p class="lab-disclaimer" id="lab-disclaimer"></p>
+    </section>
+
+    <div class="lab-tabs" role="tablist" aria-label="Lab modes">
+      <button class="lab-tab" type="button" role="tab" id="t-explore" aria-controls="p-explore" aria-selected="true">Explore</button>
+      <button class="lab-tab" type="button" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="false" tabindex="-1">Learn</button>
+      <button class="lab-tab" type="button" role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">Check</button>
+      <button class="lab-tab" type="button" role="tab" id="t-diagnose" aria-controls="p-diagnose" aria-selected="false" tabindex="-1">Diagnose</button>
+    </div>
+
+    <div class="ig-layout">
+      <div id="stage">
+        <section class="ig-card" aria-labelledby="stage-h">
+          <h2 id="stage-h" class="panel-h">Schematic</h2>
+          <div class="ig-views" role="group" aria-label="View">
+            <button type="button" class="lab-btn lab-btn--ghost" data-view="system" aria-pressed="true">System</button>
+            <button type="button" class="lab-btn lab-btn--ghost" data-view="cutaway" aria-pressed="false">Cutaway</button>
+            <button type="button" class="lab-btn lab-btn--ghost" data-view="exterior" aria-pressed="false">Exterior</button>
+          </div>
+          <p class="ig-indication" id="indication" role="status" aria-live="polite"></p>
+          <p class="ig-hazard" id="hazard" role="alert" hidden>Hot magneto: a P-lead is open, so the switch cannot turn that magneto off. Treat the propeller as live. Keep clear and get qualified maintenance help.</p>
+          <div id="diagram"></div>
+          <details id="state-details">
+            <summary>State as text</summary>
+            <table class="ig-state"><tbody id="state-rows"></tbody></table>
+          </details>
+        </section>
+      </div>
+
+      <div>
+        <section id="p-explore" class="ig-card" role="tabpanel" aria-labelledby="t-explore" tabindex="0">
+          <fieldset>
+            <legend>Ignition switch</legend>
+            <div class="ig-switch">
+              <button type="button" class="lab-btn lab-btn--ghost" data-switch="OFF">OFF</button>
+              <button type="button" class="lab-btn lab-btn--ghost" data-switch="R">R</button>
+              <button type="button" class="lab-btn lab-btn--ghost" data-switch="L">L</button>
+              <button type="button" class="lab-btn lab-btn--ghost" data-switch="BOTH">BOTH</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Teaching faults (simulated)</legend>
+            <label class="ig-field" for="fault-select">Choose a fault</label>
+            <select id="fault-select" class="lab-select"></select>
+            <div class="ig-views"><button type="button" class="lab-btn lab-btn--primary" id="btn-fault">Apply fault</button><button type="button" class="lab-btn lab-btn--ghost" id="btn-clear">Clear faults</button></div>
+          </fieldset>
+          <fieldset>
+            <legend>Model controls</legend>
+            <div class="ig-views">
+              <button type="button" class="lab-btn lab-btn--ghost" id="btn-start">Run engine (model)</button>
+              <button type="button" class="lab-btn lab-btn--ghost" id="btn-rotate">Show propeller moved (engine stopped)</button>
+              <button type="button" class="lab-btn lab-btn--ghost" id="btn-reset">Reset</button>
+            </div>
+            <p class="ig-note">Model inputs only. These are not starting or propeller-handling procedures.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Cutaway and event sequence</legend>
+            <label class="ig-field" for="source-select">Magneto shown</label>
+            <select id="source-select" class="lab-select"><option value="L">Left</option><option value="R">Right</option></select>
+            <label class="ig-field" for="cyl-select">Trace the path to (no firing order implied)</label>
+            <select id="cyl-select" class="lab-select"><option value="1">Cylinder 1</option><option value="2">Cylinder 2</option><option value="3">Cylinder 3</option><option value="4">Cylinder 4</option></select>
+            <div class="ig-views" style="margin-top:.5rem"><button type="button" class="lab-btn lab-btn--primary" id="btn-event">Next event</button><button type="button" class="lab-btn lab-btn--ghost" id="btn-replay">Replay from start</button></div>
+            <p id="event-text" role="status" aria-live="polite"></p>
+          </fieldset>
+          <label class="ig-field" for="part-select">Part details</label>
+          <select id="part-select" class="lab-select"><option value="">Choose a part, or tap it in the schematic</option></select>
+          <div id="part-info" aria-live="polite"></div>
+        </section>
+
+        <section id="p-learn" class="ig-card" role="tabpanel" aria-labelledby="t-learn" tabindex="0" hidden>
+          <h2 class="panel-h">Learn</h2>
+          <div id="guide"></div>
+        </section>
+
+        <section id="p-check" class="ig-card" role="tabpanel" aria-labelledby="t-check" tabindex="0" hidden>
+          <h2 class="panel-h">Check</h2>
+          <p id="quiz-intro"></p>
+          <div id="quiz"></div>
+        </section>
+
+        <section id="p-diagnose" class="ig-card" role="tabpanel" aria-labelledby="t-diagnose" tabindex="0" hidden>
+          <h2 class="panel-h">Diagnose</h2>
+          <div id="diagnose"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="lab-foot">
+      <details>
+        <summary>Claims, sources and review state</summary>
+        <ul id="claim-list"></ul>
+      </details>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/portal-supabase.js?v=restore-8eca623"></script>
+  <script type="module" src="/systems-lab/ignition-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "schema": "apex.systems-lab-diagnose/1",
+  "lab": "ignition-magnetos",
+  "status": "candidate",
+  "review": { "status": "Candidate scenarios, not CFI/CFII reviewed." },
+  "intro": "Six qualitative scenarios. Read the evidence, then decide what it does and does not show.",
+  "scenarios": [
+    {
+      "id": "ig-dx-01", "title": "One magneto at a time", "objective": "Read a normal-looking single-magneto indication.",
+      "configuration": "Representative four-cylinder dual-magneto engine (no aircraft selected)", "initial_conditions": "Engine running, switch moved from BOTH to R.", "simulated": true,
+      "setup": [{ "type": "reset" }, { "type": "switch", "position": "R" }],
+      "observations": [
+        { "text": "The indication is a drop; the engine keeps running.", "check": { "metric": "indication", "eq": "drop" } },
+        { "text": "Cylinder 1 has one spark.", "check": { "metric": "cylinders.0.sparks", "eq": 1 } }
+      ],
+      "steps": [{ "id": "s1", "prompt": "What is the best interpretation?", "choices": [
+        { "id": "a", "verdict": "best", "text": "A drop is expected on one magneto; whether it is acceptable depends on the POH/AFM limits", "feedback": "One source now fires each cylinder once. The lab cannot say whether an amount is within limits." },
+        { "id": "b", "verdict": "plausible", "text": "The system is certainly healthy", "feedback": "Nothing here looks rough, but acceptability needs the aircraft limits and smoothness." },
+        { "id": "c", "verdict": "incorrect", "text": "The left magneto has failed", "feedback": "The left magneto is off because you selected R, not because it failed." }
+      ] }],
+      "debrief": { "distinguish": "A selected-off magneto and a failed magneto remove the same sparks; the switch position tells you which you chose.", "safety": "Conceptual diagnosis only. On a real aircraft follow the checklist and POH/AFM, and involve a qualified instructor or maintenance technician." },
+      "sources": ["FAA-H-8083-25C ch. 7, pp. 7-15 to 7-16 (pending re-read)", "FAA-H-8083-32B pp. 4-30 to 4-31"], "claims": ["C05", "C09", "C11"], "acs": ["PA.I.G.R1"],
+      "limitations": ["Qualitative model: no RPM, timing or limit values.", "No aircraft or engine is represented."]
+    },
+    {
+      "id": "ig-dx-02", "title": "A source is lost", "objective": "Recognise that the engine can keep running on one source.",
+      "configuration": "Representative four-cylinder dual-magneto engine (no aircraft selected)", "initial_conditions": "Engine running on BOTH with a hidden fault; then selected to L.", "simulated": true,
+      "setup": [{ "type": "reset" }, { "type": "fault", "target": "magneto", "id": "L", "value": "failed" }, { "type": "switch", "position": "L" }],
+      "observations": [
+        { "text": "Selecting L leaves the engine stopped.", "check": { "metric": "indication", "eq": "stops" } },
+        { "text": "The switch is on L.", "check": { "metric": "switch", "eq": "L" } }
+      ],
+      "steps": [{ "id": "s1", "prompt": "Which explanation fits best?", "choices": [
+        { "id": "a", "verdict": "best", "text": "The left magneto was not producing; the engine had been running on the right one", "feedback": "On L the right magneto is grounded, so nothing was left to fire the cylinders." },
+        { "id": "b", "verdict": "plausible", "text": "A single fouled plug", "feedback": "One fouled plug leaves other cylinders firing, so it would not stop this model." },
+        { "id": "c", "verdict": "incorrect", "text": "The battery failed", "feedback": "Magnetos do not depend on the battery." }
+      ] }],
+      "debrief": { "distinguish": "On BOTH this fault only looked like a drop. Isolating each source exposes it.", "safety": "Conceptual diagnosis only. This is not a procedure for a real engine: follow the checklist and POH/AFM, and involve a qualified instructor or maintenance technician." },
+      "sources": ["FAA-H-8083-25C ch. 7, pp. 7-15 to 7-16 (pending re-read)"], "claims": ["C02", "C04", "M04"], "acs": ["PA.I.G.K2", "PA.IX.C.K1"],
+      "limitations": ["Qualitative model: no RPM, timing or limit values.", "Engine stopping is a model choice."]
+    },
+    {
+      "id": "ig-dx-03", "title": "Rough on one magneto", "objective": "Avoid over-claiming a cause from a rough result.",
+      "configuration": "Representative four-cylinder dual-magneto engine (no aircraft selected)", "initial_conditions": "Engine running, switch on R.", "simulated": true,
+      "setup": [{ "type": "reset" }, { "type": "fault", "target": "path", "id": "2R", "value": "fouled" }, { "type": "switch", "position": "R" }],
+      "observations": [
+        { "text": "The indication is a rough drop.", "check": { "metric": "indication", "eq": "rough-drop" } },
+        { "text": "Cylinder 2 has no spark.", "check": { "metric": "cylinders.1.sparks", "eq": 0 } }
+      ],
+      "steps": [{ "id": "s1", "prompt": "What is the most supportable conclusion?", "choices": [
+        { "id": "a", "verdict": "best", "text": "A right-side path to cylinder 2 is not firing; a fouled plug is possible but not proven", "feedback": "The evidence locates a path, not a cause." },
+        { "id": "b", "verdict": "plausible", "text": "The plug is fouled", "feedback": "Fouling fits, but a lead fault would look the same." },
+        { "id": "c", "verdict": "incorrect", "text": "The whole right magneto has failed", "feedback": "Other cylinders still spark on the right magneto." }
+      ] }],
+      "debrief": { "distinguish": "A fouled plug and a lead fault cannot be separated from the cockpit.", "safety": "Conceptual diagnosis only. On a real aircraft follow the checklist and POH/AFM, and involve a qualified instructor or maintenance technician." },
+      "sources": ["FAA-H-8083-32B pp. 4-30 to 4-31"], "claims": ["C09", "M03"], "acs": ["PA.I.G.R1"],
+      "limitations": ["Qualitative model: no RPM, timing or limit values.", "No aircraft or engine is represented."]
+    },
+    {
+      "id": "ig-dx-04", "title": "Nothing changes", "objective": "Treat no change as abnormal, not as reassurance.",
+      "configuration": "Representative four-cylinder dual-magneto engine (no aircraft selected)", "initial_conditions": "Engine running, switch moved from BOTH to R.", "simulated": true,
+      "setup": [{ "type": "reset" }, { "type": "fault", "target": "pLead", "id": "L", "value": "open" }, { "type": "switch", "position": "R" }],
+      "observations": [
+        { "text": "The indication does not change from BOTH.", "check": { "metric": "indication", "eq": "no-change" } },
+        { "text": "Cylinder 1 still has two sparks.", "check": { "metric": "cylinders.0.sparks", "eq": 2 } }
+      ],
+      "steps": [{ "id": "s1", "prompt": "What does this suggest?", "choices": [
+        { "id": "a", "verdict": "best", "text": "Abnormal: the left magneto may not be getting grounded", "feedback": "Selecting R should remove the left sparks. It did not, which points toward the grounding path." },
+        { "id": "b", "verdict": "plausible", "text": "Something is wrong but it is only a paperwork item", "feedback": "Something is wrong, but it is a safety item: the left magneto may stay live." },
+        { "id": "c", "verdict": "incorrect", "text": "Excellent ignition with no drop", "feedback": "No drop is not a better result; it means the selection did nothing." }
+      ] }],
+      "debrief": { "distinguish": "Rough or large drops mean missing sparks; no drop means sparks that should have stopped did not.", "safety": "Treat the propeller as live. Follow the POH/AFM and get qualified maintenance help." },
+      "sources": ["FAA-H-8083-32B pp. 4-8, 4-30 to 4-31, G-19"], "claims": ["C07", "C08"], "acs": ["PA.I.G.R1", "PA.I.G.R2"],
+      "limitations": ["Qualitative model: no RPM, timing or limit values.", "Other causes of no change are not modeled beyond a source already being dead."]
+    },
+    {
+      "id": "ig-dx-05", "title": "Still live in OFF", "objective": "Recognise the hot-magneto hazard.",
+      "configuration": "Representative four-cylinder dual-magneto engine (no aircraft selected)", "initial_conditions": "Engine running, switch moved to OFF.", "simulated": true,
+      "setup": [{ "type": "reset" }, { "type": "fault", "target": "pLead", "id": "L", "value": "open" }, { "type": "switch", "position": "OFF" }],
+      "observations": [
+        { "text": "The engine keeps running in OFF.", "check": { "metric": "engine", "eq": "running" } },
+        { "text": "The hot-magneto warning is shown.", "check": { "metric": "hotMagneto", "eq": true } }
+      ],
+      "steps": [{ "id": "s1", "prompt": "What is the key risk?", "choices": [
+        { "id": "a", "verdict": "best", "text": "A magneto may be live: treat the propeller as live, keep clear and get qualified help", "feedback": "An ungrounded magneto can produce a spark if the propeller moves." },
+        { "id": "b", "verdict": "plausible", "text": "The switch position label is wrong", "feedback": "Possible, but the immediate concern is a live magneto, whatever the cause." },
+        { "id": "c", "verdict": "incorrect", "text": "Move the propeller by hand to see whether it fires", "feedback": "Never. That puts a person in the hazard. This lab teaches no test technique." }
+      ] }],
+      "debrief": { "distinguish": "A normal engine stops in OFF. One that does not may have an ungrounded magneto.", "safety": "Treat every propeller as live. Do not move it to investigate. Get qualified maintenance help." },
+      "sources": ["FAA-H-8083-32B pp. 4-30 to 4-31"], "claims": ["C07", "C08"], "acs": ["PA.I.G.R2"],
+      "limitations": ["Warning picture only. No test or repair technique.", "No aircraft or engine is represented."]
+    },
+    {
+      "id": "ig-dx-06", "title": "Same picture, different fault", "objective": "Separate what you observe from what maintenance determines.",
+      "configuration": "Representative four-cylinder dual-magneto engine (no aircraft selected)", "initial_conditions": "Engine running, switch on L.", "simulated": true,
+      "setup": [{ "type": "reset" }, { "type": "fault", "target": "path", "id": "3L", "value": "leadFault" }, { "type": "switch", "position": "L" }],
+      "observations": [
+        { "text": "The indication is a rough drop.", "check": { "metric": "indication", "eq": "rough-drop" } },
+        { "text": "Cylinder 3 has no spark.", "check": { "metric": "cylinders.2.sparks", "eq": 0 } }
+      ],
+      "steps": [{ "id": "s1", "prompt": "What can a pilot determine from this alone?", "choices": [
+        { "id": "a", "verdict": "best", "text": "That ignition is abnormal on one selection; the cause needs maintenance diagnosis", "feedback": "Report what you saw and under which selection." },
+        { "id": "b", "verdict": "plausible", "text": "A plug is probably fouled", "feedback": "It could be, but this model gives the same picture for a lead fault." },
+        { "id": "c", "verdict": "incorrect", "text": "The lead is definitely broken", "feedback": "Nothing observed distinguishes a lead fault from a plug fault." }
+      ] }],
+      "debrief": { "distinguish": "Path faults share one pilot-level indication.", "safety": "Conceptual diagnosis only. On a real aircraft follow the checklist and POH/AFM, and involve a qualified instructor or maintenance technician." },
+      "sources": ["FAA-H-8083-32B pp. 4-30 to 4-31"], "claims": ["C09", "M03"], "acs": ["PA.I.G.K2"],
+      "limitations": ["Qualitative model: no RPM, timing or limit values.", "Lead faults and fouling are shown identically on purpose."]
+    }
+  ]
+}
