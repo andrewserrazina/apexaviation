@@ -55,10 +55,17 @@
         <div class="carb-tools">
           <div class="carb-seg" role="group" id="seg-view"></div>
           <div class="carb-seg" role="group" id="seg-render"></div>
+          <button type="button" id="btn-view" class="carb-viewbtn" hidden></button>
         </div>
         <div class="carb-viewer">
-          <canvas id="carb-canvas" class="carb-canvas" hidden></canvas>
+          <div class="carb-scene">
+            <canvas id="carb-canvas" class="carb-canvas" hidden></canvas>
+            <div id="carb-labels" class="carb-labels" aria-hidden="true" hidden></div>
+          </div>
           <div id="carb-diagram" class="carb-diagram"></div>
+          <p class="carb-selected" role="status"><span id="selected-name"></span><span id="selected-about" class="sr-only"></span></p>
+          <p id="gesture-hint" class="carb-hint"></p>
+          <div id="hud" class="carb-hud" aria-hidden="true"></div>
         </div>
         <p id="viewer-status" class="viewer__status--fallback" role="status" hidden></p>
         <section class="carb-card" aria-labelledby="h-status">
@@ -67,7 +74,7 @@
           <dl id="readouts" class="carb-readouts"></dl>
           <p id="index-note" class="carb-source"></p>
         </section>
-        <div class="viewer__info" aria-live="polite">
+        <div class="viewer__info">
           <h2 id="part-title" class="viewer__info-title"></h2>
           <p id="part-desc" class="viewer__info-desc"></p>
           <p id="part-watch" class="viewer__info-rel" hidden></p>
@@ -77,7 +84,7 @@
 
       <div class="carb-rail">
         <section id="p-explore" class="lab-panel" role="tabpanel" aria-labelledby="t-explore" tabindex="0">
-          <div class="carb-card">
+          <div class="carb-card carb-controls">
             <div class="ctl">
               <label for="throttle"><span id="l-throttle"></span><output id="o-throttle" for="throttle"></output></label>
               <input type="range" id="throttle" min="0" max="100" step="1" />

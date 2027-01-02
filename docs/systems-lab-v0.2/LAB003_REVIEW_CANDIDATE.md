@@ -1,7 +1,11 @@
 # Systems Lab 003: Carburetion, review candidate
 
-Status: **unreleased candidate.** Not instructor-reviewed. Not deployed. The sessions that wrote these files could not
-run the tests, build or page; `review-artifacts/sl003/finish.ps1` does that before committing.
+Status: **unreleased candidate.** Not instructor-reviewed. Not deployed. The latest readability changes (3-D view,
+phone layout, labels, selection) **have not been run**: no test, build or page load. Browser screenshots in
+`review-artifacts/sl003/browser/` are of commit `e7453c6d`, before them. `review-artifacts/sl003/finish.ps1` runs the
+checks and regenerates the captures.
+
+Review documents: `LAB003_SOURCE_REGISTER.md` (claim by claim) and `LAB003_CFI_ACCEPTANCE.md` (blank, pending).
 
 ## What it is
 
@@ -46,7 +50,12 @@ A representative float-type carburetor (no particular model's geometry or specif
 
     node review-artifacts/sl003/serve.mjs     # http://127.0.0.1:4173/systems-lab/carburetion
     node review-artifacts/sl003/render.mjs    # writes the SVG drawings next to it
-    node test/systems-lab/e2e/carburetion.e2e.mjs <outDir> <playwright-core dir> <chrome.exe>
+    node test/systems-lab/e2e/carburetion.e2e.mjs [outDir] [playwright-core dir] [chrome.exe]      # checks, screenshots
+    node test/systems-lab/e2e/carburetion.record.mjs [outDir] [playwright-core dir] [chrome.exe]   # 60-90 s recording
+
+The folder arguments may instead come from `PLAYWRIGHT_CORE` and `CHROME_PATH`; output defaults to
+`review-artifacts/sl003/browser/`. Recording needs Playwright's ffmpeg (`node <playwright-core>/cli.js install ffmpeg`),
+and a system ffmpeg to make an `.mp4`.
 
 A branch preview built with `SYSTEMS_LAB_REVIEW_BUILD=1` also serves it at `/systems-lab/carburetion?review`.
 Anyone with such a URL can read it. The GitHub repository is public, so pushed sources are readable too.
@@ -55,8 +64,8 @@ Anyone with such a URL can read it. The GitHub repository is public, so pushed s
 
 - The preproduction plan expects an APOS-owned model with parity fixtures. This worktree has no APOS source, so the
   model lives here and has no external reference to be checked against.
-- Source text: statements are drafted from PHAK ch. 7 topics. The chapter could not be fetched, so no sentence has been
-  checked against it. Icing temperature and humidity figures match `site/blog-carburetor-icing-warm-weather.html`.
+- Source text: the author could not fetch FAA documents. Claims were compared with local extracts of unconfirmed
+  authenticity; results and gaps are in the source register. Source check stays pending.
 - The thresholds and rates in `carb-sim.js` are invented teaching choices to show direction of change.
 - Not modeled: idle circuit, accelerator pump, economizer, partial heat, restart, windmilling.
 - The existing "planned" entry for Lab 003 in `labs.json` still names a specific carburetor model. It is unchanged.

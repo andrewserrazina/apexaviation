@@ -13,10 +13,12 @@ export const LINKAGE = Object.freeze({ pivotX: 188, restY: 232, floatX: 94, need
 
 /** Where each numbered pin sits. Exterior shows only parts with something visible from outside. */
 export const CUTAWAY_PINS = Object.freeze({
-  'air-inlet': [128, 418], 'carb-heat': [255, 466], venturi: [330, 268], 'discharge-nozzle': [200, 244],
-  throttle: [330, 122], 'float-chamber': [24, 318], float: [94, 300], 'needle-seat': [136, 192],
+  'air-inlet': [128, 418], 'carb-heat': [255, 466], venturi: [330, 268], 'discharge-nozzle': [236, 330],
+  throttle: [330, 122], 'float-chamber': [24, 318], float: [76, 300], 'needle-seat': [112, 214],
   mixture: [185, 382], outlet: [338, 44],
 });
+/** Pins that sit clear of a small part point to it with a line ending here. */
+const LEADERS = Object.freeze({ 'discharge-nozzle': [238, 272], float: [84, 258], 'needle-seat': [163, 213] });
 export const EXTERIOR_PINS = Object.freeze({
   'air-inlet': [128, 418], 'carb-heat': [255, 466], throttle: [370, 122], 'float-chamber': [62, 262],
   mixture: [90, 372], outlet: [338, 44],
@@ -147,9 +149,18 @@ export function carbSvg(view, content, { mode = 'cutaway', selected = null, lege
   const body = (mode === 'cutaway' ? cutaway : exterior)(view, content, selected);
   const marks = Object.entries(pins).map(([id, [x, y]]) => {
     const on = selected === id;
-    return part(id, selected, `<circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on ? 15 : 13}" fill="${on ? C.gold : C.navy}" stroke="${C.gold}" stroke-width="2"/>
+    const to = mode === 'cutaway' && LEADERS[id];
+    const leader = to ? `<path d="M${x} ${y} L${to[0]} ${to[1]}" stroke="${C.gold}" stroke-width="1.5" pointer-events="none"/><circle cx="${to[0]}" cy="${to[1]}" r="3" fill="${C.gold}" pointer-events="none"/>` : '';
+    return part(id, selected, `${leader}<circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on ? 15 : 13}" fill="${on ? C.gold : C.navy}" stroke="${C.gold}" stroke-width="2"/>
 <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${on ? C.navy : C.white}">${content.components[id].number}</text>`);
   }).join('\n');
+
+  // The selected part's name, on the drawing itself, in the clear space at the upper left.
+  const chosen = selected && content.components[selected];
+  const caption = chosen ? `<g data-caption="true" pointer-events="none"><rect x="6" y="78" width="188" height="28" rx="8" fill="${C.gold}"/>
+<text x="100" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="${C.navy}">${esc(`${chosen.number}. ${chosen.name}`)}</text></g>` : '';
+  // "ICE" beside the venturi whenever there is any to show.
+  const iceNote = mode === 'cutaway' && view.ice > 0.02 ? label(content.readouts.ice.label.toUpperCase(), 356, 226, C.ice) : '';
 
   let height = 490;
   let extra = '';
@@ -171,6 +182,8 @@ ${defs}
 <rect x="0" y="0" width="400" height="${height}" rx="14" fill="${C.navy}"/>
 ${body}
 ${marks}
+${iceNote}
+${caption}
 ${extra}
 </svg>`;
 }

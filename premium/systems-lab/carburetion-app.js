@@ -22,13 +22,27 @@ let inputs = { ...DEFAULT_INPUTS };
 let state = initialState(inputs);
 let three = null;
 // paused: the student stopped time. held: a lesson step or scenario holds the model still; flow animation goes on.
-const ui = { tab: 't-explore', mode: 'cutaway', render: 'diagram', selected: null, paused: false, held: false, drawn: '', message: '', dash: 0, acc: 0 };
+const ui = { tab: 't-explore', mode: 'cutaway', render: 'diagram', selected: null, paused: false, held: false, drawn: '', hud: '', message: '', dash: 0, acc: 0 };
+const HUD = ['engine', 'rpmTrend', 'ice', 'mixtureBand'];
 
 const text = (el, value) => { if (el.textContent !== value) el.textContent = value; };
 const json = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); };
 
+const partName = (id) => `${content.components[id].number}. ${content.components[id].name}`;
+
+// The strip under the drawing repeats the key readings where they stay in sight on a phone.
+// It is hidden from screen readers: the same words are in the readings list.
+function renderHud(view) {
+  const chips = HUD.map((k) => `${content.readouts[k].label}: ${content.readouts[k].values[view.words[k]]}`);
+  const key = chips.join('|');
+  if (key === ui.hud) return;
+  ui.hud = key;
+  $('hud').replaceChildren(...chips.map((textContent) => Object.assign(document.createElement('span'), { textContent, className: 'carb-chip' })));
+}
+
 function render(dt = 0) {
   const view = derive(state, inputs);
+  renderHud(view);
   for (const k of READOUTS) {
     text($(`r-${k}`), content.readouts[k].values[view.words[k]]);
     if (BARS[k]) $(`b-${k}`).style.width = `${Math.round(view.index[BARS[k]] * 100)}%`;
@@ -99,6 +113,8 @@ function select(id) {
   const c = content.components[id];
   if (!c) return;
   ui.selected = id;
+  $('selected-name').textContent = `${content.ui.selectedLabel}: ${partName(id)}`;
+  $('selected-about').textContent = `. ${c.function}`;              // heard, not shown: the card below has it in full
   // A part that cannot be seen from outside opens the cutaway.
   if (c.internal && ui.mode === 'exterior') setMode('cutaway');
   $('part-title').textContent = `${c.number}. ${c.name}`;
@@ -118,7 +134,10 @@ function setRender(kind) {
   ui.render = kind === '3d' && three ? '3d' : 'diagram';
   press('seg-render', ui.render);
   $('carb-canvas').hidden = ui.render !== '3d';
+  $('carb-labels').hidden = ui.render !== '3d';
   $('carb-diagram').hidden = ui.render !== 'diagram';
+  $('btn-view').hidden = ui.render !== '3d';
+  $('gesture-hint').textContent = ui.render === '3d' ? content.ui.gestureHint : content.ui.diagramHint;
   ui.drawn = '';
   render();
 }
@@ -140,6 +159,9 @@ function selectTab(id) {
   if (id === 't-learn') ui.guide?.show(ui.guide.index);     // re-applies the step, so the model matches the text
   ui.drawn = '';
   render();
+  // Every mode starts from its top: if the student has scrolled past where it begins, go back there.
+  const start = $(id === 't-check' || id === 't-about' ? $(id).getAttribute('aria-controls') : 'carb-grid');
+  if (id !== leaving && start.getBoundingClientRect().top < 64) start.scrollIntoView({ block: 'start' });
 }
 
 function segment(id, label, options, onPick) {
@@ -223,6 +245,9 @@ function build() {
   segment('seg-view', u.view.label, [['exterior', u.view.exterior], ['cutaway', u.view.cutaway]], setMode);
   segment('seg-render', u.view.label, [['3d', u.view.three], ['diagram', u.view.diagram]], setRender);
   press('seg-view', ui.mode);
+  $('selected-name').textContent = u.noSelection;
+  $('btn-view').textContent = u.resetView;
+  $('btn-view').addEventListener('click', () => three?.resetView());
 
   const pauseLabel = () => { $('btn-pause').textContent = ui.paused ? u.resume : u.pause; $('btn-pause').setAttribute('aria-pressed', String(ui.paused)); };
   pauseLabel();
@@ -254,7 +279,8 @@ async function buildDiagnose(entry) {
 async function startThree() {
   if (!webglAvailable()) return null;
   try {
-    return await createCarbView($('carb-canvas'), { onSelect: select, reducedMotion });
+    const words = { ...content.ui.diagramLabels, ice: content.readouts.ice.label, part: partName };
+    return await createCarbView($('carb-canvas'), { onSelect: select, reducedMotion, layer: $('carb-labels'), text: words });
   } catch (e) { console.warn('3-D carburetor unavailable', e); return null; }
 }
 

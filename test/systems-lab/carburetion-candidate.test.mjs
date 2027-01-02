@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { packageSite, premiumBundle } from '../../scripts/systems-lab/package-site.mjs';
 import { DEFAULT_INPUTS, ALTITUDES, CONDITIONS, initialState, advance, applyActions, derive } from '../../premium/systems-lab/lib/carb-sim.js';
 import { carbSvg, CUTAWAY_PINS, EXTERIOR_PINS } from '../../premium/systems-lab/lib/carb-diagram.js';
-import { buildCarburetor } from '../../premium/systems-lab/lib/carb3d.js';
+import { buildCarburetor, carbLabels, ANCHORS } from '../../premium/systems-lab/lib/carb3d.js';
 import { validateDiagnoseFile, checkObservation } from '../../premium/systems-lab/lib/diagnose.js';
 import { scoreQuiz } from '../../premium/systems-lab/lib/lesson.js';
 import * as THREE from '../../site/systems-lab/vendor/three/three.module.min.js';
@@ -224,7 +224,10 @@ test('3-D model: every part is selectable, views swap, and moving parts follow t
   const { floatArm, needle, plate, flapPivot, ice, airDots, fuelDots } = model.refs;
   const low = { arm: floatArm.rotation.z, needle: needle.position.y, plate: plate.rotation.z, flap: flapPivot.rotation.z,
     air: airDots.filter((d) => d.visible).length };
-  model.apply(viewFor({ throttle: 1, carbHeat: true }));
+  const rods = Object.values(model.refs.links).map((l) => l.mesh);
+  const atIdle = rods.map((m) => m.position.clone());
+  model.apply(viewFor({ throttle: 1, carbHeat: true, mixture: 0.2 }));
+  rods.forEach((m, i) => assert.ok(m.position.distanceTo(atIdle[i]) > 0.05 && m.scale.y > 0.3, `linkage ${i} follows its lever`));
   assert.ok(floatArm.rotation.z > low.arm, 'float swings down');
   assert.ok(needle.position.y < low.needle, 'needle follows it off the seat');
   assert.ok(plate.rotation.z > low.plate && flapPivot.rotation.z !== low.flap);
@@ -237,4 +240,35 @@ test('3-D model: every part is selectable, views swap, and moving parts follow t
   model.highlight('venturi');
   assert.ok(model.byPart.get('venturi').every((m) => m.material.emissive.getHex() !== 0));
   assert.ok(model.byPart.get('float').every((m) => m.material.emissive.getHex() === 0));
+});
+
+test('labels: named from content, following the air source, view, selection and ice', () => {
+  const text = { ...content.ui.diagramLabels, ice: content.readouts.ice.label, part: (id) => content.components[id].name };
+  assert.deepEqual(Object.keys(ANCHORS.parts).sort(), [...ids].sort());
+  const keys = (view, options) => carbLabels(view, text, options).map((l) => l.key);
+  assert.deepEqual(keys(viewFor()), ['air', 'out', 'fuel', 'venturi', 'float', 'throttle']);
+  assert.deepEqual(keys(viewFor(), { wide: false }), ['air', 'out', 'fuel', 'venturi', 'float'], 'fewer on a narrow screen');
+  assert.deepEqual(keys(viewFor(), { mode: 'exterior' }), ['air', 'out', 'fuel'], 'no internal part is named from outside');
+  const chosen = carbLabels(viewFor(), text, { selected: 'mixture' }).filter((l) => l.selected);
+  assert.deepEqual(chosen.map((l) => l.text), [content.components.mixture.name]);
+  assert.equal(carbLabels(viewFor({ carbHeat: true }), text)[0].text, content.ui.diagramLabels.heated);
+  assert.ok(keys(viewFor({ condition: 'serious' }, 12000)).includes('ice'));
+});
+
+test('source register covers every claim-bearing id, and the review documents stay pending', () => {
+  const read = (f) => fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2', f), 'utf8');
+  const register = read('LAB003_SOURCE_REGISTER.md');
+  const claims = [...ids, ...Object.keys(content.messages), ...Object.keys(content.iceRisk), ...lesson.guided.steps.map((s) => s.id),
+    ...lesson.quiz.questions.map((q) => q.id), ...diagnose.scenarios.map((s) => s.id)];
+  for (const id of claims) assert.ok(register.includes(`\`${id}\``), `${id} missing from the source register`);
+  assert.match(register, /could not fetch FAA text/);
+  assert.match(read('LAB003_CFI_ACCEPTANCE.md'), /Status: PENDING/);
+});
+
+test('diagram: the selected part and any ice are named on the drawing', () => {
+  assert.doesNotMatch(carbSvg(viewFor(), content), /data-caption/);
+  const selected = carbSvg(viewFor(), content, { selected: 'venturi' });
+  assert.match(selected, /data-caption="true"/);
+  assert.ok(selected.includes(`3. ${content.components.venturi.name}</text>`));
+  assert.ok(carbSvg(viewFor({ condition: 'serious' }, 12000), content).includes(`>${content.readouts.ice.label.toUpperCase()}</text>`));
 });

@@ -4,24 +4,26 @@ LAB003 Carburetion as an **unreleased review candidate**: Explore, Learn, Check 
 
 Why: gives the owner and a CFI something concrete to review before any release decision.
 
-Phase 2 changes:
+Latest changes (readability for review):
 
-- Carburetor heat no longer implies recovery. Melting depends on the exhaust heat available, heavy ice stops the
-  engine, and a stopped engine stays stopped.
-- Mixture wording describes the model and defers technique to the POH/AFM.
-- Readings are labelled unitless qualitative indices. The float and needle move as one rigid linkage.
-- Learn (8 steps), Check (7 questions) and Diagnose (4 scenarios) use the existing Systems Lab components.
-- Redrawn SVG cutaway and procedural 3-D model.
+- 3-D view: navy background, distinct materials, cast housing, flanges, fasteners, fittings and moving linkages,
+  outlined cut faces, directional flow markers, on-model labels and a Reset view button. Still a representative model,
+  not any particular carburetor.
+- Diagram: pins no longer cover the parts they name; the selected part and any ice are named on the drawing.
+- Selection and gestures: visible drag, zoom and select guidance; the selected part is shown and announced.
+- Phones: the drawing and key readings stay in view, controls are packed tighter and all mode tabs are visible.
+- Claim-level source register and a blank CFI acceptance packet.
+
+The simulation and the lesson, question and scenario content are unchanged.
 
 ## Files changed
 
-- `premium/systems-lab/`: `carburetion.html`, `carburetion.css`, `carburetion-app.js`, `lib/carb-sim.js`,
-  `lib/carb-diagram.js`, `lib/carb3d.js`, `content/carburetion.json`, `content/carburetion-lesson.json` (new),
-  `content/carburetion-diagnose.json` (new), `content/candidates.json`
-- `test/systems-lab/carburetion-sim.test.mjs`, `carburetion-candidate.test.mjs`, `e2e/carburetion.e2e.mjs` (new)
-- `docs/systems-lab-v0.2/LAB003_REVIEW_CANDIDATE.md`, `review-artifacts/sl003/`
+- `premium/systems-lab/`: `carburetion.html`, `carburetion.css`, `carburetion-app.js`, `lib/`, `content/`
+- `test/systems-lab/`: two carburetion test files and `e2e/carburetion*.mjs`
+- `docs/systems-lab-v0.2/`: `LAB003_REVIEW_CANDIDATE.md`, `LAB003_SOURCE_REGISTER.md`, `LAB003_CFI_ACCEPTANCE.md`
+- `review-artifacts/sl003/`
 
-No migration, entitlement, packager, route or `labs.json` change. No new dependency.
+No migration, entitlement, packager, route or `labs.json` change. No new dependency. No paid service or OpenRouter.
 
 **Please look at this guard change (from the first commit):** in `release-package.test.mjs` the raw-site
 owner-exception comparison skips candidate files, after asserting that none of them exists under `site/`.
@@ -30,22 +32,24 @@ owner-exception comparison skips candidate files, after asserting that none of t
 
 `review-artifacts/sl003/finish.ps1` runs these before it commits, and stops on any failure:
 
-- `npm run build`
-- `node --test "test/systems-lab/*.test.mjs"`
-- `node review-artifacts/sl003/render.mjs`
-- `node test/systems-lab/e2e/carburetion.e2e.mjs` only when playwright-core and Chrome paths are given
+- the two carburetion test files, then all of `test/systems-lab/*.test.mjs`
+- `npm run build`, then a check that no candidate file is in `dist/`
+- `test/systems-lab/e2e/carburetion.e2e.mjs` and `carburetion.record.mjs` in Chrome
 
 The repository has no lint script.
 
-## Known limitations
-
-- Not checked against the text of FAA-H-8083-25C ch. 7. Not instructor-reviewed.
-- All rates and thresholds are teaching choices, not data. The model is not APOS-owned or parity-tested.
-- No physical-device check.
-
 ## Screenshots
 
-If the browser checks were run, they are in `review-artifacts/sl003/screens/`. If that folder is absent, there are
-none. The numbered `.svg` files are drawings generated from the model, not screenshots of the running page.
+`review-artifacts/sl003/browser/`: screenshots, `contact-sheet.png` and `interaction.mp4` (or `.webm`), one continuous
+recording. All are rewritten by the same script run.
+
+## Open gates
+
+- **CFI review: pending.** See the acceptance packet.
+- **Source check: pending.** The register's author could not fetch FAA text; claims were compared with the extracts
+  added in `11108cde` (`review-artifacts/sl003/source-cache/`, about 20 MB of FAA PDFs and text), whose authenticity
+  was not independently confirmed. Consider dropping that folder before this is merged.
+- **Owner visual acceptance and release: pending.**
+- No physical-device check. All rates and thresholds are teaching choices, not data.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
