@@ -1,0 +1,24 @@
+{
+  "schema": "apex.systems-lab-candidates/1",
+  "note": "Review candidates. Deliberately separate from labs.json: nothing here is in packaging.framework or any released lab, so the production packager and the delivery bundle leave this file and the assets it lists out. Promotion is an owner decision (docs/systems-lab-v0.2/LAB003_REVIEW_CANDIDATE.md).",
+  "candidates": [
+    {
+      "id": "carburetion",
+      "number": "003",
+      "title": "Carburetion",
+      "summary": "Follow air and fuel through a representative float-type carburetor and change throttle, mixture, carburetor heat and icing conditions.",
+      "configuration": "Representative float-type carburetor (educational model)",
+      "status": "candidate",
+      "href": "/systems-lab/carburetion",
+      "content": "/systems-lab/content/carburetion.json",
+      "assets": ["carburetion.html", "carburetion.css", "carburetion-app.js", "lib/carb-sim.js", "lib/carb-diagram.js", "lib/carb3d.js", "content/carburetion.json", "content/candidates.json"],
+      "acs": [{ "code": "PA.I.G", "title": "Operation of Systems" }],
+      "modes": {
+        "explore": { "status": "candidate", "label": "Explore", "detail": "Exterior and cutaway, airflow, fuel metering, carb heat and icing" },
+        "learn": { "status": "planned", "label": "Learn" },
+        "check": { "status": "planned", "label": "Check" },
+        "diagnose": { "status": "planned", "label": "Diagnose" }
+      }
+    }
+  ]
+}
