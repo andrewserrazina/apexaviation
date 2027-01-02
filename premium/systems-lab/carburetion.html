@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Carburetion (review candidate) · Systems Lab | Apex Advantage</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/portal.css?v=restore-8eca623" />
+  <link rel="stylesheet" href="/systems-lab/systems-lab.css?v=0.2.0" />
+  <link rel="stylesheet" href="/systems-lab/carburetion.css?v=0.2.0" />
+  <script type="importmap">
+    { "imports": { "three": "/systems-lab/vendor/three/three.module.min.js", "three/addons/": "/systems-lab/vendor/three/addons/" } }
+  </script>
+</head>
+<body class="lab-body carb-body">
+  <a class="lab-skip" href="#main">Skip to the lab</a>
+  <header class="portal-topbar">
+    <div class="portal-topbar__left">
+      <a href="/portal.html" class="portal-topbar__logo"><img src="/apex-logo-nav.png" alt="Apex Advantage portal" width="45" height="30" /></a>
+      <div class="portal-topbar__divider"></div>
+      <span class="portal-topbar__badge">Systems Lab</span>
+    </div>
+    <div class="portal-topbar__right">
+      <a href="/systems-lab/" class="portal-topbar__exit">Systems Lab</a>
+      <a href="/portal.html" class="portal-topbar__exit">Back to portal</a>
+    </div>
+  </header>
+
+  <div id="lab-gate" class="lab-gate" role="status">Checking your sign-in…</div>
+
+  <main id="main" class="lab-main" hidden>
+    <section class="lab-hero">
+      <p class="lab-eyebrow">Systems Lab 003</p>
+      <h1 id="lab-title" class="lab-title"></h1>
+      <p id="lab-subtitle" class="lab-subtitle"></p>
+      <p id="candidate-banner" class="carb-candidate"></p>
+      <p id="lab-disclaimer" class="lab-disclaimer"></p>
+    </section>
+
+    <div class="lab-tabs" role="tablist" aria-label="Systems Lab sections">
+      <button type="button" class="lab-tab" role="tab" id="t-explore" aria-controls="p-explore" aria-selected="true" data-mode="explore"></button>
+      <button type="button" class="lab-tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="false" tabindex="-1" data-mode="learn"></button>
+      <button type="button" class="lab-tab" role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1" data-mode="check"></button>
+      <button type="button" class="lab-tab" role="tab" id="t-diagnose" aria-controls="p-diagnose" aria-selected="false" tabindex="-1" data-mode="diagnose"></button>
+      <button type="button" class="lab-tab" role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1"></button>
+    </div>
+
+    <div class="carb-grid" id="carb-grid">
+      <div class="carb-stage">
+        <div class="carb-tools">
+          <div class="carb-seg" role="group" id="seg-view"></div>
+          <div class="carb-seg" role="group" id="seg-render"></div>
+          <button type="button" id="btn-view" class="carb-viewbtn" hidden></button>
+        </div>
+        <div class="carb-viewer">
+          <div class="carb-scene">
+            <canvas id="carb-canvas" class="carb-canvas" hidden></canvas>
+            <div id="carb-labels" class="carb-labels" aria-hidden="true" hidden></div>
+          </div>
+          <div id="carb-diagram" class="carb-diagram"></div>
+          <p class="carb-selected" role="status"><span id="selected-name"></span><span id="selected-about" class="sr-only"></span></p>
+          <p id="gesture-hint" class="carb-hint"></p>
+          <div id="hud" class="carb-hud" aria-hidden="true"></div>
+        </div>
+        <p id="viewer-status" class="viewer__status--fallback" role="status" hidden></p>
+        <section class="carb-card" aria-labelledby="h-status">
+          <h2 id="h-status" class="carb-card__h"></h2>
+          <p id="carb-message" class="carb-message" aria-live="polite"></p>
+          <dl id="readouts" class="carb-readouts"></dl>
+          <p id="index-note" class="carb-source"></p>
+        </section>
+        <div class="viewer__info">
+          <h2 id="part-title" class="viewer__info-title"></h2>
+          <p id="part-desc" class="viewer__info-desc"></p>
+          <p id="part-watch" class="viewer__info-rel" hidden></p>
+          <p id="part-src" class="carb-source" hidden></p>
+        </div>
+      </div>
+
+      <div class="carb-rail">
+        <section id="p-explore" class="lab-panel" role="tabpanel" aria-labelledby="t-explore" tabindex="0">
+          <div class="carb-card carb-controls">
+            <div class="ctl">
+              <label for="throttle"><span id="l-throttle"></span><output id="o-throttle" for="throttle"></output></label>
+              <input type="range" id="throttle" min="0" max="100" step="1" />
+            </div>
+            <div class="ctl">
+              <label for="mixture"><span id="l-mixture"></span><output id="o-mixture" for="mixture"></output></label>
+              <input type="range" id="mixture" min="0" max="100" step="1" />
+            </div>
+            <div class="ctl">
+              <span class="ctl__label" id="l-carbHeat"></span>
+              <button type="button" id="carbHeat" class="lab-btn lab-btn--ghost carb-heat" aria-pressed="false" aria-describedby="l-carbHeat"></button>
+            </div>
+            <div class="ctl"><label for="altitude"><span id="l-altitude"></span></label><select id="altitude" class="lab-select"></select></div>
+            <div class="ctl"><label for="condition"><span id="l-condition"></span></label><select id="condition" class="lab-select"></select></div>
+            <p id="ice-risk" class="carb-risk"></p>
+            <div class="carb-actions">
+              <button type="button" id="btn-pause" class="lab-btn lab-btn--ghost" aria-pressed="false"></button>
+              <button type="button" id="btn-skip" class="lab-btn lab-btn--ghost"></button>
+              <button type="button" id="btn-reset" class="lab-btn lab-btn--ghost"></button>
+            </div>
+          </div>
+          <div class="carb-card">
+            <h2 id="h-parts" class="carb-card__h"></h2>
+            <ol id="part-list" class="carb-parts"></ol>
+          </div>
+        </section>
+        <section id="p-learn" class="lab-panel" role="tabpanel" aria-labelledby="t-learn" tabindex="0" hidden>
+          <h2 id="guided-heading" class="lab-h2"></h2>
+          <div id="guide"></div>
+        </section>
+        <section id="p-diagnose" class="lab-panel" role="tabpanel" aria-labelledby="t-diagnose" tabindex="0" hidden>
+          <div id="diagnose"></div>
+        </section>
+      </div>
+    </div>
+
+    <section id="p-check" class="lab-panel carb-wide" role="tabpanel" aria-labelledby="t-check" tabindex="0" hidden>
+      <h2 id="quiz-heading" class="lab-h2"></h2>
+      <p id="check-intro" class="carb-source"></p>
+      <div id="quiz"></div>
+    </section>
+
+    <section id="p-about" class="lab-panel carb-wide carb-card carb-notes" role="tabpanel" aria-labelledby="t-about" tabindex="0" hidden>
+      <h2 id="h-approx" class="carb-card__h"></h2>
+      <ul id="approx-list"></ul>
+      <h2 id="h-sources" class="carb-card__h"></h2>
+      <ul id="source-list"></ul>
+      <p id="review-status" class="carb-source"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/portal-supabase.js?v=restore-8eca623"></script>
+  <script type="module" src="/systems-lab/carburetion-app.js?v=0.2.0"></script>
+</body>
+</html>

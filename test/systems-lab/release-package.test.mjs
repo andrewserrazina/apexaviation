@@ -44,11 +44,16 @@ const SL001 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/
 const SL001_SUPERSEDING = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/systems-lab-v0.2/SL001_RELEASE_SUPERSEDING_APPROVED.json'), 'utf8'));
 const ENGINE_MODES = [...R5.modes, ...SL001.modes];
 
+// Review candidates (content/candidates.json): premium-only files, never in the production artifact or the bundle.
+const CANDIDATE_FILES = JSON.parse(fs.readFileSync(path.join(PREMIUM, 'content/candidates.json'), 'utf8'))
+  .candidates.flatMap((c) => c.assets.map((f) => `systems-lab/${f}`));
+
 // What is unreleased today. If a lab or mode is promoted, this list shrinks in the same commit.
 const UNRELEASED = [
   'systems-lab/content/pitot-static-diagnose.json',
   'systems-lab/content/o360-four-stroke-diagnose.json',
   'systems-lab/packages/o360-engine/0.1.1/manifest.json',
+  ...CANDIDATE_FILES,
 ];
 
 test('channel: Cloudflare main is production, other branches preview, and no signal means production', () => {
@@ -215,7 +220,10 @@ test('raw-site exposure owner exception: covers exactly the files the raw site s
   const gate = approval.gates.production_draft_exclusion;
   // MEM-036 closed the raw-site exposure: the excepted files are no longer under site/ at all.
   for (const f of gate.exception?.scope.files ?? []) assert.ok(!fs.existsSync(path.join(RAW_SITE, f)), `${f} is public again`);
-  const rawOnly = srcFiles.filter((f) => !prodFiles.includes(f)).sort();
+  // The owner exception predates MEM-036 and covers specific draft files. Review candidates are not part of it: they
+  // exist only under premium/ (asserted here), so they were never on the raw site.
+  for (const f of CANDIDATE_FILES) assert.ok(!fs.existsSync(path.join(RAW_SITE, f)), `${f} is public`);
+  const rawOnly = srcFiles.filter((f) => !prodFiles.includes(f) && !CANDIDATE_FILES.includes(f)).sort();
   const differs = srcFiles.filter((f) => prodFiles.includes(f) && !fs.readFileSync(path.join(SITE, f)).equals(fs.readFileSync(path.join(PROD, f))));
   assert.deepEqual(differs.sort(), ['systems-lab/content/labs.json', 'systems-lab/o360-engine.html', 'systems-lab/pitot-static.html', 'systems-lab/index.html'].sort(),
     'only the registry and the pages (session script added) may differ between source and delivered copies');

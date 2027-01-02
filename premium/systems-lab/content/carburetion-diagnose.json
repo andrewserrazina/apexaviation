@@ -1,0 +1,147 @@
+{
+  "schema": "apex.systems-lab-diagnose/1",
+  "lab": "carburetion",
+  "version": "0.1.0",
+  "status": "candidate",
+  "review": { "status": "Draft for CFI review. Not instructor-reviewed." },
+  "intro": "Read the evidence from the carburetor model, then choose the best interpretation. The model shows direction of change only, and these exercises are not troubleshooting procedures.",
+  "scenarios": [
+    {
+      "id": "carb-dx-01",
+      "title": "RPM slowly falling",
+      "objective": "Recognise the likely cause of a gradual RPM loss with the throttle untouched.",
+      "simulated": true,
+      "acs": ["PA.I.G", "PA.IX.C"],
+      "configuration": "Representative float-type carburetor model with a fixed-pitch propeller assumed.",
+      "initial_conditions": "Cruise throttle setting in cool, very humid air. Carburetor heat is off.",
+      "setup": [{ "reset": true }, { "set": { "condition": "serious" } }, { "run": 8000 }, { "view": "cutaway" }, { "pause": true }],
+      "observations": [
+        { "text": "The RPM trend is falling.", "check": { "metric": "words.rpmTrend", "eq": "falling" } },
+        { "text": "The throttle has not been moved.", "check": { "metric": "inputs.throttle", "op": "~", "value": 0.6, "margin": 0.001 } },
+        { "text": "The outside air is below 70 °F (21 °C) and very humid.", "check": { "metric": "inputs.condition", "eq": "serious" } }
+      ],
+      "steps": [
+        {
+          "id": "cause",
+          "prompt": "What is the most likely explanation?",
+          "choices": [
+            { "id": "a", "text": "Carburetor ice", "verdict": "best", "feedback": "A gradual RPM loss with no throttle change, in cool humid air, is the classic first sign with a fixed-pitch propeller." },
+            { "id": "b", "text": "Another engine or fuel problem", "verdict": "plausible", "feedback": "Other faults can lower RPM and should stay in mind, but these conditions point to ice first." },
+            { "id": "c", "text": "Normal variation that needs no attention", "verdict": "incorrect", "feedback": "A steady downward trend without a control input is a change to investigate, not noise." }
+          ]
+        },
+        {
+          "id": "expect",
+          "prompt": "If you use carburetor heat as the POH/AFM describes, what should you be ready for?",
+          "choices": [
+            { "id": "a", "text": "A further RPM drop and rough running while ice melts, with recovery not guaranteed", "verdict": "best", "feedback": "Heated air is less dense and meltwater passes through the engine. Keep monitoring rather than assuming the problem is solved." },
+            { "id": "b", "text": "An immediate return to the previous RPM", "verdict": "incorrect", "feedback": "Heat first lowers RPM. Any recovery comes only as the ice clears." },
+            { "id": "c", "text": "A steady RPM rise from the first moment", "verdict": "plausible", "feedback": "RPM may rise later as the passage clears, but the first response is usually a drop." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Ice builds gradually and follows humid conditions. Moving the throttle or mixture would explain a change only if one had been moved.",
+        "safety": "Act early and follow the POH/AFM. Turning heat off because the engine runs rough can let ice build again."
+      },
+      "sources": ["PHAK ch. 7, carburetor icing (text check pending)"],
+      "limitations": ["Only carburetor ice is simulated; other causes of RPM loss are not.", "Rates of ice build-up are greatly shortened teaching values."]
+    },
+    {
+      "id": "carb-dx-02",
+      "title": "RPM drops when heat is selected",
+      "objective": "Explain the RPM drop from carburetor heat when the passage is clear.",
+      "simulated": true,
+      "acs": ["PA.I.G"],
+      "configuration": "Representative float-type carburetor model in dry air.",
+      "initial_conditions": "Cruise throttle setting. Carburetor heat was selected a few seconds ago.",
+      "setup": [{ "reset": true }, { "set": { "carbHeat": true } }, { "run": 8000 }, { "view": "cutaway" }, { "pause": true }],
+      "observations": [
+        { "text": "RPM dropped when heat was selected and has stayed lower.", "check": { "metric": "power", "op": "<", "value": 0.6 } },
+        { "text": "The engine is drawing heated, unfiltered air.", "check": { "metric": "words.airPath", "eq": "heated" } },
+        { "text": "No rough running and no sign of ice clearing.", "check": { "metric": "words.engine", "eq": "running" } }
+      ],
+      "steps": [
+        {
+          "id": "why",
+          "prompt": "Why did the RPM drop and stay lower?",
+          "choices": [
+            { "id": "a", "text": "The warm air is less dense, so the mixture is richer and power is lower", "verdict": "best", "feedback": "This is the expected effect of carburetor heat with no ice to remove." },
+            { "id": "b", "text": "Something entered with the unfiltered air", "verdict": "plausible", "feedback": "Unfiltered air is a real trade-off of carburetor heat, but nothing here is needed beyond air density to explain a clean drop." },
+            { "id": "c", "text": "Ice is melting and passing through the engine", "verdict": "incorrect", "feedback": "Melting ice would bring roughness and then some recovery. The dry air and smooth, steady drop do not fit." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "With ice, the first drop is followed by roughness and possibly a rise. With no ice, RPM drops and stays down until heat is turned off.",
+        "safety": "Heated air bypasses the filter, so follow the POH/AFM on when to use it, particularly on the ground."
+      },
+      "sources": ["PHAK ch. 7, carburetor heat (text check pending)"],
+      "limitations": ["The size of the drop is a teaching value, not an RPM figure.", "Dust or debris from unfiltered air is not simulated."]
+    },
+    {
+      "id": "carb-dx-03",
+      "title": "Same setting, higher altitude",
+      "objective": "Relate air density to the mixture when the control has not been moved.",
+      "simulated": true,
+      "acs": ["PA.I.G"],
+      "configuration": "Representative float-type carburetor model in dry air at high altitude.",
+      "initial_conditions": "The mixture control has been left at full rich since takeoff.",
+      "setup": [{ "reset": true }, { "set": { "altitude": "high" } }, { "run": 5000 }, { "view": "cutaway" }, { "pause": true }],
+      "observations": [
+        { "text": "The mixture reading is on the rich side.", "check": { "metric": "words.mixtureBand", "eq": "rich" } },
+        { "text": "The mixture control is still at full rich.", "check": { "metric": "inputs.mixture", "op": "~", "value": 1, "margin": 0.001 } },
+        { "text": "There is no ice.", "check": { "metric": "words.ice", "eq": "none" } }
+      ],
+      "steps": [
+        {
+          "id": "why",
+          "prompt": "What best explains the reading?",
+          "choices": [
+            { "id": "a", "text": "Less dense air with unchanged fuel metering", "verdict": "best", "feedback": "The carburetor meters fuel without correcting for density, so thinner air means a richer mixture." },
+            { "id": "b", "text": "The float needle is letting in too much fuel", "verdict": "plausible", "feedback": "A leaking needle is a real fault type, but nothing here suggests it and altitude explains the reading." },
+            { "id": "c", "text": "The venturi has stopped lowering the pressure", "verdict": "incorrect", "feedback": "Fuel is still flowing with the airflow, so the venturi is doing its work." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "An altitude effect appears gradually with the climb and responds to the mixture control. A fault need not do either.",
+        "safety": "Mixture technique differs between airplanes. Use the POH/AFM and your instructor's guidance."
+      },
+      "sources": ["PHAK ch. 7, mixture control (text check pending)"],
+      "limitations": ["Altitude is three broad bands, not a figure.", "Exhaust temperature and fuel flow instruments are not modeled."]
+    },
+    {
+      "id": "carb-dx-04",
+      "title": "Heat on, but not clearing",
+      "objective": "Explain why carburetor heat may not keep up during a long low-power descent.",
+      "simulated": true,
+      "acs": ["PA.I.G", "PA.IX.C"],
+      "configuration": "Representative float-type carburetor model in cool, very humid air.",
+      "initial_conditions": "The throttle has been at idle for a while and carburetor heat was selected late.",
+      "setup": [{ "reset": true }, { "set": { "condition": "serious", "throttle": 0 } }, { "run": 6000 }, { "set": { "carbHeat": true } }, { "run": 4000 }, { "view": "cutaway" }, { "pause": true }],
+      "observations": [
+        { "text": "The engine is running rough with heat on.", "check": { "metric": "words.engine", "eq": "rough" } },
+        { "text": "Ice is still present in the passage.", "check": { "metric": "words.ice", "eq": "forming" } },
+        { "text": "Power has been at idle, so less exhaust heat is available.", "check": { "metric": "words.heatSupply", "eq": "reduced" } }
+      ],
+      "steps": [
+        {
+          "id": "why",
+          "prompt": "Why might the ice not clear?",
+          "choices": [
+            { "id": "a", "text": "At low power there is less heat, so melting may not keep up with new ice", "verdict": "best", "feedback": "Carburetor heat borrows from the exhaust. A cooling exhaust supplies less, and the nearly closed throttle is easy to block." },
+            { "id": "b", "text": "The heat valve has not moved the air source", "verdict": "plausible", "feedback": "A linkage fault is possible in a real airplane, but the model shows heated air and low power explains the evidence." },
+            { "id": "c", "text": "Carburetor heat cannot melt ice once it has formed", "verdict": "incorrect", "feedback": "Heat can melt formed ice when enough of it is available. It is not certain, but it is not impossible." }
+          ]
+        }
+      ],
+      "debrief": {
+        "distinguish": "Compare the heat available: the same action at cruise power has more heat behind it than after a long idle descent.",
+        "safety": "Use carburetor heat before reducing power where the POH/AFM calls for it, and be ready for it not to be enough."
+      },
+      "sources": ["PHAK ch. 7, carburetor heat and icing (text check pending)"],
+      "limitations": ["Exhaust heat is a single teaching index, not a temperature.", "Clearing the engine with power during a descent is not simulated."]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "apex.systems-lab-carburetion/1",
+  "lab": "carburetion",
+  "version": "0.2.0",
+  "status": "candidate",
+  "review": {
+    "cfi_technical_review": "pending",
+    "source_text_check": "pending",
+    "owner_release_approval": "pending",
+    "status": "Unreleased review candidate. Wording is drafted from PHAK ch. 7 topics and this site's published carburetor-icing article; it has not been checked line by line against the FAA text and no instructor has reviewed it."
+  },
+  "title": "Carburetion",
+  "subtitle": "Follow air and fuel through a float-type carburetor, then see what throttle, mixture, carburetor heat and ice change.",
+  "disclaimer": "Representative float-type carburetor for teaching. Shapes, proportions and passages are simplified and do not show the geometry or specifications of any particular carburetor model or aircraft. This lab is not operating guidance: your aircraft's POH/AFM and your instructor govern procedures.",
+  "sources": [
+    {
+      "id": "phak7",
+      "title": "FAA-H-8083-25C, Pilot's Handbook of Aeronautical Knowledge, Chapter 7: Aircraft Systems (carburetor systems, mixture control, carburetor icing, carburetor heat)"
+    },
+    {
+      "id": "apex-carb-ice",
+      "title": "Apex article: Carburetor Icing in Warm Weather (restates the PHAK icing conditions)"
+    }
+  ],
+  "components": {
+    "air-inlet": {
+      "number": 1,
+      "name": "Filtered air inlet",
+      "internal": false,
+      "function": "Outside air normally enters through an air filter before it reaches the carburetor.",
+      "watch": "With carburetor heat on, the engine is no longer drawing its air this way.",
+      "source": "phak7"
+    },
+    "carb-heat": {
+      "number": 2,
+      "name": "Carburetor heat valve",
+      "internal": false,
+      "function": "Selects where intake air comes from. With heat on, air is drawn past a heat source (commonly a shroud around the exhaust) and bypasses the filter.",
+      "watch": "Warmer air is less dense, so the mixture gets richer and power drops. The heat comes from the exhaust, so less power means less heat to melt ice.",
+      "source": "phak7"
+    },
+    "venturi": {
+      "number": 3,
+      "name": "Venturi",
+      "internal": true,
+      "function": "A narrowed section of the air passage. Air speeds up through it and its pressure drops.",
+      "watch": "More airflow gives a larger pressure drop, which draws more fuel.",
+      "source": "phak7"
+    },
+    "discharge-nozzle": {
+      "number": 4,
+      "name": "Main discharge nozzle",
+      "internal": true,
+      "function": "Opens into the venturi. Higher pressure on the fuel in the float chamber pushes fuel out of the nozzle into the low-pressure airstream.",
+      "watch": "Fuel flow follows airflow, then the mixture control trims it.",
+      "source": "phak7"
+    },
+    "throttle": {
+      "number": 5,
+      "name": "Throttle valve",
+      "internal": false,
+      "function": "A disc in the passage above the venturi. Opening it lets more fuel-air mixture reach the cylinders.",
+      "watch": "Nearly closed, the passage around the disc is narrow: ice there has a large effect.",
+      "source": "phak7"
+    },
+    "float-chamber": {
+      "number": 6,
+      "name": "Float chamber",
+      "internal": false,
+      "function": "A small reservoir that holds a supply of fuel next to the air passage.",
+      "watch": "Its fuel level is held nearly constant by the float and needle valve.",
+      "source": "phak7"
+    },
+    "float": {
+      "number": 7,
+      "name": "Float and arm",
+      "internal": true,
+      "function": "Rides on the fuel at the end of a hinged arm. As fuel is used it moves down; as the chamber refills it moves up.",
+      "watch": "Open the throttle and the level settles slightly lower while more fuel is flowing.",
+      "source": "phak7"
+    },
+    "needle-seat": {
+      "number": 8,
+      "name": "Float needle and seat",
+      "internal": true,
+      "function": "The fuel inlet valve, moved by the float arm near its hinge. A low float lets the needle open; a rising float pushes it closed.",
+      "watch": "The more fuel the engine uses, the further the valve stays open.",
+      "source": "phak7"
+    },
+    "mixture": {
+      "number": 9,
+      "name": "Mixture control",
+      "internal": false,
+      "function": "Meters how much fuel can reach the discharge nozzle. The cockpit mixture control moves it between idle cutoff and full rich.",
+      "watch": "Air is thinner at altitude while fuel metering does not adjust itself, so the same setting gives a richer mixture. When and how to adjust is set by the POH/AFM.",
+      "source": "phak7"
+    },
+    "outlet": {
+      "number": 10,
+      "name": "Outlet to intake manifold",
+      "internal": false,
+      "function": "The fuel-air mixture leaves here for the intake manifold and the cylinders.",
+      "watch": "Fuel vaporizing and pressure dropping cool the passage on the way.",
+      "source": "phak7"
+    }
+  },
+  "controls": {
+    "throttle": { "label": "Throttle", "low": "Idle", "high": "Full" },
+    "mixture": { "label": "Mixture", "low": "Idle cutoff", "high": "Full rich" },
+    "carbHeat": { "label": "Carburetor heat", "off": "Off (filtered air)", "on": "On (heated air)" },
+    "altitude": { "label": "Altitude", "options": { "low": "Near sea level", "mid": "Mid altitude", "high": "High altitude" } },
+    "condition": {
+      "label": "Outside air",
+      "options": {
+        "dry": "Dry air",
+        "possible": "Humid, up to 100 °F (38 °C)",
+        "serious": "Below 70 °F (21 °C), very humid"
+      }
+    }
+  },
+  "iceRisk": {
+    "dry": { "label": "Not building in this model", "text": "Dry air: this model adds no ice. Published ranges are guidance, not a boundary." },
+    "possible": { "label": "Possible", "text": "Carburetor ice can still form at up to 100 °F (38 °C) with humidity as low as 50 percent." },
+    "serious": { "label": "Most likely", "text": "Carburetor ice is most likely below about 70 °F (21 °C) with relative humidity above 80 percent." }
+  },
+  "readouts": {
+    "airflow": { "label": "Airflow", "values": { "low": "Low", "moderate": "Moderate", "high": "High" } },
+    "venturiDrop": { "label": "Venturi pressure drop", "values": { "low": "Small", "moderate": "Moderate", "high": "Large" } },
+    "fuelFlow": { "label": "Fuel flow", "values": { "none": "None", "low": "Low", "moderate": "Moderate", "high": "High" } },
+    "needle": { "label": "Float needle", "values": { "closed": "Closed", "slight": "Slightly open", "open": "Open" } },
+    "mixtureBand": { "label": "Mixture in the model", "values": { "cutoff": "Cut off", "too-lean": "Very lean", "lean": "Lean side", "balanced": "Middle", "rich": "Rich side" } },
+    "airPath": { "label": "Air source", "values": { "filtered": "Filtered", "heated": "Heated, unfiltered" } },
+    "heatSupply": { "label": "Exhaust heat available", "values": { "ample": "Plenty", "reduced": "Reduced", "little": "Very little" } },
+    "ice": { "label": "Ice", "values": { "none": "None", "forming": "Forming", "heavy": "Heavy" } },
+    "rpmTrend": { "label": "RPM trend", "values": { "steady": "→ Steady", "rising": "↑ Rising", "falling": "↓ Falling", "stopped": "Engine not firing" } },
+    "engine": { "label": "Engine", "values": { "running": "Running", "rough": "Running rough", "stopped": "Stopped" } }
+  },
+  "messages": {
+    "cutoff": "Fuel was shut off and the engine stopped. This model does not simulate restarting: use Reset.",
+    "stoppedIce": "Ice choked the passage and the engine stopped. With no exhaust heat, carburetor heat cannot be counted on. Restarting is not simulated: use Reset.",
+    "melting": "Heat is melting ice. Water passing through can make the engine run rough. Recovery is not assured.",
+    "heatWeak": "Heat is on, but too little exhaust heat is available to keep up: ice can keep building.",
+    "heatClear": "Carburetor heat is on with a clear passage: less dense air, richer mixture, lower RPM.",
+    "icing": "Ice is narrowing the passage. With a fixed-pitch propeller, a gradual RPM loss is often the first sign.",
+    "icingHeavy": "Heavy ice is restricting the passage. Left to build, it can stop the engine.",
+    "iceRemains": "Ice already in the passage stays in this model unless heat removes it.",
+    "tooLean": "Very lean: little fuel for the air. The model shows rough running.",
+    "lean": "On the lean side for this air density in the model. Follow the POH/AFM for mixture technique.",
+    "rich": "On the rich side for this air density in the model. Follow the POH/AFM for mixture technique.",
+    "normal": "Air and fuel are flowing and the float chamber is keeping its level."
+  },
+  "ui": {
+    "modes": { "sources": "Sources & limits" },
+    "view": { "label": "View", "exterior": "Exterior", "cutaway": "Cutaway", "three": "3-D", "diagram": "Diagram" },
+    "diagramLabels": { "filtered": "FILTERED AIR", "heated": "HEATED AIR", "outlet": "TO ENGINE", "fuel": "FUEL IN" },
+    "partsHeading": "Parts",
+    "partsHint": "Tap a number or a name to see what that part does.",
+    "gestureHint": "Drag to turn · Pinch or scroll to zoom · Tap a part to select it",
+    "diagramHint": "Tap a number or a part of the drawing to select it",
+    "resetView": "Reset view",
+    "selectedLabel": "Selected",
+    "noSelection": "No part selected",
+    "statusHeading": "What is happening",
+    "indexNote": "Bars are qualitative model indices: longer means more. They are not units or measurements.",
+    "watchLabel": "Watch for",
+    "sourceLabel": "Source",
+    "iceRiskLabel": "Icing risk in this air",
+    "pause": "Pause time",
+    "resume": "Resume time",
+    "skip": "Skip ahead 10 seconds",
+    "reset": "Reset",
+    "approximationsHeading": "What is simplified",
+    "sourcesHeading": "Sources",
+    "fallback": "3-D view unavailable in this browser. The diagram, controls and readings show the same carburetor.",
+    "diagramAlt": "Diagram of a representative float-type carburetor: air enters at the bottom, passes the venturi and throttle valve, and leaves at the top. The float chamber is on the left.",
+    "checkIntro": "Answer from what you saw in the lab. Your result is a self-check only and is not saved.",
+    "diagnoseUnavailable": "Diagnose could not load.",
+    "candidateBanner": "Unreleased review candidate. Not instructor-reviewed."
+  },
+  "approximations": [
+    "Airflow, fuel flow, mixture, float position, heat, ice and RPM trend are unitless qualitative indices. No reading is a measurement and no reading is shown as a number; the percentages are only lever positions.",
+    "Time for ice to build and melt is greatly shortened. The rates and the point at which the engine stops are teaching choices, not data.",
+    "Idle circuit, accelerator pump, air bleeds and economizer are not modeled; fuel is shown through the main nozzle at every throttle setting.",
+    "Carburetor heat is shown fully on or fully off. Partial heat is not modeled.",
+    "A stopped engine stays stopped. Restarting and windmilling are not modeled.",
+    "Ice is drawn at the venturi and throttle valve only."
+  ]
+}

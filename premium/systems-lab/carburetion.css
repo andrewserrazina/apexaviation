@@ -1,0 +1,90 @@
+/* Systems Lab 003. Mobile first. Lives in premium/ (not site/) so the unreleased candidate is never published. */
+.carb-candidate { display: inline-block; margin: 0 8px 10px 0; padding: 6px 10px; border: 1px dashed var(--gold); border-radius: 8px; color: var(--gold); font-size: 12px; font-weight: 700; }
+.carb-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+.carb-stage, .carb-rail { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.carb-rail .lab-panel { display: grid; gap: 14px; align-content: start; }
+.carb-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.carb-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.carb-seg button { font: 600 13px var(--font); color: #fff; background: #0e1d33; border: 0; padding: 0 16px; min-height: 44px; cursor: pointer; }
+.carb-seg button[aria-pressed="true"] { background: var(--gold); color: #0B1F3A; }
+.carb-viewer { background: #0B1F3A; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.carb-scene { position: relative; }
+.carb-canvas { display: block; width: 100%; height: clamp(380px, 56vh, 560px); touch-action: none; }   /* readings below stay on screen */
+.carb-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.carb-labels span { position: absolute; top: 0; left: 0; padding: 2px 7px; border: 1px solid rgba(255,255,255,0.28); border-radius: 6px; background: rgba(7,20,39,0.86); color: #fff; font: 700 11px var(--font); white-space: nowrap; }
+.carb-labels span[data-selected="true"] { border-color: var(--gold); background: var(--gold); color: #0B1F3A; }
+.carb-labels span[hidden] { display: none; }
+.carb-hud { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-top: 1px solid var(--border); }
+.carb-chip { padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: #fff; font: 600 12px var(--font); }
+.carb-diagram { width: 100%; max-width: 460px; margin: 0 auto; }
+.carb-diagram svg { display: block; width: 100%; height: auto; max-height: 72vh; }
+.carb-diagram [data-part] { cursor: pointer; }
+.carb-card { background: #0e1d33; border: 1px solid var(--border); border-radius: 14px; padding: 14px; color: var(--text); }
+.carb-card__h { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+.carb-message { font-size: 14px; line-height: 1.5; color: #fff; margin: 0 0 12px; min-height: 2.9em; }
+.carb-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.carb-readouts div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.carb-readouts dt { font-size: 11px; color: var(--gray); }
+.carb-readouts dd { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: #fff; }
+.carb-bar { display: block; height: 4px; margin-top: 6px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+.carb-bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+.carb-heat { width: 100%; min-height: 44px; }
+.carb-heat[aria-pressed="true"] { background: var(--gold); color: #0B1F3A; }
+.carb-risk { font-size: 13px; line-height: 1.5; color: var(--gray); margin: 0 0 12px; }
+.carb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.carb-actions .lab-btn { flex: 1 1 120px; min-height: 44px; }
+.carb-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.carb-parts button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; text-align: left; font: 600 13px var(--font); color: #fff; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; cursor: pointer; }
+.carb-parts button[aria-pressed="true"] { border-color: var(--gold); }
+.carb-parts b { flex: 0 0 24px; height: 24px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; font-size: 12px; }
+.carb-parts button[aria-pressed="true"] b { background: var(--gold); color: #0B1F3A; }
+.carb-seg button:focus-visible, .carb-parts button:focus-visible, .carb-card input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.carb-source { font-size: 12px; color: var(--gray); margin: 8px 0 0; }
+.carb-wide { margin-top: 14px; }
+.carb-notes { font-size: 13px; line-height: 1.55; }
+.carb-notes ul { margin: 0 0 14px; padding-left: 18px; }
+/* Phones: the drawing stays in view below the 64px top bar while the controls, lesson or scenario under it are used.
+   Readings follow. */
+@media (max-width: 899px) {
+  .carb-grid .carb-stage, .carb-grid .carb-rail { display: contents; }
+  .carb-grid .carb-viewer { position: sticky; top: 64px; z-index: 5; }
+  .carb-grid #p-explore, .carb-grid #p-learn, .carb-grid #p-diagnose { order: 1; }
+  .carb-grid .viewer__info { order: 2; margin: 0; }
+  .carb-grid .carb-stage > .carb-card { order: 3; }
+  .carb-canvas { height: clamp(220px, 36vh, 360px); }
+  .carb-diagram svg { max-height: 44vh; }                    /* taller than 3-D so its pins stay tappable */
+  /* keyboard focus must not end up behind the pinned drawing */
+  .carb-grid :is(button, input, select, summary, [tabindex]) { scroll-margin-top: calc(44vh + 190px); }
+}
+/* Short screens (a phone on its side): pinning would leave no room for the controls. */
+@media (max-width: 899px) and (max-height: 560px) {
+  .carb-grid .carb-viewer { position: static; }
+  .carb-grid :is(button, input, select, summary, [tabindex]) { scroll-margin-top: 80px; }
+}
+@media (min-width: 900px) {
+  .carb-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+
+/* Selection, gesture help and view reset. */
+.carb-selected { margin: 0; padding: 8px 10px 0; border-top: 1px solid var(--border); color: var(--gold); font: 700 13px var(--font); }
+.carb-hint { margin: 0; padding: 2px 10px 8px; color: var(--gray); font: 500 11.5px/1.4 var(--font); }
+.carb-viewbtn { min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: #0e1d33; color: #fff; font: 600 13px var(--font); cursor: pointer; }
+.carb-viewbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* Returning to the top of a mode leaves the top bar and the mode tabs above it in view. */
+#carb-grid, .carb-wide { scroll-margin-top: 130px; }
+
+/* Phones: all five modes visible at once, and controls packed so more of them sit under the pinned drawing. */
+@media (max-width: 899px) {
+  .carb-body .lab-tabs { flex-wrap: wrap; position: static; }
+  #carb-grid, .carb-wide { scroll-margin-top: 180px; }       /* the tabs wrap to two rows here */
+  .carb-body .lab-tab { padding: 8px 12px; min-height: 44px; font-size: 13px; }
+  .carb-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; padding: 10px 12px; }
+  .carb-controls > * { grid-column: 1 / -1; }
+  .carb-controls > .ctl { margin-bottom: 8px; }
+  .carb-controls > .ctl:nth-of-type(4), .carb-controls > .ctl:nth-of-type(5) { grid-column: auto; }
+  .carb-controls .ctl label, .carb-controls .ctl__label { margin-bottom: 2px; }
+  .carb-controls .lab-select { width: 100%; min-height: 44px; }
+  .carb-controls .carb-risk { margin-bottom: 8px; font-size: 12px; }
+  .carb-controls .carb-actions { flex-wrap: nowrap; }
+  .carb-controls .carb-actions .lab-btn { flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 12px; }
+}

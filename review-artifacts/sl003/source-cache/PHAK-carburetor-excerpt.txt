@@ -1,0 +1,133 @@
+                                                                 flowing air. [Figure 7-10]
+  1. The carburetor system mixes the fuel and air in
+        the carburetor before this mixture enters the intake     The fuel-air mixture is then drawn through the intake
+        manifold.                                                manifold and into the combustion chambers where it is
+                                                                 ignited. The float-type carburetor acquires its name from a
+  2. The fuel injection system mixes the fuel and air            float that rests on fuel within the float chamber. A needle
+        immediately before entry into each cylinder or injects   attached to the float opens and closes an opening at the
+        fuel directly into each cylinder.                        bottom of the carburetor bowl. This meters the amount of
+                                                                 fuel entering into the carburetor, depending upon the position
+Carburetor Systems                                               of the float, which is controlled by the level of fuel in the
+Aircraft carburetors are separated into two categories: float-   float chamber. When the level of the fuel forces the float
+type carburetors and pressure-type carburetors. Float-type       to rise, the needle valve closes the fuel opening and shuts
+carburetors, complete with idling, accelerating, mixture         off the fuel flow to the carburetor. The needle valve opens
+control, idle cutoff, and power enrichment systems, are the      again when the engine requires additional fuel. The flow of
+most common of the two carburetor types. Pressure-type           the fuel-air mixture to the combustion chambers is regulated
+carburetors are usually not found on small aircraft. The basic   by the throttle valve, which is controlled by the throttle in
+difference between a float-type and a pressure-type carburetor   the flight deck.
+is the delivery of fuel. The pressure-type carburetor delivers
+fuel under pressure by a fuel pump.                              The float-type carburetor has several distinct disadvantages.
+                                                                 First, they do not function well during abrupt maneuvers.
+In the operation of the float-type carburetor system, the        Secondly, the discharge of fuel at low pressure leads to
+outside air first flows through an air filter, usually located   incomplete vaporization and difficulty in discharging
+at an air intake in the front part of the engine cowling. This   fuel into some types of supercharged systems. The chief
+filtered air flows into the carburetor and through a venturi, a  disadvantage of the float-type carburetor, however, is its
+narrow throat in the carburetor. When the air flows through      icing tendency. Since the float-type carburetor must discharge
+the venturi, a low-pressure area is created that forces the
+
+           Fuel-air mixture                                          Float chamber                              Fuel inlet
+       The blend of fuel and
+       air is routed to the                                      Fuel level is maintained                Fuel is received into
+       combustion chambers                                       by a float-type device.                 the carburetor through
+       to be burned.                                                                                     the fuel inlet.
+
+            Throttle valve                                                                               Fuel
+       The flow of the fuel-air
+       mixture is controlled by                                                                              Mixture needle
+       the throttle valve. The
+       throttle valve is adjusted                                                                        The mixture needle
+       from the flight deck by                                                                           controls fuel to the
+       the throttle.                                                                                     discharge nozzle.
+                                                                                                         Mixture needle position
+                Venturi                                                                                  can be adjusted using
+       The shape of the venturi                                                                          the mixture control.
+       creates an area of low
+       pressure.                              Air inlet                          Air bleed
+
+           Discharge nozzle          Air enters the carburetor   The air bleed allows air to be mixed
+       Fuel is forced through        through the air inlet.      with fuel being drawn out of the
+       the discharge nozzle                                      discharge nozzle to decrease fuel
+       into the venturi by                                       density and promote fuel vaporization.
+       greater atmospheric
+       pressure in the float
+       chamber.
+
+Figure 7-10. Float-type carburetor.
+
+7-8
+fuel at a point of low pressure, the discharge nozzle must be       Carburetor Icing
+located at the venturi throat, and the throttle valve must be       As mentioned earlier, one disadvantage of the float-type
+on the engine side of the discharge nozzle. This means that         carburetor is its icing tendency. Carburetor ice occurs due
+the drop in temperature due to fuel vaporization takes place        to the effect of fuel vaporization and the decrease in air
+within the venturi. As a result, ice readily forms in the venturi   pressure in the venturi, which causes a sharp temperature
+and on the throttle valve.                                          drop in the carburetor. If water vapor in the air condenses
+                                                                    when the carburetor temperature is at or below freezing, ice
+A pressure-type carburetor discharges fuel into the airstream       may form on internal surfaces of the carburetor, including
+at a pressure well above atmospheric pressure. This results         the throttle valve. [Figure 7-11]
+in better vaporization and permits the discharge of fuel into
+the airstream on the engine side of the throttle valve. With the    The reduced air pressure, as well as the vaporization of fuel,
+discharge nozzle in this position fuel vaporization takes place     contributes to the temperature decrease in the carburetor. Ice
+after the air has passed through the throttle valve and at a point  generally forms in the vicinity of the throttle valve and in the
+where the drop in temperature is offset by heat from the engine.    venturi throat. This restricts the flow of the fuel-air mixture
+Thus, the danger of fuel vaporization icing is practically          and reduces power. If enough ice builds up, the engine may
+eliminated. The effects of rapid maneuvers and rough air on         cease to operate. Carburetor ice is most likely to occur when
+the pressure-type carburetors are negligible, since their fuel      temperatures are below 70 degrees Fahrenheit (°F) or 21
+chambers remain filled under all operating conditions.              degrees Celsius (°C) and the relative humidity is above 80
+                                                                    percent. Due to the sudden cooling that takes place in the
+Mixture Control                                                     carburetor, icing can occur even in outside air temperatures
+Carburetors are normally calibrated at sea-level air pressure       as high as 100 °F (38 °C) and humidity as low as 50 percent.
+where the correct fuel-air mixture ratio is established with the    This temperature drop can be as much as 60 to 70 absolute
+mixture control set in the FULL RICH position. However, as          (versus relative) Fahrenheit degrees (70 x 100/180 = 38.89
+altitude increases, the density of air entering the carburetor
+decreases, while the density of the fuel remains the same. This     To engine  Fuel-air mixture
+creates a progressively richer mixture that can result in engine
+roughness and an appreciable loss of power. The roughness              Ice
+normally is due to spark plug fouling from excessive carbon
+buildup on the plugs. Carbon buildup occurs because the             Ice
+rich mixture lowers the temperature inside the cylinder,                                                                                 Ice
+inhibiting complete combustion of the fuel. This condition
+may occur during the runup prior to takeoff at high-elevation       Venturi
+airports and during climbs or cruise flight at high altitudes.
+To maintain the correct fuel-air mixture, the mixture must                                   Incoming air
+be leaned using the mixture control. Leaning the mixture
+decreases fuel flow, which compensates for the decreased            Figure 7-11. The formation of carburetor ice may reduce or block
+air density at high altitude.                                       fuel-air flow to the engine.
+
+During a descent from high altitude, the fuel-air mixture
+must be enriched, or it may become too lean. An overly lean
+mixture causes detonation, which may result in rough engine
+operation, overheating, and/or a loss of power. The best way
+to maintain the proper fuel-air mixture is to monitor the
+engine temperature and enrich the mixture as needed. Proper
+mixture control and better fuel economy for fuel-injected
+engines can be achieved by using an exhaust gas temperature
+(EGT) gauge. Since the process of adjusting the mixture can
+vary from one aircraft to another, it is important to refer to
+the airplane flight manual (AFM) or the POH to determine
+the specific procedures for a given aircraft.
+
+                                                                                                                                              7-9
+Celsius degrees) (Remember there are 180 Fahrenheit degrees          presence. If detected, full carburetor heat should be applied
+from freezing to boiling versus 100 degrees for the Celsius          immediately, and it should be left in the ON position until
+scale.) Therefore, an outside air temperature of 100 F (38 C),       the pilot is certain that all the ice has been removed. If ice
+a temperature drop of an absolute 70 F degrees (38.89 Celsius        is present, applying partial heat or leaving heat on for an
+degrees) results in an air temperature in the carburetor of 30       insufficient time might aggravate the situation. In extreme
+F (-1 C). [Figure 7-12]                                              cases of carburetor icing, even after the ice has been removed,
+                                                                     full carburetor heat should be used to prevent further ice
+The first indication of carburetor icing in an aircraft with         formation. If installed, a carburetor temperature gauge is
+a fixed-pitch propeller is a decrease in engine rpm, which           useful in determining when to use carburetor heat.
+may be followed by engine roughness. In an aircraft with a
+constant-speed propeller, carburetor icing is usually indicated      Whenever the throttle is closed during flight, the engine cools
+by a decrease in manifold pressure, but no reduction in rpm.         rapidly and vaporization of the fuel is less complete than if
+Propeller pitch is automatically adjusted to compensate for          the engine is warm. Also, in this condition, the engine is more
+loss of power. Thus, a constant rpm is maintained. Although          susceptible to carburetor icing. If carburetor icing conditions
+carburetor ice can occur during any phase of flight, it is           are suspected and closed-throttle operation anticipated, adjust
+particularly dangerous when using reduced power during a             the carburetor heat to the full ON position before closing the
+descent. Under certain conditions, carburetor ice could build        throttle and leave it on during the closed-throttle operation.
+unnoticed until power is added. To combat the effects of             The heat aids in vaporizing the fuel and helps prevent the
+carburetor ice, engines with float-type carburetors employ a         formation of carburetor ice. Periodically, open the throttle
+carburetor heat system.                                              smoothly for a few seconds to keep the engine warm;
+                                                                     otherwise, the carburetor heater may not provide enough
+Carburetor Heat                                                      heat to prevent icing.
+Carburetor heat is an anti-icing system that preheats the air
+before it reaches the carburetor and is intended to keep the         The use of carburetor heat causes a decrease in engine
