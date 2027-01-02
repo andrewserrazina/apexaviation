@@ -1,0 +1,39 @@
+{
+  "schema": "apex.systems-lab-claims/1",
+  "lab": "ignition-magnetos",
+  "status": "candidate",
+  "review": { "status": "Candidate. Not CFI/CFII reviewed. Not released.", "reviewed_by": null, "reviewed_hash": null },
+  "states": {
+    "register-verified": "Verified in LAB004_SOURCE_REGISTER.md against the retrieved FAA-H-8083-32B text. Still needs CFI review.",
+    "pending-reread": "Attributed to a source whose pages have not been re-read for LAB004. Must be verified or removed before release.",
+    "model": "M: a choice of the qualitative model, not a source fact."
+  },
+  "sources": {
+    "S1": "PHAK, FAA-H-8083-25C",
+    "S2": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook - Powerplant (conceptual P-lead and hot-magneto use only)",
+    "S5": "The aircraft's POH/AFM and approved data (none selected for this lab)",
+    "M": "Qualitative model choice"
+  },
+  "claims": [
+    { "id": "C01", "source": "S1", "locator": "Ch. 7 ignition system, pp. 7-15 to 7-16", "state": "pending-reread", "applicability": "Typical certificated reciprocating engine", "text": "The ignition system provides the spark that ignites the fuel-air mixture in the cylinders." },
+    { "id": "C02", "source": "S1", "locator": "Ch. 7 ignition system, pp. 7-15 to 7-16", "state": "pending-reread", "applicability": "Typical magneto system", "text": "A magneto uses a permanent magnet to generate current, independently of the aircraft electrical system and battery." },
+    { "id": "C03", "source": "S1", "locator": "Ch. 7 ignition system, pp. 7-15 to 7-16", "state": "pending-reread", "applicability": "Generic; construction differs by model", "text": "A magneto's main parts include a rotating magnet, primary and secondary windings, breaker points, a condenser and a distributor, connected by a harness to the spark plugs. Page coverage of each part is unconfirmed." },
+    { "id": "C04", "source": "S1", "locator": "Ch. 7 ignition system, pp. 7-15 to 7-16", "state": "pending-reread", "applicability": "Typical certificated reciprocating engine", "text": "Dual ignition uses two magnetos and two spark plugs per cylinder, for redundancy and better combustion." },
+    { "id": "C05", "source": "S1", "locator": "Ch. 7 ignition system, pp. 7-15 to 7-16", "state": "pending-reread", "applicability": "Typical rotary ignition switch; labels are aircraft-specific", "text": "An ignition switch selects OFF, R, L or BOTH; R and L each run one magneto." },
+    { "id": "C06", "source": "S2", "locator": "Glossary, P-lead, p. G-19", "state": "register-verified", "applicability": "Conceptual", "text": "A P-lead is the primary lead connecting a magneto's primary winding to the ignition switch." },
+    { "id": "C07", "source": "S2", "locator": "Glossary p. G-19; Ignition Switches p. 4-8", "state": "register-verified", "applicability": "Conceptual", "text": "A magneto is turned off by grounding its P-lead." },
+    { "id": "C08", "source": "S2", "locator": "Performing Ignition System Checks, pp. 4-30 to 4-31", "state": "register-verified", "applicability": "Conceptual hazard only; no test technique", "text": "If the engine does not stop firing in OFF, an open P-lead may leave a magneto ungrounded, and propeller movement can then endanger people." },
+    { "id": "C09", "source": "S2", "locator": "Performing Ignition System Checks, pp. 4-30 to 4-31", "state": "register-verified", "applicability": "Limits and procedures are aircraft-specific", "text": "Magneto checks assess the magnetos, harnesses and plugs; exact limits are specific to the aircraft." },
+    { "id": "C10", "source": "S5", "locator": "Aircraft POH/AFM", "state": "pending-reread", "applicability": "No aircraft selected", "text": "The POH/AFM, its checklist and a qualified instructor or maintenance technician govern what a pilot does with any real indication." },
+    { "id": "C11", "source": "S1", "locator": "Ch. 7 ignition system, pp. 7-15 to 7-16", "state": "pending-reread", "applicability": "Pilot-level interpretation; no universal numbers", "text": "During a magneto check a small, smooth drop on one magneto is expected within the aircraft's limits; no drop, a rough running engine or an excessive drop is abnormal." },
+    { "id": "M01", "source": "M", "locator": "ignition-sim.js", "state": "model", "applicability": "This lab only", "text": "Four generic cylinders, two paths each. No firing order, crank angle, timing, starting aids or numeric indications." },
+    { "id": "M02", "source": "M", "locator": "ignition-sim.js", "state": "model", "applicability": "This lab only", "text": "On BOTH, one lost plug path is shown as the reference indication, to illustrate how the other plug can mask it. Real engines may show a symptom." },
+    { "id": "M03", "source": "M", "locator": "ignition-sim.js", "state": "model", "applicability": "This lab only", "text": "Fouled plugs and lead faults look identical at the pilot-observation level." },
+    { "id": "M04", "source": "M", "locator": "ignition-sim.js", "state": "model", "applicability": "This lab only", "text": "A running engine with no effective spark in any cylinder stops." }
+  ],
+  "blocked": [
+    { "id": "B01", "topic": "Shorted P-lead behavior", "reason": "Source applicability not established; not modeled." },
+    { "id": "B02", "topic": "Improperly timed firing", "reason": "Not directly sourced; no scenario or content." },
+    { "id": "B03", "topic": "Starting devices (impulse coupling, starting vibrator) and starting technique", "reason": "Model-specific; no aircraft selected." }
+  ]
+}

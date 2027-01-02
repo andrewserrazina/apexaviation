@@ -1,0 +1,694 @@
+{
+  "coverage": "Chrome with device emulation; no physical devices, no Safari/WebKit, no screen reader",
+  "checks": [
+    {
+      "device": "desktop",
+      "name": "loads on reference",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "tap targets at least 40px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "device": "desktop",
+      "name": "explore-system: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "desktop",
+      "name": "R gives a drop",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "hot magneto warning shown",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "explore-hot-magneto: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "desktop",
+      "name": "reset restores reference and hides warning",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "event sequence reaches spark",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "explore-cutaway: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "desktop",
+      "name": "component details shown",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "explore-exterior: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "desktop",
+      "name": "Learn reaches the tenth step with the model in that state",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "learn-hot-magneto: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "desktop",
+      "name": "schematic hidden during Check",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "Check scores 14 of 14",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "check-result: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-01: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-01: page model matches observations",
+      "pass": true,
+      "detail": "drop"
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-01: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-02: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-02: page model matches observations",
+      "pass": true,
+      "detail": "stops"
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-02: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-03: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-03: page model matches observations",
+      "pass": true,
+      "detail": "rough-drop"
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-03: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-04: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-04: page model matches observations",
+      "pass": true,
+      "detail": "no-change"
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-04: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-05: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-05: page model matches observations",
+      "pass": true,
+      "detail": "drop"
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-05: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "diagnose-debrief: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-06: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-06: page model matches observations",
+      "pass": true,
+      "detail": "rough-drop"
+    },
+    {
+      "device": "desktop",
+      "name": "ig-dx-06: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "desktop",
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "device": "iphone_size",
+      "name": "loads on reference",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "tap targets at least 40px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "device": "iphone_size",
+      "name": "explore-system: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "iphone_size",
+      "name": "R gives a drop",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "hot magneto warning shown",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "explore-hot-magneto: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "iphone_size",
+      "name": "reset restores reference and hides warning",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "event sequence reaches spark",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "explore-cutaway: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "iphone_size",
+      "name": "component details shown",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "explore-exterior: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "iphone_size",
+      "name": "Learn reaches the tenth step with the model in that state",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "learn-hot-magneto: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "iphone_size",
+      "name": "schematic hidden during Check",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "Check scores 14 of 14",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "check-result: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-01: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-01: page model matches observations",
+      "pass": true,
+      "detail": "drop"
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-01: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-02: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-02: page model matches observations",
+      "pass": true,
+      "detail": "stops"
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-02: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-03: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-03: page model matches observations",
+      "pass": true,
+      "detail": "rough-drop"
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-03: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-04: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-04: page model matches observations",
+      "pass": true,
+      "detail": "no-change"
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-04: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-05: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-05: page model matches observations",
+      "pass": true,
+      "detail": "drop"
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-05: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "diagnose-debrief: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-06: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-06: page model matches observations",
+      "pass": true,
+      "detail": "rough-drop"
+    },
+    {
+      "device": "iphone_size",
+      "name": "ig-dx-06: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "iphone_size",
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "device": "android_size",
+      "name": "loads on reference",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "tap targets at least 40px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "device": "android_size",
+      "name": "explore-system: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "android_size",
+      "name": "R gives a drop",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "hot magneto warning shown",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "explore-hot-magneto: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "android_size",
+      "name": "reset restores reference and hides warning",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "event sequence reaches spark",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "explore-cutaway: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "android_size",
+      "name": "component details shown",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "explore-exterior: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "android_size",
+      "name": "Learn reaches the tenth step with the model in that state",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "learn-hot-magneto: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "android_size",
+      "name": "schematic hidden during Check",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "Check scores 14 of 14",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "check-result: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-01: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-01: page model matches observations",
+      "pass": true,
+      "detail": "drop"
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-01: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-02: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-02: page model matches observations",
+      "pass": true,
+      "detail": "stops"
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-02: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-03: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-03: page model matches observations",
+      "pass": true,
+      "detail": "rough-drop"
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-03: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-04: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-04: page model matches observations",
+      "pass": true,
+      "detail": "no-change"
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-04: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-05: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-05: page model matches observations",
+      "pass": true,
+      "detail": "drop"
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-05: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "diagnose-debrief: no horizontal scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-06: no feedback before answering",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-06: page model matches observations",
+      "pass": true,
+      "detail": "rough-drop"
+    },
+    {
+      "device": "android_size",
+      "name": "ig-dx-06: debrief shown",
+      "pass": true
+    },
+    {
+      "device": "android_size",
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "device": "keyboard",
+      "name": "arrow key moves to Learn",
+      "pass": true
+    },
+    {
+      "device": "keyboard",
+      "name": "Enter operates the switch",
+      "pass": true
+    },
+    {
+      "device": "keyboard",
+      "name": "Enter selects a schematic part",
+      "pass": true
+    },
+    {
+      "device": "keyboard",
+      "name": "focused part has a visible outline",
+      "pass": true,
+      "detail": {
+        "width": "1.5px",
+        "focused": true
+      }
+    },
+    {
+      "device": "reduced-motion",
+      "name": "no rotor animation",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "device": "no-webgl",
+      "name": "text state table lists every cylinder",
+      "pass": true
+    },
+    {
+      "device": "grayscale",
+      "name": "switch and grounding are stated in words",
+      "pass": true
+    },
+    {
+      "device": "keyboard",
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "device": "gate",
+      "name": "signed out is sent to sign-in",
+      "pass": true,
+      "detail": "http://127.0.0.1:50613/portal-login.html?dest=systems-lab"
+    },
+    {
+      "device": "gate",
+      "name": "member without entitlement stays locked",
+      "pass": true
+    },
+    {
+      "device": "gate",
+      "name": "no content fetched without entitlement",
+      "pass": true
+    },
+    {
+      "device": "gate",
+      "name": "non-preview host fails closed",
+      "pass": true
+    },
+    {
+      "device": "gate",
+      "name": "production package does not serve ignition.html",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "device": "gate",
+      "name": "production package does not serve ignition-app.js",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "device": "gate",
+      "name": "production package does not serve content/ignition-lesson.json",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "device": "gate",
+      "name": "production package does not serve lib/ignition-sim.js",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "device": "recording",
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "device": "recording",
+      "name": "recording written",
+      "pass": true
+    }
+  ],
+  "passed": 126,
+  "failed": 0
+}
