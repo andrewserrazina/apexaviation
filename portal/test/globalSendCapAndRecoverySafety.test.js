@@ -528,7 +528,7 @@ describe('Every real email-dispatch path in send-lifecycle-emails/index.ts goes 
     const sendIdx = body.indexOf('const res = await sendEmail(supabase, results,')
     const errCheckIdx = body.indexOf('if (res?.error)', sendIdx)
     const returnIdx = body.indexOf('return', errCheckIdx)
-    const markIdx = body.indexOf('await markMilestoneSent(supabase, profile.id, emailType)', sendIdx)
+    const markIdx = body.indexOf('await markMilestoneSent(supabase, data, profile.id, emailType)', sendIdx)
     expect(sendIdx).toBeGreaterThan(-1)
     expect(errCheckIdx).toBeGreaterThan(sendIdx)
     expect(returnIdx).toBeGreaterThan(errCheckIdx)
