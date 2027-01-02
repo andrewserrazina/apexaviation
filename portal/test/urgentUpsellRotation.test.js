@@ -64,8 +64,11 @@ function buildRotationRunner({ successCap = 1000, failureCap = 1000 } = {}) {
   const preamble = `
     const GLOBAL_SEND_SUCCESS_CAP = ${successCap}
     const GLOBAL_SEND_FAILURE_CAP = ${failureCap}
+    const member = {}
   `
-  return new AsyncFunction('supabase', 'profiles', 'results', 'processCheckrideUpsell', `${preamble}\n${rotationBlockSource}`)
+  const run = new AsyncFunction('supabase', 'profiles', 'results', 'processCheckrideUpsell', `${preamble}\n${rotationBlockSource}`)
+  return (supabase, profiles, results, mock) =>
+    run(supabase, profiles, results, (sb, _member, profile, res) => mock(sb, profile, res))
 }
 
 function freshResults(sendBudget) {
@@ -263,19 +266,16 @@ describe('Urgent checkride-prep upsell reservation: unsubscribe/suppression enfo
 // loop's own (non-urgent) call to the same processCheckrideUpsell, using
 // the REAL extracted function, not a mock. ---
 describe('Urgent checkride-prep upsell reservation: duplicate-send prevention against the main loop\'s own call', () => {
-  const processCheckrideUpsellMarker = 'async function processCheckrideUpsell(supabase: any, profile: any, results: any) {'
+  const processCheckrideUpsellMarker = 'async function processCheckrideUpsell(supabase: any, data: MemberData, profile: any, results: any) {'
   const rawBody = extractFunctionBody(lifecycleSource, processCheckrideUpsellMarker)
   const body = rawBody.replace(/: PricingPreview/g, '')
   expect(body.length).toBeGreaterThan(0)
 
-  // The real dedup helpers, extracted the same way -- this test is about
-  // proving the ACTUAL dedup mechanism (hasMilestoneFired/
-  // markMilestoneSent against portal_events) prevents a duplicate send,
-  // not a hand-reimplementation of it.
-  const hasMilestoneFiredBody = extractFunctionBody(lifecycleSource, 'async function hasMilestoneFired(supabase: any, profileId: string, type: string) {')
-  const markMilestoneSentBody = extractFunctionBody(lifecycleSource, 'async function markMilestoneSent(supabase: any, profileId: string, type: string) {')
-  expect(hasMilestoneFiredBody.length).toBeGreaterThan(0)
-  expect(markMilestoneSentBody.length).toBeGreaterThan(0)
+  // The real write helpers, extracted the same way -- this test is about
+  // proving the ACTUAL dedup mechanism (a sent stage is recorded both in
+  // portal_events and in the run's loaded history) prevents a duplicate
+  // send, not a hand-reimplementation of it.
+  const helper = name => extractFunctionBody(lifecycleSource, `async function ${name}(supabase: any, data: MemberData, profileId: string, type: string) {`)
 
   function buildProcessCheckrideUpsell() {
     const preamble = `
@@ -292,13 +292,15 @@ describe('Urgent checkride-prep upsell reservation: duplicate-send prevention ag
       function isEligibleForActivationSequence() { return false }
       function checkrideUpsellSubject() { return 'subject' }
       function emailTemplateCheckrideUpsell() { return '<p>template</p>' }
-      async function markMilestoneSent(supabase, profileId, type) { ${markMilestoneSentBody} }
-      async function hasMilestoneFired(supabase, profileId, type) { ${hasMilestoneFiredBody} }
+      async function logEmail(supabase, data, profileId, type) { ${helper('logEmail')} }
+      async function logEvent(supabase, data, profileId, type) { ${helper('logEvent')} }
+      async function markMilestoneSent(supabase, data, profileId, type) { ${helper('markMilestoneSent')} }
       async function sendEmail(supabase, results, to, subject, contentHtml, options) {
         return supabase.__sendEmail(supabase, results, to, subject, contentHtml, options)
       }
     `
-    return new AsyncFunction('supabase', 'profile', 'results', `${preamble}\n${body}`)
+    const run = new AsyncFunction('supabase', 'data', 'profile', 'results', `${preamble}\n${body}`)
+    return (supabase, profile, results) => run(supabase, supabase.__data, profile, results)
   }
 
   function makeMockSupabase() {
@@ -309,13 +311,12 @@ describe('Urgent checkride-prep upsell reservation: duplicate-send prevention ag
         if (fnName === 'get_checkride_prep_pricing') return { data: [{ tier: 'standard', amount_cents: 2900, founding_seats_remaining: 0, launch_expires_at: null }], error: null }
         throw new Error(`Unexpected rpc: ${fnName}`)
       },
-      from: (table) => ({
-        select: () => ({ eq: (_c1, profileId) => ({ eq: (_c2, eventType) => ({ limit: () => ({ data: portalEvents.has(`${profileId}:${eventType}`) ? [{ id: '1' }] : [] }) }) }) }),
-        insert: (row) => {
-          if (table === 'portal_events') portalEvents.add(`${row.profile_id}:${row.event_type}`)
-          return Promise.resolve({ error: null })
-        },
-      }),
+      from: () => ({ insert: () => Promise.resolve({ error: null }) }),
+      __data: {
+        hasEvent: (profileId, type) => portalEvents.has(`${profileId}:${type}`),
+        addEvent: (profileId, type) => portalEvents.add(`${profileId}:${type}`),
+        addEmail: () => {},
+      },
       // Real sendEmail() tracks the global cap on `budget.successes`, not
       // on results.checkride_upsell -- that counter is incremented by
       // processCheckrideUpsell itself, once, after a successful send. Do
@@ -382,7 +383,7 @@ describe('Urgent checkride-prep upsell reservation: template rendering identity'
     const calls = lifecycleSource.match(/await processCheckrideUpsell\([^)]*\)/g) || []
     expect(calls).toHaveLength(2)
     for (const call of calls) {
-      expect(call).toBe('await processCheckrideUpsell(supabase, profile, results)')
+      expect(call).toBe('await processCheckrideUpsell(supabase, member, profile, results)')
     }
   })
 })

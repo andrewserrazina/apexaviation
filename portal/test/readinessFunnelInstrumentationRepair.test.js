@@ -289,7 +289,7 @@ describe('send-lifecycle-emails/index.ts: processReadinessAssessmentFollowup() -
       function readinessFollowupStage(daysOld, sent) { ${stageBody} }
       function readinessFollowupEmailContent(stage) { return { subject: 'subj-' + stage, html: '<p>html-' + stage + '</p>' } }
       function raWeakCategories() { return [] }
-      function escapeIlike(v) { return v }
+      async function fetchAll(supabase) { return supabase._profiles }
     `
     return new AsyncFunction('supabase', 'results', 'sendEmail', `${preamble}\n${loopBody}`)
   }
@@ -297,24 +297,12 @@ describe('send-lifecycle-emails/index.ts: processReadinessAssessmentFollowup() -
   // Minimal mock matching the subset of the real supabase-js chainable
   // query builder this function actually calls: .from('readiness_
   // assessment_leads').select(...) to list leads and .update(...).eq(...)
-  // to stamp a _sent_at column, plus .from('profiles').select().ilike()
-  // .maybeSingle() for the dedup lookup. Built as one object (not
-  // composed via spread, which silently drops whichever property is
-  // listed first) so every table always gets a consistent set of
-  // methods.
+  // to stamp a _sent_at column. Member emails come from fetchAll().
   function makeSupabase({ leads, existingProfileEmails = new Set(), updateError = null } = {}) {
     const updateCalls = []
     return {
-      from(table) {
-        if (table === 'profiles') {
-          return {
-            select() { return this },
-            ilike(_col, email) { this._email = email; return this },
-            async maybeSingle() {
-              return { data: existingProfileEmails.has(this._email) ? { id: 'existing' } : null }
-            },
-          }
-        }
+      _profiles: [...existingProfileEmails].map(email => ({ email })),
+      from() {
         // readiness_assessment_leads: the only other table this function touches.
         return {
           async select() { return { data: leads } },
@@ -375,6 +363,18 @@ describe('send-lifecycle-emails/index.ts: processReadinessAssessmentFollowup() -
 
     expect(results.readiness_assessment_followup).toBe(0)
     expect(results.errors).toHaveLength(0)
+  })
+
+  it('matches a member email that differs only in letter case', async () => {
+    const run = buildProcessReadinessAssessmentFollowup()
+    const supabase = makeSupabase({ leads: [makeLead({ email: 'Member@Example.com' })], existingProfileEmails: new Set(['member@example.COM']) })
+    const sendEmail = async () => { throw new Error('sendEmail must not be called for an already-member lead') }
+    const results = { readiness_assessment_followup: 0, errors: [] }
+
+    await run(supabase, results, sendEmail)
+
+    expect(results.errors).toHaveLength(0)
+    expect(results.readiness_assessment_followup).toBe(0)
   })
 
   it('does not stamp _sent_at and logs a retryable error when the send itself fails', async () => {

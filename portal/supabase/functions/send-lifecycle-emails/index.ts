@@ -114,6 +114,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { fetchAll, loadMemberData, type MemberData } from './memberData.ts'
 
 // Inlined (not imported from ../_shared/emailTemplate.ts) because the
 // Supabase deploy path used for this function (the MCP deploy_edge_
@@ -153,15 +154,6 @@ function template(content: string): string {
     </table>
   </div>
 </body></html>`
-}
-
-// Escapes ilike's own wildcard characters so a case-insensitive *exact*
-// match on a lead's stored email actually only matches that literal
-// email -- same helper and reasoning as create-checkout-session/index.ts's
-// own escapeIlike(), duplicated here since these functions share no
-// module today.
-function escapeIlike(value: string): string {
-  return value.replace(/[\\%_]/g, (c) => '\\' + c)
 }
 
 function emailHeadline(text: string): string {
@@ -674,14 +666,19 @@ async function sendEmail(
 // Marks a one-time milestone as sent in BOTH portal_events (a passive
 // historical log only -- see claimMilestoneEmail below for the actual
 // dedup decision) and portal_email_log (the complete audit trail).
-async function markMilestoneSent(supabase: any, profileId: string, type: string) {
-  await supabase.from('portal_events').insert({ profile_id: profileId, event_type: type })
+async function logEmail(supabase: any, data: MemberData, profileId: string, type: string) {
+  data.addEmail(profileId, type)
   await supabase.from('portal_email_log').insert({ profile_id: profileId, email_type: type })
 }
 
-async function hasMilestoneFired(supabase: any, profileId: string, type: string) {
-  const { data } = await supabase.from('portal_events').select('id').eq('profile_id', profileId).eq('event_type', type).limit(1)
-  return !!(data && data.length)
+async function logEvent(supabase: any, data: MemberData, profileId: string, type: string) {
+  data.addEvent(profileId, type)
+  await supabase.from('portal_events').insert({ profile_id: profileId, event_type: type })
+}
+
+async function markMilestoneSent(supabase: any, data: MemberData, profileId: string, type: string) {
+  await logEvent(supabase, data, profileId, type)
+  await logEmail(supabase, data, profileId, type)
 }
 
 // Atomic claim for the one-time milestone emails also gated client-side
@@ -700,31 +697,17 @@ async function claimMilestoneEmail(supabase: any, profileId: string, key: string
   return !error
 }
 
-async function daysSinceLastEmail(supabase: any, profileId: string, type: string): Promise<number> {
-  const { data } = await supabase
-    .from('portal_email_log')
-    .select('sent_at')
-    .eq('profile_id', profileId)
-    .eq('email_type', type)
-    .order('sent_at', { ascending: false })
-    .limit(1)
-  if (!data || !data.length) return Infinity
-  return (Date.now() - new Date(data[0].sent_at).getTime()) / 86400000
-}
-
 // Same "meaningful activity" definition as get_retention_kpis()
 // (supabase-portal-schema-v69.sql) -- answering/completing a DPE
 // question, completing a scenario, a practice-set attempt, or an AI DPE
 // session -- deliberately not portal_last_active_at (mere login/visit).
-async function daysSinceLastMeaningfulActivity(supabase: any, profileId: string): Promise<number> {
-  const [q, s, p, a] = await Promise.all([
-    supabase.from('portal_question_progress').select('updated_at').eq('profile_id', profileId).or('answered_count.gt.0,completed.eq.true').order('updated_at', { ascending: false }).limit(1),
-    supabase.from('portal_scenario_progress').select('updated_at').eq('profile_id', profileId).eq('completed', true).order('updated_at', { ascending: false }).limit(1),
-    supabase.from('portal_practice_attempts').select('started_at').eq('profile_id', profileId).order('started_at', { ascending: false }).limit(1),
-    supabase.from('ai_dpe_sessions').select('started_at').eq('profile_id', profileId).order('started_at', { ascending: false }).limit(1),
-  ])
-  const timestamps = [q.data?.[0]?.updated_at, s.data?.[0]?.updated_at, p.data?.[0]?.started_at, a.data?.[0]?.started_at]
-    .filter(Boolean).map((t: string) => new Date(t).getTime())
+function daysSinceLastMeaningfulActivity(data: MemberData, profileId: string): number {
+  const timestamps = [
+    ...data.questionProgress(profileId).filter((r: any) => r.answered_count > 0 || r.completed).map((r: any) => r.updated_at),
+    ...data.scenarioProgress(profileId).filter((r: any) => r.completed).map((r: any) => r.updated_at),
+    ...data.practiceAttempts(profileId).map((r: any) => r.started_at),
+    ...data.aiDpeSessions(profileId).map((r: any) => r.started_at),
+  ].filter(Boolean).map((t: string) => new Date(t).getTime())
   if (!timestamps.length) return Infinity
   return (Date.now() - Math.max(...timestamps)) / 86400000
 }
@@ -735,21 +718,21 @@ function emailTemplateReactivationInactive(firstName: string) {
     emailButton("Answer Today's Question →", lifecycleCtaUrl('reactivation', 'reactivation_inactive'))
 }
 
-async function processReactivationInactive(supabase: any, profile: any, results: any) {
-  const daysInactive = await daysSinceLastMeaningfulActivity(supabase, profile.id)
+async function processReactivationInactive(supabase: any, data: MemberData, profile: any, results: any) {
+  const daysInactive = daysSinceLastMeaningfulActivity(data, profile.id)
   if (daysInactive < REACTIVATION_INACTIVE_TRIGGER_DAYS) return
   if (daysInactive > ENGAGEMENT_NUDGE_STALE_CEILING_DAYS) return
-  if ((await daysSinceLastEmail(supabase, profile.id, 'reactivation_inactive')) < REACTIVATION_INACTIVE_THROTTLE_DAYS) return
+  if (data.daysSinceEmail(profile.id, 'reactivation_inactive') < REACTIVATION_INACTIVE_THROTTLE_DAYS) return
   // Don't also send this if the generic 7-day login nudge already
   // reached this student recently -- see INACTIVITY_COORDINATION_GAP_DAYS.
-  if ((await daysSinceLastEmail(supabase, profile.id, 'inactivity_7day')) < INACTIVITY_COORDINATION_GAP_DAYS) return
+  if (data.daysSinceEmail(profile.id, 'inactivity_7day') < INACTIVITY_COORDINATION_GAP_DAYS) return
 
   const res = await sendEmail(supabase, results, profile.email, 'Pick up where you left off', emailTemplateReactivationInactive((profile.full_name || 'there').split(' ')[0]), { marketingRecipientCap: true })
   if (res?.error) {
     results.errors.push(`reactivation_inactive:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
     return
   }
-  await supabase.from('portal_email_log').insert({ profile_id: profile.id, email_type: 'reactivation_inactive' })
+  await logEmail(supabase, data, profile.id, 'reactivation_inactive')
   results.reactivation_inactive++
 }
 
@@ -772,31 +755,24 @@ function emailTemplateWeeklyProgress(stats: {
     `<a href="${lifecycleCtaUrl('weekly_progress', 'weekly_progress')}" style="display:inline-block;margin-top:8px;background:#F4B400;color:#0B1F3A;border-radius:0;padding:12px 22px;text-decoration:none;font-weight:700;font-size:14px;">Continue Training →</a>`
 }
 
-async function processWeeklyProgress(supabase: any, profile: any, allQuestions: Question[], categoryIds: string[], results: any) {
-  if ((await daysSinceLastEmail(supabase, profile.id, 'weekly_progress')) < WEEKLY_PROGRESS_THROTTLE_DAYS) return
+async function processWeeklyProgress(supabase: any, data: MemberData, profile: any, allQuestions: Question[], categoryIds: string[], results: any) {
+  if (data.daysSinceEmail(profile.id, 'weekly_progress') < WEEKLY_PROGRESS_THROTTLE_DAYS) return
 
-  const weekAgoIso = new Date(Date.now() - 6 * 86400000).toISOString()
-  const [qRes, sRes, pRes, aRes] = await Promise.all([
-    supabase.from('portal_question_progress').select('updated_at').eq('profile_id', profile.id).or('answered_count.gt.0,completed.eq.true').gte('updated_at', weekAgoIso),
-    supabase.from('portal_scenario_progress').select('updated_at').eq('profile_id', profile.id).eq('completed', true).gte('updated_at', weekAgoIso),
-    supabase.from('portal_practice_attempts').select('started_at').eq('profile_id', profile.id).gte('started_at', weekAgoIso),
-    supabase.from('ai_dpe_sessions').select('started_at').eq('profile_id', profile.id).gte('started_at', weekAgoIso),
-  ])
-  const [studyRes] = await Promise.all([
-    supabase.from('portal_study_activity').select('activity_date,seconds').eq('profile_id', profile.id).gte('activity_date', weekAgoIso.slice(0, 10)),
-  ])
+  const weekAgo = Date.now() - 6 * 86400000
+  const weekAgoDate = new Date(weekAgo).toISOString().slice(0, 10)
+  const thisWeek = (t: string) => new Date(t).getTime() >= weekAgo
 
-  const questions = (qRes.data ?? []).length
-  const scenarios = (sRes.data ?? []).length
-  const aiDpe = (aRes.data ?? []).length
-  const days = new Set((studyRes.data ?? []).filter((r: any) => (r.seconds || 0) > 0).map((r: any) => r.activity_date)).size
+  const questions = data.questionProgress(profile.id).filter((r: any) => (r.answered_count > 0 || r.completed) && thisWeek(r.updated_at)).length
+  const scenarios = data.scenarioProgress(profile.id).filter((r: any) => r.completed && thisWeek(r.updated_at)).length
+  const aiDpe = data.aiDpeSessions(profile.id).filter((r: any) => thisWeek(r.started_at)).length
+  const days = new Set(data.studyActivity(profile.id).filter((r: any) => r.activity_date >= weekAgoDate && (r.seconds || 0) > 0).map((r: any) => r.activity_date)).size
 
   if (questions === 0 && scenarios === 0 && aiDpe === 0 && days === 0) return
 
   let strongest: string | null = null
   let weakest: string | null = null
   if (profile.checkride_prep_unlocked) {
-    const sorted = await categoryCompletion(supabase, profile.id, allQuestions, categoryIds)
+    const sorted = categoryCompletion(data, profile.id, allQuestions, categoryIds)
     if (sorted.length) {
       weakest = CATEGORY_LABELS[sorted[0].cat] || sorted[0].cat
       strongest = CATEGORY_LABELS[sorted[sorted.length - 1].cat] || sorted[sorted.length - 1].cat
@@ -808,7 +784,7 @@ async function processWeeklyProgress(supabase: any, profile: any, allQuestions: 
     results.errors.push(`weekly_progress:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
     return
   }
-  await supabase.from('portal_email_log').insert({ profile_id: profile.id, email_type: 'weekly_progress' })
+  await logEmail(supabase, data, profile.id, 'weekly_progress')
   results.weekly_progress++
 }
 
@@ -999,17 +975,15 @@ type Question = { id: string; category: string; is_scenario: boolean }
 // every threshold is a one-time flag (not re-triggered), the only
 // possible effect of that difference is a milestone email firing up to
 // a day earlier/later than the client would have, never a duplicate.
-async function computeReadinessScore(
-  supabase: any,
+function computeReadinessScore(
+  data: MemberData,
   profileId: string,
   questions: Question[],
   categoryIds: string[],
-): Promise<number> {
-  const [{ data: qProgress }, { data: sProgress }, { data: activity }] = await Promise.all([
-    supabase.from('portal_question_progress').select('question_id,completed').eq('profile_id', profileId),
-    supabase.from('portal_scenario_progress').select('scenario_id,completed').eq('profile_id', profileId),
-    supabase.from('portal_study_activity').select('activity_date,seconds').eq('profile_id', profileId),
-  ])
+): number {
+  const qProgress = data.questionProgress(profileId)
+  const sProgress = data.scenarioProgress(profileId)
+  const activity = data.studyActivity(profileId)
 
   const studiedQuestionIds = new Set((qProgress ?? []).filter((r: any) => r.completed).map((r: any) => r.question_id))
   const studiedScenarioIds = new Set((sProgress ?? []).filter((r: any) => r.completed).map((r: any) => r.scenario_id))
@@ -1051,8 +1025,8 @@ async function computeReadinessScore(
   return Math.max(0, Math.min(100, score))
 }
 
-async function categoryCompletion(supabase: any, profileId: string, questions: Question[], categoryIds: string[]) {
-  const { data: qProgress } = await supabase.from('portal_question_progress').select('question_id,completed').eq('profile_id', profileId)
+function categoryCompletion(data: MemberData, profileId: string, questions: Question[], categoryIds: string[]) {
+  const qProgress = data.questionProgress(profileId)
   const studiedQuestionIds = new Set((qProgress ?? []).filter((r: any) => r.completed).map((r: any) => r.question_id))
   return categoryIds.map(cat => {
     const items = questions.filter(q => q.category === cat)
@@ -1061,23 +1035,23 @@ async function categoryCompletion(supabase: any, profileId: string, questions: Q
   }).sort((a, b) => a.pct - b.pct)
 }
 
-async function processInactivity(supabase: any, profile: any, results: any) {
+async function processInactivity(supabase: any, data: MemberData, profile: any, results: any) {
   const lastActive = profile.portal_last_active_at || profile.created_at
   const daysInactive = (Date.now() - new Date(lastActive).getTime()) / 86400000
   if (daysInactive < INACTIVITY_TRIGGER_DAYS) return
   if (daysInactive > ENGAGEMENT_NUDGE_STALE_CEILING_DAYS) return
-  if ((await daysSinceLastEmail(supabase, profile.id, 'inactivity_7day')) < INACTIVITY_THROTTLE_DAYS) return
+  if (data.daysSinceEmail(profile.id, 'inactivity_7day') < INACTIVITY_THROTTLE_DAYS) return
   // Don't also send this if the stronger, activity-based reactivation
   // nudge already reached this student recently -- see
   // INACTIVITY_COORDINATION_GAP_DAYS.
-  if ((await daysSinceLastEmail(supabase, profile.id, 'reactivation_inactive')) < INACTIVITY_COORDINATION_GAP_DAYS) return
+  if (data.daysSinceEmail(profile.id, 'reactivation_inactive') < INACTIVITY_COORDINATION_GAP_DAYS) return
 
   const res = await sendEmail(supabase, results, profile.email, "We miss you at Apex Advantage", emailTemplateInactivity((profile.full_name || 'there').split(' ')[0]), { marketingRecipientCap: true })
   if (res?.error) {
     results.errors.push(`inactivity_7day:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
     return
   }
-  await supabase.from('portal_email_log').insert({ profile_id: profile.id, email_type: 'inactivity_7day' })
+  await logEmail(supabase, data, profile.id, 'inactivity_7day')
   results.inactivity++
 }
 
@@ -1088,16 +1062,16 @@ async function processInactivity(supabase: any, profile: any, results: any) {
 // markMilestoneSent, but this isn't an email -- just an analytics_events
 // row (see supabase-portal-schema-v39.sql) -- so it doesn't touch
 // portal_email_log.
-async function processSevenDayActive(supabase: any, profile: any, results: any) {
+async function processSevenDayActive(supabase: any, data: MemberData, profile: any, results: any) {
   const daysSinceCreated = (Date.now() - new Date(profile.created_at).getTime()) / 86400000
   if (daysSinceCreated < 7) return
-  if (await hasMilestoneFired(supabase, profile.id, 'seven_day_active_user')) return
+  if (data.hasEvent(profile.id, 'seven_day_active_user')) return
 
   const lastActive = profile.portal_last_active_at || profile.created_at
   const daysInactive = (Date.now() - new Date(lastActive).getTime()) / 86400000
   if (daysInactive > 3) return
 
-  await supabase.from('portal_events').insert({ profile_id: profile.id, event_type: 'seven_day_active_user' })
+  await logEvent(supabase, data, profile.id, 'seven_day_active_user')
   await supabase.from('analytics_events').insert({ event_name: 'seven_day_active_user', profile_id: profile.id, properties: {} })
   results.seven_day_active++
 }
@@ -1116,9 +1090,8 @@ async function processSevenDayActive(supabase: any, profile: any, results: any) 
 // gated to unlocked members below, since those two are both genuinely
 // scoped to paid-only content (the full ACS-mapped question bank and
 // Checkride Mode itself).
-async function processFirstQuestionMilestone(supabase: any, profile: any, results: any) {
-  const { data: qProgress } = await supabase.from('portal_question_progress').select('id').eq('profile_id', profile.id).eq('completed', true).limit(1)
-  if (!qProgress || !qProgress.length) return
+async function processFirstQuestionMilestone(supabase: any, data: MemberData, profile: any, results: any) {
+  if (!data.questionProgress(profile.id).some((r: any) => r.completed)) return
   if (!(await claimMilestoneEmail(supabase, profile.id, 'first_question_completed'))) return
 
   const res = await sendEmail(supabase, results, profile.email, 'You completed your first question', emailTemplate1FirstQuestion())
@@ -1132,18 +1105,18 @@ async function processFirstQuestionMilestone(supabase: any, profile: any, result
     results.errors.push(`first_question_completed:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
     return
   }
-  await markMilestoneSent(supabase, profile.id, 'first_question_completed')
+  await markMilestoneSent(supabase, data, profile.id, 'first_question_completed')
   results.first_question++
 }
 
-async function processMilestones(supabase: any, profile: any, questions: Question[], categoryIds: string[], results: any) {
+async function processMilestones(supabase: any, data: MemberData, profile: any, questions: Question[], categoryIds: string[], results: any) {
   // Sends at most one readiness milestone per run -- the highest
   // threshold the score has reached that hasn't already been sent --
   // same reasoning and shape as processCheckrideUpsell below: a score
   // that jumps from 0% to 95% between runs (a study weekend, or a
   // missed cron run) should get one congratulatory email, not all four
   // back-to-back in the same execution.
-  const score = await computeReadinessScore(supabase, profile.id, questions, categoryIds)
+  const score = computeReadinessScore(data, profile.id, questions, categoryIds)
   for (const threshold of [...READINESS_THRESHOLDS].reverse()) {
     if (score < threshold) continue
     const key = 'readiness_' + threshold
@@ -1155,35 +1128,33 @@ async function processMilestones(supabase: any, profile: any, questions: Questio
       results.errors.push(`${key}:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
       break
     }
-    await markMilestoneSent(supabase, profile.id, key)
+    await markMilestoneSent(supabase, data, profile.id, key)
     results.readiness++
     break
   }
 
-  const { data: checkrideAttempts } = await supabase
-    .from('portal_practice_attempts')
-    .select('id').eq('profile_id', profile.id).eq('mode', 'checkride').not('completed_at', 'is', null).limit(1)
-  if (checkrideAttempts && checkrideAttempts.length && (await claimMilestoneEmail(supabase, profile.id, 'checkride_mode_completed_email'))) {
+  const finishedCheckride = data.practiceAttempts(profile.id).some((r: any) => r.mode === 'checkride' && r.completed_at)
+  if (finishedCheckride && (await claimMilestoneEmail(supabase, profile.id, 'checkride_mode_completed_email'))) {
     const res = await sendEmail(supabase, results, profile.email, 'Checkride Mode: complete', emailTemplateCheckrideModeDone())
     if (res?.error) {
       // Same claim-already-committed revert as processFirstQuestionMilestone.
       await supabase.from('portal_milestone_emails').delete().eq('profile_id', profile.id).eq('milestone_key', 'checkride_mode_completed_email')
       results.errors.push(`checkride_mode_completed_email:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
     } else {
-      await markMilestoneSent(supabase, profile.id, 'checkride_mode_completed_email')
+      await markMilestoneSent(supabase, data, profile.id, 'checkride_mode_completed_email')
       results.checkride_mode++
     }
   }
 }
 
-async function processWeakArea(supabase: any, profile: any, questions: Question[], categoryIds: string[], results: any) {
-  const ranked = await categoryCompletion(supabase, profile.id, questions, categoryIds)
+async function processWeakArea(supabase: any, data: MemberData, profile: any, questions: Question[], categoryIds: string[], results: any) {
+  const ranked = categoryCompletion(data, profile.id, questions, categoryIds)
   const weakest = ranked[0]
   if (!weakest || weakest.pct >= 1) return
   const content = WEAK_AREA_CONTENT[weakest.cat]
   if (!content) return
   const emailType = 'weak_area_' + weakest.cat
-  if ((await daysSinceLastEmail(supabase, profile.id, emailType)) < WEAK_AREA_THROTTLE_DAYS) return
+  if (data.daysSinceEmail(profile.id, emailType) < WEAK_AREA_THROTTLE_DAYS) return
 
   const html = `<h2 style="color:#0B1F3A;margin:0 0 12px;font-size:22px;line-height:1.3;">${content.subject}</h2>` +
     `<p style="color:#1F2937;font-size:15px;line-height:1.7;">${content.body}</p>` +
@@ -1221,9 +1192,9 @@ function localDateString(date: Date, timeZone: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
 }
 
-async function processCountdown(supabase: any, profile: any, results: any) {
-  const { data } = await supabase.from('portal_checkride_date').select('checkride_date').eq('profile_id', profile.id).maybeSingle()
-  if (!data) return
+async function processCountdown(supabase: any, data: MemberData, profile: any, results: any) {
+  const checkrideDate = data.checkrideDate(profile.id)
+  if (!checkrideDate) return
 
   // Anchored to the member's own local calendar day (profiles.timezone),
   // not UTC -- checkride_date is a bare date with no time component, so
@@ -1242,21 +1213,21 @@ async function processCountdown(supabase: any, profile: any, results: any) {
     todayStr = localDateString(new Date(), 'UTC')
   }
   const today = new Date(todayStr + 'T00:00:00Z')
-  const checkride = new Date(data.checkride_date + 'T00:00:00Z')
+  const checkride = new Date(checkrideDate + 'T00:00:00Z')
   const daysUntil = Math.round((checkride.getTime() - today.getTime()) / 86400000)
   if (daysUntil < 0) return
 
   for (const threshold of COUNTDOWN_DAYS) {
     if (daysUntil > threshold) continue
     const emailType = 'checkride_countdown_' + threshold
-    if (await hasMilestoneFired(supabase, profile.id, emailType)) continue
+    if (data.hasEvent(profile.id, emailType)) continue
 
     const res = await sendEmail(supabase, results, profile.email, `${threshold} ${daysNoun(threshold)} until your checkride`, emailTemplateCountdown(threshold))
     if (res?.error) {
       results.errors.push(`checkride_countdown_${threshold}:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
       return
     }
-    await markMilestoneSent(supabase, profile.id, emailType)
+    await markMilestoneSent(supabase, data, profile.id, emailType)
     results.countdown++
     return
   }
@@ -1278,7 +1249,7 @@ async function processCountdown(supabase: any, profile: any, results: any) {
 // launch tier depends on *this* profile's created_at -- two members at
 // different signup ages can legitimately see different tiers/prices on
 // the same run of this job.
-async function processCheckrideUpsell(supabase: any, profile: any, results: any) {
+async function processCheckrideUpsell(supabase: any, data: MemberData, profile: any, results: any) {
   if (profile.checkride_prep_unlocked) return
   const daysSinceSignup = (Date.now() - new Date(profile.created_at).getTime()) / 86400000
 
@@ -1300,7 +1271,7 @@ async function processCheckrideUpsell(supabase: any, profile: any, results: any)
   // ACTIVATION_SINCE unset), so this never changes behavior for anyone
   // unless that feature is actually turned on.
   if (isEligibleForActivationSequence(profile) && daysSinceSignup < 7) {
-    const stillUnactivated = (await daysSinceLastMeaningfulActivity(supabase, profile.id)) === Infinity
+    const stillUnactivated = daysSinceLastMeaningfulActivity(data, profile.id) === Infinity
     if (stillUnactivated) return
   }
 
@@ -1320,7 +1291,7 @@ async function processCheckrideUpsell(supabase: any, profile: any, results: any)
   for (const day of [...schedule].reverse()) {
     if (daysSinceSignup < day) continue
     const emailType = 'checkride_upsell_day' + day
-    if (await hasMilestoneFired(supabase, profile.id, emailType)) continue
+    if (data.hasEvent(profile.id, emailType)) continue
 
     // Never silently fall back to standard/$49 on an RPC error -- that's
     // exactly how this pricing bug went unnoticed in every upsell email
@@ -1338,7 +1309,7 @@ async function processCheckrideUpsell(supabase: any, profile: any, results: any)
       results.errors.push(`checkride_upsell_day${day}:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
       return
     }
-    await markMilestoneSent(supabase, profile.id, emailType)
+    await markMilestoneSent(supabase, data, profile.id, emailType)
 
     // Firing the highest reached stage must exhaust the whole sequence up
     // to that point, not just this one day -- otherwise a profile caught
@@ -1349,8 +1320,8 @@ async function processCheckrideUpsell(supabase: any, profile: any, results: any)
     for (const earlierDay of schedule) {
       if (earlierDay >= day) continue
       const earlierType = 'checkride_upsell_day' + earlierDay
-      if (!(await hasMilestoneFired(supabase, profile.id, earlierType))) {
-        await supabase.from('portal_events').insert({ profile_id: profile.id, event_type: earlierType })
+      if (!data.hasEvent(profile.id, earlierType)) {
+        await logEvent(supabase, data, profile.id, earlierType)
       }
     }
 
@@ -1578,6 +1549,9 @@ async function processReadinessAssessmentFollowup(supabase: any, results: any) {
     .select('id, email, full_name, checkride_timing, score, readiness_level, category_results, created_at, email_day1_sent_at, email_day3_sent_at, email_day6_sent_at')
 
   let sentThisRun = 0
+  const memberEmails = new Set(
+    (await fetchAll(supabase, 'profiles', 'email', ['id'])).map(row => String(row.email ?? '').toLowerCase()),
+  )
 
   for (const lead of leads ?? []) {
     try {
@@ -1589,8 +1563,7 @@ async function processReadinessAssessmentFollowup(supabase: any, results: any) {
       // nurture sequence despite already being a real signed-up member.
       // Matches the fix in create-free-account/index.ts and
       // create-checkout-session/index.ts.
-      const { data: existingProfile } = await supabase.from('profiles').select('id').ilike('email', escapeIlike(lead.email)).maybeSingle()
-      if (existingProfile) continue
+      if (memberEmails.has(lead.email.toLowerCase())) continue
 
       const daysOld = (Date.now() - new Date(lead.created_at).getTime()) / 86400000
       const stage = readinessFollowupStage(daysOld, { day1: !!lead.email_day1_sent_at, day3: !!lead.email_day3_sent_at, day6: !!lead.email_day6_sent_at })
@@ -2143,9 +2116,9 @@ const EMAIL1_CATCHUP_GRACE_PERIOD_MINUTES = 10
 // stack Email #1 and a backlogged #2/#3/#4 into the same run. Only defers
 // by one run (~a day), not the whole sequence -- everything still resumes
 // normally next time.
-async function processActivationEmail1CatchUp(supabase: any, profile: any, results: any): Promise<boolean> {
+async function processActivationEmail1CatchUp(supabase: any, data: MemberData, profile: any, results: any): Promise<boolean> {
   if (!isEligibleForActivationSequence(profile)) return false
-  if (await hasMilestoneFired(supabase, profile.id, 'activation_email_1')) return false
+  if (data.hasEvent(profile.id, 'activation_email_1')) return false
 
   const minutesSinceSignup = (Date.now() - new Date(profile.created_at).getTime()) / 60000
   if (minutesSinceSignup < EMAIL1_CATCHUP_GRACE_PERIOD_MINUTES) return false
@@ -2154,7 +2127,7 @@ async function processActivationEmail1CatchUp(supabase: any, profile: any, resul
   // stop condition -- if they're already activated, they already have
   // working portal access, so a stale "set your password" catch-up would
   // be redundant at best.
-  if ((await daysSinceLastMeaningfulActivity(supabase, profile.id)) < Infinity) return false
+  if (daysSinceLastMeaningfulActivity(data, profile.id) < Infinity) return false
 
   const firstName = (profile.full_name || 'there').split(' ')[0]
   const timingClause = profile.checkride_timing ? (CHECKRIDE_TIMING_CLAUSE[profile.checkride_timing] || '') : ''
@@ -2191,7 +2164,7 @@ async function processActivationEmail1CatchUp(supabase: any, profile: any, resul
     return false // stays eligible for the next run -- no milestone marked
   }
 
-  await markMilestoneSent(supabase, profile.id, 'activation_email_1')
+  await markMilestoneSent(supabase, data, profile.id, 'activation_email_1')
   await supabase.from('analytics_events').insert({
     event_name: 'activation_email_1_sent', profile_id: profile.id, properties: { checkride_timing: profile.checkride_timing || null, via: 'cron_catchup' },
   })
@@ -2199,7 +2172,7 @@ async function processActivationEmail1CatchUp(supabase: any, profile: any, resul
   return true
 }
 
-async function processNewMemberActivation(supabase: any, profile: any, results: any) {
+async function processNewMemberActivation(supabase: any, data: MemberData, profile: any, results: any) {
   if (!isEligibleForActivationSequence(profile)) return
 
   // STOP CONDITION: this is the entire "activated" gate for the whole
@@ -2210,7 +2183,7 @@ async function processNewMemberActivation(supabase: any, profile: any, results: 
   // vs. after which email" here; that attribution (activation_source)
   // is reconstructed at read time by admin analytics from portal_email_log
   // + the meaningful-activity timestamp, not stored on the profile.
-  const daysInactive = await daysSinceLastMeaningfulActivity(supabase, profile.id)
+  const daysInactive = daysSinceLastMeaningfulActivity(data, profile.id)
   if (daysInactive < Infinity) return
 
   const daysSinceSignup = (Date.now() - new Date(profile.created_at).getTime()) / 86400000
@@ -2228,7 +2201,7 @@ async function processNewMemberActivation(supabase: any, profile: any, results: 
   for (const day of [...NEW_MEMBER_ACTIVATION_SCHEDULE].reverse()) {
     if (daysSinceSignup < day) continue
     const emailType = 'new_member_activation_day' + day
-    if (await hasMilestoneFired(supabase, profile.id, emailType)) continue
+    if (data.hasEvent(profile.id, emailType)) continue
 
     const emailNumber = NEW_MEMBER_ACTIVATION_SCHEDULE.indexOf(day) + 2 // day1=email#2, day3=email#3, day7=email#4
     let subject: string
@@ -2261,7 +2234,7 @@ async function processNewMemberActivation(supabase: any, profile: any, results: 
       results.errors.push(`${emailType}:${profile.id}: send-email failed: ${res.error.message ?? res.error}`)
       return
     }
-    await markMilestoneSent(supabase, profile.id, emailType)
+    await markMilestoneSent(supabase, data, profile.id, emailType)
     await supabase.from('analytics_events').insert({
       event_name: `activation_email_${emailNumber}_sent`, profile_id: profile.id,
       properties: { training_stage: profile.training_stage || null, primary_focus_area: profile.primary_focus_area || null },
@@ -2276,8 +2249,8 @@ async function processNewMemberActivation(supabase: any, profile: any, results: 
     for (const earlierDay of NEW_MEMBER_ACTIVATION_SCHEDULE) {
       if (earlierDay >= day) continue
       const earlierType = 'new_member_activation_day' + earlierDay
-      if (!(await hasMilestoneFired(supabase, profile.id, earlierType))) {
-        await supabase.from('portal_events').insert({ profile_id: profile.id, event_type: earlierType })
+      if (!data.hasEvent(profile.id, earlierType)) {
+        await logEvent(supabase, data, profile.id, earlierType)
       }
     }
 
@@ -2449,6 +2422,28 @@ serve(async (req) => {
   const categoryIds: string[] = (categories ?? []).map((c: any) => c.id)
   const allQuestions: Question[] = questions ?? []
 
+  // If any of this fails to load, no per-member campaign runs: a missing
+  // send history would look like "never sent". The campaigns with their
+  // own queries, and the end-of-run maintenance, still run.
+  let member: MemberData | null = null
+  try {
+    member = await loadMemberData(supabase, {
+      events: [
+        'seven_day_active_user', 'activation_email_1',
+        ...NEW_MEMBER_ACTIVATION_SCHEDULE.map(day => 'new_member_activation_day' + day),
+        ...Object.values(CHECKRIDE_TIMING_SCHEDULES).flat().map(day => 'checkride_upsell_day' + day),
+        ...COUNTDOWN_DAYS.map(days => 'checkride_countdown_' + days),
+      ],
+      emails: [
+        'reactivation_inactive', 'inactivity_7day', 'weekly_progress',
+        ...Object.keys(WEAK_AREA_CONTENT).map(category => 'weak_area_' + category),
+      ],
+    })
+  } catch (err) {
+    results.errors.push(`member_data: ${err}`)
+    profiles?.splice(0)
+  }
+
   // Urgent checkride-prep upsell reservation (OPS01-R3 source
   // reconciliation, Dec 2026) -- ported from the function's own live
   // deployed source (v71), which carried this feature with no comments
@@ -2525,7 +2520,7 @@ serve(async (req) => {
     try {
       results.urgent_upsell_attempted++
       const before = results.checkride_upsell
-      await processCheckrideUpsell(supabase, profile, results)
+      await processCheckrideUpsell(supabase, member, profile, results)
       if (results.checkride_upsell > before) results.urgent_upsell_sent++
     } catch (err) { results.errors.push(`urgent_checkride_upsell:${profile.id}: ${err}`) }
   }
@@ -2600,11 +2595,11 @@ serve(async (req) => {
     const marketingSuppressed = !!profile.email_marketing_opt_out
     try {
       if (!marketingSuppressed) {
-        await processInactivity(supabase, profile, results)
-        await processReactivationInactive(supabase, profile, results)
-        await processWeeklyProgress(supabase, profile, allQuestions, categoryIds, results)
+        await processInactivity(supabase, member, profile, results)
+        await processReactivationInactive(supabase, member, profile, results)
+        await processWeeklyProgress(supabase, member, profile, allQuestions, categoryIds, results)
       }
-      await processSevenDayActive(supabase, profile, results)
+      await processSevenDayActive(supabase, member, profile, results)
       if (!marketingSuppressed) {
         // Runs regardless of checkride_prep_unlocked -- a member who paid
         // for instant access still needs to actually USE it (brief section
@@ -2612,21 +2607,21 @@ serve(async (req) => {
         // still useful, no inappropriate purchase pitch"). The function's
         // own stop condition (daysSinceLastMeaningfulActivity) already
         // applies identically either way.
-        const justCaughtUpEmail1 = await processActivationEmail1CatchUp(supabase, profile, results)
-        if (!justCaughtUpEmail1) await processNewMemberActivation(supabase, profile, results)
+        const justCaughtUpEmail1 = await processActivationEmail1CatchUp(supabase, member, profile, results)
+        if (!justCaughtUpEmail1) await processNewMemberActivation(supabase, member, profile, results)
       }
       // Unconditional regardless of checkride_prep_unlocked -- see
       // processFirstQuestionMilestone's own comment (email-system audit,
       // item 5): the Daily DPE Question is free for every member, so a
       // free member completing their first question is a real,
       // verified event this must not silently skip.
-      await processFirstQuestionMilestone(supabase, profile, results)
+      await processFirstQuestionMilestone(supabase, member, profile, results)
       if (profile.checkride_prep_unlocked) {
-        await processMilestones(supabase, profile, allQuestions, categoryIds, results)
-        if (!marketingSuppressed) await processWeakArea(supabase, profile, allQuestions, categoryIds, results)
-        await processCountdown(supabase, profile, results)
+        await processMilestones(supabase, member, profile, allQuestions, categoryIds, results)
+        if (!marketingSuppressed) await processWeakArea(supabase, member, profile, allQuestions, categoryIds, results)
+        await processCountdown(supabase, member, profile, results)
       } else if (!marketingSuppressed) {
-        await processCheckrideUpsell(supabase, profile, results)
+        await processCheckrideUpsell(supabase, member, profile, results)
       }
     } catch (err) {
       results.errors.push(`${profile.id}: ${err}`)

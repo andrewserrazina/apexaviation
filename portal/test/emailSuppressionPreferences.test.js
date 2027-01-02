@@ -74,10 +74,10 @@ describe('email suppression: server-side cron respects email_marketing_opt_out',
 
   // Engagement/promotional sequences -- must be gated.
   const suppressedCalls = [
-    'await processInactivity(supabase, profile, results)',
-    'await processReactivationInactive(supabase, profile, results)',
-    'await processWeeklyProgress(supabase, profile, allQuestions, categoryIds, results)',
-    'await processWeakArea(supabase, profile, allQuestions, categoryIds, results)',
+    'await processInactivity(supabase, member, profile, results)',
+    'await processReactivationInactive(supabase, member, profile, results)',
+    'await processWeeklyProgress(supabase, member, profile, allQuestions, categoryIds, results)',
+    'await processWeakArea(supabase, member, profile, allQuestions, categoryIds, results)',
   ]
   it.each(suppressedCalls)('%s is only reached when marketingSuppressed is false', (callText) => {
     const idx = lifecycleSource.indexOf(callText)
@@ -93,7 +93,7 @@ describe('email suppression: server-side cron respects email_marketing_opt_out',
     expect(window.includes('async function')).toBe(false)
   })
 
-  // processCheckrideUpsell(supabase, profile, results) has TWO call sites
+  // processCheckrideUpsell(supabase, member, profile, results) has TWO call sites
   // as of the OPS01-R3 lifecycle-email source reconciliation (ported from
   // the function's own live deployed source -- see
   // docs/lifecycle-email-reconciliation/): the urgent-upsell reservation
@@ -109,7 +109,7 @@ describe('email suppression: server-side cron respects email_marketing_opt_out',
     const marker = 'for (const profile of rotatedProfiles) {'
     const loopStart = lifecycleSource.indexOf(marker)
     expect(loopStart, 'urgent-upsell rotation loop not found').toBeGreaterThan(-1)
-    const callIdx = lifecycleSource.indexOf('await processCheckrideUpsell(supabase, profile, results)', loopStart)
+    const callIdx = lifecycleSource.indexOf('await processCheckrideUpsell(supabase, member, profile, results)', loopStart)
     expect(callIdx, 'processCheckrideUpsell call not found inside the urgent-upsell loop').toBeGreaterThan(-1)
     expect(callIdx - loopStart, 'processCheckrideUpsell call site is not the first one, something moved').toBeLessThan(2000)
     const window = lifecycleSource.slice(loopStart, callIdx)
@@ -121,7 +121,7 @@ describe('email suppression: server-side cron respects email_marketing_opt_out',
     const firstLoopIdx = lifecycleSource.indexOf(marker)
     const mainLoopIdx = lifecycleSource.indexOf(marker, firstLoopIdx + 1)
     expect(mainLoopIdx, 'main per-profile loop (second rotatedProfiles loop) not found').toBeGreaterThan(-1)
-    const callIdx = lifecycleSource.indexOf('await processCheckrideUpsell(supabase, profile, results)', mainLoopIdx)
+    const callIdx = lifecycleSource.indexOf('await processCheckrideUpsell(supabase, member, profile, results)', mainLoopIdx)
     expect(callIdx, 'processCheckrideUpsell call not found inside the main loop').toBeGreaterThan(-1)
     const window = lifecycleSource.slice(Math.max(mainLoopIdx, callIdx - 400), callIdx)
     expect(window, 'no marketingSuppressed guard found before the main loop\'s processCheckrideUpsell call').toMatch(/marketingSuppressed\)/)
@@ -129,7 +129,7 @@ describe('email suppression: server-side cron respects email_marketing_opt_out',
 
   // Relationship/milestone sequences -- must NOT be gated by the opt-out.
   it('processFirstQuestionMilestone runs unconditionally (no marketingSuppressed guard immediately before it)', () => {
-    const marker = 'await processFirstQuestionMilestone(supabase, profile, results)'
+    const marker = 'await processFirstQuestionMilestone(supabase, member, profile, results)'
     const idx = lifecycleSource.indexOf(marker)
     expect(idx).toBeGreaterThan(-1)
     const window = lifecycleSource.slice(Math.max(0, idx - 150), idx)
@@ -137,7 +137,7 @@ describe('email suppression: server-side cron respects email_marketing_opt_out',
   })
 
   it('processMilestones and processCountdown run without a marketingSuppressed guard', () => {
-    for (const marker of ['await processMilestones(supabase, profile, allQuestions, categoryIds, results)', 'await processCountdown(supabase, profile, results)']) {
+    for (const marker of ['await processMilestones(supabase, member, profile, allQuestions, categoryIds, results)', 'await processCountdown(supabase, member, profile, results)']) {
       const idx = lifecycleSource.indexOf(marker)
       expect(idx, marker).toBeGreaterThan(-1)
       const window = lifecycleSource.slice(Math.max(0, idx - 150), idx)
