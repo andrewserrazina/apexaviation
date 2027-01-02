@@ -250,8 +250,9 @@
           <p style="font-size:15px;color:rgba(255,255,255,0.75);line-height:1.7;margin:0">A structured Part 61 curriculum, in-person at Taylor Municipal Airport (T74) — our proposed operating base — targeting March 2027. A complimentary consultation, transparent training costs, and a seat reserved before public enrollment opens.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;flex:0 0 220px;width:100%;max-width:220px">
-          <a href="flight-training-taylor" class="btn btn--primary" style="text-align:center">Explore Flight Training</a>
-          <a href="#waitlist" class="btn btn--outline" style="text-align:center;border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85)">Join the Founding Waitlist</a>
+          <a href="#waitlist" class="btn btn--primary" style="text-align:center;white-space:normal" data-home-cta="flight_consultation" aria-describedby="flight-consultation-note">Talk With a Flight Instructor</a>
+          <p id="flight-consultation-note" style="font-size:12px;line-height:1.5;color:rgba(255,255,255,0.75);text-align:center;margin:0">Complimentary 20-minute consultation. Request it through the founding waitlist.</p>
+          <a href="flight-training-taylor" class="btn btn--outline" style="text-align:center;border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85)">Explore Flight Training</a>
         </div>
       </div>
     </div>
@@ -266,6 +267,16 @@
         <p class="section__desc">No waitlist and no airplane required. Every one of these is real, working, and available right now.</p>
       </div>
       <div class="programs__grid">
+
+        <!-- All-Access Membership: spans the grid so the four cards below keep their layout -->
+        <div class="program-card program-card--featured" id="all-access-card" style="grid-column:1/-1">
+          <div class="program-card__badge" style="background:var(--gold);color:var(--navy)">All-Access Membership</div>
+          <h3>Apex Advantage All-Access</h3>
+          <p style="margin-bottom:12px"><strong style="font-size:32px;color:var(--gold)">$19.99</strong>/month</p>
+          <p>Released, member-eligible Private Pilot checkride prep in one membership: ACS Mastery, oral exam questions, real-world scenarios, progress tools, and Systems Lab while your membership is active.</p>
+          <p>Monthly recurring billing in USD, renewed automatically until canceled. Cancel anytime. Private Instruction and live mock orals are paid for separately. Existing standalone purchases retain their original access rights.</p>
+          <a href="membership" class="btn btn--primary" data-home-cta="showcase_all_access">Explore All-Access Membership</a>
+        </div>
 
         <!-- Free Portal & DPE Guide -->
         <div class="program-card program-card--featured">
