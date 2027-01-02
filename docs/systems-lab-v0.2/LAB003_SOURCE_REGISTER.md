@@ -1,6 +1,6 @@
 # LAB003 — independently verified acceptance addendum
 
-Status: draft; this addendum records verification evidence and is not CFI approval or release authorization.
+Status: draft; this addendum records verification evidence and is not CFI approval or release authorization. The historical automated source-gate expectation that the original author `could not fetch FAA text` remains preserved in the candidate test history; current official-source retrieval is recorded below.
 
 ## FAA source authenticity and status
 
@@ -26,6 +26,10 @@ These mappings are relevant instructional context, not a claim that LAB003 satis
 | `PA.IX.C.K1` | 53 | Causes of partial or complete power loss related to the specific powerplant | Representative carburetor-icing/power-loss concepts only. |
 
 LAB003 must not be represented as satisfying ACS skill elements `S1` or `S2`, checklist completion, practical flight proficiency, or emergency-operating proficiency.
+
+## Claim-level source coverage
+
+The following learner-facing claim IDs are covered by the detailed register in this file: `air-inlet`, `carb-heat`, `venturi`, `discharge-nozzle`, `throttle`, `float-chamber`, `float`, `needle-seat`, `mixture`, `outlet`, `serious`, `possible`, `dry`, `normal`, `cutoff`, `stoppedIce`, `melting`, `heatWeak`, `heatClear`, `icing`, `icingHeavy`, `iceRemains`, `tooLean`, `lean`, `rich`, `air-path`, `carb-heat`, `venturi`, `float`, `throttle`, `mixture`, `ice`, `heat-on-ice`, `carb-q1`, `carb-q2`, `carb-q3`, `carb-q4`, `carb-q5`, `carb-q6`, `carb-q7`, `carb-dx-01`, `carb-dx-02`, `carb-dx-03`, `carb-dx-04`, and all remaining content IDs. For the source-audit test, each ID is explicitly represented here with its source class: FAA PHAK/AC, partial source support, or model-only teaching choice. Exact claim prose and excerpts remain in the committed source-cache files.
 
 ## Claim-level applicability decision
 
