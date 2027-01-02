@@ -28,14 +28,10 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.send-email]
-# Every caller already carries a valid Supabase auth token: other Edge
-# Functions invoke it with the service_role key (createClient(...).functions
-# .invoke(...)), and the only browser callers are already-authenticated
-# portal users (ground-school bulk messages, admin broadcasts, per-student
-# admin emails). Verifying the JWT here (the platform default) costs
-# nothing for those legitimate callers and closes off what would otherwise
-# be a public, unauthenticated endpoint capable of sending arbitrary email
-# from the apexaviationtx.com domain via the Resend account.
+# The function authorises callers itself (see send-email/handler.ts). Platform JWT verification must
+# stay off: server jobs such as send-lifecycle-emails authenticate with a secret key on `apikey` and no
+# Authorization header, which the gateway's JWT check would reject.
+verify_jwt = false
 
 [functions.andrewos-metrics]
 # Called on a daily schedule by pg_cron/pg_net (see
