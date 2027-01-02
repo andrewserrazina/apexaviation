@@ -23,14 +23,14 @@ The simulation and the lesson, question and scenario content are unchanged.
 - `docs/systems-lab-v0.2/`: `LAB003_REVIEW_CANDIDATE.md`, `LAB003_SOURCE_REGISTER.md`, `LAB003_CFI_ACCEPTANCE.md`
 - `review-artifacts/sl003/`
 
-No migration, entitlement, packager, route or `labs.json` change. No new dependency. No paid service or OpenRouter.
+No migration, entitlement, packager, route or `labs.json` change. No new dependency. No paid service or OpenRouter. LAB003 remains unreleased and draft.
 
 **Please look at this guard change (from the first commit):** in `release-package.test.mjs` the raw-site
 owner-exception comparison skips candidate files, after asserting that none of them exists under `site/`.
 
 ## Testing performed
 
-`review-artifacts/sl003/finish.ps1` runs these before it commits, and stops on any failure:
+The exact-head local verification for `c13f8ef0ec05edf79593bb290daf8f16fe24d628` recorded these checks; `finish.ps1` is retained as historical automation evidence:
 
 - the two carburetion test files, then all of `test/systems-lab/*.test.mjs`
 - `npm run build`, then a check that no candidate file is in `dist/`
@@ -50,7 +50,7 @@ The repository has no lint script.
 
 - **CFI review: pending.** See the acceptance packet.
 - **Source check: independently verified for FAA-H-8083-25C, FAA-S-ACS-6C and AC 20-113 records; CFI review remains pending.** Exact hashes and page mappings are in `docs/systems-lab-v0.2/LAB003_SOURCE_REGISTER.md`. FAA currently lists AC 20-113 as Active.
-- **Owner visual acceptance and release: pending.**
+- **Owner visual acceptance and release: pending.** See `docs/systems-lab-v0.2/LAB003_RELEASE_CANDIDATE_CHECKLIST.md`; no promotion or deployment is authorized.
 - No physical-device check. All rates and thresholds are teaching choices, not data.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
