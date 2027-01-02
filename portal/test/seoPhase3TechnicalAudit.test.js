@@ -97,7 +97,7 @@ describe('Phase 3: noindex is applied only to the known, legitimate set of pages
   const expectedNoindexFiles = [
     '404.html', 'apex-advantage-private-pilot.html', 'blog-post.html',
     'checkride-guide-download.html', 'checkride-guide-web.html',
-    'checkride-prep-download.html', 'coming-soon.html', 'email-preferences.html',
+    'checkride-prep-download.html', 'coming-soon.html', 'email-preferences.html', 'unsubscribe.html',
     'free-checkride-guide.html', 'landing.html', 'mobile-auth-redirect.html',
     'portal-login.html', 'portal-reset-password.html', 'portal-signup-success.html',
     'portal.html',

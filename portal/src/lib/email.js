@@ -192,44 +192,68 @@ async function sendPaced(items, fn) {
   return results
 }
 
-// Admin-composed ad-hoc email to one or more students (per-student "Email"
-// action on the Students page, or the Broadcast page's Simple mode).
-// Sends via the same send-email function as everything else in this
-// file, then logs the broadcast + its recipients so admins can see who's
-// already been contacted and avoid duplicate outreach.
-//
-// isHtml controls how `message` drops into the template: plain-text mode
-// (default) wraps it in a <p style="white-space:pre-wrap"> so literal
-// newlines the admin typed still show up as line breaks. HTML mode skips
-// that wrapper entirely and inserts `message` as-is -- wrapping arbitrary
-// admin-authored markup (which may contain its own <p>/<div>/<table>
-// tags) in another <p> would be invalid nesting, and pre-wrap would turn
-// every bit of the admin's own source indentation into visible gaps in
-// the sent email. Nothing here escapes or sanitizes `message` in either
-// mode -- this has always been true of this function (see send-email's
-// own handling), so HTML mode doesn't change the trust boundary, only
-// which wrapper is used.
-//
-// Marketing eligibility (v145 follow-up): this function used to send to
-// exactly the `recipients` array its caller built (Broadcast.jsx's
-// studentQuery() never filtered email_marketing_opt_out at all -- the
-// gap the Audience Builder report flagged). Callers still pass whatever
-// candidate list their own UI filter produced, but this is now only a
-// starting point, not the final send list: this function re-derives the
-// actual send-worthy set by re-querying `profiles` for exactly those ids
-// and applying `email_marketing_opt_out = false` + a real email address
-// as a real database predicate, then sends/records only what that query
-// returns. A caller (or a compromised/stale browser) supplying a
-// fabricated email string for a profile id, or omitting the opt-out
-// filter its own UI happened to skip, cannot change who actually gets
-// emailed -- only which ids are considered at all. This is the one
-// shared choke point every ad-hoc admin send (Students.jsx's one-off
-// "Email" action included, on purpose -- see the report) and Broadcast's
-// Simple mode now both pass through, so it can't drift from the
-// Audience Builder's own server-side eligibility rule again.
+// ── Marketing broadcasts (APEX-MKT-005) ──
+// These go through the admin-only send-broadcast Edge Function, not send-email. The function composes
+// the message with the same renderer as the composer preview, re-checks opt-out, applies the shared
+// 24h marketing cooldown and adds each recipient's unsubscribe link. The functions above are
+// transactional and are unchanged.
+async function callBroadcast(body) {
+  const { data, error } = await supabase.functions.invoke('send-broadcast', { body })
+  if (!error) return { data }
+  const status = error?.context?.status
+  let detail = ''
+  try { detail = (await error.context.json())?.error ?? '' } catch { /* no JSON body */ }
+  return { error: detail || error.message || 'send-broadcast is unavailable', status }
+}
+
+export async function getBroadcastConfig() {
+  const { data, error } = await callBroadcast({ action: 'config' })
+  if (error) throw new Error(`Broadcast sending is unavailable: ${error}`)
+  return data
+}
+
+async function requireReadyConfig() {
+  const config = await getBroadcastConfig()
+  if (!config?.ready) throw new Error(`Broadcast sending is not configured: ${(config?.missing ?? []).join(', ')}`)
+  return config
+}
+
+// Resolves to 'sent', 'failed', 'cooldown' or 'skipped'. Only retried when the function never answered;
+// provider retries happen server-side, inside the recipient's one cooldown claim.
+async function sendMarketingOne(profileId, content) {
+  for (let attempt = 1; attempt <= RESEND_MAX_ATTEMPTS; attempt++) {
+    let result
+    try {
+      result = await callBroadcast({ action: 'send', profileId, ...content })
+    } catch (e) {
+      result = { error: e.message }
+    }
+    const { data, error, status } = result
+    if (!error) {
+      if (data?.status === 'sent') return 'sent'
+      if (data?.status !== 'skipped') return 'failed'
+      // After a lost response, "cooldown" may be our own first attempt: do not claim either way.
+      if (data.reason === 'cooldown') return attempt === 1 ? 'cooldown' : 'failed'
+      return 'skipped'
+    }
+    console.warn(`Broadcast send failed (attempt ${attempt}/${RESEND_MAX_ATTEMPTS}, status ${status ?? 'unknown'}):`, error)
+    if (status && status !== 429 && status < 500) return 'failed'
+    if (attempt < RESEND_MAX_ATTEMPTS) await sleep(RESEND_RETRY_BASE_MS * attempt)
+  }
+  return 'failed'
+}
+
+function tally(outcomes) {
+  const count = (v) => outcomes.filter((o) => o === v).length
+  return { sent: count('sent'), failed: count('failed'), cooldown: count('cooldown'), skippedByServer: count('skipped') }
+}
+
+// Admin-composed email to one or more students (Students and Nonbuyers "Email" actions, Broadcast's
+// Simple mode). The recipients argument only says which profiles are considered: eligibility is
+// re-read from `profiles` here, and send-broadcast reads each address and opt-out again itself.
 export async function sendAdminEmail({ recipients, subject, message, senderId, isHtml = false }) {
   const candidateIds = recipients.map(r => r.id).filter(Boolean)
-  const { data: eligible, error: eligibilityError } = await supabase
+  const { data: rows, error: eligibilityError } = await supabase
     .from('profiles')
     .select('id, email')
     .in('id', candidateIds)
@@ -237,24 +261,14 @@ export async function sendAdminEmail({ recipients, subject, message, senderId, i
     .not('email', 'is', null)
     .neq('email', '')
   if (eligibilityError) throw eligibilityError
-  const skippedCount = candidateIds.length - (eligible?.length ?? 0)
-  if (!eligible || eligible.length === 0) {
+  const eligible = [...new Map((rows ?? []).map(r => [r.email.trim().toLowerCase(), r])).values()]
+  if (eligible.length === 0) {
     throw new Error('No eligible recipients -- every selected profile has opted out of marketing email or has no email on file.')
   }
+  await requireReadyConfig()
 
-  const body = isHtml
-    ? message
-    : `<p style="font-size:15px;line-height:1.75;margin:0;white-space:pre-wrap;color:#1F2937;">${message}</p>`
-  const html = template(`
-    <h2 style="color:#0B1F3A;margin:0 0 4px;font-size:22px;line-height:1.3;">${subject}</h2>
-    <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:0;padding:20px;margin:20px 0;">
-      ${body}
-    </div>
-  `)
-
-  const outcomes = await sendPaced(eligible, (r) => invoke({ to: r.email, subject, html }))
-  const sentCount = outcomes.filter(Boolean).length
-  const failedCount = outcomes.length - sentCount
+  const outcomes = await sendPaced(eligible, (r) => sendMarketingOne(r.id, { subject, message, isHtml }))
+  const { sent, failed, cooldown, skippedByServer } = tally(outcomes)
 
   const { data: broadcast, error: broadcastError } = await supabase
     .from('admin_broadcasts')
@@ -263,31 +277,20 @@ export async function sendAdminEmail({ recipients, subject, message, senderId, i
     .single()
   if (broadcastError) throw broadcastError
 
-  // delivered records each recipient's real outcome (v82.sql) -- so a
-  // future rate-limit hit or bad address can be found with one query
-  // instead of exporting Resend's own send log and diffing it by hand.
+  // delivered records each recipient's real outcome (v82.sql).
   const { error: recipientsError } = await supabase
     .from('admin_broadcast_recipients')
-    .insert(eligible.map((r, i) => ({ broadcast_id: broadcast.id, profile_id: r.id, email: r.email, delivered: outcomes[i] })))
+    .insert(eligible.map((r, i) => ({ broadcast_id: broadcast.id, profile_id: r.id, email: r.email, delivered: outcomes[i] === 'sent' })))
   if (recipientsError) throw recipientsError
 
-  return { sent: sentCount, failed: failedCount, skipped: skippedCount, broadcastId: broadcast.id }
+  return { sent, failed, cooldown, skipped: candidateIds.length - eligible.length + skippedByServer, broadcastId: broadcast.id }
 }
 
-// Audience Builder send path (supabase-portal-schema-v145). Unlike
-// sendAdminEmail() above, this never fetches recipients itself --
-// admin_create_broadcast_snapshot() re-evaluates segmentDefinition
-// server-side (opt-out/missing-email always enforced, no way to bypass
-// from here) and returns the exact, already-persisted
-// admin_broadcast_recipients rows to send to. This function only sends
-// to what that RPC handed back and then records each row's real
-// outcome -- it has no path to add, remove, or substitute a recipient.
-//
-// Reuses the same template()/sendPaced()/invoke() as sendAdminEmail()
-// on purpose, so both paths share one Resend-calling, rate-limiting,
-// and retry implementation -- the only thing that differs between them
-// is how the recipient list and admin_broadcasts row were created.
+// Audience Builder send path (supabase-portal-schema-v145). admin_create_broadcast_snapshot()
+// re-evaluates the segment server-side and returns the persisted recipient rows; this only sends to
+// those rows and records each outcome.
 export async function sendSegmentedBroadcast({ segmentDefinition, subject, message, isHtml = false, audienceLabel }) {
+  await requireReadyConfig() // before the snapshot, so an unconfigured system leaves no history row
   const { data: rows, error: snapshotError } = await supabase.rpc('admin_create_broadcast_snapshot', {
     p_segment: segmentDefinition,
     p_subject: subject,
@@ -298,44 +301,21 @@ export async function sendSegmentedBroadcast({ segmentDefinition, subject, messa
   if (!rows || rows.length === 0) throw new Error('No eligible recipients matched this audience.')
 
   const broadcastId = rows[0].broadcast_id
-  const body = isHtml
-    ? message
-    : `<p style="font-size:15px;line-height:1.75;margin:0;white-space:pre-wrap;color:#1F2937;">${message}</p>`
-  const html = template(`
-    <h2 style="color:#0B1F3A;margin:0 0 4px;font-size:22px;line-height:1.3;">${subject}</h2>
-    <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:0;padding:20px;margin:20px 0;">
-      ${body}
-    </div>
-  `)
-
-  const outcomes = await sendPaced(rows, (r) => invoke({ to: r.email, subject, html }))
-  const sentIds = rows.filter((_, i) => outcomes[i]).map(r => r.recipient_id)
-  const failedIds = rows.filter((_, i) => !outcomes[i]).map(r => r.recipient_id)
+  const outcomes = await sendPaced(rows, (r) => sendMarketingOne(r.profile_id, { subject, message, isHtml }))
+  const sentIds = rows.filter((_, i) => outcomes[i] === 'sent').map(r => r.recipient_id)
+  const notSentIds = rows.filter((_, i) => outcomes[i] !== 'sent').map(r => r.recipient_id)
 
   if (sentIds.length) await supabase.from('admin_broadcast_recipients').update({ delivered: true }).in('id', sentIds)
-  if (failedIds.length) await supabase.from('admin_broadcast_recipients').update({ delivered: false }).in('id', failedIds)
+  if (notSentIds.length) await supabase.from('admin_broadcast_recipients').update({ delivered: false }).in('id', notSentIds)
 
-  const sentCount = outcomes.filter(Boolean).length
-  return { sent: sentCount, failed: outcomes.length - sentCount, broadcastId, eligibleCount: rows.length }
+  const { sent, failed, cooldown, skippedByServer } = tally(outcomes)
+  return { sent, failed, cooldown, skipped: skippedByServer, broadcastId, eligibleCount: rows.length }
 }
 
-// Test-send path: composes the exact same template as a real broadcast
-// but sends to one address only and never touches admin_broadcasts /
-// admin_broadcast_recipients -- a test send is not a campaign and
-// should not appear in broadcast history or count against any
-// recipient's suppression/recent-email state.
-export async function sendTestEmail({ toEmail, subject, message, isHtml = false }) {
-  const body = isHtml
-    ? message
-    : `<p style="font-size:15px;line-height:1.75;margin:0;white-space:pre-wrap;color:#1F2937;">${message}</p>`
-  const html = template(`
-    <div style="background:#FEF3C7;border:1px solid #FDE68A;padding:10px 16px;margin-bottom:16px;font-size:12px;font-weight:700;color:#8A6B0E;">TEST EMAIL -- not sent to any real audience</div>
-    <h2 style="color:#0B1F3A;margin:0 0 4px;font-size:22px;line-height:1.3;">${subject}</h2>
-    <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:0;padding:20px;margin:20px 0;">
-      ${body}
-    </div>
-  `)
-  const ok = await invoke({ to: toEmail, subject: `[TEST] ${subject}`, html })
-  if (!ok) throw new Error('Test email failed to send.')
+// A test goes only to the signed-in admin (the function picks the address), carries the test banner and
+// subject prefix, writes no history and does not use anyone's cooldown.
+export async function sendTestEmail({ subject, message, isHtml = false }) {
+  const { data, error } = await callBroadcast({ action: 'test', subject, message, isHtml })
+  if (error || data?.status !== 'sent') throw new Error(error || 'Test email failed to send.')
   return { sent: true }
 }

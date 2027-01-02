@@ -173,7 +173,7 @@ export default function Students() {
     setEmailSending(true)
     setEmailError('')
     try {
-      const { failed } = await sendAdminEmail({
+      const { failed, cooldown, skipped } = await sendAdminEmail({
         recipients: [{ id: emailModal.student.id, email: emailModal.student.email }],
         subject: emailForm.subject,
         message: emailForm.message,
@@ -181,6 +181,8 @@ export default function Students() {
         isHtml: emailForm.isHtml,
       })
       if (failed > 0) throw new Error('The email failed to send. Please try again.')
+      if (cooldown > 0) throw new Error('Not sent: this student already received a marketing email in the last 24 hours.')
+      if (skipped > 0) throw new Error('Not sent: this student has opted out or has no email on file.')
       setEmailSent(true)
     } catch (err) {
       setEmailError(err.message)

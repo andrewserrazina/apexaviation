@@ -153,13 +153,15 @@ export default function Nonbuyers() {
     setEmailSending(true)
     setEmailError('')
     try {
-      await sendAdminEmail({
+      const { sent, cooldown } = await sendAdminEmail({
         recipients: [{ id: emailRow.id, email: emailRow.email }],
         subject: emailForm.subject,
         message: emailForm.message,
         senderId: admin.id,
         isHtml: emailForm.isHtml,
       })
+      if (cooldown > 0) throw new Error('Not sent: this member already received a marketing email in the last 24 hours.')
+      if (sent === 0) throw new Error('The email was not sent. Please try again.')
       setEmailSent(true)
     } catch (err) {
       setEmailError(err.message)

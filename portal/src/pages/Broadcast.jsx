@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import Layout from '../components/Layout'
-import { sendAdminEmail, sendSegmentedBroadcast, sendTestEmail } from '../lib/email'
+import { sendAdminEmail, sendSegmentedBroadcast, sendTestEmail, getBroadcastConfig } from '../lib/email'
+import BroadcastComposer from '../components/BroadcastComposer'
 import {
   CURRENT_RATING_OPTIONS, TRAINING_STAGE_OPTIONS, STUDENT_TYPE_OPTIONS, NEXT_RATING_INTEREST_OPTIONS,
   PRIMARY_FOCUS_AREA_OPTIONS, PRIMARY_AIRCRAFT_CLASS_OPTIONS, CHECKRIDE_TIMING_OPTIONS,
@@ -192,6 +193,8 @@ export default function Broadcast() {
   const [error, setError] = useState('')
   const [testSending, setTestSending] = useState(false)
   const [testResult, setTestResult] = useState('')
+  const [config, setConfig] = useState(null) // send-broadcast's public settings
+  const [configError, setConfigError] = useState('')
 
   const [history, setHistory] = useState([])
   const [loadingHistory, setLoadingHistory] = useState(true)
@@ -226,6 +229,12 @@ export default function Broadcast() {
   }
 
   useEffect(() => { loadHistory() }, [])
+
+  useEffect(() => {
+    getBroadcastConfig().then(setConfig).catch(err => setConfigError(err.message))
+  }, [])
+
+  const replyLine = config?.replyTo ? `Replies go to ${config.replyTo}.` : 'Replies go to the unmonitored sender address.'
 
   useEffect(() => {
     let cancelled = false
@@ -281,10 +290,11 @@ export default function Broadcast() {
 
   async function handleSendTest() {
     if (!profile?.email) { setTestResult("Your admin profile has no email on file."); return }
+    if (!subject.trim() || !message.trim()) { setTestResult('Add a subject and a message before sending a test.'); return }
     setTestSending(true)
     setTestResult('')
     try {
-      await sendTestEmail({ toEmail: profile.email, subject, message, isHtml })
+      await sendTestEmail({ subject, message, isHtml })
       setTestResult(`Test email sent to ${profile.email}.`)
     } catch (err) {
       setTestResult(`Test send failed: ${err.message}`)
@@ -296,7 +306,7 @@ export default function Broadcast() {
   async function handleSimpleSend(e) {
     e.preventDefault()
     if (!recipientCount) return
-    if (!window.confirm(`Send this email to ${recipientCount} student(s)?`)) return
+    if (!window.confirm(`Send this email to ${recipientCount} student(s)? ${replyLine} Anyone emailed in the last 24 hours is skipped.`)) return
 
     setSending(true)
     setError('')
@@ -306,13 +316,14 @@ export default function Broadcast() {
       if (fetchError) throw fetchError
       if (!recipients || recipients.length === 0) throw new Error('No matching students to email.')
 
-      const { sent, failed, skipped } = await sendAdminEmail({ recipients, subject, message, senderId: profile.id, isHtml })
+      const { sent, failed, skipped, cooldown } = await sendAdminEmail({ recipients, subject, message, senderId: profile.id, isHtml })
       if (sent === 0 && failed > 0) {
         setError(`All ${failed} send(s) failed. Nothing was delivered.`)
       } else {
         const parts = [`Sent to ${sent} student(s)`]
         if (failed > 0) parts.push(`${failed} failed to send`)
-        if (skipped > 0) parts.push(`${skipped} skipped (opted out or no email)`)
+        if (skipped > 0) parts.push(`${skipped} skipped (opted out, no email or duplicate)`)
+        if (cooldown > 0) parts.push(`${cooldown} skipped (already emailed in the last 24 hours)`)
         setResult(parts.join(' — ') + '.')
       }
       setSubject('')
@@ -332,10 +343,15 @@ export default function Broadcast() {
     setError('')
     setResult('')
     try {
-      const { sent, failed, eligibleCount } = await sendSegmentedBroadcast({
+      const { sent, failed, cooldown, skipped, eligibleCount } = await sendSegmentedBroadcast({
         segmentDefinition: previewedSegment, subject, message, isHtml, audienceLabel,
       })
-      setResult(failed > 0 ? `Sent to ${sent} of ${eligibleCount} recipients — ${failed} failed to send.` : `Sent to ${sent} recipient(s).`)
+      const notes = [
+        failed > 0 && `${failed} failed to send`,
+        cooldown > 0 && `${cooldown} skipped (already emailed in the last 24 hours)`,
+        skipped > 0 && `${skipped} skipped (opted out or no email)`,
+      ].filter(Boolean)
+      setResult(notes.length ? `Sent to ${sent} of ${eligibleCount} recipients — ${notes.join(' — ')}.` : `Sent to ${sent} recipient(s).`)
       setSubject('')
       setMessage('')
       setIsHtml(false)
@@ -351,7 +367,15 @@ export default function Broadcast() {
   }
 
   const fieldConfigs = groupFieldConfigs(attributionOptions)
-  const canSendBuilder = !stale && preview && preview.eligible_count > 0 && subject.trim() && message.trim()
+  const canSendBuilder = config?.ready && !stale && preview && preview.eligible_count > 0 && subject.trim() && message.trim()
+
+  const composer = (
+    <BroadcastComposer
+      subject={subject} setSubject={setSubject} message={message} setMessage={setMessage} isHtml={isHtml} setIsHtml={setIsHtml}
+      config={config} configError={configError} testEmail={profile?.email}
+      onSendTest={handleSendTest} testSending={testSending} testResult={testResult}
+    />
+  )
 
   return (
     <Layout>
@@ -368,7 +392,7 @@ export default function Broadcast() {
       </div>
 
       {mode === 'simple' ? (
-        <form onSubmit={handleSimpleSend} className="modal-form" style={{ maxWidth: 640 }}>
+        <form onSubmit={handleSimpleSend} className="modal-form">
           {error && <div className="form-error">{error}</div>}
           {result && <div className="form-success">{result}</div>}
 
@@ -382,11 +406,11 @@ export default function Broadcast() {
             </p>
           </div>
 
-          <ComposeFields subject={subject} setSubject={setSubject} message={message} setMessage={setMessage} isHtml={isHtml} setIsHtml={setIsHtml} />
+          {composer}
 
           <div className="modal-form__actions">
             <div style={{ marginLeft: 'auto' }}>
-              <button type="submit" className="btn-primary-sm" disabled={sending || !recipientCount}>
+              <button type="submit" className="btn-primary-sm" disabled={sending || !recipientCount || !config?.ready}>
                 {sending ? 'Sending…' : recipientCount ? `Send to ${recipientCount}` : 'Send'}
               </button>
             </div>
@@ -594,13 +618,9 @@ export default function Broadcast() {
           )}
 
           <h3 style={{ marginBottom: 12 }}>Compose</h3>
-          <div className="modal-form" style={{ maxWidth: 640, marginBottom: 20 }}>
-            <ComposeFields subject={subject} setSubject={setSubject} message={message} setMessage={setMessage} isHtml={isHtml} setIsHtml={setIsHtml} />
-            {testResult && <p style={{ fontSize: 13, marginBottom: 10 }}>{testResult}</p>}
+          <div className="modal-form" style={{ marginBottom: 20 }}>
+            {composer}
             <div className="modal-form__actions">
-              <button type="button" className="btn-secondary" disabled={testSending || !subject.trim() || !message.trim()} onClick={handleSendTest}>
-                {testSending ? 'Sending Test…' : 'Send Test Email'}
-              </button>
               <div style={{ marginLeft: 'auto' }}>
                 <button type="button" className="btn-primary-sm" disabled={!canSendBuilder || sending} onClick={() => setConfirmOpen(true)}>
                   {sending ? 'Sending…' : 'Send Broadcast'}
@@ -617,6 +637,7 @@ export default function Broadcast() {
                   <p><strong>Subject:</strong> {subject}</p>
                   <p><strong>Audience:</strong> {audienceLabel}</p>
                   <p><strong>Recipients:</strong> {preview?.eligible_count} eligible members</p>
+                  <p>{replyLine} Anyone emailed in the last 24 hours is skipped.</p>
                   <div className="modal-form__actions" style={{ marginTop: 20 }}>
                     <button type="button" className="btn-secondary" onClick={() => setConfirmOpen(false)}>Cancel</button>
                     <button type="button" className="btn-primary-sm" disabled={sending} onClick={confirmSendBuilder}>
@@ -654,47 +675,5 @@ export default function Broadcast() {
         </div>
       )}
     </Layout>
-  )
-}
-
-function ComposeFields({ subject, setSubject, message, setMessage, isHtml, setIsHtml }) {
-  return (
-    <>
-      <div className="form-group">
-        <label>Subject</label>
-        <input type="text" value={subject} onChange={e => setSubject(e.target.value)} required placeholder="e.g. New feature in your portal" />
-      </div>
-
-      <div className="form-group">
-        <label>Message</label>
-        <textarea
-          value={message}
-          onChange={e => setMessage(e.target.value)}
-          rows={8}
-          required
-          placeholder={isHtml ? '<p>Write your HTML…</p>' : 'Write your message…'}
-          style={isHtml ? { fontFamily: 'monospace', fontSize: 13 } : undefined}
-        />
-      </div>
-
-      <div className="form-group">
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
-          <input type="checkbox" checked={isHtml} onChange={e => setIsHtml(e.target.checked)} />
-          This message is HTML
-        </label>
-      </div>
-
-      {isHtml && message && (
-        <div className="form-group">
-          <label>Preview</label>
-          <iframe
-            title="Email HTML preview"
-            srcDoc={message}
-            sandbox=""
-            style={{ width: '100%', height: 220, border: '1px solid var(--border, #333)', borderRadius: 6, background: '#fff' }}
-          />
-        </div>
-      )}
-    </>
   )
 }

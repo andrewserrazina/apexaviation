@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Unsubscribe | Apex Aviation</title>
+  <style>
+    body { margin: 0; background: #0B1F3A; color: #1F2937; font-family: Arial, Helvetica, sans-serif; }
+    main { max-width: 420px; margin: 0 auto; padding: 48px 16px; }
+    .card { background: #fff; padding: 32px 24px; text-align: center; }
+    h1 { color: #0B1F3A; font-size: 22px; margin: 0 0 12px; }
+    p { font-size: 15px; line-height: 1.6; margin: 0 0 20px; }
+    button { background: #F4B400; color: #0B1F3A; border: 0; padding: 14px 28px; font: bold 15px Arial, Helvetica, sans-serif; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    a { color: #0B1F3A; }
+  </style>
+</head>
+<body>
+  <main id="main-content">
+    <div class="card">
+      <h1 id="title">Unsubscribe from marketing email</h1>
+      <p id="message" role="status">You will stop receiving Apex Aviation marketing email. Receipts, booking confirmations, account messages and your access are not affected.</p>
+      <button type="button" id="confirm">Unsubscribe</button>
+      <p style="font-size:13px;margin:24px 0 0;"><a href="/email-preferences.html">Manage email preferences</a> &middot; <a href="/">apexaviationtx.com</a></p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var ENDPOINT = 'https://wqzfhcjsfzwrimvsudxy.supabase.co/functions/v1/email-unsubscribe';
+      var token = new URLSearchParams(window.location.search).get('t');
+      var button = document.getElementById('confirm');
+      function show(title, message, retry) {
+        document.getElementById('title').textContent = title;
+        document.getElementById('message').textContent = message;
+        button.hidden = !retry;
+        button.disabled = false;
+      }
+      if (!token) {
+        show('This link is incomplete', 'Open the unsubscribe link from your email again, or use Manage email preferences below.', false);
+        return;
+      }
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        fetch(ENDPOINT + '?t=' + encodeURIComponent(token), { method: 'POST' })
+          .then(function (res) {
+            if (res.ok) return show('You are unsubscribed', 'You will no longer receive Apex Aviation marketing email.', false);
+            if (res.status === 400) return show('This link is not valid', 'Use Manage email preferences below, or email info@apexaviationtx.com.', false);
+            throw new Error(res.status);
+          })
+          .catch(function () { show('Something went wrong', 'Nothing was changed. Please try again.', true); });
+      });
+    })();
+  </script>
+</body>
+</html>
