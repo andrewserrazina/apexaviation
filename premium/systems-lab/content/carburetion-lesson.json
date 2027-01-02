@@ -1,0 +1,168 @@
+{
+  "lab": "carburetion",
+  "version": "0.1.0",
+  "status": "candidate",
+  "review": { "status": "Draft for CFI review. Not yet checked against the FAA text or reviewed by an instructor." },
+  "guided": {
+    "title": "From air inlet to intake manifold",
+    "intro": "Eight steps. Each one sets the carburetor model to the same starting point every time, so you can replay it.",
+    "steps": [
+      {
+        "id": "air-path",
+        "title": "Where the air comes in",
+        "body": "Start at the bottom. With carburetor heat off, outside air enters through the filter and climbs the passage toward the engine.",
+        "explain": "The passage is the backbone of the carburetor: everything else adds fuel to this air or controls how much of it gets through.",
+        "actions": [{ "reset": true }, { "view": "cutaway" }, { "part": "air-inlet" }, { "pause": true }],
+        "watch": ["air-inlet"]
+      },
+      {
+        "id": "venturi",
+        "title": "The venturi draws fuel",
+        "body": "The throttle is now fully open. Watch the narrow section and the nozzle that opens into it.",
+        "explain": "Air speeds up in the narrow section and its pressure falls. Fuel in the float chamber sits at higher pressure, so it is pushed out of the nozzle.",
+        "actions": [{ "reset": true }, { "set": { "throttle": 1 } }, { "run": 4000 }, { "view": "cutaway" }, { "part": "venturi" }, { "pause": true }],
+        "watch": ["venturi"]
+      },
+      {
+        "id": "float",
+        "title": "Float and needle keep the supply",
+        "body": "At full throttle, look at the float chamber: the float sits a little lower and the needle valve stands open.",
+        "explain": "Using fuel lowers the float. The arm lets the needle move off its seat and fuel flows in. As the float rises again it closes the valve.",
+        "actions": [{ "reset": true }, { "set": { "throttle": 1 } }, { "run": 6000 }, { "view": "cutaway" }, { "part": "needle-seat" }, { "pause": true }],
+        "watch": ["float"]
+      },
+      {
+        "id": "throttle",
+        "title": "The throttle limits the air",
+        "body": "The throttle is at idle. The disc almost closes the passage, and airflow and fuel flow are both low.",
+        "explain": "The throttle does not meter fuel directly. It limits airflow, and fuel flow follows the airflow through the venturi. A real carburetor also has an idle circuit that this model leaves out.",
+        "actions": [{ "reset": true }, { "set": { "throttle": 0 } }, { "run": 6000 }, { "view": "cutaway" }, { "part": "throttle" }, { "pause": true }],
+        "watch": ["throttle"]
+      },
+      {
+        "id": "mixture",
+        "title": "Mixture and air density",
+        "body": "The model is now at high altitude with the mixture still full rich. The reading shows the rich side.",
+        "explain": "Thinner air carries less oxygen past a fuel setting that has not changed. The mixture control exists to adjust for this; the POH/AFM says when and how.",
+        "actions": [{ "reset": true }, { "set": { "altitude": "high" } }, { "run": 4000 }, { "view": "cutaway" }, { "part": "mixture" }, { "pause": true }],
+        "watch": ["mixture"]
+      },
+      {
+        "id": "carb-heat",
+        "title": "What carburetor heat changes",
+        "body": "Heat is on in dry air with no ice. The air now comes past the heat source and skips the filter. RPM has settled lower.",
+        "explain": "Warm air is less dense, so there is less air for the same fuel setting: a richer mixture and less power.",
+        "actions": [{ "reset": true }, { "set": { "carbHeat": true } }, { "run": 8000 }, { "view": "cutaway" }, { "part": "carb-heat" }, { "pause": true }],
+        "watch": ["carb-heat"]
+      },
+      {
+        "id": "ice",
+        "title": "Ice builds without warning",
+        "body": "The air is cool and very humid and the throttle has not moved. Ice is forming and the RPM trend is falling.",
+        "explain": "Cooling inside the carburetor can freeze moisture on the venturi and throttle valve. With a fixed-pitch propeller, a slow RPM loss is often the first sign.",
+        "actions": [{ "reset": true }, { "set": { "condition": "serious" } }, { "run": 12000 }, { "view": "cutaway" }, { "part": "venturi" }, { "pause": true }],
+        "watch": ["venturi", "throttle"]
+      },
+      {
+        "id": "heat-on-ice",
+        "title": "Heat applied to ice",
+        "body": "Carburetor heat was just selected with ice present. The engine runs rough and RPM has fallen further.",
+        "explain": "Heated air is less dense and melted ice passes into the engine. Ice may clear and RPM return, but recovery is not assured, especially if the ice is heavy or power is low.",
+        "actions": [{ "reset": true }, { "set": { "condition": "serious" } }, { "run": 12000 }, { "set": { "carbHeat": true } }, { "run": 800 }, { "view": "cutaway" }, { "part": "carb-heat" }, { "pause": true }],
+        "watch": ["carb-heat"]
+      }
+    ]
+  },
+  "quiz": {
+    "title": "Carburetion check",
+    "pass_score": 5,
+    "pass_message": "You can trace air and fuel through a float-type carburetor and read its warning signs.",
+    "retry_message": "Replay the guided steps, then try the check again.",
+    "questions": [
+      {
+        "id": "carb-q1",
+        "prompt": "What makes fuel leave the main discharge nozzle?",
+        "choices": [
+          { "id": "a", "text": "Lower air pressure in the venturi than on the fuel in the float chamber" },
+          { "id": "b", "text": "The throttle valve pumps it" },
+          { "id": "c", "text": "The float pushes it through the nozzle" }
+        ],
+        "answer": "a",
+        "feedback": "The pressure difference between the float chamber and the venturi moves the fuel.",
+        "source": "PHAK ch. 7, carburetor systems (text check pending)"
+      },
+      {
+        "id": "carb-q2",
+        "prompt": "The float drops as fuel is used. What happens at the needle valve?",
+        "choices": [
+          { "id": "a", "text": "It closes to save fuel" },
+          { "id": "b", "text": "It opens and lets fuel into the chamber" },
+          { "id": "c", "text": "Nothing until the chamber is empty" }
+        ],
+        "answer": "b",
+        "feedback": "A low float lets the needle move off its seat; a rising float closes it again.",
+        "source": "PHAK ch. 7, carburetor systems (text check pending)"
+      },
+      {
+        "id": "carb-q3",
+        "prompt": "What does the throttle valve change directly?",
+        "choices": [
+          { "id": "a", "text": "The fuel level in the float chamber" },
+          { "id": "b", "text": "The source of the intake air" },
+          { "id": "c", "text": "How much air, and so fuel-air mixture, can reach the cylinders" }
+        ],
+        "answer": "c",
+        "feedback": "The disc limits airflow; fuel flow follows the airflow through the venturi.",
+        "source": "PHAK ch. 7, carburetor systems (text check pending)"
+      },
+      {
+        "id": "carb-q4",
+        "prompt": "With the mixture control unchanged, what happens to the mixture as altitude increases?",
+        "choices": [
+          { "id": "a", "text": "It gets richer" },
+          { "id": "b", "text": "It gets leaner" },
+          { "id": "c", "text": "It stays the same" }
+        ],
+        "answer": "a",
+        "feedback": "The air gets less dense while fuel metering does not adjust itself.",
+        "source": "PHAK ch. 7, mixture control (text check pending)"
+      },
+      {
+        "id": "carb-q5",
+        "prompt": "Carburetor heat is selected when there is no ice. What is the expected effect?",
+        "choices": [
+          { "id": "a", "text": "More power, because warm air burns better" },
+          { "id": "b", "text": "Less power, because the warmer air is less dense and the mixture is richer" },
+          { "id": "c", "text": "No change at all" }
+        ],
+        "answer": "b",
+        "feedback": "In a fixed-pitch airplane this usually shows as a drop in RPM.",
+        "source": "PHAK ch. 7, carburetor heat (text check pending)"
+      },
+      {
+        "id": "carb-q6",
+        "prompt": "Which statement about carburetor ice is correct?",
+        "choices": [
+          { "id": "a", "text": "It needs an outside temperature below freezing" },
+          { "id": "b", "text": "It only forms in visible cloud" },
+          { "id": "c", "text": "It can form on warm days when the air is humid enough" }
+        ],
+        "answer": "c",
+        "feedback": "Cooling inside the carburetor means ice can form well above freezing outside.",
+        "source": "PHAK ch. 7, carburetor icing (text check pending)"
+      },
+      {
+        "id": "carb-q7",
+        "prompt": "Heat is applied to an iced carburetor. Which expectation is safest?",
+        "choices": [
+          { "id": "a", "text": "The engine will run smoothly at once" },
+          { "id": "b", "text": "It may run rough at first, and recovery is not guaranteed" },
+          { "id": "c", "text": "Heat always clears the ice if left on" }
+        ],
+        "answer": "b",
+        "feedback": "Melting ice passes into the engine, and the heat available depends on the engine producing it.",
+        "source": "PHAK ch. 7, carburetor heat (text check pending)"
+      }
+    ]
+  }
+}

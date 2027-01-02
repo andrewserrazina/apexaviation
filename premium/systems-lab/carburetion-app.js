@@ -1,48 +1,83 @@
-// Systems Lab 003: Carburetion, Explore (review candidate). Page wiring only: the model is lib/carb-sim.js, the
-// drawings are lib/carb-diagram.js and lib/carb3d.js, and every student-facing word is content/carburetion.json.
+// Systems Lab 003: Carburetion (review candidate). Explore, Learn, Check and Diagnose over one shared model.
+// Page wiring only: the model is lib/carb-sim.js, the drawings are lib/carb-diagram.js and lib/carb3d.js, Learn and
+// Check use lib/lesson.js, Diagnose uses lib/diagnose.js, and lab-specific words come from content/.
 // The candidate writes nothing: no progress, no analytics, no readiness.
-import { DEFAULT_INPUTS, initialState, advance, derive } from './lib/carb-sim.js';
+import { DEFAULT_INPUTS, initialState, advance, applyActions, derive } from './lib/carb-sim.js';
 import { carbSvg } from './lib/carb-diagram.js';
 import { createCarbView } from './lib/carb3d.js';
-import { requireSession, animationLoop, webglAvailable, prefersReducedMotion } from './lib/shell.js';
+import { createGuide, createQuiz } from './lib/lesson.js';
+import { createDiagnose } from './lib/diagnose.js';
+import { requireSession, applyModeGates, animationLoop, webglAvailable, prefersReducedMotion, revealTab } from './lib/shell.js';
 
 const CONTENT_URL = '/systems-lab/content/carburetion.json';
-const READOUTS = ['airflow', 'venturiDrop', 'fuelFlow', 'needle', 'mixtureBand', 'airPath', 'ice', 'rpmTrend', 'engine'];
+const CANDIDATES_URL = '/systems-lab/content/candidates.json';
+const LAB_ID = 'carburetion';
+const READOUTS = ['airflow', 'venturiDrop', 'fuelFlow', 'needle', 'mixtureBand', 'airPath', 'heatSupply', 'ice', 'rpmTrend', 'engine'];
+const BARS = { airflow: 'airflow', venturiDrop: 'venturiDrop', fuelFlow: 'fuelFlow', needle: 'needleOpening', heatSupply: 'heatSupply', ice: 'ice' };
 const $ = (id) => document.getElementById(id);
 const reducedMotion = prefersReducedMotion();
 
-let content;
+let content, lesson;
 let inputs = { ...DEFAULT_INPUTS };
 let state = initialState(inputs);
 let three = null;
-const ui = { mode: 'cutaway', render: 'diagram', selected: null, paused: false, drawn: '', message: '', dash: 0 };
+// paused: the student stopped time. held: a lesson step or scenario holds the model still; flow animation goes on.
+const ui = { tab: 't-explore', mode: 'cutaway', render: 'diagram', selected: null, paused: false, held: false, drawn: '', message: '', dash: 0, acc: 0 };
 
 const text = (el, value) => { if (el.textContent !== value) el.textContent = value; };
+const json = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); };
 
 function render(dt = 0) {
   const view = derive(state, inputs);
-  for (const k of READOUTS) text($(`r-${k}`), content.readouts[k].values[view.words[k]]);
+  for (const k of READOUTS) {
+    text($(`r-${k}`), content.readouts[k].values[view.words[k]]);
+    if (BARS[k]) $(`b-${k}`).style.width = `${Math.round(view.index[BARS[k]] * 100)}%`;
+  }
   if (ui.message !== view.message) { ui.message = view.message; $('carb-message').textContent = content.messages[view.message]; }
   const risk = content.iceRisk[view.iceRisk];
   text($('ice-risk'), `${content.ui.iceRiskLabel}: ${risk.label}. ${risk.text}`);
   if (ui.render === '3d') { three.update(view, dt); return; }
   // Redraw only when something visible changed, so a tap is not lost to a rebuilt element.
-  const key = [ui.mode, ui.selected, view.level.toFixed(2), view.needle.toFixed(1), view.ice.toFixed(2),
-    inputs.throttle, inputs.mixture, inputs.carbHeat, view.engine].join('|');
+  const key = [ui.mode, ui.selected, view.level.toFixed(2), view.ice.toFixed(2), inputs.throttle, inputs.mixture, inputs.carbHeat, view.engine].join('|');
   if (key !== ui.drawn) { ui.drawn = key; $('carb-diagram').innerHTML = carbSvg(view, content, { mode: ui.mode, selected: ui.selected }); }
-  if (!reducedMotion && !ui.paused) {
+  if (!reducedMotion && dt > 0) {
     ui.dash = (ui.dash + dt * (20 + view.airflow * 60)) % 24;
     for (const p of $('carb-diagram').querySelectorAll('.carb-flow')) p.style.strokeDashoffset = String(-ui.dash);
   }
 }
 
 function frame(dt) {
-  if (!ui.paused) state = advance(state, inputs, dt * 1000);
+  if (!ui.paused && !ui.held) {
+    ui.acc += dt * 1000;                                  // whole milliseconds only, the remainder is kept
+    const ms = Math.floor(ui.acc);
+    ui.acc -= ms;
+    state = advance(state, inputs, ms);
+  }
   render(ui.paused ? 0 : dt);
 }
 
 function set(change) {
   inputs = { ...inputs, ...change };
+  syncControls();
+  render();
+}
+
+function reset() {
+  inputs = { ...DEFAULT_INPUTS };
+  state = initialState(inputs);
+  ui.acc = 0;
+  syncControls();
+  render();
+}
+
+/** Guided steps and scenarios: the model part is pure (applyActions), the rest is presentation. */
+function runActions(actions = []) {
+  ({ inputs, state } = applyActions({ inputs, state }, actions));
+  for (const a of actions) {
+    if (a.view) setMode(a.view);
+    if (a.part) select(a.part);
+    if ('pause' in a) ui.held = a.pause;
+  }
   syncControls();
   render();
 }
@@ -88,6 +123,25 @@ function setRender(kind) {
   render();
 }
 
+function selectTab(id) {
+  const leaving = ui.tab;
+  ui.tab = id;
+  for (const t of document.querySelectorAll('.lab-tab')) {
+    const on = t.id === id;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute('aria-controls')).hidden = !on;
+  }
+  $('carb-grid').hidden = id === 't-check' || id === 't-about';
+  revealTab($(id));
+  // A scenario's observations describe its own setup, so leaving Diagnose returns to the scenario list.
+  if (leaving === 't-diagnose' && id !== leaving) ui.diagnose?.close();
+  if (id === 't-explore') ui.held = false;
+  if (id === 't-learn') ui.guide?.show(ui.guide.index);     // re-applies the step, so the model matches the text
+  ui.drawn = '';
+  render();
+}
+
 function segment(id, label, options, onPick) {
   const group = $(id);
   group.setAttribute('aria-label', label);
@@ -101,6 +155,21 @@ function segment(id, label, options, onPick) {
 
 const item = (textContent) => Object.assign(document.createElement('li'), { textContent });
 
+function buildTabs(entry) {
+  for (const t of document.querySelectorAll('.lab-tab')) {
+    t.textContent = t.dataset.mode ? entry.modes[t.dataset.mode].label : content.ui.modes.sources;
+    t.addEventListener('click', () => selectTab(t.id));
+  }
+  applyModeGates(entry);
+  document.querySelector('.lab-tabs').addEventListener('keydown', (e) => {
+    const tabs = [...document.querySelectorAll('.lab-tab')].filter((t) => !t.hidden);
+    const i = tabs.findIndex((t) => t.id === ui.tab);
+    const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
+      : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+    if (n !== null) { e.preventDefault(); selectTab(tabs[n].id); tabs[n].focus(); }
+  });
+}
+
 function build() {
   const u = content.ui;
   $('lab-title').textContent = content.title;
@@ -111,6 +180,8 @@ function build() {
   $('h-parts').textContent = u.partsHeading;
   $('h-approx').textContent = u.approximationsHeading;
   $('h-sources').textContent = u.sourcesHeading;
+  $('index-note').textContent = u.indexNote;
+  $('check-intro').textContent = u.checkIntro;
   $('part-title').textContent = u.partsHeading;
   $('part-desc').textContent = u.partsHint;
   $('approx-list').replaceChildren(...content.approximations.map(item));
@@ -120,6 +191,12 @@ function build() {
     const box = document.createElement('div');
     box.append(Object.assign(document.createElement('dt'), { textContent: content.readouts[k].label }),
       Object.assign(document.createElement('dd'), { id: `r-${k}` }));
+    if (BARS[k]) {
+      const bar = Object.assign(document.createElement('span'), { className: 'carb-bar' });
+      bar.setAttribute('aria-hidden', 'true');                  // the word beside it carries the reading
+      bar.append(Object.assign(document.createElement('i'), { id: `b-${k}` }));
+      box.append(bar);
+    }
     return box;
   }));
   for (const k of ['throttle', 'mixture', 'carbHeat', 'altitude', 'condition']) $(`l-${k}`).textContent = content.controls[k].label;
@@ -153,7 +230,25 @@ function build() {
   $('btn-skip').textContent = u.skip;
   $('btn-skip').addEventListener('click', () => { state = advance(state, inputs, 10000); render(); });
   $('btn-reset').textContent = u.reset;
-  $('btn-reset').addEventListener('click', () => { inputs = { ...DEFAULT_INPUTS }; state = initialState(inputs); syncControls(); render(); });
+  $('btn-reset').addEventListener('click', reset);
+}
+
+function buildLearning(entry) {
+  $('guided-heading').textContent = lesson.guided.title;
+  ui.guide = createGuide($('guide'), lesson.guided, { runActions, objectives: entry.modes.learn.objectives });
+  $('guide').addEventListener('guide-done', () => { selectTab('t-check'); $('t-check').focus(); });
+  $('quiz-heading').textContent = lesson.quiz.title;
+  createQuiz($('quiz'), lesson.quiz);                          // self-check only: nothing is recorded
+}
+
+async function buildDiagnose(entry) {
+  try {
+    const file = await json(entry.modes.diagnose.content);
+    ui.diagnose = createDiagnose($('diagnose'), file, { setup: async (s) => runActions(s.setup) });
+  } catch (e) {
+    console.warn('Diagnose unavailable', e);
+    $('diagnose').textContent = content.ui.diagnoseUnavailable;
+  }
 }
 
 async function startThree() {
@@ -165,12 +260,14 @@ async function startThree() {
 
 async function boot() {
   if (!(await requireSession('systems-lab-carburetion'))) return;
-  const res = await fetch(CONTENT_URL);
-  if (!res.ok) throw new Error(`content ${res.status}`);
-  content = await res.json();
+  const [words, candidates] = await Promise.all([json(CONTENT_URL), json(CANDIDATES_URL)]);
+  content = words;
+  const entry = candidates.candidates.find((c) => c.id === LAB_ID);
+  lesson = await json(entry.modes.learn.content);
   $('lab-gate').hidden = true;
   $('main').hidden = false;
   build();
+  buildTabs(entry);
   syncControls();
   setRender('diagram');
   $('carb-canvas').hidden = false;                 // the canvas needs a size before the renderer measures it
@@ -184,6 +281,8 @@ async function boot() {
     $('seg-render').hidden = true;
     setRender('diagram');
   }
+  buildLearning(entry);                            // the first step is applied when the Learn tab is opened
+  await buildDiagnose(entry);
   const loop = animationLoop(frame);
   window.addEventListener('pagehide', () => { loop.stop(); three?.dispose(); });
   document.body.dataset.ready = 'true';
@@ -193,7 +292,8 @@ async function boot() {
 window.APEX_CARB = {
   get ready() { return document.body.dataset.ready === 'true'; },
   view: () => derive(state, inputs),
-  set, select, setMode, setRender,
+  set, select, setMode, setRender, selectTab, runActions,
+  diagnose: () => ui.diagnose,
   skip: (ms) => { state = advance(state, inputs, ms); render(); },
 };
 

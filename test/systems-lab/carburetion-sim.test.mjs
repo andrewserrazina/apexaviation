@@ -2,10 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { TICK_MS, DEFAULT_INPUTS, normalizeInputs, initialState, advance, derive, mixtureBand } from '../../premium/systems-lab/lib/carb-sim.js';
+import { TICK_MS, DEFAULT_INPUTS, INDEX_KEYS, normalizeInputs, initialState, advance, applyActions, derive, mixtureBand }
+  from '../../premium/systems-lab/lib/carb-sim.js';
 
 const run = (inputs, ms, state = initialState(DEFAULT_INPUTS)) => advance(state, { ...DEFAULT_INPUTS, ...inputs }, ms);
-const look = (inputs, ms = 8000, state) => derive(run(inputs, ms, state), { ...DEFAULT_INPUTS, ...inputs });
+const see = (state, inputs) => derive(state, { ...DEFAULT_INPUTS, ...inputs });
+const look = (inputs, ms = 8000, state) => see(run(inputs, ms, state), inputs);
 
 test('determinism: the same elapsed time gives the same state however frames are sliced', () => {
   const inputs = { ...DEFAULT_INPUTS, throttle: 0.4, condition: 'serious' };
@@ -17,6 +19,15 @@ test('determinism: the same elapsed time gives the same state however frames are
   assert.deepEqual(sliced, once);
   assert.deepEqual(advance(initialState(), inputs, 9000), once);
   assert.equal(advance(initialState(), inputs, TICK_MS - 1).ms, 0, 'time below one tick is carried, not applied');
+  assert.throws(() => advance(initialState(), inputs, NaN), /ms/);
+});
+
+test('determinism: a recorded session of control changes replays to the same state', () => {
+  const actions = [{ reset: true }, { set: { condition: 'serious' } }, { run: 7000 }, { set: { carbHeat: true, throttle: 0.2 } }, { run: 3000 }];
+  const start = { inputs: { ...DEFAULT_INPUTS, altitude: 'high' }, state: initialState({ mixture: 0 }) };
+  assert.deepEqual(applyActions(start, actions), applyActions({ inputs: { ...DEFAULT_INPUTS }, state: initialState() }, actions),
+    'reset makes the replay independent of where the student was');
+  assert.deepEqual(applyActions(start, [{ view: 'cutaway' }, { part: 'float' }, { pause: true }]), start, 'presentation keys are ignored');
 });
 
 test('the model has no clock, randomness, DOM or student-facing words', () => {
@@ -32,30 +43,42 @@ test('inputs are clamped and unknown values are rejected', () => {
   assert.throws(() => normalizeInputs({ condition: 'snow' }), /condition/);
 });
 
+test('every reading has an explicit unitless index between 0 and 1', () => {
+  for (const throttle of [0, 1]) for (const mixture of [0, 1]) for (const altitude of ['low', 'high']) for (const ms of [0, 40000]) {
+    const v = look({ throttle, mixture, altitude, condition: 'serious' }, ms);
+    assert.deepEqual(Object.keys(v.index).sort(), [...INDEX_KEYS].sort());
+    for (const [k, x] of Object.entries(v.index)) assert.ok(x >= 0 && x <= 1, `${k}=${x}`);
+  }
+});
+
 test('throttle: more opening means more airflow, venturi pressure drop and fuel flow', () => {
   const [idle, mid, full] = [0, 0.5, 1].map((throttle) => look({ throttle }));
   for (const k of ['airflow', 'venturiDrop', 'fuelFlow']) assert.ok(idle[k] < mid[k] && mid[k] < full[k], k);
   assert.ok(idle.airflow > 0, 'the idle stop never fully closes the passage');
 });
 
-test('float and needle: higher fuel flow holds the float lower with the needle further open', () => {
+test('float and needle: a lower float always means a further open needle, and fuel cut off closes it', () => {
   const idle = look({ throttle: 0 });
   const full = look({ throttle: 1 });
   assert.ok(full.level < idle.level && full.needle > idle.needle);
-  // Just after the throttle opens the float has not yet dropped; it then settles lower.
-  const start = initialState({ throttle: 0 });
-  const soon = advance(start, { ...DEFAULT_INPUTS, throttle: 1 }, TICK_MS);
-  const later = advance(start, { ...DEFAULT_INPUTS, throttle: 1 }, 5000);
-  assert.ok(soon.level > later.level && later.level < start.level);
-  // With the fuel shut off nothing is drawn, so the chamber fills and the float closes the needle.
-  const cut = look({ mixture: 0 }, 20000);
-  assert.equal(cut.words.needle, 'closed');
+  let s = initialState({ throttle: 0 });
+  let previous = s.level;
+  for (let i = 0; i < 40; i++) {
+    s = run({ throttle: 1 }, TICK_MS * 2, s);
+    const v = see(s, { throttle: 1 });
+    assert.ok(s.level <= previous + 1e-9, 'the float settles without overshooting');
+    assert.ok(Math.abs(v.needle - Math.min(1, (1 - s.level) * 5)) < 1e-9, 'needle position follows float position');
+    previous = s.level;
+  }
+  assert.equal(look({ mixture: 0 }, 20000).words.needle, 'closed');
 });
 
-test('mixture: cutoff stops the engine, lean and rich bands follow the control', () => {
-  assert.equal(look({ mixture: 0 }).words.engine, 'stopped');
-  assert.equal(look({ mixture: 0 }).words.fuelFlow, 'none');
-  assert.equal(look({ mixture: 0 }).words.rpmTrend, 'stopped');
+test('mixture: cutoff stops the engine; lean and rich bands follow the control', () => {
+  const cut = look({ mixture: 0 });
+  assert.equal(cut.words.engine, 'stopped');
+  assert.equal(cut.words.fuelFlow, 'none');
+  assert.equal(cut.words.rpmTrend, 'stopped');
+  assert.equal(cut.message, 'cutoff');
   assert.equal(look({ mixture: 0.2 }).words.mixtureBand, 'too-lean');
   assert.equal(look({ mixture: 0.2 }).words.engine, 'rough');
   assert.equal(look({ mixture: 0.5 }).words.mixtureBand, 'lean');
@@ -63,13 +86,13 @@ test('mixture: cutoff stops the engine, lean and rich bands follow the control',
   assert.equal(mixtureBand(1.5), 'rich');
 });
 
-test('altitude: thinner air makes a full-rich setting rich, and leaning restores it', () => {
+test('altitude: thinner air makes the same setting richer', () => {
   assert.equal(look({ altitude: 'high', mixture: 1 }).words.mixtureBand, 'rich');
   assert.equal(look({ altitude: 'high', mixture: 0.65 }).words.mixtureBand, 'balanced');
   assert.equal(look({ altitude: 'low', mixture: 0.5 }).words.mixtureBand, 'lean');
 });
 
-test('carburetor heat with a clear passage: heated unfiltered air, richer mixture, lower RPM that stays lower', () => {
+test('carburetor heat with a clear passage: heated air, richer mixture, RPM drops and stays lower', () => {
   const cold = look({});
   const first = look({ carbHeat: true }, 200);
   const settled = look({ carbHeat: true }, 10000);
@@ -81,39 +104,65 @@ test('carburetor heat with a clear passage: heated unfiltered air, richer mixtur
   assert.equal(settled.message, 'heatClear');
 });
 
-test('icing: none in dry air; builds in humid air, faster in the most likely band and at low throttle', () => {
+test('icing: none in dry air; faster in the most likely band and at low throttle; RPM falls gradually', () => {
   assert.equal(run({ condition: 'dry' }, 60000).ice, 0);
-  const possible = run({ condition: 'possible' }, 20000).ice;
-  const serious = run({ condition: 'serious' }, 20000).ice;
+  const possible = run({ condition: 'possible' }, 10000).ice;
+  const serious = run({ condition: 'serious' }, 10000).ice;
   assert.ok(possible > 0 && serious > possible);
-  assert.ok(run({ condition: 'serious', throttle: 0.2 }, 20000).ice > serious);
-  assert.ok(run({ condition: 'serious' }, 10 * 60000).ice <= 1);
-});
-
-test('fixed-pitch signature: ice lowers RPM gradually; heat first drops it and roughens, then it recovers', () => {
-  const iced = run({ condition: 'serious' }, 20000);
-  const icing = derive(iced, { ...DEFAULT_INPUTS, condition: 'serious' });
+  assert.ok(run({ condition: 'serious', throttle: 0.2 }, 10000).ice > serious);
+  const icing = look({ condition: 'serious' }, 12000);
   assert.equal(icing.words.rpmTrend, 'falling');
   assert.equal(icing.message, 'icing');
   assert.ok(icing.airflow < look({}).airflow);
+});
 
+test('severe icing stops the engine, and nothing restarts it', () => {
+  const inputs = { condition: 'serious' };
+  const dead = run(inputs, 40000);
+  const v = see(dead, inputs);
+  assert.equal(v.words.engine, 'stopped');
+  assert.equal(v.stopCause, 'ice');
+  assert.equal(v.words.fuelFlow, 'none');
+  assert.equal(v.message, 'stoppedIce');
+  for (const change of [{ carbHeat: true }, { condition: 'dry', throttle: 1 }, { carbHeat: true, condition: 'dry' }]) {
+    const later = run(change, 120000, dead);
+    assert.equal(see(later, change).words.engine, 'stopped', JSON.stringify(change));
+    assert.ok(later.ice > 0, 'with no exhaust heat the ice does not clear');
+  }
+  assert.ok(run({ condition: 'serious', throttle: 0 }, 20000).stopped, 'at idle less ice is needed');
+  const cut = run({ mixture: 0 }, 1000);
+  assert.equal(run({ mixture: 1 }, 10000, cut).stopped, 'fuel', 'restart is not modeled after fuel cutoff either');
+});
+
+test('heat applied at cruise power: rough first, then the passage can clear', () => {
+  const iced = run({ condition: 'serious' }, 12000);
   const heatOn = { condition: 'serious', carbHeat: true };
   const early = run(heatOn, 500, iced);
-  const melting = derive(early, { ...DEFAULT_INPUTS, ...heatOn });
+  const melting = see(early, heatOn);
   assert.equal(melting.words.engine, 'rough');
   assert.equal(melting.words.rpmTrend, 'falling');
   assert.equal(melting.message, 'melting');
-
   let s = early, rose = false;
-  for (let i = 0; i < 100; i++) { s = run(heatOn, 200, s); rose ||= derive(s, { ...DEFAULT_INPUTS, ...heatOn }).words.rpmTrend === 'rising'; }
-  assert.ok(rose, 'RPM recovers as the ice clears');
+  for (let i = 0; i < 100; i++) { s = run(heatOn, 200, s); rose ||= see(s, heatOn).words.rpmTrend === 'rising'; }
+  assert.ok(rose);
   assert.equal(s.ice, 0);
-  assert.equal(derive(s, { ...DEFAULT_INPUTS, ...heatOn }).words.engine, 'running');
+  assert.equal(see(s, heatOn).words.engine, 'running');
+});
+
+test('recovery is not guaranteed: at idle, heat may not keep up and the engine can still stop', () => {
+  const iced = run({ condition: 'serious', throttle: 0 }, 6000);
+  const heatOn = { condition: 'serious', throttle: 0, carbHeat: true };
+  const soon = run(heatOn, 4000, iced);
+  const v = see(soon, heatOn);
+  assert.equal(v.words.heatSupply, 'reduced');
+  assert.equal(v.message, 'heatWeak');
+  assert.ok(soon.ice > 0.2);
+  assert.equal(see(run(heatOn, 40000, iced), heatOn).stopCause, 'ice');
 });
 
 test('ice already formed does not vanish when the air turns dry without heat', () => {
-  const iced = run({ condition: 'serious' }, 20000);
+  const iced = run({ condition: 'serious' }, 12000);
   const dry = run({ condition: 'dry' }, 20000, iced);
   assert.equal(dry.ice, iced.ice);
-  assert.equal(derive(dry, DEFAULT_INPUTS).message, 'iceRemains');
+  assert.equal(see(dry, {}).message, 'iceRemains');
 });

@@ -13,15 +13,16 @@ const settle = (change, ms, from) => {
   const state = advance(from || initialState(inputs), inputs, ms);
   return { state, view: derive(state, inputs) };
 };
-const iced = settle({ condition: 'serious', throttle: 0.4 }, 25000);
+const iced = settle({ condition: 'serious' }, 12000);
 
 const SCENES = {
   '01-cutaway-cruise': [settle({}, 0).view, 'cutaway'],
   '02-exterior': [settle({}, 0).view, 'exterior'],
   '03-icing-throat': [iced.view, 'cutaway'],
-  '04-carb-heat-melting': [settle({ condition: 'serious', throttle: 0.4, carbHeat: true }, 1000, iced.state).view, 'cutaway'],
+  '04-carb-heat-melting': [settle({ condition: 'serious', carbHeat: true }, 800, iced.state).view, 'cutaway'],
   '05-high-altitude-full-rich': [settle({ altitude: 'high' }, 0).view, 'cutaway'],
   '06-idle-cutoff': [settle({ mixture: 0 }, 20000).view, 'cutaway'],
+  '07-severe-ice-stopped': [settle({ condition: 'serious' }, 40000).view, 'cutaway'],
 };
 
 for (const [name, [view, mode]] of Object.entries(SCENES)) {

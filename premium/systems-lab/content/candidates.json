@@ -11,13 +11,23 @@
       "status": "candidate",
       "href": "/systems-lab/carburetion",
       "content": "/systems-lab/content/carburetion.json",
-      "assets": ["carburetion.html", "carburetion.css", "carburetion-app.js", "lib/carb-sim.js", "lib/carb-diagram.js", "lib/carb3d.js", "content/carburetion.json", "content/candidates.json"],
-      "acs": [{ "code": "PA.I.G", "title": "Operation of Systems" }],
+      "assets": ["carburetion.html", "carburetion.css", "carburetion-app.js", "lib/carb-sim.js", "lib/carb-diagram.js", "lib/carb3d.js",
+        "content/carburetion.json", "content/carburetion-lesson.json", "content/carburetion-diagnose.json", "content/candidates.json"],
+      "acs": [{ "code": "PA.I.G", "title": "Operation of Systems" }, { "code": "PA.IX.C", "title": "Systems and Equipment Malfunctions" }],
       "modes": {
         "explore": { "status": "candidate", "label": "Explore", "detail": "Exterior and cutaway, airflow, fuel metering, carb heat and icing" },
-        "learn": { "status": "planned", "label": "Learn" },
-        "check": { "status": "planned", "label": "Check" },
-        "diagnose": { "status": "planned", "label": "Diagnose" }
+        "learn": {
+          "status": "candidate", "label": "Learn", "lesson": "guided", "steps": 8, "detail": "8-step guided lesson",
+          "content": "/systems-lab/content/carburetion-lesson.json",
+          "objectives": [
+            "Trace intake air from the inlet through the venturi and throttle valve.",
+            "Explain how the float and needle keep a fuel supply and how the venturi draws from it.",
+            "Describe how altitude and carburetor heat change the mixture without the control moving.",
+            "Recognise the signs of carburetor ice and why heat does not guarantee recovery."
+          ]
+        },
+        "check": { "status": "candidate", "label": "Check", "detail": "7-question knowledge check" },
+        "diagnose": { "status": "candidate", "label": "Diagnose", "content": "/systems-lab/content/carburetion-diagnose.json", "detail": "Interpret carburetor evidence" }
       }
     }
   ]

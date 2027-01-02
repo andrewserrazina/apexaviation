@@ -6,7 +6,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const ROOTS = { premium: path.join(ROOT, 'premium'), site: path.join(ROOT, 'site') };
@@ -30,8 +30,7 @@ function locate(pathname) {
   return null;
 }
 
-const port = Number(process.argv[2]) || 4173;
-http.createServer((req, res) => {
+export const createPreviewServer = () => http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://local').pathname);
   if (pathname === '/portal-supabase.js') { res.writeHead(200, { 'content-type': MIME['.js'] }); return res.end(STUB); }
   const file = locate(pathname);
@@ -42,4 +41,9 @@ http.createServer((req, res) => {
     return res.end(fs.readFileSync(file, 'utf8').replace(/<script src="https:\/\/cdn\.jsdelivr\.net[^"]*"><\/script>/, ''));
   }
   fs.createReadStream(file).pipe(res);
-}).listen(port, '127.0.0.1', () => console.log(`LAB003 preview: http://127.0.0.1:${port}/systems-lab/carburetion`));
+});
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const port = Number(process.argv[2]) || 4173;
+  createPreviewServer().listen(port, '127.0.0.1', () => console.log(`LAB003 preview: http://127.0.0.1:${port}/systems-lab/carburetion`));
+}
